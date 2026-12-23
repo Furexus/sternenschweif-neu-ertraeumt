@@ -278,179 +278,159 @@ Wichtige Gegenstände gehen bei vollem Gepäck nicht verloren: Sie bleiben liege
 - **Nachtalp:** sucht selten ein Wildnislager heim. Halte eine magische Waffe oder "Geister bannen" bereit.
 - **Besuchte Orte** tragen auf der Weltkarte ihren Namen.
 
-## 10. Neue Gegner
+## 10. Übersicht: Talent- und Zauberproben
 
-Schalter: "Neue Gegner"; für die Bären "Kämpfe gegen Bären" (beide unter "Ereignisse, Achtung Spoiler").
+Die Zahl sagt, in wie vielen verschiedenen Ereignissen und Gesprächen ein Talent geprüft wird oder ein Zauber etwas ausrichtet.
+**DSA2** = wie 1994, **Modern** = mit der Voreinstellung "Empfohlen". "–" heißt: nirgends.
+
+### Talente
+
+"Außerdem" nennt, wo das Talent unabhängig von Ereignissen zählt. Reine Nahkampftalente fehlen, sie zählen nur im Kampf.
+
+| Talent | DSA2 | Modern | Außerdem |
+|---|---|---|---|
+| Schusswaffen | 10 | 10 | Kampf |
+| Wurfwaffen | 10 | 10 | Kampf |
+| Akrobatik | – | 7 | Auftritte |
+| Klettern | 2 | 11 |  |
+| Körperbeherrschung | 2 | 4 |  |
+| Reiten | – | 3 |  |
+| Schleichen | 49 | 53 |  |
+| Schwimmen | 2 | 6 |  |
+| Selbstbeherrschung | – | 19 | **neu:** Nachtwache |
+| Tanzen | – | 1 | Auftritte |
+| Verstecken | – | 5 |  |
+| Zechen | – | 2 | Taverne |
+| Bekehren | – | 4 |  |
+| Betören | – | 1 | **neu:** Taverne |
+| Feilschen | – | – | jeder Handel |
+| Gassenwissen | 2 | 4 |  |
+| Lügen | – | 4 |  |
+| Menschenkenntnis | – | 11 |  |
+| Schätzen | – | – | **neu:** Schmuck und Edelsteine |
+| Fährtensuchen | – | 4 | Jagd im Lager |
+| Fesseln | 1 | 4 |  |
+| Orientierung | 1 | 7 |  |
+| Pflanzenkunde | 13 | 13 | Kräutersuche im Lager |
+| Tierkunde | 1 | 4 |  |
+| Wildnisleben | 3 | 4 | Wassersuche im Lager |
+| Alchimie | – | – | Tränke brauen |
+| Alte Sprachen | 1 | 8 |  |
+| Geographie | – | 3 |  |
+| Geschichte | – | 2 |  |
+| Götter/Kulte | 2 | 15 | **neu:** Opfer im Tempel |
+| Kriegskunst | – | – | **neu:** vor dem Kampf |
+| Lesen | 1 | 2 | **neu:** ein Schriftstück |
+| Magiekunde | – | 12 |  |
+| Sprachen | – | 3 | Schriftstücke |
+| Abrichten | – | 4 |  |
+| Fahrzeuge | 1 | 7 |  |
+| Falschspielen | – | 2 | Taverne |
+| Gift heilen | – | 2 | Heilen |
+| Krankheit heilen | – | 1 | Heilen |
+| Wunden heilen | – | 7 | Heilen |
+| Musizieren | – | 2 | Auftritte, **neu:** Lager |
+| Schlösser knacken | 8 | 8 | Türen und Truhen |
+| Taschendieb | – | 2 | Taverne und Laden |
+| Gefahrensinn | 2 | 6 |  |
+| Sinnesschärfe | 37 | 41 | Fallen |
+
+### Zauber
+
+Hier stehen nur Zauber, nach denen ein Ereignis fragt. Kampfzauber und alles, was du über das Magie-Menü sprichst (Heilung, Türen, Licht …),
+sind nicht mitgezählt. Was sich dort geändert hat, steht unter [Magie](#5-magie).
+
+| Zauber | DSA2 | Modern |
+|---|---|---|
+| Abvenenum | – | 1 |
+| Adler, Wolf und Hammerhai | 1 | 2 |
+| Aeolitus | – | 14 |
+| Brenne toter Stoff | – | 1 |
+| Chamaeleoni | – | 11 |
+| Claudibus | – | 1 |
+| Destructibo Arcanitas | – | 1 |
+| Dunkelheit | – | 1 |
+| Fingerfertigkeit steigern | – | 2 |
+| Geister rufen | – | 3 |
+| Große Verwirrung | – | 17 |
+| Harmlose Gestalt | 1 | 2 |
+| Hartes schmelze | 1 | 1 |
+| Hexenblick | – | 4 |
+| Illusionen zerstören | – | 7 |
+| In See und Fluss | 1 | 4 |
+| Klugheit steigern | – | 1 |
+| Körperkraft steigern | – | 2 |
+| Magischer Raub | – | 1 |
+| Motoricus | – | 10 |
+| Mut steigern | – | 2 |
+| Nekropathia | – | 4 |
+| Nihilatio | – | 5 |
+| Odem Arcanum | – | 2 |
+| Respondami | – | 6 |
+| Sanftmut | 1 | 1 |
+| Sensibar | – | 7 |
+| Skelettarius | – | 6 |
+| Solidirid | – | 3 |
+| Sturmgebrüll | – | 3 |
+| Tiere besprechen | – | 4 |
+| Über Eis | – | 8 |
+| Visibili Vanitar | 1 | 2 |
+| Weiches erstarre | – | 5 |
+
+## 11. Neue Gegner und Ereignisse
+
+- **Neue Ereignisse** liegen an festen Orten und Strecken und kommen von selbst, wenn du dort vorbeikommst. Die meisten gibt es nur
+  einmal, manche nur zu bestimmten Zeiten. Auch viele Ereignisse des Originals haben neue Auswege.
+- **Neue Gegner** leben dort, wo sie hingehören: in Steppe, Wald, Gebirge, Sumpf und einigen Dungeons. Manchen kannst du ausweichen.
+- **Was hilft:** eine gemischte Gruppe mit breit verteilten Talenten und Zaubern.
+- **Sackgassen:** Einige Stellen, an denen ein einziger Fehler das Spiel unlösbar machte, sind entschärft.
+
+| Schalter | Wirkung |
+|---|---|
+| "Zusätzliche Talent- und Zauberproben (mehr Content)" (Magie → Mehr Inhalt) | neue Ereignisse und Auswege |
+| "Neue Gegner" | neue Kreaturen |
+| "Sackgassen entschärfen" | alle Stellen zusammen oder einzeln |
+
+Die letzten beiden stehen unter "Achtung, Spoiler!": Dort verraten schon die Beschreibungen einzelner Schalter etwas über die Geschichte.
 
 <details>
-<summary><b>Spoiler: Wo sie leben und was sie können</b></summary>
+<summary><b>Spoiler: Neue Gegner und wo sie leben</b></summary>
 
 | Gegner | Wo | Gut zu wissen |
 |---|---|---|
-| **Mammut** | Steppe um Rorkvell und Norhus, zwischen Hillhaus und Rorkvell | 150 LE, flieht nie. Tierkunde oder ein Umweg vermeiden den Kampf. Sieg: 20 Proviantpakete |
-| **Wildschweine** | Wald: Reichsend–Hiltorp, Hilvalla–Tiefhusen, Arsingen–Sibra, Rorkvell–Norhus | vorbeischleichen oder jagen (12 Proviantpakete) |
-| **Haubenottern** | Steppe: Norhus–Hilvalla, Tjolmar–Norhus, Aumond–Gashok | giftig. Tierkunde +2 oder Musizieren +3 beruhigt sie; sie bewachen einen Rucksack |
-| **Gargyl** | Bergtäler: Hiltorp–Lowangen, Sümpfe–Rorkvell, Yrramis–Arsingen | saugt LE. Magiekunde +3: Truhe ohne Kampf |
-| **Tatzelwurm** | Bergtäler: Yrramis–Finsterkoppen, Finsterkoppen–Hiltorp, Yrramis–Arsingen | Neben ihm AT und PA −2 (Gestank). Schleichen +2: Beute ohne Kampf |
-| **Bergtroll** | Finsterkoppen–Hiltorp, bei Rorkvell, Sibra–Arsingen | baut eine Mauer: mit KK helfen, 5 Proviantpakete geben oder kämpfen |
+| **Mammut** | Steppe um Rorkvell und Norhus, zwischen Hillhaus und Rorkvell | 150 LE, flieht nie |
+| **Wildschweine** | Wald: Reichsend–Hiltorp, Hilvalla–Tiefhusen, Arsingen–Sibra, Rorkvell–Norhus | gute Jagdbeute |
+| **Haubenottern** | Steppe: Norhus–Hilvalla, Tjolmar–Norhus, Aumond–Gashok | giftig |
+| **Gargyl** | Bergtäler: Hiltorp–Lowangen, Sümpfe–Rorkvell, Yrramis–Arsingen | saugt LE |
+| **Tatzelwurm** | Bergtäler: Yrramis–Finsterkoppen, Finsterkoppen–Hiltorp, Yrramis–Arsingen | Gestank: neben ihm AT und PA −2 |
+| **Bergtroll** | Finsterkoppen–Hiltorp, bei Rorkvell, Sibra–Arsingen | lässt mit sich reden |
 | **Warzennashorn** | Steppe zwischen Hillhaus und Rorkvell | mit Anlauf 2W6 mehr Schaden |
-| **Bärin** | zwischen Hillhaus und Aumond | flieht schwer verletzt, außer du hast ihr Junges getötet. Abrichten +6 beruhigt sie |
+| **Bärin** | zwischen Hillhaus und Aumond | flieht meist, wenn sie schwer verletzt ist |
 | **Borkenbär** | Wald zwischen Arsingen und Sibra | flieht schwer verletzt |
-| **Nachtalp** | Wildnislager bei Nacht, danach zwei Wochen Ruhe | nur magische Waffen oder "Geister bannen". Hat er genug LE gesaugt, verschwindet er |
+| **Nachtalp** | nachts im Wildnislager | saugt LE, nur magische Waffen verletzen ihn |
 | **Morfus** | Sümpfe des Vergessens | verschießen Hornsplitter |
-| **Achaz-Krieger** | Schrein in den Sümpfen, sobald das Untier tot ist | Kampf nur, wenn du die Schale nimmst oder die Echsen beleidigt hast. Wer den Echsen im Sumpfdorf hilft, bekommt zwei als Verbündete gegen das Untier |
-| **Ratten** | Rattenlöcher der Zwergenbinge | mit einer Fackel aufscheuchen |
+| **Achaz-Krieger** | Sümpfe | nicht immer Feinde |
+| **Ratten** | Rattenlöcher der Zwergenbinge | kommen im Rudel |
 | **Riesenamöben** | Zisterne, Binge Ebene 7 | langsam, zäh |
 | **Gruftasseln** | Skelette im Phex-Tempel | hoher Rüstungsschutz |
-| **Spinnendämon** | Tempel des Namenlosen, Ebene 2 | nur magische Waffen |
-| **Vampir** | Kerker der Blutzinnen | siehe Praiodan in [Abschnitt 11](#11-neue-ereignisse-spoiler) |
+| **Spinnendämon** | Tempel des Namenlosen, Ebene 2 | nur magische Waffen verletzen ihn |
+| **Vampir** | Kerker der Blutzinnen | versteckt sich gut |
+
+"A–B" heißt: auf dem Weg zwischen A und B. Die Bären haben einen eigenen Schalter: "Kämpfe gegen Bären".
 
 </details>
 
-## 11. Neue Ereignisse (Spoiler)
-
-Schalter für fast alles hier: **"Zusätzliche Talent- und Zauberproben (mehr Content)"** (Magie → Mehr Inhalt). "A–B" heißt: auf dem Weg zwischen A und B.
-
 <details>
-<summary><b>Spoiler: Neue Ereignisse auf der Reise</b></summary>
+<summary><b>Spoiler: Wo es neue Ereignisse gibt</b></summary>
 
-| Ereignis | Wo | Was hilft | Lohn |
-|---|---|---|---|
-| Kamin im Fels | Gebirge: Yrramis–Nordhag, Yrramis–Arsingen, Sibra–Hütte am Waldsee | Klettern +3, Seil; Umweg mit Orientierung +2 | 10 AP |
-| Zwerg am Seil | Gebirge bei Finsterkoppen | Klettern +4, Fesseln, Bekehren +3 | 1W20 D, Elixier; wer selbst klettert: roter Armreif |
-| Kristallhöhle | Gebirge, Stichweg zwischen Yrramis und Arsingen | Klettern +5, Gefahrensinn | 10 Edelsteine, **Splitter der Tiefe (IN +1)** |
-| Turm des Sterndeuters | Bergtal Yrramis–Arsingen | Orientierung −3, dann Alte Sprachen oder Kampf | **Armreif (KL +1)**, 40 AP |
-| Bienenbaum | Wald zwischen Lowangen und Arsingen | Tierkunde und Fackel, Selbstbeherrschung | 3 Proviantpakete |
-| Grenzstein | Neulowangen–Gashok, Sibra–Svellmia, Hilvalla–Tiefhusen | Alte Sprachen +3, graben | 3W6 D |
-| Steg mit Warntafel | Bergtäler Hiltorp–Finsterkoppen, Arsingen–Sibra | Lesen −2, jeder für sich | kein Verlust |
-| Toter am Weg | um Lowangen und Yrramis, um Nordhag | Götter/Kulte +1; **Nekropathia** befragt ihn vorher | Boron, 10 AP; ein Brief für Alma in Tiefhusen |
-| Postkutsche | um Tiefhusen: Richtung Sibra, Rorkvell und Svellmia | Fahrzeuge +2 oder Wunden heilen | doppeltes Tempo bis zur nächsten Kreuzung |
-| Karren im Schlagloch | Hiltorp–Neulowangen, ab drei Tage nach dem ersten Schlagloch | Fahrzeuge +1 oder KK +4 | Vorräte zum halben Preis |
-| Hundeschlitten | Berge um Arsingen, nur im Winter | 5 D, Fahrzeuge +3 | zwei Tage doppeltes Tempo |
-| Wirtshaus "Zum letzten Weg" | Arsingen–Svellmia, Hillhaus–Aumond, Hiltorp–Reichsend | **Illusionen zerstören** | 2W6 D, Heiltrank, 25 AP |
-| Troll an der Brücke | Finsterkoppen–Hiltorp, bei Rorkvell, bei Yrramis | **Illusionen zerstören** oder Magiekunde +4 | 20 bzw. 10 AP |
-| Fünf Ringe | bei Gashok, Finsterkoppen–Nordhag, Arsingen–Sibra | **Odem Arcanum** | **Schulring (KL +1)** für 15 D |
-| Der redende Ring | Hillhaus–Aumond, Lowangen–Neulowangen, bei der Hütte am Waldsee | **Destructibo** oder Fingerfertigkeit +8 | 10 D, bis 40 AP |
-| Summender Menhir | Lowangen–Yrramis | Magiekunde, dann **Magischer Raub** | 5W6 AE, jede Woche wieder |
-| Gefesselt in Nordhag | Herberge in Nordhag | Fesseln, Schleichen | Waffen zurück, 3W20 D, 25 AP |
-
-**Erweiterte Ereignisse des Originals:**
-
-| Wo | Neu |
+| Gegend | Wo besonders |
 |---|---|
-| Fest der Elfen in Aumond | Tanzen: **Reigenkette (GE +1)**. Mit Instrument Musizieren +8: CH +1 auf Dauer |
-| Elfenwald hinter Aumond | nach dem ersten Pfeil **Chamaeleoni**: freies Geleit |
-| Zwerg mit der Armbrust | Zechen +2: Kletterhaken und Proviant |
-| Frau mit den Socken | Krankheit heilen +2: Rezept fürs CH-Elixier |
-| Verwundete Söldnerin | Wunden heilen +1, Gift heilen +2: Schwert, Rezept für Miasthmaticum |
-| Burgruine bei Lowangen | Geschichte +2: Fluchtkeller, grüner Armreif |
-| Orkpatrouillen | Sprachen +5, dann Lügen: als Boten des Häuptlings ausgeben. Oder **Große Verwirrung** |
-| Orklager | Sprachen +3: belauschen |
-| Zwei Fähren am Svellt | Fahrzeuge: selbst übersetzen, danach gehört dir das Boot |
-| Bootssteg bei Tiefhusen | tauchen: Schwimmen +5 oder **In See und Fluss** |
-| Felssturz | **Skelettarius** gräbt den Weg in 3 Stunden frei |
-| Verschüttete Schlucht, Hängebrücke der Orks | **Solidirid** oder **Nihilatio** |
-| Schneewehen, Lawine | **Sturmgebrüll** oder Orientierung +2 |
-| Riesenbremsen | **Aeolitus** oder Fackel |
-| Jägerin | **Hexenblick**: kein Schuss |
-| Orks mit Kurzbögen | **Dunkelheit**: kein Pfeil trifft |
-
-</details>
-
-<details>
-<summary><b>Spoiler: Neues in den Städten</b></summary>
-
-| Stadt | Was | Auslöser |
-|---|---|---|
-| Kvirasim und andere | Amulettverkäuferin | Menschenkenntnis oder **Odem Arcanum** |
-| mehrere | Bettler geben Rat; eine Bettlerin ist eine Hexe | Gassenwissen +3; **Hexenblick** wirkt von selbst |
-| Gashok | Kräuterfrau Gerlanje | Mit einer Hexe in der Gruppe: besondere Ware und Rabatt |
-| Gashok | Bolzen aus dem Hinterhalt | Gefahrensinn +2 |
-| Gashok | Predigerin, nächtliches Ritual | Bekehren +3 bzw. +7 |
-| Gashok | Lynchmob | Bekehren +5 oder **Claudibus** auf die Zimmertür |
-| Gashok | Verdächtige befragen | **Respondami, Sensibar, Geister rufen** |
-| Gashok, Lowangen | **Hehler** | herumlaufen (2 % je Schritt, Gassenwissen): Orkwaren und Schmuck zum 1,5-fachen Preis |
-| Lowangen | Waffenkontrolle | Lügen, Verstecken −4 oder Tarnzauber |
-| Lowangen | Brückenzoll | Lügen +2 oder **Große Verwirrung** |
-| Lowangen | Ordensburg der Grauen Stäbe | tagsüber Taschendieb +6 beim Boten: Plan und geheimer Zugang |
-| Lowangen | Akademie: Fachgespräch | dreimal Magiekunde: 40 AP, Zaubertrank, billigeres Untersuchen |
-| Lowangen | Kartenhändler | Geographie +2: 5 statt 20 D |
-| Lowangen | Spieldose vor der Markthalle, 8–19 Uhr | Fingerfertigkeit +4, **Fingerfertigkeit steigern** hilft |
-| Lowangen | Händler mit leeren Körben | Magiekunde, dann **Illusionen zerstören** |
-| Lowangen | Gästeblatt in der ersten Herberge | Lesen, jeder für sich |
-| Tiefhusen | Taschendieb | Taschendieb +2: den Spieß umdrehen, **Phexens Glückspfennig (FF +1)** |
-| Tiefhusen | Säufer in der Taverne | Zechen, drei Runden |
-| Tiefhusen | Wache vor der Burg | Betören (Heldinnen und diverse Helden) |
-| Finsterkoppen | Zwerg Gorbosch | mit 100 D: Falschspielen +5 um eine **magische Streitaxt** |
-| Finsterkoppen | spottender Zwerg | Selbstbeherrschung +4 |
-
-**Im Lager** taucht ein Streuner auf: Mit 50 D in der Kasse kannst du mit ihm um einen **magischen Rapier** würfeln. Menschenkenntnis durchschaut ihn, dann
-Falschspielen +5.
-
-</details>
-
-<details>
-<summary><b>Spoiler: Neues in den Dungeons und Sümpfen</b></summary>
-
-| Ort | Was hilft |
-|---|---|
-| **Zwergenbinge:** Lore auf Ebene 4 | Fahrzeuge: bremsen |
-| Binge: Zwergengräber | Geschichte, mit Zwerg leichter: Gebet, **Hammerkette (KK +1)** |
-| Binge: Steinplatte auf Ebene 7 | **Körperkraft steigern**: zweiter Versuch |
-| Binge: Glutplatten | **Mut steigern** |
-| Binge: Kobold | **Illusionen zerstören**: Heiltrank |
-| Binge: Becken auf Ebene 6 | tauchen |
-| **Phex-Tempel:** vergiftete Fässer | **Abvenenum**: Proviant |
-| Phex-Tempel: Rätselplatte | **Klugheit steigern**: Anfangsbuchstabe und Länge |
-| Phex-Tempel: Schriftrolle | Alte Sprachen +3, danach zählt die Spende doppelt |
-| **Blutzinnen:** Alarm | Lärm löst Alarm aus: volle Wachen, scharfe Fallen. 24 Stunden Ruhe beenden ihn, Claudibus auf der Flucht mildert ihn |
-| Blutzinnen: toter Ork in der Latrine | **Skelettarius** lockt die Wachen weg |
-| Blutzinnen: Spinnennetze | **Aeolitus** oder Selbstbeherrschung +2 |
-| Blutzinnen: Spinnennest | **Brenne toter Stoff**, 10 AE |
-| Blutzinnen: Sarkophag | **Körperkraft steigern** |
-| Blutzinnen: Praiodan | Magiekunde oder Menschenkenntnis, dann **Illusionen zerstören**: Kampf gegen einen Vampir |
-| Rastlose Seelen (Sümpfe, Gashok, Blutzinnen) | **Geister rufen** |
-| Tote befragen (Binge, Blutzinnen, am Svellt) | **Nekropathia** |
-| **Sümpfe:** Hexenhaus | **Hexenblick**: Tee, Erholung und ein Hinweis auf den Kräutergarten |
-| Sümpfe: Hexe und Kristallkugel | keine Sumpfrantze töten, dann bleibt die Übergabe friedlich: 150 AP je Held |
-| Sümpfe: Stele am Knüppeldamm südlich des Echsendorfs | Alte Sprachen |
-| **Tempel des Namenlosen:** Illusionswände | Magiekunde, **Illusionen zerstören** |
-| Tempel: Ghule | **Mut steigern**: Keiner läuft weg |
-| Tempel: Ebene 3 | Götter/Kulte +3: Schutzzeichen für zwölf Stunden |
-| Tempel: Namensrätsel | Götter/Kulte +4, sobald alle Silben gelesen sind |
-| Tempel: Eisblock im Brunnen | **Schmelze** oder je Held eine Hacke und KK |
-| Statuette, Dämonenbuch, Kult-Dokument | **Destructibo**: je 75 AP |
-| Dokument des Bannstrahlordens | Lesen +4: verwischte Seite mit Rezept |
-
-</details>
-
-## 12. Entschärfte Sackgassen (Spoiler)
-
-Im Original konnte ein einziger Fehler das Spiel unlösbar machen. Der Sammelschalter **"Sackgassen entschärfen"** hebt das auf, jede Stelle
-lässt sich auch einzeln umstellen.
-
-<details>
-<summary><b>Spoiler: Welche Stellen</b></summary>
-
-| Stelle | Jetzt |
-|---|---|
-| Heerlager vor Lowangen | Warnung mit Liste, was die Orks nehmen würden; Umkehren möglich |
-| Ausgang des Phex-Tempels | Hinweis auf das große Opfer |
-| Falscher Salamanderstein | Magiekunde kann ihn erkennen |
-| Gavron | in Lowangen nach ihm fragen; er kommt jeden Abend wieder |
-| Dragan | verrät nach dem ersten Auftrag immer den Weg zum Schmuggler |
-| Falkert | öffnet nach einigen Tagen wieder |
-| Ailians Tür | später einbrechen |
-| Valpor | gibt Auskunft, solange du zahlst |
-| Geiseln in der Ordensburg | zwei Helden lassen eine Geisel da, ein einzelner hinterlegt Geld |
-| Angriff auf Hensger | beim ersten Mal nur eine Warnung |
-| Lynchmob in Gashok | Prügel und Hausverbote statt Hinrichtung |
-| Lederzeug in der Binge | Der Rest genügt, um herauszukommen |
-| Kobold in der Binge | verstreut niemanden mehr an Orte ohne Ausgang |
-| Echsendorf | verzeiht, wenn du trotzdem hilfst |
-
-Eigene Schalter haben: **Sofortiger Tod** in Fallen (jetzt schwerer Schaden, der Held überlebt), die **Amulettteile** im Tempel des Namenlosen
-(verfallen nicht mehr) und **Meister Eolan** nach einem Verrat (Kampf, Flucht oder Lösegeld statt Spielende).
+| **Gebirge und Bergtäler** | um Yrramis, Arsingen, Finsterkoppen und Nordhag; einiges nur im Winter |
+| **Wälder und Straßen** | um Lowangen, Gashok, Tiefhusen, Hillhaus und Aumond |
+| **Am Svellt** | Fähren und Ufer |
+| **Städte** | vor allem Lowangen und Gashok, dazu Tiefhusen und Finsterkoppen |
+| **Dungeons** | in allen großen Dungeons und in den Sümpfen |
+| **Lager** | gelegentlich Besuch |
 
 </details>
 
