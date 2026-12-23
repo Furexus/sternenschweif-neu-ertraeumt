@@ -52,6 +52,9 @@ const GOD_COUNT := 14
 ## Das Spiel hat begonnen: Der erste Tempelbesuch hat den Rückblick ins Tagebuch
 ## geschrieben; erst danach schreiben Tempel und Gegenstände Einträge (`TAGEBUCH.md` 2)
 @export var game_started := false
+## Stehen die vorgefertigten Helden schon bereit, in der Gruppe oder im Tempel (`GameState.fill_temple_pool`)? Nur einmal je
+## Spiel, damit gelöschte Helden nicht wiederkommen
+@export var start_heroes_placed := false
 ## Nur im laufenden Spiel, nicht im Spielstand (G18.4, statt statischer Variablen): Seit dem letzten Kerker noch nicht auf eine freie
 ## Gruppe umgeschaltet (`CityGuard.after_event`). Ein neues Spiel bzw. Laden leert es (`clear`).
 var jail_switch_pending := false
@@ -189,6 +192,7 @@ func clear() -> void:
 	roll_log.clear()
 	enemy_notes.clear()
 	game_started = false
+	start_heroes_placed = false
 	jail_switch_pending = false
 	received_items.clear()
 	defeated_monsters.clear()

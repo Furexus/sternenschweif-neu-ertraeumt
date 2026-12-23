@@ -31,6 +31,7 @@ func _ready() -> void:
 	_check_weapons()
 	_check_hesinde()
 	_check_pool()
+	await _check_start_heroes()
 	_dice.forced.clear()
 	GameState.new_game()
 	print("Fehler: %d" % _errors)
@@ -235,6 +236,43 @@ func _check_pool() -> void:
 	GameState.dismiss_hero(hero, 5)
 	GameState.delete_hero(hero)
 	_expect(GameState.hero_pool.is_empty() and not party.members.has(hero), "gelöscht")
+
+
+## F101: Mit einer eigenen Gruppe warten die sechs vorgefertigten Helden im Peraine-Tempel, einmal je Spiel
+func _check_start_heroes() -> void:
+	print("Vorgefertigte Helden im Tempel")
+	var service := TempleService.new(Database.building("temple", GameState.START_HEROES_TEMPLE) as TempleData)
+	GameState.fill_temple_pool()
+	_expect(GameState.hero_pool.is_empty(), "vorgefertigte Gruppe: niemand wartet doppelt")
+	GameState.new_game()
+	var own := GameState.load_hero(HEROES + "TJALF.tres")
+	own.character_name = "Eigener"
+	own.money_heller = 0
+	GameState.add_hero(own, 0)
+	# Spielstand von vor F101: das Feld fehlt, der Tempel holt es nach
+	var data: Dictionary = JSON.parse_string(JSON.stringify(SaveCodec.encode_object(GameState.world)))
+	data.erase("start_heroes_placed")
+	GameState.world.clear()
+	SaveCodec.decode_into(GameState.world, data)
+	await service.entered()
+	var waiting := GameState.pool_heroes(GameState.START_HEROES_TEMPLE)
+	var wanted := GameContent.active().start_hero_files().size()
+	_expect(waiting.size() == wanted and wanted == 6 and GameState.pool_heroes(2).is_empty(), "eigene Gruppe: %d Helden warten" % waiting.size())
+	await service.entered()
+	_expect(GameState.hero_pool.size() == wanted, "zweiter Besuch: nicht noch einmal")
+	while not GameState.pool_heroes(GameState.START_HEROES_TEMPLE).is_empty() and not GameState.active().is_full():
+		_expect(GameState.admit_hero(GameState.pool_heroes(GameState.START_HEROES_TEMPLE)[0], 0), "aufgenommen")
+	_expect(GameState.active().members.size() == 6 and GameState.hero_pool.size() == 1 and GameState.active().money_heller > 0
+		and GameState.active().money_heller <= 13100, "Gruppe voll, einer wartet noch, Kasse %d Heller" % GameState.active().money_heller)
+	_expect(GameState.active().members.all(func(hero: Hero) -> bool: return hero.portrait != null and hero.temple == 0), "mit Portrait")
+	GameState.delete_hero(GameState.hero_pool[0])
+	await service.entered()
+	_expect(GameState.hero_pool.is_empty(), "gelöscht bleibt gelöscht")
+	# ein geladener Durin ist schon dabei
+	GameState.new_game()
+	GameState.add_hero(GameState.load_hero(HEROES + "DURIN.tres"), 0)
+	GameState.fill_temple_pool()
+	_expect(GameState.hero_pool.size() == wanted - 1, "Durin schon in der Gruppe: die übrigen warten")
 
 
 func _pray(party: Party, god: int, rolls: Array[int]) -> String:

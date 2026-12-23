@@ -80,6 +80,7 @@ func may_enter() -> bool:
 
 
 func entered() -> void:
+	GameState.fill_temple_pool()
 	check_game_start()
 	# A97 (Z-05): Ereignisse beim Betreten (das Ereignis prüft selbst, ob es etwas zu sagen gibt)
 	if temple != null and TEMPLE_EVENTS.has(temple.index):

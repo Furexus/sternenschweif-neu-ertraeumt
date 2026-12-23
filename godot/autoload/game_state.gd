@@ -395,6 +395,38 @@ func fill_demo_group() -> void:
 			hero.money_heller = 0
 			add_hero(hero, 0)
 	active().money_heller = maxi(purse, 0)
+	world.start_heroes_placed = true
+
+
+## Tempel, in dem die vorgefertigten Helden zu Spielbeginn warten (Peraine-Tempel in Kvirasim)
+const START_HEROES_TEMPLE := 1
+
+
+## Die vorgefertigten Helden warten wie im Original im Peraine-Tempel von Kvirasim, wenn das Spiel mit einer eigenen Gruppe
+## beginnt (F101). Einmal je Spiel, beim ersten Tempelbesuch (`TempleService.entered`), damit auch ältere Spielstände sie
+## bekommen; wer dem Namen nach schon dabei ist, kommt nicht doppelt. Jeder bringt seinen Anteil an der Startkasse mit.
+func fill_temple_pool() -> void:
+	if world.start_heroes_placed:
+		return
+	world.start_heroes_placed = true
+	var known := {}
+	for hero in hero_pool:
+		known[hero.character_name.to_lower()] = true
+	for group in groups:
+		for hero in group.members:
+			known[hero.character_name.to_lower()] = true
+	var content := GameContent.active()
+	var files := content.start_hero_files()
+	for file in files:
+		var hero := load_hero(content.start_heroes_dir.path_join(file + ".tres"))
+		if hero == null or known.has(hero.character_name.to_lower()):
+			continue
+		@warning_ignore("integer_division")
+		hero.money_heller /= files.size()   # jede Datei trägt die ganze Kasse
+		hero.group = 0
+		hero.group_position = 0
+		hero.temple = START_HEROES_TEMPLE
+		hero_pool.append(hero)
 
 
 ## Was ein Held an Geld hat: in einer Gruppe deren Kasse, ein NPC und wer allein ist, sein eigenes
