@@ -516,6 +516,7 @@ func _check_pages(screen: CharacterScreen) -> bool:
 	var skills_ok := page.visible and combat_rows == 9 and rows == 43 and page.page_count() == 2 and plus \
 		and tip.contains("Schwerter") and not (screen.get_node("%BodyViewContainer") as Control).visible
 	print("Talentseite-Check: %s" % ("ok" if skills_ok else "FEHLER"))
+	skills_ok = await _check_hidden_slots(screen, page) and skills_ok
 	# „Übrig“: ein gelungener Punkt in Schwertern wird offen (rot), das Plus neben PA legt ihn auf die Parade (grün)
 	page.show_page(0)
 	await _frames(2)
@@ -646,6 +647,32 @@ func _check_pages(screen: CharacterScreen) -> bool:
 func _shot(path: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path(path))
+
+
+## F99: Klicks auf die Reiter der Talentseite nehmen nichts vom verborgenen Körper darunter auf (linke und rechte Taste)
+func _check_hidden_slots(screen: CharacterScreen, page: SkillListPage) -> bool:
+	var hero := screen._hero
+	page.show_page(0)
+	await _frames(2)
+	var points: Array[Vector2] = []
+	for slot: String in screen._body_icons:
+		var area := screen._panel_for("body", slot).get_global_rect()
+		for target in page.targets():
+			var shared := area.intersection((target.control as Control).get_global_rect())
+			if target.key.begins_with("page:") and shared.has_area():
+				if hero.item_at(slot) == null:
+					hero.set_slot(slot, Database.item(22), 1)
+				points.append(shared.get_center())
+				print("  | Reiter %s liegt über %s" % [target.key, slot])
+	var ok := not points.is_empty()
+	for point in points:
+		for button: MouseButton in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+			await _click(point, button)
+			ok = ok and screen._carry_item == null and screen._slot_at_point(point).is_empty()
+			screen.close_context_menu()
+			await _frames(2)
+	print("Verborgene-Plätze-Check: %s" % ("ok" if ok and page._page == 1 else "FEHLER"))
+	return ok and page._page == 1
 
 
 func _click(point: Vector2, button: MouseButton) -> void:

@@ -18,8 +18,8 @@ const DRIFT_FADE := 12.0
 ## Abstand des Gleitens in Dungeons (Sekunden, zufällig dazwischen)
 const DRIFT_SECONDS := Vector2(150.0, 300.0)
 const SILENT_DB := -60.0
-## Musik leiser, solange die Tavernengeräusche (mit Musikern) laufen (PT44; Art mit `music_db`)
-const TAVERN_MUSIC_DB := -18.0
+## Musik leiser, solange die Tavernengeräusche (mit Musikern) laufen (PT44; Art mit `music_db`). Testspieler 23.12.2026: −18 dB war zu leise
+const TAVERN_MUSIC_DB := -8.0
 ## Wie oft die Quelle befragt wird (Sekunden)
 const CHECK_SECONDS := 1.0
 ## Tag für die Umgebungsgeräusche: 7 ≤ Stunde < 19 (wie der Himmel, `SkyState`)

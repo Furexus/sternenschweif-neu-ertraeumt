@@ -1270,12 +1270,18 @@ func _panel_for(kind: String, slot: String) -> Control:
 	return _icon_for(kind, slot).get_parent()
 
 
+## Liegt der Punkt auf dem Feld, und ist es auch zu sehen? Auf den Seiten Talente und Zauber ist die Körperansicht
+## verborgen; ohne diese Prüfung nahm ein Klick auf einen Reiter die Schuhe darunter auf (F99)
+func _shown_at(control: Control, point: Vector2) -> bool:
+	return control.is_visible_in_tree() and control.get_global_rect().has_point(point)
+
+
 ## Slot (Art + Name) unter dem gegebenen Bildschirmpunkt, oder ein leeres
 ## Dictionary, wenn keiner getroffen ist.
 func _slot_at_point(point: Vector2) -> Dictionary:
 	for kind in ["backpack", "body"]:
 		for slot_name in _slot_icons(kind):
-			if _panel_for(kind, slot_name).get_global_rect().has_point(point):
+			if _shown_at(_panel_for(kind, slot_name), point):
 				return {"kind": kind, "slot": slot_name}
 	return {}
 
@@ -1605,12 +1611,12 @@ func _notice(text: String) -> void:
 ## dem Hungerbalken wie auf dem Mund (PT60). Liefert, ob `point` eine dieser Flaechen traf. Danach liegt der Gegenstand
 ## wieder an seinem Platz.
 func _drop_on_zone(point: Vector2) -> bool:
-	var eye := _eye_zone.get_global_rect().has_point(point)
-	var mouth := _mouth_zone.get_global_rect().has_point(point)
+	var eye := _shown_at(_eye_zone, point)
+	var mouth := _shown_at(_mouth_zone, point)
 	var food := _carry_item as Food
 	if food != null and not in_fight:
 		var bar: Control = %ThirstBar if food.satiates == Food.Satiation.THIRST else %HungerBar
-		mouth = mouth or bar.get_global_rect().has_point(point)
+		mouth = mouth or _shown_at(bar, point)
 	if not eye and not mouth:
 		return false
 	var item := _carry_item
