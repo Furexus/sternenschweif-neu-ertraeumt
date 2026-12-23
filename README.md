@@ -103,7 +103,7 @@ Noch nicht dabei:
 
 ## Für Modder und Bastler
 
-Mit dem ganzen Repository und der Engine [Godot 4.4](https://godotengine.org/download/archive/4.4-rc1/) (entwickelt mit 4.4 rc1) lässt sich fast alles bearbeiten:
+Mit dem ganzen Repository und der Engine [Godot 4.4](https://godotengine.org/download/archive/4.4-rc1/) (entwickelt mit 4.4 rc1; modernere Godot-Versionen funktionieren wahrscheinlich auch) lässt sich fast alles bearbeiten:
 
 - **Kämpfe, Gegner, Gegenstände, Gebäude** als Godot-Ressourcen und Szenen, die Karten als TileMaps mit Auslösern.
 - **Ereigniseditor:** ein grafischer Editor, der lokal im Browser läuft (ohne Internet), für alle Ereignisse und
