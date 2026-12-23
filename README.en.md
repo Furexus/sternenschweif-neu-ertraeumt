@@ -2,7 +2,7 @@
 
 <img src="godot/assets/eigen/title/dsa2_title.png" alt="Title picture: Sternenschweif – Neu erträumt" width="640">
 
-# Star Trail – Dreamt Anew
+# Star Trail – Reimagined
 
 ***Sternenschweif – Neu erträumt:* a Godot port of *Realms of Arkania: Star Trail* (Attic, 1994)**
 
