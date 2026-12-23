@@ -42,7 +42,7 @@ zahlreiche Fehler des Originals behoben – und auf Wunsch Schalter für Schalte
 Alles aufzuzählen sprengt jeden Rahmen – hier das Wichtigste. *(optional)* heißt: lässt sich in den Optionen abschalten.
 
 **Du kennst das Original schon?** Im [Einstieg für DSA-Veteranen](VETERANEN.md) steht genauer, was neu ist und wie du es auslöst:
-Wetter, Kampf, Magie, Talente, neue Gegner und Ereignisse (Spoiler sind eingeklappt).
+Wetter, Kampf, Magie, Talente, Reise und mehr (Spoiler sind eingeklappt).
 
 ### Oberfläche und Helden
 
