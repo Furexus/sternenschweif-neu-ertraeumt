@@ -5,7 +5,7 @@ Installation: [ANLEITUNG.md](ANLEITUNG.md) · Überblick: [README.md](README.md)
 
 **Spoiler:** Orte und Lösungen der neuen Ereignisse stecken in aufklappbaren Abschnitten. Alles andere ist spoilerfrei.
 
-**Abkürzungen:** „Klettern +3“ heißt: Probe um 3 erschwert, „−3“ erleichtert. D = Dukaten, SP = Schadenspunkte, BP = Bewegungspunkte.
+**Abkürzungen:** "Klettern +3" heißt: Probe um 3 erschwert, "−3" erleichtert. D = Dukaten, SP = Schadenspunkte, BP = Bewegungspunkte.
 
 ## Inhalt
 
@@ -24,18 +24,18 @@ Installation: [ANLEITUNG.md](ANLEITUNG.md) · Überblick: [README.md](README.md)
 
 ## 1. Vor dem Start: DSA2 oder Modern?
 
-Fast jede Änderung an den Regeln hat einen Schalter: links „DSA2“ (wie 1994), rechts „Modern“. Du findest sie beim Start
+Fast jede Änderung an den Regeln hat einen Schalter: links "DSA2" (wie 1994), rechts "Modern". Du findest sie beim Start
 eines neuen Spiels und jederzeit unter **Optionen → Regeln**. Das Suchfeld oben findet jeden Schalter nach Stichwort.
 
 | Voreinstellung | Bedeutung |
 |---|---|
 | **DSA2** | alles wie im Original |
 | **Empfohlen** | Vorgabe: Fehler behoben, neue Inhalte an, die Spielbalance von DSA2 bleibt |
-| **Regelwerk** | alles auf „Modern“ |
+| **Regelwerk** | alles auf "Modern" |
 
-**Bei „Empfohlen“ noch aus.** Wer das will, stellt es selbst auf „Modern“:
+**Bei "Empfohlen" noch aus.** Wer das will, stellt es selbst auf "Modern":
 
-| Schalter | Wirkung auf „Modern“ |
+| Schalter | Wirkung auf "Modern" |
 |---|---|
 | Kampfverhalten der Gegner | Gegner heilen und stärken ihre Verbündeten und wählen Ziele klüger |
 | Attacke-Bonus der Helden | der Zuschlag von +4 auf jede Nahkampf-Attacke entfällt |
@@ -50,7 +50,7 @@ eines neuen Spiels und jederzeit unter **Optionen → Regeln**. Das Suchfeld obe
 | Geld beim Import aus der *Schicksalsklinge* | die ganze Kasse statt höchstens 10 D je Held |
 | Würfe außerhalb des Kampfs | Würfelprotokoll im Tagebuch, siehe [Bedienung](#2-bedienung) |
 
-**Schwierigkeit** (Optionen → Schwierigkeit, jederzeit änderbar; „Mittel“ ist das Original):
+**Schwierigkeit** (Optionen → Schwierigkeit, jederzeit änderbar; "Mittel" ist das Original):
 
 | | Leichter | Schwerer |
 |---|---|---|
@@ -64,7 +64,7 @@ eines neuen Spiels und jederzeit unter **Optionen → Regeln**. Das Suchfeld obe
 | Schaden von Fallen | halb | 1,5-fach |
 | Kaufpreise in Läden | −10 % | +10 % |
 
-**Heldengruppe:** neu erschaffen, vorgefertigt oder aus einem Spielstand der *Schicksalsklinge* („DSA 1 Import“). Wer mit einer
+**Heldengruppe:** neu erschaffen, vorgefertigt oder aus einem Spielstand der *Schicksalsklinge* ("DSA 1 Import"). Wer mit einer
 neuen Gruppe beginnt, findet die sechs vorgefertigten Helden im Peraine-Tempel von Kvirasim. Bei der Erschaffung lassen sich
 die Würfe frei tauschen, alle Portraits wählen und eigene importieren.
 
@@ -82,12 +82,12 @@ die Würfe frei tauschen, alle Portraits wählen und eigene importieren.
 | **Würfelprotokoll** | Würfelknopf im Tagebuch: jeder Wurf außerhalb des Kampfs mit Zweck und Ergebnis. Nur mit Schalter; verrät auch, was das Spiel sonst verschweigt |
 | **Gegnerkunde** | Totenkopfknopf im Tagebuch, siehe [Magie](#5-magie) |
 | Würfel sehen | Optionen → Proben, auf Wunsch auch verdeckte Proben |
-| Handel als Liste | Optionen → Spiel → „Händler, Schmied, Lagerhaus“ |
+| Handel als Liste | Optionen → Spiel → "Händler, Schmied, Lagerhaus" |
 | Steigerungen aufheben | Beim Stufenaufstieg musst du nicht sofort verteilen; im Inventar geht es später weiter |
 
 **Darstellung** (Optionen → Bild), alles einzeln umschaltbar: Himmel und Licht, Licht in Dungeons, animiertes Feuer, Zauber im
 Kampf, große 3D-Texturen, große Portraits, Farben der DSA-Palette.
-**Ton:** Unter „Erweitert“ lässt sich jeder Klang einzeln regeln; „Nur DSA2-Sounds“ schaltet alles Neue ab. Schrittgeräusche sind anfangs aus.
+**Ton:** Unter "Erweitert" lässt sich jeder Klang einzeln regeln; "Nur DSA2-Sounds" schaltet alles Neue ab. Schrittgeräusche sind anfangs aus.
 
 ## 3. Wetter
 
@@ -126,13 +126,11 @@ Dumpfschädel.
 
 | Neu | Auslöser und Wirkung | Abschalten |
 |---|---|---|
-| **Lager im Unwetter** | Beim Aufwachen in der Wildnis bei Stufe 3 oder 4 erholt sich jeder um 1 schlechter | „Zusätzliche Talent- und Zauberproben“ |
+| **Lager im Unwetter** | Beim Aufwachen in der Wildnis bei Stufe 3 oder 4 erholt sich jeder um 1 schlechter | "Zusätzliche Talent- und Zauberproben" |
 | **Sturmgebrüll** | 3 AE, außerhalb des Kampfs: Die Gruppe spürt einen Tag lang kein Wetter, also auch keine Krankheiten und kein verlorenes Tempo. Der Regen für die Schläuche fehlt dann auch. | ebenso |
-| **Sturm auf dem Svellt** | Bootsfahrt bei Stufe 4, 30 % je Fahrt; Sturmgebrüll beruhigt ihn | ebenso |
-| **Vereiste Wege** | Im Winter in den Bergen zwischen Rorkvell und Hilvalla, sobald die Lawine geräumt ist: Akrobatik +2, sonst 1W6 LE. Der Zauber Über Eis erspart die Probe. | „Vereiste Stellen“ |
-| **Himmel, Licht, Niederschlag** | 3D-Ansicht unter freiem Himmel: Sonnenstand, Mond, Wolken, Regen, Schnee, Gewitter | Optionen → Bild → „Himmel und Licht“ |
-| **Wetter im Kampf** | im Freien, siehe unten | „Wettereffekte im Kampf“ |
-| **Klänge** | Regen, Schneewind, Donner, Vögel bei klarem Wetter, Grillen und Wölfe bei Nacht | Optionen → Ton → „Umgebung“ |
+| **Himmel, Licht, Niederschlag** | 3D-Ansicht unter freiem Himmel: Sonnenstand, Mond, Wolken, Regen, Schnee, Gewitter | Optionen → Bild → "Himmel und Licht" |
+| **Wetter im Kampf** | im Freien, siehe unten | "Wettereffekte im Kampf" |
+| **Klänge** | Regen, Schneewind, Donner, Vögel bei klarem Wetter, Grillen und Wölfe bei Nacht | Optionen → Ton → "Umgebung" |
 
 **Im Kampf** gilt das Wetter des Tages: Wolkenschatten ab Stufe 1, Regen ab 3, starker Regen ab 4. Im Winter liegt draußen
 Schnee, und es schneit ab Stufe 3 immer, sonst gelegentlich. Regen und Schneefall sind reine Optik, Werte ändern sie nicht. **Eis aber ist
@@ -145,7 +143,7 @@ gefährlich**, siehe [Kampf](#gelände).
 | Was | Wie auslösen | Wirkung |
 |---|---|---|
 | **Sichern** | Kampfmenü, mindestens 1 BP nötig | wirkt jetzt wirklich: PA +3 bis zur nächsten Runde |
-| **Geworfene Waffe holen** | Gegenstände → „Gegenstand aufheben“; auf dem Feld oder direkt daneben stehen | 3 BP |
+| **Geworfene Waffe holen** | Gegenstände → "Gegenstand aufheben"; auf dem Feld oder direkt daneben stehen | 3 BP |
 | **Tote durchsuchen** | ebenso, auf einen gefallenen Gegner | 5 BP. Seine Beute gibt es sofort, Geld erst nach dem Sieg |
 | **Tür öffnen** | beim Bewegen eine geschlossene Tür anklicken | 2 BP, dahinter liegt oft ein Fluchtweg |
 | **Kriegskunst** | von selbst, wenn du den Kampf kommen siehst: Patrouillen, eigene Hinterhalte, Lager mit Wache | Gegner AT −1 in Runde 1, Helden neu aufstellen (je höher der Wert, desto weiter). Ab 7 übrigen Punkten handelst du zuerst. |
@@ -164,13 +162,12 @@ Neue Dekorationen geben Deckung und stehen im Weg, versperren aber nie den Durch
 | **Pulverfass** (rote Bänder) | 2W20 SP für alle im Umkreis von 3 Feldern, ohne Rüstungsschutz, mit Kettenreaktion. Feuerbann halbiert. |
 | **Gewöhnliches Fass** | brennt drei Runden |
 
-**Fass anzünden:** „Brenne toter Stoff“ (10 AE, trifft immer) oder Ignifaxius (geht zu 40 % daneben). Gegnerische Magier und Bogenschützen können
+**Fass anzünden:** "Brenne toter Stoff" (10 AE, trifft immer) oder Ignifaxius (geht zu 40 % daneben). Gegnerische Magier und Bogenschützen können
 das auch.
-Wasser lässt sich einzeln abschalten („Wasser auf Kampffeldern“), alles zusammen mit „Neue Dekorationen“.
+Wasser lässt sich einzeln abschalten ("Wasser auf Kampffeldern"), alles zusammen mit "Neue Dekorationen".
 
 ### Fürs Umlernen
 
-- Ein Zug endet von selbst, sobald ein Held keine BP mehr hat.
 - Arax lähmt nicht nur, sondern macht je vergiftetem Treffer 1W6 Schaden.
 - Amulette und Ringe wirken nur angelegt, nicht mehr aus dem Rucksack.
 - Wer ein beschworenes oder bezaubertes Wesen angreift, bringt es gegen alle auf.
@@ -186,7 +183,7 @@ Wasser lässt sich einzeln abschalten („Wasser auf Kampffeldern“), alles zus
 | **Heptagon** | Misslingt er mit einer 6, erscheint ein **feindlicher Erzdämon**, den nur magische Waffen verletzen. |
 | **Hexenfluch Hagelschlag** | ersetzt das wirkungslose Mutabili: 3 × 3 Felder, 1W6+4, auch gegen eigene Helden |
 | **Transversalis** | 10 AE: Der Zaubernde springt auf ein freies Feld oder ganz aus dem Kampf |
-| **Geister bannen** | vertreibt den neuen Nachtalp |
+| **Geister bannen** | vertreibt einen neuen Gegner |
 | **Große Verwirrung** | AT und PA −4 statt −2 |
 | **Skelettarius** | 7 statt 15 AE |
 | **Armatrutz** | Ein neuer ersetzt den alten, nichts stapelt sich |
@@ -199,17 +196,17 @@ Wasser lässt sich einzeln abschalten („Wasser auf Kampffeldern“), alles zus
 |---|---|
 | **Exposami** | 4 AE für einen Tag. Hinterhalte fliegen auf, jeder Kampf beginnt mit einer Runde nur für Fernkampf und Zauber, die Anzeige zählt kommende Gegnerwellen, in Dungeons spürst du Gefangene. |
 | **Eigenschaften seid gelesen** | im Kampf auf eine neue Gegnerart: 5 AP und ein Eintrag in der **Gegnerkunde** |
-| **Claudibus** | im Dungeonlager unter „Magie anwenden“: ruhige Nacht ohne Wache |
+| **Claudibus** | im Dungeonlager unter "Magie anwenden": ruhige Nacht ohne Wache |
 | **Motoricus** | Hebel aus der Ferne umlegen (4 AE), bekannte Bolzenfallen entschärfen (8 AE) |
 | **Spurlos trittlos fährtenlos** | drei Tage lang keine Kämpfe mit Verfolgern |
 | **Odem Arcanum** | 10 AP je erstmals erkanntem magischem Gegenstand |
 | **Chamaeleoni** | 10 Minuten Schleichen und Verstecken +5 |
 | **Dunkelheit** | in den Blutzinnen und in Finsterkoppen: Schleichen +3 für alle, 5 Minuten |
 | **Harmlos, Adler, Visibili** | Kontrollen und Wachen in den Städten umgehen |
-| **Sturmgebrüll** | siehe [Wetter](#neu-im-port) |
+| **Sturmgebrüll** | wirkt jetzt in Ereignissen |
 
 In vielen Ereignissen erscheint ein passender Zauber als eigene Antwort, sobald ein Held ihn beherrscht.
-**Es lohnt sich also, auch „nutzlose“ Zauber zu steigern.** Die Stellen stehen in [Abschnitt 11](#11-neue-ereignisse-spoiler).
+**Es lohnt sich also, auch "nutzlose" Zauber zu steigern.** Die Stellen stehen in [Abschnitt 11](#11-neue-ereignisse-spoiler).
 
 ### Druide und Hexe
 
@@ -229,7 +226,7 @@ Fast jedes Talent hat jetzt Aufgaben. Meist kommt die Probe im Ereignis von selb
 | **Schätzen** | Edelsteine und Schmuck | Der Laden zahlt 20 % mehr für dieses Stück |
 | **Betören** | Taverne: eine Runde erschnorren, einmal am Tag | Freibier und CH +1; misslungen CH −1 |
 | **Tanzen** | Taverne | zählt wirklich Tanzen, nicht Musizieren |
-| **Reiten** | Steppenrinder auf der Reise | ein Proviantpaket je Held ohne Kampf; Abwurf 1W6 LE |
+| **Reiten** | Ereignisse |  |
 | **Kriegskunst** | siehe [Kampf](#neue-befehle-und-möglichkeiten) | |
 | **Fährtensuchen, Verstecken** | wenn dich Verfolger jagen | Hinterhalt legen oder ungesehen bleiben |
 | **Klettern, Schwimmen** | Kletterstellen und Furten | ohne Seil klettern, schwimmen statt GE-Probe |
@@ -246,7 +243,7 @@ Fast jedes Talent hat jetzt Aufgaben. Meist kommt die Probe im Ereignis von selb
 | **Feueramulett** | halbiert Ignifaxius |
 | **Rotes Amulett** | Feuerbann |
 | **Zwergengoldschlüssel** | öffnet jede verschlossene Tür |
-| **Fundstücke** | „Ansehen“ gibt einen Hinweis auf den Zweck. Nach dem Analüs steht die Wirkung im Klartext da. |
+| **Fundstücke** | "Ansehen" gibt einen Hinweis auf den Zweck. Nach dem Analüs steht die Wirkung im Klartext da. |
 
 Wichtige Gegenstände gehen bei vollem Gepäck nicht verloren: Sie bleiben liegen, und beim Wiederkommen fragt das Spiel danach.
 
@@ -256,21 +253,21 @@ Wichtige Gegenstände gehen bei vollem Gepäck nicht verloren: Sie bleiben liege
 - **Beladen:** im Inventar über das Fach neben dem Rucksack oder mit Klick auf den Esel in der grauen Leiste. 32 Plätze, 4.000 Unzen.
 - **Beachten:** Proben, Ereignisse, Essen und Trinken sehen nur ins Gepäck der Helden. Seil, Nahrung und Wasser also selbst tragen.
 - **Im Kampf:** Er steht auf dem Feld, weicht aus und wehrt sich nicht. Stirbt er, rettest du die Last nur mit einem Sieg.
-- **Und sonst:** Frag die Leute nach dem Stichwort „Esel“.
+- **Und sonst:** Frag die Leute nach dem Stichwort "Esel".
 
 ## 8. Stadt, Taverne, Tempel
 
 | Was | Auslöser |
 |---|---|
-| **Rauferei** | in Tavernen ab zwei Gästen: mit dem Faustsymbol „Streit suchen“ (60 %), nach entdecktem Falschspiel (45 %), nach verpatztem Auftritt (15 %), selten einfach so |
+| **Rauferei** | in Tavernen ab zwei Gästen: mit dem Faustsymbol "Streit suchen" (60 %), nach entdecktem Falschspiel (45 %), nach verpatztem Auftritt (15 %), selten einfach so |
 | **Überfall im Stadtlager** | im Freien in der Stadt schlafen: etwa jeder dritte Vorfall ist ein Kampf statt eines Diebs |
-| **Gunst der Götter** | den Geweihten im Tempel nach der „Gunst“ seines Gottes fragen |
+| **Gunst der Götter** | den Geweihten im Tempel nach der "Gunst" seines Gottes fragen |
 | **Hesindes Wunder** | Opfer in ihrem Tempel: bis 20 AP je Held (einmal je Woche) oder einmalig mehr AE |
 | **Geweihte Waffen** | Wunder von Rondra oder Ingerimm: dauerhaft bessere TP, AT und PA, unzerbrechlich |
-| **Bleibende Schäden** durch Keuche und Frost | Heiler → „Krankheit heilen“ beim gesunden Helden, 100 D |
+| **Bleibende Schäden** durch Keuche und Frost | Heiler → "Krankheit heilen" beim gesunden Helden, 100 D |
 
 **So läuft die Rauferei:** nur Fäuste, keine Kampfzauber, keine Toten. Haben die meisten Gegner genug, bekommst du 1 D je Gegner, 1W6 D und AP.
-„Sich ergeben“ kostet je nach Taverne 1W20 bis 3W20 D, in höheren Stufen mehr. Danach hat die Gruppe dort einen Tag Hausverbot.
+"Sich ergeben" kostet je nach Taverne 1W20 bis 3W20 D, in höheren Stufen mehr. Danach hat die Gruppe dort einen Tag Hausverbot.
 
 ## 9. Reise und Lager
 
@@ -278,12 +275,12 @@ Wichtige Gegenstände gehen bei vollem Gepäck nicht verloren: Sie bleiben liege
 - **Zufallsbegegnungen:** Ein Viertel bringt neue Gegner. Auch in den Sümpfen gibt es jetzt welche.
 - **Lagerwachen** wecken bei einem Überfall alle, solange die Wache selbst nicht eingeschlafen ist.
 - **Verfolger des Salamandersteins** geben nicht mehr nach fünf Kämpfen auf. Jeder weitere Kampf bringt nur ein Viertel der AP.
-- **Nachtalp:** sucht selten ein Wildnislager heim. Halte eine magische Waffe oder „Geister bannen“ bereit.
+- **Nachtalp:** sucht selten ein Wildnislager heim. Halte eine magische Waffe oder "Geister bannen" bereit.
 - **Besuchte Orte** tragen auf der Weltkarte ihren Namen.
 
 ## 10. Neue Gegner
 
-Schalter: „Neue Gegner“; für die Bären „Kämpfe gegen Bären“ (beide unter „Ereignisse, Achtung Spoiler“).
+Schalter: "Neue Gegner"; für die Bären "Kämpfe gegen Bären" (beide unter "Ereignisse, Achtung Spoiler").
 
 <details>
 <summary><b>Spoiler: Wo sie leben und was sie können</b></summary>
@@ -299,7 +296,7 @@ Schalter: „Neue Gegner“; für die Bären „Kämpfe gegen Bären“ (beide u
 | **Warzennashorn** | Steppe zwischen Hillhaus und Rorkvell | mit Anlauf 2W6 mehr Schaden |
 | **Bärin** | zwischen Hillhaus und Aumond | flieht schwer verletzt, außer du hast ihr Junges getötet. Abrichten +6 beruhigt sie |
 | **Borkenbär** | Wald zwischen Arsingen und Sibra | flieht schwer verletzt |
-| **Nachtalp** | Wildnislager bei Nacht, danach zwei Wochen Ruhe | nur magische Waffen oder „Geister bannen“. Hat er genug LE gesaugt, verschwindet er |
+| **Nachtalp** | Wildnislager bei Nacht, danach zwei Wochen Ruhe | nur magische Waffen oder "Geister bannen". Hat er genug LE gesaugt, verschwindet er |
 | **Morfus** | Sümpfe des Vergessens | verschießen Hornsplitter |
 | **Achaz-Krieger** | Schrein in den Sümpfen, sobald das Untier tot ist | Kampf nur, wenn du die Schale nimmst oder die Echsen beleidigt hast. Wer den Echsen im Sumpfdorf hilft, bekommt zwei als Verbündete gegen das Untier |
 | **Ratten** | Rattenlöcher der Zwergenbinge | mit einer Fackel aufscheuchen |
@@ -312,7 +309,7 @@ Schalter: „Neue Gegner“; für die Bären „Kämpfe gegen Bären“ (beide u
 
 ## 11. Neue Ereignisse (Spoiler)
 
-Schalter für fast alles hier: **„Zusätzliche Talent- und Zauberproben (mehr Content)“** (Magie → Mehr Inhalt). „A–B“ heißt: auf dem Weg zwischen A und B.
+Schalter für fast alles hier: **"Zusätzliche Talent- und Zauberproben (mehr Content)"** (Magie → Mehr Inhalt). "A–B" heißt: auf dem Weg zwischen A und B.
 
 <details>
 <summary><b>Spoiler: Neue Ereignisse auf der Reise</b></summary>
@@ -330,7 +327,7 @@ Schalter für fast alles hier: **„Zusätzliche Talent- und Zauberproben (mehr 
 | Postkutsche | um Tiefhusen: Richtung Sibra, Rorkvell und Svellmia | Fahrzeuge +2 oder Wunden heilen | doppeltes Tempo bis zur nächsten Kreuzung |
 | Karren im Schlagloch | Hiltorp–Neulowangen, ab drei Tage nach dem ersten Schlagloch | Fahrzeuge +1 oder KK +4 | Vorräte zum halben Preis |
 | Hundeschlitten | Berge um Arsingen, nur im Winter | 5 D, Fahrzeuge +3 | zwei Tage doppeltes Tempo |
-| Wirtshaus „Zum letzten Weg“ | Arsingen–Svellmia, Hillhaus–Aumond, Hiltorp–Reichsend | **Illusionen zerstören** | 2W6 D, Heiltrank, 25 AP |
+| Wirtshaus "Zum letzten Weg" | Arsingen–Svellmia, Hillhaus–Aumond, Hiltorp–Reichsend | **Illusionen zerstören** | 2W6 D, Heiltrank, 25 AP |
 | Troll an der Brücke | Finsterkoppen–Hiltorp, bei Rorkvell, bei Yrramis | **Illusionen zerstören** oder Magiekunde +4 | 20 bzw. 10 AP |
 | Fünf Ringe | bei Gashok, Finsterkoppen–Nordhag, Arsingen–Sibra | **Odem Arcanum** | **Schulring (KL +1)** für 15 D |
 | Der redende Ring | Hillhaus–Aumond, Lowangen–Neulowangen, bei der Hütte am Waldsee | **Destructibo** oder Fingerfertigkeit +8 | 10 D, bis 40 AP |
@@ -429,7 +426,7 @@ Falschspielen +5.
 
 ## 12. Entschärfte Sackgassen (Spoiler)
 
-Im Original konnte ein einziger Fehler das Spiel unlösbar machen. Der Sammelschalter **„Sackgassen entschärfen“** hebt das auf, jede Stelle
+Im Original konnte ein einziger Fehler das Spiel unlösbar machen. Der Sammelschalter **"Sackgassen entschärfen"** hebt das auf, jede Stelle
 lässt sich auch einzeln umstellen.
 
 <details>
