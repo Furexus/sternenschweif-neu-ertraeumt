@@ -3,7 +3,7 @@
 Du kennst *Sternenschweif* von 1994 in- und auswendig? Dann steht hier nur, was **neu** ist und **wie du es auslöst**.
 Installation: [ANLEITUNG.md](ANLEITUNG.md) · Überblick: [README.md](README.md)
 
-**Spoiler:** Orte und Lösungen der neuen Ereignisse stecken in aufklappbaren Abschnitten. Alles andere ist spoilerfrei.
+**Spoiler:** Die neuen Gegner und die Gegenden mit neuen Ereignissen stecken in aufklappbaren Abschnitten. Alles andere ist spoilerfrei.
 
 **Abkürzungen:** "Klettern +3" heißt: Probe um 3 erschwert, "−3" erleichtert. D = Dukaten, SP = Schadenspunkte, BP = Bewegungspunkte.
 
@@ -18,9 +18,8 @@ Installation: [ANLEITUNG.md](ANLEITUNG.md) · Überblick: [README.md](README.md)
 7. [Gegenstände und Packesel](#7-gegenstände-und-packesel)
 8. [Stadt, Taverne, Tempel](#8-stadt-taverne-tempel)
 9. [Reise und Lager](#9-reise-und-lager)
-10. [Neue Gegner](#10-neue-gegner)
-11. [Neue Ereignisse (Spoiler)](#11-neue-ereignisse-spoiler)
-12. [Entschärfte Sackgassen (Spoiler)](#12-entschärfte-sackgassen-spoiler)
+10. [Übersicht: Talent- und Zauberproben](#10-übersicht-talent--und-zauberproben)
+11. [Neue Gegner und Ereignisse](#11-neue-gegner-und-ereignisse)
 
 ## 1. Vor dem Start: DSA2 oder Modern?
 
@@ -37,7 +36,6 @@ eines neuen Spiels und jederzeit unter **Optionen → Regeln**. Das Suchfeld obe
 
 | Schalter | Wirkung auf "Modern" |
 |---|---|
-| Kampfverhalten der Gegner | Gegner heilen und stärken ihre Verbündeten und wählen Ziele klüger |
 | Attacke-Bonus der Helden | der Zuschlag von +4 auf jede Nahkampf-Attacke entfällt |
 | Grundwert der Attacke | (MU + GE + KK) / 5 statt der Paradeformel |
 | Eine Eins, zwei Einsen | gelingen immer |
@@ -206,7 +204,7 @@ Wasser lässt sich einzeln abschalten ("Wasser auf Kampffeldern"), alles zusamme
 | **Sturmgebrüll** | wirkt jetzt in Ereignissen |
 
 In vielen Ereignissen erscheint ein passender Zauber als eigene Antwort, sobald ein Held ihn beherrscht.
-**Es lohnt sich also, auch "nutzlose" Zauber zu steigern.** Die Stellen stehen in [Abschnitt 11](#11-neue-ereignisse-spoiler).
+**Es lohnt sich also, auch "nutzlose" Zauber zu steigern.** Wie oft sie vorkommen, zeigt die [Übersicht](#10-übersicht-talent--und-zauberproben).
 
 ### Druide und Hexe
 
@@ -226,7 +224,7 @@ Fast jedes Talent hat jetzt Aufgaben. Meist kommt die Probe im Ereignis von selb
 | **Schätzen** | Edelsteine und Schmuck | Der Laden zahlt 20 % mehr für dieses Stück |
 | **Betören** | Taverne: eine Runde erschnorren, einmal am Tag | Freibier und CH +1; misslungen CH −1 |
 | **Tanzen** | Taverne | zählt wirklich Tanzen, nicht Musizieren |
-| **Reiten** | Ereignisse |  |
+| **Reiten** | Ereignisse | wird jetzt überhaupt geprüft, siehe [Übersicht](#10-übersicht-talent--und-zauberproben) |
 | **Kriegskunst** | siehe [Kampf](#neue-befehle-und-möglichkeiten) | |
 | **Fährtensuchen, Verstecken** | wenn dich Verfolger jagen | Hinterhalt legen oder ungesehen bleiben |
 | **Klettern, Schwimmen** | Kletterstellen und Furten | ohne Seil klettern, schwimmen statt GE-Probe |
