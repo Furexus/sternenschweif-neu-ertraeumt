@@ -49,6 +49,7 @@ gekauftes Zertifikat. Klicke auf **Weitere Informationen** und dann auf **Trotzd
 | „Es fehlen Dateien“ | Füge den obersten Ordner des Originalspiels hinzu, nicht einen Unterordner. Bei CDs beide einlesen. |
 | „andere Fassung“ | Die Datei stammt nicht aus Version 1.02 oder wurde verändert. Installiere das Original neu. |
 | Virenscanner meldet sich | Das Hilfsprogramm `einrichtung.exe` ist nicht signiert, dabei gibt es Fehlalarme. Lade nur von dieser GitHub-Seite. |
+| Vorgefertigte Helden | Unter „Neues Spiel“ bei der ersten Frage **Vorgefertigte Gruppe** wählen (voreingestellt ist „Neue Gruppe“). Einzeln gibt es sie in der Heldenerschaffung über **Laden**. Fehlen sie dort, melde das mit der Datei `helden.txt` (Explorer: `%APPDATA%\Sternenschweif` in die Adresszeile eingeben). |
 | Die Einrichtung bricht ab | **Protokoll öffnen** anklicken und den Text bei GitHub unter **Issues** melden. |
 
 **Bitte hänge bei Fehlermeldungen niemals Originaldateien oder die Datei `nlt.pck` an.** Sie enthalten Daten des

@@ -293,7 +293,8 @@ def suchen(ordner_liste, liste):
                     abbild, inhalt = offene[cd]
                     if cd_pfad in inhalt and inhalt[cd_pfad]["groesse"] == e["bytes"]:
                         gefunden[ziel] = Quelle(abbild=abbild, eintrag=inhalt[cd_pfad])
-            if ziel not in gefunden and any(p.name.upper() == name for ps in nach_groesse.values() for p in ps):
+            # optionale Dateien (CHR-Helden) dürfen verändert sein: dann fehlen sie nur, die Einrichtung geht weiter
+            if ziel not in gefunden and not e.get("optional") and any(p.name.upper() == name for ps in nach_groesse.values() for p in ps):
                 anders.append(ziel)
                 continue
         if ziel not in gefunden and not e.get("optional"):
@@ -422,6 +423,29 @@ def pipeline(arbeit, umgebung):
         return prozess.wait(), letzte
 
 
+def helden_melden(liste, gefunden):
+    """Woher die vorgefertigten Helden kommen, für das Protokoll"""
+    for e in liste:
+        name = e["ziel"].rsplit("/", 1)[-1]
+        if not name.upper().endswith((".CHR", ".GAM")):
+            continue
+        q = gefunden.get(e["ziel"])
+        if q is None:
+            lage = "nicht unverändert gefunden (nicht in jeder Ausgabe, die GOG-Ausgabe hat keine .CHR)"
+        elif q.pfad is not None:
+            lage = "gefunden: %s" % q.pfad
+        else:
+            lage = "gefunden im CD-Abbild"
+        melde("LOG", "Helden, %s: %s" % (name, lage))
+
+
+def helden_ergebnis(arbeit):
+    ordner = arbeit / "godot" / "assets" / "nlt" / "characters" / "pre-made"
+    for unter, endung in (("heroes", ".tres"), ("d2c", ".d2c")):
+        namen = sorted(p.stem for p in (ordner / unter).glob("*" + endung))
+        melde("LOG", "Helden erzeugt, %s: %d (%s)" % (endung, len(namen), ", ".join(namen)))
+
+
 def einrichten(a):
     gesamt = 5
     schritt(1, gesamt, "Originaldaten suchen und prüfen")
@@ -435,6 +459,7 @@ def einrichten(a):
         melde("FEHLT", ziel)
     for ziel in anders:
         melde("ANDERS", ziel)
+    helden_melden(listen[sprache], gefunden)
     if fehlend or anders:
         melde("FEHLER", "Originaldaten unvollständig: %d fehlen, %d in einer anderen Fassung" % (len(fehlend), len(anders)))
         return 2
@@ -476,6 +501,7 @@ def einrichten(a):
         if code != 0:
             melde("FEHLER", "Pipeline: %s" % letzte)
             return 1
+        helden_ergebnis(arbeit)
         schritt(4, gesamt, "Paket nlt.pck bauen")
         ziel = Path(a.ziel).resolve() if a.ziel else benutzerordner() / "nlt.pck"
         ziel.parent.mkdir(parents=True, exist_ok=True)

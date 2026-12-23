@@ -44,6 +44,9 @@ func _ready() -> void:
 	game_over.name = "GameOver"
 	add_child(game_over)
 	SceneRouter.slot = _mode_slot
+	if get_tree().current_scene == self:
+		# Protokoll der vorgefertigten Helden (`helden.txt` im Benutzerordner); in Prüfszenen nicht
+		load("res://characters/hero_report.gd").write()
 	if get_tree().current_scene != self or SKIP_TITLE in OS.get_cmdline_user_args():
 		# Ohne Titel (Prüfszenen, Screenshot-Läufe): mit der Startgruppe in Kvirasim. Sonst füllt sie nur „Neues Spiel“
 		# (G18.4: HUD und Kampf füllen nichts mehr nebenbei)

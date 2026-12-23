@@ -13,6 +13,7 @@ extends RefCounted
 const SETUP := "res://ui/new_game/NewGameSetup.tscn"
 const GENERATION := "res://ui/character_generation/CharacterGeneration.tscn"
 const DSA1_IMPORT := "res://ui/new_game/Dsa1ImportScreen.tscn"
+const TEXT_NO_PREMADE := "Die vorgefertigte Gruppe lässt sich nicht laden. Was fehlt, steht in der Datei helden.txt im Benutzerordner des Spiels."
 
 
 ## Startbildschirm und, bei „Neue Gruppe“, die Erschaffung. true, wenn ein Spiel begonnen hat; false = zurück ins
@@ -28,6 +29,11 @@ static func run() -> bool:
 		if choice.get("group", 0) == NewGameSetup.Group.PREMADE:
 			_start_world(automatic, difficulty)
 			GameState.fill_demo_group()
+			HeroReport.note("Neues Spiel, „Vorgefertigte Gruppe“: %d Helden in der Gruppe" % GameState.active().members.size())
+			if GameState.active().members.is_empty():
+				# nie mit einer leeren Gruppe im Tempel stehen, ohne dass jemand weiß, warum
+				await Ui.choose(I18n.t(TEXT_NO_PREMADE), [I18n.t("Verstanden")])
+				continue
 			_enter()   # läuft weiter, bis die Gruppe im Tempel steht
 			return true
 		if choice.get("group", 0) == NewGameSetup.Group.DSA1_IMPORT:
@@ -44,6 +50,7 @@ static func run() -> bool:
 		# Die Erschaffung fragt den Spielmodus (Computer verteilt), deshalb steht er vorher
 		var previous_mode := GameState.game_mode
 		GameState.game_mode = GameState.GameMode.BEGINNER if automatic else GameState.GameMode.ADVANCED
+		HeroReport.note("Neues Spiel, „Neue Gruppe“: Heldenerschaffung geöffnet")
 		var heroes := await create_heroes([])
 		if heroes.is_empty():
 			GameState.game_mode = previous_mode
