@@ -1,0 +1,1435 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 25,
+ "footprint": [
+  1,
+  2
+ ],
+ "_hinweis": "Eigene Grafik (tools/schlange_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_se_001.png",
+      "size": [
+       26,
+       25
+      ],
+      "top_left": [
+       -16,
+       -24
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_s_001.png",
+      "size": [
+       18,
+       23
+      ],
+      "top_left": [
+       -9,
+       -23
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_sw_001.png",
+      "size": [
+       25,
+       25
+      ],
+      "top_left": [
+       -10,
+       -24
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_w_001.png",
+      "size": [
+       30,
+       28
+      ],
+      "top_left": [
+       -12,
+       -24
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_nw_001.png",
+      "size": [
+       26,
+       33
+      ],
+      "top_left": [
+       -10,
+       -25
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_n_001.png",
+      "size": [
+       18,
+       36
+      ],
+      "top_left": [
+       -9,
+       -27
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_ne_001.png",
+      "size": [
+       26,
+       33
+      ],
+      "top_left": [
+       -16,
+       -25
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/stand/hooded_viper_stand_e_001.png",
+      "size": [
+       30,
+       28
+      ],
+      "top_left": [
+       -18,
+       -24
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/corpse/hooded_viper_corpse_001.png",
+      "size": [
+       36,
+       20
+      ],
+      "top_left": [
+       -18,
+       -11
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_se_001.png",
+      "size": [
+       30,
+       17
+      ],
+      "top_left": [
+       -15,
+       -14
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_se_002.png",
+      "size": [
+       29,
+       15
+      ],
+      "top_left": [
+       -12,
+       -10
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_se_003.png",
+      "size": [
+       26,
+       15
+      ],
+      "top_left": [
+       -7,
+       -9
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_sw_001.png",
+      "size": [
+       28,
+       16
+      ],
+      "top_left": [
+       -13,
+       -13
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_sw_002.png",
+      "size": [
+       30,
+       16
+      ],
+      "top_left": [
+       -19,
+       -11
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_sw_003.png",
+      "size": [
+       28,
+       15
+      ],
+      "top_left": [
+       -19,
+       -9
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_nw_001.png",
+      "size": [
+       30,
+       28
+      ],
+      "top_left": [
+       -15,
+       -21
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_nw_002.png",
+      "size": [
+       29,
+       28
+      ],
+      "top_left": [
+       -17,
+       -22
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_nw_003.png",
+      "size": [
+       26,
+       28
+      ],
+      "top_left": [
+       -19,
+       -24
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_ne_001.png",
+      "size": [
+       28,
+       30
+      ],
+      "top_left": [
+       -15,
+       -22
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_ne_002.png",
+      "size": [
+       30,
+       27
+      ],
+      "top_left": [
+       -11,
+       -21
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/step/hooded_viper_step_ne_003.png",
+      "size": [
+       28,
+       27
+      ],
+      "top_left": [
+       -9,
+       -24
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_se_001.png",
+      "size": [
+       30,
+       17
+      ],
+      "top_left": [
+       -15,
+       -14
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_se_002.png",
+      "size": [
+       29,
+       15
+      ],
+      "top_left": [
+       -12,
+       -10
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_se_003.png",
+      "size": [
+       26,
+       15
+      ],
+      "top_left": [
+       -7,
+       -9
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_se_004.png",
+      "size": [
+       30,
+       17
+      ],
+      "top_left": [
+       -5,
+       -9
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_se_005.png",
+      "size": [
+       29,
+       15
+      ],
+      "top_left": [
+       -2,
+       -5
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_se_006.png",
+      "size": [
+       26,
+       15
+      ],
+      "top_left": [
+       3,
+       -4
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_sw_001.png",
+      "size": [
+       28,
+       16
+      ],
+      "top_left": [
+       -13,
+       -13
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_sw_002.png",
+      "size": [
+       30,
+       16
+      ],
+      "top_left": [
+       -19,
+       -11
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_sw_003.png",
+      "size": [
+       28,
+       15
+      ],
+      "top_left": [
+       -19,
+       -9
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_sw_004.png",
+      "size": [
+       28,
+       16
+      ],
+      "top_left": [
+       -23,
+       -8
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_sw_005.png",
+      "size": [
+       30,
+       16
+      ],
+      "top_left": [
+       -29,
+       -6
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_sw_006.png",
+      "size": [
+       28,
+       15
+      ],
+      "top_left": [
+       -29,
+       -4
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_nw_001.png",
+      "size": [
+       30,
+       28
+      ],
+      "top_left": [
+       -15,
+       -21
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_nw_002.png",
+      "size": [
+       29,
+       28
+      ],
+      "top_left": [
+       -17,
+       -22
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_nw_003.png",
+      "size": [
+       26,
+       28
+      ],
+      "top_left": [
+       -19,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_nw_004.png",
+      "size": [
+       30,
+       28
+      ],
+      "top_left": [
+       -25,
+       -26
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_nw_005.png",
+      "size": [
+       29,
+       28
+      ],
+      "top_left": [
+       -27,
+       -27
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_nw_006.png",
+      "size": [
+       26,
+       27
+      ],
+      "top_left": [
+       -29,
+       -28
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_ne_001.png",
+      "size": [
+       28,
+       30
+      ],
+      "top_left": [
+       -15,
+       -22
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_ne_002.png",
+      "size": [
+       30,
+       27
+      ],
+      "top_left": [
+       -11,
+       -21
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_ne_003.png",
+      "size": [
+       28,
+       27
+      ],
+      "top_left": [
+       -9,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_ne_004.png",
+      "size": [
+       28,
+       30
+      ],
+      "top_left": [
+       -5,
+       -27
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_ne_005.png",
+      "size": [
+       30,
+       27
+      ],
+      "top_left": [
+       -1,
+       -26
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/hooded_viper/double_step/hooded_viper_double_step_ne_006.png",
+      "size": [
+       28,
+       26
+      ],
+      "top_left": [
+       1,
+       -28
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_se_001.png",
+      "size": [
+       35,
+       34
+      ],
+      "top_left": [
+       -22,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_se_002.png",
+      "size": [
+       39,
+       39
+      ],
+      "top_left": [
+       -23,
+       -34
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_se_003.png",
+      "size": [
+       36,
+       42
+      ],
+      "top_left": [
+       -23,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_se_004.png",
+      "size": [
+       34,
+       32
+      ],
+      "top_left": [
+       -22,
+       -28
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_sw_001.png",
+      "size": [
+       32,
+       39
+      ],
+      "top_left": [
+       -13,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_sw_002.png",
+      "size": [
+       36,
+       45
+      ],
+      "top_left": [
+       -13,
+       -37
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_sw_003.png",
+      "size": [
+       39,
+       31
+      ],
+      "top_left": [
+       -15,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_sw_004.png",
+      "size": [
+       36,
+       41
+      ],
+      "top_left": [
+       -14,
+       -35
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_nw_001.png",
+      "size": [
+       35,
+       40
+      ],
+      "top_left": [
+       -13,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_nw_002.png",
+      "size": [
+       40,
+       44
+      ],
+      "top_left": [
+       -17,
+       -31
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_nw_003.png",
+      "size": [
+       34,
+       41
+      ],
+      "top_left": [
+       -14,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_nw_004.png",
+      "size": [
+       34,
+       42
+      ],
+      "top_left": [
+       -12,
+       -29
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_ne_001.png",
+      "size": [
+       32,
+       39
+      ],
+      "top_left": [
+       -19,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_ne_002.png",
+      "size": [
+       37,
+       40
+      ],
+      "top_left": [
+       -24,
+       -28
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_ne_003.png",
+      "size": [
+       39,
+       45
+      ],
+      "top_left": [
+       -24,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/magic_hit/hooded_viper_magic_hit_ne_004.png",
+      "size": [
+       37,
+       35
+      ],
+      "top_left": [
+       -24,
+       -24
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_se_001.png",
+      "size": [
+       24,
+       29
+      ],
+      "top_left": [
+       -16,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_se_002.png",
+      "size": [
+       19,
+       27
+      ],
+      "top_left": [
+       -16,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_se_003.png",
+      "size": [
+       33,
+       15
+      ],
+      "top_left": [
+       -16,
+       -13
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_se_004.png",
+      "size": [
+       35,
+       17
+      ],
+      "top_left": [
+       -16,
+       -13
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_se_005.png",
+      "size": [
+       29,
+       19
+      ],
+      "top_left": [
+       -16,
+       -18
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_sw_001.png",
+      "size": [
+       23,
+       29
+      ],
+      "top_left": [
+       -8,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_sw_002.png",
+      "size": [
+       18,
+       27
+      ],
+      "top_left": [
+       -3,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_sw_003.png",
+      "size": [
+       32,
+       14
+      ],
+      "top_left": [
+       -17,
+       -12
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_sw_004.png",
+      "size": [
+       34,
+       16
+      ],
+      "top_left": [
+       -19,
+       -12
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_sw_005.png",
+      "size": [
+       28,
+       19
+      ],
+      "top_left": [
+       -13,
+       -18
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_nw_001.png",
+      "size": [
+       24,
+       36
+      ],
+      "top_left": [
+       -8,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_nw_002.png",
+      "size": [
+       19,
+       30
+      ],
+      "top_left": [
+       -3,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_nw_003.png",
+      "size": [
+       33,
+       28
+      ],
+      "top_left": [
+       -17,
+       -20
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_nw_004.png",
+      "size": [
+       35,
+       26
+      ],
+      "top_left": [
+       -19,
+       -18
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_nw_005.png",
+      "size": [
+       28,
+       32
+      ],
+      "top_left": [
+       -12,
+       -24
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_ne_001.png",
+      "size": [
+       24,
+       36
+      ],
+      "top_left": [
+       -16,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_ne_002.png",
+      "size": [
+       19,
+       30
+      ],
+      "top_left": [
+       -16,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_ne_003.png",
+      "size": [
+       33,
+       28
+      ],
+      "top_left": [
+       -16,
+       -20
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_ne_004.png",
+      "size": [
+       35,
+       26
+      ],
+      "top_left": [
+       -16,
+       -18
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/attack/hooded_viper_attack_ne_005.png",
+      "size": [
+       28,
+       32
+      ],
+      "top_left": [
+       -16,
+       -24
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_se_001.png",
+      "size": [
+       23,
+       23
+      ],
+      "top_left": [
+       -16,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_se_002.png",
+      "size": [
+       21,
+       23
+      ],
+      "top_left": [
+       -16,
+       -22
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_se_003.png",
+      "size": [
+       23,
+       14
+      ],
+      "top_left": [
+       -16,
+       -13
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_se_004.png",
+      "size": [
+       25,
+       18
+      ],
+      "top_left": [
+       -16,
+       -17
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_sw_001.png",
+      "size": [
+       19,
+       21
+      ],
+      "top_left": [
+       -4,
+       -20
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_sw_002.png",
+      "size": [
+       18,
+       18
+      ],
+      "top_left": [
+       -3,
+       -17
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_sw_003.png",
+      "size": [
+       26,
+       13
+      ],
+      "top_left": [
+       -11,
+       -12
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_sw_004.png",
+      "size": [
+       25,
+       20
+      ],
+      "top_left": [
+       -10,
+       -19
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_nw_001.png",
+      "size": [
+       23,
+       26
+      ],
+      "top_left": [
+       -7,
+       -18
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_nw_002.png",
+      "size": [
+       21,
+       21
+      ],
+      "top_left": [
+       -5,
+       -13
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_nw_003.png",
+      "size": [
+       23,
+       21
+      ],
+      "top_left": [
+       -7,
+       -13
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_nw_004.png",
+      "size": [
+       25,
+       28
+      ],
+      "top_left": [
+       -9,
+       -20
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_ne_001.png",
+      "size": [
+       20,
+       28
+      ],
+      "top_left": [
+       -16,
+       -20
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_ne_002.png",
+      "size": [
+       19,
+       25
+      ],
+      "top_left": [
+       -16,
+       -17
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_ne_003.png",
+      "size": [
+       27,
+       18
+      ],
+      "top_left": [
+       -16,
+       -10
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/parry/hooded_viper_parry_ne_004.png",
+      "size": [
+       26,
+       27
+      ],
+      "top_left": [
+       -16,
+       -19
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/petrified/hooded_viper_petrified_se_001.png",
+      "size": [
+       26,
+       25
+      ],
+      "top_left": [
+       -16,
+       -24
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/petrified/hooded_viper_petrified_sw_001.png",
+      "size": [
+       25,
+       25
+      ],
+      "top_left": [
+       -10,
+       -24
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/petrified/hooded_viper_petrified_nw_001.png",
+      "size": [
+       26,
+       33
+      ],
+      "top_left": [
+       -10,
+       -25
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/petrified/hooded_viper_petrified_ne_001.png",
+      "size": [
+       26,
+       33
+      ],
+      "top_left": [
+       -16,
+       -25
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_001.png",
+      "size": [
+       22,
+       27
+      ],
+      "top_left": [
+       -7,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_002.png",
+      "size": [
+       19,
+       29
+      ],
+      "top_left": [
+       -4,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_003.png",
+      "size": [
+       18,
+       25
+      ],
+      "top_left": [
+       -3,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_004.png",
+      "size": [
+       21,
+       24
+      ],
+      "top_left": [
+       -6,
+       -23
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_005.png",
+      "size": [
+       26,
+       15
+      ],
+      "top_left": [
+       -10,
+       -15
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_006.png",
+      "size": [
+       32,
+       13
+      ],
+      "top_left": [
+       -15,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_007.png",
+      "size": [
+       33,
+       20
+      ],
+      "top_left": [
+       -15,
+       -11
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_008.png",
+      "size": [
+       34,
+       19
+      ],
+      "top_left": [
+       -17,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_009.png",
+      "size": [
+       36,
+       20
+      ],
+      "top_left": [
+       -18,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_010.png",
+      "size": [
+       36,
+       20
+      ],
+      "top_left": [
+       -18,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/hooded_viper/die/hooded_viper_die_011.png",
+      "size": [
+       36,
+       20
+      ],
+      "top_left": [
+       -18,
+       -11
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

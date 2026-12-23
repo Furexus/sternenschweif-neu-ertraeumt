@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Resource" path="res://content/dsa/topics/FINSTER.tres" id="topics"]
+[ext_resource type="Script" path="res://locations/map_loader.gd" id="1_map"]
+[ext_resource type="Resource" path="res://audio/music/dsa/030_FINSTER.tres" id="2_music"]
+
+[node name="FINSTER" type="Node3D"]
+script = ExtResource("1_map")
+map = "FINSTER"
+place = 0
+start_field = Vector2i(29, 12)
+start_facing = 3
+dungeon_number = 9
+dungeon_shade = Vector2i(8, 28)
+palette = "TOWNPAL"
+music = ExtResource("2_music")
+water_event_file = "res://data/dsa/events/stadt_gemein.devt"
+water_event_id = "stadt.W1"
+topics = ExtResource("topics")
+
+[node name="Props" type="Node3D" parent="."]

@@ -1,0 +1,24 @@
+{
+ "titel": "Kapitel 14: Reise nach Neulowangen, Gruppe teilen, durch das orkische Heerlager nach Lowangen",
+ "quelle": "Dracon (Star Trail, Lowangen); REISE_EREIGNISSE.md P7/P9, P23",
+ "start": "13_binge_rueckweg",
+ "hinweis": "Die Orks nehmen allen, die durchgehen, alles Nichtmagische außer Hose und Schuhen (Heldinnen auch das Hemd). Wie ein Spieler bleiben Durin, Yazinda und Arva in Neulowangen und übernehmen vorher das Gepäck der anderen (überzählige Wasserschläuche bleiben liegen); der Salamanderstein (magisch) geht mit nach Lowangen. Durin zieht Hose und Schuhe an. Antharon schließt sich unterwegs an und dreht am Heerlager um; die Gruppe folgt ihm nicht. Vor dem Teilen werden Kranke behandelt (Frostschäden mit Wirselkraut): in der wartenden Gruppe behandelt sie niemand. Vor dem Aufbruch essen und trinken sich alle satt: die Orks nehmen auch den Proviant, und in Lowangen gibt es kaum Essen. Durin und Yazinda warten in der Herberge von Neulowangen: dort ruhen Hunger und Durst (an der Kreuzung verdursteten sie in einer Woche bis zur Ohnmacht).",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"anlegen": [[49, 50], "Durin"]},
+  {"antworten": ["der Herberge einen Besuch"]},
+  {"reise": 23},
+  {"kontrollpunkt": "14_neulowangen"},
+  {"ablegen": {"30": 3}},
+  {"umpacken": {"von": ["Tjalf", "Caldrin", "Melina"], "an": ["Durin", "Yazinda", "Arva Von Harben"]}},
+  {"gib": [279, "Tjalf"]},
+  {"behandle": true},
+  {"satt": true},
+  {"teile": ["Durin", "Yazinda", "Arva Von Harben"]},
+  {"antworten": ["weiterreisen", "weitergehen?", "Nein", "dennoch weitergehen?", "keine andere Wahl"]},
+  {"verlasse": true},
+  {"reise": "Lowangen"},
+  {"erwarte": {"karte": "LOWANGEN"}},
+  {"kontrollpunkt": "14_lowangen_ankunft"}
+ ]
+}

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://locations/buildings/building_mode.gd" id="1_mode"]
+[ext_resource type="PackedScene" path="res://locations/buildings/BuildingScreen.tscn" id="2_screen"]
+[ext_resource type="PackedScene" path="res://ui/hud/Hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://ui/screens/CharacterScreen.tscn" id="4_char"]
+
+[node name="BuildingMode" type="Node"]
+script = ExtResource("1_mode")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 460.0
+offset_bottom = 258.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BuildingScreen" parent="." instance=ExtResource("2_screen")]
+unique_name_in_owner = true
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+character_screen_path = NodePath("../CharacterScreen")
+
+[node name="CharacterScreen" parent="." instance=ExtResource("4_char")]
+visible = false

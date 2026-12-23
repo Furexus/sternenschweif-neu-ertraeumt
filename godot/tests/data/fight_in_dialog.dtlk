@@ -1,0 +1,22 @@
+{
+  "format": "nlt.dialogs",
+  "version": 1,
+  "id_prefix": "test",
+  "next_event_number": 1,
+  "_quelle": "Prüfgespräch für tests/CheckFightSave.tscn: Kampf in der Antwort auf ein Stichwort, danach geht das Gespräch weiter (Speichern im Kampf, 29.11.2026)",
+  "dialogs": [
+    {
+      "id": "test.Gespraech",
+      "title": "Gespräch mit Kampf in einer Antwort",
+      "notes": "",
+      "nodes": {
+        "start": {"type": "dialog_start", "name": "Prüfer", "portrait": null, "tolerance": 20, "next": {"greeting": "text_1", "topics": "topics_1"}},
+        "text_1": {"type": "text", "text": "Seid gegrüßt, Fremde.", "next": {}},
+        "topics_1": {"type": "topics", "entries": [{"id": "k1", "topic": "herbs", "visible": "always", "requires": null}], "next": {"k1": "combat_1"}},
+        "combat_1": {"type": "combat", "enemies": "31", "can_flee": true, "next": {"won": "counter_1"}},
+        "counter_1": {"type": "counter", "counter": "test_dialog_fight_wins", "op": "add", "value": 1, "next": {"out": "text_2"}},
+        "text_2": {"type": "text", "text": "Gut gekämpft! Fragt mich ruhig weiter.", "next": {}}
+      }
+    }
+  ]
+}

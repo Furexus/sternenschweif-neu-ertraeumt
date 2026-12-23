@@ -1,0 +1,16 @@
+{
+ "titel": "Kapitel 1: Ankunft in Kvirasim (K1, Elsurion und Sudran)",
+ "quelle": "docs/regeln/ORTE_UND_EREIGNISSE.md K1; Startplatz wie NewGameFlow",
+ "start": "neues_spiel",
+ "schritte": [
+  {"karte": "KVIRASIM", "feld": [15, 3], "blick": 2},
+  {"gehe": [15, 5]},
+  {"erwarte": {"merker": "kvirasim_intro_seen", "wert": 0}},
+  {"gehe": [15, 6]},
+  {"erwarte": {"merker": "kvirasim_intro_seen", "wert": 1}},
+  {"erwarte": {"karte": "KVIRASIM", "feld": [11, 9]}},
+  {"erwarte": {"uhr": 20}},
+  {"gehe": [16, 16]},
+  {"kontrollpunkt": "01_kvirasim_ankunft"}
+ ]
+}

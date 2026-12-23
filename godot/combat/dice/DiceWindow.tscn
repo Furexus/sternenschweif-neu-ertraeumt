@@ -1,0 +1,211 @@
+[gd_scene load_steps=18 format=3 uid="uid://cfofpgvrxqngf"]
+
+[ext_resource type="Script" uid="uid://dwqjuy4lyrrsm" path="res://combat/dice/dice_window.gd" id="1_window"]
+[ext_resource type="Theme" uid="uid://xjtdhrpabfh1" path="res://ui/themes/popup_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://uwxtq306mhvr" path="res://combat/dice/dice_count_layout.gd" id="3_layout"]
+[ext_resource type="Shader" uid="uid://bdwe17cn38448" path="res://combat/dice/chrome_shine.gdshader" id="4_bsg87"]
+[ext_resource type="FontFile" path="res://assets/eigen/fonts/pixelrund/pixelrund_14_umriss.fnt" id="4_ksudy"]
+
+[sub_resource type="Resource" id="Layout_1"]
+script = ExtResource("3_layout")
+d6_font_size = 16
+d20_font_size = 11
+die_scale = 1.0
+spacing = 1.0
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_2"]
+script = ExtResource("3_layout")
+d6_font_size = 14
+d20_font_size = 10
+die_scale = 1.15
+spacing = 0.85
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_3"]
+script = ExtResource("3_layout")
+d6_font_size = 13
+d20_font_size = 9
+die_scale = 1.05
+spacing = 0.85
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_4"]
+script = ExtResource("3_layout")
+d6_font_size = 14
+d20_font_size = 10
+die_scale = 1.15
+spacing = 0.85
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_5"]
+script = ExtResource("3_layout")
+d6_font_size = 13
+d20_font_size = 9
+die_scale = 1.05
+spacing = 0.85
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_6"]
+script = ExtResource("3_layout")
+d6_font_size = 11
+d20_font_size = 7
+die_scale = 1.0
+spacing = 1.0
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_7"]
+script = ExtResource("3_layout")
+d6_font_size = 11
+d20_font_size = 7
+die_scale = 1.0
+spacing = 1.0
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_8"]
+script = ExtResource("3_layout")
+d6_font_size = 11
+d20_font_size = 7
+die_scale = 1.0
+spacing = 1.0
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="Resource" id="Layout_9"]
+script = ExtResource("3_layout")
+d6_font_size = 11
+d20_font_size = 7
+die_scale = 1.0
+spacing = 1.0
+offset = Vector2(0, 0)
+positions = PackedVector2Array()
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bsg87"]
+resource_local_to_scene = true
+shader = ExtResource("4_bsg87")
+shader_parameter/progress = -1.0
+shader_parameter/extent = Vector2(100, 100)
+shader_parameter/band_width = 0.15
+shader_parameter/slant = 0.35
+shader_parameter/shine_color = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mq7oa"]
+bg_color = Color(0.12, 0.2, 0.55, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Environment" id="Environment_dice"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+
+[node name="DiceWindow" type="Control"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_window")
+count_layouts = Array[ExtResource("3_layout")]([SubResource("Layout_1"), SubResource("Layout_2"), SubResource("Layout_3"), SubResource("Layout_4"), SubResource("Layout_5"), SubResource("Layout_6"), SubResource("Layout_7"), SubResource("Layout_8"), SubResource("Layout_9")])
+text_font = ExtResource("4_ksudy")
+text_size = 14
+text_outline_size = 0
+shine_material = SubResource("ShaderMaterial_bsg87")
+preview = true
+preview_sides = 6
+smooth_text = false
+
+[node name="Background" type="Panel" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mq7oa")
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 10.0
+grow_horizontal = 2
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="View" type="SubViewportContainer" parent="."]
+unique_name_in_owner = true
+texture_filter = 2
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 11.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="View"]
+unique_name_in_owner = true
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(98, 88)
+render_target_update_mode = 4
+
+[node name="Camera" type="Camera3D" parent="View/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+environment = SubResource("Environment_dice")
+projection = 1
+size = 2.0
+
+[node name="Light" type="DirectionalLight3D" parent="View/Viewport"]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 0, 0)
+light_energy = 1.1
+
+[node name="Dice" type="Node3D" parent="View/Viewport"]
+unique_name_in_owner = true
+
+[node name="Callout" type="Label" parent="."]
+unique_name_in_owner = true
+texture_filter = 2
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(50, 50)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("4_ksudy")
+theme_override_font_sizes/font_size = 14
+text = "geschafft!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

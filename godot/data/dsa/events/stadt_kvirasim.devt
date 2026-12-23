@@ -1,0 +1,1042 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "kvirasim",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/ORTE_UND_EREIGNISSE.md §5); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "kvirasim.K1",
+   "title": "K1 · Ankunft: Elsurion und Sudran",
+   "notes": "Im selben Schritt kein Straßenereignis (sonst beim nächsten Feldwechsel). Die Taverne „Liebliche Au“ (0x83) wird betreten; die Uhr wird bis zum nächsten 20:00 vorgestellt.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 2,
+    "text": 6,
+    "media": 3,
+    "set_flag": 8,
+    "diary": 3,
+    "effect": 5,
+    "travel_to": 1,
+    "enter_building": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (14,7) (15,7) (15,8) (16,7) (14,8) (14,9) (15,9) (13,8) (15,6) (15,10) – rund um den Marktplatz; einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_intro_seen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     },
+     "image": {
+      "file": "DIALOG.NVF",
+      "index": 2
+     },
+     "title_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 0
+      }
+     ]
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "cutscene",
+     "file": "kvirasim_elsurion",
+     "index": 0,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "cutscene",
+     "file": "kvirasim_alatzer",
+     "index": 0,
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "vindaria_after_intro",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_2",
+      "false": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_intro_topics_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "kvirasim_elsurion_quest_state",
+     "value": true,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "kvirasim_intro_flag_2",
+     "value": true,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "kvirasim_intro_topics_1",
+     "value": true,
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "kvirasim_intro_flag_1",
+     "value": true,
+     "next": {
+      "out": "set_flag_6"
+     }
+    },
+    "set_flag_6": {
+     "type": "set_flag",
+     "flag": "kvirasim_intro_topics_2",
+     "value": true,
+     "next": {
+      "out": "set_flag_7"
+     }
+    },
+    "set_flag_7": {
+     "type": "set_flag",
+     "flag": "kvirasim_tavern_no_greeting_after_intro",
+     "value": true,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "media_3"
+     },
+     "image": {
+      "file": "DIALOG.NVF",
+      "index": 2
+     },
+     "title_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 0
+      }
+     ]
+    },
+    "media_3": {
+     "type": "media",
+     "kind": "music",
+     "file": "MUSIC",
+     "index": 39,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "text_4"
+     },
+     "image": {
+      "file": "DIALOG.NVF",
+      "index": 2
+     },
+     "title_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 0
+      }
+     ]
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Im Hinausgehen wendet er sich noch einmal um: „Sucht im Finsterkamm, südöstlich von Lowangen. Die Zwerge dort werden Euch mehr sagen können.“",
+     "next": {
+      "out": "text_5"
+     },
+     "image": {
+      "file": "DIALOG.NVF",
+      "index": 2
+     },
+     "title_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 0
+      }
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "media_2"
+     },
+     "image": {
+      "file": "DIALOG.NVF",
+      "index": 3
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "diary_1"
+     },
+     "image": {
+      "file": "DIALOG.NVF",
+      "index": 3
+     },
+     "title_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 5
+      }
+     ]
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "Die Binge soll im Finsterkamm liegen, südöstlich von Lowangen.",
+     "next": {
+      "out": "diary_3"
+     }
+    },
+    "diary_3": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "KVIRASIM.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "set_flag_8"
+     }
+    },
+    "set_flag_8": {
+     "type": "set_flag",
+     "flag": "kvirasim_intro_seen",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hunger",
+     "amount": "=0",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "=0",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "advance_clock_to",
+     "args": [
+      "20:00"
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hunger",
+     "amount": "=0",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "=0",
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "KVIRASIM",
+     "x": 11,
+     "y": 9,
+     "dir": 3,
+     "special": "",
+     "next": {
+      "out": "enter_building_1"
+     }
+    },
+    "enter_building_1": {
+     "type": "enter_building",
+     "building": "res://assets/nlt/data/buildings/tavern/001 - Liebliche Au (Kvirasim).tres",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-0",
+   "title": "K6-0 · Wohnhaus mit Ratschlag 0",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (15, 14)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_0_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 199
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 17
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_0_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 199
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 17
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-1",
+   "title": "K6-1 · Wohnhaus mit Ratschlag 1",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (9, 10)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_1_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 200
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 19
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_1_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 200
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 19
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-2",
+   "title": "K6-2 · Wohnhaus mit Ratschlag 2",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (6, 3)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_2_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 20
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 201
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 21
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_2_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 201
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 21
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-3",
+   "title": "K6-3 · Wohnhaus mit Ratschlag 3",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (5, 5)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_3_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 202
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 23
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_3_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 202
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 23
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-4",
+   "title": "K6-4 · Wohnhaus mit Ratschlag 4",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (19, 5)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_4_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 203
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 25
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_4_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 203
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 25
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-5",
+   "title": "K6-5 · Wohnhaus mit Ratschlag 5",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (10, 4)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_5_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 26
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 204
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 27
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_5_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 204
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 27
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-6",
+   "title": "K6-6 · Wohnhaus mit Ratschlag 6",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (18, 13)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_6_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 28
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 205
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 29
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_6_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 205
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 29
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kvirasim.K6-7",
+   "title": "K6-7 · Wohnhaus mit Ratschlag 7",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §5",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (4, 5)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "kvirasim_advice_house_7_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 30
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 206
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 31
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "kvirasim_advice_house_7_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 206
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 31
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

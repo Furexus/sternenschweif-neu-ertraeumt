@@ -1,0 +1,114 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/common/popup_split.gd" id="1_split"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/popup/popup_frame.png" id="2_frame"]
+[ext_resource type="PackedScene" path="res://ui/common/PopupOption.tscn" id="3_option"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.25, 0.13, 0.05, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.635294, 0.34902, 0.188235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.635294, 0.34902, 0.188235, 1)
+
+[node name="PopupSplit" type="NinePatchRect"]
+offset_right = 240.0
+offset_bottom = 70.0
+texture = ExtResource("2_frame")
+patch_margin_left = 32
+patch_margin_top = 16
+patch_margin_right = 32
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("1_split")
+
+[node name="Margin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Lines" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="RichTextLabel" parent="Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="Row" type="HBoxContainer" parent="Margin/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LeftName" type="Label" parent="Margin/Lines/Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Left" type="LineEdit" parent="Margin/Lines/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+alignment = 1
+max_length = 2
+context_menu_enabled = false
+
+[node name="Slider" type="HSlider" parent="Margin/Lines/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill")
+min_value = 1.0
+max_value = 98.0
+value = 1.0
+rounded = true
+
+[node name="Right" type="LineEdit" parent="Margin/Lines/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+alignment = 1
+max_length = 2
+context_menu_enabled = false
+
+[node name="RightName" type="Label" parent="Margin/Lines/Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Info" type="Label" parent="Margin/Lines"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Split" parent="Margin/Lines" instance=ExtResource("3_option")]
+unique_name_in_owner = true
+layout_mode = 2
+own_text = "Teilen"

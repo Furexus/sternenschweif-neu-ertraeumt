@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="HeroClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/hero_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_class = 12
+male_name = "Waldelf"
+female_name = "Waldelfe"
+spellcaster = true
+min_attributes = {"CH": 13, "GE": 13, "IN": 13}
+max_negative_attributes = {"AG": 5, "GG": 5, "JZ": 5}
+skill_increases = 20
+spell_increases = 20
+forbidden_items = PackedInt32Array(11, 113, 103, 18, 20, 101, 111, 106, 82, 54, 119, 114, 80, 83, 158, 178, 197, 198, 278, 317, 133, 140, 105, 43, 298, 66, 214, 348, 283, 285)
+start_skills = Dictionary[String, int]({"Waffenlos": 2, "Hiebwaffen": 3, "Stichwaffen": 3, "Schwerter": 3, "Aexte": -1, "Speere": 3, "Zweihaender": -3, "Schusswaffen": 4, "Wurfwaffen": 2, "Akrobatik": 2, "Klettern": 5, "Koerperbeherrschung": 3, "Reiten": 0, "Schleichen": 4, "Schwimmen": -2, "Selbstbeherrschung": 2, "Tanzen": 4, "Verstecken": 5, "Zechen": -2, "Alchimie": -6, "Alte Sprachen": 2, "Geographie": -2, "Geschichte": -1, "Goetter/Kulte": -1, "Kriegskunst": -5, "Lesen": 0, "Magiekunde": 2, "Sprachen": 1, "Bekehren": -1, "Betoeren": 2, "Feilschen": -2, "Gassenwissen": -6, "Luegen": 3, "Menschenkenntnis": -1, "Schaetzen": -2, "Abrichten": 2, "Fahrzeuge": -2, "Falschspielen": 0, "Gift heilen": 3, "Krankheit heilen": 4, "Wunden heilen": 3, "Musizieren": 3, "Schloesser knacken": -3, "Taschendieb": -3, "Faehrtensuchen": 4, "Fesseln": 1, "Orientierung": 3, "Pflanzenkunde": 4, "Tierkunde": 2, "Wildnisleben": 4, "Gefahrensinn": 2, "Sinnesschaerfe": 5})
+start_spells = Dictionary[String, int]({"Beherrschung": -1, "Destructibo": -14, "Gardianum": -10, "Illusion": -8, "Verwandlung": -11, "Bann und Fessel": 0, "Bannbaladin": 2, "Boeser Blick": -10, "Grosse Gier": -9, "Grosse Verwirrung": -10, "Herr der Tiere": -5, "Horriphobus": -12, "Magischer Raub": -15, "Respondami": -6, "Sanftmut": -2, "Somnigravis": 1, "Zwingtanz": -15, "Furor Blut": -15, "Geister Bannen": -9, "Geister Rufen": -7, "Heptagon": -19, "Kraehenruf": -12, "Skelettarius": -19, "Elementare": -19, "Nihilatio": -14, "Solidirid": -8, "Axxeleratus": 2, "Foramen": -7, "Motoricus": -5, "Spurlos": -1, "Transversalis": -15, "Ueber Eis": -7, "Balsam": 4, "Hexenspeichel": -19, "Klarum Purum": -4, "Ruhe Koerper": -1, "Tiere Heilen": 0, "Adleraug": 1, "Analues": -10, "Eigenschaften": 0, "Exposami": 3, "Odem Arcanum": 1, "Penetrizzel": -4, "Sensibar": -1, "Chamaeleoni": 2, "Duplicatus": -8, "Harmlos": -7, "Hexenknoten": -15, "Blitz": 5, "Ecliptifactus": -11, "Eisenrost": -5, "Fulminictus": 2, "Ignifaxius": -10, "Plumbumbarum": -7, "Radau": -19, "Saft Kraft": -7, "Scharfes Auge": 0, "Hexenblick": -19, "Nekropathia": -9, "Adler Wolf": -4, "Arcano": -4, "Armatrutz": 3, "CH steigern": -1, "Feuerbann": -8, "FF steigern": 1, "GE steigern": 0, "IN steigern": 2, "KK steigern": -1, "KL steigern": -1, "MU steigern": 0, "Mutabili": -19, "Paralue": -15, "Salander": -15, "See und Fluss": -4, "Visibili": 1, "Abvenenum": 0, "Aeolitus": 1, "Brenne": -10, "Claudibus": -6, "Dunkelheit": -6, "Erstarre": -10, "Flim Flam": 5, "Schmelze": -10, "Silentium": -2, "Sturmgebruell": -6})
+start_life = 25
+start_astral = 25
+height_range = Vector2i(170, 210)
+weight_offset = 120
+start_money = Array[Vector3i]([Vector3i(14, 1, 6), Vector3i(19, 1, 20), Vector3i(20, 10, 60)])
+creation_spells = PackedInt32Array(6, 16, 27, 30, 41, 45, 49, 57, 76, 60, 62, 52, 38, 6, 16, 27, 30, 41, 45, 49, 57, 76, 60, 6, 16)
+attribute_preference = PackedStringArray("CH", "KK", "GE", "IN", "KL", "MU", "FF")
+negative_preference = PackedStringArray("GG", "JZ", "NG", "AG", "RA", "HA", "TA")
+mr_bonus = 3
+transferable_increases = 0
+auto_skills = PackedStringArray("Schusswaffen", "Stichwaffen", "Wildnisleben", "Faehrtensuchen", "Waffenlos", "Faehrtensuchen", "Wildnisleben", "Tierkunde", "Pflanzenkunde", "Musizieren", "Sinnesschaerfe", "Speere", "Schleichen", "Selbstbeherrschung", "Koerperbeherrschung", "Klettern", "Schwimmen", "Lesen", "Tierkunde", "Pflanzenkunde", "Wunden heilen", "Koerperbeherrschung", "Klettern", "Schleichen", "Betoeren")
+auto_skill_targets = PackedInt32Array(99, 99, 11, 11, 99, 99, 99, 11, 11, 99, 99, 99, 11, 11, 11, 99, 99, 5, 99, 99, 99, 99, 99, 99, 99)
+auto_spells = PackedInt32Array(84, 62, 52, 38, 42, 82)

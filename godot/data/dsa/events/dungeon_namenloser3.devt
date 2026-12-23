@@ -1,0 +1,4831 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "final3",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §9 Ebene 3); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "final3.FN3-Zwoelf",
+   "title": "FN3-Zwoelf · A97: Das Zeichen der Zwölf (Götter/Kulte)",
+   "notes": "GK-2 (Nutzerentscheidung 22.12.2026): Götter/Kulte +3 des Besten; gelungen zwölf Stunden Selbstbeherrschung um 3 erleichtert und MR +1 für alle (Engine `sign_of_the_twelve`), 20 AP; misslungen 1W6 LE. Ein Versuch.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "set_flag": 1,
+    "text": 3,
+    "effect": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Beim ersten Betreten von FINAL3"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_sign_of_the_twelve_tried",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 36
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 36,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "text_3"
+     },
+     "ref": "select_hero_1"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_sign_of_the_twelve_tried",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Kaum habt Ihr den Fuß auf den schwarzen Boden dieser Halle gesetzt, da ist es, als hielte der Tempel den Atem an. Es wird nicht kälter. Es wird nicht dunkler. Aber irgendetwas hat bemerkt, dass Ihr da seid, und es ist nicht erschrocken. Es ist neugierig. {hero:select_hero_1} spürt es zuerst und tastet nach einem Stück Kreide.",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Strich um Strich zieht {hero:select_hero_1} das Zeichen auf den Boden: zwölf Linien, die sich in einem Punkt treffen, und bei jeder nennt {hero:select_hero_1:er} einen Namen, laut und ohne zu zittern. Praios. Rondra. Efferd. Die Dunkelheit weicht vor den Worten zurück wie ein Hund vor einem Stock. Als der zwölfte Name verklungen ist, atmet der Tempel wieder aus, und es klingt verärgert. Zwölf Stunden lang, für jeden Namen eine, wird dieses Zeichen Euren Geist beschirmen.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "sign_of_the_twelve",
+     "args": [],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Strich um Strich zieht {hero:select_hero_1} das Zeichen auf den Boden, zwölf Linien, zwölf Namen. Beim elften stockt {hero:select_hero_1:er}. Nur einen Herzschlag lang, doch in diese Lücke hinein sagt jemand einen dreizehnten, sehr leise und sehr freundlich. Die Kreide zerfällt zu Staub, und {hero:select_hero_1} krümmt sich, als hätte {hero:select_hero_1:ihn} eine Faust in den Magen getroffen. Ein zweites Mal wird {hero:select_hero_1:er} es hier nicht versuchen.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {},
+     "limit": 1
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-1",
+   "title": "FN3-1 · Der Mann in Schwarz",
+   "notes": "Nur wenn `final3_man_in_black_appeared` = 0 und ein Held den Salamanderstein (Item 279) trägt. Animation F3MAGIC.ACE.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "set_flag": 4,
+    "select_hero": 2,
+    "media": 1,
+    "text": 1,
+    "remove_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Gleich nach dem Betreten von FINAL3 (`final2_level3_just_entered` = 1; im Bildaufbau)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_level3_just_entered",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_man_in_black_appeared",
+       "value": false
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 279,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "set_flag_1",
+      "true": "media_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_level3_just_entered",
+     "value": false,
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     },
+     "carrying": {
+      "items": [
+       279
+      ],
+      "slot": null
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "animation",
+     "file": "F3MAGIC.ACE",
+     "index": 0,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 126
+      },
+      {
+       "file": "FINAL.LTX",
+       "index": 127
+      }
+     ],
+     "next": {
+      "out": "remove_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}",
+      "{hero:select_hero_2:sein}"
+     ]
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 279,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final3_salamander_stone_taken_by_man_in_black",
+     "value": true,
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "final3_man_in_black_appeared",
+     "value": true,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "final2_level3_just_entered",
+     "value": false,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-2",
+   "title": "FN3-2 · Die Gefährten bleiben zurück",
+   "notes": "Der erste NPC-Begleiter außer Ingramosch (NPC 2) verlässt die Gruppe.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "select_hero": 1,
+    "text": 2,
+    "party": 2,
+    "if": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Beim Betreten von FINAL3 (Dungeon wird aufgebaut)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1",
+      "none": "if_1"
+     },
+     "npc_only": true,
+     "exclude_companions": [
+      "ingramosch"
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 63
+      }
+     ],
+     "next": {
+      "out": "party_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:seine}"
+     ]
+    },
+    "party_1": {
+     "type": "party",
+     "action": "hero_leave",
+     "npc": "",
+     "ref": "select_hero_1",
+     "take_money": false,
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "any",
+       "state": "unavailable",
+       "value": true,
+       "except": [
+        "ingramosch"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 128
+      }
+     ],
+     "next": {
+      "out": "party_2"
+     },
+     "text_args": [
+      "{npc_first}",
+      "{npc_first}"
+     ]
+    },
+    "party_2": {
+     "type": "party",
+     "action": "leave",
+     "npc": "any",
+     "except": [
+      "ingramosch"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-3",
+   "title": "FN3-3 · Das Zahlenschloss (21,29)",
+   "notes": "Die Zahl ist 1945. Hinweistexte nur mit der Spieloption für Hinweise. Falsch: Fehlversuche `final3_number_lock_failures` +1, Geräusch bzw. Musik. (19,29) startet beim ersten Betreten eine Musik (`final3_music_played`, FN3-3-Musik).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 3,
+    "select_hero": 1,
+    "input_number": 1,
+    "text": 3,
+    "map_change": 1,
+    "media": 2,
+    "set_flag": 1,
+    "counter": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (21,29), solange `final3_number_lock_open` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_number_lock_open",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 51
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "input_number_1"
+     }
+    },
+    "input_number_1": {
+     "type": "input_number",
+     "counter": "tmp_number",
+     "min": "0",
+     "max": "9999",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "if_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_number",
+       "op": "==",
+       "value": 1945
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "counter_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 56
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 22,
+     "y": 29,
+     "change": "tile",
+     "value": "0x1a",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 85,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_number_lock_open",
+     "value": true,
+     "next": {}
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final3_number_lock_failures",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final3_number_lock_failures",
+       "op": "<=",
+       "value": 4
+      }
+     ],
+     "next": {
+      "true": "media_2",
+      "false": "text_3"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 170,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 57
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 58
+      }
+     ],
+     "next": {},
+     "voice": {
+      "file": "SPEECH",
+      "index": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-3-Musik",
+   "title": "FN3-3-Musik · Stimme (19,29)",
+   "notes": "Die Sprachprobe SP_F3_01 (SPEECH.DAT 15) spielt einmal; das Original nennt sie Nummer 0xF am Sprecher, nicht am Musikspieler.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "media": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (19,29), einmalig (`final3_music_played`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_music_played",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "speech",
+     "file": "SPEECH",
+     "index": 15,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_music_played",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-4",
+   "title": "FN3-4 · Die Namensstatue (6,23)",
+   "notes": "Die Antwort ist ARKANDOR, 8 Zeichen. Richtig: Feldobjekt (4,28) entfernt, Kachel 2.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "input_text": 1,
+    "text": 2,
+    "map_change": 2,
+    "set_flag": 1,
+    "combat": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Statue (6,23) (Objektcode 0x6b), solange `final3_name_riddle_solved` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "input_text_1"
+     }
+    },
+    "input_text_1": {
+     "type": "input_text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 32
+      }
+     ],
+     "answers": [
+      "ARKANDOR"
+     ],
+     "match": "exact",
+     "attempts": 1,
+     "max_length": 8,
+     "next": {
+      "correct": "text_1",
+      "wrong": "text_2",
+      "cancelled": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 34
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 4,
+     "y": 28,
+     "change": "remove",
+     "value": "",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 4,
+     "y": 28,
+     "change": "tile",
+     "value": "0x2",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_name_riddle_solved",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 35
+      }
+     ],
+     "next": {
+      "out": "combat_1"
+     },
+     "voice": {
+      "file": "SPEECH",
+      "index": 17
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {},
+     "groups": [
+      {
+       "monster": 82,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-4-6-21",
+   "title": "FN3-4-6-21 · Inschrift (6, 21)",
+   "notes": "Ungelöst: Sinnesschärfe +10 des ersten marschfähigen Helden zeigt die Silbe; gelöst: FN27.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 2,
+    "text": 4,
+    "select_hero": 1,
+    "hidden_check": 2,
+    "set_flag": 2,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Statue (6, 21) (Objektcode 0x6b)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 27
+      }
+     ],
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "AR"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_syllable_ar_read",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ar_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_or_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ka_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_nd_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_order_tried",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 36,
+      "modifier": 4
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final3_syllable_order_tried",
+     "value": true,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} sieht von einer zur anderen und wird sehr nachdenklich. „Die Diener des Namenlosen verdrehen alles, was den Zwölfen heilig ist“, sagt {hero:hidden_check_2:er} langsam. „Auch den Lauf der Sonne. Ihre Anrufung beginnt im Osten, wo das Licht geboren wird, und stürzt dann geradewegs nach Westen, wo es stirbt. Dort schreiten sie von Norden nach Süden. Und enden müssen sie vor dem südlichsten aller Bilder, denn im Süden steht die Sonne am höchsten, und genau dort wollen sie ihr den Rücken kehren.“ {hero:hidden_check_2:Er} schüttelt sich. „Ich wünschte, ich wüsste das nicht.“",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die Diener des Namenlosen beginnen ihre Anrufung im Osten, wenden sich nach Westen, schreiten dort von Norden nach Süden und enden vor dem südlichsten Bild. Vielleicht gehören die vier Silben der Statuen in dieser Folge gelesen.",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} murmelt sie vor sich hin, vorwärts, rückwärts und einmal gesungen. Eine Ordnung will sich nicht zeigen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-4-6-25",
+   "title": "FN3-4-6-25 · Inschrift (6, 25)",
+   "notes": "Ungelöst: Sinnesschärfe +10 des ersten marschfähigen Helden zeigt die Silbe; gelöst: FN27.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 2,
+    "text": 4,
+    "select_hero": 1,
+    "hidden_check": 2,
+    "set_flag": 2,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Statue (6, 25) (Objektcode 0x6b)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 27
+      }
+     ],
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "OR"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_syllable_or_read",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ar_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_or_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ka_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_nd_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_order_tried",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 36,
+      "modifier": 4
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final3_syllable_order_tried",
+     "value": true,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} sieht von einer zur anderen und wird sehr nachdenklich. „Die Diener des Namenlosen verdrehen alles, was den Zwölfen heilig ist“, sagt {hero:hidden_check_2:er} langsam. „Auch den Lauf der Sonne. Ihre Anrufung beginnt im Osten, wo das Licht geboren wird, und stürzt dann geradewegs nach Westen, wo es stirbt. Dort schreiten sie von Norden nach Süden. Und enden müssen sie vor dem südlichsten aller Bilder, denn im Süden steht die Sonne am höchsten, und genau dort wollen sie ihr den Rücken kehren.“ {hero:hidden_check_2:Er} schüttelt sich. „Ich wünschte, ich wüsste das nicht.“",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die Diener des Namenlosen beginnen ihre Anrufung im Osten, wenden sich nach Westen, schreiten dort von Norden nach Süden und enden vor dem südlichsten Bild. Vielleicht gehören die vier Silben der Statuen in dieser Folge gelesen.",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} murmelt sie vor sich hin, vorwärts, rückwärts und einmal gesungen. Eine Ordnung will sich nicht zeigen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-4-3-20",
+   "title": "FN3-4-3-20 · Inschrift (3, 20)",
+   "notes": "Ungelöst: Sinnesschärfe +10 des ersten marschfähigen Helden zeigt die Silbe; gelöst: FN27.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 2,
+    "text": 4,
+    "select_hero": 1,
+    "hidden_check": 2,
+    "set_flag": 2,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Statue (3, 20) (Objektcode 0x6b)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 27
+      }
+     ],
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "KA"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_syllable_ka_read",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ar_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_or_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ka_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_nd_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_order_tried",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 36,
+      "modifier": 4
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final3_syllable_order_tried",
+     "value": true,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} sieht von einer zur anderen und wird sehr nachdenklich. „Die Diener des Namenlosen verdrehen alles, was den Zwölfen heilig ist“, sagt {hero:hidden_check_2:er} langsam. „Auch den Lauf der Sonne. Ihre Anrufung beginnt im Osten, wo das Licht geboren wird, und stürzt dann geradewegs nach Westen, wo es stirbt. Dort schreiten sie von Norden nach Süden. Und enden müssen sie vor dem südlichsten aller Bilder, denn im Süden steht die Sonne am höchsten, und genau dort wollen sie ihr den Rücken kehren.“ {hero:hidden_check_2:Er} schüttelt sich. „Ich wünschte, ich wüsste das nicht.“",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die Diener des Namenlosen beginnen ihre Anrufung im Osten, wenden sich nach Westen, schreiten dort von Norden nach Süden und enden vor dem südlichsten Bild. Vielleicht gehören die vier Silben der Statuen in dieser Folge gelesen.",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} murmelt sie vor sich hin, vorwärts, rückwärts und einmal gesungen. Eine Ordnung will sich nicht zeigen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-4-3-22",
+   "title": "FN3-4-3-22 · Inschrift (3, 22)",
+   "notes": "Ungelöst: Sinnesschärfe +10 des ersten marschfähigen Helden zeigt die Silbe; gelöst: FN27.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 2,
+    "text": 4,
+    "select_hero": 1,
+    "hidden_check": 2,
+    "set_flag": 2,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Statue (3, 22) (Objektcode 0x6b)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 27
+      }
+     ],
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "ND"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_syllable_nd_read",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ar_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_or_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_ka_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_nd_read",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_syllable_order_tried",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final3_name_riddle_solved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 36,
+      "modifier": 4
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final3_syllable_order_tried",
+     "value": true,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} sieht von einer zur anderen und wird sehr nachdenklich. „Die Diener des Namenlosen verdrehen alles, was den Zwölfen heilig ist“, sagt {hero:hidden_check_2:er} langsam. „Auch den Lauf der Sonne. Ihre Anrufung beginnt im Osten, wo das Licht geboren wird, und stürzt dann geradewegs nach Westen, wo es stirbt. Dort schreiten sie von Norden nach Süden. Und enden müssen sie vor dem südlichsten aller Bilder, denn im Süden steht die Sonne am höchsten, und genau dort wollen sie ihr den Rücken kehren.“ {hero:hidden_check_2:Er} schüttelt sich. „Ich wünschte, ich wüsste das nicht.“",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die Diener des Namenlosen beginnen ihre Anrufung im Osten, wenden sich nach Westen, schreiten dort von Norden nach Süden und enden vor dem südlichsten Bild. Vielleicht gehören die vier Silben der Statuen in dieser Folge gelesen.",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Vier Statuen, vier Silben. {hero:hidden_check_2} murmelt sie vor sich hin, vorwärts, rückwärts und einmal gesungen. Eine Ordnung will sich nicht zeigen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-5",
+   "title": "FN3-5 · Die Säule mit der Drachenklaue (1,30)",
+   "notes": "Bei mehr als einem Lebenden verweigert der Held mit dem geringsten MU das Weitergehen; das Menü wiederholt sich, bis eine Lösung gelingt. ② je Versuch +1 Std., CH-Probe des Gewählten mit wachsendem Zuschlag (4, 6, 8 …, Zähler tmp_persuasion_modifier); ab 8 der Helfer W6 LE, und gelingt dem Verängstigten eine Jähzorn-Probe, schlägt er zurück (Helfer W10 LE). ③ Original-Fehler: AE ≥ 5 und Zauberprobe prüft das Original beim ersten marschfähigen Helden, die 6 AE zahlt der gewählte Magier – hier das gemeinte Verhalten (alles beim Gewählten). ④ der Held bleibt als eigene Gruppe zurück.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 4,
+    "select_hero": 6,
+    "text": 15,
+    "receive_item": 2,
+    "set_flag": 1,
+    "mc": 1,
+    "counter": 3,
+    "effect": 6,
+    "hidden_check": 3,
+    "split_group": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (1,30) (Objektcode 0x6b), solange `final3_dragon_claw_column_plundered` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_dragon_claw_column_plundered",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 30
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "select_hero_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 36
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 37
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 327,
+     "count": 1,
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 328,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_dragon_claw_column_plundered",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "courage"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 38
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_3:er}",
+      "{hero:select_hero_3:ihm}",
+      "{hero:select_hero_3:er}",
+      "{hero:select_hero_3}"
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "FINAL.LTX",
+         "index": 39
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "FINAL.LTX",
+         "index": 40
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "FINAL.LTX",
+         "index": 41
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text_ref": [
+        {
+         "file": "FINAL.LTX",
+         "index": 42
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4",
+      "o2": "text_5",
+      "o3": "text_11",
+      "o4": "text_15"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_persuasion_modifier",
+     "op": "set",
+     "value": 4,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {}
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": "select_hero_3",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_6",
+      "out": "effect_2"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 49
+      }
+     ],
+     "next": {
+      "out": "select_hero_4"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 50
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "charisma",
+      "modifier": 0,
+      "modifier_expr": "tmp_persuasion_modifier"
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_7",
+      "fail": "if_3"
+     },
+     "ref": "select_hero_4"
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+1",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 51
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_4}",
+      "{hero:select_hero_3}"
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_persuasion_modifier",
+       "op": ">=",
+       "value": 8
+      }
+     ],
+     "next": {
+      "false": "text_8",
+      "true": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_3:er}"
+     ]
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_persuasion_modifier",
+     "op": "add",
+     "value": 2,
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "negative",
+      "id": "temper",
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "succumb": "text_10",
+      "resist": "counter_3"
+     },
+     "ref": "select_hero_3"
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "effect_3"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_3:er}",
+      "{hero:select_hero_4}"
+     ]
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_4",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "tmp_persuasion_modifier",
+     "op": "add",
+     "value": 2,
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_4}"
+     ]
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_4",
+     "stat": "le",
+     "amount": "-1W10",
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "select_hero_5": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_6"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "select_hero_5"
+     }
+    },
+    "select_hero_6": {
+     "type": "select_hero",
+     "mode": "ref",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "ref": "select_hero_5",
+     "next": {
+      "none": "text_12",
+      "out": "if_4"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 47
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_5}"
+     ]
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "ae"
+       },
+       "who": "ref",
+       "ref": "select_hero_6",
+       "op": ">=",
+       "value": 5
+      }
+     ],
+     "next": {
+      "true": "hidden_check_3",
+      "false": "text_13"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "spell",
+      "id": 15,
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "effect_5",
+      "fail": "effect_6"
+     },
+     "ref": "select_hero_6"
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 46
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_6",
+     "stat": "ae",
+     "amount": "-6",
+     "next": {
+      "out": "text_14"
+     },
+     "spell_cost": true
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 45
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_6",
+     "stat": "ae",
+     "amount": "-6",
+     "next": {
+      "out": "text_13"
+     },
+     "spell_cost": true
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 48
+      }
+     ],
+     "next": {
+      "out": "split_group_1"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_3:ihn}"
+     ]
+    },
+    "split_group_1": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "select_hero_3",
+     "with_guest": false,
+     "keep_able": true,
+     "move": false,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-6-17-14",
+   "title": "FN3-6-17-14 · Geheimtür (17, 14)",
+   "notes": "Schlösser knacken +12 des ersten marschfähigen Helden.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 3,
+    "mc": 1,
+    "hidden_check": 1,
+    "map_change": 1,
+    "media": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (17, 14) (Objektcode 0x6a, F3SEC1), solange `final3_secret_door_17_14_open` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_secret_door_17_14_open",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 48,
+      "modifier": 12
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "text_3"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 17,
+     "y": 14,
+     "change": "tile",
+     "value": "0x38",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 172,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_secret_door_17_14_open",
+     "value": true,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 23
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-6-12-11",
+   "title": "FN3-6-12-11 · Geheimtür (12, 11)",
+   "notes": "Schlösser knacken +12 des ersten marschfähigen Helden.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 3,
+    "mc": 1,
+    "hidden_check": 1,
+    "map_change": 1,
+    "media": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (12, 11) (Objektcode 0x6a, F3SEC1), solange `final3_secret_door_12_11_open` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_secret_door_12_11_open",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 48,
+      "modifier": 12
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "text_3"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 12,
+     "y": 11,
+     "change": "tile",
+     "value": "0x37",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 172,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_secret_door_12_11_open",
+     "value": true,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 23
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-6-Täuschung",
+   "title": "FN3-6-Täuschung · Eine vermeintliche Geheimtür",
+   "notes": "2 %; Ja kostet 30 Min. und ist immer eine Täuschung.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "random": 1,
+    "select_hero": 1,
+    "text": 2,
+    "mc": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "random_1"
+     },
+     "where": "Jedes neue Feld in FINAL3 ohne anderes Ereignis (zuletzt geprüftes Feld)"
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 2
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+30",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 23
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-7-9-1",
+   "title": "FN3-7-9-1 · Statue",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf die Statue (9,1) oder (8,6) (Objektcode 0x6b)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 30
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-7-14-6",
+   "title": "FN3-7-14-6 · Statue",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf die Statue (14,6)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 25
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-7-Statue",
+   "title": "FN3-7-Statue · Statue",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf eine andere Statue (Objektcode 0x6b)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 27
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-7-Loch",
+   "title": "FN3-7-Loch · Das Loch",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf das Loch (9,29) (Objektcode 0x6c)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 31
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-7-Tür",
+   "title": "FN3-7-Tür · Die Doppeltür",
+   "notes": "Beide Flügel offen (Kacheln 0x18/0x19).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "map_change": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "map_change_1"
+     },
+     "where": "Blick auf die Doppeltür (17,3)/(17,4) (Objektcode 0x6d)"
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 17,
+     "y": 3,
+     "change": "tile",
+     "value": "0x18",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 17,
+     "y": 4,
+     "change": "tile",
+     "value": "0x19",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-7-Wand",
+   "title": "FN3-7-Wand · Wände F3WALL9",
+   "notes": "Kachel je nach Objektzustand 0x36 oder 0x37, ohne Text („Karte ändern“ auf dem auslösenden Feld: wechseln).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "map_change": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "map_change_1"
+     },
+     "where": "Blick auf eine Wand F3WALL9 (Objektcode 0x78)"
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "at": "trigger",
+     "change": "toggle",
+     "value": "0x36/0x37",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-8",
+   "title": "FN3-8 · Der Endkampf",
+   "notes": "Sonderkampf 0x493 (Kämpfe ab 0x493 werden gesondert behandelt, T6). Sieg: Salamanderstein zurück (falls genommen, `final3_salamander_stone_taken_by_man_in_black`), Ingramosch tritt als NPC 2 bei; Boden auf (21,4) (Wand weg), (21,5) und (23,8) (Zwergenstatue weg). Stirbt Ingramosch später, endet das Spiel.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 2,
+    "combat": 1,
+    "set_flag": 1,
+    "party": 1,
+    "receive_item": 1,
+    "map_change": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (22,8), (24,8), (23,7) oder (23,9), solange `final1_final_fight_won` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_final_fight_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "1171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_salamander_stone_taken_by_man_in_black",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "receive_item_1",
+      "false": "party_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_final_fight_won",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "party_1": {
+     "type": "party",
+     "action": "join",
+     "npc": "ingramosch",
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 279,
+     "count": 1,
+     "next": {
+      "out": "party_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 21,
+     "y": 4,
+     "change": "tile",
+     "value": "0x5",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 21,
+     "y": 5,
+     "change": "tile",
+     "value": "0x1",
+     "next": {
+      "out": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 23,
+     "y": 8,
+     "change": "tile",
+     "value": "0x1",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-9-31-3",
+   "title": "FN3-9-31-3 · Die Treppe hinaus",
+   "notes": "Erreichbar erst nach dem Endkampf (die Wand (21,4) ist dann Boden). Wie die Haustür nach dem Sieg (FN1-2): das Outro. Port: ist das Spiel schon gewonnen (`game_completed`), führt die Treppe ohne zweites Outro ins Haus.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 2,
+    "travel_to": 1,
+    "media": 10,
+    "text": 2,
+    "set_flag": 1,
+    "counter": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Treppe (31,3) (Objektcode 2)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_completed",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "travel_to_1",
+      "false": "if_2"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "TJOLMAR",
+     "x": 5,
+     "y": 12,
+     "dir": 0,
+     "special": "",
+     "next": {}
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO01",
+     "next": {
+      "out": "media_2"
+     },
+     "speech": [
+      45,
+      49
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 0
+      }
+     ]
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO02",
+     "next": {
+      "out": "media_3"
+     },
+     "speech": [
+      46,
+      51
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 1
+      }
+     ]
+    },
+    "media_3": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO03",
+     "next": {
+      "out": "media_4"
+     },
+     "speech": [
+      47
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 2
+      }
+     ]
+    },
+    "media_4": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO04",
+     "next": {
+      "out": "media_5"
+     },
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 3
+      }
+     ]
+    },
+    "media_5": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO05",
+     "next": {
+      "out": "media_6"
+     },
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 4
+      }
+     ]
+    },
+    "media_6": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO06",
+     "next": {
+      "out": "media_7"
+     },
+     "speech": [
+      50
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 5
+      }
+     ]
+    },
+    "media_7": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO07",
+     "next": {
+      "out": "media_8"
+     },
+     "speech": [
+      48
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 6
+      }
+     ]
+    },
+    "media_8": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO08",
+     "next": {
+      "out": "media_9"
+     },
+     "speech": [
+      52
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 7
+      }
+     ]
+    },
+    "media_9": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO09",
+     "next": {
+      "out": "set_flag_1"
+     },
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 8
+      }
+     ]
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "several_groups",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "media_10"
+     }
+    },
+    "media_10": {
+     "type": "media",
+     "kind": "music",
+     "file": "MUSIC",
+     "index": 40,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "media_10"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_completed",
+     "value": true,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_days_since_stone_lost",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "game_won",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-10",
+   "title": "FN3-10 · Schreibtische",
+   "notes": "(1,5): Sinnesschärfe +5, Schlösser knacken +15, Giftnadel W6 LE; Geheimfach einmalig (`final3_desk_secret_compartment_opened`). Im Original nicht erreichbar (F45): das Original erwartet Objektcode 0x68, die Tische tragen 0x67. Hier lösen die Tische selbst aus (Nutzerentscheidung 21.11.2026).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 3,
+    "text": 7,
+    "select_hero": 2,
+    "hidden_check": 2,
+    "mc": 1,
+    "effect": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf einen Schreibtisch (Modell F3TABLE); Godot übergibt das Feld in tmp_field_x/tmp_field_y"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "==",
+       "value": 11
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 28
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "==",
+       "value": 5
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "if_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 29
+      }
+     ],
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_desk_secret_compartment_opened",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "select_hero_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "skill",
+      "id": 13
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 59
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_4",
+      "success": "text_5"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 29
+      }
+     ],
+     "next": {}
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 48,
+      "modifier": 15
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_7",
+      "success": "text_6"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 60
+      }
+     ],
+     "next": {
+      "out": "hidden_check_2"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}"
+     ]
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 62
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 61
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:ihn}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 146,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_desk_secret_compartment_opened",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-23-29",
+   "title": "FN3-K-23-29 · Kampf beim Betreten (23, 29)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (23, 29); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_23_29_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 93,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_23_29_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-25-28",
+   "title": "FN3-K-25-28 · Kampf beim Betreten (25, 28)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (25, 28); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_25_28_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 116,
+       "count": 6,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_25_28_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-21-25",
+   "title": "FN3-K-21-25 · Kampf beim Betreten (21, 25)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (21, 25); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_21_25_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 115,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_21_25_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-4-29",
+   "title": "FN3-K-4-29 · Kampf beim Betreten (4, 29)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (4, 29); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_4_29_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 93,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_4_29_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-27-21",
+   "title": "FN3-K-27-21 · Kampf beim Betreten (27, 21)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (27, 21); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_27_21_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 115,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 116,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_27_21_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-11-23",
+   "title": "FN3-K-11-23 · Kampf beim Betreten (11, 23)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (11, 23); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_11_23_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 93,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 116,
+       "count": 4,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_11_23_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-19-19",
+   "title": "FN3-K-19-19 · Kampf beim Betreten (19, 19)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (19, 19); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_19_19_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 115,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 16,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_19_19_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-19-14",
+   "title": "FN3-K-19-14 · Kampf beim Betreten (19, 14)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (19, 14); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_19_14_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 17,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_19_14_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-8-12",
+   "title": "FN3-K-8-12 · Kampf beim Betreten (8, 12)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (8, 12); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_8_12_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 49,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_8_12_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-14-12",
+   "title": "FN3-K-14-12 · Kampf beim Betreten (14, 12)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (14, 12); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_14_12_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 49,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_14_12_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-7-2",
+   "title": "FN3-K-7-2 · Kampf beim Betreten (7, 2)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (7, 2); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_7_2_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 46,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 57,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_7_2_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-7-4",
+   "title": "FN3-K-7-4 · Kampf beim Betreten (7, 4)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (7, 4); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_7_4_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 46,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 57,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_7_4_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-13-1",
+   "title": "FN3-K-13-1 · Kampf beim Betreten (13, 1)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (13, 1); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_13_1_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 58,
+       "count": 4,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 56,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_13_1_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-K-14-29",
+   "title": "FN3-K-14-29 · Kampf beim Betreten (14, 29)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (14, 29); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final3_fight_14_29_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 103,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ],
+     "loot": [
+      329
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final3_fight_14_29_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final3.FN3-T",
+   "title": "FN3-T · Türen",
+   "notes": "Türsystem (DUNGEONS.md §3). (15,29): Tür 1, Schlosstyp 4, offen 0x0a; (19,24): Tür 2, Schlosstyp 4, offen 0x09; (23,23): Tür 3, Schlosstyp 4, offen 0x09; (10,23): Tür 4, Schlosstyp 6, offen 0x0a; (9,13): Tür 5, Schlosstyp 7, offen 0x09; (13,20): Tür 6, Schlosstyp 4, offen 0x0a; (15,19): Tür 7, Schlosstyp 5, offen 0x09; (22,19): Tür 8, Schlosstyp 13, offen 0x0a; (21,18): Tür 9, Schlosstyp 5, offen 0x09; (25,17): Tür 10, Schlosstyp 8, offen 0x0a; (12,1): Tür 11, Schlosstyp 1, offen 0x0a. Tür 8 braucht die Drachenklaue (328). Kampffeld (14,29): Beute Kult-Dokument (329).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 3",
+   "next_ids": {
+    "if": 22,
+    "effect": 11,
+    "map_change": 11
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf eine Tür (Objektcode 1) – Godot übergibt die Türnummer (tmp_door_number)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "if_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "1"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 15,
+     "y": 29,
+     "change": "tile",
+     "value": "0xa",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "if_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "2"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 19,
+     "y": 24,
+     "change": "tile",
+     "value": "0x9",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "if_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "3"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 23,
+     "y": 23,
+     "change": "tile",
+     "value": "0x9",
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 4
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "if_9"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "4"
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 10,
+     "y": 23,
+     "change": "tile",
+     "value": "0xa",
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 5
+      }
+     ],
+     "next": {
+      "true": "effect_5",
+      "false": "if_11"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "5"
+     ],
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_5"
+     }
+    },
+    "map_change_5": {
+     "type": "map_change",
+     "location": "",
+     "x": 9,
+     "y": 13,
+     "change": "tile",
+     "value": "0x9",
+     "next": {}
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 6
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "if_13"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "6"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "6"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_6"
+     }
+    },
+    "map_change_6": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 20,
+     "change": "tile",
+     "value": "0xa",
+     "next": {}
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 7
+      }
+     ],
+     "next": {
+      "true": "effect_7",
+      "false": "if_15"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "7"
+     ],
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_7"
+     }
+    },
+    "map_change_7": {
+     "type": "map_change",
+     "location": "",
+     "x": 15,
+     "y": 19,
+     "change": "tile",
+     "value": "0x9",
+     "next": {}
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 8
+      }
+     ],
+     "next": {
+      "true": "effect_8",
+      "false": "if_17"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "8"
+     ],
+     "next": {
+      "out": "if_16"
+     }
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "8"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_8"
+     }
+    },
+    "map_change_8": {
+     "type": "map_change",
+     "location": "",
+     "x": 22,
+     "y": 19,
+     "change": "tile",
+     "value": "0xa",
+     "next": {}
+    },
+    "if_17": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 9
+      }
+     ],
+     "next": {
+      "true": "effect_9",
+      "false": "if_19"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "9"
+     ],
+     "next": {
+      "out": "if_18"
+     }
+    },
+    "if_18": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "9"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_9"
+     }
+    },
+    "map_change_9": {
+     "type": "map_change",
+     "location": "",
+     "x": 21,
+     "y": 18,
+     "change": "tile",
+     "value": "0x9",
+     "next": {}
+    },
+    "if_19": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "effect_10",
+      "false": "if_21"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "10"
+     ],
+     "next": {
+      "out": "if_20"
+     }
+    },
+    "if_20": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "10"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_10"
+     }
+    },
+    "map_change_10": {
+     "type": "map_change",
+     "location": "",
+     "x": 25,
+     "y": 17,
+     "change": "tile",
+     "value": "0xa",
+     "next": {}
+    },
+    "if_21": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 11
+      }
+     ],
+     "next": {
+      "true": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "11"
+     ],
+     "next": {
+      "out": "if_22"
+     }
+    },
+    "if_22": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "11"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_11"
+     }
+    },
+    "map_change_11": {
+     "type": "map_change",
+     "location": "",
+     "x": 12,
+     "y": 1,
+     "change": "tile",
+     "value": "0xa",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

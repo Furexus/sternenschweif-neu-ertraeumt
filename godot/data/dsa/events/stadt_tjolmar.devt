@@ -1,0 +1,797 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "tjolmar",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/ORTE_UND_EREIGNISSE.md §10); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "tjolmar.TJ1",
+   "title": "TJ1 · Ingramoschs Tür",
+   "notes": "Analüs: −10 AE (Magier mit Stab ab Stufe 4 zahlen 2 weniger, AE wie Zauberkosten); Foramen: die gesamte AE. Beide öffnen die Tür nicht (reine Auskunft). Eindringen: erster NPC-Begleiter (marschfähig, Kennung ≠ 4) verlässt die Gruppe – nur in b/c (`game_npc_farewell_pending` := 0x7f bei Kennung 3, sonst 0x63). Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §10",
+   "next_ids": {
+    "travel_to": 1,
+    "diary": 2,
+    "set_flag": 3,
+    "if": 7,
+    "select_hero": 3,
+    "text": 22,
+    "party": 1,
+    "mc": 6,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf das Feld (5,13); außerdem Blick auf (5,10) (dort zuerst Wohnhaus-Ortscode, danach trotzdem dieses Ereignis – Doppelauslösung, vermutlich Versehen)"
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "FINAL1",
+     "x": 28,
+     "y": 1,
+     "dir": 0,
+     "special": "",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 385
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tjolmar_vault_entered",
+     "value": true,
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tjolmar_vault_entered",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "travel_to_1",
+      "false": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 279,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "if_5"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1",
+      "none": "travel_to_1"
+     },
+     "npc_only": true,
+     "exclude_companions": [
+      "helen"
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 27
+      }
+     ],
+     "next": {
+      "out": "party_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "party_1": {
+     "type": "party",
+     "action": "hero_leave",
+     "npc": "",
+     "ref": "select_hero_1",
+     "take_money": false,
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 12
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 13
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tjolmar_dwarf_at_ingramosch_door_talked",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "set_flag_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 99
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 3
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4",
+      "o2": "text_5",
+      "o3": "text_8"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tjolmar_dwarf_at_ingramosch_door_talked",
+     "value": true,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 5
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 6
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 7
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_6",
+      "o3": "text_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "class",
+       "values": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_15",
+      "true": "text_16"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 12
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 13
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tjolmar_dwarf_without_stone_met",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_10",
+      "false": "set_flag_3"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Der Zwerg öffnet erneut und seufzt, als er Euch erkennt. „Ihr schon wieder? Habt Ihr inzwischen etwas zu sagen?“ Als Ihr schweigt, schließt er kopfschüttelnd die Tür.",
+     "next": {
+      "out": "text_9"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 99
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Ihr klopft. Nach einer Weile hört Ihr schwere Schritte, ein Riegel wird zurückgeschoben, und ein stämmiger Zwerg mit graumeliertem Bart öffnet die Tür einen Spalt. Kühl mustert er Euch. „Ingramosch ist nicht zu sprechen. Was wollt Ihr?“",
+     "next": {
+      "out": "mc_5"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 99
+     }
+    },
+    "mc_5": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Man hat uns viel von Ingramosch erzählt.",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Wir wollten ihn nur kennenlernen.",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Verzeihung, falsche Tür.",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_12",
+      "o2": "text_13",
+      "o3": "text_14"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "tjolmar_dwarf_without_stone_met",
+     "value": true,
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "In Tjolmar hat uns an Ingramoschs Tür ein wortkarger Zwerg abgewiesen: Ingramosch sei nicht zu sprechen. Ohne guten Grund lässt er niemanden herein.",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Der Zwerg hebt eine buschige Braue. „So, so. In diesen Zeiten klopfen viele an diese Tür – Händler, Neugierige und solche, die uns Tjolmarer für Verräter halten. Habt Ihr etwas Wichtiges zu sagen, dann kommt wieder, wenn Ihr es auch aussprechen könnt.“ Er tritt einen Schritt vor, sodass Ihr unwillkürlich zurückweicht, nickt Euch höflich, aber bestimmt zu und schließt die Tür. Ihr hört, wie der Riegel wieder vorgeschoben wird.",
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "Der Zwerg hebt eine buschige Braue. „So, so. In diesen Zeiten klopfen viele an diese Tür – Händler, Neugierige und solche, die uns Tjolmarer für Verräter halten. Habt Ihr etwas Wichtiges zu sagen, dann kommt wieder, wenn Ihr es auch aussprechen könnt.“ Er tritt einen Schritt vor, sodass Ihr unwillkürlich zurückweicht, nickt Euch höflich, aber bestimmt zu und schließt die Tür. Ihr hört, wie der Riegel wieder vorgeschoben wird.",
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text": "„Das kommt vor.“ Ohne ein weiteres Wort schließt der Zwerg die Tür.",
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 15
+      },
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 16
+      }
+     ],
+     "next": {}
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 15
+      },
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "mc_6"
+     }
+    },
+    "mc_6": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 18
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 19
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TJOLMAR.LTX",
+         "index": 20
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_17",
+      "o2": "text_20"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 21
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "ref": null,
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "ae"
+       },
+       "who": "ref",
+       "ref": "select_hero_2",
+       "op": ">=",
+       "value": 10
+      }
+     ],
+     "next": {
+      "false": "text_18",
+      "true": "text_19"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "mc_6"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ae",
+     "amount": "-10",
+     "next": {
+      "out": "mc_6"
+     },
+     "spell_cost": true
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}"
+     ]
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 21
+      }
+     ],
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "ref": null,
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "ae"
+       },
+       "who": "ref",
+       "ref": "select_hero_3",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "false": "text_21",
+      "true": "text_22"
+     }
+    },
+    "text_21": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "mc_6"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "ae",
+     "amount": "=0",
+     "next": {
+      "out": "mc_6"
+     }
+    },
+    "text_22": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOLMAR.LTX",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_3:seine}"
+     ]
+    }
+   }
+  }
+ ]
+}

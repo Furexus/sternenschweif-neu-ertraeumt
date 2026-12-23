@@ -1,0 +1,166 @@
+{
+ "titel": "Kapitel 13: Rückweg durch die Binge, Goldschlüssel aus dem Portal zurück und an den Ingerimm-Tempel, Melina wieder aufnehmen",
+ "quelle": "Dracon (Star Trail, Finsterkoppen); DUNGEONS.md §7, ORTE_UND_EREIGNISSE.md FK7",
+ "start": "12_binge_ebene7",
+ "schritte": [
+  {
+   "testhilfe": "win auto on"
+  },
+  {
+   "klopfe": [
+    0,
+    18
+   ]
+  },
+  {
+   "erwarte": {
+    "karte": "BINGE5"
+   }
+  },
+  {
+   "klopfe": [
+    0,
+    18
+   ]
+  },
+  {
+   "erwarte": {
+    "karte": "BINGE4"
+   }
+  },
+  {
+   "kontrollpunkt": "13_binge_ebene4_west"
+  },
+  {
+   "antworten": [
+    "Nein"
+   ]
+  },
+  {
+   "klopfe": [
+    10,
+    13
+   ]
+  },
+  {
+   "erwarte": {
+    "merker": "binge4_pit_covered",
+    "wert": 1
+   }
+  },
+  {
+   "antworten": [
+    -1
+   ]
+  },
+  {
+   "klopfe": [
+    12,
+    12
+   ]
+  },
+  {
+   "erwarte": {
+    "karte": "BINGE3"
+   }
+  },
+  {
+   "klopfe": [
+    0,
+    14
+   ]
+  },
+  {
+   "erwarte": {
+    "karte": "BINGE2"
+   }
+  },
+  {
+   "gehe": [
+    13,
+    5
+   ]
+  },
+  {
+   "antworten": [
+    "Ja"
+   ]
+  },
+  {
+   "klopfe": [
+    13,
+    4
+   ]
+  },
+  {
+   "erwarte": {
+    "feld": [
+     13,
+     3
+    ]
+   }
+  },
+  {
+   "erwarte": {
+    "gegenstand": 195
+   }
+  },
+  {
+   "klopfe": [
+    9,
+    0
+   ]
+  },
+  {
+   "erwarte": {
+    "karte": "FINSTER"
+   }
+  },
+  {
+   "kontrollpunkt": "13_binge_verlassen"
+  },
+  {
+   "antworten": [
+    "Ja"
+   ]
+  },
+  {
+   "klopfe": [
+    20,
+    17
+   ]
+  },
+  {
+   "erwarte": {
+    "ohne_gegenstand": 195
+   }
+  },
+  {
+   "klopfe": [
+    20,
+    11
+   ]
+  },
+  {
+   "erwarte": {
+    "feld": [
+     20,
+     10
+    ]
+   }
+  },
+  {
+   "vereine": "Melina"
+  },
+  {
+   "erwarte": {
+    "merker": "finster_banned_dwarves_angry",
+    "wert": 0
+   }
+  },
+  {
+   "kontrollpunkt": "13_binge_rueckweg"
+  }
+ ],
+ "hinweis": "An der Grube in Ebene 4 nicht springen, sondern mit dem Hebel (10,13) abdecken; den Erzhaufen am Weg zur Treppe abbrechen. Der Silberschlüssel öffnet den rechten Portalflügel von innen und gibt den Goldschlüssel frei, den der Priester zurück will."
+}

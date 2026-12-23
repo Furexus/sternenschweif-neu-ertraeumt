@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mireth-Editor</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="junctions.css">
+</head>
+<body>
+<nav id="tabs">
+  <b class="brand">Mireth</b>
+  <button data-ws="events" class="active">Ereignisse &amp; Gespräche</button>
+  <button data-ws="texts">Weggabelungs-Texte</button>
+  <button data-ws="junctions">Weggabelungen</button>
+</nav>
+
+<!-- ======================================================= Ereignisse -->
+<div id="ws-events" class="ws">
+  <header class="toolbar">
+    <div class="tb-group">
+      <span id="mode-badge" class="mode-badge" title="Regelwerk der Datei">–</span>
+      <select id="file-select" title="Ereignisse: Mireth .evt (godot/data/events), DSA .devt (godot/data/dsa/events); Gespräche: Mireth .tlk (godot/data/dialogs), DSA .dtlk (godot/data/dsa/dialogs)"></select>
+      <button id="btn-new-file" title="Neue Ereignis- oder Gesprächsdatei">Neu …</button>
+      <button id="btn-open-local" title="Beliebige .evt/.devt/.tlk/.dtlk-Datei vom Rechner laden">Öffnen …</button>
+      <button id="btn-save" class="primary" title="Speichern (Strg+S)">Speichern</button>
+      <button id="btn-saveas">Speichern unter …</button>
+      <button id="btn-download" title="Datei herunterladen">⤓</button>
+      <span id="file-state"></span>
+    </div>
+    <div class="tb-group">
+      <select id="event-select" title="Ereignis wählen"></select>
+      <button id="btn-new-event">+ Ereignis</button>
+      <button id="btn-dup-event">Duplizieren</button>
+      <button id="btn-copy-event" title="Ereignis bzw. Gespräch in eine andere Datei derselben Art kopieren">Kopieren nach …</button>
+      <button id="btn-del-event" class="danger">Löschen</button>
+      <button id="btn-convert" title="Ganze Datei ins andere Regelwerk umwandeln (DSA ↔ Mireth) – als neue Datei">Umwandeln …</button>
+    </div>
+    <div class="tb-group">
+      <button id="btn-undo" title="Rückgängig (Strg+Z)">↶</button>
+      <button id="btn-redo" title="Wiederholen (Strg+Y)">↷</button>
+      <button id="btn-fit" title="Alles einpassen (F, Doppelklick)">Einpassen</button>
+      <button id="btn-overview" title="Verteilung, Proben und Helden über alle Ereignisse">Übersicht</button>
+    </div>
+    <div class="tb-group">
+      <button id="btn-ends" class="toggle" title="Alle Knoten hervorheben, an denen das Ereignis enden kann">Enden</button>
+      <button id="btn-anc" class="toggle" title="Alle Knoten hervorheben, die zum gewählten Knoten führen können">Vorgänger</button>
+      <button id="btn-todo" class="toggle" title="Knoten mit TODO hervorheben (Häkchen im Eigenschaftsfenster oder Notiz mit „TODO“)">TODO</button>
+      <button id="btn-colors" title="Farben einstellen">Farben …</button>
+    </div>
+    <div class="tb-group">
+      <input id="node-search" type="search" placeholder="Knoten suchen … (Strg+F)" title="Sucht in ID, Typ und allen Texten; Enter = nächster Treffer, Umschalt+Enter = voriger">
+      <span id="search-count" class="dim"></span>
+      <span id="zoom">100 %</span>
+    </div>
+  </header>
+  <main>
+    <section id="viewport">
+      <div id="world">
+        <svg id="edges" width="1" height="1">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"></path>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+      <footer id="statusbar">
+        <span id="issue-count" title="Klick: zum nächsten Fehler bzw. Hinweis springen"></span>
+        <button id="issue-toggle" class="small" title="Liste ein-/ausklappen">Liste</button>
+        <div id="issues"></div>
+      </footer>
+    </section>
+    <aside id="inspector"></aside>
+    <section id="ev-overview" class="overview hidden"></section>
+  </main>
+</div>
+
+<!-- ======================================================= Weggabelungs-Texte -->
+<div id="ws-texts" class="ws hidden">
+  <header class="toolbar">
+    <div class="tb-group">
+      <select id="tx-file" title="Textdatei in godot/data/junctions"></select>
+      <button id="tx-save" class="primary" title="Speichern (Strg+S)">Speichern</button>
+      <button id="tx-undo" title="Rückgängig (Strg+Z)">↶</button>
+      <button id="tx-redo" title="Wiederholen (Strg+Y)">↷</button>
+    </div>
+    <div class="tb-group" id="tx-views">
+      <button data-view="pools">Bausteine</button>
+      <button data-view="scenery">Landschaft</button>
+      <button data-view="looks">Schilder</button>
+      <button data-view="ways">Wegarten</button>
+      <button data-view="dests">Ziele</button>
+    </div>
+    <span id="tx-state"></span>
+  </header>
+  <main>
+    <nav id="tx-pools" class="sidelist"></nav>
+    <section class="center">
+      <div id="tx-matrix"></div>
+      <div id="tx-listbar"></div>
+      <div id="tx-cards"></div>
+      <div id="tx-preview" class="preview"></div>
+    </section>
+    <aside id="tx-inspector" class="inspector"></aside>
+  </main>
+</div>
+
+<!-- ======================================================= Weggabelungen -->
+<div id="ws-junctions" class="ws hidden">
+  <header class="toolbar">
+    <div class="tb-group">
+      <select id="jn-file" title="Kreuzungsdatei in godot/data/junctions"></select>
+      <button id="jn-newfile">Neu …</button>
+      <button id="jn-save" class="primary" title="Speichern (Strg+S)">Speichern</button>
+      <button id="jn-saveas">Speichern unter …</button>
+    </div>
+    <div class="tb-group">
+      <button id="jn-new">+ Kreuzung</button>
+      <button id="jn-dup">Duplizieren</button>
+      <button id="jn-del" class="danger">Löschen</button>
+      <button id="jn-undo" title="Rückgängig (Strg+Z)">↶</button>
+      <button id="jn-redo" title="Wiederholen (Strg+Y)">↷</button>
+    </div>
+    <span id="jn-state"></span>
+  </header>
+  <main>
+    <nav id="jn-list" class="sidelist"></nav>
+    <section class="center">
+      <div class="jn-top">
+        <div id="jn-compass"></div>
+        <div id="jn-topo"></div>
+      </div>
+      <div id="jn-preview" class="preview"></div>
+    </section>
+    <aside id="jn-inspector" class="inspector"></aside>
+  </main>
+</div>
+
+<div id="menu"></div>
+<dialog id="modal"></dialog>
+<div id="toast"></div>
+<datalist id="dl-items"></datalist>
+<datalist id="dl-flags"></datalist>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

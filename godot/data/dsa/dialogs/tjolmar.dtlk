@@ -1,0 +1,3347 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "tjolmar",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "tjolmar.TJOL04",
+   "title": "TJOL04 · Rahjane Elbenfeld",
+   "notes": "Gesprächsskript TJOL04.TLK, Gesprächsnummer 0x61, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Rahjane Elbenfeld",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 84
+     },
+     "tolerance": 5,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL04.TLK",
+      "number": 97,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL04.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL04.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "rahja",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "sequence_3"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL04.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL04.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL04.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL05",
+   "title": "TJOL05 · Boromil Bjaldorn",
+   "notes": "Gesprächsskript TJOL05.TLK, Gesprächsnummer 0x62, Rückruf 24. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 6,
+    "topics": 1,
+    "effect": 2,
+    "end": 2,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Boromil Bjaldorn",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 85
+     },
+     "tolerance": 5,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL05.TLK",
+      "number": 98,
+      "callback": 24
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL05.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL05.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "text_3",
+      "k4": "effect_2",
+      "k5": "common_answer_4",
+      "k6": "sequence_1",
+      "k7": "sequence_2"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL05.TLK",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_lodging",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_meal",
+     "args": [],
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL05.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL05.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL08B",
+   "title": "TJOL08B · Tronje Hasgarsson",
+   "notes": "Gesprächsskript TJOL08B.TLK, Gesprächsnummer 0x96, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 4,
+    "topics": 1,
+    "sequence": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Tronje Hasgarsson",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 90
+     },
+     "tolerance": 6,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL08B.TLK",
+      "number": 150,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "sequence_1"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL08B.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL09",
+   "title": "TJOL09 · Erolfone Lotosstaub",
+   "notes": "Gesprächsskript TJOL09.TLK, Gesprächsnummer 0x66, Rückruf 28. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 14,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 5,
+    "mc": 2,
+    "end": 3,
+    "if": 2,
+    "effect": 5,
+    "counter": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Erolfone Lotosstaub",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 91
+     },
+     "tolerance": 6,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL09.TLK",
+      "number": 102,
+      "callback": 28
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL09.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "rahja",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "sequence_4",
+      "k5": "text_8",
+      "k6": "common_answer_6",
+      "k7": "text_12",
+      "k8": "sequence_5"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL09.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL09.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1",
+       "stay": true
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_1",
+      "o2": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": "500*party_size"
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "text_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 377
+      }
+     ],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+8",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-500*party_size",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_tavern_leave",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1",
+       "stay": true
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "effect_3",
+      "s2": "common_answer_5"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2",
+      "o2": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": "500*party_size"
+      }
+     ],
+     "next": {
+      "false": "text_10",
+      "true": "text_11"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 377
+      }
+     ],
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+8",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-500*party_size",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_tavern_leave",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL09.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_13",
+      "s2": "text_14",
+      "s3": "common_answer_7"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL09.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL09.TLK",
+       "index": 8
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL10",
+   "title": "TJOL10 · Dugobalosch",
+   "notes": "Gesprächsskript TJOL10.TLK, Gesprächsnummer 0x67, Rückruf 23. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 3,
+    "common_answer": 5,
+    "topics": 1,
+    "effect": 1,
+    "counter": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Dugobalosch",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 92
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL10.TLK",
+      "number": 103,
+      "callback": 23
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL10.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL10.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "ingerimm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "text_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL10.TLK",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "ban_from_smithy",
+     "args": [],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL11",
+   "title": "TJOL11 · Halrima, Tochter des Jorma",
+   "notes": "Gesprächsskript TJOL11.TLK, Gesprächsnummer 0x68, Rückruf 23. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 2,
+    "effect": 1,
+    "counter": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Halrima, Tochter des Jorma",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 93
+     },
+     "tolerance": 2,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL11.TLK",
+      "number": 104,
+      "callback": 23
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL11.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "ingerimm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "text_4"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL11.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL11.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL11.TLK",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "ban_from_smithy",
+     "args": [],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL17",
+   "title": "TJOL17 · Ein Zwerg",
+   "notes": "Gesprächsskript TJOL17.TLK, Gesprächsnummer 0x6d, Rückruf 23. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 4,
+    "topics": 1,
+    "text": 1,
+    "effect": 1,
+    "counter": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ein Zwerg",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 98
+     },
+     "tolerance": 2,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL17.TLK",
+      "number": 109,
+      "callback": 23
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "text_1"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL17.TLK",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "ban_from_smithy",
+     "args": [],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL01",
+   "title": "TJOL01 · Der oberste Jäger",
+   "notes": "Gesprächsskript TJOL01.TLK, Gesprächsnummer 0x5e, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 6,
+    "topics": 1,
+    "sequence": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Der oberste Jäger",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 81
+     },
+     "tolerance": 2,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL01.TLK",
+      "number": 94,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL01.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL01.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "firun",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "ifirn",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "sequence_2",
+      "k4": "common_answer_5",
+      "k5": "sequence_3"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL01.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL01.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL01.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL02",
+   "title": "TJOL02 · Bruder Inradon",
+   "notes": "Gesprächsskript TJOL02.TLK, Gesprächsnummer 0x5f, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 3,
+    "common_answer": 6,
+    "topics": 1,
+    "sequence": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Bruder Inradon",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 82
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL02.TLK",
+      "number": 95,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL02.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL02.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "ingerimm",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL02.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL03",
+   "title": "TJOL03 · Tochter des Jägers",
+   "notes": "Gesprächsskript TJOL03.TLK, Gesprächsnummer 0x60, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 3,
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Tochter des Jägers",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 83
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL03.TLK",
+      "number": 96,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL03.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "ifirn",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "firun",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "common_answer_4",
+      "k4": "sequence_2"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL03.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL03.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL06",
+   "title": "TJOL06 · Fuhrfrau Fahrandin",
+   "notes": "Gesprächsskript TJOL06.TLK, Gesprächsnummer 0x63, Rückruf 24. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md Thema TJOLMAR steht zweimal im Skript; die Zeilen des zweiten Blocks sind angehängt (Vermutung: sie gehören zum selben Thema).",
+   "next_ids": {
+    "text": 3,
+    "common_answer": 7,
+    "topics": 1,
+    "effect": 2,
+    "end": 2,
+    "sequence": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Fuhrfrau Fahrandin",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 86
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL06.TLK",
+      "number": 99,
+      "callback": 24
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL06.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "effect_1",
+      "k4": "effect_2",
+      "k5": "sequence_1",
+      "k6": "sequence_2",
+      "k7": "sequence_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_lodging",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_meal",
+     "args": [],
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL06.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL06.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL07",
+   "title": "TJOL07 · Dugdolf der Dicke",
+   "notes": "Gesprächsskript TJOL07.TLK, Gesprächsnummer 0x64, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Dugdolf der Dicke",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 87
+     },
+     "tolerance": 0,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "text_1"
+     },
+     "dsa": {
+      "tlk": "TJOL07.TLK",
+      "number": 100,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL07.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL12",
+   "title": "TJOL12 · Irion",
+   "notes": "Gesprächsskript TJOL12.TLK, Gesprächsnummer 0x69, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 3,
+    "common_answer": 6,
+    "topics": 1,
+    "sequence": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Irion",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 94
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL12.TLK",
+      "number": 105,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL12.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL12.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL12.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL13",
+   "title": "TJOL13 · Roglom, Sohn des Radresch",
+   "notes": "Gesprächsskript TJOL13.TLK, Gesprächsnummer 0x6a, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 4,
+    "topics": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Roglom, Sohn des Radresch",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 95
+     },
+     "tolerance": 3,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL13.TLK",
+      "number": 106,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL14",
+   "title": "TJOL14 · Halina Druffin",
+   "notes": "Gesprächsskript TJOL14.TLK, Gesprächsnummer 0x6b, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Halina Druffin",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 96
+     },
+     "tolerance": 0,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "text_1"
+     },
+     "dsa": {
+      "tlk": "TJOL14.TLK",
+      "number": 107,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL14.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL15",
+   "title": "TJOL15 · Ugdalf Abelmin",
+   "notes": "Gesprächsskript TJOL15.TLK, Gesprächsnummer 0x6c, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ugdalf Abelmin",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 97
+     },
+     "tolerance": 5,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL15.TLK",
+      "number": 108,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL15.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL07B",
+   "title": "TJOL07B · Andira Varnost",
+   "notes": "Gesprächsskript TJOL07B.TLK, Gesprächsnummer 0x95, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 5,
+    "topics": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Andira Varnost",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 88
+     },
+     "tolerance": 5,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL07B.TLK",
+      "number": 149,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL08",
+   "title": "TJOL08 · Mutter Wittekind",
+   "notes": "Gesprächsskript TJOL08.TLK, Gesprächsnummer 0x65, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 3,
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 2,
+    "effect": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Mutter Wittekind",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 89
+     },
+     "tolerance": 5,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL08.TLK",
+      "number": 101,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL08.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "effect_1",
+      "k4": "common_answer_4",
+      "k5": "common_answer_5"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL08.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL08.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tjolmar.TJOL20",
+   "title": "TJOL20 · Hanthar Henkelbrandt",
+   "notes": "Gesprächsskript TJOL20.TLK, Gesprächsnummer 0x9e, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 4,
+    "text": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Hanthar Henkelbrandt",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 19
+     },
+     "tolerance": 5,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TJOL20.TLK",
+      "number": 158,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "common_answer_7",
+      "k5": "common_answer_8",
+      "k6": "sequence_4"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL20.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_5",
+      "s2": "common_answer_6"
+     }
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_9"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TJOL20.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

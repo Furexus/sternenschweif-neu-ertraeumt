@@ -1,0 +1,19 @@
+{
+ "titel": "Kapitel 21: Blutzinnen – der Salamanderstein beim toten Schwarzmagier, wieder hinaus",
+ "quelle": "Dracon (Star Trail, Blood Peaks); DUNGEONS.md 8 (BZ3-1, BZ2-5, BZ2-8, Türsystem)",
+ "hinweis": "Von Ebene 3 über die Treppe (26,2) hinab nach Ebene 2 (26,6) – die Treppe (22,14) endet vor der unüberwindlichen Tür 40. Durch die Gänge zum Zellentrakt; die Zellentür (2,22) bricht die Gruppe auf. In der Zelle liegt der verdurstete Schwarzmagier mit dem Salamanderstein. Erbeutete Säbel bleiben liegen. Zurück über dieselbe Treppe und durch den Ausgang (1,16) von Ebene 3 hinaus zur Kreuzung 170. Die Spinnenkönigin (BZ2-19) bleibt unberührt: ohne Phiolenschutz tötet sie jeden.",
+ "start": "20_blutzinnen",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"klopfe": [26, 2]},
+  {"erwarte": {"karte": "BLUT2"}},
+  {"immer": {"süßlicher Geruch": "Ja", "Leiche um": "Ja"}},
+  {"wiederhole": [{"gehe": [1, 22]}], "bis": {"merker": "game_salamander_stone_with_black_mages", "wert": 2}, "max": 4},
+  {"erwarte": {"gegenstand": 279}},
+  {"ablegen": {"3": 0}},
+  {"kontrollpunkt": "21_stein"},
+  {"wiederhole": [{"klopfe": [27, 6]}], "bis": {"karte": "BLUT3"}, "max": 4},
+  {"wiederhole": [{"klopfe": [1, 16]}], "bis": {"karte": "OVERLAND"}, "max": 4},
+  {"kontrollpunkt": "21_draussen"}
+ ]
+}

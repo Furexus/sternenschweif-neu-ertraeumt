@@ -1,0 +1,73 @@
+[gd_scene load_steps=13 format=3 uid="uid://ccvmvyxpfq0ca"]
+
+[ext_resource type="Script" uid="uid://ynoad3705wa1" path="res://locations/exploration_mode.gd" id="1_anzge"]
+[ext_resource type="Script" uid="uid://dmia0at6rdcv8" path="res://locations/map_loader.gd" id="2_krtld"]
+[ext_resource type="Script" uid="uid://62epwfvihebg" path="res://locations/player.gd" id="3_splr"]
+[ext_resource type="Script" uid="uid://b8p6wi0uhihl" path="res://locations/sky/location_sky.gd" id="4_sky"]
+[ext_resource type="PackedScene" path="res://locations/sky/WeatherEffects.tscn" id="5_weather"]
+[ext_resource type="PackedScene" uid="uid://cxg1p4vkvms1v" path="res://ui/hud/Hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://locations/buildings/BuildingScreen.tscn" id="10_building"]
+[ext_resource type="PackedScene" uid="uid://cbc1s786cg6fl" path="res://ui/screens/CharacterScreen.tscn" id="13_charscreen"]
+[ext_resource type="PackedScene" uid="uid://cbf20g8s48r1l" path="res://locations/automap/Automap.tscn" id="14_automap"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.25, 0.35, 0.65, 1)
+sky_horizon_color = Color(0.65, 0.72, 0.85, 1)
+ground_bottom_color = Color(0.12, 0.12, 0.1, 1)
+ground_horizon_color = Color(0.4, 0.4, 0.35, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_sky"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+reflected_light_source = 1
+fog_mode = 1
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_begin = 0.0
+
+[node name="ExplorationMode" type="Node"]
+script = ExtResource("1_anzge")
+automap_scene = ExtResource("14_automap")
+character_screen_scene = ExtResource("13_charscreen")
+
+[node name="Screen" type="SubViewportContainer" parent="."]
+stretch = true
+
+[node name="View3D" type="SubViewport" parent="Screen"]
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+
+[node name="Map" type="Node3D" parent="Screen/View3D"]
+script = ExtResource("2_krtld")
+excluded_models = PackedStringArray("BLUESKY")
+
+[node name="Player" type="Node3D" parent="Screen/View3D"]
+script = ExtResource("3_splr")
+map_path = NodePath("../Map")
+eye_height = 0.7
+
+[node name="Camera3D" type="Camera3D" parent="Screen/View3D/Player"]
+current = true
+
+[node name="Sky" type="Node" parent="Screen/View3D"]
+script = ExtResource("4_sky")
+
+[node name="Environment" type="WorldEnvironment" parent="Screen/View3D/Sky"]
+environment = SubResource("Environment_sky")
+
+[node name="Light" type="DirectionalLight3D" parent="Screen/View3D/Sky"]
+transform = Transform3D(0.866025, 0.383022, -0.321394, 0, 0.642788, 0.766044, 0.5, -0.663414, 0.55667, 0, 0, 0)
+light_energy = 0.5
+
+[node name="WeatherEffects" parent="Screen/View3D/Sky" instance=ExtResource("5_weather")]
+
+[node name="BuildingScreen" parent="." instance=ExtResource("10_building")]
+
+[node name="Hud" parent="." instance=ExtResource("9_hud")]
+character_screen_path = NodePath("../CharacterScreen")

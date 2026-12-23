@@ -1,0 +1,1715 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "gemein",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/ENGINE_FUNKTIONEN.md (NPC-Abschied, Zeitauslöser)); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "gemein.NPC-Abschied",
+   "title": "NPC-Abschied · Ein Begleiter verabschiedet sich",
+   "notes": "Je NPC ein Zweig, nur wenn er marschfähig ist oder `game_npc_farewell_pending` ≥ 0x63. Ab `game_npc_farewell_pending` ≥ 2 verlässt er die Gruppe; den Text gibt es nur, wenn er verfügbar ist. Krieger der Orkhöhle (Praiodan, der Gestaltenwandler) erst ab 0x63 und nur nach Rückfrage: er saugt dem Helden mit der meisten LE alles bis auf 6 LE ab. Tagebuch GL379 bzw. die Sondertexte; bei `game_npc_farewell_pending` = 0x7F (Gruppenwechsel) schreibt Agdan nichts. Das Original prüft den ersten NPC jeder Gruppe; der Port hat einen Begleiter. Die Fledermaus-Animation des Gestaltenwandlers (20 Bilder) fehlt noch.\nDoku: docs/regeln/ENGINE_FUNKTIONEN.md (NPC-Abschied, Zeitauslöser)",
+   "next_ids": {
+    "if": 29,
+    "diary": 7,
+    "party": 8,
+    "text": 11,
+    "mc": 1,
+    "select_hero": 1,
+    "effect": 1,
+    "counter": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Sprung mit Rückkehr aus BZ1-2, BZ3-1 (`game_npc_farewell_pending` vorher gesetzt)",
+     "clock": {
+      "flag": "game_npc_farewell_pending",
+      "op": ">=",
+      "value": 2
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "thurazz",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "if_5"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "thurazz",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "thurazz",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 380
+      }
+     ],
+     "next": {
+      "out": "party_1"
+     }
+    },
+    "party_1": {
+     "type": "party",
+     "action": "leave",
+     "npc": "thurazz",
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 437
+      }
+     ],
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "ingramosch",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_6",
+      "false": "if_8"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "ingramosch",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "ingramosch",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "party_2"
+     }
+    },
+    "party_2": {
+     "type": "party",
+     "action": "leave",
+     "npc": "ingramosch",
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 439
+      }
+     ],
+     "next": {
+      "out": "party_2"
+     },
+     "text_args": [
+      "{companion:ingramosch}"
+     ]
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "orc_cave_warrior",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_9",
+      "false": "if_14"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "orc_cave_warrior",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_11"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "orc_cave_warrior",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "select_hero_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 452
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "value",
+      "id": "le"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_12",
+      "none": "diary_2"
+     },
+     "no_companions": true
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "le"
+       },
+       "who": "ref",
+       "ref": "select_hero_1",
+       "op": ">",
+       "value": 6
+      }
+     ],
+     "next": {
+      "true": "if_13",
+      "false": "diary_2"
+     }
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": "==",
+       "value": 127
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "=6",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 387
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seine}"
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 453
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seine}"
+     ]
+    },
+    "diary_2": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 381
+      }
+     ],
+     "next": {
+      "out": "party_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 454
+      }
+     ],
+     "next": {
+      "out": "diary_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1:gen}"
+     ]
+    },
+    "party_3": {
+     "type": "party",
+     "action": "leave",
+     "npc": "orc_cave_warrior",
+     "next": {}
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "helen",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_15",
+      "false": "if_17"
+     }
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "helen",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_16"
+     }
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "helen",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "diary_3"
+     }
+    },
+    "diary_3": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 379
+      }
+     ],
+     "next": {
+      "out": "party_4"
+     },
+     "text_args": [
+      "{companion:helen}"
+     ]
+    },
+    "party_4": {
+     "type": "party",
+     "action": "leave",
+     "npc": "helen",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 439
+      }
+     ],
+     "next": {
+      "out": "diary_3"
+     },
+     "text_args": [
+      "{companion:helen}"
+     ]
+    },
+    "if_17": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "agdan",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_18",
+      "false": "if_21"
+     }
+    },
+    "if_18": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "agdan",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_19"
+     }
+    },
+    "if_19": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "agdan",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "if_20"
+     }
+    },
+    "diary_4": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 379
+      }
+     ],
+     "next": {
+      "out": "party_5"
+     },
+     "text_args": [
+      "{companion:agdan}"
+     ]
+    },
+    "if_20": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": "==",
+       "value": 127
+      }
+     ],
+     "next": {
+      "false": "diary_4",
+      "true": "party_5"
+     }
+    },
+    "party_5": {
+     "type": "party",
+     "action": "leave",
+     "npc": "agdan",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 439
+      }
+     ],
+     "next": {
+      "out": "if_20"
+     },
+     "text_args": [
+      "{companion:agdan}"
+     ]
+    },
+    "if_21": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "antharon",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_22",
+      "false": "if_24"
+     }
+    },
+    "if_22": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "antharon",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_23"
+     }
+    },
+    "if_23": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "antharon",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_9",
+      "false": "diary_5"
+     }
+    },
+    "diary_5": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 379
+      }
+     ],
+     "next": {
+      "out": "party_6"
+     },
+     "text_args": [
+      "{companion:antharon}"
+     ]
+    },
+    "party_6": {
+     "type": "party",
+     "action": "leave",
+     "npc": "antharon",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 439
+      }
+     ],
+     "next": {
+      "out": "diary_5"
+     },
+     "text_args": [
+      "{companion:antharon}"
+     ]
+    },
+    "if_24": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "mercenary",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_25",
+      "false": "if_27"
+     }
+    },
+    "if_25": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "mercenary",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_26"
+     }
+    },
+    "if_26": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "mercenary",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_10",
+      "false": "diary_6"
+     }
+    },
+    "diary_6": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 379
+      }
+     ],
+     "next": {
+      "out": "party_7"
+     },
+     "text_args": [
+      "{companion:mercenary}"
+     ]
+    },
+    "party_7": {
+     "type": "party",
+     "action": "leave",
+     "npc": "mercenary",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 439
+      }
+     ],
+     "next": {
+      "out": "diary_6"
+     },
+     "text_args": [
+      "{companion:mercenary}"
+     ]
+    },
+    "if_27": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "vinsalter",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_28"
+     }
+    },
+    "if_28": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "vinsalter",
+       "state": "available",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "game_npc_farewell_pending",
+       "op": ">=",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "if_29"
+     }
+    },
+    "if_29": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "vinsalter",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_11",
+      "false": "diary_7"
+     }
+    },
+    "diary_7": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 379
+      }
+     ],
+     "next": {
+      "out": "party_8"
+     },
+     "text_args": [
+      "{companion:vinsalter}"
+     ]
+    },
+    "party_8": {
+     "type": "party",
+     "action": "leave",
+     "npc": "vinsalter",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "lowangen_vinsalter_joined",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "lowangen_dragan_quests_done",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 438
+      }
+     ],
+     "next": {
+      "out": "diary_7"
+     }
+    }
+   }
+  },
+  {
+   "id": "gemein.Tageswechsel",
+   "title": "Tageswechsel · Der Tageswechsel",
+   "notes": "`kvirasim_elsurion_quest_state` 2 → 3 → 1; Gavron `lowangen_gavron_pursuit_stage` (negativ, außer 0xfc) −1, bei 0xfd wieder 0; Feilschpatzer im Laden := 0; `lowangen_vinsalter_answered_today` > 0 → 0; `game_murder_pursuit_days` > 1 → −1; in Lowangen `game_days_since_stone_lost` ≠ 0 → +1, ab 12 Spielende (LW24-Spielende); `tiefhusen_drunkard_state` 1 → 0; `blut1_beer_drunk_today` := 0; `gashok_ritual_state` 1 → 0. Die Hausverbote der Tempel, Schmieden und Läden löscht Godot (TradeSystem).\nDoku: docs/regeln/ENGINE_FUNKTIONEN.md (NPC-Abschied, Zeitauslöser)",
+   "next_ids": {
+    "if": 11,
+    "counter": 11,
+    "comment": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "täglich um 0:00 (Zeitauslöser)",
+     "clock": {
+      "at": "00:00"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "kvirasim_elsurion_quest_state",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "counter_1",
+      "false": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "kvirasim_elsurion_quest_state",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "counter_2",
+      "false": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_gavron_pursuit_stage",
+       "op": ">=",
+       "value": 128
+      },
+      {
+       "kind": "counter",
+       "counter": "lowangen_gavron_pursuit_stage",
+       "op": "!=",
+       "value": 252
+      }
+     ],
+     "next": {
+      "true": "if_5",
+      "false": "comment_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "kvirasim_elsurion_quest_state",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "kvirasim_elsurion_quest_state",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "Der Feilschpatzer im Laden gehört zum Handel; den Tag regelt Godot (TradeRules.daily).",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_gavron_pursuit_stage",
+       "op": "==",
+       "value": 253
+      }
+     ],
+     "next": {
+      "true": "counter_5",
+      "false": "comment_1"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "gavron_pauses",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "counter_3",
+      "false": "counter_4"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "lowangen_gavron_pursuit_stage",
+     "op": "add",
+     "value": -1,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "lowangen_gavron_pursuit_stage",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "lowangen_gavron_pursuit_stage",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_vinsalter_answered_today",
+       "op": ">",
+       "value": 0
+      },
+      {
+       "kind": "counter",
+       "counter": "lowangen_vinsalter_answered_today",
+       "op": "<",
+       "value": 128
+      }
+     ],
+     "next": {
+      "true": "counter_6",
+      "false": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_murder_pursuit_days",
+       "op": ">",
+       "value": 1
+      },
+      {
+       "kind": "counter",
+       "counter": "game_murder_pursuit_days",
+       "op": "<",
+       "value": 128
+      }
+     ],
+     "next": {
+      "true": "counter_7",
+      "false": "if_8"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "lowangen_vinsalter_answered_today",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_days_since_stone_lost",
+       "op": "!=",
+       "value": 0
+      },
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      }
+     ],
+     "next": {
+      "true": "counter_8",
+      "false": "if_9"
+     }
+    },
+    "counter_7": {
+     "type": "counter",
+     "counter": "game_murder_pursuit_days",
+     "op": "add",
+     "value": -1,
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tiefhusen_drunkard_state",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "counter_10",
+      "false": "counter_9"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_days_since_stone_lost",
+       "op": ">",
+       "value": 11
+      }
+     ],
+     "next": {
+      "false": "if_9",
+      "true": "jump_1"
+     }
+    },
+    "counter_8": {
+     "type": "counter",
+     "counter": "game_days_since_stone_lost",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "counter_9": {
+     "type": "counter",
+     "counter": "blut1_beer_drunk_today",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_11"
+     }
+    },
+    "counter_10": {
+     "type": "counter",
+     "counter": "tiefhusen_drunkard_state",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "counter_9"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_ritual_state",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "counter_11"
+     }
+    },
+    "counter_11": {
+     "type": "counter",
+     "counter": "gashok_ritual_state",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "lowangen.LW24-Spielende",
+     "file": "stadt_lowangen.devt",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gemein.Stundentakt",
+   "title": "Stundentakt · Jede volle Stunde",
+   "notes": "Die Abklingzähler der Gesprächspartner in den Tavernen zählt der Gesprächsläufer (G6.6); die Fackeln am Relief (`binge2_relief_torches_burning`) das Ereignis binge.BA-4.\nDoku: docs/regeln/ENGINE_FUNKTIONEN.md (NPC-Abschied, Zeitauslöser)",
+   "next_ids": {
+    "if": 2,
+    "counter": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "stündlich (Zeitauslöser)",
+     "clock": {
+      "every_minutes": 60
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_vinsalter_joined",
+       "op": "!=",
+       "value": 0
+      },
+      {
+       "kind": "companion",
+       "companion": "vinsalter",
+       "state": "present",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "counter_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge5_smoke_hours",
+     "op": "add",
+     "value": -1,
+     "min": 0,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_vinsalter_joined",
+       "op": "==",
+       "value": 30
+      }
+     ],
+     "next": {
+      "true": "counter_3"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "lowangen_vinsalter_joined",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "game_npc_farewell_pending",
+     "op": "set",
+     "value": 99,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gemein.8-Uhr-Sold",
+   "title": "8-Uhr-Sold · Der Sold der Söldnerin",
+   "notes": "POISON.LTX 43 (Sold gezahlt) bzw. 48 (kein Geld: `game_npc_farewell_pending` := 99, sie verlässt die Gruppe).\nDoku: docs/regeln/ENGINE_FUNKTIONEN.md (NPC-Abschied, Zeitauslöser)",
+   "next_ids": {
+    "if": 2,
+    "effect": 1,
+    "text": 2,
+    "counter": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "täglich um 8:00 (Zeitauslöser), solange Korima verfügbar ist",
+     "clock": {
+      "at": "08:00"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "mercenary",
+       "state": "available",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "text_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-10",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "POISON.LTX",
+       "index": 43
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "POISON.LTX",
+       "index": 48
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_npc_farewell_pending",
+     "op": "set",
+     "value": 99,
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "gemein.NPC-Abschied",
+     "return": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gemein.UeberEis-Ende",
+   "title": "UeberEis-Ende · Der Zauber Über Eis lässt nach",
+   "notes": "Bewusste Abweichung (Nutzerentscheidung 27.11.2026): Über Eis wirkt einen Tag auf alle Helden wie Schneeschuhe. Läuft es ab, setzt ConditionRules den Merker port_ice_walk_fading; dieses Ereignis meldet es und bietet an, den Zauber zu erneuern (Engine cast_spell 32, nur wenn ihn jemand wirken kann). Hat schon wieder jemand Über Eis, bleibt es still.\nDoku: docs/regeln/ENGINE_FUNKTIONEN.md (NPC-Abschied, Zeitauslöser)",
+   "next_ids": {
+    "if": 3,
+    "counter": 1,
+    "text": 2,
+    "mc": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Merkerauslöser: Über Eis ist bei den Helden abgelaufen",
+     "clock": {
+      "flag": "port_ice_walk_fading",
+      "op": "==",
+      "value": 1
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "port_ice_walk_fading",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "port_ice_walk_fading",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "status",
+       "status": "ice_walk",
+       "who": "any",
+       "ref": null,
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Bei jedem Schritt kriecht Euch nun eine leise Kälte in die Füße. Was eben noch federnd und sicher war, fühlt sich plötzlich schwer und klamm an, und unter den Sohlen spürt Ihr wieder jeden Stein und jede glatte Stelle des Weges. Das feine Knistern, das Euch seit gestern begleitet hat, ist verstummt.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Der Zauber Über Eis lässt langsam nach.",
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "32"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Den Zauber erneuern",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nichts tun",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "32"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gemein.Fremdkoerper",
+   "title": "Fremdkoerper · A97: Etwas steckt in der Wunde",
+   "notes": "SB-8 (Nutzerentscheidung 18.12.2026): Held des Aufrufs = der Verwundete. Ein anderer Held holt es heraus (Wunden heilen −2), der Verwundete hält still (Selbstbeherrschung −3, nach misslungener Behandlung +5); gelingt das Stillhalten, bleibt das Wundfieber aus. Dieselbe Folge steht in den Ereignissen mit Wundfieber (gemeinsam.wundfieber).\nDoku: docs/regeln/ENGINE_FUNKTIONEN.md (NPC-Abschied, Zeitauslöser)",
+   "next_ids": {
+    "select_hero": 2,
+    "text": 6,
+    "comment": 1,
+    "effect": 1,
+    "hidden_check": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Code: Wunden heilen misslingt und der Patient bekäme Wundfieber (HealingSkillsDSA2.heal_wounds), A97 modern mit 20 %"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "trigger",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Die Wunde von {hero:select_hero_1} will sich nicht schließen. Die Ränder sind gerötet und heiß, und tief darin schimmert etwas Dunkles – irgendetwas steckt noch in der Wunde. Ein Splitter, ein Fetzen Stoff, ein Krümel Erde: Bleibt es dort, wird sich die Wunde entzünden. Wer soll versuchen, es herauszuholen?",
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_2",
+      "out": "hidden_check_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "wound_fever",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Allein kommt {hero:select_hero_1} nicht an die Stelle heran. {hero:select_hero_1:Er} stochert mit den Fingern in der Wunde, doch was darin steckt, sitzt zu tief. Schon am Abend ist die Wunde geschwollen und heiß – sie hat sich entzündet.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 46,
+      "modifier": -2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     },
+     "ref": "select_hero_2"
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 15,
+      "modifier": -3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_5",
+      "fail": "text_6"
+     },
+     "ref": "select_hero_1"
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 15,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_5",
+      "fail": "text_6"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:select_hero_2} wäscht die Wunde aus, setzt die Klinge an und bekommt das Ding mit einem schnellen, sicheren Schnitt zu fassen. Doch auch so ist es eine Qual: {hero:select_hero_1} muss stillhalten, während {hero:select_hero_2} in der Wunde sucht.",
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:select_hero_2} stochert mit unsicheren Fingern in der Wunde herum, setzt zweimal neu an, und jedes Mal reißt das Fleisch ein wenig weiter auf. {hero:select_hero_1} beißt auf einen Lederriemen, der Schweiß rinnt {hero:select_hero_1:ihm} über die Stirn.",
+     "next": {
+      "out": "hidden_check_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:select_hero_1} hält still, bis alles vorbei ist. Endlich zieht {hero:select_hero_2} einen schwarzen Splitter heraus, und frisches, sauberes Blut quillt nach. Die Wunde wird gut verheilen.",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Im entscheidenden Augenblick zuckt {hero:select_hero_1} zurück. Der Splitter bricht ab, ein Rest bleibt tief im Fleisch stecken. Schon am Abend ist die Wunde geschwollen und heiß – sie hat sich entzündet.",
+     "next": {
+      "out": "effect_1"
+     }
+    }
+   }
+  }
+ ]
+}

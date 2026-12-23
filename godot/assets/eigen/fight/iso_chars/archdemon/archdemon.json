@@ -1,0 +1,1535 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 23,
+ "footprint": [
+  2,
+  2
+ ],
+ "_hinweis": "Eigene Grafik (tools/erzdaemon_grafik.py); Bezugspunkt = Mitte der 2 x 2 Felder",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_se_001.png",
+      "size": [
+       60,
+       80
+      ],
+      "top_left": [
+       -26,
+       -73
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_s_001.png",
+      "size": [
+       60,
+       76
+      ],
+      "top_left": [
+       -30,
+       -69
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_sw_001.png",
+      "size": [
+       59,
+       83
+      ],
+      "top_left": [
+       -33,
+       -73
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_w_001.png",
+      "size": [
+       38,
+       84
+      ],
+      "top_left": [
+       -26,
+       -76
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_nw_001.png",
+      "size": [
+       60,
+       79
+      ],
+      "top_left": [
+       -34,
+       -76
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_n_001.png",
+      "size": [
+       61,
+       76
+      ],
+      "top_left": [
+       -30,
+       -73
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_ne_001.png",
+      "size": [
+       59,
+       82
+      ],
+      "top_left": [
+       -26,
+       -76
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/stand/archdemon_stand_e_001.png",
+      "size": [
+       39,
+       84
+      ],
+      "top_left": [
+       -12,
+       -76
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/corpse/archdemon_corpse_001.png",
+      "size": [
+       49,
+       35
+      ],
+      "top_left": [
+       -25,
+       -26
+      ],
+      "marker": 11
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_se_001.png",
+      "size": [
+       62,
+       77
+      ],
+      "top_left": [
+       -22,
+       -71
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_se_002.png",
+      "size": [
+       62,
+       80
+      ],
+      "top_left": [
+       -19,
+       -68
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_se_003.png",
+      "size": [
+       60,
+       78
+      ],
+      "top_left": [
+       -16,
+       -66
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_sw_001.png",
+      "size": [
+       58,
+       78
+      ],
+      "top_left": [
+       -34,
+       -68
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_sw_002.png",
+      "size": [
+       58,
+       75
+      ],
+      "top_left": [
+       -39,
+       -68
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_sw_003.png",
+      "size": [
+       58,
+       81
+      ],
+      "top_left": [
+       -43,
+       -66
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_nw_001.png",
+      "size": [
+       62,
+       80
+      ],
+      "top_left": [
+       -40,
+       -77
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_nw_002.png",
+      "size": [
+       62,
+       78
+      ],
+      "top_left": [
+       -43,
+       -81
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_nw_003.png",
+      "size": [
+       60,
+       79
+      ],
+      "top_left": [
+       -44,
+       -81
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_ne_001.png",
+      "size": [
+       58,
+       77
+      ],
+      "top_left": [
+       -24,
+       -79
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_ne_002.png",
+      "size": [
+       58,
+       80
+      ],
+      "top_left": [
+       -19,
+       -79
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/step/archdemon_step_ne_003.png",
+      "size": [
+       59,
+       82
+      ],
+      "top_left": [
+       -16,
+       -81
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_se_001.png",
+      "size": [
+       62,
+       76
+      ],
+      "top_left": [
+       -22,
+       -71
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_se_002.png",
+      "size": [
+       65,
+       81
+      ],
+      "top_left": [
+       -19,
+       -69
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_se_003.png",
+      "size": [
+       61,
+       79
+      ],
+      "top_left": [
+       -16,
+       -66
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_se_004.png",
+      "size": [
+       58,
+       77
+      ],
+      "top_left": [
+       -13,
+       -64
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_se_005.png",
+      "size": [
+       57,
+       75
+      ],
+      "top_left": [
+       -8,
+       -64
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_se_006.png",
+      "size": [
+       60,
+       78
+      ],
+      "top_left": [
+       -6,
+       -61
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_sw_001.png",
+      "size": [
+       58,
+       79
+      ],
+      "top_left": [
+       -34,
+       -69
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_sw_002.png",
+      "size": [
+       58,
+       76
+      ],
+      "top_left": [
+       -37,
+       -66
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_sw_003.png",
+      "size": [
+       58,
+       77
+      ],
+      "top_left": [
+       -43,
+       -67
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_sw_004.png",
+      "size": [
+       61,
+       83
+      ],
+      "top_left": [
+       -50,
+       -65
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_sw_005.png",
+      "size": [
+       60,
+       83
+      ],
+      "top_left": [
+       -51,
+       -63
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_sw_006.png",
+      "size": [
+       58,
+       81
+      ],
+      "top_left": [
+       -53,
+       -61
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_nw_001.png",
+      "size": [
+       62,
+       80
+      ],
+      "top_left": [
+       -40,
+       -77
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_nw_002.png",
+      "size": [
+       65,
+       83
+      ],
+      "top_left": [
+       -46,
+       -80
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_nw_003.png",
+      "size": [
+       61,
+       77
+      ],
+      "top_left": [
+       -45,
+       -83
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_nw_004.png",
+      "size": [
+       59,
+       76
+      ],
+      "top_left": [
+       -45,
+       -83
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_nw_005.png",
+      "size": [
+       58,
+       77
+      ],
+      "top_left": [
+       -49,
+       -84
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_nw_006.png",
+      "size": [
+       60,
+       79
+      ],
+      "top_left": [
+       -54,
+       -86
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_ne_001.png",
+      "size": [
+       58,
+       77
+      ],
+      "top_left": [
+       -24,
+       -79
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_ne_002.png",
+      "size": [
+       58,
+       79
+      ],
+      "top_left": [
+       -21,
+       -80
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_ne_003.png",
+      "size": [
+       58,
+       81
+      ],
+      "top_left": [
+       -15,
+       -81
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_ne_004.png",
+      "size": [
+       61,
+       83
+      ],
+      "top_left": [
+       -11,
+       -83
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_ne_005.png",
+      "size": [
+       60,
+       79
+      ],
+      "top_left": [
+       -9,
+       -86
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/archdemon/double_step/archdemon_double_step_ne_006.png",
+      "size": [
+       59,
+       82
+      ],
+      "top_left": [
+       -6,
+       -86
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_se_001.png",
+      "size": [
+       68,
+       95
+      ],
+      "top_left": [
+       -32,
+       -83
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_se_002.png",
+      "size": [
+       66,
+       87
+      ],
+      "top_left": [
+       -32,
+       -73
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_se_003.png",
+      "size": [
+       69,
+       97
+      ],
+      "top_left": [
+       -38,
+       -85
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_se_004.png",
+      "size": [
+       65,
+       84
+      ],
+      "top_left": [
+       -31,
+       -72
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_sw_001.png",
+      "size": [
+       68,
+       99
+      ],
+      "top_left": [
+       -34,
+       -82
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_sw_002.png",
+      "size": [
+       66,
+       85
+      ],
+      "top_left": [
+       -34,
+       -70
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_sw_003.png",
+      "size": [
+       70,
+       96
+      ],
+      "top_left": [
+       -33,
+       -83
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_sw_004.png",
+      "size": [
+       63,
+       85
+      ],
+      "top_left": [
+       -33,
+       -71
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_nw_001.png",
+      "size": [
+       71,
+       86
+      ],
+      "top_left": [
+       -35,
+       -78
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_nw_002.png",
+      "size": [
+       65,
+       90
+      ],
+      "top_left": [
+       -34,
+       -81
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_nw_003.png",
+      "size": [
+       67,
+       89
+      ],
+      "top_left": [
+       -31,
+       -79
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_nw_004.png",
+      "size": [
+       63,
+       85
+      ],
+      "top_left": [
+       -33,
+       -80
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_ne_001.png",
+      "size": [
+       70,
+       87
+      ],
+      "top_left": [
+       -34,
+       -76
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_ne_002.png",
+      "size": [
+       67,
+       93
+      ],
+      "top_left": [
+       -34,
+       -80
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_ne_003.png",
+      "size": [
+       72,
+       91
+      ],
+      "top_left": [
+       -39,
+       -79
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/magic_hit/archdemon_magic_hit_ne_004.png",
+      "size": [
+       68,
+       88
+      ],
+      "top_left": [
+       -31,
+       -77
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_se_001.png",
+      "size": [
+       64,
+       82
+      ],
+      "top_left": [
+       -32,
+       -75
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_se_002.png",
+      "size": [
+       60,
+       85
+      ],
+      "top_left": [
+       -32,
+       -78
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_se_003.png",
+      "size": [
+       58,
+       85
+      ],
+      "top_left": [
+       -30,
+       -78
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_se_004.png",
+      "size": [
+       45,
+       73
+      ],
+      "top_left": [
+       -13,
+       -66
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_se_005.png",
+      "size": [
+       39,
+       80
+      ],
+      "top_left": [
+       -18,
+       -73
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_se_006.png",
+      "size": [
+       62,
+       67
+      ],
+      "top_left": [
+       -26,
+       -60
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_sw_001.png",
+      "size": [
+       50,
+       85
+      ],
+      "top_left": [
+       -24,
+       -75
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_sw_002.png",
+      "size": [
+       41,
+       85
+      ],
+      "top_left": [
+       -17,
+       -75
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_sw_003.png",
+      "size": [
+       42,
+       86
+      ],
+      "top_left": [
+       -18,
+       -76
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_sw_004.png",
+      "size": [
+       62,
+       70
+      ],
+      "top_left": [
+       -36,
+       -60
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_sw_005.png",
+      "size": [
+       59,
+       84
+      ],
+      "top_left": [
+       -32,
+       -74
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_sw_006.png",
+      "size": [
+       39,
+       75
+      ],
+      "top_left": [
+       -32,
+       -65
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_nw_001.png",
+      "size": [
+       64,
+       76
+      ],
+      "top_left": [
+       -32,
+       -73
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_nw_002.png",
+      "size": [
+       60,
+       72
+      ],
+      "top_left": [
+       -28,
+       -69
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_nw_003.png",
+      "size": [
+       57,
+       73
+      ],
+      "top_left": [
+       -28,
+       -70
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_nw_004.png",
+      "size": [
+       45,
+       78
+      ],
+      "top_left": [
+       -32,
+       -75
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_nw_005.png",
+      "size": [
+       40,
+       81
+      ],
+      "top_left": [
+       -21,
+       -78
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_nw_006.png",
+      "size": [
+       62,
+       82
+      ],
+      "top_left": [
+       -36,
+       -79
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_ne_001.png",
+      "size": [
+       50,
+       82
+      ],
+      "top_left": [
+       -26,
+       -76
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_ne_002.png",
+      "size": [
+       41,
+       81
+      ],
+      "top_left": [
+       -24,
+       -75
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_ne_003.png",
+      "size": [
+       42,
+       81
+      ],
+      "top_left": [
+       -24,
+       -75
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_ne_004.png",
+      "size": [
+       62,
+       85
+      ],
+      "top_left": [
+       -26,
+       -79
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_ne_005.png",
+      "size": [
+       59,
+       78
+      ],
+      "top_left": [
+       -27,
+       -72
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/attack/archdemon_attack_ne_006.png",
+      "size": [
+       39,
+       81
+      ],
+      "top_left": [
+       -7,
+       -75
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_se_001.png",
+      "size": [
+       53,
+       78
+      ],
+      "top_left": [
+       -26,
+       -71
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_se_002.png",
+      "size": [
+       55,
+       75
+      ],
+      "top_left": [
+       -25,
+       -68
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_se_003.png",
+      "size": [
+       57,
+       64
+      ],
+      "top_left": [
+       -29,
+       -57
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_se_004.png",
+      "size": [
+       64,
+       82
+      ],
+      "top_left": [
+       -26,
+       -75
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_sw_001.png",
+      "size": [
+       52,
+       81
+      ],
+      "top_left": [
+       -26,
+       -71
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_sw_002.png",
+      "size": [
+       55,
+       78
+      ],
+      "top_left": [
+       -30,
+       -68
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_sw_003.png",
+      "size": [
+       52,
+       74
+      ],
+      "top_left": [
+       -35,
+       -64
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_sw_004.png",
+      "size": [
+       64,
+       85
+      ],
+      "top_left": [
+       -38,
+       -75
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_nw_001.png",
+      "size": [
+       53,
+       79
+      ],
+      "top_left": [
+       -27,
+       -76
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_nw_002.png",
+      "size": [
+       56,
+       77
+      ],
+      "top_left": [
+       -30,
+       -74
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_nw_003.png",
+      "size": [
+       57,
+       75
+      ],
+      "top_left": [
+       -28,
+       -72
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_nw_004.png",
+      "size": [
+       64,
+       78
+      ],
+      "top_left": [
+       -38,
+       -75
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_ne_001.png",
+      "size": [
+       52,
+       82
+      ],
+      "top_left": [
+       -26,
+       -76
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_ne_002.png",
+      "size": [
+       56,
+       80
+      ],
+      "top_left": [
+       -26,
+       -74
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_ne_003.png",
+      "size": [
+       53,
+       75
+      ],
+      "top_left": [
+       -18,
+       -69
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/parry/archdemon_parry_ne_004.png",
+      "size": [
+       64,
+       81
+      ],
+      "top_left": [
+       -26,
+       -75
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/petrified/archdemon_petrified_se_001.png",
+      "size": [
+       60,
+       80
+      ],
+      "top_left": [
+       -26,
+       -73
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/petrified/archdemon_petrified_sw_001.png",
+      "size": [
+       59,
+       83
+      ],
+      "top_left": [
+       -33,
+       -73
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/petrified/archdemon_petrified_nw_001.png",
+      "size": [
+       60,
+       79
+      ],
+      "top_left": [
+       -34,
+       -76
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/petrified/archdemon_petrified_ne_001.png",
+      "size": [
+       59,
+       82
+      ],
+      "top_left": [
+       -26,
+       -76
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_001.png",
+      "size": [
+       67,
+       86
+      ],
+      "top_left": [
+       -33,
+       -77
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_002.png",
+      "size": [
+       76,
+       94
+      ],
+      "top_left": [
+       -38,
+       -82
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_003.png",
+      "size": [
+       77,
+       94
+      ],
+      "top_left": [
+       -39,
+       -82
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_004.png",
+      "size": [
+       74,
+       80
+      ],
+      "top_left": [
+       -36,
+       -69
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_005.png",
+      "size": [
+       73,
+       62
+      ],
+      "top_left": [
+       -38,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_006.png",
+      "size": [
+       72,
+       64
+      ],
+      "top_left": [
+       -34,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_007.png",
+      "size": [
+       80,
+       64
+      ],
+      "top_left": [
+       -39,
+       -47
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_008.png",
+      "size": [
+       72,
+       61
+      ],
+      "top_left": [
+       -36,
+       -42
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_009.png",
+      "size": [
+       69,
+       54
+      ],
+      "top_left": [
+       -34,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_010.png",
+      "size": [
+       67,
+       44
+      ],
+      "top_left": [
+       -33,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_011.png",
+      "size": [
+       49,
+       42
+      ],
+      "top_left": [
+       -25,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_012.png",
+      "size": [
+       49,
+       80
+      ],
+      "top_left": [
+       -25,
+       -71
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_013.png",
+      "size": [
+       72,
+       87
+      ],
+      "top_left": [
+       -34,
+       -78
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_014.png",
+      "size": [
+       99,
+       101
+      ],
+      "top_left": [
+       -49,
+       -92
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_015.png",
+      "size": [
+       117,
+       109
+      ],
+      "top_left": [
+       -58,
+       -100
+      ]
+     },
+     {
+      "file": "iso_chars/archdemon/die/archdemon_die_016.png",
+      "size": [
+       49,
+       35
+      ],
+      "top_left": [
+       -25,
+       -26
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

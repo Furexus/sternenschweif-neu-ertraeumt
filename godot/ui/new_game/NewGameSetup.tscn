@@ -1,0 +1,262 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://ui/new_game/new_game_setup.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/themes/character_generation_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/background_tile_update.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/large_paper.png" id="4_paper"]
+[ext_resource type="Script" path="res://ui/common/difficulty_editor.gd" id="5_difficulty"]
+
+[sub_resource type="StyleBoxTexture" id="paper"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+texture = ExtResource("4_paper")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 28.0
+
+[node name="NewGameSetup" type="CanvasLayer"]
+layer = 95
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Background" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tile")
+stretch_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 10
+
+[node name="Paper" type="PanelContainer" parent="Root/Margin"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Lines" type="VBoxContainer" parent="Root/Margin/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Root/Margin/Paper/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Ein neues Abenteuer"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Margin/Paper/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Root/Margin/Paper/Lines/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="GroupQuestion" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+layout_mode = 2
+text = "Wollt ihr mit der vorgefertigten Heldengruppe starten, Helden aus DSA 1 – Schicksalsklinge übernehmen oder eine neue Gruppe erstellen?"
+autowrap_mode = 3
+
+[node name="StartGroup" type="OptionButton" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+
+[node name="Gap1" type="Control" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Automatic" type="CheckBox" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Soll der Computer automatisch die Entscheidungen treffen, welche Eigenschaften, Talente und Zauber gesteigert werden?"
+autowrap_mode = 3
+
+[node name="Gap2" type="Control" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="RulesQuestion" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+layout_mode = 2
+text = "Sollen alle empfohlenen Regel- und Oberflächeneinstellungen gewählt werden, wollt ihr alles exakt so haben wie in DSA, oder wollt ihr die Einstellungen selbst wählen?"
+autowrap_mode = 3
+
+[node name="RulesChoice" type="OptionButton" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+
+[node name="Manual" type="VBoxContainer" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PresetTitle" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Voreinstellungen"
+
+[node name="PresetRow" type="HBoxContainer" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PresetChoice" type="OptionButton" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual/PresetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Eine Voreinstellung laden: die eingebauten oder eine eigene."
+
+[node name="PresetName" type="LineEdit" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual/PresetRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Name der Voreinstellung"
+max_length = 40
+
+[node name="PresetSave" type="Button" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual/PresetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Die Einstellungen unten unter diesem Namen speichern."
+text = "Speichern"
+
+[node name="PresetDelete" type="Button" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual/PresetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Die gewählte eigene Voreinstellung löschen."
+text = "Löschen"
+
+[node name="RulesTitle" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Regeln"
+
+[node name="RulesHint" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.75, 0.6, 1)
+text = "Links: genau wie im Original (DSA2). Rechts: modern – nach dem Regelwerk, behoben oder ergänzt. Fahrt mit der Maus über eine Zeile, um beide Seiten zu sehen."
+autowrap_mode = 3
+
+[node name="RuleList" type="VBoxContainer" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="EventsTitle" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "DSA-Ereignisse (Achtung, Spoiler!)"
+
+[node name="EventList" type="VBoxContainer" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="ContentTitle" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Neue Inhalte"
+
+[node name="ContentNone" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content/Manual"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.75, 0.6, 1)
+text = "Noch gibt es keine neuen Inhalte zum Einschalten."
+autowrap_mode = 3
+
+[node name="GapWeather" type="Control" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="WeatherText" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+layout_mode = 2
+text = "Welches Wettersystem wollt ihr? Mit dem modernen Wettersystem wird das aktuelle Wetter, das DSA auch im Original kennt, auch in Städten und offenen Dungeons angezeigt (z. B. Regen, Sonne, Schnee). Das Old-School-System kennt nur Wolken."
+autowrap_mode = 3
+
+[node name="Weather" type="OptionButton" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+
+[node name="GapAnimation" type="Control" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="AnimationRow" type="HBoxContainer" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AnimationText" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content/AnimationRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sollen Intro, Videos und Animationen (etwa im Lager und in Gebäuden) in ihrer Originalgröße mittig erscheinen, statt die Fläche zu füllen?"
+autowrap_mode = 3
+
+[node name="NativeAnimationSize" type="CheckButton" parent="Root/Margin/Paper/Lines/Scroll/Content/AnimationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+
+[node name="Gap3" type="Control" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="DifficultyQuestion" type="Label" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+layout_mode = 2
+text = "Auf welchem Schwierigkeitsgrad wollt ihr das Spiel spielen?"
+autowrap_mode = 3
+
+[node name="Difficulty" type="VBoxContainer" parent="Root/Margin/Paper/Lines/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_difficulty")
+sliders_only_manual = true
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Margin/Paper/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Back" type="Button" parent="Root/Margin/Paper/Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Zurück"
+
+[node name="Start" type="Button" parent="Root/Margin/Paper/Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Weiter"

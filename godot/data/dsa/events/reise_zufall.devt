@@ -1,0 +1,2744 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "overland_random",
+ "id_prefix": "zufall",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/REISE_EREIGNISSE.md §1); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "zufall.Steppe",
+   "title": "Steppe · Zufallsbegegnung: Steppe",
+   "notes": "Die Bänder überlappen sich im Original teilweise; die Tabelle ist nachgerechnet (letztes Band gilt). Danach Kampfnachbereitung wie nach jedem Kampf. Die Zweig-Prozente sind W60-Anteile, auf 0,1 % gerundet.\nDoku: docs/regeln/REISE_EREIGNISSE.md §1",
+   "next_ids": {
+    "if": 3,
+    "random": 4,
+    "combat": 68,
+    "text": 5,
+    "switch": 15
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "je Routenpunkt W200 = 1, wenn SECTION Byte 8 = 0",
+     "trigger": {
+      "chance": 0.5,
+      "hidden_check": null,
+      "fire_on": "success"
+     },
+     "landscapes": [
+      "steppe"
+     ],
+     "routes": [],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "landscape",
+       "values": [
+        "steppe"
+       ]
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "random_1",
+      "false": "if_3"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 25
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "random_2",
+      "else": "if_3"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 30
+      },
+      {
+       "id": "b2",
+       "percent": 25
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 15
+      },
+      {
+       "id": "b5",
+       "percent": 10
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "b2": "text_2",
+      "b3": "text_3",
+      "b4": "text_4",
+      "b5": "text_5"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      208,
+      208,
+      208,
+      208
+     ],
+     "enemy_count": "1W3+1"
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Das hohe Gras zischt. Gras zischt für gewöhnlich nicht. Haubenottern!",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "143",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      3,
+      205,
+      3,
+      205,
+      3,
+      205,
+      3
+     ],
+     "enemy_count": "1W4+3"
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Eine Horde Goblins kommt über den Hügel, und einige haben Wildschweine an Stricken dabei. Wer dort wen führt, ist nicht zu erkennen.",
+     "next": {
+      "out": "combat_2"
+     }
+    },
+    "combat_3": {
+     "type": "combat",
+     "enemies": "153",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      213
+     ]
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Ein Warzennashorn hebt den Kopf aus dem Gras, erkennt Euch nicht und nimmt vorsichtshalber Anlauf.",
+     "next": {
+      "out": "combat_3"
+     }
+    },
+    "combat_4": {
+     "type": "combat",
+     "enemies": "143",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      213,
+      27,
+      27,
+      27,
+      27
+     ],
+     "enemy_count": "1W3+2"
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Trommeln! Ein Trupp Orks treibt ein Warzennashorn vor sich her, mit Kriegsbemalung und schlechter Laune. Das Nashorn, wohlgemerkt.",
+     "next": {
+      "out": "combat_4"
+     }
+    },
+    "combat_5": {
+     "type": "combat",
+     "enemies": "153",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      52
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Die Erde bebt. Hinter der nächsten Hügelkuppe kommt ein Mammut hervor, und es hatte offenbar keinen guten Tag.",
+     "next": {
+      "out": "combat_5"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "steppe_encounter_gap",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "random_3",
+      "false": "random_4"
+     }
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 6.7
+      },
+      {
+       "id": "b2",
+       "percent": 1.7
+      },
+      {
+       "id": "b3",
+       "percent": 8.3
+      },
+      {
+       "id": "b4",
+       "percent": 8.3
+      },
+      {
+       "id": "b5",
+       "percent": 8.3
+      },
+      {
+       "id": "b6",
+       "percent": 8.3
+      },
+      {
+       "id": "b7",
+       "percent": 8.3
+      },
+      {
+       "id": "b8",
+       "percent": 8.3
+      },
+      {
+       "id": "b9",
+       "percent": 25.0
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "combat_6",
+      "b2": "switch_1",
+      "b3": "switch_2",
+      "b4": "switch_3",
+      "b5": "switch_4",
+      "b6": "switch_5",
+      "b7": "switch_6",
+      "b8": "combat_31",
+      "b9": "switch_7"
+     }
+    },
+    "combat_6": {
+     "type": "combat",
+     "enemies": "143",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "switch_1": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_7",
+      "s": "combat_8",
+      "e": "combat_9",
+      "w": "combat_10"
+     }
+    },
+    "combat_7": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_8": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_9": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_10": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "switch_2": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_11",
+      "s": "combat_12",
+      "e": "combat_13",
+      "w": "combat_14"
+     }
+    },
+    "combat_11": {
+     "type": "combat",
+     "enemies": "102",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "combat_12": {
+     "type": "combat",
+     "enemies": "103",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "combat_13": {
+     "type": "combat",
+     "enemies": "104",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "combat_14": {
+     "type": "combat",
+     "enemies": "105",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "switch_3": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_15",
+      "s": "combat_16",
+      "e": "combat_17",
+      "w": "combat_18"
+     }
+    },
+    "combat_15": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "combat_16": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "combat_17": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "combat_18": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "switch_4": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_19",
+      "s": "combat_20",
+      "e": "combat_21",
+      "w": "combat_22"
+     }
+    },
+    "combat_19": {
+     "type": "combat",
+     "enemies": "134",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "combat_20": {
+     "type": "combat",
+     "enemies": "134",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "combat_21": {
+     "type": "combat",
+     "enemies": "135",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "combat_22": {
+     "type": "combat",
+     "enemies": "135",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "switch_5": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_23",
+      "s": "combat_24",
+      "e": "combat_25",
+      "w": "combat_26"
+     }
+    },
+    "combat_23": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_24": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_25": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_26": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "switch_6": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_27",
+      "s": "combat_28",
+      "e": "combat_29",
+      "w": "combat_30"
+     }
+    },
+    "combat_27": {
+     "type": "combat",
+     "enemies": "114",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_28": {
+     "type": "combat",
+     "enemies": "114",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_29": {
+     "type": "combat",
+     "enemies": "115",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_30": {
+     "type": "combat",
+     "enemies": "115",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_31": {
+     "type": "combat",
+     "enemies": "138",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "max(1,rnd(party_size-1))"
+    },
+    "switch_7": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_32",
+      "s": "combat_33",
+      "e": "combat_34",
+      "w": "combat_35"
+     }
+    },
+    "combat_32": {
+     "type": "combat",
+     "enemies": "139",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    },
+    "combat_33": {
+     "type": "combat",
+     "enemies": "139",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    },
+    "combat_34": {
+     "type": "combat",
+     "enemies": "140",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    },
+    "combat_35": {
+     "type": "combat",
+     "enemies": "140",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    },
+    "random_4": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 8.3
+      },
+      {
+       "id": "b2",
+       "percent": 16.7
+      },
+      {
+       "id": "b3",
+       "percent": 8.3
+      },
+      {
+       "id": "b4",
+       "percent": 8.3
+      },
+      {
+       "id": "b5",
+       "percent": 8.3
+      },
+      {
+       "id": "b6",
+       "percent": 8.3
+      },
+      {
+       "id": "b7",
+       "percent": 8.3
+      },
+      {
+       "id": "b8",
+       "percent": 8.3
+      },
+      {
+       "id": "b9",
+       "percent": 25.0
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "switch_8",
+      "b2": "switch_9",
+      "b3": "switch_10",
+      "b4": "switch_11",
+      "b5": "switch_12",
+      "b6": "switch_13",
+      "b7": "switch_14",
+      "b8": "combat_64",
+      "b9": "switch_15"
+     }
+    },
+    "switch_8": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_36",
+      "s": "combat_37",
+      "e": "combat_38",
+      "w": "combat_39"
+     }
+    },
+    "combat_36": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_37": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_38": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_39": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "switch_9": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_40",
+      "s": "combat_41",
+      "e": "combat_42",
+      "w": "combat_43"
+     }
+    },
+    "combat_40": {
+     "type": "combat",
+     "enemies": "143",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_41": {
+     "type": "combat",
+     "enemies": "143",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_42": {
+     "type": "combat",
+     "enemies": "144",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_43": {
+     "type": "combat",
+     "enemies": "144",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "switch_10": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_44",
+      "s": "combat_45",
+      "e": "combat_46",
+      "w": "combat_47"
+     }
+    },
+    "combat_44": {
+     "type": "combat",
+     "enemies": "102",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "combat_45": {
+     "type": "combat",
+     "enemies": "103",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "combat_46": {
+     "type": "combat",
+     "enemies": "104",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "combat_47": {
+     "type": "combat",
+     "enemies": "105",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W10-1W9)+2"
+    },
+    "switch_11": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_48",
+      "s": "combat_49",
+      "e": "combat_50",
+      "w": "combat_51"
+     }
+    },
+    "combat_48": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "combat_49": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "combat_50": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "combat_51": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+3"
+    },
+    "switch_12": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_52",
+      "s": "combat_53",
+      "e": "combat_54",
+      "w": "combat_55"
+     }
+    },
+    "combat_52": {
+     "type": "combat",
+     "enemies": "134",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "combat_53": {
+     "type": "combat",
+     "enemies": "134",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "combat_54": {
+     "type": "combat",
+     "enemies": "135",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "combat_55": {
+     "type": "combat",
+     "enemies": "135",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3"
+    },
+    "switch_13": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_56",
+      "s": "combat_57",
+      "e": "combat_58",
+      "w": "combat_59"
+     }
+    },
+    "combat_56": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_57": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_58": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_59": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "switch_14": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_60",
+      "s": "combat_61",
+      "e": "combat_62",
+      "w": "combat_63"
+     }
+    },
+    "combat_60": {
+     "type": "combat",
+     "enemies": "114",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_61": {
+     "type": "combat",
+     "enemies": "114",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_62": {
+     "type": "combat",
+     "enemies": "115",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_63": {
+     "type": "combat",
+     "enemies": "115",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W5-1W4)"
+    },
+    "combat_64": {
+     "type": "combat",
+     "enemies": "138",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "max(1,rnd(party_size-1))"
+    },
+    "switch_15": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_65",
+      "s": "combat_66",
+      "e": "combat_67",
+      "w": "combat_68"
+     }
+    },
+    "combat_65": {
+     "type": "combat",
+     "enemies": "139",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    },
+    "combat_66": {
+     "type": "combat",
+     "enemies": "139",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    },
+    "combat_67": {
+     "type": "combat",
+     "enemies": "140",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    },
+    "combat_68": {
+     "type": "combat",
+     "enemies": "140",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W9+1"
+    }
+   }
+  },
+  {
+   "id": "zufall.Wald",
+   "title": "Wald · Zufallsbegegnung: Wald",
+   "notes": "Die Bänder überlappen sich im Original teilweise; die Tabelle ist nachgerechnet (letztes Band gilt). Danach Kampfnachbereitung wie nach jedem Kampf. Die Zweig-Prozente sind W60-Anteile, auf 0,1 % gerundet.\nDoku: docs/regeln/REISE_EREIGNISSE.md §1",
+   "next_ids": {
+    "if": 2,
+    "random": 3,
+    "combat": 40,
+    "text": 4,
+    "switch": 9
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "je Routenpunkt W200 = 1, wenn SECTION Byte 8 = 0",
+     "trigger": {
+      "chance": 0.5,
+      "hidden_check": null,
+      "fire_on": "success"
+     },
+     "landscapes": [
+      "forest"
+     ],
+     "routes": [],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "landscape",
+       "values": [
+        "forest"
+       ]
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "random_1",
+      "false": "random_3"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 25
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "random_2",
+      "else": "random_3"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 40
+      },
+      {
+       "id": "b2",
+       "percent": 25
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "b2": "text_2",
+      "b3": "text_3",
+      "b4": "text_4"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "108",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      205,
+      205,
+      205,
+      205
+     ],
+     "enemy_count": "1W3+1"
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Im Unterholz kracht es, dann bricht eine Rotte Wildschweine zwischen den Bäumen hervor.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      3,
+      205,
+      3,
+      205,
+      3,
+      205,
+      3
+     ],
+     "enemy_count": "1W4+3"
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Zwischen den Stämmen kichert es. Goblins! Und das Grunzen dazwischen stammt von ihren Wildschweinen. Meistens.",
+     "next": {
+      "out": "combat_2"
+     }
+    },
+    "combat_3": {
+     "type": "combat",
+     "enemies": "113",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      201
+     ]
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Ihr steht unversehens zwischen einer Bärin und ihrem Lieblingsstrauch. Sie teilt nicht.",
+     "next": {
+      "out": "combat_3"
+     }
+    },
+    "combat_4": {
+     "type": "combat",
+     "enemies": "113",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      203
+     ]
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Der Baumstumpf am Wegrand gähnt, steht auf und ist ein Borkenbär.",
+     "next": {
+      "out": "combat_4"
+     }
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 16.7
+      },
+      {
+       "id": "b2",
+       "percent": 8.3
+      },
+      {
+       "id": "b3",
+       "percent": 8.3
+      },
+      {
+       "id": "b4",
+       "percent": 8.3
+      },
+      {
+       "id": "b5",
+       "percent": 8.3
+      },
+      {
+       "id": "b6",
+       "percent": 8.3
+      },
+      {
+       "id": "b7",
+       "percent": 16.7
+      },
+      {
+       "id": "b8",
+       "percent": 8.3
+      },
+      {
+       "id": "b9",
+       "percent": 16.7
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "switch_1",
+      "b2": "switch_2",
+      "b3": "switch_3",
+      "b4": "switch_4",
+      "b5": "switch_5",
+      "b6": "switch_6",
+      "b7": "switch_7",
+      "b8": "switch_8",
+      "b9": "switch_9"
+     }
+    },
+    "switch_1": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_5",
+      "s": "combat_6",
+      "e": "combat_7",
+      "w": "combat_8"
+     }
+    },
+    "combat_5": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "combat_6": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "combat_7": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "combat_8": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "switch_2": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_9",
+      "s": "combat_10",
+      "e": "combat_11",
+      "w": "combat_12"
+     }
+    },
+    "combat_9": {
+     "type": "combat",
+     "enemies": "136",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_10": {
+     "type": "combat",
+     "enemies": "136",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_11": {
+     "type": "combat",
+     "enemies": "137",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_12": {
+     "type": "combat",
+     "enemies": "137",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "switch_3": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_13",
+      "s": "combat_14",
+      "e": "combat_15",
+      "w": "combat_16"
+     }
+    },
+    "combat_13": {
+     "type": "combat",
+     "enemies": "141",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W7+1"
+    },
+    "combat_14": {
+     "type": "combat",
+     "enemies": "141",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W7+1"
+    },
+    "combat_15": {
+     "type": "combat",
+     "enemies": "142",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W7+1"
+    },
+    "combat_16": {
+     "type": "combat",
+     "enemies": "142",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W7+1"
+    },
+    "switch_4": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_17",
+      "s": "combat_18",
+      "e": "combat_19",
+      "w": "combat_20"
+     }
+    },
+    "combat_17": {
+     "type": "combat",
+     "enemies": "102",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+3"
+    },
+    "combat_18": {
+     "type": "combat",
+     "enemies": "103",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+3"
+    },
+    "combat_19": {
+     "type": "combat",
+     "enemies": "104",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+3"
+    },
+    "combat_20": {
+     "type": "combat",
+     "enemies": "105",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+3"
+    },
+    "switch_5": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_21",
+      "s": "combat_22",
+      "e": "combat_23",
+      "w": "combat_24"
+     }
+    },
+    "combat_21": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_22": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_23": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_24": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "switch_6": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_25",
+      "s": "combat_26",
+      "e": "combat_27",
+      "w": "combat_28"
+     }
+    },
+    "combat_25": {
+     "type": "combat",
+     "enemies": "107",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_26": {
+     "type": "combat",
+     "enemies": "107",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_27": {
+     "type": "combat",
+     "enemies": "106",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_28": {
+     "type": "combat",
+     "enemies": "106",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "switch_7": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_29",
+      "s": "combat_30",
+      "e": "combat_31",
+      "w": "combat_32"
+     }
+    },
+    "combat_29": {
+     "type": "combat",
+     "enemies": "113",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "combat_30": {
+     "type": "combat",
+     "enemies": "113",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "combat_31": {
+     "type": "combat",
+     "enemies": "112",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "combat_32": {
+     "type": "combat",
+     "enemies": "112",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "switch_8": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_33",
+      "s": "combat_34",
+      "e": "combat_35",
+      "w": "combat_36"
+     }
+    },
+    "combat_33": {
+     "type": "combat",
+     "enemies": "119",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6"
+    },
+    "combat_34": {
+     "type": "combat",
+     "enemies": "119",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6"
+    },
+    "combat_35": {
+     "type": "combat",
+     "enemies": "118",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6"
+    },
+    "combat_36": {
+     "type": "combat",
+     "enemies": "118",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6"
+    },
+    "switch_9": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_37",
+      "s": "combat_38",
+      "e": "combat_39",
+      "w": "combat_40"
+     }
+    },
+    "combat_37": {
+     "type": "combat",
+     "enemies": "108",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W7-1W6)"
+    },
+    "combat_38": {
+     "type": "combat",
+     "enemies": "109",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W7-1W6)"
+    },
+    "combat_39": {
+     "type": "combat",
+     "enemies": "110",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W7-1W6)"
+    },
+    "combat_40": {
+     "type": "combat",
+     "enemies": "111",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W7-1W6)"
+    }
+   }
+  },
+  {
+   "id": "zufall.Flussaue",
+   "title": "Flussaue · Zufallsbegegnung: Flussaue",
+   "notes": "Die Bänder überlappen sich im Original teilweise; die Tabelle ist nachgerechnet (letztes Band gilt). Danach Kampfnachbereitung wie nach jedem Kampf. Die Zweig-Prozente sind W60-Anteile, auf 0,1 % gerundet.\nDoku: docs/regeln/REISE_EREIGNISSE.md §1",
+   "next_ids": {
+    "if": 2,
+    "random": 3,
+    "combat": 40,
+    "text": 4,
+    "switch": 9
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "je Routenpunkt W200 = 1, wenn SECTION Byte 8 = 0",
+     "trigger": {
+      "chance": 0.5,
+      "hidden_check": null,
+      "fire_on": "success"
+     },
+     "landscapes": [
+      "river_meadow"
+     ],
+     "routes": [],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "landscape",
+       "values": [
+        "river_meadow"
+       ]
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "random_1",
+      "false": "random_3"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 25
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "random_2",
+      "else": "random_3"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 35
+      },
+      {
+       "id": "b2",
+       "percent": 25
+      },
+      {
+       "id": "b3",
+       "percent": 25
+      },
+      {
+       "id": "b4",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "b2": "text_2",
+      "b3": "text_3",
+      "b4": "text_4"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "126",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      207,
+      207,
+      207,
+      208
+     ],
+     "enemy_count": "1W3+1"
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Aus dem Schilf treten Achaz mit erhobenen Speeren. Ihr steht offenbar auf ihrem Fischgrund, und sie haben eine sehr klare Meinung dazu.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      208,
+      208,
+      208
+     ],
+     "enemy_count": "1W2+1"
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Auf den warmen Ufersteinen heben sich Köpfe und spreizen die Hälse. Haubenottern!",
+     "next": {
+      "out": "combat_2"
+     }
+    },
+    "combat_3": {
+     "type": "combat",
+     "enemies": "108",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      205,
+      205,
+      205,
+      205
+     ],
+     "enemy_count": "1W3+1"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Am Ufer suhlt sich eine Rotte Wildschweine. Beim Baden gestört zu werden, schätzen sie nicht.",
+     "next": {
+      "out": "combat_3"
+     }
+    },
+    "combat_4": {
+     "type": "combat",
+     "enemies": "126",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      204,
+      204
+     ],
+     "enemy_count": "1W2"
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Was eben noch wie ein bemooster Findling am Ufer lag, stellt die Stacheln auf. Ein Morfu!",
+     "next": {
+      "out": "combat_4"
+     }
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 5.0
+      },
+      {
+       "id": "b2",
+       "percent": 5.0
+      },
+      {
+       "id": "b3",
+       "percent": 6.7
+      },
+      {
+       "id": "b4",
+       "percent": 8.3
+      },
+      {
+       "id": "b5",
+       "percent": 8.3
+      },
+      {
+       "id": "b6",
+       "percent": 8.3
+      },
+      {
+       "id": "b7",
+       "percent": 16.7
+      },
+      {
+       "id": "b8",
+       "percent": 25.0
+      },
+      {
+       "id": "b9",
+       "percent": 16.7
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "switch_1",
+      "b2": "switch_2",
+      "b3": "switch_3",
+      "b4": "switch_4",
+      "b5": "switch_5",
+      "b6": "switch_6",
+      "b7": "switch_7",
+      "b8": "switch_8",
+      "b9": "switch_9"
+     }
+    },
+    "switch_1": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_5",
+      "s": "combat_6",
+      "e": "combat_7",
+      "w": "combat_8"
+     }
+    },
+    "combat_5": {
+     "type": "combat",
+     "enemies": "136",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "combat_6": {
+     "type": "combat",
+     "enemies": "136",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "combat_7": {
+     "type": "combat",
+     "enemies": "137",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "combat_8": {
+     "type": "combat",
+     "enemies": "137",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+2"
+    },
+    "switch_2": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_9",
+      "s": "combat_10",
+      "e": "combat_11",
+      "w": "combat_12"
+     }
+    },
+    "combat_9": {
+     "type": "combat",
+     "enemies": "126",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+3"
+    },
+    "combat_10": {
+     "type": "combat",
+     "enemies": "126",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+3"
+    },
+    "combat_11": {
+     "type": "combat",
+     "enemies": "127",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+3"
+    },
+    "combat_12": {
+     "type": "combat",
+     "enemies": "127",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+3"
+    },
+    "switch_3": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_13",
+      "s": "combat_14",
+      "e": "combat_15",
+      "w": "combat_16"
+     }
+    },
+    "combat_13": {
+     "type": "combat",
+     "enemies": "101",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_14": {
+     "type": "combat",
+     "enemies": "101",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_15": {
+     "type": "combat",
+     "enemies": "100",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_16": {
+     "type": "combat",
+     "enemies": "100",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "switch_4": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_17",
+      "s": "combat_18",
+      "e": "combat_19",
+      "w": "combat_20"
+     }
+    },
+    "combat_17": {
+     "type": "combat",
+     "enemies": "143",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "combat_18": {
+     "type": "combat",
+     "enemies": "143",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "combat_19": {
+     "type": "combat",
+     "enemies": "144",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "combat_20": {
+     "type": "combat",
+     "enemies": "144",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "switch_5": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_21",
+      "s": "combat_22",
+      "e": "combat_23",
+      "w": "combat_24"
+     }
+    },
+    "combat_21": {
+     "type": "combat",
+     "enemies": "102",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+4"
+    },
+    "combat_22": {
+     "type": "combat",
+     "enemies": "103",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+4"
+    },
+    "combat_23": {
+     "type": "combat",
+     "enemies": "104",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+4"
+    },
+    "combat_24": {
+     "type": "combat",
+     "enemies": "105",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "abs(1W8-1W7)+4"
+    },
+    "switch_6": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_25",
+      "s": "combat_26",
+      "e": "combat_27",
+      "w": "combat_28"
+     }
+    },
+    "combat_25": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "combat_26": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "combat_27": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "combat_28": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+2"
+    },
+    "switch_7": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_29",
+      "s": "combat_30",
+      "e": "combat_31",
+      "w": "combat_32"
+     }
+    },
+    "combat_29": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_30": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_31": {
+     "type": "combat",
+     "enemies": "123",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_32": {
+     "type": "combat",
+     "enemies": "122",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "switch_8": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_33",
+      "s": "combat_34",
+      "e": "combat_35",
+      "w": "combat_36"
+     }
+    },
+    "combat_33": {
+     "type": "combat",
+     "enemies": "108",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "combat_34": {
+     "type": "combat",
+     "enemies": "109",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "combat_35": {
+     "type": "combat",
+     "enemies": "110",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "combat_36": {
+     "type": "combat",
+     "enemies": "111",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W5+2"
+    },
+    "switch_9": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_37",
+      "s": "combat_38",
+      "e": "combat_39",
+      "w": "combat_40"
+     }
+    },
+    "combat_37": {
+     "type": "combat",
+     "enemies": "139",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+3"
+    },
+    "combat_38": {
+     "type": "combat",
+     "enemies": "139",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+3"
+    },
+    "combat_39": {
+     "type": "combat",
+     "enemies": "140",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+3"
+    },
+    "combat_40": {
+     "type": "combat",
+     "enemies": "140",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+3"
+    }
+   }
+  },
+  {
+   "id": "zufall.Bergtal",
+   "title": "Bergtal · Zufallsbegegnung: Bergtal",
+   "notes": "Die Bänder überlappen sich im Original teilweise; die Tabelle ist nachgerechnet (letztes Band gilt). Danach Kampfnachbereitung wie nach jedem Kampf. Die Zweig-Prozente sind W60-Anteile, auf 0,1 % gerundet.\nDoku: docs/regeln/REISE_EREIGNISSE.md §1",
+   "next_ids": {
+    "if": 2,
+    "random": 3,
+    "combat": 33,
+    "text": 4,
+    "switch": 7
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "je Routenpunkt W200 = 1, wenn SECTION Byte 8 = 0",
+     "trigger": {
+      "chance": 0.5,
+      "hidden_check": null,
+      "fire_on": "success"
+     },
+     "landscapes": [
+      "mountain_valley"
+     ],
+     "routes": [],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "landscape",
+       "values": [
+        "mountain_valley"
+       ]
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "random_1",
+      "false": "random_3"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 25
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "random_2",
+      "else": "random_3"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 35
+      },
+      {
+       "id": "b2",
+       "percent": 25
+      },
+      {
+       "id": "b3",
+       "percent": 25
+      },
+      {
+       "id": "b4",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "b2": "text_2",
+      "b3": "text_3",
+      "b4": "text_4"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "124",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      203
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Der Baumstumpf am Wegrand gähnt, steht auf und ist ein Borkenbär.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      3,
+      205,
+      3,
+      205,
+      3,
+      205,
+      3
+     ],
+     "enemy_count": "1W4+3"
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Zwischen den Felsen kichert es. Goblins! Und das Grunzen dazwischen stammt von ihren Wildschweinen. Meistens.",
+     "next": {
+      "out": "combat_2"
+     }
+    },
+    "combat_3": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      208,
+      208,
+      208
+     ],
+     "enemy_count": "1W2+1"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Auf den sonnigen Felsplatten heben sich Köpfe und spreizen die Hälse. Haubenottern!",
+     "next": {
+      "out": "combat_3"
+     }
+    },
+    "combat_4": {
+     "type": "combat",
+     "enemies": "124",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      201
+     ]
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Ihr steht unversehens zwischen einer Bärin und ihrem Lieblingsstrauch. Sie teilt nicht.",
+     "next": {
+      "out": "combat_4"
+     }
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 25.0
+      },
+      {
+       "id": "b2",
+       "percent": 8.3
+      },
+      {
+       "id": "b3",
+       "percent": 8.3
+      },
+      {
+       "id": "b4",
+       "percent": 8.3
+      },
+      {
+       "id": "b5",
+       "percent": 8.3
+      },
+      {
+       "id": "b6",
+       "percent": 8.3
+      },
+      {
+       "id": "b7",
+       "percent": 25.0
+      },
+      {
+       "id": "b8",
+       "percent": 8.3
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "switch_1",
+      "b2": "switch_2",
+      "b3": "switch_3",
+      "b4": "switch_4",
+      "b5": "switch_5",
+      "b6": "switch_6",
+      "b7": "combat_29",
+      "b8": "switch_7"
+     }
+    },
+    "switch_1": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_5",
+      "s": "combat_6",
+      "e": "combat_7",
+      "w": "combat_8"
+     }
+    },
+    "combat_5": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_6": {
+     "type": "combat",
+     "enemies": "145",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_7": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "combat_8": {
+     "type": "combat",
+     "enemies": "146",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+2"
+    },
+    "switch_2": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_9",
+      "s": "combat_10",
+      "e": "combat_11",
+      "w": "combat_12"
+     }
+    },
+    "combat_9": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+1"
+    },
+    "combat_10": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+1"
+    },
+    "combat_11": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+1"
+    },
+    "combat_12": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W6+1"
+    },
+    "switch_3": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_13",
+      "s": "combat_14",
+      "e": "combat_15",
+      "w": "combat_16"
+     }
+    },
+    "combat_13": {
+     "type": "combat",
+     "enemies": "101",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_14": {
+     "type": "combat",
+     "enemies": "100",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_15": {
+     "type": "combat",
+     "enemies": "147",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "combat_16": {
+     "type": "combat",
+     "enemies": "148",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W3+1"
+    },
+    "switch_4": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_17",
+      "s": "combat_18",
+      "e": "combat_19",
+      "w": "combat_20"
+     }
+    },
+    "combat_17": {
+     "type": "combat",
+     "enemies": "114",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_18": {
+     "type": "combat",
+     "enemies": "115",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_19": {
+     "type": "combat",
+     "enemies": "116",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_20": {
+     "type": "combat",
+     "enemies": "117",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "switch_5": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_21",
+      "s": "combat_22",
+      "e": "combat_23",
+      "w": "combat_24"
+     }
+    },
+    "combat_21": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_22": {
+     "type": "combat",
+     "enemies": "121",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_23": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "combat_24": {
+     "type": "combat",
+     "enemies": "120",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4"
+    },
+    "switch_6": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_25",
+      "s": "combat_26",
+      "e": "combat_27",
+      "w": "combat_28"
+     }
+    },
+    "combat_25": {
+     "type": "combat",
+     "enemies": "124",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W2+2"
+    },
+    "combat_26": {
+     "type": "combat",
+     "enemies": "124",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W2+2"
+    },
+    "combat_27": {
+     "type": "combat",
+     "enemies": "125",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W2+2"
+    },
+    "combat_28": {
+     "type": "combat",
+     "enemies": "125",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W2+2"
+    },
+    "combat_29": {
+     "type": "combat",
+     "enemies": "138",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "max(1,rnd(party_size-1))"
+    },
+    "switch_7": {
+     "type": "switch",
+     "dimension": "travel_heading",
+     "next": {
+      "n": "combat_30",
+      "s": "combat_31",
+      "e": "combat_32",
+      "w": "combat_33"
+     }
+    },
+    "combat_30": {
+     "type": "combat",
+     "enemies": "134",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_31": {
+     "type": "combat",
+     "enemies": "134",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_32": {
+     "type": "combat",
+     "enemies": "135",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    },
+    "combat_33": {
+     "type": "combat",
+     "enemies": "135",
+     "can_flee": true,
+     "next": {},
+     "enemy_count": "1W4+1"
+    }
+   }
+  },
+  {
+   "id": "zufall.Sumpf",
+   "title": "Sumpf · A121: Zufallsbegegnung: Sumpf",
+   "notes": "Ohne Vorbild im Original; nur mit den neuen Gegnern (Schalter A121).\nDoku: docs/regeln/REISE_EREIGNISSE.md §1",
+   "next_ids": {
+    "if": 1,
+    "random": 1,
+    "combat": 4,
+    "text": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "je Routenpunkt W200 = 1, wenn SECTION Byte 8 = 0",
+     "trigger": {
+      "chance": 0.5,
+      "hidden_check": null,
+      "fire_on": "success"
+     },
+     "landscapes": [
+      "swamp"
+     ],
+     "routes": [],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      },
+      {
+       "kind": "landscape",
+       "values": [
+        "swamp"
+       ]
+      }
+     ],
+     "next": {
+      "true": "random_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 35
+      },
+      {
+       "id": "b2",
+       "percent": 30
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "b2": "text_2",
+      "b3": "text_3",
+      "b4": "text_4"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "156",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      207,
+      207,
+      207,
+      208
+     ],
+     "enemy_count": "1W3+1"
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Nebelschwaden ziehen über das Moor, und in den Schwaden stehen Speere. Achaz! Sie halten Euch für Wilderer.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "156",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      204,
+      204
+     ],
+     "enemy_count": "1W2"
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Der bemooste Hügel vor Euch stellt die Stacheln auf. Ein Morfu!",
+     "next": {
+      "out": "combat_2"
+     }
+    },
+    "combat_3": {
+     "type": "combat",
+     "enemies": "156",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      208,
+      208,
+      208
+     ],
+     "enemy_count": "1W2+1"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Zwischen den Binsen heben sich Köpfe und spreizen die Hälse. Haubenottern!",
+     "next": {
+      "out": "combat_3"
+     }
+    },
+    "combat_4": {
+     "type": "combat",
+     "enemies": "156",
+     "can_flee": true,
+     "next": {},
+     "replace_enemies": [
+      206,
+      206
+     ],
+     "enemy_count": "1W2"
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Die Pfütze vor Euch fließt bergauf. Dann fließt sie auf Euch zu.",
+     "next": {
+      "out": "combat_4"
+     }
+    }
+   }
+  }
+ ]
+}

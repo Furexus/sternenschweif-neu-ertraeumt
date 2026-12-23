@@ -1,0 +1,262 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://ui/diary/diary_screen.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/nlt/ui/fonts/font_nvf.fnt" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/diary/book.png" id="3_book"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/diary/icon_0.png" id="4_write"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/diary/icon_1.png" id="5_newest"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/diary/icon_2.png" id="6_search"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/diary/icon_3.png" id="7_previous"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/diary/icon_4.png" id="8_next"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/diary/icon_5.png" id="9_leave"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/diary/rolls.png" id="13_rolls"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/diary/enemies.png" id="14_enemies"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/diary/hit_previous.png" id="10_hit_previous"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/diary/hit_next.png" id="11_hit_next"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/diary/hit_close.png" id="12_hit_close"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_writer"]
+bg_color = Color(0.94, 0.88, 0.7, 0.35)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.3, 0.12, 0.6)
+content_margin_left = 2.0
+content_margin_top = 1.0
+content_margin_right = 2.0
+content_margin_bottom = 1.0
+
+[sub_resource type="Theme" id="Theme_diary"]
+default_font = ExtResource("2_font")
+default_font_size = 8
+Label/colors/font_color = Color(0.2, 0.12, 0.05, 1)
+RichTextLabel/colors/default_color = Color(0.2, 0.12, 0.05, 1)
+RichTextLabel/constants/line_separation = 1
+RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_none")
+RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_none")
+TextEdit/colors/caret_color = Color(0.2, 0.12, 0.05, 1)
+TextEdit/colors/font_color = Color(0.2, 0.12, 0.05, 1)
+TextEdit/colors/font_placeholder_color = Color(0.45, 0.32, 0.18, 0.8)
+TextEdit/colors/selection_color = Color(0.75, 0.55, 0.25, 0.6)
+TextEdit/constants/line_spacing = 1
+TextEdit/styles/focus = SubResource("StyleBoxFlat_writer")
+TextEdit/styles/normal = SubResource("StyleBoxFlat_writer")
+
+[node name="DiaryScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_diary")
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Book" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_book")
+stretch_mode = 2
+
+[node name="Pages" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 86
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 84
+theme_override_constants/margin_bottom = 64
+
+[node name="Spread" type="HBoxContainer" parent="Pages"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="LeftPage" type="VBoxContainer" parent="Pages/Spread"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="LeftNumber" type="Label" parent="Pages/Spread/LeftPage"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="LeftText" type="RichTextLabel" parent="Pages/Spread/LeftPage"]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(217, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+
+[node name="HitBar" type="HBoxContainer" parent="Pages/Spread/LeftPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HitText" type="Label" parent="Pages/Spread/LeftPage/HitBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HitPrevious" type="TextureButton" parent="Pages/Spread/LeftPage/HitBar"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_hit_previous")
+
+[node name="HitNext" type="TextureButton" parent="Pages/Spread/LeftPage/HitBar"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_hit_next")
+
+[node name="HitClose" type="TextureButton" parent="Pages/Spread/LeftPage/HitBar"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_hit_close")
+
+[node name="RightPage" type="VBoxContainer" parent="Pages/Spread"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="RightNumber" type="Label" parent="Pages/Spread/RightPage"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="RightText" type="RichTextLabel" parent="Pages/Spread/RightPage"]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(217, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+
+[node name="Writer" type="TextEdit" parent="Pages/Spread/RightPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+wrap_mode = 1
+autowrap_mode = 2
+scroll_fit_content_height = false
+caret_blink = true
+
+[node name="Accept" type="Button" parent="Pages/Spread/RightPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_default_cursor_shape = 2
+text = "Eintragen"
+tooltip_text = "Eintrag übernehmen (Strg+Enter)"
+
+[node name="Icons" type="HBoxContainer" parent="Pages/Spread/RightPage"]
+layout_mode = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Write" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("4_write")
+
+[node name="Newest" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_newest")
+
+[node name="Search" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_search")
+
+[node name="Rolls" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("13_rolls")
+
+[node name="Enemies" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("14_enemies")
+
+[node name="Previous" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_previous")
+
+[node name="Next" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8_next")
+
+[node name="Leave" type="TextureButton" parent="Pages/Spread/RightPage/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_leave")

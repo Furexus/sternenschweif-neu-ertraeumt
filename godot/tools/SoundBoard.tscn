@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxrxaxygjmd08"]
+
+[ext_resource type="Script" uid="uid://dlpoodwhwglxr" path="res://tools/sound_board.gd" id="1_board"]
+[ext_resource type="Theme" uid="uid://xjtdhrpabfh1" path="res://ui/themes/popup_theme.tres" id="2_theme"]
+
+[node name="SoundBoard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_board")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.07, 0.06, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="Lines" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Lines"]
+layout_mode = 2
+text = "Klangtest – Lautstärke je Datei (dB), Enter spielt mit dem neuen Wert"
+
+[node name="Tabs" type="TabContainer" parent="Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Bottom" type="HBoxContainer" parent="Margin/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Status" type="Label" parent="Margin/Lines/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StopMusic" type="Button" parent="Margin/Lines/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Musik aus"
+
+[node name="Save" type="Button" parent="Margin/Lines/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Speichern"

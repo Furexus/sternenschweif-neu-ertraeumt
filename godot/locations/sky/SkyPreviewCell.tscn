@@ -1,0 +1,85 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://locations/sky/location_sky.gd" id="1_sky"]
+[ext_resource type="PackedScene" path="res://locations/sky/WeatherEffects.tscn" id="2_weather"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+resource_local_to_scene = true
+background_mode = 2
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+fog_mode = 1
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_begin = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.42, 0.38, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_house"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="StandardMaterial3D" id="Material_house"]
+albedo_color = Color(0.6, 0.52, 0.45, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(6, 2, 0.4)
+
+[node name="SkyPreviewCell" type="VBoxContainer"]
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+text = "Wetterstufe"
+
+[node name="Screen" type="SubViewportContainer" parent="."]
+custom_minimum_size = Vector2(460, 258)
+layout_mode = 2
+stretch = true
+
+[node name="View" type="SubViewport" parent="Screen"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(460, 258)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Screen/View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+current = true
+
+[node name="Ground" type="MeshInstance3D" parent="Screen/View"]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("Material_ground")
+
+[node name="HouseLeft" type="MeshInstance3D" parent="Screen/View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, -6)
+mesh = SubResource("BoxMesh_house")
+surface_material_override/0 = SubResource("Material_house")
+
+[node name="HouseRight" type="MeshInstance3D" parent="Screen/View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.5, -9)
+mesh = SubResource("BoxMesh_house")
+surface_material_override/0 = SubResource("Material_house")
+
+[node name="Wall" type="MeshInstance3D" parent="Screen/View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -16)
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("Material_house")
+
+[node name="Sky" type="Node" parent="Screen/View"]
+script = ExtResource("1_sky")
+map_path = NodePath("")
+camera_path = NodePath("../Camera3D")
+screen_path = NodePath("")
+preview_palette = "TOWNPAL"
+
+[node name="Environment" type="WorldEnvironment" parent="Screen/View/Sky"]
+environment = SubResource("Environment_preview")
+
+[node name="Light" type="DirectionalLight3D" parent="Screen/View/Sky"]
+light_energy = 0.5
+
+[node name="WeatherEffects" parent="Screen/View/Sky" instance=ExtResource("2_weather")]
+

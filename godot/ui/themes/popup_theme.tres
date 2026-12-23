@@ -1,0 +1,76 @@
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://xjtdhrpabfh1"]
+
+[ext_resource type="FontFile" uid="uid://dl3b0enje3xdr" path="res://assets/nlt/ui/fonts/font_nvf.fnt" id="1_font"]
+[ext_resource type="Texture2D" uid="uid://dw8f1t2xckdt" path="res://assets/nlt/ui/popup/scroll_grabber.png" id="2_grabber"]
+[ext_resource type="Texture2D" uid="uid://b41itcjnp3wbb" path="res://assets/nlt/ui/popup/scroll_up.png" id="3_up"]
+[ext_resource type="Texture2D" uid="uid://bg48u1kdw4au2" path="res://assets/nlt/ui/popup/scroll_down.png" id="4_down"]
+[ext_resource type="Texture2D" uid="uid://dg5vjl17oixgx" path="res://assets/nlt/ui/popup/scroll_up_pressed.png" id="5_up_pressed"]
+[ext_resource type="Texture2D" uid="uid://xvksosivrf4x" path="res://assets/nlt/ui/popup/scroll_down_pressed.png" id="6_down_pressed"]
+[ext_resource type="FontFile" uid="uid://c76w0p5ydstdx" path="res://assets/nlt/ui/fonts/font2_nvf.fnt" id="7_font2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+bg_color = Color(0.25, 0.1, 0.03, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.796078, 0.635294, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_grabber"]
+texture = ExtResource("2_grabber")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+content_margin_left = 0.0
+content_margin_right = 0.0
+bg_color = Color(0.25, 0.1, 0.03, 0.5)
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 8
+Button/colors/font_color = Color(1, 0.796078, 0.635294, 1)
+Button/colors/font_disabled_color = Color(0.635294, 0.34902, 0.188235, 1)
+Button/colors/font_focus_color = Color(1, 0.796078, 0.635294, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 7
+Button/styles/disabled = SubResource("StyleBoxEmpty_none")
+Button/styles/focus = SubResource("StyleBoxEmpty_none")
+Button/styles/hover = SubResource("StyleBoxEmpty_none")
+Button/styles/normal = SubResource("StyleBoxEmpty_none")
+Button/styles/pressed = SubResource("StyleBoxEmpty_none")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/constants/line_spacing = 0
+RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
+RichTextLabel/constants/line_separation = 0
+TitleLabel/base_type = &"Label"
+TitleLabel/constants/line_spacing = 0
+TitleLabel/font_sizes/font_size = 15
+TitleLabel/fonts/font = ExtResource("7_font2")
+TooltipLabel/colors/font_color = Color(1, 0.796078, 0.635294, 1)
+TooltipLabel/constants/line_spacing = 0
+TooltipLabel/font_sizes/font_size = 8
+TooltipLabel/fonts/font = ExtResource("1_font")
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_tooltip")
+VScrollBar/icons/decrement = ExtResource("3_up")
+VScrollBar/icons/decrement_highlight = ExtResource("3_up")
+VScrollBar/icons/decrement_pressed = ExtResource("5_up_pressed")
+VScrollBar/icons/increment = ExtResource("4_down")
+VScrollBar/icons/increment_highlight = ExtResource("4_down")
+VScrollBar/icons/increment_pressed = ExtResource("6_down_pressed")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_grabber")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_grabber")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_track")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_track")

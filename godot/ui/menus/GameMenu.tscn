@@ -1,0 +1,295 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxsyi173ftmli"]
+
+[ext_resource type="Script" uid="uid://514t6r7fra1g" path="res://ui/menus/game_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://dldctuogm0hcl" path="res://assets/nlt/ui/popup/popup_frame.png" id="2_frame"]
+[ext_resource type="Theme" uid="uid://xjtdhrpabfh1" path="res://ui/themes/popup_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://ui/menus/OptionsMenu.tscn" id="4_options"]
+[ext_resource type="PackedScene" path="res://ui/title/TitleBackground.tscn" id="5_background"]
+[ext_resource type="PackedScene" path="res://ui/menus/ClassEquipment.tscn" id="6_equipment"]
+[ext_resource type="PackedScene" path="res://ui/menus/RulesHelp.tscn" id="7_rules"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tree"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_selected"]
+bg_color = Color(0.635294, 0.34902, 0.188235, 0.6)
+
+[node name="GameMenu" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="TitleBackground" parent="Root" instance=ExtResource("5_background")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="NinePatchRect" parent="Root/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 128)
+layout_mode = 2
+texture = ExtResource("2_frame")
+patch_margin_left = 32
+patch_margin_top = 16
+patch_margin_right = 32
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/MainPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Buttons" type="VBoxContainer" parent="Root/Center/MainPanel/Margin"]
+layout_mode = 2
+alignment = 1
+
+[node name="Continue" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Fortsetzen"
+
+[node name="NewGame" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Neues Spiel"
+
+[node name="LoadGame" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Spiel laden"
+
+[node name="SaveGame" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Spiel speichern"
+
+[node name="OptionsButton" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Optionen"
+
+[node name="HelpButton" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Regeln und Hinweise zum Spiel."
+text = "Hilfe"
+
+[node name="Intro" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Intro"
+
+[node name="Credits" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Credits"
+
+[node name="PortCredits" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Credits des Ports"
+
+[node name="QuitGame" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Spiel beenden"
+
+[node name="Resume" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Zurück zum Spiel"
+
+[node name="HelpPanel" type="NinePatchRect" parent="Root/Center"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(210, 100)
+layout_mode = 2
+texture = ExtResource("2_frame")
+patch_margin_left = 32
+patch_margin_top = 16
+patch_margin_right = 32
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/HelpPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Buttons" type="VBoxContainer" parent="Root/Center/HelpPanel/Margin"]
+layout_mode = 2
+alignment = 1
+
+[node name="HelpTitle" type="Label" parent="Root/Center/HelpPanel/Margin/Buttons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+text = "Hilfe"
+horizontal_alignment = 1
+
+[node name="RulesButton" type="Button" parent="Root/Center/HelpPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Wie Proben, Kampf, Heilung, Aufstieg, Rast und Reise funktionieren."
+text = "Spielregeln"
+
+[node name="EquipmentButton" type="Button" parent="Root/Center/HelpPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Welche Waffen und Rüstungen jede Heldenklasse führen darf."
+text = "Waffen und Rüstungen"
+
+[node name="RequirementsButton" type="Button" parent="Root/Center/HelpPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Welche Eigenschaften jede Heldenklasse mindestens braucht."
+text = "Voraussetzungen der Klassen"
+
+[node name="HelpBack" type="Button" parent="Root/Center/HelpPanel/Margin/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Zurück"
+
+[node name="SlotsPanel" type="NinePatchRect" parent="Root/Center"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(460, 270)
+layout_mode = 2
+texture = ExtResource("2_frame")
+patch_margin_left = 32
+patch_margin_top = 16
+patch_margin_right = 32
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/SlotsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 10
+
+[node name="Lines" type="VBoxContainer" parent="Root/Center/SlotsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotsTitle" type="Label" parent="Root/Center/SlotsPanel/Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Spiel laden"
+
+[node name="Saves" type="Tree" parent="Root/Center/SlotsPanel/Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/title_button_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 0.796078, 0.635294, 1)
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 2
+theme_override_constants/item_margin = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tree")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tree")
+theme_override_styles/selected = SubResource("StyleBoxFlat_selected")
+theme_override_styles/selected_focus = SubResource("StyleBoxFlat_selected")
+hide_root = true
+select_mode = 1
+
+[node name="NameRow" type="HBoxContainer" parent="Root/Center/SlotsPanel/Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Root/Center/SlotsPanel/Margin/Lines/NameRow"]
+layout_mode = 2
+text = "Name:"
+
+[node name="SaveName" type="LineEdit" parent="Root/Center/SlotsPanel/Margin/Lines/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Name des Spielstands"
+max_length = 60
+
+[node name="Actions" type="HBoxContainer" parent="Root/Center/SlotsPanel/Margin/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Confirm" type="Button" parent="Root/Center/SlotsPanel/Margin/Lines/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Laden"
+
+[node name="Delete" type="Button" parent="Root/Center/SlotsPanel/Margin/Lines/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Löschen"
+
+[node name="Back" type="Button" parent="Root/Center/SlotsPanel/Margin/Lines/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Zurück"
+
+[node name="Options" parent="Root" instance=ExtResource("4_options")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ClassEquipment" parent="Root" instance=ExtResource("6_equipment")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="RulesHelp" parent="Root" instance=ExtResource("7_rules")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

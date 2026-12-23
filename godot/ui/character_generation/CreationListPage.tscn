@@ -1,0 +1,112 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/character_generation/creation_list_page.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/large_paper.png" id="2_paper"]
+
+[sub_resource type="StyleBoxTexture" id="paper"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_paper")
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
+
+[sub_resource type="StyleBoxEmpty" id="title_fold"]
+content_margin_left = 16.0
+
+[node name="CreationListPage" type="PanelContainer"]
+offset_right = 506.0
+offset_bottom = 196.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("paper")
+script = ExtResource("1_script")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+theme_override_styles/normal = SubResource("title_fold")
+text = "Talente"
+
+[node name="Astral" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "AE tauschen"
+
+[node name="Transfer" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Umwandeln"
+
+[node name="Auto" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Computer verteilt"
+
+[node name="Attempts" type="Label" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Steigerungsversuche: 0"
+
+[node name="Columns" type="HBoxContainer" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Footer" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Left" type="Button" parent="Lines/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "<"
+
+[node name="PageLabel" type="Label" parent="Lines/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.75, 0.6, 1)
+
+[node name="Right" type="Button" parent="Lines/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = ">"
+
+[node name="Status" type="Label" parent="Lines/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text_overrun_behavior = 3

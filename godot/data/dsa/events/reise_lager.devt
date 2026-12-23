@@ -1,0 +1,5248 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "camp_night",
+ "id_prefix": "lager",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/REISE.md §8); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "lager.Streuner",
+   "title": "Streuner · Der Streuner",
+   "notes": "Stiehlt immer: davongejagt −1 (die Hälfte des Gelds, höchstens 50 D), „nicht übertreiben“ −2 (ein Drittel, höchstens 30 D), nach dem Essen −3 (ein Viertel, höchstens 20 D); am Morgen (lager.Morgen). CAMP 64 erscheint bei ihm nie (der Diebstahlwert überschreibt das Lagerfeld).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "if": 4,
+    "set_flag": 1,
+    "select_hero": 2,
+    "text": 19,
+    "mc": 3,
+    "hidden_check": 2,
+    "effect": 32,
+    "receive_item": 1,
+    "diary": 2,
+    "counter": 5
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "once",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Nachts im Wildnislager, Lagerabschnitte 134–158, einmal im Spiel",
+     "camp_phase": "night",
+     "routes": [
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158
+     ],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "reise_camp_vagabond_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "reise_camp_vagabond_visited",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "camp_guard_awake",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "select_hero_1",
+      "true": "text_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "intuition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 50
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seinen}",
+      "{hero:select_hero_1:seine}",
+      "{hero:select_hero_1:ihn}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 60
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 52
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 55
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 101
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 53
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 55
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 101
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 59
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 63
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 61
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 62
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o3": "text_15",
+      "o2": "counter_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 66
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 67
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 68
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 69
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "ihm ein Würfelspiel vorschlagen",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "money",
+          "op": ">=",
+          "value": 5000
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o4": "text_8",
+      "o3": "counter_3",
+      "o2": "text_16",
+      "o1": "if_4"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_10",
+      "success": "text_11"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Bei dem Wort „Würfel“ leuchten die Augen des Streuners auf. „Ein Spielchen? Da sage ich nicht nein!“ Dann kratzt er sich verlegen am Kinn. „Nur … Münzen hab ich keine. Aber wartet.“ Er wickelt ein langes Bündel aus seinem Mantel, schlägt das fleckige Tuch zurück – und im Feuerschein schimmert die Klinge eines Rapiers, schlank und fein gearbeitet, mit einem bläulichen Glanz, der nicht vom Feuer stammt. „Hab ich einem toten Söldner in den Bergen abgenommen. Der brauchte ihn nicht mehr. Ein Zauberding, sag ich Euch: Er schneidet tiefer als jeder andere.“ Er grinst breit. „Den setze ich. Und Ihr? Fünfzig Dukaten, würde ich meinen – das ist er allemal wert.“",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Ihr einigt Euch auf drei Runden, und der Streuner zieht zwei abgegriffene Knochenwürfel aus der Tasche. Er bläst in die hohle Hand, schüttelt die Würfel lange und mit theatralischem Gemurmel, und seine Finger tanzen dabei so flink, dass Ihr ihnen kaum folgen könnt. Klack – zwei Sechsen. Ihr würfelt eine Acht. Noch einmal klappern die Würfel in seiner Hand, wandern blitzschnell von links nach rechts und zurück: zwölf Augen. „Phex liebt mich heute Nacht!“, lacht er und reibt sich die Hände.",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Die dritte Runde verläuft wie die ersten beiden: Die Würfel des Streuners zeigen zwölf, Eure eine klägliche Fünf. „Pech im Spiel, Glück in der Liebe!“, ruft er fröhlich und hält die Hand auf. Zähneknirschend zählt Ihr ihm die fünfzig Dukaten hin. Er verstaut sie sorgfältig, nickt Euch zu und verschwindet in der Dunkelheit, ehe Ihr Euch über Euer Pech recht ärgern könnt.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-5000",
+     "next": {}
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 43,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_13",
+      "fail": "text_14"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_11": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} lässt die Hände des Streuners nicht aus den Augen. Zweimal zwölf, das mag Glück sein – doch beim dritten Wurf sieht {hero:hidden_check_1} es: Bevor die Würfel aus seiner Hand rollen, verschwindet ein Paar im Ärmel, und ein anderes, auffällig schweres Paar fällt auf den Boden. Gezinkte Würfel! Der Kerl betrügt, und das nicht einmal schlecht.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Ihn offen anzuklagen, wäre wenig klug – er würde alles abstreiten. Aber zwei können dieses Spiel spielen. Wer von Euch soll es seinerseits mit ein paar Kniffen versuchen?",
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "{hero:select_hero_2} lächelt freundlich, greift nach den Würfeln und tauscht sie mit einer beiläufigen Bewegung gegen die gezinkten aus dem Ärmel des Streuners, die bei einem vertraulichen Schulterklopfen den Besitzer gewechselt haben. Zwölf. Und noch einmal zwölf. Der Streuner starrt auf die Würfel, dann auf {hero:select_hero_2} – und plötzlich bricht er in schallendes Gelächter aus. „Beim listigen Phex! Mit meinen eigenen Würfeln! Das habe ich noch keinen machen sehen.“ Er schüttelt den Kopf, wickelt den Rapier wieder in sein Tuch und drückt ihn {hero:select_hero_2} in die Hand. „Gewonnen ist gewonnen. Aber zeigt mir noch einmal, wie Ihr das mit der Schulter gemacht habt …“ Den Rest der Nacht sitzt er murmelnd am Feuer und lässt die Würfel immer wieder durch die Finger gleiten. Am Morgen ist er fort – und Ihr ahnt, dass der nächste, der mit ihm würfelt, es noch schwerer haben wird.",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 400,
+     "count": 1,
+     "next": {
+      "out": "effect_3"
+     },
+     "hero_ref": "select_hero_2"
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Ein Streuner hat im Lager mit uns um einen magischen Rapier gewürfelt – mit gezinkten Würfeln. Wir haben ihn mit seinen eigenen Mitteln geschlagen, und der Rapier gehört nun uns.",
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text": "{hero:select_hero_2} versucht, die Würfel unauffällig zu vertauschen, und streckt dabei den Arm etwas zu weit vor. Ein leises Klappern – und ein Würfel kullert aus dem Ärmel ins Gras, mitten in den Feuerschein. Der Streuner hebt ihn auf, wiegt ihn in der Hand und grinst. „Na sieh mal einer an. Und ich dachte, ich sei hier der Gauner.“ Kleinlaut zählt Ihr ihm die fünfzig Dukaten in die Hand. Er beißt auf jede Münze, verbeugt sich spöttisch und verschwindet mit seinem Rapier in der Dunkelheit.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-5000",
+     "next": {}
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 65
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 71
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 72
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o2": "counter_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": -1,
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": -1,
+     "next": {}
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": -1,
+     "next": {}
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 70
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     },
+     "text_args": [
+      "{text:CAMP.LTX#55}"
+     ]
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": -2,
+     "next": {}
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 75
+      }
+     ],
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": -3,
+     "next": {}
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 73
+      }
+     ],
+     "next": {
+      "out": "text_17"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 74
+      }
+     ],
+     "next": {
+      "out": "text_17"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "party_has_food",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "effect_5",
+      "false": "text_19"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "camp_guest_eats",
+     "args": [],
+     "next": {
+      "out": "text_18"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [],
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "60",
+      "61",
+      "62",
+      "63",
+      "135",
+      "136",
+      "137",
+      "138",
+      "139",
+      "140",
+      "141",
+      "143",
+      "144",
+      "146",
+      "152",
+      "153",
+      "154"
+     ],
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_point_known",
+     "args": [
+      "14",
+      "17",
+      "31",
+      "38",
+      "46",
+      "49",
+      "50",
+      "52",
+      "73",
+      "121",
+      "122",
+      "129"
+     ],
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "35",
+      "6"
+     ],
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "51",
+      "3"
+     ],
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "51",
+      "7"
+     ],
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "53",
+      "3"
+     ],
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "53",
+      "6"
+     ],
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "74",
+      "2"
+     ],
+     "next": {
+      "out": "effect_15"
+     }
+    },
+    "effect_15": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "74",
+      "6"
+     ],
+     "next": {
+      "out": "effect_16"
+     }
+    },
+    "effect_16": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "75",
+      "1"
+     ],
+     "next": {
+      "out": "effect_17"
+     }
+    },
+    "effect_17": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "75",
+      "5"
+     ],
+     "next": {
+      "out": "effect_18"
+     }
+    },
+    "effect_18": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "125",
+      "4"
+     ],
+     "next": {
+      "out": "effect_19"
+     }
+    },
+    "effect_19": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "125",
+      "6"
+     ],
+     "next": {
+      "out": "effect_20"
+     }
+    },
+    "effect_20": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "126",
+      "1"
+     ],
+     "next": {
+      "out": "effect_21"
+     }
+    },
+    "effect_21": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "126",
+      "7"
+     ],
+     "next": {
+      "out": "effect_22"
+     }
+    },
+    "effect_22": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "128",
+      "2"
+     ],
+     "next": {
+      "out": "effect_23"
+     }
+    },
+    "effect_23": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "128",
+      "6"
+     ],
+     "next": {
+      "out": "effect_24"
+     }
+    },
+    "effect_24": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "54",
+      "6"
+     ],
+     "next": {
+      "out": "effect_25"
+     }
+    },
+    "effect_25": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "54",
+      "2"
+     ],
+     "next": {
+      "out": "effect_26"
+     }
+    },
+    "effect_26": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "54",
+      "4"
+     ],
+     "next": {
+      "out": "effect_27"
+     }
+    },
+    "effect_27": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "120",
+      "0"
+     ],
+     "next": {
+      "out": "effect_28"
+     }
+    },
+    "effect_28": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "120",
+      "2"
+     ],
+     "next": {
+      "out": "effect_29"
+     }
+    },
+    "effect_29": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "120",
+      "6"
+     ],
+     "next": {
+      "out": "effect_30"
+     }
+    },
+    "effect_30": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "123",
+      "0"
+     ],
+     "next": {
+      "out": "effect_31"
+     }
+    },
+    "effect_31": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "123",
+      "2"
+     ],
+     "next": {
+      "out": "effect_32"
+     }
+    },
+    "effect_32": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "123",
+      "4"
+     ],
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 105
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    }
+   }
+  },
+  {
+   "id": "lager.Druide",
+   "title": "Druide · Der Druide",
+   "notes": "Suppe gegessen: am Morgen CAMP 83 und KK −2 für 72 Stunden (lager.Morgen).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "if": 3,
+    "set_flag": 1,
+    "select_hero": 1,
+    "text": 15,
+    "mc": 4,
+    "counter": 4,
+    "effect": 34,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "once",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Nachts im Wildnislager, Lagerabschnitte 84–133, einmal im Spiel",
+     "camp_phase": "night",
+     "routes": [
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133
+     ],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "reise_camp_druid_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "reise_camp_druid_visited",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "camp_guard_awake",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "select_hero_1",
+      "true": "text_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "intuition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 50
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seinen}",
+      "{hero:select_hero_1:seine}",
+      "{hero:select_hero_1:ihn}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 60
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 52
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 56
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 102
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 53
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 56
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 102
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 59
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 63
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 61
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 62
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o3": "text_8",
+      "o2": "counter_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 77
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 78
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 68
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 69
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o3": "counter_3",
+      "o2": "text_12",
+      "o1": "text_13"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 76
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 71
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 72
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o2": "counter_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 70
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:CAMP.LTX#56}"
+     ]
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 79
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 80
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 81
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_14",
+      "o2": "text_15"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 82
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "87",
+      "88",
+      "89",
+      "90",
+      "91",
+      "92",
+      "93",
+      "97",
+      "98",
+      "99",
+      "100",
+      "101",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120"
+     ],
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_point_known",
+     "args": [
+      "23",
+      "24",
+      "25",
+      "32",
+      "56",
+      "58",
+      "59",
+      "61",
+      "88",
+      "91",
+      "95",
+      "111",
+      "112",
+      "190",
+      "191"
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "4",
+      "3"
+     ],
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "26",
+      "3"
+     ],
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "57",
+      "0"
+     ],
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "57",
+      "4"
+     ],
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "60",
+      "2"
+     ],
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "60",
+      "6"
+     ],
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "89",
+      "0"
+     ],
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "89",
+      "6"
+     ],
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "93",
+      "1"
+     ],
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "93",
+      "4"
+     ],
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "94",
+      "2"
+     ],
+     "next": {
+      "out": "effect_15"
+     }
+    },
+    "effect_15": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "94",
+      "6"
+     ],
+     "next": {
+      "out": "effect_16"
+     }
+    },
+    "effect_16": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "98",
+      "0"
+     ],
+     "next": {
+      "out": "effect_17"
+     }
+    },
+    "effect_17": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "98",
+      "4"
+     ],
+     "next": {
+      "out": "effect_18"
+     }
+    },
+    "effect_18": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "99",
+      "0"
+     ],
+     "next": {
+      "out": "effect_19"
+     }
+    },
+    "effect_19": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "99",
+      "5"
+     ],
+     "next": {
+      "out": "effect_20"
+     }
+    },
+    "effect_20": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "107",
+      "2"
+     ],
+     "next": {
+      "out": "effect_21"
+     }
+    },
+    "effect_21": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "107",
+      "5"
+     ],
+     "next": {
+      "out": "effect_22"
+     }
+    },
+    "effect_22": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "108",
+      "1"
+     ],
+     "next": {
+      "out": "effect_23"
+     }
+    },
+    "effect_23": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "108",
+      "5"
+     ],
+     "next": {
+      "out": "effect_24"
+     }
+    },
+    "effect_24": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "109",
+      "3"
+     ],
+     "next": {
+      "out": "effect_25"
+     }
+    },
+    "effect_25": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "109",
+      "7"
+     ],
+     "next": {
+      "out": "effect_26"
+     }
+    },
+    "effect_26": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "110",
+      "3"
+     ],
+     "next": {
+      "out": "effect_27"
+     }
+    },
+    "effect_27": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "110",
+      "7"
+     ],
+     "next": {
+      "out": "effect_28"
+     }
+    },
+    "effect_28": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "192",
+      "0"
+     ],
+     "next": {
+      "out": "effect_29"
+     }
+    },
+    "effect_29": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "192",
+      "6"
+     ],
+     "next": {
+      "out": "effect_30"
+     }
+    },
+    "effect_30": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "193",
+      "0"
+     ],
+     "next": {
+      "out": "effect_31"
+     }
+    },
+    "effect_31": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "193",
+      "4"
+     ],
+     "next": {
+      "out": "effect_32"
+     }
+    },
+    "effect_32": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "55",
+      "7"
+     ],
+     "next": {
+      "out": "effect_33"
+     }
+    },
+    "effect_33": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "55",
+      "4"
+     ],
+     "next": {
+      "out": "effect_34"
+     }
+    },
+    "effect_34": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "55",
+      "3"
+     ],
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 107
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 99,
+     "next": {}
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 99
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Gaukler",
+   "title": "Gaukler · Der Gaukler",
+   "notes": "Original-Fehler, hier behoben (ABWEICHUNGEN_DSA2.md E5): „Ja“ mit genug Geld zeigt die Karte, der Dukaten wird aber nicht abgezogen (die Bezahlung fehlt). Hier wird er bezahlt.\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "if": 5,
+    "set_flag": 1,
+    "select_hero": 1,
+    "text": 20,
+    "mc": 4,
+    "counter": 3,
+    "effect": 24,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "once",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Nachts im Wildnislager, Lagerabschnitte 64–82, einmal im Spiel",
+     "camp_phase": "night",
+     "routes": [
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82
+     ],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "reise_camp_minstrel_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "reise_camp_minstrel_visited",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "camp_guard_awake",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "select_hero_1",
+      "true": "text_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "intuition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 50
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seinen}",
+      "{hero:select_hero_1:seine}",
+      "{hero:select_hero_1:ihn}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 60
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 52
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 58
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 104
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 53
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 58
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 104
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 59
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 63
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 61
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 62
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o3": "text_8",
+      "o2": "counter_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 66
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 67
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 68
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 69
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o3": "counter_3",
+      "o2": "text_12",
+      "o1": "if_5"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 84
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 71
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 72
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o2": "counter_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 70
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:CAMP.LTX#58}"
+     ]
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 90
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "72",
+      "73",
+      "74",
+      "78",
+      "79",
+      "80",
+      "81"
+     ],
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_point_known",
+     "args": [
+      "21",
+      "31",
+      "33",
+      "35",
+      "37",
+      "52",
+      "76",
+      "77",
+      "79",
+      "80",
+      "82",
+      "84",
+      "92",
+      "195"
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "4",
+      "1"
+     ],
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "49",
+      "2"
+     ],
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "49",
+      "6"
+     ],
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "50",
+      "2"
+     ],
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "50",
+      "7"
+     ],
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "51",
+      "3"
+     ],
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "51",
+      "7"
+     ],
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "53",
+      "3"
+     ],
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "53",
+      "6"
+     ],
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "54",
+      "2"
+     ],
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "54",
+      "6"
+     ],
+     "next": {
+      "out": "effect_15"
+     }
+    },
+    "effect_15": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "78",
+      "1"
+     ],
+     "next": {
+      "out": "effect_16"
+     }
+    },
+    "effect_16": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "78",
+      "4"
+     ],
+     "next": {
+      "out": "effect_17"
+     }
+    },
+    "effect_17": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "81",
+      "0"
+     ],
+     "next": {
+      "out": "effect_18"
+     }
+    },
+    "effect_18": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "81",
+      "6"
+     ],
+     "next": {
+      "out": "effect_19"
+     }
+    },
+    "effect_19": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "85",
+      "1"
+     ],
+     "next": {
+      "out": "effect_20"
+     }
+    },
+    "effect_20": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "85",
+      "5"
+     ],
+     "next": {
+      "out": "effect_21"
+     }
+    },
+    "effect_21": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "86",
+      "1"
+     ],
+     "next": {
+      "out": "effect_22"
+     }
+    },
+    "effect_22": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "86",
+      "5"
+     ],
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 108
+      }
+     ],
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 87
+      }
+     ],
+     "next": {
+      "out": "text_13"
+     },
+     "text_args": [
+      "{text:CAMP.LTX#88}"
+     ]
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 86
+      }
+     ],
+     "next": {
+      "out": "text_16"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 87
+      }
+     ],
+     "next": {
+      "out": "text_17"
+     },
+     "text_args": [
+      "{text:CAMP.LTX#89}"
+     ]
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 91
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 92
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 93
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4",
+      "o2": "text_19"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": "<",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "text_18",
+      "false": "effect_23"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 95
+      }
+     ],
+     "next": {}
+    },
+    "effect_23": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-100",
+     "next": {
+      "out": "text_13"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 94
+      }
+     ],
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "party_has_food",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "effect_24",
+      "false": "text_15"
+     }
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 85
+      }
+     ],
+     "next": {
+      "out": "text_14"
+     }
+    },
+    "effect_24": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "camp_guest_eats",
+     "args": [],
+     "next": {
+      "out": "text_20"
+     }
+    }
+   }
+  },
+  {
+   "id": "lager.Jaeger",
+   "title": "Jaeger · Der Jäger",
+   "notes": "Doku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "if": 4,
+    "set_flag": 1,
+    "select_hero": 1,
+    "text": 14,
+    "mc": 3,
+    "counter": 3,
+    "effect": 44,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "once",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Nachts im Wildnislager, Lagerabschnitte 162–187 und 47–59, einmal im Spiel",
+     "camp_phase": "night",
+     "routes": [
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+     ],
+     "routes_not": []
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "reise_camp_hunter_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "reise_camp_hunter_visited",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "camp_guard_awake",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "select_hero_1",
+      "true": "text_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "intuition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 50
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seinen}",
+      "{hero:select_hero_1:seine}",
+      "{hero:select_hero_1:ihn}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 60
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 52
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 57
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 103
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 53
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 54
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 57
+      },
+      {
+       "file": "CAMP.LTX",
+       "index": 103
+      }
+     ],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 59
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 63
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 61
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 62
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o3": "text_8",
+      "o2": "counter_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 97
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 67
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 68
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 69
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o3": "counter_3",
+      "o2": "text_12",
+      "o1": "if_4"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 96
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 71
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "CAMP.LTX",
+         "index": 72
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o2": "counter_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 70
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:CAMP.LTX#57}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [
+      "47",
+      "48",
+      "49",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "59",
+      "164",
+      "165",
+      "166",
+      "167",
+      "183",
+      "184",
+      "185",
+      "186"
+     ],
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_point_known",
+     "args": [
+      "9",
+      "43",
+      "64",
+      "140"
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "26",
+      "1"
+     ],
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "26",
+      "6"
+     ],
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "62",
+      "2"
+     ],
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "62",
+      "5"
+     ],
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "63",
+      "1"
+     ],
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "63",
+      "5"
+     ],
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "67",
+      "3"
+     ],
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "67",
+      "6"
+     ],
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "68",
+      "2"
+     ],
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "68",
+      "6"
+     ],
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "69",
+      "2"
+     ],
+     "next": {
+      "out": "effect_15"
+     }
+    },
+    "effect_15": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "69",
+      "6"
+     ],
+     "next": {
+      "out": "effect_16"
+     }
+    },
+    "effect_16": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "70",
+      "1"
+     ],
+     "next": {
+      "out": "effect_17"
+     }
+    },
+    "effect_17": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "70",
+      "5"
+     ],
+     "next": {
+      "out": "effect_18"
+     }
+    },
+    "effect_18": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "71",
+      "0"
+     ],
+     "next": {
+      "out": "effect_19"
+     }
+    },
+    "effect_19": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "71",
+      "4"
+     ],
+     "next": {
+      "out": "effect_20"
+     }
+    },
+    "effect_20": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "72",
+      "0"
+     ],
+     "next": {
+      "out": "effect_21"
+     }
+    },
+    "effect_21": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "72",
+      "4"
+     ],
+     "next": {
+      "out": "effect_22"
+     }
+    },
+    "effect_22": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "136",
+      "2"
+     ],
+     "next": {
+      "out": "effect_23"
+     }
+    },
+    "effect_23": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "136",
+      "7"
+     ],
+     "next": {
+      "out": "effect_24"
+     }
+    },
+    "effect_24": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "137",
+      "2"
+     ],
+     "next": {
+      "out": "effect_25"
+     }
+    },
+    "effect_25": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "137",
+      "6"
+     ],
+     "next": {
+      "out": "effect_26"
+     }
+    },
+    "effect_26": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "138",
+      "2"
+     ],
+     "next": {
+      "out": "effect_27"
+     }
+    },
+    "effect_27": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "138",
+      "6"
+     ],
+     "next": {
+      "out": "effect_28"
+     }
+    },
+    "effect_28": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "139",
+      "2"
+     ],
+     "next": {
+      "out": "effect_29"
+     }
+    },
+    "effect_29": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "139",
+      "7"
+     ],
+     "next": {
+      "out": "effect_30"
+     }
+    },
+    "effect_30": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "141",
+      "3"
+     ],
+     "next": {
+      "out": "effect_31"
+     }
+    },
+    "effect_31": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "141",
+      "7"
+     ],
+     "next": {
+      "out": "effect_32"
+     }
+    },
+    "effect_32": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "144",
+      "1"
+     ],
+     "next": {
+      "out": "effect_33"
+     }
+    },
+    "effect_33": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "144",
+      "4"
+     ],
+     "next": {
+      "out": "effect_34"
+     }
+    },
+    "effect_34": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "150",
+      "4"
+     ],
+     "next": {
+      "out": "effect_35"
+     }
+    },
+    "effect_35": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "150",
+      "1"
+     ],
+     "next": {
+      "out": "effect_36"
+     }
+    },
+    "effect_36": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "151",
+      "0"
+     ],
+     "next": {
+      "out": "effect_37"
+     }
+    },
+    "effect_37": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "151",
+      "5"
+     ],
+     "next": {
+      "out": "effect_38"
+     }
+    },
+    "effect_38": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "27",
+      "0"
+     ],
+     "next": {
+      "out": "effect_39"
+     }
+    },
+    "effect_39": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "27",
+      "2"
+     ],
+     "next": {
+      "out": "effect_40"
+     }
+    },
+    "effect_40": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "27",
+      "4"
+     ],
+     "next": {
+      "out": "effect_41"
+     }
+    },
+    "effect_41": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "28",
+      "0"
+     ],
+     "next": {
+      "out": "effect_42"
+     }
+    },
+    "effect_42": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "28",
+      "5"
+     ],
+     "next": {
+      "out": "effect_43"
+     }
+    },
+    "effect_43": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_direction_known",
+     "args": [
+      "28",
+      "3"
+     ],
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 100
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 74
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "party_has_food",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "effect_44",
+      "false": "text_14"
+     }
+    },
+    "effect_44": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "camp_guest_eats",
+     "args": [],
+     "next": {
+      "out": "text_13"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 106
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Morgen",
+   "title": "Morgen · Am Morgen nach dem Besuch",
+   "notes": "`camp_visitor_outcome`: 99 Suppe des Druiden (CAMP 83, KK −2 für 72 Stunden, alle lebenden Helden); −1/−2/−3 Diebstahl des Streuners (½ bis 50 D, ⅓ bis 30 D, ¼ bis 20 D), ab mehr als 2 Dukaten CAMP 98. Danach 0.\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "counter": 4,
+    "if": 6,
+    "text": 2,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Nach dem Aufwachen im Wildnislager (am Ende der Nachtruhe)",
+     "camp_phase": "morning",
+     "routes": [],
+     "routes_not": []
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "camp_visitor_outcome",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "camp_visitor_outcome",
+       "op": "==",
+       "value": 99
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 83
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "value",
+     "amount": "-2",
+     "value": {
+      "kind": "attribute",
+      "id": "strength"
+     },
+     "next": {
+      "out": "counter_1"
+     },
+     "duration_hours": 72
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "camp_visitor_outcome",
+       "op": "<",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "counter_1",
+      "true": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "camp_visitor_outcome",
+       "op": "==",
+       "value": -1
+      }
+     ],
+     "next": {
+      "true": "counter_2",
+      "false": "if_4"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_stolen_heller",
+     "op": "set",
+     "value": "min(money/2,5000)",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "camp_visitor_outcome",
+       "op": "==",
+       "value": -2
+      }
+     ],
+     "next": {
+      "true": "counter_3",
+      "false": "if_5"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "tmp_stolen_heller",
+     "op": "set",
+     "value": "min(money/3,3000)",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "camp_visitor_outcome",
+       "op": "==",
+       "value": -3
+      }
+     ],
+     "next": {
+      "true": "counter_4",
+      "false": "counter_1"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "tmp_stolen_heller",
+     "op": "set",
+     "value": "min(money/4,2000)",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-tmp_stolen_heller",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_stolen_heller",
+       "op": ">",
+       "value": 200
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "counter_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "CAMP.LTX",
+       "index": 98
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     },
+     "text_args": [
+      "{calc:tmp_stolen_heller/100}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lager.Ueberfall-Bettler",
+   "title": "Ueberfall-Bettler · Die Bettlerbande",
+   "notes": "Ergänzung ohne Vorbild im Original. Gegner nach der Stufe der Gruppe (ab 1, 4, 8): 3–5 × Monster 89 | 3–4 × Monster 89, 1–2 × Monster 90 | 3–5 × Monster 90; Brett und Startplätze aus Kampf 157; Beute und Geld in camp_battle. Den Kampf startet CampMode._town_raid (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nachts im Lager in einer Stadt, wenn ein Vorfall ein Überfall wird (Schalter A50, modern)",
+     "camp_phase": "town_raid",
+     "camp_battle": {
+      "board": 157,
+      "tiers": [
+       {
+        "from_level": 1,
+        "groups": [
+         {
+          "monster": 89,
+          "min": 3,
+          "max": 5
+         }
+        ]
+       },
+       {
+        "from_level": 4,
+        "groups": [
+         {
+          "monster": 89,
+          "min": 3,
+          "max": 4
+         },
+         {
+          "monster": 90,
+          "min": 1,
+          "max": 2
+         }
+        ]
+       },
+       {
+        "from_level": 8,
+        "groups": [
+         {
+          "monster": 90,
+          "min": 3,
+          "max": 5
+         }
+        ]
+       }
+      ],
+      "loot": [
+       {
+        "item": 4,
+        "chance": 40
+       },
+       {
+        "item": 2,
+        "chance": 40
+       },
+       {
+        "item": 14,
+        "chance": 10
+       }
+      ],
+      "money": [
+       5,
+       40
+      ]
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ein heiseres Flüstern, dann das Scharren nackter Füße auf dem Pflaster: Aus den Hauseingängen ringsum lösen sich zerlumpte Gestalten. Ausgemergelte Gesichter, Knüppel und rostige Messer in den Händen – die Bettler des Viertels haben beschlossen, dass Fremde, die auf der Straße schlafen, nicht mehr verdienen als sie selbst. Und das, was Ihr bei Euch tragt, schon gar nicht.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Ueberfall-Hunde",
+   "title": "Ueberfall-Hunde · Streunende Hunde",
+   "notes": "Ergänzung ohne Vorbild im Original. Gegner nach der Stufe der Gruppe (ab 1, 4, 8): 4–6 × Monster 71 | 3–4 × Monster 71, 1–2 × Monster 111 | 2–3 × Monster 111, 2–3 × Monster 108; Brett und Startplätze aus Kampf 157; Beute und Geld in camp_battle. Den Kampf startet CampMode._town_raid (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "text": 4,
+    "if": 2,
+    "mc": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "comment": 1,
+    "effect": 1,
+    "set_flag": 1,
+    "counter": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nachts im Lager in einer Stadt, wenn ein Vorfall ein Überfall wird (Schalter A50, modern)",
+     "camp_phase": "town_raid",
+     "camp_battle": {
+      "board": 157,
+      "tiers": [
+       {
+        "from_level": 1,
+        "groups": [
+         {
+          "monster": 71,
+          "min": 4,
+          "max": 6
+         }
+        ]
+       },
+       {
+        "from_level": 4,
+        "groups": [
+         {
+          "monster": 71,
+          "min": 3,
+          "max": 4
+         },
+         {
+          "monster": 111,
+          "min": 1,
+          "max": 2
+         }
+        ]
+       },
+       {
+        "from_level": 8,
+        "groups": [
+         {
+          "monster": 111,
+          "min": 2,
+          "max": 3
+         },
+         {
+          "monster": 108,
+          "min": 2,
+          "max": 3
+         }
+        ]
+       }
+      ],
+      "loot": [],
+      "money": [
+       0,
+       0
+      ]
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ein tiefes Knurren reißt Euch aus dem Schlaf. Zwischen den Mauern glimmen Augenpaare im Dunkeln, dann noch mehr. Ein Rudel räudiger Straßenköter, hungrig und mit gesträubtem Fell, hat den Geruch Eures Proviants aufgenommen – und mit Euch teilen wollen sie nicht.",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "zu den Waffen greifen, oder",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "die Hunde beruhigen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "select_hero_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Noch springt keiner von ihnen. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 41
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 41,
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     },
+     "ref": "select_hero_1"
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "camp_stray_dogs_calmed",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "camp_stray_dogs_calmed",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:select_hero_1} geht in die Hocke, bis {hero:select_hero_1:er} kleiner ist als der Leitrüde, und knurrt – nicht lauter als er, nur tiefer. Das Tier stutzt. Dann fliegt ein Kanten Brot in die Gasse, weit weg von Eurem Gepäck, und das Rudel stiebt hinterher. Nur ein struppiger Welpe bleibt noch einen Moment sitzen und legt den Kopf schief, bevor er den anderen nachläuft.",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "camp_raid_outcome",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:select_hero_1} spricht beruhigend auf den Leitrüden ein. Der hört sogar zu. Dann springt er, und das ganze Rudel mit ihm, wilder als zuvor.",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "camp_raid_outcome",
+     "op": "set",
+     "value": 2,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Ueberfall-Soeldner",
+   "title": "Ueberfall-Soeldner · Betrunkene Söldner",
+   "notes": "Ergänzung ohne Vorbild im Original. Gegner nach der Stufe der Gruppe (ab 1, 4, 8): 2–3 × Monster 40 | 1 × Monster 109, 2 × Monster 40 | 2 × Monster 109, 1 × Monster 44; Brett und Startplätze aus Kampf 157; Beute und Geld in camp_battle. Den Kampf startet CampMode._town_raid (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nachts im Lager in einer Stadt, wenn ein Vorfall ein Überfall wird (Schalter A50, modern)",
+     "camp_phase": "town_raid",
+     "camp_battle": {
+      "board": 157,
+      "tiers": [
+       {
+        "from_level": 1,
+        "groups": [
+         {
+          "monster": 40,
+          "min": 2,
+          "max": 3
+         }
+        ]
+       },
+       {
+        "from_level": 4,
+        "groups": [
+         {
+          "monster": 109,
+          "min": 1,
+          "max": 1
+         },
+         {
+          "monster": 40,
+          "min": 2,
+          "max": 2
+         }
+        ]
+       },
+       {
+        "from_level": 8,
+        "groups": [
+         {
+          "monster": 109,
+          "min": 2,
+          "max": 2
+         },
+         {
+          "monster": 44,
+          "min": 1,
+          "max": 1
+         }
+        ]
+       }
+      ],
+      "loot": [
+       {
+        "item": 1,
+        "chance": 40
+       },
+       {
+        "item": 3,
+        "chance": 40
+       },
+       {
+        "item": 91,
+        "chance": 60
+       },
+       {
+        "item": 92,
+        "chance": 40
+       }
+      ],
+      "money": [
+       50,
+       250
+      ]
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Grölender Gesang hallt durch die Gasse, dann stolpern drei Gestalten um die Ecke, die Weinschläuche noch in der Hand. Söldner, so viel ist an Kettenhemden und Narben zu sehen – und so betrunken, dass sie Euch für die Bande halten, die ihnen vorhin in der Taverne den Sold abgenommen hat. „Da sind sie ja, die Halsabschneider!“ Mit gezogenen Schwertern torkeln sie auf Euch zu.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Ueberfall-Diebe",
+   "title": "Ueberfall-Diebe · Diebe",
+   "notes": "Ergänzung ohne Vorbild im Original. Gegner nach der Stufe der Gruppe (ab 1, 4, 8): 2–3 × Monster 15 | 2 × Monster 15, 1–2 × Monster 67 | 1–2 × Monster 15, 2 × Monster 68; Brett und Startplätze aus Kampf 157; Beute und Geld in camp_battle. Den Kampf startet CampMode._town_raid (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nachts im Lager in einer Stadt, wenn ein Vorfall ein Überfall wird (Schalter A50, modern)",
+     "camp_phase": "town_raid",
+     "camp_battle": {
+      "board": 157,
+      "tiers": [
+       {
+        "from_level": 1,
+        "groups": [
+         {
+          "monster": 15,
+          "min": 2,
+          "max": 3
+         }
+        ]
+       },
+       {
+        "from_level": 4,
+        "groups": [
+         {
+          "monster": 15,
+          "min": 2,
+          "max": 2
+         },
+         {
+          "monster": 67,
+          "min": 1,
+          "max": 2
+         }
+        ]
+       },
+       {
+        "from_level": 8,
+        "groups": [
+         {
+          "monster": 15,
+          "min": 1,
+          "max": 2
+         },
+         {
+          "monster": 68,
+          "min": 2,
+          "max": 2
+         }
+        ]
+       }
+      ],
+      "loot": [
+       {
+        "item": 14,
+        "chance": 60
+       },
+       {
+        "item": 35,
+        "chance": 40
+       },
+       {
+        "item": 39,
+        "chance": 25
+       },
+       {
+        "item": 98,
+        "chance": 25
+       }
+      ],
+      "money": [
+       30,
+       200
+      ]
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ein leises Klirren, ein unterdrückter Fluch: Über Euer Gepäck gebeugt hockt eine schmale Gestalt, eine zweite steht Schmiere. Als sie merken, dass Ihr wach seid, fliegen keine Füße davon, sondern Klingen aus den Ärmeln. Mit leeren Händen wollen sie heute nicht nach Hause gehen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Ueberfall-Ehemann",
+   "title": "Ueberfall-Ehemann · Der eifersüchtige Ehemann",
+   "notes": "Ergänzung ohne Vorbild im Original. Gegner nach der Stufe der Gruppe (ab 1, 4, 8): 1 × Monster 106, 2 × Monster 40 | 1 × Monster 107, 2 × Monster 40 | 1 × Monster 107, 2 × Monster 109; Brett und Startplätze aus Kampf 157; Beute und Geld in camp_battle. Den Kampf startet CampMode._town_raid (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nachts im Lager in einer Stadt, wenn ein Vorfall ein Überfall wird (Schalter A50, modern)",
+     "camp_phase": "town_raid",
+     "camp_battle": {
+      "board": 157,
+      "tiers": [
+       {
+        "from_level": 1,
+        "groups": [
+         {
+          "monster": 106,
+          "min": 1,
+          "max": 1
+         },
+         {
+          "monster": 40,
+          "min": 2,
+          "max": 2
+         }
+        ]
+       },
+       {
+        "from_level": 4,
+        "groups": [
+         {
+          "monster": 107,
+          "min": 1,
+          "max": 1
+         },
+         {
+          "monster": 40,
+          "min": 2,
+          "max": 2
+         }
+        ]
+       },
+       {
+        "from_level": 8,
+        "groups": [
+         {
+          "monster": 107,
+          "min": 1,
+          "max": 1
+         },
+         {
+          "monster": 109,
+          "min": 2,
+          "max": 2
+         }
+        ]
+       }
+      ],
+      "loot": [
+       {
+        "item": 2,
+        "chance": 70
+       },
+       {
+        "item": 2,
+        "chance": 50
+       }
+      ],
+      "money": [
+       20,
+       100
+      ]
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "„Der da! Der war es!“ Ein breitschultriger Mann mit hochrotem Kopf deutet mit zitterndem Finger auf Euer Lager, hinter ihm zwei Freunde mit Knüppeln. „Den ganzen Abend hat er meiner Frau schöne Augen gemacht!“ Ob er Euch verwechselt oder ob am Ende doch etwas dran ist – zum Erklären bleibt keine Zeit, denn die drei stürzen sich schon auf Euch.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Ueberfall-Stadtwache",
+   "title": "Ueberfall-Stadtwache · Die Stadtwache",
+   "notes": "Ergänzung ohne Vorbild im Original. Gegner nach der Stufe der Gruppe (ab 1, 4, 8): 2–3 × Monster 104 | 2 × Monster 104, 1 × Monster 41 | 2 × Monster 41, 1 × Monster 43; Brett und Startplätze aus Kampf 157; Beute und Geld in camp_battle. Den Kampf startet CampMode._town_raid (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nachts im Lager in einer Stadt, wenn ein Vorfall ein Überfall wird (Schalter A50, modern)",
+     "camp_phase": "town_raid",
+     "camp_battle": {
+      "board": 157,
+      "tiers": [
+       {
+        "from_level": 1,
+        "groups": [
+         {
+          "monster": 104,
+          "min": 2,
+          "max": 3
+         }
+        ]
+       },
+       {
+        "from_level": 4,
+        "groups": [
+         {
+          "monster": 104,
+          "min": 2,
+          "max": 2
+         },
+         {
+          "monster": 41,
+          "min": 1,
+          "max": 1
+         }
+        ]
+       },
+       {
+        "from_level": 8,
+        "groups": [
+         {
+          "monster": 41,
+          "min": 2,
+          "max": 2
+         },
+         {
+          "monster": 43,
+          "min": 1,
+          "max": 1
+         }
+        ]
+       }
+      ],
+      "loot": [
+       {
+        "item": 103,
+        "chance": 50
+       },
+       {
+        "item": 5,
+        "chance": 30
+       }
+      ],
+      "money": [
+       10,
+       60
+      ]
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Fackelschein, schwere Schritte, das Klirren von Hellebarden: Eine Streife der Stadtwache baut sich vor Euch auf. „Herumtreiber, Gesindel! Genau so hat man uns die Kerle beschrieben, die heute am Markt die Stände geplündert haben.“ Der Hauptmann der Streife ist offensichtlich nicht in der Stimmung für lange Erklärungen – er gibt seinen Leuten einen Wink, und sie gehen mit gesenkten Waffen auf Euch los.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Ueberfall-Grabraeuber",
+   "title": "Ueberfall-Grabraeuber · Grabräuber auf dem Rückweg",
+   "notes": "Ergänzung ohne Vorbild im Original. Gegner nach der Stufe der Gruppe (ab 1, 4, 8): 1 × Monster 15, 1 × Monster 47 | 2 × Monster 15, 1 × Monster 47 | 1–2 × Monster 15, 1 × Monster 68, 1 × Monster 47; Brett und Startplätze aus Kampf 157; Beute und Geld in camp_battle. Den Kampf startet CampMode._town_raid (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nachts im Lager in einer Stadt, wenn ein Vorfall ein Überfall wird (Schalter A50, modern)",
+     "camp_phase": "town_raid",
+     "camp_battle": {
+      "board": 157,
+      "tiers": [
+       {
+        "from_level": 1,
+        "groups": [
+         {
+          "monster": 15,
+          "min": 1,
+          "max": 1
+         },
+         {
+          "monster": 47,
+          "min": 1,
+          "max": 1
+         }
+        ]
+       },
+       {
+        "from_level": 4,
+        "groups": [
+         {
+          "monster": 15,
+          "min": 2,
+          "max": 2
+         },
+         {
+          "monster": 47,
+          "min": 1,
+          "max": 1
+         }
+        ]
+       },
+       {
+        "from_level": 8,
+        "groups": [
+         {
+          "monster": 15,
+          "min": 1,
+          "max": 2
+         },
+         {
+          "monster": 68,
+          "min": 1,
+          "max": 1
+         },
+         {
+          "monster": 47,
+          "min": 1,
+          "max": 1
+         }
+        ]
+       }
+      ],
+      "loot": [
+       {
+        "item": 73,
+        "chance": 70
+       },
+       {
+        "item": 93,
+        "chance": 50
+       },
+       {
+        "item": 39,
+        "chance": 60
+       },
+       {
+        "item": 74,
+        "chance": 40
+       },
+       {
+        "item": 188,
+        "chance": 15
+       },
+       {
+        "item": 75,
+        "chance": 50
+       }
+      ],
+      "money": [
+       50,
+       300
+      ]
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Kurz nach Mitternacht schleichen gebückte Gestalten an Eurem Lager vorbei, schwere Säcke auf dem Rücken, an den Stiefeln frische Erde. Ein modriger Geruch weht herüber – Boronsanger-Erde. Einer der Männer erstarrt, als er Euch sieht, und ein hagerer Kerl in dunkler Robe zischt: „Zeugen! Keine Zeugen!“ Schon beginnt er, mit den Fingern seltsame Zeichen in die Luft zu malen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "lager.Nachtalp",
+   "title": "Nachtalp · A121: Der Nachtalp",
+   "notes": "Gegnerart 215 (halb durchsichtig, nur magische Waffen und Zauber treffen, Lebensraub 1W6 + 2 durch jede Rüstung). Hat er 25 LE getrunken, verschwindet er; „Geister bannen“ vertreibt ihn im Kampf. Den Kampf startet CampMode._nightmare (Angabe camp_battle am Start).\nDoku: docs/regeln/REISE.md §8",
+   "next_ids": {
+    "select_hero": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Nachts im Lager in der Wildnis: 12 % der Vorfälle, danach zwei Wochen Ruhe",
+     "camp_phase": "nightmare",
+     "camp_battle": {
+      "board": 5,
+      "boards": {
+       "steppe": 153,
+       "forest": 5,
+       "river_meadow": 5,
+       "swamp": 5,
+       "mountains": 61,
+       "mountain_valley": 61
+      },
+      "groups": [
+       {
+        "monster": 215,
+        "min": 1,
+        "max": 1
+       }
+      ],
+      "loot": [],
+      "money": [
+       0,
+       0
+      ]
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Das Feuer ist heruntergebrannt, und es ist kälter, als es sein dürfte. {hero:select_hero_1} träumt schlecht, wälzt sich herum und stöhnt. Auf der Brust sitzt etwas. Es ist blass und blau und hat kein Gewicht, und durch seine Kapuze hindurch kann man die Sterne sehen. Es hat sich tief hinabgebeugt, als wollte es {hero:select_hero_1:ihm} etwas ins Ohr flüstern. Doch es flüstert nicht. Es trinkt.\nEin Nachtalp! Langsam hebt er den Kopf. Wo die Augen sein sollten, glimmt es violett.",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

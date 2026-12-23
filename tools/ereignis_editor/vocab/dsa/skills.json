@@ -1,0 +1,519 @@
+{
+ "_source": "Erzeugt von build_vocab.py aus den DSA-Referenzdaten; danach frei anpassbar.",
+ "skill_categories": [
+  {
+   "id": "combat",
+   "name": "Kampf"
+  },
+  {
+   "id": "body",
+   "name": "Körper"
+  },
+  {
+   "id": "social",
+   "name": "Gesellschaft"
+  },
+  {
+   "id": "nature",
+   "name": "Natur"
+  },
+  {
+   "id": "knowledge",
+   "name": "Wissen"
+  },
+  {
+   "id": "craft",
+   "name": "Handwerk"
+  },
+  {
+   "id": "intuition",
+   "name": "Intuition"
+  }
+ ],
+ "skills": [
+  {
+   "id": 0,
+   "name": "Waffenlos",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 1,
+   "name": "Hiebwaffen",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 2,
+   "name": "Stichwaffen",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 3,
+   "name": "Schwerter",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 4,
+   "name": "Äxte",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 5,
+   "name": "Speere",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 6,
+   "name": "Zweihänder",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 7,
+   "name": "Schusswaffen",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 8,
+   "name": "Wurfwaffen",
+   "category": "combat",
+   "check": null
+  },
+  {
+   "id": 9,
+   "name": "Akrobatik",
+   "category": "body",
+   "check": [
+    "courage",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Klettern",
+   "category": "body",
+   "check": [
+    "courage",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Körperbeherrschung",
+   "category": "body",
+   "check": [
+    "courage",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Reiten",
+   "category": "body",
+   "check": [
+    "charisma",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Schleichen",
+   "category": "body",
+   "check": [
+    "courage",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Schwimmen",
+   "category": "body",
+   "check": [
+    "courage",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Selbstbeherrschung",
+   "category": "body",
+   "check": [
+    "courage",
+    "strength",
+    "strength"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Tanzen",
+   "category": "body",
+   "check": [
+    "courage",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Verstecken",
+   "category": "body",
+   "check": [
+    "charisma",
+    "agility",
+    "agility"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Zechen",
+   "category": "body",
+   "check": [
+    "cleverness",
+    "intuition",
+    "strength"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Bekehren",
+   "category": "social",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Betören",
+   "category": "social",
+   "check": [
+    "intuition",
+    "charisma",
+    "charisma"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Feilschen",
+   "category": "social",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Gassenwissen",
+   "category": "social",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Lügen",
+   "category": "social",
+   "check": [
+    "courage",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Menschenkenntnis",
+   "category": "social",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Schätzen",
+   "category": "social",
+   "check": [
+    "cleverness",
+    "intuition",
+    "intuition"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Fährtensuchen",
+   "category": "nature",
+   "check": [
+    "cleverness",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Fesseln",
+   "category": "nature",
+   "check": [
+    "dexterity",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Orientierung",
+   "category": "nature",
+   "check": [
+    "cleverness",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Pflanzenkunde",
+   "category": "nature",
+   "check": [
+    "cleverness",
+    "intuition",
+    "intuition"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Tierkunde",
+   "category": "nature",
+   "check": [
+    "courage",
+    "cleverness",
+    "intuition"
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Wildnisleben",
+   "category": "nature",
+   "check": [
+    "intuition",
+    "dexterity",
+    "agility"
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Alchimie",
+   "category": "knowledge",
+   "check": [
+    "courage",
+    "cleverness",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Alte Sprachen",
+   "category": "knowledge",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "intuition"
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Geographie",
+   "category": "knowledge",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "intuition"
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Geschichte",
+   "category": "knowledge",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "intuition"
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Götter/Kulte",
+   "category": "knowledge",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Kriegskunst",
+   "category": "knowledge",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Lesen",
+   "category": "knowledge",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Magiekunde",
+   "category": "knowledge",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Sprachen",
+   "category": "knowledge",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Abrichten",
+   "category": "craft",
+   "check": [
+    "courage",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Fahrzeuge",
+   "category": "craft",
+   "check": [
+    "intuition",
+    "charisma",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Falschspielen",
+   "category": "craft",
+   "check": [
+    "courage",
+    "charisma",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Gift heilen",
+   "category": "craft",
+   "check": [
+    "courage",
+    "cleverness",
+    "intuition"
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Krankheit heilen",
+   "category": "craft",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Wunden heilen",
+   "category": "craft",
+   "check": [
+    "cleverness",
+    "charisma",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Musizieren",
+   "category": "craft",
+   "check": [
+    "cleverness",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Schlösser knacken",
+   "category": "craft",
+   "check": [
+    "intuition",
+    "dexterity",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Taschendieb",
+   "category": "craft",
+   "check": [
+    "courage",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Gefahrensinn",
+   "category": "intuition",
+   "check": [
+    "cleverness",
+    "intuition",
+    "intuition"
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Sinnesschärfe",
+   "category": "intuition",
+   "check": [
+    "cleverness",
+    "intuition",
+    "intuition"
+   ]
+  }
+ ]
+}

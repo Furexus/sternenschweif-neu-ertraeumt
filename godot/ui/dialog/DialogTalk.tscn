@@ -1,0 +1,172 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://ui/dialog/dialog_talk.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/nlt/ui/fonts/font_nvf.fnt" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/talk/stone_light.png" id="3_light"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/talk/stone_dark.png" id="4_dark"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/talk/divider.png" id="5_divider"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/talk/book.png" id="6_book"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/talk/book_pressed.png" id="7_book_pressed"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_button"]
+
+[sub_resource type="Theme" id="Theme_talk"]
+default_font = ExtResource("2_font")
+default_font_size = 8
+Button/styles/disabled = SubResource("StyleBoxEmpty_button")
+Button/styles/focus = SubResource("StyleBoxEmpty_button")
+Button/styles/hover = SubResource("StyleBoxEmpty_button")
+Button/styles/normal = SubResource("StyleBoxEmpty_button")
+Button/styles/pressed = SubResource("StyleBoxEmpty_button")
+Label/colors/font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_light"]
+texture = ExtResource("3_light")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dark"]
+texture = ExtResource("4_dark")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_text"]
+
+[node name="DialogTalk" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_talk")
+script = ExtResource("1_script")
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Left" type="PanelContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_light")
+
+[node name="LeftMargin" type="MarginContainer" parent="Columns/Left"]
+layout_mode = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = 8
+
+[node name="LeftBox" type="VBoxContainer" parent="Columns/Left/LeftMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Head" type="HBoxContainer" parent="Columns/Left/LeftMargin/LeftBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PortraitFrame" type="PanelContainer" parent="Columns/Left/LeftMargin/LeftBox/Head"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Portrait" type="TextureRect" parent="Columns/Left/LeftMargin/LeftBox/Head/PortraitFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PartnerName" type="Label" parent="Columns/Left/LeftMargin/LeftBox/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+autowrap_mode = 3
+
+[node name="Book" type="TextureButton" parent="Columns/Left/LeftMargin/LeftBox/Head"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(41, 28)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Letzte Antwort ins Tagebuch schreiben"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("6_book")
+texture_pressed = ExtResource("7_book_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TextScroll" type="ScrollContainer" parent="Columns/Left/LeftMargin/LeftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_text")
+horizontal_scroll_mode = 0
+
+[node name="TextBox" type="VBoxContainer" parent="Columns/Left/LeftMargin/LeftBox/TextScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Question" type="Label" parent="Columns/Left/LeftMargin/LeftBox/TextScroll/TextBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 3
+
+[node name="Answer" type="Label" parent="Columns/Left/LeftMargin/LeftBox/TextScroll/TextBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Options" type="VBoxContainer" parent="Columns/Left/LeftMargin/LeftBox/TextScroll/TextBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Divider" type="TextureRect" parent="Columns"]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+texture = ExtResource("5_divider")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Right" type="PanelContainer" parent="Columns"]
+custom_minimum_size = Vector2(202, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dark")
+
+[node name="RightMargin" type="MarginContainer" parent="Columns/Right"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TopicScroll" type="ScrollContainer" parent="Columns/Right/RightMargin"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Topics" type="VBoxContainer" parent="Columns/Right/RightMargin/TopicScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0

@@ -1,0 +1,98 @@
+{
+ "titel": "Kapitel 25: Gewölbe unter Tjolmar, Ebene 1 – die Ast-Wände, die Illusionswand, hinab nach Ebene 2",
+ "quelle": "Dracon (Star Trail, Tjolmar vault level 1); DUNGEONS.md FN1-3, FN1-8, FN1-13",
+ "hinweis": "Die Ast-Wände in der Ecke öffnen sich nur in der Reihenfolge (30,0), (29,3), (31,2); jeder andere Blick auf eine Ast-Wand setzt die Stufe zurück, darum genaue Schritte statt Wegsuche. Danach ist (27,2) Boden. Die Illusionswand (24,17) ist nur Schein; dahinter steht die schwarze Statue mit der Statuette (Schlüssel der Tür 175). Die Treppe (23,17) führt nach Ebene 2 (29,11).",
+ "start": "24_gewoelbe",
+ "schritte": [
+  {
+   "testhilfe": "win auto on"
+  },
+  {
+   "immer": {
+    "schwarze Statue": "Ja"
+   }
+  },
+  {
+   "gehe": [
+    29,
+    1
+   ]
+  },
+  {
+   "gehe": [
+    30,
+    1
+   ]
+  },
+  {
+   "drehe": 0
+  },
+  {
+   "drehe": 3
+  },
+  {
+   "gehe": [
+    29,
+    1
+   ]
+  },
+  {
+   "drehe": 2
+  },
+  {
+   "gehe": [
+    29,
+    2
+   ]
+  },
+  {
+   "drehe": 1
+  },
+  {
+   "gehe": [
+    30,
+    2
+   ]
+  },
+  {
+   "erwarte": {
+    "begehbar": [
+     27,
+     2
+    ]
+   }
+  },
+  {
+   "kontrollpunkt": "25_astwand"
+  },
+  {
+   "klopfe": [
+    24,
+    17
+   ]
+  },
+  {
+   "klopfe": [
+    23,
+    17
+   ]
+  },
+  {
+   "erwarte": {
+    "karte": "FINAL2",
+    "feld": [
+     29,
+     11
+    ]
+   }
+  },
+  {
+   "erwarte": {
+    "gegenstand": 248
+   }
+  },
+  {
+   "kontrollpunkt": "25_ebene2"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://travel/travel_bar.gd" id="1_bar"]
+[ext_resource type="PackedScene" path="res://ui/hud/TimeDisplay.tscn" id="2_time"]
+[ext_resource type="Script" path="res://travel/travel_horse.gd" id="3_horse"]
+
+[node name="TravelBar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 360.0
+script = ExtResource("1_bar")
+
+[node name="Wood" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_top = 170.0
+offset_right = 80.0
+offset_bottom = 340.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Top" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 175.0
+mouse_filter = 2
+
+[node name="Buttons" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_top = 335.0
+offset_right = 80.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="TimeSlot" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 30.0
+offset_right = 76.0
+offset_bottom = 52.0
+
+[node name="TimeDisplay" parent="TimeSlot" instance=ExtResource("2_time")]
+offset_left = -24.0
+offset_top = -30.0
+offset_right = 97.0
+offset_bottom = 22.0
+
+[node name="Landscape" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 56.0
+offset_right = 76.0
+offset_bottom = 133.0
+mouse_filter = 2
+
+[node name="Weather" type="TextureRect" parent="Landscape"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 77.0
+mouse_filter = 2
+
+[node name="Lands" type="TextureRect" parent="Landscape"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 77.0
+mouse_filter = 2
+
+[node name="Streets" type="TextureRect" parent="Landscape"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 77.0
+mouse_filter = 2
+
+[node name="Horse" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 137.0
+offset_right = 76.0
+offset_bottom = 170.0
+mouse_filter = 2
+script = ExtResource("3_horse")
+
+[node name="Sky" type="TextureRect" parent="Horse"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="Back1" type="TextureRect" parent="Horse"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 114.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="Back2" type="TextureRect" parent="Horse"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 114.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="Front1" type="TextureRect" parent="Horse"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 114.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="Front2" type="TextureRect" parent="Horse"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 114.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="Horse" type="TextureRect" parent="Horse"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 33.0
+mouse_filter = 2

@@ -1,0 +1,5061 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "suempfe",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §6); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "suempfe.SU-0",
+   "title": "SU-0 · NPC-Begleiter bleiben zurück",
+   "notes": "Jeder NPC-Begleiter außer Agdan Dragenfeld (NPC 5, Sumpfrantze) verlässt die Gruppe.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "select_hero": 1,
+    "text": 2,
+    "party": 2,
+    "if": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Betreten des Sumpfs (Dungeon 4 wird aufgebaut)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1",
+      "none": "if_1"
+     },
+     "npc_only": true,
+     "exclude_companions": [
+      "agdan"
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "party_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "party_1": {
+     "type": "party",
+     "action": "hero_leave",
+     "npc": "",
+     "ref": "select_hero_1",
+     "take_money": false,
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "companion",
+       "companion": "any",
+       "state": "unavailable",
+       "value": true,
+       "except": [
+        "agdan"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "party_2"
+     },
+     "text_args": [
+      "{npc_first}",
+      "{npc_first}"
+     ]
+    },
+    "party_2": {
+     "type": "party",
+     "action": "leave",
+     "npc": "any",
+     "except": [
+      "agdan"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-2",
+   "title": "SU-2 · Leichen im Wasser",
+   "notes": "Die linke Hand verliert den ganzen Stapel – außer persönlichen Gegenständen und Item 255/256. A97 (Z-05): Nach dem Geist des Ertrunkenen (SU-Geist) graut niemandem mehr vor den Leichen – keine Totenangst, kein Verlust.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "select_hero": 2,
+    "random": 1,
+    "if": 3,
+    "text": 5,
+    "effect": 3,
+    "hidden_check": 1,
+    "comment": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Blick auf eine Leiche (Objektcode 0x64, N_CORPSE): (46,2), (32,21), (10,30)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "select_hero_2"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_ghost_met",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "random_1",
+      "true": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Seit Ihr mit dem Geist des Ertrunkenen gesprochen habt, graut Euch nicht mehr vor den Toten im Moor. Ihr murmelt ein kurzes Gebet an Boron und geht vorsichtig weiter.",
+     "next": {}
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "necrophobia"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "item_destroy",
+     "slot": "left_hand",
+     "chance": 20,
+     "keep_personal": true,
+     "keep_items": [
+      255,
+      256
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}",
+      "{hero:select_hero_2:ihn}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_3",
+      "true": "text_4"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 15,
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_3",
+      "success": "text_5"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Das Gesicht des Toten ist aufgedunsen und grau, Entengrütze klebt in seinem Haar, und aus dem halb offenen Mund kriecht ein schwarzer Käfer. {hero:select_hero_2} starrt auf die Leiche, und Ihr seht, wie alle Farbe aus {hero:select_hero_2:seinem} Gesicht weicht. {hero:select_hero_2:Seine} Hände beginnen zu zittern, {hero:select_hero_2:sein} Atem geht flach und schnell.",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_corpse_composure_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_corpse_composure_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Eine eisige Totenangst greift nach {hero:select_hero_2}. Für einen Herzschlag will {hero:select_hero_2:er} nur noch fort, fort von diesem Ort, ganz gleich wohin. Doch {hero:select_hero_2} ballt die Fäuste, atmet tief durch und zwingt sich, den Blick nicht abzuwenden. „Er ist tot“, murmelt {hero:select_hero_2:er}. „Er kann niemandem mehr etwas tun.“ Mit festem Schritt geht {hero:select_hero_2:er} weiter über den Knüppeldamm.",
+     "next": {
+      "out": "if_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-3-45-29",
+   "title": "SU-3-45-29 · Einbeeren",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "set_flag": 1,
+    "text": 1,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (45,29), einmalig (`suempfe_einbeeren_harvested`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_einbeeren_harvested",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 29
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_einbeeren_harvested",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 60,
+     "count": 5,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-3-20-9",
+   "title": "SU-3-20-9 · Belmart",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "hidden_check": 1,
+    "text": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (20,9), bis gefunden (`suempfe_belmart_found`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_belmart_found",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 29,
+      "modifier": 5
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     },
+     "text_args": [
+      "{hero:hidden_check_1}"
+     ]
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 123,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_belmart_found",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-3-2-15",
+   "title": "SU-3-2-15 · Gulmond",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "set_flag": 1,
+    "text": 1,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (2,15), einmalig (`suempfe_gulmond_harvested`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_gulmond_harvested",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_gulmond_harvested",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 63,
+     "count": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-4-12-25",
+   "title": "SU-4-12-25 · Kvillottern (12, 25)",
+   "notes": "Beim ersten Betreten immer, danach mit 15 %. Biss: W100 > 50 → Gift 7 (Lotos), sonst W4 LE.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "set_flag": 1,
+    "random": 2,
+    "hidden_check": 1,
+    "text": 2,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (12, 25)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_snake_field_12_25_entered",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "random_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_snake_field_12_25_entered",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "select_hero_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1",
+      "fail": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 4
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "effect_1",
+      "else": "effect_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "random_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1W4",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "lotus_poison",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-4-24-23",
+   "title": "SU-4-24-23 · Kvillottern (24, 23)",
+   "notes": "Beim ersten Betreten immer, danach mit 15 %. Biss: W100 > 50 → Gift 7 (Lotos), sonst W4 LE.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "set_flag": 1,
+    "random": 2,
+    "hidden_check": 1,
+    "text": 2,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (24, 23)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_snake_field_24_23_entered",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "random_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_snake_field_24_23_entered",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "select_hero_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1",
+      "fail": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 4
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "effect_1",
+      "else": "effect_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "random_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1W4",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "lotus_poison",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-4-33-26",
+   "title": "SU-4-33-26 · Kvillottern (33, 26)",
+   "notes": "Beim ersten Betreten immer, danach mit 15 %. Biss: W100 > 50 → Gift 7 (Lotos), sonst W4 LE.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "set_flag": 1,
+    "random": 2,
+    "hidden_check": 1,
+    "text": 2,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (33, 26)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_snake_field_33_26_entered",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "random_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_snake_field_33_26_entered",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "select_hero_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1",
+      "fail": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 4
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "effect_1",
+      "else": "effect_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "random_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1W4",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "lotus_poison",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-4-36-25",
+   "title": "SU-4-36-25 · Kvillottern (36, 25)",
+   "notes": "Beim ersten Betreten immer, danach mit 15 %. Biss: W100 > 50 → Gift 7 (Lotos), sonst W4 LE.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "set_flag": 1,
+    "random": 2,
+    "hidden_check": 1,
+    "text": 2,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (36, 25)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_snake_field_36_25_entered",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "random_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_snake_field_36_25_entered",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 15
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "select_hero_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1",
+      "fail": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 4
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "effect_1",
+      "else": "effect_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "random_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1W4",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "lotus_poison",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-Stele",
+   "title": "SU-Stele · A97: Die Stele der Echsen (Alte Sprachen)",
+   "notes": "AS-2 (Nutzerentscheidung 22.12.2026): Auch ohne Probe ist klar, dass hier ein Drache gehaust hat. Alte Sprachen +4 des Besten: die Geschichte in Bruchstücken, 30 AP für den Leser, Merker `suempfe_dragon_stele_read` – dann bestätigt der Häuptling im Dankgespräch (SWAMP Z9), dass der Drache noch lebt. Gemeint ist Arkandor (FN3-4); sein Name steht nirgends, weil er die Lösung der Namensstatue ist.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "set_flag": 2,
+    "text": 5,
+    "effect": 3,
+    "diary": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (15,18), am Knüppeldamm südlich von Ansvell, einmalig (`suempfe_dragon_stele_seen`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_dragon_stele_seen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 33
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 33,
+      "modifier": 4
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_5"
+     },
+     "ref": "select_hero_1"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_dragon_stele_seen",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Neben dem Knüppeldamm ragt ein Stein aus dem schwarzen Wasser, doppelt mannshoch und so schief, als wäre er müde. Zuerst haltet Ihr ihn für einen toten Baum. Doch Bäume haben keine Schuppen. Unter Algen und Schlick ist jede Handbreit der Säule behauen: Zeichen wie Krallenspuren, dicht an dicht, dazwischen Bilder. Ihr schabt den Schlamm herunter, und mit jedem Stück, das zum Vorschein kommt, werdet Ihr leiser.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Ganz unten knien Echsenmenschen, Hunderte, die Stirn im Wasser. Sie tragen Körbe voller Fische, Schmuck und Dinge, von denen Ihr hofft, dass es auch Fische sind. Weiter oben öffnet sich im Stein ein Spalt, und aus dem Spalt schiebt sich ein Kopf, größer als alle Hütten, die der Bildhauer danebengesetzt hat: gehörnt, geschuppt, mit Augen, in denen noch Splitter von gelbem Glas stecken. Dahinter windet sich ein Leib um die ganze Säule, dreimal herum, mit verkümmerten Schwingen und Klauen, die sich in den Fels graben.\nEin Drache. Was auch immer hier geschrieben steht, das Bild braucht keine Übersetzung: In dieser Gegend hat einmal einer gehaust, und die Echsen haben ihn gekannt. Seltsam ist nur eines. An jeder Stelle, an der dasselbe Zeichen gestanden haben muss, ist der Stein tief ausgemeißelt. Jemand hat sich große Mühe gegeben, ein bestimmtes Wort loszuwerden.",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:select_hero_1} geht langsam um die Säule herum, watet dabei bis zu den Knien ins Wasser und bemerkt es nicht einmal. „Es ist ein sehr altes Rssahh“, flüstert {hero:select_hero_1:er}. „Vieles verstehe ich nicht. Aber manches …“ Dann liest {hero:select_hero_1:er} vor, Bruchstück für Bruchstück:\n„… ehe die Warmblüter kamen, ehe das Wasser schwarz war, lag er unter dem Stein, und der Stein war warm … Erster der Geschuppten, Vater der Tiefe … wir brachten ihm das Gold der Berge, und er gab uns die Jahre …“",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Weiter oben werden die Zeichen flacher und hastiger, als hätte eine andere Klaue sie gesetzt.\n„… da kam eine Stimme aus dem Dunkel, die hatte keinen Namen. Sie sprach zu ihm in der Nacht, und er hörte ihr zu … nahm unsere Gaben nicht mehr. Er nahm uns … Er dient. Er, dem gedient wurde, dient … Darum schlagen wir seinen Namen aus dem Stein, auf dass er sei wie sein Herr …“\nDie letzte Zeile steht dicht unter dem gehörnten Kopf. {hero:select_hero_1} liest sie zweimal, ehe {hero:select_hero_1:er} sie ausspricht: „Er ist nicht tot. Er schläft nur dort, wo es tiefer ist.“\nIrgendwo im Moor steigt eine Blase auf und zerplatzt. Ihr beschließt, dass das nur Sumpfgas war.",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "suempfe_dragon_stele_read",
+     "value": true,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die Stele der Echsen im Sumpf erzählt von einem Drachen, den sie einst als „Erster der Geschuppten“ verehrten. Dann folgte er einer Stimme ohne Namen, und die Echsen schlugen seinen Namen aus dem Stein. „Er ist nicht tot. Er schläft nur dort, wo es tiefer ist.“ Vielleicht wissen die Echsen, die heute hier leben, mehr darüber.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+20",
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:select_hero_1} geht um die Säule herum, erst links, dann rechts, und legt schließlich den Kopf so schief, wie der Stein steht. Es hilft nicht. „Das hier könnte ‚Vater‘ heißen“, sagt {hero:select_hero_1:er}. „Oder ‚Fisch‘. Im Echsischen liegt das offenbar nah beieinander.“ Mehr geben die Zeichen nicht preis. Aber das Bild habt Ihr alle gesehen, und auf dem Weg weiter schaut Ihr öfter als nötig auf den Boden unter Euren Füßen.",
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "Im Sumpf, neben dem Knüppeldamm, steht eine alte Säule der Echsen. Sie zeigt einen gewaltigen Drachen, vor dem die Echsen knien. Es muss hier einmal einer gehaust haben, vielleicht haust er noch.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+20",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-5",
+   "title": "SU-5 · Das Echsendorf Ansvell",
+   "notes": "Gespräch SWAMP.TLK Partner 0 (Echsenmensch, Bild HEADS 168). Zustandsskripte (Gesprächskomponente): Z2 `suempfe_lizards_help_declined` := 1 (Hilfe abgelehnt), Z5 `suempfe_lizards_insulted` := 1 (beleidigt), Z9 Themengespräch SWAMP2.TLK (Rückruf 46: Themen 6 und 0x11 Variante 1 nur bei `lowangen_order_castle_quest_state` = 2), danach +30 Min. und `suempfe_lizards_thanked` := 1. Erster Besuch: Bild DIALOG.NVF 4 und NA7. Nach dem Sieg über das Untier erneut, bis das Dankgespräch geführt ist (`suempfe_lizards_thanked`). A67 aus (G20.3, Forum B-19): auch nach Ablehnen oder Beleidigen, sobald das Untier tot ist.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "dialog": 1,
+    "if": 10,
+    "text": 7,
+    "set_flag": 2,
+    "mc": 1,
+    "effect": 2,
+    "hidden_check": 1,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (15,16)"
+    },
+    "dialog_1": {
+     "type": "dialog",
+     "dialog": "suempfe.SWAMP_0",
+     "partner": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizard_village_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "if_8"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "if_2"
+     },
+     "image": {
+      "file": "DIALOG.NVF",
+      "index": 4
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_lizard_village_visited",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "dialog_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "44"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_4",
+      "false": "dialog_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_sensibar",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "dialog_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Die Echsenmenschen mustern Euch schweigend, die gelben Augen unbewegt. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "mit ihnen reden?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "mit Sensibar die Gefühle von den Echsenmenschen erkunden?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "44"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "suempfe_lizards_sensibar",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "if_5",
+      "o1": "dialog_1"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "44",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_3",
+      "true": "effect_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Für Sensibar braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "44",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "if_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel und öffnet sich den Gefühlen von den Echsenmenschen. Hinter den starren Gesichtern liegt Angst – große Angst. Doch sie gilt nicht Euch.",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_5",
+      "fail": "text_6"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "suempfe_lizards_sensibar",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} folgt den Blicken der Echsen: Immer wieder gehen sie nach Osten, über das Moor, und jedes Mal wächst die Angst. Dort draußen lauert etwas, das dieses Dorf in Atem hält – etwas Großes.",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die Echsenmenschen von Ansvell fürchten sich vor etwas im Osten des Sumpfes. Was immer dort lauert, es muss groß und gefährlich sein.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Was diese Gefühle bedeuten, könnt Ihr Euch nicht recht zusammenreimen.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "text_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel, doch die Gefühle von den Echsenmenschen bleiben verschlossen.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_insulted",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_help_declined",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_9",
+      "true": "if_10"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_monster_killed",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_thanked",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "dialog_1"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "lizards_never_forgive",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_monster_killed",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_thanked",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "dialog_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-6",
+   "title": "SU-6 · Das Untier",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "combat": 2,
+    "set_flag": 4,
+    "text": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (28,16) oder (28,17)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizard_village_visited",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_monster_fight_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 114,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_insulted",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_help_declined",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "combat_1",
+      "true": "text_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_monster_killed",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "suempfe_monster_fight_won",
+     "value": true,
+     "next": {}
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_3"
+     },
+     "groups": [
+      {
+       "monster": 114,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ],
+     "allies": [
+      207,
+      207
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Aus dem Schilf treten zwei Achaz-Krieger mit Dreizack und Schildkrötenschild. „Ihr geht zzzu dem Untier“, stellt der eine fest. „Allein. Dasss issst tapfer.“ Der andere betrachtet Euch von oben bis unten. „Oder dumm“, ergänzt er. „Wir kommen mit.“",
+     "next": {
+      "out": "combat_2"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "suempfe_monster_killed",
+     "value": true,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "suempfe_monster_fight_won",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Die beiden Achaz stehen noch lange vor dem toten Untier und schweigen. Dann schlägt der eine dem anderen auf den Schild, und das klingt sehr nach Lachen. „Doch tapfer“, sagt er zu Euch, und beide verschwinden im Schilf.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-Schrein",
+   "title": "SU-Schrein · A121: Der versunkene Schrein",
+   "notes": "Drei Achaz-Krieger (207). Grüßen: Alte Sprachen +3 des Besten, 20 AP, misslungen nichts (später erneut). Opfern: 10 Silbertaler, jeder Held 3W6 LE. Schale nehmen: Kampf, die Achaz beginnen; Sieg 2 Edelsteine und 8 Dukaten, die Echsen gelten als beleidigt. Schon beleidigt: gleich Kampf oder Rückzug.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "text": 13,
+    "mc": 2,
+    "hidden_check": 1,
+    "effect": 4,
+    "set_flag": 5,
+    "combat": 2,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (24,15–17), sobald das Untier tot ist, bis es ein Ende gefunden hat (`suempfe_shrine_done`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_monster_killed",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_shrine_done",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_insulted",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_9"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "sie in der Sprache der Echsen grüßen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "zehn Silbertaler in die Schale legen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "money",
+          "op": ">=",
+          "value": 100
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "die Schale an Euch nehmen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "hidden_check_1",
+      "o2": "effect_2",
+      "o4": "text_6",
+      "o3": "text_7"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Aus dem Morast ragt ein Steinbau, schief und bis zu den Knien versunken. Über dem Eingang windet sich eine steinerne Schlange, und davor steht eine Schale voller Opfergaben. Solange das Untier hier hauste, kam niemand mehr zum Beten. Nun halten drei Achaz-Krieger wieder Wache und senken die Dreizacke, höflich, aber genau auf Bauchhöhe.",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 33,
+      "modifier": 3
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} kramt in {hero:hidden_check_1:seinem} Gedächtnis und bringt einen Gruß in der alten Sprache der Echsen zustande. Er klingt, als hätte {hero:hidden_check_1:er} sich an einer Gräte verschluckt. Die Krieger heben die Dreizacke. Offenbar gehört das so. Ihr dürft nähertreten und die Bilder an den Wänden ansehen: H'Szint, die Schlange, die ihr Wissen verschenkt, solange man höflich fragt.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_shrine_done",
+     "value": true,
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} versucht einen Gruß in der alten Sprache der Echsen. Die Krieger sehen einander an. Einer fragt {hero:hidden_check_1:ihn} freundlich, warum {hero:hidden_check_1:er} einen Topf Fisch heiraten möchte. Weiter kommt Ihr nicht, aber böse ist Euch niemand.",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-100",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Ihr legt zehn Silbertaler in die Schale. Der älteste der drei Krieger summt etwas, das tief im Bauch beginnt und sehr lange dauert. Der Boden wird warm, und Eure Wunden schließen sich. Selbst der Geruch des Sumpfs stört Euch einen Augenblick lang nicht mehr.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "3W6",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "suempfe_shrine_done",
+     "value": true,
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Ihr zieht Euch zurück, rückwärts und mit offenen Händen. Die Dreizacke folgen Euch bis zum Rand der Lichtung.",
+     "next": {}
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_3",
+      "fled": "text_12"
+     },
+     "groups": [
+      {
+       "monster": 207,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      }
+     ],
+     "fight_param": 1
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Eure Hand liegt noch nicht ganz auf der Schale, da liegen drei Dreizacke schon auf Eurer Hand.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "suempfe_shrine_done",
+     "value": true,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "suempfe_lizards_insulted",
+     "value": true,
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Die Krieger liegen im Schilf, und die Schale gehört Euch: Edelsteine und ein paar Münzen, grün vom Moor. Die steinerne Schlange über dem Eingang sieht Euch an. Das hat sie vorher auch schon getan, aber nicht so.",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 320,
+     "count": 2,
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+800",
+     "next": {}
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_5",
+      "fled": "text_13"
+     },
+     "groups": [
+      {
+       "monster": 207,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Euch zurückziehen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "kämpfen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_10",
+      "o2": "combat_2"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "„Ihr ssseid dasss“, zischt einer der Krieger. In Ansvell hat man offenbar von Euch erzählt, und nichts Gutes. Die Dreizacke senken sich, diesmal ohne jede Höflichkeit.",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Ihr zieht Euch zurück, rückwärts und mit offenen Händen. Die Dreizacke folgen Euch bis zum Rand der Lichtung.",
+     "next": {}
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "suempfe_shrine_done",
+     "value": true,
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Die Krieger liegen im Schilf. Die Schale lasst Ihr stehen; für heute habt Ihr hier genug angerichtet.",
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Ihr rennt, dass das Wasser spritzt. Die Achaz folgen Euch nicht. Sie bewachen einen Schrein, keine Dummköpfe.",
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text": "Ihr rennt, dass das Wasser spritzt. Die Achaz folgen Euch nicht. Sie bewachen einen Schrein, keine Dummköpfe.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-7",
+   "title": "SU-7 · Das Hexenhaus",
+   "notes": "Gespräch SWAMP.TLK Partner 1 (alte Frau, Bild HEADS 215). Einstieg: `lowangen_order_castle_quest_state` < 2 → Z7 (keine Reaktion, T24); `suempfe_witch_quest_state` = 0 → Z1; `suempfe_witch_quest_state` = −1 → kein Gespräch; sonst mit Item 337 Kristallkugel Z8, ohne Z7. Skripte (Gesprächskomponente): Z6 `suempfe_witch_quest_state` := 1; Z9 Kampf 169, Sieg `suempfe_witch_quest_state` := −1.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 11,
+    "dialog": 1,
+    "select_hero": 1,
+    "set_flag": 2,
+    "effect": 7,
+    "text": 10,
+    "diary": 2,
+    "mc": 1,
+    "hidden_check": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf das Haus (1,27) (Objektcode 0x67, N_WITCH)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "suempfe_witch_quest_state",
+       "op": "!=",
+       "value": -1
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "if_11"
+     }
+    },
+    "dialog_1": {
+     "type": "dialog",
+     "dialog": "suempfe.SWAMP_1",
+     "partner": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_order_castle_quest_state",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "false": "dialog_1",
+      "true": "if_5"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_witch_tea",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_killed",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "if_2",
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "spell",
+      "id": 58
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7
+     ],
+     "ref": null,
+     "next": {
+      "none": "if_2",
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "58",
+        "1",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_2",
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_witch_tea",
+     "value": true,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ae",
+     "amount": "-1",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ihr habt noch nicht geklopft, da legt {hero:select_hero_1} schon den Kopf schief. Der Hexenblick tastet durch die Tür, und von drinnen tastet einer zurück. Sie begegnen sich etwa in der Mitte.\n„Sag das doch gleich!“, ruft eine Stimme. Die Tür geht auf, und die alte Frau zieht {hero:select_hero_1} am Ärmel in die Stube. Den Übrigen hält sie die Tür so lange auf, wie es die Höflichkeit eben noch verlangt.",
+     "next": {
+      "out": "text_2"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 215
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Es gibt Tee. Er ist grün, dann blau, dann wieder grün, und er schmeckt nach dem besten Tag, an den Ihr Euch erinnern könnt. Die Müdigkeit fällt von Euch ab wie ein nasser Mantel. {hero:select_hero_1} bekommt die gute Tasse.\n„Trinkt aus“, sagt die Alte zu den anderen. „Euch habe ich nichts hineingetan.“ Sie überlegt. „Dir auch nicht“, sagt sie dann zu dem, der schon ausgetrunken hat.",
+     "next": {
+      "out": "effect_2"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 215
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "+(1W10+1)",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ae",
+     "amount": "+(1W6+1)",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+1",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Zum Abschied nickt sie {hero:select_hero_1} zu. „Wenn du etwas brauchst, das wächst: Mein Garten liegt gleich hier am Westrand, ein paar Schritte nach Süden. Nimm dir, was du willst. Aber sag den Beeten, von wem du kommst. Sie sind nachtragend.“",
+     "next": {
+      "out": "diary_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 215
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die alte Frau im Sumpf ist eine Hexe. Ihr Kräutergarten liegt am Westrand des Sumpfes, ein paar Schritte südlich von ihrem Haus.",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_6",
+      "false": "dialog_1"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "44"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_7",
+      "false": "dialog_1"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_witch_sensibar",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "dialog_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Hinter dem Fenster der Hütte bewegt sich ein Schatten. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "an die Tür klopfen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "mit Sensibar die Gefühle von der alten Frau erkunden?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "44"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "suempfe_witch_sensibar",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "if_8",
+      "o1": "dialog_1"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "44",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "effect_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Für Sensibar braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "44",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_6"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "if_10"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:effect_6} spricht die Formel und öffnet sich den Gefühlen von der alten Frau. Hinter der Tür spürt Ihr Freundlichkeit, ja Neugier auf Euch – doch darunter lauert Zorn, ein alter, brennender Zorn.",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_7",
+      "fail": "text_8"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "suempfe_witch_sensibar",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} lauscht in die Gefühle hinein: Der Zorn wird heiß, sobald Ihr an die Tiere des Sumpfes denkt, an die Rantzen und Kröten. Wer ihren Tieren schadet, den trifft ihr Zorn – das sollte man sich merken.",
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "Die Alte im Sumpf hängt an ihren Tieren, vor allem an den Sumpfrantzen. Wer ihnen schadet, bekommt ihren Zorn zu spüren. Besser keine Rantzen töten!",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Was diese Gefühle bedeuten, könnt Ihr Euch nicht recht zusammenreimen.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_6"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_9",
+      "false": "text_4"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:effect_6} spricht die Formel, doch die Gefühle von der alten Frau bleiben verschlossen.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_witch_left",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Die Hütte ist verlassen. Nur ein paar getrocknete Kräuter hängen noch unter dem Dach.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-8",
+   "title": "SU-8 · Der Zaubererturm",
+   "notes": "Kampf 0x495 ist ein Sonderkampf (≥ 0x493): die Wortwahl des Feuerelementars (KAMPF.md 16.5, Szene fight_1173). Die Kristallkugel (Item 337) und das Noctrux-Dokument (336) sind Kampfbeute. G20.3 (Forum C-12, Nutzerentscheidung 02.12.2026, ohne Schalter): vor dem Kampf eine Warnung mit der Wahl umzukehren; die Hinweise auf die besänftigenden Worte stehen im Notizbuch (eigener Gegenstand 402) in Truhe 7 (godot/items/own/, tools/truhen_godot.py).\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "text": 3,
+    "combat": 1,
+    "mc": 1,
+    "loot": 1,
+    "effect": 1,
+    "diary": 1,
+    "set_flag": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf den Turm (41,7) (Objektcode 0x68, N_TOWER)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_tower_fight_won",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 20
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "suempfe_witch_quest_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 23
+      }
+     ],
+     "next": {}
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "1173",
+     "can_flee": false,
+     "next": {
+      "won": "loot_1",
+      "lost": "end_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Vor der Tür des Turms beschleicht Euch ein ungutes Gefühl. Wer hier haust, gebietet über Mächte, denen Waffen wenig anhaben – und Ihr wisst kaum etwas über ihn und seine Künste. Ob Ihr hier lebend wieder herauskommt, wenn Ihr nicht mehr über ihn in Erfahrung bringt? / Wollt Ihr den Turm trotzdem betreten?",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "combat_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "suempfe_turm",
+     "persistent": false,
+     "dynamic": true,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+300",
+     "next": {
+      "out": "diary_1"
+     },
+     "split": "up"
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "FIGHT.LTX",
+       "index": 100
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_tower_fight_won",
+     "value": true,
+     "next": {}
+    },
+    "end_1": {
+     "type": "end",
+     "result": "game_over",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-9-1-29",
+   "title": "SU-9-1-29 · Kräutergarten",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "select_hero": 1,
+    "text": 1,
+    "loot": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Feldwechsel auf (1,29), solange der Beutesatz nicht leer ist"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 29
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "loot_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_3",
+     "persistent": true,
+     "dynamic": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-9-11-30",
+   "title": "SU-9-11-30 · Karren",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "text": 1,
+    "loot": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Feldwechsel auf (11,30), solange der Beutesatz nicht leer ist"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "loot_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_2",
+     "persistent": true,
+     "dynamic": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-11",
+   "title": "SU-11 · Das verlassene Haus",
+   "notes": "Port, A93 modern (Forum Teil F, beliebig oft 2 Zombies für AP): nur einmal; danach stürzt die Tür ein (`suempfe_zombie_house_collapsed`) und es gibt keinen Kampf mehr.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "combat": 2,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf das Haus (42,23) (Objektcode 0x66, N_HOUSE) – bei jedem Blick"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "zombie_house_repeatable",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "combat_1",
+      "false": "if_2"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {},
+     "groups": [
+      {
+       "monster": 115,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_zombie_house_collapsed",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "combat_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Der Eingang des verlassenen Hauses ist unter dem eingestürzten Vordach verschüttet. Hier kommt niemand mehr hinein.",
+     "next": {}
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1",
+      "fled": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 115,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_zombie_house_collapsed",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Hinter Euch kracht die morsche Tür des Hauses aus den Angeln, und das Vordach stürzt über dem Eingang zusammen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-12",
+   "title": "SU-12 · Die Hecke",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "text": 1,
+    "map_change": 1,
+    "set_flag": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (1,22), solange `suempfe_hedge_cut_through` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_hedge_cut_through",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 1,
+     "y": 23,
+     "change": "tile",
+     "value": "0xa",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_hedge_cut_through",
+     "value": true,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+1",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-13",
+   "title": "SU-13 · Das Rantzenfeld",
+   "notes": "Nur mit Ordensburg-Auftrag (`lowangen_order_castle_quest_state` = 2) und gelesenem Sumpfrantzendokument (`suempfe_rantzen_field_unlocked`, Benutzen von Item 333 zeigt SCROLL1.AIF). Pflanze 18 ist die gesuchte (Item 334), jede andere Item 335.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 3,
+    "text": 4,
+    "mc": 1,
+    "input_number": 2,
+    "receive_item": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (11,4)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_order_castle_quest_state",
+       "op": "==",
+       "value": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_field_unlocked",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "NATURE.LTX",
+         "index": 10
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "NATURE.LTX",
+         "index": 11
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "NATURE.LTX",
+         "index": 12
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "input_number_1",
+      "o2": "input_number_2"
+     }
+    },
+    "input_number_1": {
+     "type": "input_number",
+     "counter": "tmp_plant_number",
+     "min": "1",
+     "max": "20",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 14
+      }
+     ],
+     "next": {}
+    },
+    "input_number_2": {
+     "type": "input_number",
+     "counter": "tmp_plant_number",
+     "min": "1",
+     "max": "20",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_plant_number",
+       "op": "==",
+       "value": 18
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "receive_item_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 326,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 334,
+     "count": 1,
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "NATURE.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 335,
+     "count": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-14-39-28",
+   "title": "SU-14-39-28 · Der Knüppeldamm bricht ein (41, 29)",
+   "notes": "Das Dammstück wird Sumpfboden (Kachel 0x0f, Feldobjekt 4 = N_FLOOR5 ohne Bodenfläche) und ist nicht mehr betretbar – der Rückweg zum Ausgang (41,31) ist damit dauerhaft abgeschnitten.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "set_flag": 1,
+    "map_change": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (39, 28), einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_causeway_41_29_collapsed",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_causeway_41_29_collapsed",
+     "value": true,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 41,
+     "y": 29,
+     "change": "tile",
+     "value": "0xf",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 41,
+     "y": 29,
+     "change": "blocked",
+     "value": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-14-40-29",
+   "title": "SU-14-40-29 · Der Knüppeldamm bricht ein (41, 30)",
+   "notes": "Das Dammstück wird Sumpfboden (Kachel 0x0f, Feldobjekt 4 = N_FLOOR5 ohne Bodenfläche) und ist nicht mehr betretbar – der Rückweg zum Ausgang (41,31) ist damit dauerhaft abgeschnitten.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "set_flag": 1,
+    "map_change": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (40, 29), einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_causeway_41_30_collapsed",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_causeway_41_30_collapsed",
+     "value": true,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 41,
+     "y": 30,
+     "change": "tile",
+     "value": "0xf",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 41,
+     "y": 30,
+     "change": "blocked",
+     "value": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-15",
+   "title": "SU-15 · Ins Wasser getreten",
+   "notes": "Wie W1 in den Städten; Opfer verliert 1W20 LE.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "jump_1"
+     },
+     "where": "Jeder Feldwechsel auf ein Wasserfeld (Kacheltyp 10), nach allen anderen Prüfungen"
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "stadt.W1",
+     "file": "stadt_gemein.devt",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-1-9",
+   "title": "SU-16-1-9 · Kampf beim Betreten (1, 9)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (1, 9); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_goblins_1_9_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 25,
+       "count": "1W6+2",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_goblins_1_9_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-4-13",
+   "title": "SU-16-4-13 · Kampf beim Betreten (4, 13)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (4, 13); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_goblins_4_13_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 25,
+       "count": "1W6+2",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_goblins_4_13_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-18-25",
+   "title": "SU-16-18-25 · Kampf beim Betreten (18, 25)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (18, 25); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_zombies_18_25_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 16,
+       "count": "1W6+2",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_zombies_18_25_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-45-14",
+   "title": "SU-16-45-14 · Kampf beim Betreten (45, 14)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (45, 14); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_zombies_45_14_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 115,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_zombies_45_14_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-9-25",
+   "title": "SU-16-9-25 · Kampf beim Betreten (9, 25)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (9, 25); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_zombies_9_25_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 16,
+       "count": "1W6+2",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_zombies_9_25_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-32-12",
+   "title": "SU-16-32-12 · Kampf beim Betreten (32, 12)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (32, 12); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_orcs_32_12_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 27,
+       "count": "1W4+2",
+       "band": 1,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_orcs_32_12_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-37-16",
+   "title": "SU-16-37-16 · Kampf beim Betreten (37, 16)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (37, 16); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_orcs_37_16_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 72,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_orcs_37_16_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-4-19",
+   "title": "SU-16-4-19 · Kampf beim Betreten (4, 19)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (4, 19); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_orcs_4_19_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 27,
+       "count": "1W4+2",
+       "band": 1,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_orcs_4_19_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-6-1",
+   "title": "SU-16-6-1 · Kampf beim Betreten (6, 1)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (6, 1); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_orcs_6_1_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 27,
+       "count": "1W4+2",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_orcs_6_1_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-20-2",
+   "title": "SU-16-20-2 · Kampf beim Betreten (20, 2)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (20, 2); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_orcs_goblins_20_2_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 27,
+       "count": "1W6+2",
+       "band": 1,
+       "round": 0
+      },
+      {
+       "monster": 25,
+       "count": "1W6+2",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_orcs_goblins_20_2_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-16-28-2",
+   "title": "SU-16-28-2 · Kampf beim Betreten (28, 2)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (28, 2); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_orcs_zombies_28_2_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 27,
+       "count": "1W6+2",
+       "band": 1,
+       "round": 0
+      },
+      {
+       "monster": 16,
+       "count": "1W6+2",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_orcs_zombies_28_2_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-17-39-27",
+   "title": "SU-17-39-27 · Sumpfrantzen (39, 27)",
+   "notes": "Gegnerzahl = min(6, Rest der Sumpfrantzen `suempfe_rantzen_remaining`, zu Spielbeginn 20); der Rest wird vor dem Kampf abgezogen – auch bei Flucht. Rest 0: kein Kampf, das Feld bleibt offen.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "counter": 2,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (39, 27); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_39_27_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_rantzen_count",
+     "op": "set",
+     "value": "min(6, suempfe_rantzen_remaining)",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rantzen_count",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "suempfe_rantzen_remaining",
+     "op": "add",
+     "value": "-tmp_rantzen_count",
+     "min": 0,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 81,
+       "count": "tmp_rantzen_count",
+       "band": 1,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_rantzen_39_27_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-17-20-19",
+   "title": "SU-17-20-19 · Sumpfrantzen (20, 19)",
+   "notes": "Gegnerzahl = min(6, Rest der Sumpfrantzen `suempfe_rantzen_remaining`, zu Spielbeginn 20); der Rest wird vor dem Kampf abgezogen – auch bei Flucht. Rest 0: kein Kampf, das Feld bleibt offen.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "counter": 2,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (20, 19); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_20_19_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_rantzen_count",
+     "op": "set",
+     "value": "min(6, suempfe_rantzen_remaining)",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rantzen_count",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "suempfe_rantzen_remaining",
+     "op": "add",
+     "value": "-tmp_rantzen_count",
+     "min": 0,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 81,
+       "count": "tmp_rantzen_count",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_rantzen_20_19_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-17-39-1",
+   "title": "SU-17-39-1 · Sumpfrantzen (39, 1)",
+   "notes": "Gegnerzahl = min(6, Rest der Sumpfrantzen `suempfe_rantzen_remaining`, zu Spielbeginn 20); der Rest wird vor dem Kampf abgezogen – auch bei Flucht. Rest 0: kein Kampf, das Feld bleibt offen.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "counter": 2,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (39, 1); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_39_1_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_rantzen_count",
+     "op": "set",
+     "value": "min(6, suempfe_rantzen_remaining)",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rantzen_count",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "suempfe_rantzen_remaining",
+     "op": "add",
+     "value": "-tmp_rantzen_count",
+     "min": 0,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 81,
+       "count": "tmp_rantzen_count",
+       "band": 1,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_rantzen_39_1_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-17-4-5",
+   "title": "SU-17-4-5 · Sumpfrantzen (4, 5)",
+   "notes": "Gegnerzahl = min(6, Rest der Sumpfrantzen `suempfe_rantzen_remaining`, zu Spielbeginn 20); der Rest wird vor dem Kampf abgezogen – auch bei Flucht. Rest 0: kein Kampf, das Feld bleibt offen.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "counter": 2,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (4, 5); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_4_5_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_rantzen_count",
+     "op": "set",
+     "value": "min(6, suempfe_rantzen_remaining)",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rantzen_count",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "suempfe_rantzen_remaining",
+     "op": "add",
+     "value": "-tmp_rantzen_count",
+     "min": 0,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 81,
+       "count": "tmp_rantzen_count",
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_rantzen_4_5_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-17-14-22",
+   "title": "SU-17-14-22 · Sumpfrantzen (14, 22)",
+   "notes": "Gegnerzahl = min(6, Rest der Sumpfrantzen `suempfe_rantzen_remaining`, zu Spielbeginn 20); der Rest wird vor dem Kampf abgezogen – auch bei Flucht. Rest 0: kein Kampf, das Feld bleibt offen.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 2,
+    "counter": 2,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (14, 22); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_14_22_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_rantzen_count",
+     "op": "set",
+     "value": "min(6, suempfe_rantzen_remaining)",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rantzen_count",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "suempfe_rantzen_remaining",
+     "op": "add",
+     "value": "-tmp_rantzen_count",
+     "min": 0,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 81,
+       "count": "tmp_rantzen_count",
+       "band": 1,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_rantzen_14_22_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-Geist",
+   "title": "SU-Geist · Der Geist des Ertrunkenen",
+   "notes": "Port, A97 modern (Z-05): Der Geist warnt vor dem Knüppeldamm (SU-14) und nennt die Truhe im Südosten (SU-10); Tagebuch, jeder Held 20 AP. Danach entfällt die Totenangst an den Leichen (SU-2).\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 4,
+    "set_flag": 1,
+    "diary": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Geister rufen irgendwo im Sumpf (Zaubermenü, MagicDSA2) oder aus den Irrlichtern (SU-Irrlichter); einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_ghost_met",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "set_flag_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ein kalter Hauch streicht vorüber, doch die Seele, die hier umging, hat Euch schon alles gesagt. Nichts zeigt sich mehr.",
+     "next": {}
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_ghost_met",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Nebel steigt aus dem schwarzen Wasser und ballt sich zu einer Gestalt: ein Mann in triefendem Wams, das Haar voller Entengrütze, die Augen leer und weiß. „Vergessen … der Sumpf vergisst uns alle. Ihr seid die ersten, die nach mir rufen, seit das Moor mich nahm.“",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "„Hört mich an. Im Südosten liegt eine Truhe, beim alten Steg – ich wollte sie holen, als mich der Sumpf nahm. Doch traut dem Knüppeldamm dorthin nicht: Die Bohlen sind morsch, sie tragen Euch nur ein einziges Mal. Wer über sie geht, findet den Weg zurück zum Ausgang abgeschnitten. Sucht Euch vorher einen anderen Weg hinaus.“",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "„Nun hat mich doch jemand gehört … nun kann ich gehen.“ Die Gestalt lächelt, zum ersten Mal, und zerfließt im Nebel. Fortan fürchtet Ihr die Toten im Moor nicht mehr. (Jeder Held erhält 20 AP.)",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Im Sumpf des Vergessens rief ich den Geist eines Ertrunkenen. Er warnte uns vor dem morschen Knüppeldamm im Südosten, der nur einmal trägt und den Rückweg zum Ausgang abschneidet, und nannte uns eine Truhe beim alten Steg dahinter.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+20",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-Irrlichter",
+   "title": "SU-Irrlichter · Irrlichter über dem Moor",
+   "notes": "Port, A97 modern (Z-05, Nutzerentscheidung 15.12.2026): Ansehen (nur Text), Weiterziehen oder – wer den Spruch kann – Geister rufen (11 AE): dann erscheint der Geist des Ertrunkenen (SU-Geist), wenn er nicht schon erschienen ist.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 4,
+    "random": 1,
+    "text": 5,
+    "mc": 1,
+    "set_flag": 1,
+    "effect": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "jeder Feldwechsel im Sumpf mit 2 %, einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_will_o_wisps_seen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "random_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 2
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "set_flag_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Über dem Moor tanzen mit einem Mal bleiche Lichter, ein Dutzend oder mehr. Sie schweben über den Wasserlöchern, sammeln sich, zerstreuen sich wieder – und manche scheinen Euch zu winken. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "sie betrachten?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weiterziehen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "die Seelen mit Geister rufen ansprechen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "20"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "suempfe_ghost_met",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_3",
+      "o3": "if_2"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_will_o_wisps_seen",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Gebannt seht Ihr den Lichtern zu. Sie flackern blassgrün und bläulich, wie Kerzen hinter Nebelschleiern, und locken immer tiefer ins Moor hinein, wo das Wasser schwarz und tief ist. Ihr bleibt besser auf dem Pfad. Nach einer Weile verlöschen sie eines nach dem anderen.",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Ihr wendet Euch ab. Hinter Euch flackern die Lichter noch eine Weile, dann sind sie verschwunden.",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "20",
+        "11"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_4",
+      "true": "effect_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Für Geister rufen braucht es hier 11 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "20",
+      "11",
+      "0"
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "jump_1",
+      "false": "if_4"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "suempfe.SU-Geist",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_5",
+      "false": "text_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel und lauscht. Ein kalter Hauch streicht vorüber, ein Wispern, kaum mehr als das Rascheln von Laub – dann ist es still. Was immer hier umgeht, hat sich Euch nicht gezeigt.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-Morfu",
+   "title": "SU-Morfu · A121: Die Hügel im Nebel (Morfus)",
+   "notes": "Zwei Morfus (Gegnerart 204, zwei Felder, verschießen Hornsplitter) auf dem Brett der Sumpfrantzen. Beim ersten Mal Sinnesschärfe +2 des Besten: gelungen beginnen die Helden, sonst die Morfus.\nDoku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "hidden_check": 1,
+    "text": 5,
+    "set_flag": 1,
+    "combat": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (11,7–10), bis zum Sieg (`suempfe_morfus_defeated`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_morfus_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 2
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_4",
+      "fail": "text_5"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Hier riecht es nach altem Fisch, sehr altem Fisch. Aus dem Nebel ragen zwei braune, warzige Hügel, die auf keiner Karte stehen. Über die Halme zieht sich eine breite Schleimspur, und sie endet genau dort.",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_morfus_defeated",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Die Morfus sinken in sich zusammen wie undichte Schläuche. Aus einem Baumstumpf hinter Euch ragt ein Dutzend Hornsplitter, fingerlang und tief im Holz. Ihr beschließt, in diesem Sumpf auf nichts mehr zu treten, was warm ist.",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Morfus sind nicht schnell. Ihr schon. Noch eine ganze Weile hört Ihr hinter Euch das Schmatzen, mit dem sie Eurer Spur folgen, dann verschluckt es der Nebel.",
+     "next": {}
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "156",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1",
+      "fled": "text_3"
+     },
+     "fight_param": 2,
+     "replace_enemies": [
+      204,
+      204
+     ]
+    },
+    "text_4": {
+     "type": "text",
+     "text": "„Der linke Hügel hat gerade geblinzelt“, sagt {hero:hidden_check_1}. Zwei Fühler mit roten Spitzen schieben sich aus dem Nebel. Darunter klappt ein Maul auf, rund wie ein Brunnen und ringsum voller Zähne. Morfus! Immerhin: Ihr habt sie zuerst gesehen.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "combat_2": {
+     "type": "combat",
+     "enemies": "156",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1",
+      "fled": "text_3"
+     },
+     "fight_param": 1,
+     "replace_enemies": [
+      204,
+      204
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Praktisch, so ein trockener Hügel mitten im Sumpf, findet {hero:hidden_check_1} und stellt schon einen Fuß darauf. Der Hügel dreht sich um. Er hat zwei Fühler mit roten Spitzen und ein Maul, rund wie ein Brunnen und ringsum voller Zähne. Dann fliegen die ersten Hornsplitter. Morfus!",
+     "next": {
+      "out": "combat_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "suempfe.SU-18",
+   "title": "SU-18 · Kampf (30,8)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §6",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "counter": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (30,8) oder (29,8), nur mit Ordensburg-Auftrag (`lowangen_order_castle_quest_state` = 2), bis zum Sieg (`suempfe_fight_30_8_won`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_order_castle_quest_state",
+       "op": "==",
+       "value": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_fight_30_8_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "155",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_next_fight_mode",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_fight_30_8_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  }
+ ]
+}

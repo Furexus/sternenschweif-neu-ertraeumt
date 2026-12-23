@@ -1,0 +1,1490 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 65,
+ "footprint": [
+  1,
+  1
+ ],
+ "_hinweis": "Eigene Grafik (tools/vampir_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_se_001.png",
+      "size": [
+       23,
+       36
+      ],
+      "top_left": [
+       -9,
+       -33
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_s_001.png",
+      "size": [
+       25,
+       34
+      ],
+      "top_left": [
+       -13,
+       -32
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_sw_001.png",
+      "size": [
+       24,
+       36
+      ],
+      "top_left": [
+       -14,
+       -33
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_w_001.png",
+      "size": [
+       21,
+       38
+      ],
+      "top_left": [
+       -13,
+       -34
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_nw_001.png",
+      "size": [
+       22,
+       39
+      ],
+      "top_left": [
+       -13,
+       -35
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_n_001.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -12,
+       -35
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_ne_001.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -10,
+       -35
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/stand/vampire_stand_e_001.png",
+      "size": [
+       21,
+       38
+      ],
+      "top_left": [
+       -8,
+       -34
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/corpse/vampire_corpse_001.png",
+      "size": [
+       22,
+       10
+      ],
+      "top_left": [
+       -10,
+       -6
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/step/vampire_step_se_001.png",
+      "size": [
+       26,
+       35
+      ],
+      "top_left": [
+       -7,
+       -30
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_se_002.png",
+      "size": [
+       26,
+       35
+      ],
+      "top_left": [
+       -4,
+       -28
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_se_003.png",
+      "size": [
+       24,
+       35
+      ],
+      "top_left": [
+       0,
+       -27
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/step/vampire_step_sw_001.png",
+      "size": [
+       24,
+       34
+      ],
+      "top_left": [
+       -16,
+       -30
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_sw_002.png",
+      "size": [
+       24,
+       34
+      ],
+      "top_left": [
+       -19,
+       -28
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_sw_003.png",
+      "size": [
+       25,
+       35
+      ],
+      "top_left": [
+       -24,
+       -27
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/step/vampire_step_nw_001.png",
+      "size": [
+       26,
+       39
+      ],
+      "top_left": [
+       -19,
+       -36
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_nw_002.png",
+      "size": [
+       26,
+       39
+      ],
+      "top_left": [
+       -22,
+       -38
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_nw_003.png",
+      "size": [
+       24,
+       39
+      ],
+      "top_left": [
+       -24,
+       -39
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/step/vampire_step_ne_001.png",
+      "size": [
+       24,
+       39
+      ],
+      "top_left": [
+       -8,
+       -36
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_ne_002.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -5,
+       -37
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/step/vampire_step_ne_003.png",
+      "size": [
+       26,
+       38
+      ],
+      "top_left": [
+       -2,
+       -39
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_se_001.png",
+      "size": [
+       26,
+       35
+      ],
+      "top_left": [
+       -7,
+       -30
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_se_002.png",
+      "size": [
+       28,
+       35
+      ],
+      "top_left": [
+       -4,
+       -28
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_se_003.png",
+      "size": [
+       25,
+       35
+      ],
+      "top_left": [
+       0,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_se_004.png",
+      "size": [
+       23,
+       35
+      ],
+      "top_left": [
+       3,
+       -25
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_se_005.png",
+      "size": [
+       23,
+       34
+      ],
+      "top_left": [
+       7,
+       -23
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_se_006.png",
+      "size": [
+       24,
+       35
+      ],
+      "top_left": [
+       10,
+       -22
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_sw_001.png",
+      "size": [
+       24,
+       34
+      ],
+      "top_left": [
+       -16,
+       -30
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_sw_002.png",
+      "size": [
+       22,
+       34
+      ],
+      "top_left": [
+       -18,
+       -28
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_sw_003.png",
+      "size": [
+       24,
+       34
+      ],
+      "top_left": [
+       -23,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_sw_004.png",
+      "size": [
+       27,
+       36
+      ],
+      "top_left": [
+       -29,
+       -25
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_sw_005.png",
+      "size": [
+       27,
+       36
+      ],
+      "top_left": [
+       -32,
+       -23
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_sw_006.png",
+      "size": [
+       25,
+       35
+      ],
+      "top_left": [
+       -34,
+       -22
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_nw_001.png",
+      "size": [
+       26,
+       39
+      ],
+      "top_left": [
+       -19,
+       -36
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_nw_002.png",
+      "size": [
+       28,
+       38
+      ],
+      "top_left": [
+       -24,
+       -37
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_nw_003.png",
+      "size": [
+       25,
+       39
+      ],
+      "top_left": [
+       -25,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_nw_004.png",
+      "size": [
+       23,
+       39
+      ],
+      "top_left": [
+       -26,
+       -41
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_nw_005.png",
+      "size": [
+       23,
+       39
+      ],
+      "top_left": [
+       -30,
+       -42
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_nw_006.png",
+      "size": [
+       24,
+       39
+      ],
+      "top_left": [
+       -34,
+       -44
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_ne_001.png",
+      "size": [
+       24,
+       39
+      ],
+      "top_left": [
+       -8,
+       -36
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_ne_002.png",
+      "size": [
+       22,
+       39
+      ],
+      "top_left": [
+       -4,
+       -38
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_ne_003.png",
+      "size": [
+       25,
+       38
+      ],
+      "top_left": [
+       -2,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_ne_004.png",
+      "size": [
+       27,
+       39
+      ],
+      "top_left": [
+       2,
+       -41
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_ne_005.png",
+      "size": [
+       26,
+       39
+      ],
+      "top_left": [
+       5,
+       -43
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/vampire/double_step/vampire_double_step_ne_006.png",
+      "size": [
+       26,
+       38
+      ],
+      "top_left": [
+       8,
+       -44
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_se_001.png",
+      "size": [
+       32,
+       44
+      ],
+      "top_left": [
+       -16,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_se_002.png",
+      "size": [
+       39,
+       52
+      ],
+      "top_left": [
+       -20,
+       -45
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_se_003.png",
+      "size": [
+       33,
+       51
+      ],
+      "top_left": [
+       -16,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_se_004.png",
+      "size": [
+       31,
+       44
+      ],
+      "top_left": [
+       -14,
+       -38
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_sw_001.png",
+      "size": [
+       32,
+       45
+      ],
+      "top_left": [
+       -16,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_sw_002.png",
+      "size": [
+       36,
+       49
+      ],
+      "top_left": [
+       -17,
+       -42
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_sw_003.png",
+      "size": [
+       36,
+       42
+      ],
+      "top_left": [
+       -17,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_sw_004.png",
+      "size": [
+       32,
+       49
+      ],
+      "top_left": [
+       -16,
+       -42
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_nw_001.png",
+      "size": [
+       31,
+       47
+      ],
+      "top_left": [
+       -15,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_nw_002.png",
+      "size": [
+       38,
+       50
+      ],
+      "top_left": [
+       -19,
+       -41
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_nw_003.png",
+      "size": [
+       35,
+       48
+      ],
+      "top_left": [
+       -16,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_nw_004.png",
+      "size": [
+       35,
+       46
+      ],
+      "top_left": [
+       -18,
+       -38
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_ne_001.png",
+      "size": [
+       31,
+       45
+      ],
+      "top_left": [
+       -15,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_ne_002.png",
+      "size": [
+       38,
+       52
+      ],
+      "top_left": [
+       -20,
+       -43
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_ne_003.png",
+      "size": [
+       34,
+       51
+      ],
+      "top_left": [
+       -16,
+       -40
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/magic_hit/vampire_magic_hit_ne_004.png",
+      "size": [
+       32,
+       42
+      ],
+      "top_left": [
+       -15,
+       -36
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_se_001.png",
+      "size": [
+       26,
+       36
+      ],
+      "top_left": [
+       -11,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_se_002.png",
+      "size": [
+       31,
+       44
+      ],
+      "top_left": [
+       -16,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_se_003.png",
+      "size": [
+       26,
+       38
+      ],
+      "top_left": [
+       -13,
+       -36
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_se_004.png",
+      "size": [
+       29,
+       33
+      ],
+      "top_left": [
+       -8,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_se_005.png",
+      "size": [
+       26,
+       29
+      ],
+      "top_left": [
+       -8,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_se_006.png",
+      "size": [
+       23,
+       33
+      ],
+      "top_left": [
+       -8,
+       -30
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_sw_001.png",
+      "size": [
+       26,
+       37
+      ],
+      "top_left": [
+       -15,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_sw_002.png",
+      "size": [
+       31,
+       45
+      ],
+      "top_left": [
+       -15,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_sw_003.png",
+      "size": [
+       21,
+       42
+      ],
+      "top_left": [
+       -12,
+       -39
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_sw_004.png",
+      "size": [
+       18,
+       30
+      ],
+      "top_left": [
+       -11,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_sw_005.png",
+      "size": [
+       28,
+       31
+      ],
+      "top_left": [
+       -22,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_sw_006.png",
+      "size": [
+       25,
+       35
+      ],
+      "top_left": [
+       -16,
+       -31
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_nw_001.png",
+      "size": [
+       27,
+       41
+      ],
+      "top_left": [
+       -16,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_nw_002.png",
+      "size": [
+       32,
+       45
+      ],
+      "top_left": [
+       -15,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_nw_003.png",
+      "size": [
+       26,
+       40
+      ],
+      "top_left": [
+       -13,
+       -37
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_nw_004.png",
+      "size": [
+       29,
+       35
+      ],
+      "top_left": [
+       -21,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_nw_005.png",
+      "size": [
+       26,
+       37
+      ],
+      "top_left": [
+       -18,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_nw_006.png",
+      "size": [
+       23,
+       38
+      ],
+      "top_left": [
+       -15,
+       -35
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_ne_001.png",
+      "size": [
+       26,
+       41
+      ],
+      "top_left": [
+       -11,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_ne_002.png",
+      "size": [
+       32,
+       45
+      ],
+      "top_left": [
+       -17,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_ne_003.png",
+      "size": [
+       21,
+       38
+      ],
+      "top_left": [
+       -9,
+       -34
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_ne_004.png",
+      "size": [
+       18,
+       39
+      ],
+      "top_left": [
+       -7,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_ne_005.png",
+      "size": [
+       28,
+       38
+      ],
+      "top_left": [
+       -6,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/attack/vampire_attack_ne_006.png",
+      "size": [
+       25,
+       38
+      ],
+      "top_left": [
+       -9,
+       -35
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_se_001.png",
+      "size": [
+       22,
+       34
+      ],
+      "top_left": [
+       -10,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_se_002.png",
+      "size": [
+       23,
+       30
+      ],
+      "top_left": [
+       -11,
+       -28
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_se_003.png",
+      "size": [
+       23,
+       30
+      ],
+      "top_left": [
+       -11,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_se_004.png",
+      "size": [
+       21,
+       34
+      ],
+      "top_left": [
+       -10,
+       -31
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_sw_001.png",
+      "size": [
+       22,
+       34
+      ],
+      "top_left": [
+       -11,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_sw_002.png",
+      "size": [
+       25,
+       31
+      ],
+      "top_left": [
+       -13,
+       -28
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_sw_003.png",
+      "size": [
+       25,
+       33
+      ],
+      "top_left": [
+       -13,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_sw_004.png",
+      "size": [
+       22,
+       34
+      ],
+      "top_left": [
+       -11,
+       -31
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_nw_001.png",
+      "size": [
+       22,
+       38
+      ],
+      "top_left": [
+       -12,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_nw_002.png",
+      "size": [
+       23,
+       36
+      ],
+      "top_left": [
+       -12,
+       -31
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_nw_003.png",
+      "size": [
+       23,
+       36
+      ],
+      "top_left": [
+       -12,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_nw_004.png",
+      "size": [
+       21,
+       38
+      ],
+      "top_left": [
+       -11,
+       -33
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_ne_001.png",
+      "size": [
+       22,
+       37
+      ],
+      "top_left": [
+       -11,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_ne_002.png",
+      "size": [
+       25,
+       36
+      ],
+      "top_left": [
+       -12,
+       -31
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_ne_003.png",
+      "size": [
+       25,
+       35
+      ],
+      "top_left": [
+       -12,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/parry/vampire_parry_ne_004.png",
+      "size": [
+       22,
+       37
+      ],
+      "top_left": [
+       -11,
+       -33
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/petrified/vampire_petrified_se_001.png",
+      "size": [
+       23,
+       36
+      ],
+      "top_left": [
+       -9,
+       -33
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/petrified/vampire_petrified_sw_001.png",
+      "size": [
+       24,
+       36
+      ],
+      "top_left": [
+       -14,
+       -33
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/petrified/vampire_petrified_nw_001.png",
+      "size": [
+       22,
+       39
+      ],
+      "top_left": [
+       -13,
+       -35
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/petrified/vampire_petrified_ne_001.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -10,
+       -35
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/vampire/die/vampire_die_001.png",
+      "size": [
+       25,
+       38
+      ],
+      "top_left": [
+       -12,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_002.png",
+      "size": [
+       26,
+       39
+      ],
+      "top_left": [
+       -12,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_003.png",
+      "size": [
+       31,
+       45
+      ],
+      "top_left": [
+       -15,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_004.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       -13,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_005.png",
+      "size": [
+       22,
+       28
+      ],
+      "top_left": [
+       -11,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_006.png",
+      "size": [
+       20,
+       31
+      ],
+      "top_left": [
+       -10,
+       -27
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_007.png",
+      "size": [
+       20,
+       28
+      ],
+      "top_left": [
+       -10,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_008.png",
+      "size": [
+       20,
+       24
+      ],
+      "top_left": [
+       -10,
+       -20
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_009.png",
+      "size": [
+       21,
+       17
+      ],
+      "top_left": [
+       -9,
+       -13
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_010.png",
+      "size": [
+       22,
+       10
+      ],
+      "top_left": [
+       -10,
+       -6
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_011.png",
+      "size": [
+       22,
+       10
+      ],
+      "top_left": [
+       -10,
+       -6
+      ]
+     },
+     {
+      "file": "iso_chars/vampire/die/vampire_die_012.png",
+      "size": [
+       22,
+       10
+      ],
+      "top_left": [
+       -10,
+       -6
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

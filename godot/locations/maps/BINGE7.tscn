@@ -1,0 +1,492 @@
+[gd_scene load_steps=6 format=4]
+
+[ext_resource type="Script" path="res://locations/fields/event_trigger.gd" id="et_script"]
+[ext_resource type="TileSet" path="res://assets/eigen/event_trigger/event_trigger_tileset.tres" id="et_tiles"]
+[ext_resource type="Script" path="res://locations/map_layout.gd" id="1_layout"]
+[ext_resource type="TileSet" path="res://assets/nlt/maps/BINGE7_tileset.tres" id="2_tiles"]
+[ext_resource type="TileSet" path="res://assets/eigen/automap/pfeile_tileset.tres" id="3_arrows"]
+[ext_resource type="Script" path="res://locations/fields/door.gd" id="4_door"]
+[ext_resource type="Script" path="res://items/item.gd" id="5_item"]
+[ext_resource type="Script" path="res://locations/fields/chest.gd" id="ch_script"]
+[ext_resource type="Script" path="res://items/item_stack.gd" id="ch_stack"]
+[ext_resource type="Script" path="res://items/item.gd" id="ch_item"]
+[ext_resource type="Resource" path="res://assets/nlt/items/001 - Schwert.tres" id="ch_item_1"]
+[ext_resource type="Resource" path="res://assets/nlt/items/110 - Dolch (schwer).tres" id="ch_item_110"]
+[ext_resource type="Resource" path="res://assets/nlt/items/002 - Knüppel.tres" id="ch_item_2"]
+[ext_resource type="Resource" path="res://assets/nlt/items/017 - Wurfstern.tres" id="ch_item_17"]
+[ext_resource type="Resource" path="res://assets/nlt/items/183 - Kraftgürtel.tres" id="ch_item_183"]
+[ext_resource type="Resource" path="res://assets/nlt/items/314 - Pergamente.tres" id="ch_item_314"]
+[ext_resource type="Resource" path="res://assets/nlt/items/000 - Bloße Hand.tres" id="ch_item_0"]
+[ext_resource type="Resource" path="res://assets/nlt/items/049 - Hose.tres" id="ch_item_49"]
+[ext_resource type="Resource" path="res://assets/nlt/items/048 - Hemd.tres" id="ch_item_48"]
+[ext_resource type="Resource" path="res://assets/nlt/items/075 - Robe.tres" id="ch_item_75"]
+[ext_resource type="Resource" path="res://assets/nlt/items/096 - Wintermantel.tres" id="ch_item_96"]
+[ext_resource type="Resource" path="res://assets/nlt/items/079 - Waffenrock.tres" id="ch_item_79"]
+[ext_resource type="Resource" path="res://assets/nlt/items/325 - Schlüsselbund.tres" id="ch_item_325"]
+[ext_resource type="Resource" path="res://assets/nlt/items/257 - Schwere Armbrust.tres" id="ch_item_257"]
+[ext_resource type="Resource" path="res://assets/nlt/items/013 - Bolzen.tres" id="ch_item_13"]
+[ext_resource type="Resource" path="res://assets/nlt/items/011 - Streitaxt.tres" id="ch_item_11"]
+[ext_resource type="Script" path="res://locations/fields/lever.gd" id="fo_lever"]
+[ext_resource type="Script" path="res://locations/fields/stairs.gd" id="fo_stairs"]
+[ext_resource type="Script" path="res://locations/fields/stash.gd" id="fo_stash"]
+[ext_resource type="Script" path="res://locations/fields/teleporter.gd" id="fo_teleporter"]
+[ext_resource type="Script" path="res://locations/fields/trap.gd" id="fo_trap"]
+[ext_resource type="Script" path="res://items/item_stack.gd" id="fo_stack"]
+[ext_resource type="Resource" path="res://assets/nlt/items/074 - Goldschmuck.tres" id="fo_item_74"]
+[ext_resource type="Resource" path="res://assets/nlt/items/179 - Asthenilmesser.tres" id="fo_item_179"]
+[ext_resource type="Resource" path="res://assets/nlt/items/192 - Münzen (rot).tres" id="fo_item_192"]
+[ext_resource type="Resource" path="res://assets/nlt/items/235 - Asthenilschwert.tres" id="fo_item_235"]
+[ext_resource type="Resource" path="res://assets/nlt/items/247 - Schmuck (grün).tres" id="fo_item_247"]
+[ext_resource type="Resource" path="res://assets/nlt/items/250 - Edelsteine.tres" id="fo_item_250"]
+[ext_resource type="Resource" path="res://assets/nlt/items/279 - Salamanderstein.tres" id="fo_item_279"]
+[ext_resource type="Resource" path="res://assets/nlt/items/287 - Edelsteine (grün).tres" id="fo_item_287"]
+[ext_resource type="Resource" path="res://assets/nlt/items/288 - Münzen (grün).tres" id="fo_item_288"]
+[ext_resource type="Resource" path="res://assets/nlt/items/311 - Lederhose.tres" id="fo_item_311"]
+[ext_resource type="Resource" path="res://assets/nlt/items/312 - Lederstiefel.tres" id="fo_item_312"]
+[ext_resource type="Resource" path="res://assets/nlt/items/313 - Lederwams.tres" id="fo_item_313"]
+[ext_resource type="Script" path="res://camp/camp_zone.gd" id="cz_script"]
+[ext_resource type="Script" path="res://camp/camp_battle.gd" id="cz_fight"]
+[ext_resource type="Script" path="res://camp/camp_enemy_group.gd" id="cz_group"]
+
+[sub_resource type="Resource" id="ItemStack_chest_43_0"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_1")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_chest_43_1"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_110")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_chest_43_2"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_2")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_chest_43_3"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_17")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_chest_43_4"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_183")
+count = 3
+
+[sub_resource type="Resource" id="ItemStack_chest_43_5"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_314")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_chest_44_0"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_49")
+count = 5
+
+[sub_resource type="Resource" id="ItemStack_chest_44_1"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_48")
+count = 5
+
+[sub_resource type="Resource" id="ItemStack_chest_44_2"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_75")
+count = 5
+
+[sub_resource type="Resource" id="ItemStack_chest_44_3"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_96")
+count = 5
+
+[sub_resource type="Resource" id="ItemStack_chest_44_4"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_79")
+count = 5
+
+[sub_resource type="Resource" id="ItemStack_chest_45_0"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_325")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_chest_45_1"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_257")
+count = 2
+
+[sub_resource type="Resource" id="ItemStack_chest_45_2"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_13")
+count = 40
+
+[sub_resource type="Resource" id="ItemStack_chest_45_3"]
+script = ExtResource("ch_stack")
+item = ExtResource("ch_item_11")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_spoil_56_0"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_179")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_spoil_56_1"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_192")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_spoil_57_0"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_311")
+count = 7
+
+[sub_resource type="Resource" id="ItemStack_spoil_57_1"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_312")
+count = 7
+
+[sub_resource type="Resource" id="ItemStack_spoil_57_2"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_313")
+count = 7
+
+[sub_resource type="Resource" id="ItemStack_spoil_58_0"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_288")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_spoil_58_1"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_287")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_spoil_58_2"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_247")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_spoil_58_3"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_250")
+count = 5
+
+[sub_resource type="Resource" id="ItemStack_spoil_58_4"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_74")
+count = 10
+
+[sub_resource type="Resource" id="ItemStack_spoil_59_0"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_279")
+count = 1
+
+[sub_resource type="Resource" id="ItemStack_spoil_62_0"]
+script = ExtResource("fo_stack")
+item = ExtResource("fo_item_235")
+count = 1
+
+[sub_resource type="Resource" id="cz_f_1"]
+script = ExtResource("cz_fight")
+
+[node name="BINGE7" type="Node2D"]
+script = ExtResource("1_layout")
+labels = Dictionary[Vector2i, String]({})
+sublocs = Dictionary[Vector2i, int]({})
+
+[node name="Grid" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAANAAAAAAAAAAEAAAANAAAAAAAAAAIAAAANAAAAAAAAAAMAAAAAAAMAAAAAAAQAAAANAAAAAAAAAAUAAAANAAAAAAAAAAYAAAANAAAAAAAAAAcAAAANAAAAAAAAAAgAAAAMAAAAAAAAAAkAAAALAAAAAAAAAAoAAAALAAAAAAAAAAsAAAALAAAAAAAAAAwAAAALAAAAAAAAAA0AAAALAAAAAAAAAA4AAAALAAAAAAAAAA8AAAALAAAAAAAAABAAAAALAAAAAAAAABEAAAALAAAAAAAAABIAAAALAAAAAAAAABMAAAALAAAAAAABAAAAAAANAAAAAAABAAEAAAAFAAEAAAABAAIAAAANAAAAAAABAAMAAAAIAAAAAAABAAQAAAANAAAAAAABAAUAAAAJAAAAAAABAAYAAAAHAAAAAAABAAcAAAAHAAAAAAABAAgAAAAMAAAAAAABAAkAAAALAAAAAAABAAoAAAAGAAIAAAABAAsAAAALAAAAAAABAAwAAAAGAAIAAAABAA0AAAALAAAAAAABAA4AAAALAAAAAAABAA8AAAAGAAIAAAABABAAAAALAAAAAAABABEAAAAGAAIAAAABABIAAAALAAAAAAABABMAAAALAAAAAAACAAAAAAANAAAAAAACAAEAAAAIAAAAAAACAAIAAAANAAAAAAACAAMAAAAIAAAAAAACAAQAAAAHAAAAAAACAAUAAAAKAAAAAAACAAYAAAANAAAAAAACAAcAAAAIAAAAAAACAAgAAAAMAAAAAAACAAkAAAAGAAIAAAACAAoAAAAFAAAAAAACAAsAAAACAAAAAAACAAwAAAAFAAAAAAACAA0AAAACAAAAAAACAA4AAAACAAAAAAACAA8AAAAFAAAAAAACABAAAAACAAAAAAACABEAAAAFAAAAAAACABIAAAAEAAIAAAACABMAAAALAAAAAAADAAAAAAANAAAAAAADAAEAAAAIAAAAAAADAAIAAAANAAAAAAADAAMAAAANAAAAAAADAAQAAAANAAAAAAADAAUAAAANAAAAAAADAAYAAAANAAAAAAADAAcAAAAIAAAAAAADAAgAAAAMAAAAAAADAAkAAAALAAAAAAADAAoAAAADAAAAAAADAAsAAAABAAAAAAADAAwAAAABAAAAAAADAA0AAAABAAAAAAADAA4AAAABAAAAAAADAA8AAAABAAAAAAADABAAAAABAAAAAAADABEAAAABAAAAAAADABIAAAALAAAAAAADABMAAAALAAAAAAAEAAAAAAANAAAAAAAEAAEAAAAIAAAAAAAEAAIAAAAHAAAAAAAEAAMAAAAHAAAAAAAEAAQAAAAHAAAAAAAEAAUAAAAHAAAAAAAEAAYAAAAHAAAAAAAEAAcAAAAKAAAAAAAEAAgAAAAMAAAAAAAEAAkAAAAGAAIAAAAEAAoAAAAFAAAAAAAEAAsAAAABAAAAAAAEAAwAAAALAAAAAAAEAA0AAAADAAAAAAAEAA4AAAABAAAAAAAEAA8AAAALAAAAAAAEABAAAAADAAAAAAAEABEAAAABAAAAAAAEABIAAAAEAAIAAAAEABMAAAALAAAAAAAFAAAAAAAMAAAAAAAFAAEAAAAGAAEAAAAFAAIAAAAMAAAAAAAFAAMAAAAMAAAAAAAFAAQAAAAMAAAAAAAFAAUAAAAMAAAAAAAFAAYAAAAMAAAAAAAFAAcAAAAMAAAAAAAFAAgAAAAMAAAAAAAFAAkAAAALAAAAAAAFAAoAAAADAAAAAAAFAAsAAAAIAAIAAAAFAAwAAAACAAAAAAAFAA0AAAAKAAIAAAAFAA4AAAAMAAIAAAAFAA8AAAACAAAAAAAFABAAAAAFAAAAAAAFABEAAAABAAAAAAAFABIAAAALAAAAAAAFABMAAAALAAAAAAAGAAAAAAALAAAAAAAGAAEAAAAEAAAAAAAGAAIAAAALAAAAAAAGAAMAAAAEAAAAAAAGAAQAAAACAAAAAAAGAAUAAAALAAAAAAAGAAYAAAALAAAAAAAGAAcAAAAPAAEAAAAGAAgAAAALAAAAAAAGAAkAAAALAAAAAAAGAAoAAAADAAAAAAAGAAsAAAAJAAIAAAAGAAwAAAABAAAAAAAGAA0AAAALAAIAAAAGAA4AAAANAAIAAAAGAA8AAAABAAAAAAAGABAAAAABAAAAAAAGABEAAAABAAAAAAAGABIAAAALAAAAAAAGABMAAAALAAAAAAAHAAAAAAALAAAAAAAHAAEAAAADAAAAAAAHAAIAAAALAAAAAAAHAAMAAAADAAAAAAAHAAQAAAABAAAAAAAHAAUAAAACAAAAAAAHAAYAAAALAAAAAAAHAAcAAAADAAAAAAAHAAgAAAALAAAAAAAHAAkAAAAGAAIAAAAHAAoAAAAFAAAAAAAHAAsAAAABAAAAAAAHAAwAAAALAAAAAAAHAA0AAAAOAAIAAAAHAA4AAAABAAAAAAAHAA8AAAALAAAAAAAHABAAAAADAAAAAAAHABEAAAABAAAAAAAHABIAAAAEAAIAAAAHABMAAAALAAAAAAAIAAAAAAALAAAAAAAIAAEAAAADAAAAAAAIAAIAAAALAAAAAAAIAAMAAAADAAAAAAAIAAQAAAABAAAAAAAIAAUAAAABAAAAAAAIAAYAAAALAAAAAAAIAAcAAAADAAAAAAAIAAgAAAALAAAAAAAIAAkAAAALAAAAAAAIAAoAAAADAAAAAAAIAAsAAAABAAAAAAAIAAwAAAACAAAAAAAIAA0AAAAFAAAAAAAIAA4AAAABAAAAAAAIAA8AAAACAAAAAAAIABAAAAAFAAAAAAAIABEAAAABAAAAAAAIABIAAAALAAAAAAAIABMAAAALAAAAAAAJAAAAAAALAAAAAAAJAAEAAAADAAAAAAAJAAIAAAAPAAAAAAAJAAMAAAAFAAAAAAAJAAQAAAABAAAAAAAJAAUAAAALAAAAAAAJAAYAAAALAAAAAAAJAAcAAAADAAAAAAAJAAgAAAALAAAAAAAJAAkAAAAGAAIAAAAJAAoAAAAFAAAAAAAJAAsAAAABAAAAAAAJAAwAAAABAAAAAAAJAA0AAAABAAAAAAAJAA4AAAABAAAAAAAJAA8AAAABAAAAAAAJABAAAAABAAAAAAAJABEAAAABAAAAAAAJABIAAAAEAAIAAAAJABMAAAALAAAAAAAKAAAAAAALAAAAAAAKAAEAAAADAAAAAAAKAAIAAAALAAAAAAAKAAMAAAADAAAAAAAKAAQAAAABAAAAAAAKAAUAAAAKAAEAAAAKAAYAAAALAAAAAAAKAAcAAAADAAAAAAAKAAgAAAALAAAAAAAKAAkAAAALAAAAAAAKAAoAAAADAAAAAAAKAAsAAAALAAAAAAAKAAwAAAAFAAIAAAAKAA0AAAALAAAAAAAKAA4AAAALAAAAAAAKAA8AAAAFAAIAAAAKABAAAAALAAAAAAAKABEAAAADAAAAAAAKABIAAAALAAAAAAAKABMAAAALAAAAAAALAAAAAAALAAAAAAALAAEAAAADAAAAAAALAAIAAAALAAAAAAALAAMAAAALAAAAAAALAAQAAAAJAAEAAAALAAUAAAALAAAAAAALAAYAAAALAAAAAAALAAcAAAADAAAAAAALAAgAAAALAAAAAAALAAkAAAALAAAAAAALAAoAAAADAAIAAAALAAsAAAALAAAAAAALAAwAAAALAAAAAAALAA0AAAALAAAAAAALAA4AAAALAAAAAAALAA8AAAALAAAAAAALABAAAAALAAAAAAALABEAAAADAAAAAAALABIAAAALAAAAAAALABMAAAALAAAAAAAMAAAAAAALAAAAAAAMAAEAAAADAAAAAAAMAAIAAAALAAAAAAAMAAMAAAALAAAAAAAMAAQAAAALAAAAAAAMAAUAAAALAAAAAAAMAAYAAAALAAAAAAAMAAcAAAABAAEAAAAMAAgAAAALAAAAAAAMAAkAAAACAAAAAAAMAAoAAAACAAAAAAAMAAsAAAACAAAAAAAMAAwAAAAAAAIAAAAMAA0AAAAAAAIAAAAMAA4AAAAAAAIAAAAMAA8AAAALAAAAAAAMABAAAAAGAAIAAAAMABEAAAAFAAAAAAAMABIAAAAEAAIAAAAMABMAAAALAAAAAAANAAAAAAALAAAAAAANAAEAAAADAAAAAAANAAIAAAAHAAEAAAANAAMAAAACAAMAAAANAAQAAAACAAAAAAANAAUAAAACAAAAAAANAAYAAAACAAAAAAANAAcAAAAFAAAAAAANAAgAAAALAAAAAAANAAkAAAALAAAAAAANAAoAAAALAAAAAAANAAsAAAALAAAAAAANAAwAAAALAAAAAAANAA0AAAALAAAAAAANAA4AAAACAAIAAAANAA8AAAALAAAAAAANABAAAAALAAAAAAANABEAAAADAAAAAAANABIAAAALAAAAAAANABMAAAALAAAAAAAOAAAAAAALAAAAAAAOAAEAAAADAAAAAAAOAAIAAAALAAAAAAAOAAMAAAALAAAAAAAOAAQAAAAAAAEAAAAOAAUAAAALAAAAAAAOAAYAAAALAAAAAAAOAAcAAAALAAAAAAAOAAgAAAALAAAAAAAOAAkAAAAEAAAAAAAOAAoAAAACAAAAAAAOAAsAAAACAAAAAAAOAAwAAAAAAAIAAAAOAA0AAAAAAAIAAAAOAA4AAAABAAIAAAAOAA8AAAALAAAAAAAOABAAAAAGAAIAAAAOABEAAAAFAAAAAAAOABIAAAAEAAIAAAAOABMAAAALAAAAAAAPAAAAAAALAAAAAAAPAAEAAAADAAAAAAAPAAIAAAAOAAAAAAAPAAMAAAALAAAAAAAPAAQAAAADAAAAAAAPAAUAAAACAAAAAAAPAAYAAAACAAAAAAAPAAcAAAACAAAAAAAPAAgAAAALAAAAAAAPAAkAAAADAAEAAAAPAAoAAAALAAAAAAAPAAsAAAALAAAAAAAPAAwAAAALAAAAAAAPAA0AAAALAAAAAAAPAA4AAAALAAAAAAAPAA8AAAALAAAAAAAPABAAAAALAAAAAAAPABEAAAADAAAAAAAPABIAAAALAAAAAAAPABMAAAALAAAAAAAQAAAAAAALAAAAAAAQAAEAAAADAAAAAAAQAAIAAAALAAAAAAAQAAMAAAALAAAAAAAQAAQAAAALAAAAAAAQAAUAAAABAAAAAAAQAAYAAAALAAAAAAAQAAcAAAADAAAAAAAQAAgAAAACAAEAAAAQAAkAAAAFAAAAAAAQAAoAAAALAAAAAAAQAAsAAAALAAAAAAAQAAwAAAAGAAIAAAAQAA0AAAALAAAAAAAQAA4AAAAGAAIAAAAQAA8AAAALAAAAAAAQABAAAAAGAAIAAAAQABEAAAAFAAAAAAAQABIAAAAEAAIAAAAQABMAAAALAAAAAAARAAAAAAALAAAAAAARAAEAAAADAAAAAAARAAIAAAALAAAAAAARAAMAAAAIAAEAAAARAAQAAAALAAAAAAARAAUAAAABAAAAAAARAAYAAAAOAAEAAAARAAcAAAADAAAAAAARAAgAAAALAAAAAAARAAkAAAADAAAAAAARAAoAAAALAAAAAAARAAsAAAAPAAIAAAARAAwAAAAFAAAAAAARAA0AAAACAAAAAAARAA4AAAAFAAAAAAARAA8AAAAEAAEAAAARABAAAAAFAAAAAAARABEAAAABAAAAAAARABIAAAABAAAAAAARABMAAAALAAAAAAASAAAAAAALAAAAAAASAAEAAAADAAAAAAASAAIAAAACAAAAAAASAAMAAAAFAAAAAAASAAQAAAALAAAAAAASAAUAAAABAAAAAAASAAYAAAACAAAAAAASAAcAAAAFAAAAAAASAAgAAAALAAAAAAASAAkAAAALAAEAAAASAAoAAAALAAAAAAASAAsAAAALAAAAAAASAAwAAAAFAAIAAAASAA0AAAALAAAAAAASAA4AAAAFAAIAAAASAA8AAAALAAAAAAASABAAAAAMAAEAAAASABEAAAALAAAAAAASABIAAAANAAEAAAASABMAAAALAAAAAAATAAAAAAALAAAAAAATAAEAAAALAAAAAAATAAIAAAALAAAAAAATAAMAAAALAAAAAAATAAQAAAALAAAAAAATAAUAAAALAAAAAAATAAYAAAALAAAAAAATAAcAAAALAAAAAAATAAgAAAALAAAAAAATAAkAAAALAAAAAAATAAoAAAALAAAAAAATAAsAAAALAAAAAAATAAwAAAALAAAAAAATAA0AAAALAAAAAAATAA4AAAALAAAAAAATAA8AAAALAAAAAAATABAAAAALAAAAAAATABEAAAALAAAAAAATABIAAAALAAAAAAATABMAAAALAAAAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Start" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_set = ExtResource("3_arrows")
+
+[node name="Fields" type="Node2D" parent="."]
+
+[node name="Door_159" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(9, 2)
+door_number = 159
+lock_type = 8
+open_tile = Vector2i(4, 3)
+
+[node name="Door_160" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(14, 4)
+door_number = 160
+lock_type = 4
+open_tile = Vector2i(3, 3)
+
+[node name="Door_161" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(12, 7)
+door_number = 161
+lock_type = 6
+open_tile = Vector2i(3, 3)
+
+[node name="Door_162" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(16, 8)
+door_number = 162
+lock_type = 5
+open_tile = Vector2i(4, 3)
+
+[node name="Door_163" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(15, 9)
+door_number = 163
+lock_type = 7
+open_tile = Vector2i(3, 3)
+
+[node name="Door_164" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(17, 15)
+door_number = 164
+lock_type = 4
+open_tile = Vector2i(4, 3)
+
+[node name="Door_165" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(13, 2)
+door_number = 165
+lock_type = 10
+open_tile = Vector2i(5, 3)
+
+[node name="Door_166" type="Node2D" parent="Fields"]
+script = ExtResource("4_door")
+cell = Vector2i(13, 3)
+door_number = 166
+lock_type = 10
+open_tile = Vector2i(2, 0)
+
+[node name="Events" type="Node2D" parent="."]
+
+[node name="binge7_B7-1" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAPAAIAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-1"
+kinds = 2
+color_index = 0
+
+[node name="binge7_B7-1-Kamin" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAABAAEAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-1-Kamin"
+kinds = 2
+color_index = 1
+
+[node name="binge7_B7-1-17-6" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAARAAYAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-1-17-6"
+kinds = 2
+color_index = 2
+
+[node name="binge7_B7-2-Ankunft" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-2-Ankunft"
+kinds = 8
+color_index = 3
+whole_map = true
+
+[node name="binge7_B7-2-Schutt" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAAAAMAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-2-Schutt"
+kinds = 2
+color_index = 5
+
+[node name="binge7_B7-3" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAGAAMAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-3"
+kinds = 1
+color_index = 6
+
+[node name="binge7_B7-4" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAANAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAAMAA4AAAAAAAAAAAANAA4AAAAAAAAAAAAOAA4AAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-4"
+kinds = 1
+color_index = 7
+
+[node name="binge7_B7-5" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAFAAEAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-5"
+kinds = 2
+color_index = 8
+
+[node name="binge7_B7-6-Tür" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAANAAIAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-6-Tür"
+kinds = 2
+color_index = 9
+
+[node name="binge7_B7-6-Block" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAANAAMAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-6-Block"
+kinds = 2
+color_index = 10
+
+[node name="binge7_B7-7" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAASAAkAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-7"
+kinds = 2
+color_index = 11
+
+[node name="binge7_B7-8" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAASABAAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-8"
+kinds = 2
+color_index = 12
+
+[node name="binge7_B7-9" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAASABIAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-9"
+kinds = 2
+color_index = 13
+
+[node name="binge7_B7-10" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAGAAcAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-10"
+kinds = 2
+color_index = 14
+
+[node name="binge7_B7-12_1" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAIABAAAAAAAAAAAAAJABAAAAAAAAAAAAAIABEAAAAAAAAAAAAJABEAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-12"
+kinds = 1
+color_index = 17
+
+[node name="binge7_B7-12_2" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAHAA0AAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-12"
+kinds = 2
+color_index = 18
+
+[node name="binge7_B7-13" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAAHAA0AAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-13"
+kinds = 2
+color_index = 19
+
+[node name="Chest_17_3" type="Node2D" parent="Fields"]
+position = Vector2(272, 48)
+script = ExtResource("ch_script")
+cell = Vector2i(17, 3)
+chest_number = 43
+contents = Array[ExtResource("ch_stack")]([SubResource("ItemStack_chest_43_0"), SubResource("ItemStack_chest_43_1"), SubResource("ItemStack_chest_43_2"), SubResource("ItemStack_chest_43_3"), SubResource("ItemStack_chest_43_4"), SubResource("ItemStack_chest_43_5")])
+lock_type = 4
+
+[node name="Chest_11_4" type="Node2D" parent="Fields"]
+position = Vector2(176, 64)
+script = ExtResource("ch_script")
+cell = Vector2i(11, 4)
+chest_number = 44
+contents = Array[ExtResource("ch_stack")]([SubResource("ItemStack_chest_44_0"), SubResource("ItemStack_chest_44_1"), SubResource("ItemStack_chest_44_2"), SubResource("ItemStack_chest_44_3"), SubResource("ItemStack_chest_44_4")])
+lock_type = 4
+
+[node name="Chest_10_5" type="Node2D" parent="Fields"]
+position = Vector2(160, 80)
+script = ExtResource("ch_script")
+cell = Vector2i(10, 5)
+chest_number = 45
+contents = Array[ExtResource("ch_stack")]([SubResource("ItemStack_chest_45_0"), SubResource("ItemStack_chest_45_1"), SubResource("ItemStack_chest_45_2"), SubResource("ItemStack_chest_45_3")])
+lock_type = 4
+
+[node name="Stairs_0_3" type="Node2D" parent="Fields"]
+position = Vector2(0, 48)
+script = ExtResource("fo_stairs")
+cell = Vector2i(0, 3)
+exit_name = "binge7"
+
+[node name="Stash_spoil_56" type="Node2D" parent="Fields"]
+position = Vector2(96, 48)
+script = ExtResource("fo_stash")
+cell = Vector2i(6, 3)
+stock = "spoil_56"
+contents = Array[ExtResource("fo_stack")]([SubResource("ItemStack_spoil_56_0"), SubResource("ItemStack_spoil_56_1")])
+
+[node name="Stash_spoil_57" type="Node2D" parent="Fields"]
+position = Vector2(288, 144)
+script = ExtResource("fo_stash")
+cell = Vector2i(18, 9)
+stock = "spoil_57"
+contents = Array[ExtResource("fo_stack")]([SubResource("ItemStack_spoil_57_0"), SubResource("ItemStack_spoil_57_1"), SubResource("ItemStack_spoil_57_2")])
+
+[node name="Stash_spoil_58" type="Node2D" parent="Fields"]
+position = Vector2(288, 256)
+script = ExtResource("fo_stash")
+cell = Vector2i(18, 16)
+stock = "spoil_58"
+contents = Array[ExtResource("fo_stack")]([SubResource("ItemStack_spoil_58_0"), SubResource("ItemStack_spoil_58_1"), SubResource("ItemStack_spoil_58_2"), SubResource("ItemStack_spoil_58_3"), SubResource("ItemStack_spoil_58_4")])
+
+[node name="Stash_spoil_59" type="Node2D" parent="Fields"]
+position = Vector2(288, 288)
+script = ExtResource("fo_stash")
+cell = Vector2i(18, 18)
+stock = "spoil_59"
+contents = Array[ExtResource("fo_stack")]([SubResource("ItemStack_spoil_59_0")])
+
+[node name="Stash_spoil_62" type="Node2D" parent="Fields"]
+position = Vector2(288, 288)
+script = ExtResource("fo_stash")
+cell = Vector2i(18, 18)
+stock = "spoil_62"
+contents = Array[ExtResource("fo_stack")]([SubResource("ItemStack_spoil_62_0")])
+
+[node name="Camp" type="Node2D" parent="."]
+
+[node name="CampZone" type="TileMapLayer" parent="Camp"]
+tile_set = ExtResource("et_tiles")
+script = ExtResource("cz_script")
+incident = 2
+fights = Array[ExtResource("cz_fight")]([SubResource("cz_f_1")])
+color_index = 6
+
+[node name="binge7_B7-11" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAALAAoAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-11"
+kinds = 2
+color_index = 17
+facings = 8
+only_models = PackedStringArray("K7DOOR3.3D")
+
+[node name="binge7_B7-11-Rückseite" type="TileMapLayer" parent="Events"]
+tile_map_data = PackedByteArray("AAALAAoAAAAAAAAAAAA=")
+tile_set = ExtResource("et_tiles")
+script = ExtResource("et_script")
+event_id = "binge7.B7-11-Rückseite"
+kinds = 2
+color_index = 18
+facings = 2
+only_models = PackedStringArray("K7DOOR3.3D")

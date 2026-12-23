@@ -1,0 +1,305 @@
+{
+ "_source": "Erzeugt von build_vocab_mireth.py aus docs/mireth/charaktere; danach frei anpassbar.",
+ "values": [
+  {
+   "id": "life",
+   "name": "Lebensenergie (LE)"
+  },
+  {
+   "id": "life_max",
+   "name": "Lebensenergie, Höchstwert"
+  },
+  {
+   "id": "stamina",
+   "name": "Ausdauer (AD)"
+  },
+  {
+   "id": "carry",
+   "name": "Traglast (Stein)"
+  },
+  {
+   "id": "resolve",
+   "name": "Seelenkraft"
+  },
+  {
+   "id": "initiative",
+   "name": "Initiative"
+  },
+  {
+   "id": "wound_threshold",
+   "name": "Wundschwelle"
+  },
+  {
+   "id": "level",
+   "name": "Stufe"
+  },
+  {
+   "id": "ap",
+   "name": "Abenteuerpunkte"
+  },
+  {
+   "id": "astral",
+   "name": "Astralpunkte"
+  }
+ ],
+ "survival": [
+  {
+   "id": "hunger",
+   "name": "Hunger"
+  },
+  {
+   "id": "thirst",
+   "name": "Durst"
+  },
+  {
+   "id": "fatigue",
+   "name": "Müdigkeit"
+  },
+  {
+   "id": "grooming",
+   "name": "Verwahrlosung"
+  },
+  {
+   "id": "cold",
+   "name": "Kälte/Hitze"
+  }
+ ],
+ "wetness": [
+  {
+   "id": "dry",
+   "name": "trocken"
+  },
+  {
+   "id": "damp",
+   "name": "feucht"
+  },
+  {
+   "id": "wet",
+   "name": "nass"
+  }
+ ],
+ "nutrition": [
+  {
+   "id": 1,
+   "name": "Wohlgenährt"
+  },
+  {
+   "id": 2,
+   "name": "Genährt"
+  },
+  {
+   "id": 3,
+   "name": "Mager"
+  },
+  {
+   "id": 4,
+   "name": "Ausgezehrt"
+  },
+  {
+   "id": 5,
+   "name": "Verhungernd"
+  }
+ ],
+ "measure": [
+  {
+   "id": "in_harmony",
+   "name": "Im Einklang",
+   "min": 81,
+   "max": 100
+  },
+  {
+   "id": "in_measure",
+   "name": "Im Maß",
+   "min": 61,
+   "max": 80
+  },
+  {
+   "id": "on_edge",
+   "name": "Auf der Kippe",
+   "min": 41,
+   "max": 60
+  },
+  {
+   "id": "out_of_measure",
+   "name": "Aus dem Maß",
+   "min": 21,
+   "max": 40
+  },
+  {
+   "id": "in_wrath",
+   "name": "Im Zorn",
+   "min": 0,
+   "max": 20
+  }
+ ],
+ "traits": [
+  {
+   "id": "light_sleeper",
+   "name": "Leichter Schlaf",
+   "effect": "wacht bei nächtlichen Überfällen immer auf; erholt sich etwas schlechter",
+   "requires": "–"
+  },
+  {
+   "id": "iron_stomach",
+   "name": "Eiserner Magen",
+   "effect": "verdorbenes Essen und Aas ohne Krankheitswurf",
+   "requires": "ZÄH 55"
+  },
+  {
+   "id": "pack_mule",
+   "name": "Packesel",
+   "effect": "eine Reihe mehr im eigenen Rucksack",
+   "requires": "KK 55"
+  },
+  {
+   "id": "weather_eye",
+   "name": "Wetterfühlig",
+   "effect": "sieht das Wetter des nächsten Tages voraus",
+   "requires": "Wildnisleben 20"
+  },
+  {
+   "id": "fire_in_rain",
+   "name": "Feuer im Regen",
+   "effect": "macht Feuer auch bei Nässe ohne Probe",
+   "requires": "Wildnisleben 20"
+  },
+  {
+   "id": "second_wind",
+   "name": "Zweiter Atem",
+   "effect": "einmal am Tag halbiert sich die Müdigkeit",
+   "requires": "ZÄH 55"
+  },
+  {
+   "id": "pathkeeper",
+   "name": "Pfadtreu",
+   "effect": "eine Zugabe kostet nur die Hälfte der Vorräte",
+   "requires": "Pfadkunde 25"
+  },
+  {
+   "id": "quick_reload",
+   "name": "Schneller Lader",
+   "effect": "Feuerwaffen laden eine Runde schneller",
+   "requires": "Feuerwaffen 25"
+  },
+  {
+   "id": "bargain_nose",
+   "name": "Nase für Preise",
+   "effect": "sieht beim Händler den wahren Wert eines Gegenstands",
+   "requires": "Schätzen 20"
+  },
+  {
+   "id": "dead_calm",
+   "name": "Kaltblütig",
+   "effect": "keine Panik durch Schrecken",
+   "requires": "Empfindsamkeit unter 50"
+  },
+  {
+   "id": "forager",
+   "name": "Findig",
+   "effect": "beim Sammeln auch in kargen Gegenden (Wüste, Eis) etwas finden",
+   "requires": "Wildnisleben 30"
+  },
+  {
+   "id": "beast_friend",
+   "name": "Tierfreund",
+   "effect": "Lasttiere scheuen nicht und tragen ein Fünftel mehr",
+   "requires": "Tierkunde 25"
+  },
+  {
+   "id": "mountain_goat",
+   "name": "Trittsicher",
+   "effect": "kein Absturz bei misslungenem Klettern, nur bei Patzer",
+   "requires": "GE 55"
+  },
+  {
+   "id": "field_surgeon",
+   "name": "Feldscher",
+   "effect": "Wunden heilen ist auch im Kampf möglich (eine Aktion)",
+   "requires": "Wunden heilen 30"
+  },
+  {
+   "id": "silent_step",
+   "name": "Leiser Schritt",
+   "effect": "die Gruppe wird durch diese Figur beim Schleichen nicht schlechter",
+   "requires": "Schleichen 25"
+  },
+  {
+   "id": "distraction",
+   "name": "Ablenkung",
+   "effect": "im Kampf verliert ein Gegner seine nächste Reaktion (einmal je Kampf)",
+   "requires": "AUF 55"
+  },
+  {
+   "id": "well_read",
+   "name": "Belesen",
+   "effect": "einmal am Tag eine Wissensprobe wiederholen",
+   "requires": "VER 60"
+  },
+  {
+   "id": "thrifty_hand",
+   "name": "Sparsame Hand",
+   "effect": "Alchemie verbraucht eine Zutat weniger (mindestens eine)",
+   "requires": "Alchemie 30"
+  },
+  {
+   "id": "shield_bearer",
+   "name": "Beschützer",
+   "effect": "übernimmt einen Treffer, der eine benachbarte Figur träfe (Reaktion)",
+   "requires": "KK 55"
+  },
+  {
+   "id": "night_eyes",
+   "name": "Nachtauge",
+   "effect": "halber Abzug bei Dunkelheit",
+   "requires": "IN 60 oder Albin"
+  }
+ ],
+ "classes": [
+  {
+   "id": "warrior",
+   "name": "Krieger"
+  },
+  {
+   "id": "ranger",
+   "name": "Waldläufer"
+  },
+  {
+   "id": "rogue",
+   "name": "Streuner"
+  },
+  {
+   "id": "juggler",
+   "name": "Gaukler"
+  },
+  {
+   "id": "healer",
+   "name": "Heiler"
+  },
+  {
+   "id": "scholar",
+   "name": "Gelehrter"
+  },
+  {
+   "id": "mage",
+   "name": "Magier"
+  },
+  {
+   "id": "spirit_dancer",
+   "name": "Geistertänzer"
+  }
+ ],
+ "peoples": [
+  {
+   "id": "human",
+   "name": "Mensch"
+  },
+  {
+   "id": "albin",
+   "name": "Albin"
+  },
+  {
+   "id": "dwarf",
+   "name": "Zwerg"
+  }
+ ]
+}

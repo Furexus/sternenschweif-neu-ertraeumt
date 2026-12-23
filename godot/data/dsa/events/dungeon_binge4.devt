@@ -1,0 +1,5635 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "binge4",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §7 Ebene 4); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "binge4.B4-2",
+   "title": "B4-2 · Die Latrine",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "select_hero": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Feldwechsel auf (11,7)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "class",
+       "values": [
+        6
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      6
+     ],
+     "ref": null,
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 4
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_2:er}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-3",
+   "title": "B4-3 · Das Skelett mit dem Beutel",
+   "notes": "Tagebuch BD38 mit BD36 als eingesetztem Text.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "select_hero": 1,
+    "text": 1,
+    "diary": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf das Skelett (17,5) (Objektcode 0x69, K4SKELET), bis zum Sieg (`binge4_skeleton_defeated`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_skeleton_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "select_hero_1"
+     },
+     "groups": [
+      {
+       "monster": 116,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 35
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 36
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 37
+      }
+     ],
+     "next": {
+      "out": "diary_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 38
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{text:BINGE4.LTX#36}"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge4_skeleton_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-4",
+   "title": "B4-4 · Die Lore",
+   "notes": "Fahrer = Träger der Wagenschmiere (Item 342), sonst erster marschfähiger Held. Bei mehreren Helden fährt er als eigene Gruppe; die Lore verschwindet (Kachel (2,10) := 0x2c). Fahrt nach Osten (`binge4_lorry_position` = x-Position, 0xff = vorbei): bei x = 6, 9, 13 Absprung möglich, GE mit Zuschlag x/3, misslungen x/3 LE, in jedem Fall +x AP, der Fahrer landet auf (x,9). Bis zum Ende (x = 16): der Fahrer fällt auf 4 LE (nur wenn er mehr hat), +30 AP, landet auf (16,9); der Prellbock (16,10) ist danach zerstört.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "select_hero": 1,
+    "if": 5,
+    "text": 25,
+    "set_flag": 1,
+    "mc": 8,
+    "remove_item": 1,
+    "split_group": 1,
+    "map_change": 1,
+    "counter": 9,
+    "hidden_check": 6,
+    "effect": 11,
+    "travel_to": 7,
+    "comment": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Blick auf die Lore (2,10) (Objektcode 0x6b, K4LORRY)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_1"
+     },
+     "carrying": {
+      "items": [
+       342
+      ],
+      "slot": null
+     },
+     "or_first": true
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge4_lorry_seen",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 342,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge4_lorry_seen",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "remove_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 342,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "text_3"
+     },
+     "hero_ref": "select_hero_1"
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "split_group_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "split_group_1": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "with_guest": false,
+     "keep_able": false,
+     "move": false,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 2,
+     "y": 10,
+     "change": "tile",
+     "value": "0x2c",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge4_lorry_position",
+     "op": "set",
+     "value": 255,
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "binge4_lorry_position",
+     "op": "set",
+     "value": 6,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "hidden_check_2",
+      "o2": "comment_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_lorry_brake_broken",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "text_7",
+      "true": "text_8"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein, an der Bremse ziehen!",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Nein, weiterfahren!",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "hidden_check_1",
+      "o1": "hidden_check_2",
+      "o3": "comment_1"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 42,
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_9",
+      "fail": "text_10"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:select_hero_1} packt den rostigen Hebel mit beiden Händen, stemmt die Füße gegen die Wand und zieht. Funken sprühen, die Räder schreien auf, und ein Geruch nach verbranntem Fett zieht durch den Stollen. Die Lore wird langsamer, noch langsamer und bleibt schließlich stehen, als hätte sie nie etwas anderes vorgehabt.\n{hero:select_hero_1} steigt aus, klopft sich den Staub von den Ärmeln und will gerade etwas sagen, da knackt der Hebel. Führerlos setzt die Lore ihre Reise fort.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 6,
+     "y": 9,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "{hero:select_hero_1} packt den rostigen Hebel und zieht mit aller Kraft. Es gibt einen Ruck, und der Hebel ist da, wo {hero:select_hero_1:er} ihn haben wollte: in der Hand. Der Rest der Bremse ist noch in der Lore. Beide sind jetzt schneller als vorher.",
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "tmp_lorry_brake_broken",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "auto": "effect_2",
+      "success": "text_11",
+      "fail": "text_12"
+     },
+     "ref": "select_hero_1",
+     "auto_success": {
+      "classes": [
+       7
+      ],
+      "items": [
+       140
+      ],
+      "rule": "no_broom_flight"
+     },
+     "auto_success_text": "{hero:hidden_check_2} schwingt sich auf {hero:hidden_check_2:seinen} Hexenbesen und fliegt von der Lore."
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+6",
+     "next": {
+      "out": "travel_to_2"
+     }
+    },
+    "travel_to_2": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 6,
+     "y": 9,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-2",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter rollt die Lore",
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "binge4_lorry_position",
+     "op": "set",
+     "value": 9,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_5"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_5": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "hidden_check_4",
+      "o2": "comment_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_lorry_brake_broken",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "text_13",
+      "true": "text_14"
+     }
+    },
+    "mc_6": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein, an der Bremse ziehen!",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Nein, weiterfahren!",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "hidden_check_3",
+      "o1": "hidden_check_4",
+      "o3": "comment_2"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_6"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 42,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_15",
+      "fail": "text_16"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_15": {
+     "type": "text",
+     "text": "{hero:select_hero_1} packt den rostigen Hebel mit beiden Händen, stemmt die Füße gegen die Wand und zieht. Funken sprühen, die Räder schreien auf, und ein Geruch nach verbranntem Fett zieht durch den Stollen. Die Lore wird langsamer, noch langsamer und bleibt schließlich stehen, als hätte sie nie etwas anderes vorgehabt.\n{hero:select_hero_1} steigt aus, klopft sich den Staub von den Ärmeln und will gerade etwas sagen, da knackt der Hebel. Führerlos setzt die Lore ihre Reise fort.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "travel_to_3"
+     }
+    },
+    "travel_to_3": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 9,
+     "y": 9,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text": "{hero:select_hero_1} packt den rostigen Hebel und zieht mit aller Kraft. Es gibt einen Ruck, und der Hebel ist da, wo {hero:select_hero_1:er} ihn haben wollte: in der Hand. Der Rest der Bremse ist noch in der Lore. Beide sind jetzt schneller als vorher.",
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "tmp_lorry_brake_broken",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_13"
+     }
+    },
+    "hidden_check_4": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "auto": "effect_5",
+      "success": "text_17",
+      "fail": "text_18"
+     },
+     "ref": "select_hero_1",
+     "auto_success": {
+      "classes": [
+       7
+      ],
+      "items": [
+       140
+      ],
+      "rule": "no_broom_flight"
+     },
+     "auto_success_text": "{hero:hidden_check_4} schwingt sich auf {hero:hidden_check_4:seinen} Hexenbesen und fliegt von der Lore."
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+9",
+     "next": {
+      "out": "travel_to_4"
+     }
+    },
+    "travel_to_4": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 9,
+     "y": 9,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-3",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter rollt die Lore",
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "binge4_lorry_position",
+     "op": "set",
+     "value": 13,
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_7"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_7": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "hidden_check_6",
+      "o2": "comment_3"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_lorry_brake_broken",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "text_19",
+      "true": "text_20"
+     }
+    },
+    "mc_8": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein, an der Bremse ziehen!",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Nein, weiterfahren!",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "hidden_check_5",
+      "o1": "hidden_check_6",
+      "o3": "comment_3"
+     }
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_8"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "hidden_check_5": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 42,
+      "modifier": 4
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_21",
+      "fail": "text_22"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_21": {
+     "type": "text",
+     "text": "{hero:select_hero_1} packt den rostigen Hebel mit beiden Händen, stemmt die Füße gegen die Wand und zieht. Funken sprühen, die Räder schreien auf, und ein Geruch nach verbranntem Fett zieht durch den Stollen. Die Lore wird langsamer, noch langsamer und bleibt schließlich stehen, als hätte sie nie etwas anderes vorgehabt.\n{hero:select_hero_1} steigt aus, klopft sich den Staub von den Ärmeln und will gerade etwas sagen, da knackt der Hebel. Führerlos setzt die Lore ihre Reise fort.",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "travel_to_5"
+     }
+    },
+    "travel_to_5": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 13,
+     "y": 9,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_22": {
+     "type": "text",
+     "text": "{hero:select_hero_1} packt den rostigen Hebel und zieht mit aller Kraft. Es gibt einen Ruck, und der Hebel ist da, wo {hero:select_hero_1:er} ihn haben wollte: in der Hand. Der Rest der Bremse ist noch in der Lore. Beide sind jetzt schneller als vorher.",
+     "next": {
+      "out": "counter_7"
+     }
+    },
+    "counter_7": {
+     "type": "counter",
+     "counter": "tmp_lorry_brake_broken",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_19"
+     }
+    },
+    "hidden_check_6": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 4
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "auto": "effect_8",
+      "success": "text_23",
+      "fail": "text_24"
+     },
+     "ref": "select_hero_1",
+     "auto_success": {
+      "classes": [
+       7
+      ],
+      "items": [
+       140
+      ],
+      "rule": "no_broom_flight"
+     },
+     "auto_success_text": "{hero:hidden_check_6} schwingt sich auf {hero:hidden_check_6:seinen} Hexenbesen und fliegt von der Lore."
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+13",
+     "next": {
+      "out": "travel_to_6"
+     }
+    },
+    "travel_to_6": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 13,
+     "y": 9,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_23": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "text_24": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-4",
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "comment_3": {
+     "type": "comment",
+     "text": "weiter rollt die Lore",
+     "next": {
+      "out": "counter_8"
+     }
+    },
+    "counter_8": {
+     "type": "counter",
+     "counter": "binge4_lorry_position",
+     "op": "set",
+     "value": 16,
+     "next": {
+      "out": "text_25"
+     }
+    },
+    "text_25": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 16
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "effect_10"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-max(0, le-4)",
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "travel_to_7"
+     }
+    },
+    "travel_to_7": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 16,
+     "y": 9,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "counter_9"
+     }
+    },
+    "counter_9": {
+     "type": "counter",
+     "counter": "binge4_lorry_position",
+     "op": "set",
+     "value": 255,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-5-1-10",
+   "title": "B4-5-1-10 · Der Prellbock (1,10)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (1,10) (Objektcode 0x6a, K4BUFFER)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 5
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-5-16-10",
+   "title": "B4-5-16-10 · Der Prellbock (16,10)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 1,
+    "text": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (16,10) (Objektcode 0x6a, K4BUFFER)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge4_lorry_position",
+       "op": "!=",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 7
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-6",
+   "title": "B4-6 · Die Erzrutsche",
+   "notes": "Nur mit mindestens zwei verfügbaren Helden (ein NPC zählt nicht mit). Der Held mit der höchsten Neugier landet als eigene Gruppe auf (14,13).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "mc": 1,
+    "select_hero": 1,
+    "split_group": 1,
+    "travel_to": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Rutsche (14,11) (Objektcode 0x72, K4SLIDE)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "available_heroes_without_npc_at_least",
+       "args": [
+        "2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "curiosity"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "split_group_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:gen}"
+     ]
+    },
+    "split_group_1": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "with_guest": false,
+     "keep_able": false,
+     "move": false,
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "BINGE4",
+     "x": 14,
+     "y": 13,
+     "dir": null,
+     "special": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-7",
+   "title": "B4-7 · Der Erzhaufen",
+   "notes": "Erzklumpen beliebig oft.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 3,
+    "mc": 1,
+    "receive_item": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (14,12) (Objektcode 0x71, K4ORE)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE4.LTX",
+         "index": 20
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE4.LTX",
+         "index": 21
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "effect_1"
+     },
+     "cancelable": true
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 181,
+     "count": 1,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "text_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-8",
+   "title": "B4-8 · Die Werkzeugwand",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 3,
+    "mc": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Feldwechsel auf (18,17)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE4.LTX",
+         "index": 25
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE4.LTX",
+         "index": 26
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_3"
+     },
+     "cancelable": true
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 27
+      }
+     ],
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 28
+      }
+     ],
+     "next": {
+      "out": "text_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-9",
+   "title": "B4-9 · Die Schmiede",
+   "notes": "W2: 1 = der beste Musikant hämmert, bis ihm der erste (ist das der Musikant: der zweite) marschfähige Held die Zange entreißt; 2 = der Neugierigste steckt im Abzug fest.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "counter": 1,
+    "if": 3,
+    "select_hero": 3,
+    "text": 5,
+    "effect": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf die Esse (16,18) (Objektcode 0x6c, K4FORGE)"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_roll_d2",
+     "op": "set",
+     "value": "1W2",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d2",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "select_hero_3"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 47
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "select_hero_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 29
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "nth",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     },
+     "index": 2
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 30
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "curiosity"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "effect_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 31
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 32
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+30",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 33
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-10-Hebel",
+   "title": "B4-10-Hebel · Der Hebel der Grube",
+   "notes": "Abdecken geht nur, wenn niemand in der Grube (11,14) steht.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 10,
+    "map_change": 2,
+    "text": 7,
+    "mc": 2,
+    "effect": 4,
+    "comment": 2,
+    "set_flag": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf den Hebel (10,13) (Objektcode 0x6e, K4LEVER)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_pit_covered",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "if_6"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 11,
+     "y": 14,
+     "change": "tile",
+     "value": "0x34",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "29"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "map_change_1",
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Wie wollt Ihr den Hebel umlegen?",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Den Hebel von Hand umlegen",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Mit Motoricus aus der Entfernung umlegen",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "map_change_1",
+      "o2": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "29",
+        "4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "effect_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Für Motoricus braucht es hier 4 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "29",
+      "4",
+      "0"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:effect_1} streckt die Hand nach dem Hebel aus, ohne ihn zu berühren. Wie von unsichtbarer Hand gepackt, ruckt er herum und rastet mit einem dumpfen Klacken ein.",
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_pit_lever_motoricus_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge4_pit_lever_motoricus_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge4_pit_covered",
+     "value": false,
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "group_on_field",
+       "args": [
+        "11",
+        "14"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "if_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 34
+      }
+     ],
+     "next": {}
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 11,
+     "y": 14,
+     "change": "tile",
+     "value": "0x3",
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "29"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "map_change_2",
+      "true": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Wie wollt Ihr den Hebel umlegen?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Den Hebel von Hand umlegen",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Mit Motoricus aus der Entfernung umlegen",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "map_change_2",
+      "o2": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "29",
+        "4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "effect_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Für Motoricus braucht es hier 4 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "29",
+      "4",
+      "0"
+     ],
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:effect_3} streckt die Hand nach dem Hebel aus, ohne ihn zu berühren. Wie von unsichtbarer Hand gepackt, ruckt er herum und rastet mit einem dumpfen Klacken ein.",
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_pit_lever_motoricus_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "comment_2"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_3",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge4_pit_lever_motoricus_ap",
+     "value": true,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "binge4_pit_covered",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-10-Grube",
+   "title": "B4-10-Grube · Die Grube",
+   "notes": "Liegt eine Gruppe in der Grube und ist ein Seil da, zuerst die Bergung ({pit_hero} = Held in der Grube, Genitiv im Text). Sprung gelungen: der Springer (angeseilt die ganze Gruppe) landet auf der anderen Seite (x = 12 bzw. 10, Engine pit_cross). Ohne Seil misslungen: der Held stirbt (Schaden = LE) und liegt als eigene Gruppe in der Grube (Engine pit_fall). Seil auch durch einen Magier mit Stabzauber-Stufe ≥ 3.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 10,
+    "text": 16,
+    "mc": 3,
+    "effect": 10,
+    "comment": 1,
+    "set_flag": 1,
+    "select_hero": 2,
+    "join_groups": 1,
+    "hidden_check": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Grube (11,14) (Objektcode 0x6f, K4PIT); (9,14)/(10,14) bzw. (12,14)/(13,14) merken die Anlaufseite (10 bzw. 12)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 121,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "staff_level"
+       },
+       "who": "best",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "text_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "group_on_field",
+       "args": [
+        "11",
+        "14"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 39
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Mit Nihilatio über die Grube schweben",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "25"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o3": "if_3",
+      "o1": "if_6"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "25",
+        "15"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "effect_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Für Nihilatio braucht es hier 15 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "25",
+      "15",
+      "0"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_3"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_pit_nihilatio_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge4_pit_nihilatio_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel, und die Schwere fällt von Euch ab wie ein nasser Mantel. Steuern lässt sich ein solches Schweben nicht, denn es gibt keine Luft, gegen die man sich stemmen könnte: Wer schwebt, treibt nur dorthin, wohin er sich abgestoßen hat, und ohne Halt hängt er hilflos auf der Stelle. Also stoßt Ihr Euch einer nach dem anderen kräftig von der Kante ab und treibt langsam über die Grube hinweg, bis die Hände die andere Seite zu fassen bekommen.",
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "pit_cross",
+     "args": [
+      "party"
+     ],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 48
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "text_args": [
+      "{pit_hero:gen}"
+     ]
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1",
+      "o2": "text_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 49
+      }
+     ],
+     "next": {
+      "out": "join_groups_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{pit_hero:gen}"
+     ]
+    },
+    "join_groups_1": {
+     "type": "join_groups",
+     "field": true,
+     "x": 11,
+     "y": 14,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 40
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 121,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "staff_level"
+       },
+       "who": "best",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "hidden_check_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 41
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_8",
+      "o2": "text_12"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_9",
+      "auto": "text_10",
+      "fail": "text_11"
+     },
+     "ref": "select_hero_2",
+     "auto_success": {
+      "classes": [
+       7
+      ],
+      "items": [
+       140
+      ],
+      "rule": "no_broom_flight"
+     },
+     "auto_success_text": "{hero:hidden_check_1} schwingt sich auf {hero:hidden_check_1:seinen} Hexenbesen und fliegt über die Grube."
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 42
+      }
+     ],
+     "next": {
+      "out": "hidden_check_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}"
+     ]
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "pit_cross",
+     "args": [
+      "party"
+     ],
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 44
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 45
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:ihm}"
+     ]
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 45
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:ihm}"
+     ]
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 46
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}",
+      "{hero:select_hero_2:ihn}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-1W2",
+     "next": {}
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_13",
+      "auto": "effect_6",
+      "fail": "if_9"
+     },
+     "ref": "select_hero_2",
+     "auto_success": {
+      "classes": [
+       7
+      ],
+      "items": [
+       140
+      ],
+      "rule": "no_broom_flight"
+     },
+     "auto_success_text": "{hero:hidden_check_2} schwingt sich auf {hero:hidden_check_2:seinen} Hexenbesen und fliegt über die Grube."
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "hidden_check_2"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "engine",
+     "name": "pit_cross",
+     "args": [
+      "hero"
+     ],
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "effect_6"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "effect_8",
+      "false": "text_16"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 24,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_10",
+      "false": "text_15"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 121,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "staff_level"
+       },
+       "who": "best",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "text_14",
+      "false": "text_15"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text": "Kurz vor dem Grubenrand strauchelt {hero:select_hero_2}. Doch der Wurfhaken greift am Rand, und das Seil strafft sich: Statt in die Tiefe zu stürzen, prallt {hero:select_hero_2:er} nur gegen die Grubenwand und kommt am Seil wieder herauf.",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {},
+     "limit": 1
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 47
+      }
+     ],
+     "next": {
+      "out": "if_8"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-le",
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "engine",
+     "name": "pit_fall",
+     "args": [],
+     "next": {}
+    },
+    "text_16": {
+     "type": "text",
+     "text": "Mit zerschundenen Gliedern klettert {hero:select_hero_2} mühsam wieder aus der Grube.",
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-3W6",
+     "next": {},
+     "limit": 1
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-11",
+   "title": "B4-11 · Ein Zwergengrab mit Axt",
+   "notes": "Jedes der sieben Gräber hat eine Axt. Ingerimm −100 und Hausverbot gelten im Original auch ohne Platz für die Axt; A108 modern erst, wenn die Axt genommen ist (ohne Platz bleibt sie liegen, ohne Folgen). Danach wird das Grab umgebaut (Kachel 0x3c–0x3f, Objektcode 0x73 – „Karte ändern“ auf dem auslösenden Feld, gleiche Drehung).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 11,
+    "mc": 1,
+    "if": 6,
+    "hidden_check": 2,
+    "set_flag": 8,
+    "effect": 7,
+    "receive_item": 3,
+    "map_change": 1,
+    "each_hero": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf ein Grab mit Objektcode 0x70 (K4GRAVE): (1,13), (4,12), (5,12), (6,12), (4,14), (5,14), (6,14)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 50
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Mit Nekropathia den Toten befragen",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "59"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "binge4_dwarf_ghost_called",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "Ein Gebet für die Toten sprechen",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "flag",
+          "flag": "binge4_dwarf_graves_recognised",
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "binge4_dwarf_graves_prayed",
+          "value": false
+         },
+         {
+          "kind": "flag",
+          "flag": "finster_banned_dwarves_angry",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o4": "text_3",
+      "o1": "if_2",
+      "o3": "if_4"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge4_dwarf_graves_examined",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "set_flag_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 35,
+      "modifier": 0,
+      "modifier_expr": "-min(3*count_class(6),3)"
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_1",
+      "success": "text_2"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge4_dwarf_graves_examined",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} kniet vor dem Steinhaufen nieder und wischt den Staub von einer der Platten. Hammer und Amboss sind darauf eingemeißelt. „Das waren keine einfachen Krieger“, sagt {hero:hidden_check_1:er} leise. „Hier liegen Geweihte des Ingerimm. Wer ihre Ruhe stört, bekommt es mit dem Gott selbst zu tun.“",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge4_dwarf_graves_recognised",
+     "value": true,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Ihr legt die Waffen ab, kniet vor den Gräbern nieder und sprecht ein Gebet für die Toten. Eine Weile ist es still. Dann spürt Ihr Wärme wie von einer fernen Esse, und als Ihr aufblickt, liegt auf den Steinen vor Euch eine schwere Kette. An ihr hängt ein kleiner eiserner Hammer, in dessen Kopf ein roter Stein glimmt.",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge4_dwarf_graves_prayed",
+     "value": true,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+50",
+     "god": 11,
+     "next": {}
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 409,
+     "count": 1,
+     "next": {
+      "partial": "text_4",
+      "out": "set_flag_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Doch Euer Gepäck ist so voll, dass dafür kein Platz mehr bleibt. Schweren Herzens lasst Ihr das Stück zurück.",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_dwarf_ghost_blessing",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_5",
+      "false": "if_3"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 135,
+     "count": 1,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Ihr nehmt die Axt mit Bedacht vom Steinhaufen. Diesmal bleibt die Erde still – der Geweihte hat sie Euch gegeben.",
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "at": "trigger",
+     "change": "tile",
+     "value": "0x3c",
+     "next": {},
+     "from": "0x36"
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "dwarf_grave_sacrilege_without_axe",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "receive_item_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-100",
+     "god": 11,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "finster_banned_dwarves_angry",
+     "value": true,
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "receive_item_3": {
+     "type": "receive_item",
+     "item": 135,
+     "count": 1,
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-100",
+     "god": 11,
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "finster_banned_dwarves_angry",
+     "value": true,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "59",
+        "11"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_8",
+      "true": "effect_5"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Für Nekropathia braucht es hier 11 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "59",
+      "11",
+      "0"
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_9",
+      "false": "if_6"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:effect_5} spricht die Formel über dem Steinhaufen. Ein fahles Licht sammelt sich über den Steinen und wird zur Gestalt eines alten Zwerges im Gewand eines Ingerimm-Geweihten, den Bart zu Zöpfen geflochten, die Augen hell wie Glut.",
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "<Lange hat keiner mehr nach uns gefragt>, grollt der Geist. <Wir hielten die Binge, bis der Berg uns nahm. Tief unten, wo der Boden glüht, liegt der Hort unseres Volkes. Hört gut zu: Er gehört Ingerimm. Wer ihn anrührt, den richtet der Gott selbst, und die Glut kennt keine Gnade für Diebe. Doch unsere Äxte nehmt, wenn Ihr sie gegen Orks und Finsternis führt – sie sollen nicht im Grab verrosten.> Dann verblasst das Licht, und die Steine sind wieder nur Steine.",
+     "next": {
+      "out": "set_flag_6"
+     }
+    },
+    "set_flag_6": {
+     "type": "set_flag",
+     "flag": "binge4_dwarf_ghost_called",
+     "value": true,
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_5",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_8"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_11"
+     }
+    },
+    "each_hero_1": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "hidden_check_2",
+      "after": "text_1"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Ein eisiger Wind fährt auf, die Fackeln flackern, und aus dem Nichts gellt ein Schrei, der Euch das Blut in den Adern gefrieren lässt. Was {hero:effect_5} gerufen hat, ist gekommen – doch es ist nicht gewillt zu reden. Zornig fährt der Geist durch Euch hindurch und ist verschwunden.",
+     "next": {
+      "out": "set_flag_7"
+     }
+    },
+    "set_flag_7": {
+     "type": "set_flag",
+     "flag": "binge4_dwarf_ghost_called",
+     "value": true,
+     "next": {
+      "out": "each_hero_1"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "negative",
+      "id": "necrophobia",
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "succumb": "effect_7"
+     },
+     "ref": "each_hero_1"
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "value",
+     "amount": "-2",
+     "value": {
+      "kind": "attribute",
+      "id": "courage"
+     },
+     "next": {},
+     "duration_hours": 1
+    },
+    "set_flag_8": {
+     "type": "set_flag",
+     "flag": "binge4_dwarf_ghost_blessing",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-11-leer",
+   "title": "B4-11-leer · Ein Zwergengrab ohne Axt",
+   "notes": "Das Grab verschwindet (Kachel 1–4 – „Karte ändern“ auf dem auslösenden Feld, gleiche Drehung).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 2,
+    "mc": 1,
+    "effect": 1,
+    "set_flag": 1,
+    "map_change": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf ein Grab mit Objektcode 0x73"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-300",
+     "god": 11,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "finster_banned_dwarves_angry",
+     "value": true,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "at": "trigger",
+     "change": "tile",
+     "value": "0x1",
+     "next": {},
+     "from": "0x3c"
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-12",
+   "title": "B4-12 · Der Altar Tordols",
+   "notes": "Leser = bester Held in Alte Sprachen; jeder verfügbare Zwerg in der Gruppe erleichtert die Probe um 1 (Formel count_class(6)).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 3,
+    "mc": 1,
+    "select_hero": 1,
+    "hidden_check": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (1,16) (Objektcode 0x74, K4ALTAR)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 33
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 33,
+      "modifier": 0,
+      "modifier_expr": "4-count_class(6)"
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "text_3"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 57
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 56
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-13-Geröll",
+   "title": "B4-13-Geröll · Geröll",
+   "notes": "Danach ist das Feld frei (Kachel und Objekt auf Boden – Engine clear_rubble für das Feld des Blicks). Eine Schaufel (Item 73): +90 Min., +3 AP; zwei oder mehr: +45 Min., beide +2 AP.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 4,
+    "mc": 1,
+    "if": 2,
+    "select_hero": 3,
+    "effect": 8
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf Geröll (Objektcode 0x64, K4RUBBLE; 10 Felder)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 58
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 73,
+          "count": 2
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "if_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 61
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 62
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_2}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+45",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+2",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+2",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "clear_rubble",
+     "args": [],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 73,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_3",
+      "false": "text_4"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 60
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 62
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+90",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "ap",
+     "amount": "+3",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "clear_rubble",
+     "args": [],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 59
+      }
+     ],
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-13-Gang",
+   "title": "B4-13-Gang · Ein verschütteter Gang",
+   "notes": "Danach ist das Feld frei (Kachel und Objekt auf Boden – Engine clear_rubble für das Feld des Blicks). Eine Schaufel (Item 73): +180 Min., +3 AP; zwei oder mehr: +90 Min., beide +2 AP.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 4,
+    "mc": 1,
+    "if": 2,
+    "select_hero": 3,
+    "effect": 8
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf einen verschütteten Gang (Objektcode 0x65, K4WALL2), außer (3,4) und (3,6)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 63
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 73,
+          "count": 2
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "if_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 61
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 62
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_2}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+90",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+2",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+2",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "clear_rubble",
+     "args": [],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 73,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_3",
+      "false": "text_4"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 60
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 62
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+180",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "ap",
+     "amount": "+3",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "clear_rubble",
+     "args": [],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 59
+      }
+     ],
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-14",
+   "title": "B4-14 · Der völlig eingestürzte Stollen",
+   "notes": "Die ersten drei Versuche (`binge4_collapsed_tunnel_attempts`) bringen AP: gelungen +5, misslungen +10. Der Stollen bleibt unpassierbar.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "text": 3,
+    "mc": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "effect": 4,
+    "if": 2,
+    "counter": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (3,4) oder (3,6) (Objektcode 0x65)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 64
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "text_3"
+     },
+     "ref": "select_hero_1"
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+20",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 65
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 66
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge4_collapsed_tunnel_attempts",
+       "op": "<",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge4_collapsed_tunnel_attempts",
+     "op": "add",
+     "value": 1,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 65
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 67
+      }
+     ],
+     "next": {
+      "out": "effect_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1W3",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge4_collapsed_tunnel_attempts",
+       "op": "<",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "binge4_collapsed_tunnel_attempts",
+     "op": "add",
+     "value": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-15",
+   "title": "B4-15 · Der morsche Deckenbalken",
+   "notes": "Solange niemand gewarnt hat (`binge4_party_warned_of_beam`), legen die Helden der Reihe nach Sinnesschärfe +6 ab; der erste Erfolg warnt (+10 AP). Dann je Held W100 ≤ 10 (gewarnt: ≤ 5): der Balken fällt (einmalig), GE −2: misslungen W5 LE; in jedem Fall +10 AP.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 4,
+    "hidden_check": 3,
+    "random": 2,
+    "text": 5,
+    "effect": 7,
+    "set_flag": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (7,7), bis der Balken gefallen ist (`binge4_beam_fallen`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_beam_fallen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_party_warned_of_beam",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "hidden_check_1",
+      "true": "random_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 6
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1",
+      "fail": "random_2"
+     },
+     "display": "failed_notice"
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "each_hero",
+     "branches": [],
+     "percent": 5,
+     "next": {
+      "hit": "if_3"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "each_hero",
+     "branches": [],
+     "percent": 10,
+     "next": {
+      "hit": "if_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 68
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:hidden_check_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge4_party_warned_of_beam",
+     "value": true,
+     "next": {
+      "out": "random_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_beam_fallen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": -2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_2",
+      "success": "text_3"
+     },
+     "ref": "random_1"
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge4_beam_fallen",
+     "value": true,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 69
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 70
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:random_1}",
+      "{hero:random_1}",
+      "{hero:random_1:er}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_1",
+     "stat": "le",
+     "amount": "-1W5",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 71
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     },
+     "text_args": [
+      "{hero:random_1}"
+     ]
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_beam_fallen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_3"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": -2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_4",
+      "success": "text_5"
+     },
+     "ref": "random_2"
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge4_beam_fallen",
+     "value": true,
+     "next": {
+      "out": "hidden_check_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 69
+      },
+      {
+       "file": "BINGE4.LTX",
+       "index": 70
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:random_2}",
+      "{hero:random_2}",
+      "{hero:random_2:er}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_2",
+     "stat": "le",
+     "amount": "-1W5",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_2",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE4.LTX",
+       "index": 71
+      }
+     ],
+     "next": {
+      "out": "effect_7"
+     },
+     "text_args": [
+      "{hero:random_2}"
+     ]
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_2",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-16",
+   "title": "B4-16 · Beute (1,7)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 2,
+    "loot": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (1,7), bis der Beutesatz leer ist (`binge4_loot_1_7_empty`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge4_loot_1_7_empty",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "loot_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_empty",
+       "args": [
+        "spoil_40"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_40",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge4_loot_1_7_empty",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-17",
+   "title": "B4-17 · Der Kamin",
+   "notes": "Gemeinsames Ereignis BA-1 (dungeon_binge_gemein).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "counter": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf den Kamin (1,1)"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_mine_level",
+     "op": "set",
+     "value": 12,
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "binge.BA-1",
+     "file": "dungeon_binge_gemein.devt",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge4.B4-18",
+   "title": "B4-18 · Türen",
+   "notes": "Türsystem (DUNGEONS.md §3). (18,10): Tür 144, Schlosstyp 10, offen 0x3b; (16,15): Tür 145, Schlosstyp 3, offen 0x3b; (14,15): Tür 146, Schlosstyp 3, offen 0x3b; (13,14): Tür 147, Schlosstyp 5, offen 0x3a; (9,14): Tür 148, Schlosstyp 5, offen 0x3a; (9,17): Tür 149, Schlosstyp 3, offen 0x3a; (8,13): Tür 150, Schlosstyp 4, offen 0x3b; (7,16): Tür 151, Schlosstyp 7, offen 0x3a; (7,18): Tür 152, Schlosstyp 6, offen 0x3a; (3,13): Tür 153, Schlosstyp 8, offen 0x3a; (2,15): Tür 154, Schlosstyp 9, offen 0x3b.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "next_ids": {
+    "if": 22,
+    "effect": 11,
+    "map_change": 11
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf eine Tür (Objektcode 1) – Godot übergibt die Türnummer (tmp_door_number)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 144
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "if_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "144"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "144"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 18,
+     "y": 10,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 145
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "if_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "145"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "145"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 16,
+     "y": 15,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 146
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "if_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "146"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "146"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 14,
+     "y": 15,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 147
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "if_9"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "147"
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "147"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 14,
+     "change": "tile",
+     "value": "0x3a",
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 148
+      }
+     ],
+     "next": {
+      "true": "effect_5",
+      "false": "if_11"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "148"
+     ],
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "148"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_5"
+     }
+    },
+    "map_change_5": {
+     "type": "map_change",
+     "location": "",
+     "x": 9,
+     "y": 14,
+     "change": "tile",
+     "value": "0x3a",
+     "next": {}
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 149
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "if_13"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "149"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "149"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_6"
+     }
+    },
+    "map_change_6": {
+     "type": "map_change",
+     "location": "",
+     "x": 9,
+     "y": 17,
+     "change": "tile",
+     "value": "0x3a",
+     "next": {}
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 150
+      }
+     ],
+     "next": {
+      "true": "effect_7",
+      "false": "if_15"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "150"
+     ],
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "150"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_7"
+     }
+    },
+    "map_change_7": {
+     "type": "map_change",
+     "location": "",
+     "x": 8,
+     "y": 13,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {}
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 151
+      }
+     ],
+     "next": {
+      "true": "effect_8",
+      "false": "if_17"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "151"
+     ],
+     "next": {
+      "out": "if_16"
+     }
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "151"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_8"
+     }
+    },
+    "map_change_8": {
+     "type": "map_change",
+     "location": "",
+     "x": 7,
+     "y": 16,
+     "change": "tile",
+     "value": "0x3a",
+     "next": {}
+    },
+    "if_17": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 152
+      }
+     ],
+     "next": {
+      "true": "effect_9",
+      "false": "if_19"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "152"
+     ],
+     "next": {
+      "out": "if_18"
+     }
+    },
+    "if_18": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "152"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_9"
+     }
+    },
+    "map_change_9": {
+     "type": "map_change",
+     "location": "",
+     "x": 7,
+     "y": 18,
+     "change": "tile",
+     "value": "0x3a",
+     "next": {}
+    },
+    "if_19": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 153
+      }
+     ],
+     "next": {
+      "true": "effect_10",
+      "false": "if_21"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "153"
+     ],
+     "next": {
+      "out": "if_20"
+     }
+    },
+    "if_20": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "153"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_10"
+     }
+    },
+    "map_change_10": {
+     "type": "map_change",
+     "location": "",
+     "x": 3,
+     "y": 13,
+     "change": "tile",
+     "value": "0x3a",
+     "next": {}
+    },
+    "if_21": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 154
+      }
+     ],
+     "next": {
+      "true": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "154"
+     ],
+     "next": {
+      "out": "if_22"
+     }
+    },
+    "if_22": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "154"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_11"
+     }
+    },
+    "map_change_11": {
+     "type": "map_change",
+     "location": "",
+     "x": 2,
+     "y": 15,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "thema": "T1 Wuerfel & Proben",
+    "doku": "docs/charaktere/WUERFELMECHANIK.md"
+  },
+  "zufallszahl": {
+    "beschreibung": "Zufallszahl in [1..val]. Zwei Startwerte, XOR/ROL-Mischung.",
+    "algorithmus": "a = (seed ^ seed2) rol 2; a = (a + seed2) ^ seed; a = a rol 3; r = abs(a); seed = r + 1; ergebnis = r % val + 1",
+    "bereich": "[1 .. val]",
+    "w20": "Zufallszahl mit val = 20"
+  },
+  "probe_3w20": {
+    "beschreibung": "Talent- und Zauberprobe. Drei W20 gegen ein Eigenschafts-Trio, Summenvariante.",
+    "formel_erfolg": "Eig(a1) + Eig(a2) + Eig(a3) + TaW - (w1 + w2 + w3) - Erschwernis >= 0",
+    "rueckgabe": "Eig-Summe - (Wuerfelsumme + handicap) + 1; > 0 = bestanden, Betrag = verbleibender Ueberschuss + 1",
+    "handicap_uebergabe": "Die Talentprobe uebergibt handicap = Erschwernis - TaW; deshalb erleichtert hoeherer TaW die Probe",
+    "eigenschaftswert": "Eig(i) = Grundwert + Modifikator",
+    "kritisch": {
+      "zwei_20": "automatischer Fehlschlag (Rueckgabe -99), sobald der zweite 20er faellt - auch schon nach zwei Wuerfen",
+      "zwei_1": "KEIN Sonderfall im 3W20-Pooltest (anders als im Pen-&-Paper-DSA3 und in fruehen Doku-Fassungen); ein einzelner 20er macht die Probe nur sehr schwer, nicht automatisch aus"
+    }
+  },
+  "probe_einzel_w20": {
+    "beschreibung": "Talente 7 und 8 (Engine-Reihenfolge) nutzen eine Einzelwurf-Variante statt 3W20.",
+    "zielwert": "(Summe aus KL, GE, KK und zweimal KK) / 4 + TaW - Erschwernis",
+    "wurf": "ein W20: 20 = Fehlschlag (-1), 1 = kritischer Erfolg (99), sonst bestanden wenn Wurf <= Zielwert (Rueckgabe Zielwert - Wurf + 1)",
+    "hinweis": "Eigenschaften der Summe: KL, GE, KK (je Grundwert + Modifikator)"
+  },
+  "geltungsbereich": {
+    "talente_0_bis_6": "Nahkampf-Waffentalente - NICHT ueber die Talentprobe geprueft (Attacke/Parade im Kampf, T6)",
+    "talente_7_8": "Einzelwurf-Variante (siehe probe_einzel_w20)",
+    "talente_9_bis_51": "3W20-Summenprobe (siehe probe_3w20)"
+  }
+}

@@ -1,0 +1,3909 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "tiefhusen",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "tiefhusen.TIEF01",
+   "title": "TIEF01 · Hesindian",
+   "notes": "Gesprächsskript TIEF01.TLK, Gesprächsnummer 0x4b, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 6,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Hesindian",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 109
+     },
+     "tolerance": 5,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF01.TLK",
+      "number": 75,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF01.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF01.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "hesinde",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "sequence_4"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF01.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF01.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF01.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF01.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF02",
+   "title": "TIEF02 · Jarada Enderfels",
+   "notes": "Gesprächsskript TIEF02.TLK, Gesprächsnummer 0x4c, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Jarada Enderfels",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 110
+     },
+     "tolerance": 2,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF02.TLK",
+      "number": 76,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF02.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF02.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "firun",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "hunt",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "sequence_2",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "sequence_3"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF02.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF02.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF02.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF03",
+   "title": "TIEF03 · Boronar",
+   "notes": "Gesprächsskript TIEF03.TLK, Gesprächsnummer 0x4d, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Boronar",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 111
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_2",
+      "farewell": "text_3",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF03.TLK",
+      "number": 77,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF03.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF03.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF03.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "boron",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "sequence_1",
+      "k4": "sequence_2",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "unknown": "text_1"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF03.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF03.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF04",
+   "title": "TIEF04 · Iridion Donnerhall",
+   "notes": "Gesprächsskript TIEF04.TLK, Gesprächsnummer 0x4e, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 8,
+    "topics": 1,
+    "sequence": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Iridion Donnerhall",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 112
+     },
+     "tolerance": 3,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF04.TLK",
+      "number": 78,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF04.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "rondra",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "sequence_2",
+      "k4": "sequence_3",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "sequence_4"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF04.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF04.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF04.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF04.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF05",
+   "title": "TIEF05 · Schwester Druffin",
+   "notes": "Gesprächsskript TIEF05.TLK, Gesprächsnummer 0x4f, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 2,
+    "common_answer": 6,
+    "topics": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Schwester Druffin",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 143
+     },
+     "tolerance": 5,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF05.TLK",
+      "number": 79,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF05.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF05.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "travia",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "peraine",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF06",
+   "title": "TIEF06 · Ein wahnsinnig knackiger Priester",
+   "notes": "Gesprächsskript TIEF06.TLK, Gesprächsnummer 0x50, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 2,
+    "text": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ein wahnsinnig knackiger Priester",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 113
+     },
+     "tolerance": 4,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF06.TLK",
+      "number": 80,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "rahja",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF06.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF06.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF08",
+   "title": "TIEF08 · Gerbald Nordern",
+   "notes": "Gesprächsskript TIEF08.TLK, Gesprächsnummer 0x52, Rückruf 24. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 3,
+    "topics": 1,
+    "effect": 4,
+    "end": 2,
+    "sequence": 1,
+    "if": 1,
+    "comment": 1,
+    "mc": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Gerbald Nordern",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 142
+     },
+     "tolerance": 1,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF08.TLK",
+      "number": 82,
+      "callback": 24
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF08.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "effect_1",
+      "k2": "effect_2",
+      "k3": "common_answer_2",
+      "k4": "sequence_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_lodging",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_meal",
+     "args": [],
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "„Ein Zwerg dieses Namens hat einmal eine Nacht bei mir verbracht und im Voraus bezahlt – so etwas vergisst ein Wirt nicht. Er wollte nach Tjolmar, ein gutes Stück nördlich von hier, flussaufwärts am Svellt. Seit man den Tjolmarern Verrat nachsagt, zieht kaum noch jemand dorthin.“",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_route_to_tjolmar_asked",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "comment_1",
+      "true": "mc_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "„Könnt Ihr uns den Weg nach Tjolmar genauer beschreiben?“",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "„Danke, das genügt.“",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "comment_1",
+      "o1": "set_flag_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 34
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 34,
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     },
+     "ref": "select_hero_1"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_route_to_tjolmar_asked",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:select_hero_1} lässt sich den Weg Schritt für Schritt beschreiben, fragt nach Furten, Abzweigungen und Landmarken und zeichnet ihn mit einem Stück Kohle sorgfältig in Eure Karte ein.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [
+      "22",
+      "23",
+      "24"
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:select_hero_1} hört aufmerksam zu und nickt immer wieder, doch am Ende schwirren {hero:select_hero_1:ihm} die Namen von Furten, Hügeln und Weilern nur so durch den Kopf. Auf der Karte bleibt der Weg weiß.",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF09",
+   "title": "TIEF09 · Esgerode Weinstein",
+   "notes": "Gesprächsskript TIEF09.TLK, Gesprächsnummer 0x53, Rückruf 24. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Esgerode Weinstein",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 114
+     },
+     "tolerance": 0,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "text_1"
+     },
+     "dsa": {
+      "tlk": "TIEF09.TLK",
+      "number": 83,
+      "callback": 24
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF09.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF10",
+   "title": "TIEF10 · Rondrian Eisenfaust",
+   "notes": "Gesprächsskript TIEF10.TLK, Gesprächsnummer 0x54, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 5,
+    "text": 5,
+    "effect": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Rondrian Eisenfaust",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 115
+     },
+     "tolerance": 4,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF10.TLK",
+      "number": 84,
+      "callback": 25
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "effect_1",
+      "k5": "common_answer_5",
+      "k6": "sequence_4",
+      "k7": "sequence_5"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF10.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF10.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF10.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF10.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "„Ingramosch? Der ist vor einigen Wochen hier durchgekommen, mit dem Staub der Blutzinnen an den Stiefeln. Hat ein Bier getrunken, kaum ein Wort gesagt und ist dann weiter nach Norden, heim nach Tjolmar. Wer ihn so erlebt hat wie ich, glaubt nicht an das Gerede vom Verrat.“",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF11",
+   "title": "TIEF11 · Hensger der Ältere",
+   "notes": "Gesprächsskript TIEF11.TLK, Gesprächsnummer 0x55, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 6,
+    "topics": 1,
+    "effect": 1,
+    "end": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Hensger der Ältere",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 116
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF11.TLK",
+      "number": 85,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF11.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF11.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "hensger",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "effect_1",
+      "k4": "common_answer_4",
+      "k5": "sequence_1",
+      "k6": "sequence_2"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF11.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF11.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF12",
+   "title": "TIEF12 · Lippens die Ente",
+   "notes": "Gesprächsskript TIEF12.TLK, Gesprächsnummer 0x56, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 14,
+    "common_answer": 1,
+    "topics": 1,
+    "sequence": 4,
+    "effect": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Lippens die Ente",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 117
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_2",
+      "farewell": "text_3",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF12.TLK",
+      "number": 86,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 14
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "effect_1",
+      "k5": "sequence_4",
+      "unknown": "text_1"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      },
+      {
+       "id": "s4"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "text_5",
+      "s3": "text_6",
+      "s4": "text_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_8",
+      "s2": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_10",
+      "s2": "text_11"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 8
+      }
+     ],
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 9
+      }
+     ],
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_12",
+      "s2": "text_13",
+      "s3": "text_14"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 11
+      }
+     ],
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 12
+      }
+     ],
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12.TLK",
+       "index": 13
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF13",
+   "title": "TIEF13 · Ingolf Mengardson",
+   "notes": "Gesprächsskript TIEF13.TLK, Gesprächsnummer 0x57, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 3,
+    "effect": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ingolf Mengardson",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 118
+     },
+     "tolerance": 5,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF13.TLK",
+      "number": 87,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF13.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "hensger",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "sequence_1",
+      "k4": "effect_1",
+      "k5": "common_answer_5",
+      "k6": "sequence_2",
+      "k7": "sequence_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF13.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF13.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "„Der Tjolmarer Zwergenprinz? Man munkelt, er sei wieder daheim in Tjolmar, oben im Norden, wo der Svellt aus den Bergen kommt. Bei allem, was man über die Tjolmarer erzählt, würde ich da nicht ohne Not hingehen.“",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF14",
+   "title": "TIEF14 · Tjall Hövensson",
+   "notes": "Gesprächsskript TIEF14.TLK, Gesprächsnummer 0x58, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Tjall Hövensson",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 119
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF14.TLK",
+      "number": 88,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF14.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF14.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "ingerimm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "sequence_1",
+      "k6": "sequence_2"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF14.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF14.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF15",
+   "title": "TIEF15 · Jasper Elkensiepen",
+   "notes": "Gesprächsskript TIEF15.TLK, Gesprächsnummer 0x59, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Jasper Elkensiepen",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 120
+     },
+     "tolerance": 0,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "text_1"
+     },
+     "dsa": {
+      "tlk": "TIEF15.TLK",
+      "number": 89,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF15.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF16",
+   "title": "TIEF16 · Meldavia Gosht",
+   "notes": "Gesprächsskript TIEF16.TLK, Gesprächsnummer 0x5a, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Meldavia Gosht",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 121
+     },
+     "tolerance": 3,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF16.TLK",
+      "number": 90,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF16.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF17",
+   "title": "TIEF17 · Rogard Gernebsen",
+   "notes": "Gesprächsskript TIEF17.TLK, Gesprächsnummer 0x5b, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 8,
+    "topics": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Rogard Gernebsen",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 122
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF17.TLK",
+      "number": 91,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF17.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "sequence_2"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF17.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "text_4",
+      "s3": "common_answer_8"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF17.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF17.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF18",
+   "title": "TIEF18 · Runhild Hermertal",
+   "notes": "Gesprächsskript TIEF18.TLK, Gesprächsnummer 0x5c, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Runhild Hermertal",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 123
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF18.TLK",
+      "number": 92,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF18.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF18.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "sequence_2"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF18.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF18.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF19",
+   "title": "TIEF19 · Ariona Silbertau",
+   "notes": "Gesprächsskript TIEF19.TLK, Gesprächsnummer 0x5d, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1,
+    "common_answer": 6,
+    "topics": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ariona Silbertau",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 124
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF19.TLK",
+      "number": 93,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF19.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF12B",
+   "title": "TIEF12B · Jandor",
+   "notes": "Gesprächsskript TIEF12B.TLK, Gesprächsnummer 0x94, Rückruf 45. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 2,
+    "text": 1,
+    "counter": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Jandor",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 197
+     },
+     "tolerance": 4,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF12B.TLK",
+      "number": 148,
+      "callback": 45
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "sequence_1",
+      "k6": "sequence_2"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF12B.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "counter_1",
+      "s2": "common_answer_7"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "tiefhusen.TH8",
+     "file": "stadt_tiefhusen.devt",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TIEF27",
+   "title": "TIEF27 · Pietham-Jorgen Aahlenhorst",
+   "notes": "Gesprächsskript TIEF27.TLK, Gesprächsnummer 0x9f, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 11,
+    "topics": 1,
+    "sequence": 5,
+    "text": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Pietham-Jorgen Aahlenhorst",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 16
+     },
+     "tolerance": 6,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TIEF27.TLK",
+      "number": 159,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "hensger",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "common_answer_7",
+      "k5": "common_answer_8",
+      "k6": "common_answer_9",
+      "k7": "sequence_4",
+      "k8": "sequence_5"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF27.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_10"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF27.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "text_4",
+      "s3": "common_answer_11"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF27.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEF27.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

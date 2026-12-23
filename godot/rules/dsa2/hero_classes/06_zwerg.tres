@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="HeroClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/hero_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_class = 6
+male_name = "Zwerg"
+female_name = "Zwergin"
+spellcaster = false
+min_attributes = {"FF": 12, "KK": 12}
+max_negative_attributes = {"GG": 7}
+skill_increases = 20
+spell_increases = 0
+forbidden_items = PackedInt32Array(111, 119, 18, 114, 44, 103, 106, 104, 257, 11, 317, 113, 178, 158, 133, 140, 105, 348, 283, 285)
+start_skills = Dictionary[String, int]({"Waffenlos": 3, "Hiebwaffen": 3, "Stichwaffen": 0, "Schwerter": 2, "Aexte": 4, "Speere": 3, "Zweihaender": 1, "Schusswaffen": 2, "Wurfwaffen": 2, "Akrobatik": -2, "Klettern": 4, "Koerperbeherrschung": 1, "Reiten": -5, "Schleichen": 0, "Schwimmen": -5, "Selbstbeherrschung": 5, "Tanzen": -4, "Verstecken": 3, "Zechen": 5, "Alchimie": 2, "Alte Sprachen": 2, "Geographie": -2, "Geschichte": 3, "Goetter/Kulte": 0, "Kriegskunst": 1, "Lesen": 1, "Magiekunde": 0, "Sprachen": -2, "Bekehren": -5, "Betoeren": -2, "Feilschen": 0, "Gassenwissen": -4, "Luegen": -2, "Menschenkenntnis": -3, "Schaetzen": 5, "Abrichten": -3, "Fahrzeuge": 0, "Falschspielen": 0, "Gift heilen": 2, "Krankheit heilen": 3, "Wunden heilen": 3, "Musizieren": -1, "Schloesser knacken": 3, "Taschendieb": 0, "Faehrtensuchen": 0, "Fesseln": 2, "Orientierung": 1, "Pflanzenkunde": 0, "Tierkunde": -3, "Wildnisleben": 0, "Gefahrensinn": 2, "Sinnesschaerfe": 4})
+start_spells = Dictionary[String, int]({})
+start_life = 40
+start_astral = 0
+height_range = Vector2i(130, 140)
+weight_offset = 90
+start_money = Array[Vector3i]([Vector3i(7, 100, 100), Vector3i(16, 200, 200), Vector3i(19, 300, 300), Vector3i(20, 1200, 1200)])
+creation_spells = PackedInt32Array()
+attribute_preference = PackedStringArray("KK", "FF", "MU", "KL", "IN", "GE", "CH")
+negative_preference = PackedStringArray("RA", "AG", "NG", "HA", "TA", "JZ", "GG")
+mr_bonus = 2
+transferable_increases = 0
+auto_skills = PackedStringArray("Hiebwaffen", "Zechen", "Waffenlos", "Klettern", "Schaetzen", "Selbstbeherrschung", "Schusswaffen", "Klettern", "Schaetzen", "Feilschen", "Sinnesschaerfe", "Lesen", "Wurfwaffen", "Feilschen", "Alchimie", "Geschichte", "Alte Sprachen", "Falschspielen", "Wunden heilen", "Schleichen", "Gift heilen", "Gefahrensinn", "Zechen", "Verstecken", "Fahrzeuge")
+auto_skill_targets = PackedInt32Array(99, 11, 99, 11, 11, 11, 99, 99, 99, 99, 99, 5, 99, 99, 11, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99)
+auto_spells = PackedInt32Array()

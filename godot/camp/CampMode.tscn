@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://camp/camp_mode.gd" id="1_camp"]
+[ext_resource type="Script" path="res://locations/buildings/bob_player.gd" id="2_bob"]
+[ext_resource type="PackedScene" path="res://ui/hud/Hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://ui/screens/CharacterScreen.tscn" id="4_char"]
+
+[node name="CampMode" type="Node"]
+script = ExtResource("1_camp")
+
+[node name="View" type="Control" parent="."]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 460.0
+offset_bottom = 258.0
+
+[node name="Background" type="ColorRect" parent="View"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bob" type="Control" parent="View"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_bob")
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+character_screen_path = NodePath("../CharacterScreen")
+
+[node name="CharacterScreen" parent="." instance=ExtResource("4_char")]
+visible = false

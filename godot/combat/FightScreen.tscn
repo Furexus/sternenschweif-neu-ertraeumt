@@ -1,0 +1,538 @@
+[gd_scene load_steps=22 format=3 uid="uid://nn4qa5dqy1pq"]
+
+[ext_resource type="Script" uid="uid://bfglsvbo3wj1b" path="res://combat/fight_screen.gd" id="1_screen"]
+[ext_resource type="Theme" uid="uid://xjtdhrpabfh1" path="res://ui/themes/popup_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://drk3cxqmenqms" path="res://ui/common/life_bar.gd" id="3_bar"]
+[ext_resource type="Gradient" path="res://ui/common/life_colors.tres" id="3_lifecolors"]
+[ext_resource type="Texture2D" uid="uid://dldctuogm0hcl" path="res://assets/nlt/ui/popup/popup_frame.png" id="4_frame"]
+[ext_resource type="Script" uid="uid://cpsi4qtvje62y" path="res://ui/common/nlt_label.gd" id="5_label"]
+[ext_resource type="PackedScene" path="res://ui/common/PopupOption.tscn" id="6_option"]
+[ext_resource type="PackedScene" uid="uid://cfofpgvrxqngf" path="res://combat/dice/DiceWindow.tscn" id="8_dice"]
+[ext_resource type="Shader" uid="uid://bdwe17cn38448" path="res://combat/dice/chrome_shine.gdshader" id="8_yjw3o"]
+[ext_resource type="Texture2D" path="res://assets/eigen/sky/starry.png" id="10_stars"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/fight/fight_ui_bottom.png" id="11_bottom"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/fight/dice_top.png" id="12_plank"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_target"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.45, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yjw3o"]
+resource_local_to_scene = true
+shader = ExtResource("8_yjw3o")
+shader_parameter/progress = -1.0
+shader_parameter/extent = Vector2(100, 100)
+shader_parameter/band_width = 0.15
+shader_parameter/slant = 0.35
+shader_parameter/shine_color = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wlhmr"]
+resource_local_to_scene = true
+shader = ExtResource("8_yjw3o")
+shader_parameter/progress = -1.0
+shader_parameter/extent = Vector2(100, 100)
+shader_parameter/band_width = 0.15
+shader_parameter/slant = 0.35
+shader_parameter/shine_color = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.9
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+texture = ExtResource("4_frame")
+texture_margin_left = 32.0
+texture_margin_top = 16.0
+texture_margin_right = 32.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dice_frame"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+texture = ExtResource("4_frame")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 11.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_log"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.094, 0.043, 0.082, 1)
+
+[node name="FightScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_screen")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_stars")
+stretch_mode = 1
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="BoardArea" type="Control" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Battlefield" type="Node2D" parent="Layout/BoardArea"]
+unique_name_in_owner = true
+
+[node name="NoticeCenter" type="CenterContainer" parent="Layout/BoardArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Notice" type="PanelContainer" parent="Layout/BoardArea/NoticeCenter"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_window")
+
+[node name="Text" type="Label" parent="Layout/BoardArea/NoticeCenter/Notice"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="SubtitleBox" type="VBoxContainer" parent="Layout/BoardArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="Subtitle" type="PanelContainer" parent="Layout/BoardArea/SubtitleBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_window")
+
+[node name="Text" type="Label" parent="Layout/BoardArea/SubtitleBox/Subtitle"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BottomBar" type="TextureRect" parent="Layout"]
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("11_bottom")
+stretch_mode = 1
+
+[node name="Hud" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TopMargin" type="MarginContainer" parent="Hud"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Hud/TopMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ActorPanel" type="VBoxContainer" parent="Hud/TopMargin/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="ActorName" type="Label" parent="Hud/TopMargin/TopRow/ActorPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PortraitRow" type="HBoxContainer" parent="Hud/TopMargin/TopRow/ActorPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PortraitFrame" type="PanelContainer" parent="Hud/TopMargin/TopRow/ActorPanel/PortraitRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_active")
+
+[node name="Portrait" type="TextureRect" parent="Hud/TopMargin/TopRow/ActorPanel/PortraitRow/PortraitFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+stretch_mode = 2
+
+[node name="LifeBar" type="Range" parent="Hud/TopMargin/TopRow/ActorPanel/PortraitRow"]
+unique_name_in_owner = true
+texture_filter = 0
+custom_minimum_size = Vector2(5, 34)
+layout_mode = 2
+max_value = 1.0
+value = 1.0
+script = ExtResource("3_bar")
+colors = ExtResource("3_lifecolors")
+
+[node name="AstralBar" type="Range" parent="Hud/TopMargin/TopRow/ActorPanel/PortraitRow"]
+unique_name_in_owner = true
+texture_filter = 0
+custom_minimum_size = Vector2(5, 34)
+layout_mode = 2
+max_value = 1.0
+value = 1.0
+script = ExtResource("3_bar")
+fill_color = Color(1, 0, 0, 1)
+
+[node name="Spacer" type="Control" parent="Hud/TopMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TargetPanel" type="VBoxContainer" parent="Hud/TopMargin/TopRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="TargetName" type="Label" parent="Hud/TopMargin/TopRow/TargetPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="PortraitRow" type="HBoxContainer" parent="Hud/TopMargin/TopRow/TargetPanel"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 0
+
+[node name="TargetFrame" type="PanelContainer" parent="Hud/TopMargin/TopRow/TargetPanel/PortraitRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_target")
+
+[node name="TargetPortrait" type="TextureRect" parent="Hud/TopMargin/TopRow/TargetPanel/PortraitRow/TargetFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+stretch_mode = 2
+
+[node name="TargetLifeBar" type="Range" parent="Hud/TopMargin/TopRow/TargetPanel/PortraitRow"]
+unique_name_in_owner = true
+texture_filter = 0
+custom_minimum_size = Vector2(5, 34)
+layout_mode = 2
+max_value = 1.0
+value = 1.0
+script = ExtResource("3_bar")
+colors = ExtResource("3_lifecolors")
+
+[node name="TargetAstralBar" type="Range" parent="Hud/TopMargin/TopRow/TargetPanel/PortraitRow"]
+unique_name_in_owner = true
+texture_filter = 0
+custom_minimum_size = Vector2(5, 34)
+layout_mode = 2
+max_value = 1.0
+value = 1.0
+script = ExtResource("3_bar")
+fill_color = Color(1, 0, 0, 1)
+
+[node name="MenuSlot" type="Control" parent="Hud/TopMargin/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 150)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="ActionMenu" type="NinePatchRect" parent="Hud/TopMargin/TopRow/MenuSlot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_frame")
+patch_margin_left = 32
+patch_margin_top = 16
+patch_margin_right = 32
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Margin" type="MarginContainer" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Lines" type="VBoxContainer" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_label")
+text_index = 18
+
+[node name="Move" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 19
+
+[node name="Attack" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 20
+
+[node name="CastSpell" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+unique_name_in_owner = true
+layout_mode = 2
+text_index = 22
+
+[node name="Items" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 25
+
+[node name="HeroOptions" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 94
+
+[node name="Surrender" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="LoadGame" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 45
+
+[node name="AutoFight" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 34
+
+[node name="SwitchWeapon" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 24
+
+[node name="Guard" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 21
+
+[node name="OldOptions" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+text_index = 27
+
+[node name="EndTurn" parent="Hud/TopMargin/TopRow/MenuSlot/ActionMenu/Margin/Lines" instance=ExtResource("6_option")]
+layout_mode = 2
+own_text = "Runde beenden"
+
+[node name="Spacer" type="Control" parent="Hud"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="Hud"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="LeftSlot" type="VBoxContainer" parent="Hud/BottomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="LogSlot" type="MarginContainer" parent="Hud/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_bottom = 5
+
+[node name="LogPanel" type="PanelContainer" parent="Hud/BottomRow/LogSlot"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_log")
+
+[node name="Log" type="RichTextLabel" parent="Hud/BottomRow/LogSlot/LogPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+scroll_following = true
+autowrap_mode = 3
+
+[node name="RightSlot" type="VBoxContainer" parent="Hud/BottomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="FirstBlock" type="VBoxContainer" parent="Hud/BottomRow/RightSlot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Plank" type="TextureRect" parent="Hud/BottomRow/RightSlot/FirstBlock"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("12_plank")
+
+[node name="Lines" type="VBoxContainer" parent="Hud/BottomRow/RightSlot/FirstBlock/Plank"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Who" type="Label" parent="Hud/BottomRow/RightSlot/FirstBlock/Plank/Lines"]
+layout_mode = 2
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="What" type="Label" parent="Hud/BottomRow/RightSlot/FirstBlock/Plank/Lines"]
+layout_mode = 2
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Frame" type="PanelContainer" parent="Hud/BottomRow/RightSlot/FirstBlock"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dice_frame")
+
+[node name="FirstDice" parent="Hud/BottomRow/RightSlot/FirstBlock/Frame" instance=ExtResource("8_dice")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+formula_title = true
+single_extent = 1.5
+single_size = 144
+multi_size = 144
+shine_material = SubResource("ShaderMaterial_yjw3o")
+
+[node name="SecondBlock" type="VBoxContainer" parent="Hud/BottomRow/LeftSlot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Plank" type="TextureRect" parent="Hud/BottomRow/LeftSlot/SecondBlock"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("12_plank")
+
+[node name="Lines" type="VBoxContainer" parent="Hud/BottomRow/LeftSlot/SecondBlock/Plank"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Who" type="Label" parent="Hud/BottomRow/LeftSlot/SecondBlock/Plank/Lines"]
+layout_mode = 2
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="What" type="Label" parent="Hud/BottomRow/LeftSlot/SecondBlock/Plank/Lines"]
+layout_mode = 2
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Frame" type="PanelContainer" parent="Hud/BottomRow/LeftSlot/SecondBlock"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dice_frame")
+
+[node name="SecondDice" parent="Hud/BottomRow/LeftSlot/SecondBlock/Frame" instance=ExtResource("8_dice")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+formula_title = true
+single_extent = 1.5
+single_size = 144
+multi_size = 144
+shine_material = SubResource("ShaderMaterial_wlhmr")

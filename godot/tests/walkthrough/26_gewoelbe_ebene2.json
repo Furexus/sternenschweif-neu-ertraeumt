@@ -1,0 +1,251 @@
+{
+ "titel": "Kapitel 26: Gewölbe unter Tjolmar, Ebene 2 – Bronzeschlüssel, die vier Skelettkrieger, das Sonnenschloss",
+ "quelle": "Dracon (Star Trail, Tjolmar vault level 2); DUNGEONS.md FN2-3 bis FN2-5",
+ "hinweis": "Zuerst legt die Gruppe die erbeuteten Säbel und Knüppel ab (sonst ist für das Amuletteil der Skelettkrieger kein Platz mehr). In den Gartengeräten (30,3) liegt der Bronzeschlüssel (Sinnesschärfe +5, so oft nötig). Den Westteil erreicht man nur durch die Geheimtür (5,2) (Schlösser knacken +20, so oft nötig) und über die Bolzenfalle (4–8,23): rückwärts gegangen kostet sie je Feld 1W6 LE statt 3W6, danach Heiltränke. Mit dem Schlüssel öffnet die Geheimtür (18,17) (Schlösser knacken +10). Jeder besiegte Skelettkrieger gibt ein Amuletteil; die bei (19,14), (30,13) und (30,23) öffnen je einen Durchgang zum nächsten Raum – (25,16), (29,20), (25,23). Der vierte steht bei (22,23) hinter dem letzten Durchgang. Mit allen vier Teilen öffnet sich das Sonnenschloss (28,26); dahinter die Treppe (19,27) nach Ebene 3.",
+ "start": "25_ebene2",
+ "schritte": [
+  {
+   "testhilfe": "win auto on"
+  },
+  {
+   "ablegen": {"3": 0, "2": 0}
+  },
+  {
+   "immer": {
+    "Gartengeräten": "Ja"
+   }
+  },
+  {
+   "vorn": {
+    "talent": "Sinnesschaerfe",
+    "erschwernis": 5
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      30,
+      3
+     ]
+    }
+   ],
+   "bis": {
+    "gegenstand": 194
+   },
+   "max": 30
+  },
+  {
+   "kontrollpunkt": "26_schluessel"
+  },
+  {
+   "vorn": {
+    "talent": "Schloesser knacken",
+    "erschwernis": 20
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      5,
+      2
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     5,
+     2
+    ]
+   },
+   "max": 60
+  },
+  {
+   "kontrollpunkt": "26_westtuer"
+  },
+  {
+   "wiederhole": [
+    {
+     "gehe": [
+      3,
+      23
+     ]
+    }
+   ],
+   "bis": {
+    "feld": [
+     3,
+     23
+    ]
+   },
+   "max": 8
+  },
+  {
+   "rueckwaerts": [
+    8,
+    23
+   ]
+  },
+  {
+   "erwarte": {
+    "feld": [
+     8,
+     23
+    ]
+   }
+  },
+  {
+   "heile": "Melina"
+  },
+  {
+   "heile": "Tjalf"
+  },
+  {
+   "heile": "Durin"
+  },
+  {
+   "heile": "Yazinda"
+  },
+  {
+   "heile": "Caldrin"
+  },
+  {
+   "kontrollpunkt": "26_bolzenfalle"
+  },
+  {
+   "vorn": {
+    "talent": "Schloesser knacken",
+    "erschwernis": 10
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      18,
+      17
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     18,
+     17
+    ]
+   },
+   "max": 40
+  },
+  {
+   "kontrollpunkt": "26_geheimtuer"
+  },
+  {
+   "gehe": [
+    19,
+    14
+   ]
+  },
+  {
+   "erwarte": {
+    "gegenstand": 269
+   }
+  },
+  {
+   "erwarte": {
+    "begehbar": [
+     25,
+     16
+    ]
+   }
+  },
+  {
+   "gehe": [
+    30,
+    13
+   ]
+  },
+  {
+   "erwarte": {
+    "gegenstand": 270
+   }
+  },
+  {
+   "erwarte": {
+    "begehbar": [
+     29,
+     20
+    ]
+   }
+  },
+  {
+   "gehe": [
+    30,
+    23
+   ]
+  },
+  {
+   "erwarte": {
+    "gegenstand": 272
+   }
+  },
+  {
+   "erwarte": {
+    "begehbar": [
+     25,
+     23
+    ]
+   }
+  },
+  {
+   "gehe": [
+    22,
+    23
+   ]
+  },
+  {
+   "erwarte": {
+    "gegenstand": 271
+   }
+  },
+  {
+   "kontrollpunkt": "26_amulett"
+  },
+  {
+   "klopfe": [
+    28,
+    26
+   ]
+  },
+  {
+   "erwarte": {
+    "merker": "final2_sun_lock_open",
+    "wert": 1
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      19,
+      27
+     ]
+    }
+   ],
+   "bis": {
+    "karte": "FINAL3"
+   },
+   "max": 6
+  },
+  {
+   "erwarte": {
+    "karte": "FINAL3"
+   }
+  },
+  {
+   "zeige_gepaeck": true
+  },
+  {
+   "kontrollpunkt": "26_ebene3"
+  }
+ ]
+}

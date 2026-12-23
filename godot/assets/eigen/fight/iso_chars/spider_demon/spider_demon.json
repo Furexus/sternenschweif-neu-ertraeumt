@@ -1,0 +1,1512 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 29,
+ "footprint": [
+  2,
+  2
+ ],
+ "_hinweis": "Eigene Grafik (tools/spinnendaemon_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_se_001.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -24,
+       -35
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_s_001.png",
+      "size": [
+       48,
+       53
+      ],
+      "top_left": [
+       -24,
+       -38
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_sw_001.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -30,
+       -35
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_w_001.png",
+      "size": [
+       62,
+       47
+      ],
+      "top_left": [
+       -29,
+       -34
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_nw_001.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -30,
+       -36
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_n_001.png",
+      "size": [
+       50,
+       48
+      ],
+      "top_left": [
+       -25,
+       -36
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_ne_001.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -24,
+       -36
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/stand/spider_demon_stand_e_001.png",
+      "size": [
+       62,
+       47
+      ],
+      "top_left": [
+       -33,
+       -34
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/corpse/spider_demon_corpse_001.png",
+      "size": [
+       54,
+       42
+      ],
+      "top_left": [
+       -30,
+       -34
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_se_001.png",
+      "size": [
+       57,
+       48
+      ],
+      "top_left": [
+       -21,
+       -33
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_se_002.png",
+      "size": [
+       57,
+       49
+      ],
+      "top_left": [
+       -17,
+       -30
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_se_003.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -14,
+       -30
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_sw_001.png",
+      "size": [
+       58,
+       47
+      ],
+      "top_left": [
+       -34,
+       -33
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_sw_002.png",
+      "size": [
+       58,
+       50
+      ],
+      "top_left": [
+       -38,
+       -30
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_sw_003.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -40,
+       -30
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_nw_001.png",
+      "size": [
+       57,
+       51
+      ],
+      "top_left": [
+       -36,
+       -39
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_nw_002.png",
+      "size": [
+       57,
+       46
+      ],
+      "top_left": [
+       -40,
+       -40
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_nw_003.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -40,
+       -41
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_ne_001.png",
+      "size": [
+       58,
+       48
+      ],
+      "top_left": [
+       -24,
+       -39
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_ne_002.png",
+      "size": [
+       58,
+       46
+      ],
+      "top_left": [
+       -20,
+       -39
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/step/spider_demon_step_ne_003.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -14,
+       -41
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_se_001.png",
+      "size": [
+       56,
+       48
+      ],
+      "top_left": [
+       -21,
+       -33
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_se_002.png",
+      "size": [
+       59,
+       49
+      ],
+      "top_left": [
+       -18,
+       -30
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_se_003.png",
+      "size": [
+       56,
+       50
+      ],
+      "top_left": [
+       -14,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_se_004.png",
+      "size": [
+       58,
+       51
+      ],
+      "top_left": [
+       -12,
+       -28
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_se_005.png",
+      "size": [
+       56,
+       50
+      ],
+      "top_left": [
+       -8,
+       -25
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_se_006.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -4,
+       -25
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_sw_001.png",
+      "size": [
+       58,
+       47
+      ],
+      "top_left": [
+       -34,
+       -33
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_sw_002.png",
+      "size": [
+       63,
+       50
+      ],
+      "top_left": [
+       -39,
+       -30
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_sw_003.png",
+      "size": [
+       55,
+       51
+      ],
+      "top_left": [
+       -40,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_sw_004.png",
+      "size": [
+       59,
+       50
+      ],
+      "top_left": [
+       -48,
+       -28
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_sw_005.png",
+      "size": [
+       57,
+       49
+      ],
+      "top_left": [
+       -50,
+       -25
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_sw_006.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -50,
+       -25
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_nw_001.png",
+      "size": [
+       56,
+       51
+      ],
+      "top_left": [
+       -35,
+       -39
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_nw_002.png",
+      "size": [
+       59,
+       51
+      ],
+      "top_left": [
+       -41,
+       -39
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_nw_003.png",
+      "size": [
+       56,
+       45
+      ],
+      "top_left": [
+       -42,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_nw_004.png",
+      "size": [
+       58,
+       45
+      ],
+      "top_left": [
+       -46,
+       -42
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_nw_005.png",
+      "size": [
+       56,
+       47
+      ],
+      "top_left": [
+       -48,
+       -45
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_nw_006.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -50,
+       -46
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_ne_001.png",
+      "size": [
+       58,
+       48
+      ],
+      "top_left": [
+       -24,
+       -39
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_ne_002.png",
+      "size": [
+       62,
+       47
+      ],
+      "top_left": [
+       -23,
+       -38
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_ne_003.png",
+      "size": [
+       55,
+       48
+      ],
+      "top_left": [
+       -15,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_ne_004.png",
+      "size": [
+       59,
+       49
+      ],
+      "top_left": [
+       -11,
+       -43
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_ne_005.png",
+      "size": [
+       57,
+       45
+      ],
+      "top_left": [
+       -7,
+       -45
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/spider_demon/double_step/spider_demon_double_step_ne_006.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -4,
+       -46
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_se_001.png",
+      "size": [
+       62,
+       53
+      ],
+      "top_left": [
+       -30,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_se_002.png",
+      "size": [
+       67,
+       63
+      ],
+      "top_left": [
+       -31,
+       -44
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_se_003.png",
+      "size": [
+       63,
+       63
+      ],
+      "top_left": [
+       -31,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_se_004.png",
+      "size": [
+       63,
+       52
+      ],
+      "top_left": [
+       -30,
+       -36
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_sw_001.png",
+      "size": [
+       60,
+       56
+      ],
+      "top_left": [
+       -32,
+       -40
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_sw_002.png",
+      "size": [
+       68,
+       65
+      ],
+      "top_left": [
+       -35,
+       -46
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_sw_003.png",
+      "size": [
+       66,
+       57
+      ],
+      "top_left": [
+       -34,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_sw_004.png",
+      "size": [
+       64,
+       63
+      ],
+      "top_left": [
+       -33,
+       -46
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_nw_001.png",
+      "size": [
+       59,
+       57
+      ],
+      "top_left": [
+       -31,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_nw_002.png",
+      "size": [
+       66,
+       51
+      ],
+      "top_left": [
+       -34,
+       -34
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_nw_003.png",
+      "size": [
+       62,
+       59
+      ],
+      "top_left": [
+       -34,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_nw_004.png",
+      "size": [
+       62,
+       58
+      ],
+      "top_left": [
+       -32,
+       -43
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_ne_001.png",
+      "size": [
+       60,
+       55
+      ],
+      "top_left": [
+       -28,
+       -40
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_ne_002.png",
+      "size": [
+       68,
+       55
+      ],
+      "top_left": [
+       -31,
+       -38
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_ne_003.png",
+      "size": [
+       64,
+       64
+      ],
+      "top_left": [
+       -32,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/magic_hit/spider_demon_magic_hit_ne_004.png",
+      "size": [
+       60,
+       50
+      ],
+      "top_left": [
+       -28,
+       -36
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_se_001.png",
+      "size": [
+       53,
+       48
+      ],
+      "top_left": [
+       -25,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_se_002.png",
+      "size": [
+       53,
+       51
+      ],
+      "top_left": [
+       -25,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_se_003.png",
+      "size": [
+       54,
+       51
+      ],
+      "top_left": [
+       -26,
+       -37
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_se_004.png",
+      "size": [
+       57,
+       49
+      ],
+      "top_left": [
+       -24,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_se_005.png",
+      "size": [
+       57,
+       51
+      ],
+      "top_left": [
+       -24,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_se_006.png",
+      "size": [
+       53,
+       48
+      ],
+      "top_left": [
+       -24,
+       -34
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_sw_001.png",
+      "size": [
+       53,
+       48
+      ],
+      "top_left": [
+       -28,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_sw_002.png",
+      "size": [
+       53,
+       51
+      ],
+      "top_left": [
+       -28,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_sw_003.png",
+      "size": [
+       54,
+       51
+      ],
+      "top_left": [
+       -28,
+       -37
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_sw_004.png",
+      "size": [
+       57,
+       49
+      ],
+      "top_left": [
+       -33,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_sw_005.png",
+      "size": [
+       57,
+       51
+      ],
+      "top_left": [
+       -33,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_sw_006.png",
+      "size": [
+       53,
+       48
+      ],
+      "top_left": [
+       -29,
+       -34
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_nw_001.png",
+      "size": [
+       53,
+       52
+      ],
+      "top_left": [
+       -28,
+       -40
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_nw_002.png",
+      "size": [
+       53,
+       56
+      ],
+      "top_left": [
+       -28,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_nw_003.png",
+      "size": [
+       54,
+       58
+      ],
+      "top_left": [
+       -28,
+       -46
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_nw_004.png",
+      "size": [
+       57,
+       50
+      ],
+      "top_left": [
+       -33,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_nw_005.png",
+      "size": [
+       57,
+       51
+      ],
+      "top_left": [
+       -33,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_nw_006.png",
+      "size": [
+       53,
+       51
+      ],
+      "top_left": [
+       -29,
+       -39
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_ne_001.png",
+      "size": [
+       53,
+       52
+      ],
+      "top_left": [
+       -25,
+       -40
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_ne_002.png",
+      "size": [
+       53,
+       56
+      ],
+      "top_left": [
+       -25,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_ne_003.png",
+      "size": [
+       54,
+       58
+      ],
+      "top_left": [
+       -26,
+       -46
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_ne_004.png",
+      "size": [
+       57,
+       50
+      ],
+      "top_left": [
+       -24,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_ne_005.png",
+      "size": [
+       57,
+       50
+      ],
+      "top_left": [
+       -24,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/attack/spider_demon_attack_ne_006.png",
+      "size": [
+       53,
+       51
+      ],
+      "top_left": [
+       -24,
+       -39
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_se_001.png",
+      "size": [
+       54,
+       47
+      ],
+      "top_left": [
+       -26,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_se_002.png",
+      "size": [
+       55,
+       48
+      ],
+      "top_left": [
+       -27,
+       -34
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_se_003.png",
+      "size": [
+       55,
+       46
+      ],
+      "top_left": [
+       -27,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_se_004.png",
+      "size": [
+       56,
+       46
+      ],
+      "top_left": [
+       -26,
+       -31
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_sw_001.png",
+      "size": [
+       54,
+       47
+      ],
+      "top_left": [
+       -28,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_sw_002.png",
+      "size": [
+       55,
+       48
+      ],
+      "top_left": [
+       -28,
+       -34
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_sw_003.png",
+      "size": [
+       55,
+       46
+      ],
+      "top_left": [
+       -28,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_sw_004.png",
+      "size": [
+       56,
+       46
+      ],
+      "top_left": [
+       -30,
+       -31
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_nw_001.png",
+      "size": [
+       54,
+       47
+      ],
+      "top_left": [
+       -28,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_nw_002.png",
+      "size": [
+       55,
+       46
+      ],
+      "top_left": [
+       -28,
+       -33
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_nw_003.png",
+      "size": [
+       55,
+       45
+      ],
+      "top_left": [
+       -28,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_nw_004.png",
+      "size": [
+       55,
+       42
+      ],
+      "top_left": [
+       -30,
+       -30
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_ne_001.png",
+      "size": [
+       54,
+       47
+      ],
+      "top_left": [
+       -26,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_ne_002.png",
+      "size": [
+       55,
+       46
+      ],
+      "top_left": [
+       -27,
+       -33
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_ne_003.png",
+      "size": [
+       55,
+       45
+      ],
+      "top_left": [
+       -27,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/parry/spider_demon_parry_ne_004.png",
+      "size": [
+       55,
+       42
+      ],
+      "top_left": [
+       -25,
+       -30
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/petrified/spider_demon_petrified_se_001.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -24,
+       -35
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/petrified/spider_demon_petrified_sw_001.png",
+      "size": [
+       54,
+       50
+      ],
+      "top_left": [
+       -30,
+       -35
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/petrified/spider_demon_petrified_nw_001.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -30,
+       -36
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/petrified/spider_demon_petrified_ne_001.png",
+      "size": [
+       54,
+       48
+      ],
+      "top_left": [
+       -24,
+       -36
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_001.png",
+      "size": [
+       53,
+       48
+      ],
+      "top_left": [
+       -28,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_002.png",
+      "size": [
+       54,
+       51
+      ],
+      "top_left": [
+       -28,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_003.png",
+      "size": [
+       53,
+       52
+      ],
+      "top_left": [
+       -28,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_004.png",
+      "size": [
+       55,
+       51
+      ],
+      "top_left": [
+       -28,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_005.png",
+      "size": [
+       56,
+       45
+      ],
+      "top_left": [
+       -30,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_006.png",
+      "size": [
+       50,
+       40
+      ],
+      "top_left": [
+       -26,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_007.png",
+      "size": [
+       53,
+       43
+      ],
+      "top_left": [
+       -27,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_008.png",
+      "size": [
+       50,
+       42
+      ],
+      "top_left": [
+       -20,
+       -36
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_009.png",
+      "size": [
+       51,
+       42
+      ],
+      "top_left": [
+       -22,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_010.png",
+      "size": [
+       49,
+       42
+      ],
+      "top_left": [
+       -19,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_011.png",
+      "size": [
+       52,
+       42
+      ],
+      "top_left": [
+       -25,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_012.png",
+      "size": [
+       54,
+       43
+      ],
+      "top_left": [
+       -29,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_013.png",
+      "size": [
+       54,
+       42
+      ],
+      "top_left": [
+       -30,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/spider_demon/die/spider_demon_die_014.png",
+      "size": [
+       54,
+       42
+      ],
+      "top_left": [
+       -30,
+       -34
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

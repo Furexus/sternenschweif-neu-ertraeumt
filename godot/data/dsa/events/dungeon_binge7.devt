@@ -1,0 +1,5735 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "binge7",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §7 Ebene 7); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "binge7.B7-1",
+   "title": "B7-1 · Treppe hinauf",
+   "notes": "Nur bei gedrehtem Wasserrad (`binge5_water_wheel_turned`) und offener Treppe (`binge7_stairs_15_2_locked` = 0, siehe B7-7). A65 aus (G20.3, Forum C-16): trägt die Gruppe kein Teil des Lederzeugs mehr, öffnet sich die verschlossene Treppe (auch wenn Teile verloren sind).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 2,
+    "text": 1,
+    "map_change": 1,
+    "set_flag": 1,
+    "travel_to": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_2"
+     },
+     "where": "Blick auf die Treppe (15,2) (Objektcode 0x64)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge5_water_wheel_turned",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_stairs_15_2_locked",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "travel_to_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "leather_lost_locks_stairs",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_stairs_15_2_locked",
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 311,
+          "count": 1
+         },
+         {
+          "item": 312,
+          "count": 1
+         },
+         {
+          "item": 313,
+          "count": 1
+         }
+        ]
+       },
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Von der Treppe her hört Ihr ein dumpfes Knirschen: Was immer sie verschlossen hielt, gibt den Weg wieder frei – offenbar genügt es, dass Ihr nichts mehr vom Lederzeug bei Euch tragt.",
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 15,
+     "y": 2,
+     "change": "tile",
+     "value": "0xe",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_stairs_15_2_locked",
+     "value": false,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE6A",
+     "x": 4,
+     "y": 3,
+     "dir": 0,
+     "special": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-1-Kamin",
+   "title": "B7-1-Kamin · Der Kamin",
+   "notes": "Gemeinsames Ereignis BA-1 (dungeon_binge_gemein).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "counter": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf den Kamin (1,1)"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_mine_level",
+     "op": "set",
+     "value": 16,
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "binge.BA-1",
+     "file": "dungeon_binge_gemein.devt",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-1-17-6",
+   "title": "B7-1-17-6 · Rattenloch 0",
+   "notes": "Gemeinsames Ereignis BA-2 (dungeon_binge_gemein).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "counter": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf das Rattenloch (17,6)"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_rat_hole",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "binge.BA-2",
+     "file": "dungeon_binge_gemein.devt",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-2-Ankunft",
+   "title": "B7-2-Ankunft · Ankunft von außen",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "text": 1,
+    "counter": 1,
+    "map_change": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Betreten von BINGE7 mit `punkt_mine_entrance_from_outside` = 1 (beim Reisen von außen gesetzt)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 28
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "punkt_mine_entrance_from_outside",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 0,
+     "y": 3,
+     "change": "tile",
+     "value": "0x31",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-2-Schutt",
+   "title": "B7-2-Schutt · Der verschüttete Zugang",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (0,3) mit Objektcode 0x6f"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 29
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-3",
+   "title": "B7-3 · Die Steinplatte im Schutt",
+   "notes": "Finden: jeder verfügbare Held der Reihe nach Sinnesschärfe +5. Heben: der erste und zweite marschfähige Held, KK beider + W5 − 1 ≥ 32 (Summe der Werte zweier Helden). Schatulle: GE +8 des ersten Helden, der zweite hält ihn; allein nicht möglich.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 12,
+    "text": 13,
+    "mc": 4,
+    "hidden_check": 2,
+    "effect": 10,
+    "set_flag": 5,
+    "select_hero": 6,
+    "comment": 2,
+    "loot": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (6,3)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_stone_plate_lifted",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "if_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_casket_recovered",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_casket_trap_triggered",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_11"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_stone_plate_found",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "hidden_check_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "false": "select_hero_1",
+      "true": "select_hero_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 5
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "effect_1"
+     },
+     "display": "failed_notice"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "text_args": [
+      "{hero:hidden_check_1}"
+     ]
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_stone_plate_found",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 4
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": "select_hero_2",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "attribute",
+        "id": "strength"
+       },
+       "who": "refs",
+       "refs": [
+        "select_hero_2",
+        "select_hero_3"
+       ],
+       "op": ">=",
+       "value": "33-1W5"
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_stone_plate_lifted",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "if_7"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_3}"
+     ]
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "attribute",
+        "id": "strength"
+       },
+       "who": "refs",
+       "refs": [
+        "select_hero_2",
+        "select_hero_3"
+       ],
+       "op": ">=",
+       "value": "31-1W5"
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_10"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "aufgegeben",
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "68",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "comment_1",
+      "true": "select_hero_4"
+     }
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "spell",
+      "id": 68
+     },
+     "exclude_ref": "select_hero_2",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "comment_1",
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "68",
+        "7",
+        "select_hero_4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "comment_1",
+      "true": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:select_hero_2} lässt los, tritt zurück und betrachtet die Platte, als wäre da noch eine alte Rechnung offen. Schweiß tropft zu Boden. „Lasst gut sein“, will schon jemand sagen, da räuspert sich {hero:select_hero_4} und krempelt die Ärmel hoch. „Darf ich?“ Wollt Ihr",
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "es mit einem Zauber noch einmal versuchen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "es gut sein lassen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "comment_1",
+      "o1": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "68",
+        "7",
+        "select_hero_4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_7",
+      "true": "effect_3"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Für Körperkraft steigern braucht es hier 7 AE – so viel Kraft hat {hero:select_hero_4} nicht mehr.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_4",
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "68",
+      "7",
+      "0"
+     ],
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_11",
+      "true": "text_9"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "{hero:select_hero_4} legt {hero:select_hero_2} eine Hand auf die Schulter und murmelt die Formel. {hero:select_hero_2} fühlt sich danach wunderbar erfrischt. Stärker nicht. Geschickter auch nicht. Aber erfrischt.",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_stone_plate_strength_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "comment_2"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_4",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge7_stone_plate_strength_ap",
+     "value": true,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:select_hero_4} legt {hero:select_hero_2} eine Hand auf die Schulter und murmelt die Formel. „Noch einmal“, sagt {hero:select_hero_2}. Die Adern am Hals treten hervor. „Und diesmal geht es nicht um die Platte. Diesmal ist es persönlich.“",
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Selbst mit vereinten Kräften und einem Zauber obendrauf reicht es nicht. {hero:select_hero_2} murmelt etwas, das Praios besser nicht gehört hat, und Ihr beschließt, dass es ohnehin nicht so wichtig war.",
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_5"
+     }
+    },
+    "select_hero_5": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_6"
+     }
+    },
+    "select_hero_6": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": "select_hero_5",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 8
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_12",
+      "fail": "text_13"
+     },
+     "ref": "select_hero_5"
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_5}",
+      "{hero:select_hero_6}",
+      "{hero:select_hero_5:ihn}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_5",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_6",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "binge7_casket_recovered",
+     "value": true,
+     "next": {
+      "out": "loot_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_56",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "effect_8"
+     },
+     "text_args": [
+      "{hero:select_hero_5}",
+      "{hero:select_hero_6}",
+      "{hero:select_hero_5:ihn}",
+      "{hero:select_hero_5:er}",
+      "{hero:select_hero_5:seine}",
+      "{hero:select_hero_5:ihm}"
+     ]
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_5",
+     "stat": "le",
+     "amount": "-1W4",
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_5",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "binge7_casket_trap_triggered",
+     "value": true,
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-4",
+   "title": "B7-4 · Der Plattenkorridor",
+   "notes": "Lederzeug = Item 311, 312, 313 alle am Körper; oder Asthenilring (286, mit A116 modern nur am Finger). Frevel: `binge7_sacrilege`, auch sobald Ingerimm unter −2000 fällt. Mitte (x = 13): bei Frevel sterben alle (LE := 0), sonst jeder ohne Lederzeug und Ring (Schaden = LE). Port: der Frevel-Merker tötet auch mit A91 modern (Forum B-27); Ingerimm unter −2000 allein (Zorn, Forum C-17) mit A91 modern: Lederzeug oder Ring 1W20, ohne Schutz 2W6 + 10, mindestens 1 LE. Seite: jeder ohne Steinmedaillon (316) und ohne Ring legt MU mit Zuschlag 9 − betretene Platten ab; wer scheitert, macht kehrt (eigene Gruppe auf y = 11, Knoten „Gruppe teilen“ mit Ziel (party_x, 11)). Jeder Schritt zählt `binge7_glow_plates_stepped` +1.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 20,
+    "text": 18,
+    "effect": 11,
+    "each_hero": 4,
+    "counter": 1,
+    "mc": 2,
+    "timer": 2,
+    "comment": 2,
+    "set_flag": 2,
+    "hidden_check": 2,
+    "split_group": 1,
+    "select_hero": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_8"
+     },
+     "where": "Feldwechsel auf (12–14, 11–14); (12,11) und (14,11) merken die Eintrittsseite; Godot übergibt die Spalte in tmp_field_x"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 13
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "counter_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_sacrilege",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "=0",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "god_favor",
+       "god": 11,
+       "op": "<",
+       "value": -2000
+      }
+     ],
+     "next": {
+      "true": "if_4",
+      "false": "each_hero_3"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "=0",
+     "next": {}
+    },
+    "each_hero_1": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "text_4",
+      "after": "each_hero_2"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": false
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Die Platten glühen grell auf, heißer als je zuvor – Ingerimm zürnt Euch. Die Glut schlägt durch Sohlen und Kleidung, und Ihr hastet mit zusammengebissenen Zähnen über die Platte.",
+     "next": {
+      "out": "each_hero_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Das Lederzeug schützt {hero:each_hero_1} nur halb – die Glut frisst sich hindurch.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "le",
+     "amount": "-1W20",
+     "next": {},
+     "limit": 1
+    },
+    "each_hero_2": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "if_5"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": true
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 286,
+          "count": 1,
+          "where": "effect"
+         }
+        ]
+       },
+       "value": true,
+       "ref": "each_hero_2"
+      }
+     ],
+     "next": {
+      "true": "text_5",
+      "false": "text_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Auch der Asthenilring schützt {hero:each_hero_2} nur halb.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_2",
+     "stat": "le",
+     "amount": "-1W20",
+     "next": {},
+     "limit": 1
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:each_hero_2} verbrennt sich schwer an den glühenden Platten.",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_2",
+     "stat": "le",
+     "amount": "-(2W6+10)",
+     "next": {},
+     "limit": 1
+    },
+    "each_hero_3": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "if_6"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": true
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 286,
+          "count": 1,
+          "where": "effect"
+         }
+        ]
+       },
+       "value": true,
+       "ref": "each_hero_3"
+      }
+     ],
+     "next": {
+      "false": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "text_7"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_3",
+     "stat": "le",
+     "amount": "-le",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:each_hero_3} verbrennt sich schwer an den glühenden Platten.",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_3",
+     "stat": "le",
+     "amount": "-(2W6+10)",
+     "next": {},
+     "limit": 1
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge7_glow_plates_stepped",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "timer",
+       "timer": "binge7_floating",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_9",
+      "false": "if_10"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_sacrilege",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 13
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Unter Euch glühen die Platten auf, doch die Hitze erreicht Euch nicht – Ihr schwebt darüber hinweg.",
+     "next": {}
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "25"
+       ],
+       "value": true
+      },
+      {
+       "kind": "timer",
+       "timer": "binge7_nihilatio_declined",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "if_1",
+      "true": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Die Platten unter Euren Füßen beginnen zu glühen. Wollt Ihr der Hitze mit Nihilatio entgehen und über den Boden schweben?",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Mit Nihilatio über die Platten schweben",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Weitergehen",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "timer_1",
+      "o1": "if_11"
+     }
+    },
+    "timer_1": {
+     "type": "timer",
+     "timer": "binge7_nihilatio_declined",
+     "minutes": "5",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "25",
+        "15"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_10",
+      "true": "effect_8"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Für Nihilatio braucht es hier 15 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "25",
+      "15",
+      "0"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_8"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_9",
+      "true": "text_11"
+     }
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_nihilatio_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_9",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_8",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_nihilatio_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "{hero:effect_8} spricht die Formel, und kein Fuß berührt mehr die Platten. Steuern lässt sich ein solches Schweben nicht, denn es gibt keine Luft, gegen die man sich stemmen könnte: Wer schwebt, treibt nur dorthin, wohin er sich abgestoßen hat, und ohne Halt hängt er hilflos auf der Stelle. So stoßt Ihr Euch an den Wänden und aneinander ab und gleitet, Stück für Stück, über den glühenden Boden hinweg.",
+     "next": {
+      "out": "timer_2"
+     }
+    },
+    "timer_2": {
+     "type": "timer",
+     "timer": "binge7_floating",
+     "minutes": "10",
+     "next": {
+      "out": "if_13"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge7_glow_plates_stepped",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_12",
+      "false": "text_13"
+     }
+    },
+    "each_hero_4": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "hidden_check_1"
+     },
+     "carrying": {
+      "items": [
+       316,
+       286
+      ],
+      "slot": "effect",
+      "all": false,
+      "negate": true
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "each_hero_4"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "each_hero_4"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "courage",
+      "modifier": 0,
+      "modifier_expr": "9-binge7_glow_plates_stepped"
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "if_15"
+     },
+     "ref": "each_hero_4"
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "split_group_1"
+     },
+     "text_args": [
+      "{hero:each_hero_4}"
+     ]
+    },
+    "split_group_1": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "each_hero_4",
+     "with_guest": false,
+     "keep_able": false,
+     "move": true,
+     "next": {},
+     "location": "",
+     "x": "party_x",
+     "y": 11,
+     "dir": null
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "70",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_14",
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "spell",
+      "id": 70
+     },
+     "exclude_ref": "each_hero_4",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_14",
+      "out": "if_16"
+     }
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "70",
+        "7",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_14",
+      "true": "text_15"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text": "{hero:each_hero_4} starrt auf die glühenden Platten und schüttelt den Kopf. Erst ein bisschen, dann sehr. Soll {hero:select_hero_1} mit Mut steigern nachhelfen?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_14",
+      "o1": "if_17"
+     }
+    },
+    "if_17": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "70",
+        "7",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_16",
+      "true": "effect_10"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text": "Für Mut steigern braucht es hier 7 AE – so viel Kraft hat {hero:select_hero_1} nicht mehr.",
+     "next": {
+      "out": "text_15"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "70",
+      "7",
+      "0"
+     ],
+     "next": {
+      "out": "if_18"
+     }
+    },
+    "if_18": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_10"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_19",
+      "true": "hidden_check_2"
+     }
+    },
+    "if_19": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_10"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_15",
+      "true": "text_17"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text": "{hero:select_hero_1} murmelt die Formel. {hero:each_hero_4} hört aufmerksam zu, nickt und hat danach genauso viel Angst wie vorher, nur jetzt mit einem Lied im Ohr.",
+     "next": {
+      "out": "text_14"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "courage",
+      "modifier": 0,
+      "modifier_expr": "7-binge7_glow_plates_stepped"
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_18",
+      "fail": "text_14"
+     },
+     "ref": "each_hero_4"
+    },
+    "if_20": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_courage_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_11",
+      "false": "comment_2"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_courage_ap",
+     "value": true,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text": "{hero:select_hero_1} murmelt die Formel. {hero:each_hero_4} blickt auf die Platten, die Platten glühen zurück. „Ihr wart auch nur einmal Steine“, sagt {hero:each_hero_4} verächtlich und geht weiter.",
+     "next": {
+      "out": "if_20"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-5",
+   "title": "B7-5 · Die vermauerte Stelle",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (5,1) (Objektcode 0x66, K7WALL4)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 14
+      },
+      {
+       "file": "BINGE7.LTX",
+       "index": 15
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-6-Tür",
+   "title": "B7-6-Tür · Die Doppeltür und der Block",
+   "notes": "Mit dem Doppelbartschlüssel (Item 208): die Tür öffnet sich (Animation in drei Stufen – im Port die Türflügel der Tür (13,2) über „Karte ändern: öffnen“), danach verschwindet der Block (13,3). Ohne: Türsystem mit Tür 165.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 2,
+    "select_hero": 1,
+    "text": 1,
+    "map_change": 3,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Tür (13,2) (Objektcode 1)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 208,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "effect_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     },
+     "carrying": {
+      "items": [
+       208
+      ],
+      "slot": null
+     },
+     "or_first": true
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 2,
+     "change": "open",
+     "value": "",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 3,
+     "change": "open",
+     "value": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "165"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "165"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 2,
+     "change": "tile",
+     "value": "0x35",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-6-Block",
+   "title": "B7-6-Block · Die Doppeltür und der Block",
+   "notes": "Mit dem Doppelbartschlüssel (Item 208): die Tür öffnet sich (Animation in drei Stufen – im Port die Türflügel der Tür (13,2) über „Karte ändern: öffnen“), danach verschwindet der Block (13,3). Ohne: Türsystem mit Tür 166.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 2,
+    "select_hero": 1,
+    "text": 1,
+    "map_change": 3,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf den Block (13,3) (Objektcode 0x67)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 208,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "effect_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     },
+     "carrying": {
+      "items": [
+       208
+      ],
+      "slot": null
+     },
+     "or_first": true
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 2,
+     "change": "open",
+     "value": "",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 3,
+     "change": "open",
+     "value": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "166"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "166"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 13,
+     "y": 3,
+     "change": "tile",
+     "value": "0x2",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-7",
+   "title": "B7-7 · Die Truhe mit dem Lederzeug",
+   "notes": "Beutesatz 0x39 (Lederhose, -stiefel, -wams). Nehmen verschließt die Treppe (15,2) (Kachel 0xb, `binge7_stairs_15_2_locked` := 1; in Ebene 6 dann BF20). Zurücklegen aller drei öffnet sie wieder (Kachel 0xe). A65 aus (G20.3, Forum C-16): es genügt, dass die Gruppe kein Teil mehr trägt (verlorene Teile zählen nicht).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 7,
+    "text": 4,
+    "mc": 1,
+    "remove_item": 3,
+    "map_change": 2,
+    "set_flag": 3,
+    "loot": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Truhe (18,9) (Objektcode 0x68)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 311,
+          "count": 1
+         },
+         {
+          "item": 312,
+          "count": 1
+         },
+         {
+          "item": 313,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "remove_item_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "container",
+       "container": "stock",
+       "id": "spoil_57",
+       "items": [
+        311,
+        312,
+        313
+       ],
+       "op": "all",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_stairs_15_2_locked",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_3"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 311,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "remove_item_2"
+     },
+     "to": "stock",
+     "to_id": "spoil_57"
+    },
+    "remove_item_2": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 312,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "remove_item_3"
+     },
+     "to": "stock",
+     "to_id": "spoil_57"
+    },
+    "remove_item_3": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 313,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "if_2"
+     },
+     "to": "stock",
+     "to_id": "spoil_57"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 73
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 15,
+     "y": 2,
+     "change": "tile",
+     "value": "0xe",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_stairs_15_2_locked",
+     "value": false,
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "leather_lost_locks_stairs",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_stairs_15_2_locked",
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 311,
+          "count": 1
+         },
+         {
+          "item": 312,
+          "count": 1
+         },
+         {
+          "item": 313,
+          "count": 1
+         }
+        ]
+       },
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "leather_lost_locks_stairs",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_stairs_15_2_locked",
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 311,
+          "count": 1
+         },
+         {
+          "item": 312,
+          "count": 1
+         },
+         {
+          "item": 313,
+          "count": 1
+         }
+        ]
+       },
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_empty",
+       "args": [
+        "spoil_57"
+       ],
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_leather_sign_read",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "loot_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_57",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_leather_sign_read",
+     "value": true,
+     "next": {
+      "out": "loot_1"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 311,
+          "count": 1
+         },
+         {
+          "item": 312,
+          "count": 1
+         },
+         {
+          "item": 313,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_stairs_15_2_locked",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 74
+      }
+     ],
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 15,
+     "y": 2,
+     "change": "tile",
+     "value": "0xb",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge7_stairs_15_2_locked",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-8",
+   "title": "B7-8 · Die Schatztruhe",
+   "notes": "Münzen `binge7_treasure_coins_heller` (Start 500000 H). Plündern ist Frevel (`binge7_sacrilege`); ist der Satz danach leer, `binge7_treasure_plundered` := 1 und es bleibt nur der Beutesatz. Abbruch des Menüs: Ingerimm −100.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 6,
+    "loot": 2,
+    "text": 4,
+    "mc": 2,
+    "effect": 4,
+    "counter": 2,
+    "set_flag": 2,
+    "input_number": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Truhe (18,16) (Objektcode 0x68)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_treasure_plundered",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "loot_1",
+      "false": "text_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_58",
+     "persistent": true,
+     "dynamic": true,
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 20
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 21
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2",
+      "o2": "if_5",
+      "cancelled": "effect_4"
+     },
+     "cancelable": true
+    },
+    "loot_2": {
+     "type": "loot",
+     "stock": "spoil_58",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "loot_2",
+      "false": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Dies ist Ingerimms Hort. Wer ihn plündert, frevelt am Gott selbst – und Ingerimms Zorn ist tödlich: Die Glutplatten auf dem Rückweg werden keinen von Euch verschonen. Wollt Ihr es wirklich tun?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "loot_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_taken_any",
+       "args": [
+        "spoil_58"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_empty",
+       "args": [
+        "spoil_58"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 78
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{money:binge7_treasure_coins_heller}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+binge7_treasure_coins_heller",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge7_treasure_coins_heller",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_sacrilege",
+     "value": true,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_treasure_plundered",
+     "value": true,
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "text_4",
+      "true": "input_number_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "input_number_1": {
+     "type": "input_number",
+     "counter": "tmp_offering",
+     "min": "0",
+     "max": "money/10",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_offering",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-tmp_offering*10",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+tmp_offering",
+     "god": 11,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "binge7_treasure_coins_heller",
+     "op": "add",
+     "value": "tmp_offering*10",
+     "next": {}
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-100",
+     "god": 11,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-9",
+   "title": "B7-9 · Der Salamanderstein",
+   "notes": "Tauschen: ein Asthenilschwert (Item 235) der Gruppe wird abgegeben (hat sie keins, gilt es trotzdem als Tausch), `binge7_stone_traded_for_sword` := 1. Mitnehmen: Frevel. Danach: getauscht und Schwert geschmiedet → Beutesatz 0x3e (das Schwert; Nehmen gilt laut Original als Frevel).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 9,
+    "loot": 4,
+    "set_flag": 5,
+    "text": 6,
+    "mc": 4,
+    "diary": 1,
+    "remove_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Truhe (18,18) (Objektcode 0x68)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_salamander_stone_taken",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_stone_traded_for_sword",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "if_7"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_golem_dead",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "loot_1",
+      "false": "text_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_59",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_taken_any",
+       "args": [
+        "spoil_59"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_salamander_stone_taken",
+     "value": true,
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 25
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 26
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "loot_2",
+      "o2": "if_5"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 75
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_salamander_stone_taken",
+     "value": true,
+     "next": {}
+    },
+    "loot_2": {
+     "type": "loot",
+     "stock": "spoil_59",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_taken_any",
+       "args": [
+        "spoil_59"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "remove_item_1"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 235,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "set_flag_3",
+      "not_found": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge7_stone_traded_for_sword",
+     "value": true,
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "loot_3": {
+     "type": "loot",
+     "stock": "spoil_59",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "loot_3",
+      "false": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Der Stein gehört Ingerimm. Wer ihn ohne Gegengabe nimmt, frevelt am Gott – und Ingerimms Zorn ist tödlich: Die Glutplatten auf dem Rückweg werden keinen von Euch verschonen. Wollt Ihr es wirklich tun?",
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "loot_3"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_taken_any",
+       "args": [
+        "spoil_59"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 27
+      }
+     ],
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "binge7_sacrilege",
+     "value": true,
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_stone_traded_for_sword",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_sword_forged",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_8",
+      "false": "text_6"
+     }
+    },
+    "loot_4": {
+     "type": "loot",
+     "stock": "spoil_62",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "loot_4",
+      "false": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Das Schwert habt Ihr gegen den Stein gegeben; es gehört nun Ingerimm. Wer es sich zurückholt, frevelt am Gott – und Ingerimms Zorn ist tödlich: Die Glutplatten auf dem Rückweg werden keinen von Euch verschonen. Wollt Ihr es wirklich tun?",
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "loot_4"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_taken_any",
+       "args": [
+        "spoil_62"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "binge7_sacrilege",
+     "value": true,
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 79
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-10",
+   "title": "B7-10 · Die Zisterne",
+   "notes": "Gitter weg: `binge7_cistern_grate_removed`, jemand nass: `binge7_someone_wet`. Nass werden: 10 % Dumpfschädel, beim Untersuchen der Öffnung 20 %. Zurückschieben mit zweitem Helden (BG43/BG44): der erste überlässt es dem zweiten, der GE +2 ablegt – Deutung der Textreihenfolge.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 9,
+    "text": 17,
+    "mc": 3,
+    "each_hero": 1,
+    "effect": 13,
+    "select_hero": 5,
+    "hidden_check": 3,
+    "comment": 4,
+    "set_flag": 9,
+    "combat": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (6,7) (Objektcode 0x6a, K7CISTER)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_cistern_grate_removed",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_12"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 31
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 32
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1",
+      "o2": "effect_6"
+     }
+    },
+    "each_hero_1": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "text_3"
+     },
+     "has_status": "sooty"
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "=0",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "refill_water",
+     "args": [],
+     "next": {
+      "out": "each_hero_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 30
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     },
+     "text_args": [
+      "{hero:each_hero_1}"
+     ]
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "value",
+     "amount": "+2",
+     "value": {
+      "kind": "attribute",
+      "id": "charisma"
+     },
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "status_remove",
+     "status": "sooty",
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_5",
+      "success": "text_6"
+     },
+     "ref": "select_hero_1"
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 36
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "timer",
+       "timer": "water_protection",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_7",
+      "false": "comment_1"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "numbskull",
+     "next": {
+      "out": "comment_1"
+     },
+     "chance": 10
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 34
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_someone_wet",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_giant_amoebas_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_4",
+      "true": "text_7"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_cistern_grate_removed",
+     "value": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 35
+      }
+     ],
+     "next": {
+      "out": "set_flag_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge7_cistern_grate_removed",
+     "value": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "166",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_4",
+      "fled": "text_9"
+     },
+     "replace_enemies": [
+      206,
+      206,
+      206
+     ]
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Das Gitter ist weg, und das Wasser liegt still. Zu still: Es spiegelt nicht. Dann wölbt es sich, schwappt über den Rand und schwappt nicht wieder zurück. Grünlicher Schleim quillt über die Steine, mit einem dunklen Kern darin, groß wie ein Kopf. Aus dem Schleim ragt ein Unterarmknochen und zeigt zufällig genau auf Euch.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "binge7_giant_amoebas_defeated",
+     "value": true,
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Der letzte Klumpen zerfließt und tropft durch die Ritzen im Boden. Übrig bleibt, was die Riesenamöben nicht verdauen konnten: ein paar Knochen, eine Gürtelschnalle und eine Handvoll blitzblanker Münzen. Das Wasser in der Zisterne ist jetzt ganz klar. Ihr trinkt trotzdem erst einmal nichts davon.",
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+(2W6)*100",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Ihr stürzt davon, und hinter Euch schwappt es enttäuscht. Als Ihr Euch umdreht, zieht sich der Schleim langsam in die Zisterne zurück.",
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "binge7_cistern_grate_removed",
+     "value": false,
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_someone_wet",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_10",
+      "false": "text_11"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 38
+      }
+     ],
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "timer",
+       "timer": "water_protection",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_9",
+      "false": "comment_2"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "numbskull",
+     "next": {
+      "out": "comment_2"
+     },
+     "chance": 20
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 37
+      }
+     ],
+     "next": {
+      "out": "set_flag_6"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "set_flag_6": {
+     "type": "set_flag",
+     "flag": "binge7_someone_wet",
+     "value": true,
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 39
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "effect_10",
+      "o1": "effect_11"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-10",
+     "god": 11,
+     "next": {}
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "set_flag_7": {
+     "type": "set_flag",
+     "flag": "binge7_cistern_grate_removed",
+     "value": false,
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_someone_wet",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_2",
+      "false": "if_7"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_13"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 40
+      }
+     ],
+     "next": {
+      "out": "set_flag_7"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}"
+     ]
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "false": "select_hero_3",
+      "true": "select_hero_4"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_14",
+      "success": "text_15"
+     },
+     "ref": "select_hero_3"
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "timer",
+       "timer": "water_protection",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_12",
+      "false": "comment_3"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "status_add",
+     "status": "numbskull",
+     "next": {
+      "out": "comment_3"
+     },
+     "chance": 10
+    },
+    "comment_3": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "set_flag_7"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 41
+      }
+     ],
+     "next": {
+      "out": "set_flag_8"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_3:er}",
+      "{hero:select_hero_3:er}"
+     ]
+    },
+    "set_flag_8": {
+     "type": "set_flag",
+     "flag": "binge7_someone_wet",
+     "value": true,
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 42
+      }
+     ],
+     "next": {
+      "out": "set_flag_7"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_5"
+     }
+    },
+    "select_hero_5": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": "select_hero_4",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_3"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_16",
+      "success": "text_17"
+     },
+     "ref": "select_hero_5"
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "timer",
+       "timer": "water_protection",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_13",
+      "false": "comment_4"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_5",
+     "stat": "status_add",
+     "status": "numbskull",
+     "next": {
+      "out": "comment_4"
+     },
+     "chance": 10
+    },
+    "comment_4": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "set_flag_7"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "set_flag_9"
+     },
+     "text_args": [
+      "{hero:select_hero_4}",
+      "{hero:select_hero_5}",
+      "{hero:select_hero_5}"
+     ]
+    },
+    "set_flag_9": {
+     "type": "set_flag",
+     "flag": "binge7_someone_wet",
+     "value": true,
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "set_flag_7"
+     },
+     "text_args": [
+      "{hero:select_hero_5}",
+      "{hero:select_hero_4}",
+      "{hero:select_hero_5:er}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-11",
+   "title": "B7-11 · Die Steintür (Vorderseite)",
+   "notes": "`binge7_parchment_read` setzt das Benutzen des Pergaments. Fackel (Item 22): die Tür verschwindet (Kacheln (11,10) := 3, (12,10) := 5).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 1,
+    "text": 6,
+    "mc": 1,
+    "select_hero": 1,
+    "item_handover": 1,
+    "map_change": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (11,10) (Objektcode 0x6b, K7DOOR3)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_parchment_read",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 46
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 45
+      }
+     ],
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 47
+      }
+     ],
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "item_handover_1": {
+     "type": "item_handover",
+     "accept": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 22,
+        "count": 1
+       }
+      ]
+     },
+     "consume": false,
+     "next": {
+      "accepted": "text_5",
+      "rejected": "text_6"
+     },
+     "hero_ref": "select_hero_1"
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 48
+      }
+     ],
+     "next": {
+      "out": "item_handover_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 49
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 11,
+     "y": 10,
+     "change": "tile",
+     "value": "0x3",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 12,
+     "y": 10,
+     "change": "tile",
+     "value": "0x5",
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 50
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-11-Rückseite",
+   "title": "B7-11-Rückseite · Die Steintür (Rückseite)",
+   "notes": "Von innen lässt sie sich nicht öffnen – der Weg hinaus ist der Ausgang (B7-2). Bis zu drei Runden.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "text": 5,
+    "mc": 1,
+    "counter": 2,
+    "select_hero": 1,
+    "if": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf (11,10) mit Objektcode 0x70 (nach dem Schließen)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 52
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 53
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_3"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_round",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_round",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "ref": null,
+     "next": {
+      "out": "text_4",
+      "none": "counter_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 56
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_round",
+       "op": "<",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 57
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-11-Zeit",
+   "title": "B7-11-Zeit · Die Steintür schließt sich",
+   "notes": "Etwa 10 Minuten nach dem Schwert schließt sich die Tür (Kachel 0x23), sofern die Gruppe in Ebene 7 ist.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 2,
+    "map_change": 1,
+    "counter": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Zeitgeber alle 5 Spielminuten, solange `binge7_stone_door_close_countdown` > 0 (nach dem Schwert, B7-13)",
+     "clock": {
+      "every_minutes": 5
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge7_stone_door_close_countdown",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "counter_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "BINGE7"
+       ]
+      }
+     ],
+     "next": {
+      "true": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 11,
+     "y": 10,
+     "change": "tile",
+     "value": "0x23",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge7_stone_door_close_countdown",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "binge7_stone_door_close_countdown",
+     "op": "add",
+     "value": -1,
+     "min": 0,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-12",
+   "title": "B7-12 · Der Golem",
+   "notes": "Auftritt: CD-Fassung Video GOLEM_1, Medaillon GOLEM_2, Schmieden GOLEM_3. ③ Gespräch mit dem Golem (Gesprächskomponente); hat die Gruppe danach das Steinmedaillon (Item 316), wird es verbraucht (`binge7_medallion_given`), sonst Angriff. Hitze: jeder Held ohne das Lederzeug am Körper stirbt (Schaden = LE). Schmiedezeit `binge7_forging_time_left` := 5 (5-Minuten-Takte).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 5,
+    "text": 8,
+    "mc": 2,
+    "media": 3,
+    "combat": 1,
+    "set_flag": 5,
+    "travel_to": 1,
+    "dialog": 1,
+    "select_hero": 2,
+    "remove_item": 1,
+    "counter": 1,
+    "each_hero": 3,
+    "effect": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (8,16), (9,16), (8,17), (9,17) oder Blick auf den Amboss (7,13) (Objektcode 0x6d), solange weder geschmiedet (`binge7_sword_forged`) noch begonnen (`binge7_forging_started`) noch der Golem tot ist (`binge7_golem_dead`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_sword_forged",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_forging_started",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_golem_dead",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 58
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 59
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 60
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "BINGE7.LTX",
+         "index": 61
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_3",
+      "o2": "travel_to_1",
+      "o3": "dialog_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "cd_version",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "media_1",
+      "false": "text_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "video",
+     "file": "GOLEM_1",
+     "next": {
+      "out": "text_1"
+     },
+     "speech": [
+      53,
+      54,
+      55,
+      56,
+      58,
+      59
+     ]
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 98,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "combat_1",
+      "false": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Der Golem ist Ingerimms Diener. Wer ihn angreift, frevelt am Gott – und Ingerimms Zorn ist tödlich: Die Glutplatten auf dem Rückweg werden keinen von Euch verschonen. Wollt Ihr es wirklich tun?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "combat_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_golem_dead",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_sword_forged",
+     "value": true,
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge7_sacrilege",
+     "value": true,
+     "next": {}
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE7",
+     "x": 12,
+     "y": 10,
+     "dir": null,
+     "special": "",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 316,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "combat_1",
+      "true": "media_2"
+     }
+    },
+    "dialog_1": {
+     "type": "dialog",
+     "dialog": "binge.GOLEM2",
+     "partner": "Golem",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "media_3",
+      "out": "if_5"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": true
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "video",
+     "file": "GOLEM_2",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 62
+      },
+      {
+       "file": "BINGE7.LTX",
+       "index": 63
+      },
+      {
+       "file": "BINGE7.LTX",
+       "index": 64
+      }
+     ],
+     "next": {
+      "out": "remove_item_1"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 316,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "binge7_medallion_given",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "binge7_forging_started",
+     "value": true,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge7_forging_time_left",
+     "op": "set",
+     "value": 5,
+     "next": {}
+    },
+    "media_3": {
+     "type": "media",
+     "kind": "video",
+     "file": "GOLEM_3",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 67
+      },
+      {
+       "file": "BINGE7.LTX",
+       "index": 68
+      }
+     ],
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "each_hero_1": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "effect_1",
+      "after": "set_flag_5"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": true
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "le",
+     "amount": "-le",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_2",
+      "false": "text_7"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_5",
+      "out": "text_6"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": true
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 65
+      }
+     ],
+     "next": {
+      "out": "each_hero_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seine}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:ihm}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:seinem}"
+     ]
+    },
+    "each_hero_2": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "effect_2",
+      "after": "set_flag_5"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": true
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 66
+      }
+     ],
+     "next": {
+      "out": "each_hero_2"
+     },
+     "text_args": [
+      "{heroes:each_hero_2}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_2",
+     "stat": "le",
+     "amount": "-le",
+     "next": {}
+    },
+    "each_hero_3": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "text_8",
+      "after": "set_flag_5"
+     },
+     "carrying": {
+      "items": [
+       311,
+       312,
+       313
+      ],
+      "slot": "body",
+      "all": true,
+      "negate": true
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Aus der Esse schlägt eine Welle glühender Hitze. Wer kein schützendes Leder trägt, bekommt kaum noch Luft und schleppt sich mit letzter Kraft aus dem Bereich der Glut.",
+     "next": {
+      "out": "each_hero_3"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "{hero:each_hero_3} erleidet schwere Verbrennungen.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_3",
+     "stat": "le",
+     "amount": "-(3W6+5)",
+     "next": {},
+     "limit": 1
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-13",
+   "title": "B7-13 · Das Schwert des Ingerimm",
+   "notes": "Ohne Tausch erhält die Gruppe das Asthenilschwert (Item 235); mit Tausch liegt es in der Steintruhe (B7-9, Beutesatz 0x3e).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 3,
+    "text": 4,
+    "dialog": 1,
+    "effect": 1,
+    "set_flag": 1,
+    "counter": 1,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf den Amboss (7,13) (Objektcode 0x6d) nach Schmiedebeginn (`binge7_forging_started`), bis es fertig ist (`binge7_sword_forged`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_forging_started",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "binge7_sword_forged",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge7_forging_time_left",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 69
+      }
+     ],
+     "next": {
+      "out": "dialog_1"
+     }
+    },
+    "dialog_1": {
+     "type": "dialog",
+     "dialog": "binge.GOLEM",
+     "partner": "",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_stone_traded_for_sword",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "text_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 72
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_sword_forged",
+     "value": true,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge7_stone_door_close_countdown",
+     "op": "set",
+     "value": 3,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 70
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE7.LTX",
+       "index": 71
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 235,
+     "count": 1,
+     "next": {
+      "out": "text_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-13-Zeit",
+   "title": "B7-13-Zeit · Schmiedezeit",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "counter": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Zeitgeber alle 5 Spielminuten, solange `binge7_forging_time_left` > 0",
+     "clock": {
+      "every_minutes": 5
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge7_forging_time_left",
+     "op": "add",
+     "value": -1,
+     "min": 0,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge7.B7-15",
+   "title": "B7-15 · Türen",
+   "notes": "Türsystem (DUNGEONS.md §3). (9,2): Tür 159, Schlosstyp 8, offen 0x34; (14,4): Tür 160, Schlosstyp 4, offen 0x33; (12,7): Tür 161, Schlosstyp 6, offen 0x33; (16,8): Tür 162, Schlosstyp 5, offen 0x34; (15,9): Tür 163, Schlosstyp 7, offen 0x33; (17,15): Tür 164, Schlosstyp 4, offen 0x34.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 7",
+   "next_ids": {
+    "if": 12,
+    "effect": 6,
+    "map_change": 6
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf eine Tür (Objektcode 1), außer (13,2)/(13,3) (B7-6) – Godot übergibt die Türnummer (tmp_door_number)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 159
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "if_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "159"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "159"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 9,
+     "y": 2,
+     "change": "tile",
+     "value": "0x34",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 160
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "if_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "160"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "160"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 14,
+     "y": 4,
+     "change": "tile",
+     "value": "0x33",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 161
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "if_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "161"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "161"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 12,
+     "y": 7,
+     "change": "tile",
+     "value": "0x33",
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 162
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "if_9"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "162"
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "162"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 16,
+     "y": 8,
+     "change": "tile",
+     "value": "0x34",
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 163
+      }
+     ],
+     "next": {
+      "true": "effect_5",
+      "false": "if_11"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "163"
+     ],
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "163"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_5"
+     }
+    },
+    "map_change_5": {
+     "type": "map_change",
+     "location": "",
+     "x": 15,
+     "y": 9,
+     "change": "tile",
+     "value": "0x33",
+     "next": {}
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 164
+      }
+     ],
+     "next": {
+      "true": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "164"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "164"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_6"
+     }
+    },
+    "map_change_6": {
+     "type": "map_change",
+     "location": "",
+     "x": 17,
+     "y": 15,
+     "change": "tile",
+     "value": "0x34",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

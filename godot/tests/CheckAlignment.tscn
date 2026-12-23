@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tests/check_alignment.gd" id="1_pruef"]
+[ext_resource type="Script" path="res://locations/map_loader.gd" id="2_krtld"]
+
+[node name="CheckAlignment" type="Node3D"]
+script = ExtResource("1_pruef")
+
+[node name="Map" type="Node3D" parent="."]
+script = ExtResource("2_krtld")
+map = "KVIRASIM"

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="HeroClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/hero_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_class = 1
+male_name = "Gaukler"
+female_name = "Gauklerin"
+spellcaster = false
+min_attributes = {"MU": 11, "FF": 12, "GE": 13}
+max_negative_attributes = {"AG": 7}
+skill_increases = 20
+spell_increases = 0
+forbidden_items = PackedInt32Array(80, 11, 113, 103, 18, 20, 12, 101, 111, 54, 106, 82, 119, 114, 158, 178, 197, 198, 278, 257, 214, 66, 317, 133, 140, 105, 43, 298, 348)
+start_skills = Dictionary[String, int]({"Waffenlos": 4, "Hiebwaffen": 1, "Stichwaffen": 3, "Schwerter": 1, "Aexte": 0, "Speere": 1, "Zweihaender": -2, "Schusswaffen": 0, "Wurfwaffen": 3, "Akrobatik": 5, "Klettern": 5, "Koerperbeherrschung": 5, "Reiten": 3, "Schleichen": 4, "Schwimmen": 1, "Selbstbeherrschung": 0, "Tanzen": 5, "Verstecken": 4, "Zechen": 2, "Alchimie": -2, "Alte Sprachen": -4, "Geographie": 3, "Geschichte": -4, "Goetter/Kulte": 1, "Kriegskunst": -6, "Lesen": -2, "Magiekunde": -2, "Sprachen": 2, "Bekehren": -4, "Betoeren": 2, "Feilschen": 1, "Gassenwissen": 3, "Luegen": 4, "Menschenkenntnis": 2, "Schaetzen": 2, "Abrichten": 3, "Fahrzeuge": 0, "Falschspielen": 4, "Gift heilen": 0, "Krankheit heilen": 0, "Wunden heilen": 2, "Musizieren": 4, "Schloesser knacken": 2, "Taschendieb": 2, "Faehrtensuchen": -3, "Fesseln": 5, "Orientierung": -1, "Pflanzenkunde": -3, "Tierkunde": -2, "Wildnisleben": -3, "Gefahrensinn": 1, "Sinnesschaerfe": 1})
+start_spells = Dictionary[String, int]({})
+start_life = 30
+start_astral = 0
+height_range = Vector2i(150, 188)
+weight_offset = 120
+start_money = Array[Vector3i]([Vector3i(14, 5, 5), Vector3i(19, 100, 100), Vector3i(20, 300, 300)])
+creation_spells = PackedInt32Array()
+attribute_preference = PackedStringArray("GE", "FF", "MU", "KK", "KL", "CH", "IN")
+negative_preference = PackedStringArray("AG", "JZ", "HA", "RA", "TA", "GG", "NG")
+mr_bonus = 2
+transferable_increases = 0
+auto_skills = PackedStringArray("Akrobatik", "Koerperbeherrschung", "Stichwaffen", "Musizieren", "Waffenlos", "Wurfwaffen", "Tanzen", "Akrobatik", "Klettern", "Koerperbeherrschung", "Falschspielen", "Geographie", "Sprachen", "Schleichen", "Betoeren", "Menschenkenntnis", "Gassenwissen", "Wunden heilen", "Gefahrensinn", "Selbstbeherrschung", "Musizieren", "Reiten", "Fesseln", "Goetter/Kulte", "Luegen")
+auto_skill_targets = PackedInt32Array(11, 11, 99, 11, 99, 99, 99, 99, 11, 99, 99, 99, 11, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99)
+auto_spells = PackedInt32Array()

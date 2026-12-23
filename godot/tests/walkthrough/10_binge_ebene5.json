@@ -1,0 +1,18 @@
+{
+ "titel": "Kapitel 10: Binge Ebene 5 – Tür mit dem Kupferschlüssel, Hinterhalt mit Steinmedaillon, Wasserrad, Schacht hinab",
+ "quelle": "Reihenfolge nach der Star-Trail-Komplettlösung (Lord Marcus Dracon); DUNGEONS.md 7 (B5-1, B5-2, B5-4) und Beutesatz 0x29",
+ "start": "09_binge_ebene4",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"gehe": [6, 3]},
+  {"erwarte": {"merker": "binge5_ambush_defeated", "wert": 1}},
+  {"erwarte": {"gegenstand": 316}},
+  {"kontrollpunkt": "10_binge_ebene5_medaillon"},
+  {"antworten": ["Ja"]},
+  {"klopfe": [10, 3]},
+  {"erwarte": {"merker": "binge5_water_wheel_turned", "wert": 1}},
+  {"klopfe": [11, 18]},
+  {"erwarte": {"karte": "BINGE6A"}},
+  {"kontrollpunkt": "10_binge_ebene5"}
+ ]
+}

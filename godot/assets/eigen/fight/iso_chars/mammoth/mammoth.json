@@ -1,0 +1,1512 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 44,
+ "footprint": [
+  3,
+  3
+ ],
+ "_hinweis": "Eigene Grafik (tools/mammut_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_se_001.png",
+      "size": [
+       74,
+       56
+      ],
+      "top_left": [
+       -33,
+       -48
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_s_001.png",
+      "size": [
+       32,
+       63
+      ],
+      "top_left": [
+       -16,
+       -50
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_sw_001.png",
+      "size": [
+       74,
+       56
+      ],
+      "top_left": [
+       -41,
+       -48
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_w_001.png",
+      "size": [
+       88,
+       57
+      ],
+      "top_left": [
+       -49,
+       -50
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_nw_001.png",
+      "size": [
+       74,
+       71
+      ],
+      "top_left": [
+       -41,
+       -56
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_n_001.png",
+      "size": [
+       32,
+       77
+      ],
+      "top_left": [
+       -16,
+       -61
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_ne_001.png",
+      "size": [
+       74,
+       70
+      ],
+      "top_left": [
+       -33,
+       -56
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/stand/mammoth_stand_e_001.png",
+      "size": [
+       88,
+       57
+      ],
+      "top_left": [
+       -39,
+       -50
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/corpse/mammoth_corpse_001.png",
+      "size": [
+       82,
+       51
+      ],
+      "top_left": [
+       -42,
+       -44
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_se_001.png",
+      "size": [
+       74,
+       58
+      ],
+      "top_left": [
+       -30,
+       -47
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_se_002.png",
+      "size": [
+       74,
+       58
+      ],
+      "top_left": [
+       -26,
+       -45
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_se_003.png",
+      "size": [
+       73,
+       56
+      ],
+      "top_left": [
+       -23,
+       -43
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_sw_001.png",
+      "size": [
+       73,
+       58
+      ],
+      "top_left": [
+       -43,
+       -46
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_sw_002.png",
+      "size": [
+       73,
+       59
+      ],
+      "top_left": [
+       -46,
+       -45
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_sw_003.png",
+      "size": [
+       73,
+       56
+      ],
+      "top_left": [
+       -50,
+       -43
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_nw_001.png",
+      "size": [
+       74,
+       65
+      ],
+      "top_left": [
+       -44,
+       -57
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_nw_002.png",
+      "size": [
+       74,
+       69
+      ],
+      "top_left": [
+       -48,
+       -59
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_nw_003.png",
+      "size": [
+       73,
+       70
+      ],
+      "top_left": [
+       -50,
+       -60
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_ne_001.png",
+      "size": [
+       73,
+       72
+      ],
+      "top_left": [
+       -30,
+       -58
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_ne_002.png",
+      "size": [
+       73,
+       67
+      ],
+      "top_left": [
+       -27,
+       -59
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/step/mammoth_step_ne_003.png",
+      "size": [
+       73,
+       69
+      ],
+      "top_left": [
+       -23,
+       -60
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_se_001.png",
+      "size": [
+       74,
+       58
+      ],
+      "top_left": [
+       -30,
+       -47
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_se_002.png",
+      "size": [
+       75,
+       59
+      ],
+      "top_left": [
+       -27,
+       -45
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_se_003.png",
+      "size": [
+       73,
+       57
+      ],
+      "top_left": [
+       -23,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_se_004.png",
+      "size": [
+       73,
+       55
+      ],
+      "top_left": [
+       -20,
+       -41
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_se_005.png",
+      "size": [
+       73,
+       56
+      ],
+      "top_left": [
+       -17,
+       -40
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_se_006.png",
+      "size": [
+       73,
+       56
+      ],
+      "top_left": [
+       -13,
+       -38
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_sw_001.png",
+      "size": [
+       73,
+       58
+      ],
+      "top_left": [
+       -43,
+       -46
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_sw_002.png",
+      "size": [
+       72,
+       60
+      ],
+      "top_left": [
+       -45,
+       -44
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_sw_003.png",
+      "size": [
+       74,
+       57
+      ],
+      "top_left": [
+       -50,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_sw_004.png",
+      "size": [
+       74,
+       58
+      ],
+      "top_left": [
+       -54,
+       -42
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_sw_005.png",
+      "size": [
+       73,
+       58
+      ],
+      "top_left": [
+       -57,
+       -40
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_sw_006.png",
+      "size": [
+       73,
+       56
+      ],
+      "top_left": [
+       -60,
+       -38
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_nw_001.png",
+      "size": [
+       74,
+       65
+      ],
+      "top_left": [
+       -44,
+       -57
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_nw_002.png",
+      "size": [
+       75,
+       67
+      ],
+      "top_left": [
+       -48,
+       -58
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_nw_003.png",
+      "size": [
+       73,
+       70
+      ],
+      "top_left": [
+       -50,
+       -61
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_nw_004.png",
+      "size": [
+       73,
+       72
+      ],
+      "top_left": [
+       -53,
+       -63
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_nw_005.png",
+      "size": [
+       73,
+       67
+      ],
+      "top_left": [
+       -56,
+       -64
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_nw_006.png",
+      "size": [
+       73,
+       70
+      ],
+      "top_left": [
+       -60,
+       -65
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_ne_001.png",
+      "size": [
+       73,
+       72
+      ],
+      "top_left": [
+       -30,
+       -58
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_ne_002.png",
+      "size": [
+       72,
+       73
+      ],
+      "top_left": [
+       -27,
+       -60
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_ne_003.png",
+      "size": [
+       74,
+       66
+      ],
+      "top_left": [
+       -24,
+       -61
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_ne_004.png",
+      "size": [
+       74,
+       65
+      ],
+      "top_left": [
+       -20,
+       -62
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_ne_005.png",
+      "size": [
+       73,
+       68
+      ],
+      "top_left": [
+       -16,
+       -64
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/mammoth/double_step/mammoth_double_step_ne_006.png",
+      "size": [
+       73,
+       69
+      ],
+      "top_left": [
+       -13,
+       -65
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_se_001.png",
+      "size": [
+       79,
+       67
+      ],
+      "top_left": [
+       -36,
+       -57
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_se_002.png",
+      "size": [
+       78,
+       78
+      ],
+      "top_left": [
+       -39,
+       -65
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_se_003.png",
+      "size": [
+       80,
+       82
+      ],
+      "top_left": [
+       -36,
+       -68
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_se_004.png",
+      "size": [
+       75,
+       60
+      ],
+      "top_left": [
+       -37,
+       -52
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_sw_001.png",
+      "size": [
+       81,
+       75
+      ],
+      "top_left": [
+       -43,
+       -61
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_sw_002.png",
+      "size": [
+       85,
+       78
+      ],
+      "top_left": [
+       -46,
+       -67
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_sw_003.png",
+      "size": [
+       82,
+       78
+      ],
+      "top_left": [
+       -44,
+       -67
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_sw_004.png",
+      "size": [
+       82,
+       82
+      ],
+      "top_left": [
+       -45,
+       -67
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_nw_001.png",
+      "size": [
+       81,
+       87
+      ],
+      "top_left": [
+       -43,
+       -68
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_nw_002.png",
+      "size": [
+       78,
+       79
+      ],
+      "top_left": [
+       -38,
+       -62
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_nw_003.png",
+      "size": [
+       81,
+       104
+      ],
+      "top_left": [
+       -44,
+       -85
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_nw_004.png",
+      "size": [
+       75,
+       78
+      ],
+      "top_left": [
+       -38,
+       -60
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_ne_001.png",
+      "size": [
+       80,
+       85
+      ],
+      "top_left": [
+       -36,
+       -69
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_ne_002.png",
+      "size": [
+       88,
+       81
+      ],
+      "top_left": [
+       -40,
+       -61
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_ne_003.png",
+      "size": [
+       81,
+       104
+      ],
+      "top_left": [
+       -37,
+       -85
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/magic_hit/mammoth_magic_hit_ne_004.png",
+      "size": [
+       84,
+       76
+      ],
+      "top_left": [
+       -37,
+       -59
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_se_001.png",
+      "size": [
+       72,
+       69
+      ],
+      "top_left": [
+       -33,
+       -63
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_se_002.png",
+      "size": [
+       65,
+       71
+      ],
+      "top_left": [
+       -31,
+       -73
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_se_003.png",
+      "size": [
+       71,
+       55
+      ],
+      "top_left": [
+       -34,
+       -45
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_se_004.png",
+      "size": [
+       73,
+       52
+      ],
+      "top_left": [
+       -28,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_se_005.png",
+      "size": [
+       74,
+       68
+      ],
+      "top_left": [
+       -28,
+       -60
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_se_006.png",
+      "size": [
+       75,
+       55
+      ],
+      "top_left": [
+       -31,
+       -48
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_sw_001.png",
+      "size": [
+       72,
+       71
+      ],
+      "top_left": [
+       -39,
+       -63
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_sw_002.png",
+      "size": [
+       67,
+       70
+      ],
+      "top_left": [
+       -34,
+       -73
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_sw_003.png",
+      "size": [
+       71,
+       55
+      ],
+      "top_left": [
+       -37,
+       -45
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_sw_004.png",
+      "size": [
+       75,
+       54
+      ],
+      "top_left": [
+       -45,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_sw_005.png",
+      "size": [
+       67,
+       65
+      ],
+      "top_left": [
+       -37,
+       -55
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_sw_006.png",
+      "size": [
+       71,
+       56
+      ],
+      "top_left": [
+       -40,
+       -48
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_nw_001.png",
+      "size": [
+       72,
+       96
+      ],
+      "top_left": [
+       -39,
+       -81
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_nw_002.png",
+      "size": [
+       65,
+       106
+      ],
+      "top_left": [
+       -34,
+       -91
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_nw_003.png",
+      "size": [
+       71,
+       64
+      ],
+      "top_left": [
+       -37,
+       -49
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_nw_004.png",
+      "size": [
+       73,
+       71
+      ],
+      "top_left": [
+       -45,
+       -56
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_nw_005.png",
+      "size": [
+       74,
+       96
+      ],
+      "top_left": [
+       -46,
+       -81
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_nw_006.png",
+      "size": [
+       75,
+       78
+      ],
+      "top_left": [
+       -44,
+       -63
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_ne_001.png",
+      "size": [
+       72,
+       95
+      ],
+      "top_left": [
+       -33,
+       -81
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_ne_002.png",
+      "size": [
+       67,
+       105
+      ],
+      "top_left": [
+       -33,
+       -91
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_ne_003.png",
+      "size": [
+       71,
+       63
+      ],
+      "top_left": [
+       -34,
+       -49
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_ne_004.png",
+      "size": [
+       75,
+       70
+      ],
+      "top_left": [
+       -30,
+       -56
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_ne_005.png",
+      "size": [
+       67,
+       100
+      ],
+      "top_left": [
+       -30,
+       -86
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/attack/mammoth_attack_ne_006.png",
+      "size": [
+       71,
+       80
+      ],
+      "top_left": [
+       -31,
+       -66
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_se_001.png",
+      "size": [
+       68,
+       56
+      ],
+      "top_left": [
+       -34,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_se_002.png",
+      "size": [
+       63,
+       57
+      ],
+      "top_left": [
+       -34,
+       -51
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_se_003.png",
+      "size": [
+       71,
+       55
+      ],
+      "top_left": [
+       -34,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_se_004.png",
+      "size": [
+       74,
+       53
+      ],
+      "top_left": [
+       -34,
+       -47
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_sw_001.png",
+      "size": [
+       76,
+       58
+      ],
+      "top_left": [
+       -42,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_sw_002.png",
+      "size": [
+       77,
+       59
+      ],
+      "top_left": [
+       -42,
+       -51
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_sw_003.png",
+      "size": [
+       71,
+       55
+      ],
+      "top_left": [
+       -37,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_sw_004.png",
+      "size": [
+       74,
+       55
+      ],
+      "top_left": [
+       -40,
+       -47
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_nw_001.png",
+      "size": [
+       68,
+       71
+      ],
+      "top_left": [
+       -34,
+       -56
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_nw_002.png",
+      "size": [
+       64,
+       72
+      ],
+      "top_left": [
+       -29,
+       -57
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_nw_003.png",
+      "size": [
+       71,
+       64
+      ],
+      "top_left": [
+       -37,
+       -49
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_nw_004.png",
+      "size": [
+       74,
+       68
+      ],
+      "top_left": [
+       -40,
+       -53
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_ne_001.png",
+      "size": [
+       76,
+       70
+      ],
+      "top_left": [
+       -34,
+       -56
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_ne_002.png",
+      "size": [
+       77,
+       70
+      ],
+      "top_left": [
+       -35,
+       -56
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_ne_003.png",
+      "size": [
+       71,
+       63
+      ],
+      "top_left": [
+       -34,
+       -49
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/parry/mammoth_parry_ne_004.png",
+      "size": [
+       74,
+       67
+      ],
+      "top_left": [
+       -34,
+       -53
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/petrified/mammoth_petrified_se_001.png",
+      "size": [
+       74,
+       56
+      ],
+      "top_left": [
+       -33,
+       -48
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/petrified/mammoth_petrified_sw_001.png",
+      "size": [
+       74,
+       56
+      ],
+      "top_left": [
+       -41,
+       -48
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/petrified/mammoth_petrified_nw_001.png",
+      "size": [
+       74,
+       71
+      ],
+      "top_left": [
+       -41,
+       -56
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/petrified/mammoth_petrified_ne_001.png",
+      "size": [
+       74,
+       70
+      ],
+      "top_left": [
+       -33,
+       -56
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_001.png",
+      "size": [
+       73,
+       57
+      ],
+      "top_left": [
+       -40,
+       -49
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_002.png",
+      "size": [
+       72,
+       71
+      ],
+      "top_left": [
+       -39,
+       -63
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_003.png",
+      "size": [
+       73,
+       71
+      ],
+      "top_left": [
+       -40,
+       -64
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_004.png",
+      "size": [
+       72,
+       61
+      ],
+      "top_left": [
+       -39,
+       -53
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_005.png",
+      "size": [
+       76,
+       57
+      ],
+      "top_left": [
+       -41,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_006.png",
+      "size": [
+       78,
+       57
+      ],
+      "top_left": [
+       -41,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_007.png",
+      "size": [
+       73,
+       52
+      ],
+      "top_left": [
+       -39,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_008.png",
+      "size": [
+       75,
+       52
+      ],
+      "top_left": [
+       -39,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_009.png",
+      "size": [
+       80,
+       49
+      ],
+      "top_left": [
+       -40,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_010.png",
+      "size": [
+       83,
+       49
+      ],
+      "top_left": [
+       -42,
+       -41
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_011.png",
+      "size": [
+       81,
+       51
+      ],
+      "top_left": [
+       -42,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_012.png",
+      "size": [
+       82,
+       51
+      ],
+      "top_left": [
+       -42,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_013.png",
+      "size": [
+       82,
+       51
+      ],
+      "top_left": [
+       -42,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/mammoth/die/mammoth_die_014.png",
+      "size": [
+       82,
+       51
+      ],
+      "top_left": [
+       -42,
+       -44
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

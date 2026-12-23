@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbf20g8s48r1l"]
+
+[ext_resource type="Script" uid="uid://eglf57bwypny" path="res://locations/automap/automap.gd" id="4_atmap"]
+[ext_resource type="TileSet" uid="uid://pe7s8qea7do4" path="res://assets/eigen/automap/pfeile_tileset.tres" id="6_pfeil"]
+[ext_resource type="Script" uid="uid://dvafwxre5xaeu" path="res://locations/automap/automap_info_label.gd" id="7_infolbl"]
+[ext_resource type="Script" uid="uid://vo10847mc4py" path="res://locations/automap/automap_coordinates_label.gd" id="8_koolbl"]
+[ext_resource type="Texture2D" uid="uid://dhn2hc3mcvu2d" path="res://assets/eigen/ui/automap/paper_tile.png" id="9_paper"]
+[ext_resource type="FontFile" uid="uid://c3jqybndws3qy" path="res://assets/eigen/fonts/CelticTime_ger.ttf" id="10_celtic"]
+
+[node name="Automap" type="CanvasLayer"]
+layer = 2
+script = ExtResource("4_atmap")
+
+[node name="Frame" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043, 0.047, 0.055, 0.902)
+
+[node name="View" type="Control" parent="Frame"]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Paper" type="NinePatchRect" parent="Frame/View"]
+layout_mode = 0
+texture = ExtResource("9_paper")
+patch_margin_left = 40
+patch_margin_top = 34
+patch_margin_right = 40
+patch_margin_bottom = 34
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Layer" type="TileMapLayer" parent="Frame/View"]
+texture_filter = 1
+
+[node name="Player" type="TileMapLayer" parent="Frame/View"]
+texture_filter = 1
+tile_set = ExtResource("6_pfeil")
+
+[node name="Marker" type="Panel" parent="Frame"]
+layout_mode = 0
+
+[node name="InfoLabel" type="Label" parent="Frame"]
+layout_mode = 0
+theme_override_fonts/font = ExtResource("10_celtic")
+theme_override_font_sizes/font_size = 16
+script = ExtResource("7_infolbl")
+
+[node name="CoordinatesLabel" type="Label" parent="Frame"]
+layout_mode = 0
+theme_override_fonts/font = ExtResource("10_celtic")
+theme_override_font_sizes/font_size = 16
+script = ExtResource("8_koolbl")
+
+[node name="HintLabel" type="Label" parent="Frame"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -28.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("10_celtic")
+theme_override_font_sizes/font_size = 16
+text = "Mausrad ändert die Größe, mittlere Maustaste (Mausrad-Klick) verschiebt das Bild."
+horizontal_alignment = 2
+vertical_alignment = 2

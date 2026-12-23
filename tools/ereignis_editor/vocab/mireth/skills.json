@@ -1,0 +1,579 @@
+{
+ "_source": "Erzeugt von build_vocab_mireth.py aus docs/mireth/charaktere; danach frei anpassbar. trained_only = nur geschult (◆).",
+ "skill_categories": [
+  {
+   "id": "body",
+   "name": "Körper"
+  },
+  {
+   "id": "social",
+   "name": "Gesellschaft"
+  },
+  {
+   "id": "nature",
+   "name": "Natur"
+  },
+  {
+   "id": "healing",
+   "name": "Heilkunde"
+  },
+  {
+   "id": "craft",
+   "name": "Handwerk"
+  },
+  {
+   "id": "knowledge",
+   "name": "Wissen"
+  },
+  {
+   "id": "senses",
+   "name": "Sinne"
+  }
+ ],
+ "skills": [
+  {
+   "id": "climbing",
+   "name": "Klettern",
+   "category": "body",
+   "check": [
+    "courage",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": "swimming",
+   "name": "Schwimmen",
+   "category": "body",
+   "check": [
+    "courage",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": "stealth",
+   "name": "Schleichen",
+   "category": "body",
+   "check": [
+    "courage",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": "hiding",
+   "name": "Verstecken",
+   "category": "body",
+   "check": [
+    "intuition",
+    "agility",
+    "agility"
+   ]
+  },
+  {
+   "id": "acrobatics",
+   "name": "Akrobatik",
+   "category": "body",
+   "check": [
+    "courage",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": "body_control",
+   "name": "Körperbeherrschung",
+   "category": "body",
+   "check": [
+    "courage",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": "riding",
+   "name": "Reiten",
+   "category": "body",
+   "check": [
+    "intuition",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": "marching",
+   "name": "Marschieren",
+   "category": "body",
+   "check": [
+    "constitution",
+    "constitution",
+    "strength"
+   ]
+  },
+  {
+   "id": "dancing",
+   "name": "Tanzen",
+   "category": "body",
+   "check": [
+    "intuition",
+    "agility",
+    "presence"
+   ]
+  },
+  {
+   "id": "carousing",
+   "name": "Zechen",
+   "category": "body",
+   "check": [
+    "intellect",
+    "constitution",
+    "constitution"
+   ]
+  },
+  {
+   "id": "self_control",
+   "name": "Selbstbeherrschung",
+   "category": "body",
+   "check": [
+    "courage",
+    "courage",
+    "constitution"
+   ]
+  },
+  {
+   "id": "persuasion",
+   "name": "Überreden",
+   "category": "social",
+   "check": [
+    "courage",
+    "intellect",
+    "presence"
+   ]
+  },
+  {
+   "id": "haggling",
+   "name": "Feilschen",
+   "category": "social",
+   "check": [
+    "intellect",
+    "intuition",
+    "presence"
+   ]
+  },
+  {
+   "id": "lying",
+   "name": "Lügen",
+   "category": "social",
+   "check": [
+    "courage",
+    "intuition",
+    "presence"
+   ]
+  },
+  {
+   "id": "human_nature",
+   "name": "Menschenkenntnis",
+   "category": "social",
+   "check": [
+    "intellect",
+    "intuition",
+    "intuition"
+   ]
+  },
+  {
+   "id": "streetwise",
+   "name": "Gassenwissen",
+   "category": "social",
+   "check": [
+    "intellect",
+    "intuition",
+    "presence"
+   ]
+  },
+  {
+   "id": "etiquette",
+   "name": "Etikette",
+   "category": "social",
+   "check": [
+    "intellect",
+    "intuition",
+    "presence"
+   ]
+  },
+  {
+   "id": "seduction",
+   "name": "Betören",
+   "category": "social",
+   "check": [
+    "intuition",
+    "presence",
+    "presence"
+   ]
+  },
+  {
+   "id": "intimidation",
+   "name": "Einschüchtern",
+   "category": "social",
+   "check": [
+    "courage",
+    "strength",
+    "presence"
+   ]
+  },
+  {
+   "id": "wilderness",
+   "name": "Wildnisleben",
+   "category": "nature",
+   "check": [
+    "intellect",
+    "intuition",
+    "constitution"
+   ],
+   "covers": "Sammeln, Wasser finden, Lager und Feuer, Wetter lesen"
+  },
+  {
+   "id": "hunting",
+   "name": "Jagen",
+   "category": "nature",
+   "check": [
+    "courage",
+    "intuition",
+    "agility"
+   ],
+   "covers": "Pirsch, Ansitz, Fallen stellen, Ausweiden"
+  },
+  {
+   "id": "fishing",
+   "name": "Fischen",
+   "category": "nature",
+   "check": [
+    "intuition",
+    "agility",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "tracking",
+   "name": "Fährtensuchen",
+   "category": "nature",
+   "check": [
+    "intellect",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": "orientation",
+   "name": "Orientierung",
+   "category": "nature",
+   "check": [
+    "intellect",
+    "intuition",
+    "intuition"
+   ]
+  },
+  {
+   "id": "plant_lore",
+   "name": "Pflanzenkunde",
+   "category": "nature",
+   "check": [
+    "intellect",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "animal_lore",
+   "name": "Tierkunde",
+   "category": "nature",
+   "check": [
+    "courage",
+    "intellect",
+    "intuition"
+   ],
+   "covers": "Tierverhalten, Lasttiere, Reittiere, Abrichten"
+  },
+  {
+   "id": "heal_wounds",
+   "name": "Wunden heilen",
+   "category": "healing",
+   "check": [
+    "intellect",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "heal_disease",
+   "name": "Krankheiten heilen",
+   "category": "healing",
+   "check": [
+    "courage",
+    "intellect",
+    "intuition"
+   ]
+  },
+  {
+   "id": "heal_poison",
+   "name": "Gift heilen",
+   "category": "healing",
+   "check": [
+    "intellect",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "woodworking",
+   "name": "Holzbearbeitung",
+   "category": "craft",
+   "check": [
+    "intellect",
+    "dexterity",
+    "strength"
+   ]
+  },
+  {
+   "id": "smithing",
+   "name": "Schmieden",
+   "category": "craft",
+   "check": [
+    "dexterity",
+    "strength",
+    "constitution"
+   ]
+  },
+  {
+   "id": "leatherworking",
+   "name": "Lederarbeiten",
+   "category": "craft",
+   "check": [
+    "intellect",
+    "dexterity",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "tailoring",
+   "name": "Schneidern und Flicken",
+   "category": "craft",
+   "check": [
+    "intellect",
+    "dexterity",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "cooking",
+   "name": "Kochen",
+   "category": "craft",
+   "check": [
+    "intellect",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "mining",
+   "name": "Bergbau",
+   "category": "craft",
+   "check": [
+    "intellect",
+    "strength",
+    "constitution"
+   ]
+  },
+  {
+   "id": "boating",
+   "name": "Boote",
+   "category": "craft",
+   "check": [
+    "intuition",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": "driving",
+   "name": "Fuhrwerk",
+   "category": "craft",
+   "check": [
+    "intuition",
+    "dexterity",
+    "strength"
+   ]
+  },
+  {
+   "id": "mechanics",
+   "name": "Mechanik (Fallen entschärfen, Getriebe)",
+   "category": "craft",
+   "check": [
+    "intellect",
+    "dexterity",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "lockpicking",
+   "name": "Schlösser öffnen",
+   "category": "craft",
+   "check": [
+    "intuition",
+    "dexterity",
+    "dexterity"
+   ],
+   "trained_only": true
+  },
+  {
+   "id": "pickpocket",
+   "name": "Taschendiebstahl",
+   "category": "craft",
+   "check": [
+    "courage",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": "gambling",
+   "name": "Falschspiel",
+   "category": "craft",
+   "check": [
+    "courage",
+    "dexterity",
+    "presence"
+   ]
+  },
+  {
+   "id": "music",
+   "name": "Musizieren",
+   "category": "craft",
+   "check": [
+    "intuition",
+    "dexterity",
+    "presence"
+   ]
+  },
+  {
+   "id": "reading",
+   "name": "Lesen und Schreiben",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intellect",
+    "dexterity"
+   ],
+   "trained_only": true
+  },
+  {
+   "id": "old_scripts",
+   "name": "Alte Zeichen",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intellect",
+    "intuition"
+   ],
+   "trained_only": true,
+   "covers": "Eisenzeitliche, Königsschrift"
+  },
+  {
+   "id": "history",
+   "name": "Geschichte",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intellect",
+    "intuition"
+   ],
+   "covers": "auch Länderkunde"
+  },
+  {
+   "id": "path_lore",
+   "name": "Pfadkunde",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intuition",
+    "intuition"
+   ],
+   "covers": "Bräuche, das Maß, Zeichen der Geister, auch die Kirchen und Kulte"
+  },
+  {
+   "id": "magic_lore",
+   "name": "Magiekunde",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intellect",
+    "intuition"
+   ],
+   "trained_only": true,
+   "covers": "Geistermord, Magierkönige"
+  },
+  {
+   "id": "warfare",
+   "name": "Kriegskunst",
+   "category": "knowledge",
+   "check": [
+    "courage",
+    "intellect",
+    "presence"
+   ]
+  },
+  {
+   "id": "reckoning",
+   "name": "Rechenkunst",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intellect",
+    "dexterity"
+   ],
+   "covers": "Maß, Handel, Buchführung"
+  },
+  {
+   "id": "appraisal",
+   "name": "Schätzen",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intuition",
+    "intuition"
+   ]
+  },
+  {
+   "id": "alchemy",
+   "name": "Alchemie",
+   "category": "knowledge",
+   "check": [
+    "intellect",
+    "intellect",
+    "dexterity"
+   ],
+   "trained_only": true,
+   "covers": "Tränke, Salben, Gifte, Pulver und Brandtöpfe"
+  },
+  {
+   "id": "perception",
+   "name": "Sinnesschärfe",
+   "category": "senses",
+   "check": [
+    "intellect",
+    "intuition",
+    "intuition"
+   ]
+  },
+  {
+   "id": "danger_sense",
+   "name": "Gefahrensinn",
+   "category": "senses",
+   "check": [
+    "courage",
+    "intuition",
+    "intuition"
+   ]
+  }
+ ]
+}

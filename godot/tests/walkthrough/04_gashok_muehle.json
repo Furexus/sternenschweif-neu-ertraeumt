@@ -1,0 +1,16 @@
+{
+ "titel": "Kapitel 4: Gashok – Mühlenruine und Gerlanje (Hinweis auf Artherion)",
+ "quelle": "Reihenfolge nach der Star-Trail-Komplettlösung (Lord Marcus Dracon); Abläufe ORTE_UND_EREIGNISSE.md 6 (G9, G14), GESPRAECHE.md (GASINFO2)",
+ "start": "03_reise_gashok",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"erwarte": {"karte": "GASHOK"}},
+  {"antworten": [0]},
+  {"klopfe": [4, 29]},
+  {"erwarte": {"merker": "gashok_mill_ruin_searched", "wert": 1}},
+  {"antworten": ["mill", "artherion", "getoff"]},
+  {"gespraech": "gashok.GASINFO2"},
+  {"erwarte": {"merker": "game_artherion_hint_2", "wert": 1}},
+  {"kontrollpunkt": "04_gashok_muehle"}
+ ]
+}

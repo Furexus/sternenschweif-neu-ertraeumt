@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://locations/map_loader.gd" id="1_map"]
+[ext_resource type="Resource" path="res://audio/music/dsa/041_FINAL.tres" id="2_music"]
+
+[node name="FINAL1" type="Node3D"]
+script = ExtResource("1_map")
+map = "FINAL1"
+place = 2
+start_field = Vector2i(28, 1)
+start_facing = 0
+dungeon_number = 1
+dungeon_shade = Vector2i(16, 31)
+palette = "FIN1PAL"
+music = ExtResource("2_music")
+
+[node name="Props" type="Node3D" parent="."]

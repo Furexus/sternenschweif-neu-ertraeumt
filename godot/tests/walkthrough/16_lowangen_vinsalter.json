@@ -1,0 +1,17 @@
+{
+ "titel": "Kapitel 16: Lowangen – Vinsalter für Dragan",
+ "quelle": "Dracon (Star Trail, Lowangen); ORTE_UND_EREIGNISSE.md LW18",
+ "hinweis": "Vinsalter lässt sich oft erst nach mehreren Besuchen überzeugen; die verdeckte CH-Probe +4 legt der erste Held ab, deshalb geht Tjalf (CH 15) voran. Zuerst sammelt die Gruppe ein, wer bei der Verfolgung Gavrons zurückgeblieben ist. Bis zum nächsten Morgen wartet die Gruppe in der Herberge „Svelltjepalast“ (dort ruht der Hunger).",
+ "start": "15_salamanderstein",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"sammle": true},
+  {"vorn": "Tjalf"},
+  {"wiederhole": [{"antworten": ["Dragan schickt uns", "wichtig für uns", "mißliche Lage"]}, {"klopfe": [22, 19]}], "zwischen": [{"klopfe": [24, 22]}, {"zeit": {"bis": 9}}, {"verlasse": true}], "bis": {"held": "Vinsalter"}, "max": 12},
+  {"kontrollpunkt": "16_vinsalter"},
+  {"klopfe": [1, 23]},
+  {"erwarte": {"merker": "lowangen_dragan_quests_done", "wert": 1}},
+  {"kontrollpunkt": "16_lowangen_vinsalter"},
+  {"zeige_karte": true}
+ ]
+}

@@ -1,0 +1,1805 @@
+[gd_scene load_steps=47 format=3 uid="uid://cbc1s786cg6fl"]
+
+[ext_resource type="Script" uid="uid://chekorqoex8fx" path="res://ui/screens/character_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://jybbj324rchf" path="res://ui/themes/character_screen_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://b4vcae73wyvpo" path="res://assets/eigen/ui/character_screen/background_tile_update.png" id="3_tile"]
+[ext_resource type="Texture2D" uid="uid://ekosgyx3tnhh" path="res://assets/eigen/ui/character_screen/gui_char_arrow_left.png" id="5_arrowl"]
+[ext_resource type="Texture2D" uid="uid://iecpd0use4vm" path="res://assets/eigen/ui/character_screen/gui_char_arrow_right.png" id="6_arrowr"]
+[ext_resource type="PackedScene" path="res://ui/common/EnergyBars.tscn" id="7_bars"]
+[ext_resource type="FontFile" uid="uid://c3jqybndws3qy" path="res://assets/eigen/fonts/CelticTime_ger.ttf" id="f_celtic"]
+[ext_resource type="FontFile" uid="uid://bj41aw58rpxwi" path="res://assets/eigen/fonts/pixelrund/pixelrund_14.fnt" id="f_pixelrund_14"]
+[ext_resource type="FontFile" uid="uid://hoodh1dh7njo" path="res://assets/eigen/fonts/pixelrund/pixelrund_20.fnt" id="f_pixelrund_20"]
+[ext_resource type="Script" uid="uid://bti3m76phf5o3" path="res://ui/common/hover_frame.gd" id="h_frame"]
+[ext_resource type="Script" uid="uid://d1yd1bjy315j1" path="res://ui/common/marquee_label.gd" id="h_marquee"]
+[ext_resource type="Script" uid="uid://3dio68gknuor" path="res://ui/common/hover_tooltip.gd" id="h_tip"]
+[ext_resource type="PackedScene" path="res://ui/screens/LootPanel.tscn" id="p_loot"]
+[ext_resource type="PackedScene" path="res://ui/screens/SkillListPage.tscn" id="p_page"]
+[ext_resource type="Texture2D" uid="uid://o134tv76x6j5" path="res://assets/eigen/ui/character_screen/status/poison.png" id="s_poison"]
+[ext_resource type="Texture2D" uid="uid://kymjk7cgbdug" path="res://assets/eigen/ui/character_screen/status/sick.png" id="s_sick"]
+[ext_resource type="Texture2D" uid="uid://bui2p0t31f25y" path="res://assets/eigen/ui/character_screen/status/stone.png" id="s_stone"]
+[ext_resource type="Texture2D" uid="uid://c1csftatqfw2m" path="res://assets/eigen/ui/character_screen/status/uncon.png" id="s_uncon"]
+[ext_resource type="Texture2D" uid="uid://bwlas3oyq0y5" path="res://assets/eigen/ui/character_screen/body.png" id="t_body"]
+[ext_resource type="Texture2D" uid="uid://dk08ub7fe0wth" path="res://assets/eigen/ui/character_screen/combat_socket.png" id="t_combat_socket"]
+[ext_resource type="Texture2D" uid="uid://c4qvp7vvc5hcj" path="res://assets/eigen/ui/character_screen/filler.png" id="t_filler"]
+[ext_resource type="Texture2D" uid="uid://wba2dmu30bf7" path="res://assets/eigen/ui/character_screen/food_bar.png" id="t_food_bar"]
+[ext_resource type="Texture2D" uid="uid://cnd6v3lbhyev5" path="res://assets/eigen/ui/character_screen/food_icon.png" id="t_food_icon"]
+[ext_resource type="Texture2D" uid="uid://c2rb450ley7u5" path="res://assets/eigen/ui/character_screen/item_select.png" id="t_item_select"]
+[ext_resource type="Texture2D" uid="uid://bnfuqtgq6pohy" path="res://assets/eigen/ui/character_screen/journal.png" id="t_journal"]
+[ext_resource type="Texture2D" uid="uid://23j4h8eokh6r" path="res://assets/eigen/ui/character_screen/advancement.png" id="t_level_up"]
+[ext_resource type="Texture2D" uid="uid://bt6df1wtr7dvb" path="res://assets/eigen/ui/character_screen/minus.png" id="t_minus"]
+[ext_resource type="Texture2D" uid="uid://f7cslhyil7ki" path="res://assets/eigen/ui/character_screen/paper_attributes.png" id="t_paper_attributes"]
+[ext_resource type="Texture2D" uid="uid://cfdabp4fgbuv5" path="res://assets/eigen/ui/character_screen/paper_bottom.png" id="t_paper_bottom"]
+[ext_resource type="Texture2D" uid="uid://dqryorx7p0dta" path="res://assets/eigen/ui/character_screen/paper_combat.png" id="t_paper_combat"]
+[ext_resource type="Texture2D" uid="uid://dgwd1kpsbfvwa" path="res://assets/eigen/ui/character_screen/paper_left.png" id="t_paper_left"]
+[ext_resource type="Texture2D" uid="uid://bng1i8ogj3qbh" path="res://assets/eigen/ui/character_screen/paper_money.png" id="t_paper_money"]
+[ext_resource type="Texture2D" uid="uid://dteu6vbpq12o1" path="res://assets/eigen/ui/character_screen/paper_top.png" id="t_paper_top"]
+[ext_resource type="Texture2D" uid="uid://b7rae2umdt51" path="res://assets/eigen/ui/character_screen/plus.png" id="t_plus"]
+[ext_resource type="Texture2D" uid="uid://p4npv4256my" path="res://assets/eigen/ui/character_screen/sword.png" id="t_sword"]
+[ext_resource type="Texture2D" uid="uid://cqgngjb5cgyno" path="res://assets/eigen/ui/character_screen/water_bar.png" id="t_water_bar"]
+[ext_resource type="Texture2D" uid="uid://cctwooqasw0sr" path="res://assets/eigen/ui/character_screen/water_icon.png" id="t_water_icon"]
+[ext_resource type="Texture2D" uid="uid://dmhwjehlwdtfb" path="res://assets/eigen/ui/character_screen/weapon_filler.png" id="t_weapon_filler"]
+[ext_resource type="Texture2D" uid="uid://ce542s8nsp3me" path="res://assets/eigen/ui/character_screen/weapons/unarmed.png" id="w_unarmed"]
+
+[sub_resource type="SystemFont" id="SystemFont_nameclass"]
+font_names = PackedStringArray("Segoe UI", "Arial", "Tahoma")
+antialiasing = 0
+hinting = 2
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_zone"]
+
+[sub_resource type="StyleBoxEmpty" id="btn_focus"]
+
+[sub_resource type="StyleBoxFlat" id="btn_disabled"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.4, 0.22, 0.08, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="btn_hover"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.62, 0.32, 0.08, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.46, 0.22, 0.04, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5725, 0.2863, 0.0627, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[node name="CharacterScreen" type="CanvasLayer"]
+layer = 3
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 0
+texture = ExtResource("3_tile")
+stretch_mode = 1
+
+[node name="Layout" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Filler" type="TextureRect" parent="Layout"]
+layout_mode = 0
+offset_left = 56.0
+mouse_filter = 2
+texture = ExtResource("t_filler")
+
+[node name="LeftPaper" type="TextureRect" parent="Layout"]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 109.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("t_paper_left")
+
+[node name="BackpackMargin" type="MarginContainer" parent="Layout/LeftPaper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 19
+theme_override_constants/margin_top = 38
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 0
+
+[node name="BackpackBox" type="VBoxContainer" parent="Layout/LeftPaper/BackpackMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="InventoryGrid" type="GridContainer" parent="Layout/LeftPaper/BackpackMargin/BackpackBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="InventorySlot_0" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_1" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_2" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_3" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_4" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_5" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_6" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_7" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_8" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_9" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_10" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_11" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_12" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_13" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_14" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InventorySlot_15" type="Panel" parent="Layout/LeftPaper/BackpackMargin/BackpackBox/InventoryGrid"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BackpackLabel" type="Label" parent="Layout/LeftPaper/BackpackMargin/BackpackBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+text = "Rucksack"
+horizontal_alignment = 1
+
+[node name="Sword" type="TextureRect" parent="Layout"]
+layout_mode = 0
+offset_left = 72.0
+mouse_filter = 2
+texture = ExtResource("t_sword")
+
+[node name="TopPaper" type="TextureRect" parent="Layout"]
+layout_mode = 0
+offset_left = 130.0
+offset_right = 640.0
+offset_bottom = 62.0
+mouse_filter = 2
+texture = ExtResource("t_paper_top")
+
+[node name="TopMargin" type="MarginContainer" parent="Layout/TopPaper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 198
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 8
+
+[node name="TopRow" type="HBoxContainer" parent="Layout/TopPaper/TopMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="APBox" type="VBoxContainer" parent="Layout/TopPaper/TopMargin/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="APLabel" type="Label" parent="Layout/TopPaper/TopMargin/TopRow/APBox"]
+layout_mode = 2
+text = "AP"
+horizontal_alignment = 1
+
+[node name="APValue" type="Label" parent="Layout/TopPaper/TopMargin/TopRow/APBox"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+theme_override_fonts/font = SubResource("SystemFont_nameclass")
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+
+[node name="LevelBox" type="VBoxContainer" parent="Layout/TopPaper/TopMargin/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="LevelLabel" type="Label" parent="Layout/TopPaper/TopMargin/TopRow/LevelBox"]
+layout_mode = 2
+text = "Stufe"
+horizontal_alignment = 1
+
+[node name="LevelRow" type="HBoxContainer" parent="Layout/TopPaper/TopMargin/TopRow/LevelBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="LevelValue" type="Label" parent="Layout/TopPaper/TopMargin/TopRow/LevelBox/LevelRow"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+theme_override_fonts/font = SubResource("SystemFont_nameclass")
+theme_override_font_sizes/font_size = 18
+text = "1"
+
+[node name="LevelUpArrows" type="TextureRect" parent="Layout/TopPaper/TopMargin/TopRow/LevelBox/LevelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("t_level_up")
+
+[node name="NameClassBox" type="VBoxContainer" parent="Layout/TopPaper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -25.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="Layout/TopPaper/NameClassBox"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+theme_override_fonts/font = ExtResource("f_pixelrund_20")
+theme_override_font_sizes/font_size = 20
+text = "Arbosh"
+
+[node name="Class" type="Label" parent="Layout/TopPaper/NameClassBox"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("f_pixelrund_14")
+theme_override_font_sizes/font_size = 14
+text = "Zwerg"
+
+[node name="CombatArea" type="HBoxContainer" parent="Layout"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 56.0
+offset_right = 241.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_constants/separation = -1
+
+[node name="WeaponFiller" type="TextureRect" parent="Layout/CombatArea"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 0
+texture = ExtResource("t_weapon_filler")
+
+[node name="WeaponMargin" type="MarginContainer" parent="Layout/CombatArea/WeaponFiller"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="WeaponCenter" type="CenterContainer" parent="Layout/CombatArea/WeaponFiller/WeaponMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="Layout/CombatArea/WeaponFiller/WeaponMargin/WeaponCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("w_unarmed")
+
+[node name="CombatPaper" type="TextureRect" parent="Layout/CombatArea"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("t_paper_combat")
+
+[node name="CombatMargin" type="MarginContainer" parent="Layout/CombatArea/CombatPaper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 4
+
+[node name="CombatRow" type="HBoxContainer" parent="Layout/CombatArea/CombatPaper/CombatMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ATBox" type="VBoxContainer" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 3
+
+[node name="ATLabel" type="Label" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/ATBox"]
+layout_mode = 2
+text = "AT"
+horizontal_alignment = 1
+
+[node name="ATSocket" type="TextureRect" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/ATBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("t_combat_socket")
+
+[node name="ATValue" type="Label" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/ATBox/ATSocket"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PABox" type="VBoxContainer" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 3
+
+[node name="PALabel" type="Label" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/PABox"]
+layout_mode = 2
+text = "PA"
+horizontal_alignment = 1
+
+[node name="PASocket" type="TextureRect" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/PABox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("t_combat_socket")
+
+[node name="PAValue" type="Label" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/PABox/PASocket"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BPBox" type="VBoxContainer" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 3
+
+[node name="BPLabel" type="Label" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/BPBox"]
+layout_mode = 2
+text = "BP"
+horizontal_alignment = 1
+
+[node name="BPSocket" type="TextureRect" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/BPBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("t_combat_socket")
+
+[node name="BPValue" type="Label" parent="Layout/CombatArea/CombatPaper/CombatMargin/CombatRow/BPBox/BPSocket"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BodyViewContainer" type="Control" parent="Layout"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 109.0
+offset_top = 115.0
+offset_right = 245.0
+offset_bottom = 351.0
+mouse_filter = 2
+
+[node name="BodyViewImage" type="TextureRect" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 236.0
+mouse_filter = 2
+texture = ExtResource("t_body")
+
+[node name="EyeZone" type="Panel" parent="Layout/BodyViewContainer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 23.0
+offset_right = 61.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_zone")
+
+[node name="MouthZone" type="Panel" parent="Layout/BodyViewContainer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 66.0
+offset_top = 25.0
+offset_right = 89.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_zone")
+
+[node name="00_HeadSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 44.0
+offset_right = 47.0
+offset_bottom = 68.0
+mouse_filter = 2
+
+[node name="01_UpperarmsSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 69.0
+offset_right = 31.0
+offset_bottom = 93.0
+mouse_filter = 2
+
+[node name="02_WristRSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 109.0
+offset_right = 35.0
+offset_bottom = 133.0
+mouse_filter = 2
+
+[node name="03_HandRSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 134.0
+offset_right = 44.0
+offset_bottom = 158.0
+mouse_filter = 2
+
+[node name="04_FingerRSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 160.0
+offset_right = 44.0
+offset_bottom = 184.0
+mouse_filter = 2
+
+[node name="05_LegsSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 185.0
+offset_right = 38.0
+offset_bottom = 209.0
+mouse_filter = 2
+
+[node name="06_ThighSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 208.0
+offset_right = 38.0
+offset_bottom = 232.0
+mouse_filter = 2
+
+[node name="07_NeckSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 41.0
+offset_right = 105.0
+offset_bottom = 65.0
+mouse_filter = 2
+
+[node name="08_ShoulderSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 62.0
+offset_right = 131.0
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="09_TorsoSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 88.0
+offset_right = 131.0
+offset_bottom = 112.0
+mouse_filter = 2
+
+[node name="10_WristLSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 113.0
+offset_right = 121.0
+offset_bottom = 137.0
+mouse_filter = 2
+
+[node name="11_HandLSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 139.0
+offset_right = 113.0
+offset_bottom = 163.0
+mouse_filter = 2
+
+[node name="12_FingerLSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 164.0
+offset_right = 113.0
+offset_bottom = 188.0
+mouse_filter = 2
+
+[node name="13_FootSlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 207.0
+offset_right = 116.0
+offset_bottom = 231.0
+mouse_filter = 2
+
+[node name="14_BellySlot" type="Panel" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 105.0
+offset_right = 78.0
+offset_bottom = 129.0
+mouse_filter = 2
+
+[node name="ItemSelect" type="TextureRect" parent="Layout/BodyViewContainer"]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 136.0
+offset_bottom = 17.0
+mouse_filter = 2
+texture = ExtResource("t_item_select")
+
+[node name="ItemName" type="Control" parent="Layout/BodyViewContainer/ItemSelect"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 1.0
+offset_right = -6.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("h_marquee")
+font = ExtResource("f_celtic")
+
+[node name="MoneyPaper" type="TextureRect" parent="Layout"]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 56.0
+offset_right = 281.0
+offset_bottom = 226.0
+mouse_filter = 2
+texture = ExtResource("t_paper_money")
+
+[node name="MoneyBox" type="VBoxContainer" parent="Layout/MoneyPaper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="DucatsUnit" type="Control" parent="Layout/MoneyPaper/MoneyBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 53)
+layout_mode = 2
+
+[node name="DucatsValue" type="Label" parent="Layout/MoneyPaper/MoneyBox/DucatsUnit"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 37.0
+offset_right = 34.0
+offset_bottom = 51.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SilverUnit" type="Control" parent="Layout/MoneyPaper/MoneyBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 58)
+layout_mode = 2
+
+[node name="SilverValue" type="Label" parent="Layout/MoneyPaper/MoneyBox/SilverUnit"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 44.0
+offset_right = 34.0
+offset_bottom = 58.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HellerUnit" type="Control" parent="Layout/MoneyPaper/MoneyBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 57)
+layout_mode = 2
+
+[node name="HellerValue" type="Label" parent="Layout/MoneyPaper/MoneyBox/HellerUnit"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 41.0
+offset_right = 34.0
+offset_bottom = 55.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NeedsBars" type="HBoxContainer" parent="Layout"]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 232.0
+offset_right = 281.0
+offset_bottom = 352.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ThirstBar" type="TextureRect" parent="Layout/NeedsBars"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("t_water_bar")
+
+[node name="ThirstFill" type="ColorRect" parent="Layout/NeedsBars/ThirstBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -60.0
+offset_right = 13.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.0314, 0.051, 0.298, 1)
+
+[node name="ThirstLevel" type="ColorRect" parent="Layout/NeedsBars/ThirstBar/ThirstFill"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.051, 0.102, 0.702, 1)
+
+[node name="ThirstIcon" type="TextureRect" parent="Layout/NeedsBars/ThirstBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+mouse_filter = 2
+texture = ExtResource("t_water_icon")
+
+[node name="HungerBar" type="TextureRect" parent="Layout/NeedsBars"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("t_food_bar")
+
+[node name="HungerFill" type="ColorRect" parent="Layout/NeedsBars/HungerBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -60.0
+offset_right = 13.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.29, 0.0275, 0, 1)
+
+[node name="HungerLevel" type="ColorRect" parent="Layout/NeedsBars/HungerBar/HungerFill"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.71, 0.082, 0.0196, 1)
+
+[node name="HungerIcon" type="TextureRect" parent="Layout/NeedsBars/HungerBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 8.0
+mouse_filter = 2
+texture = ExtResource("t_food_icon")
+
+[node name="AttributesPaper" type="TextureRect" parent="Layout"]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 57.0
+offset_right = 637.0
+offset_bottom = 243.0
+mouse_filter = 2
+texture = ExtResource("t_paper_attributes")
+
+[node name="AttributesMargin" type="MarginContainer" parent="Layout/AttributesPaper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 31
+
+[node name="AttributesBox" type="VBoxContainer" parent="Layout/AttributesPaper/AttributesMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="AttributeColumns" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 27
+
+[node name="PositiveColumn" type="VBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="PositiveHeader" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Gute Eigenschaften"
+
+[node name="MU_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="MU_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/MU_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mut"
+
+[node name="MU_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/MU_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="MU_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/MU_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MU_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/MU_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="KL_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="KL_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KL_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Klugheit"
+
+[node name="KL_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KL_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="KL_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KL_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="KL_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KL_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="CH_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="CH_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/CH_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Charisma"
+
+[node name="CH_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/CH_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="CH_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/CH_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CH_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/CH_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="FF_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="FF_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/FF_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fingerfertigkeit"
+
+[node name="FF_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/FF_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="FF_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/FF_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FF_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/FF_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="GE_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="GE_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/GE_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gewandheit"
+
+[node name="GE_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/GE_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="GE_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/GE_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="GE_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/GE_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="IN_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="IN_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/IN_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Intelligenz"
+
+[node name="IN_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/IN_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="IN_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/IN_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IN_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/IN_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="KK_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="KK_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KK_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Körperkraft"
+
+[node name="KK_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KK_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="KK_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KK_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="KK_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/PositiveColumn/KK_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="NegativeColumn" type="VBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="NegativeHeader" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Schlechte Eigenschaften"
+
+[node name="AG_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="AG_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/AG_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Aberglaube"
+
+[node name="AG_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/AG_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="AG_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/AG_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AG_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/AG_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_minus")
+
+[node name="HA_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="HA_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/HA_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Höhenangst"
+
+[node name="HA_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/HA_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="HA_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/HA_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HA_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/HA_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_minus")
+
+[node name="RA_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="RA_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/RA_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Raumangst"
+
+[node name="RA_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/RA_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="RA_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/RA_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RA_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/RA_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_minus")
+
+[node name="GG_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="GG_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/GG_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Goldgier"
+
+[node name="GG_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/GG_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="GG_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/GG_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="GG_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/GG_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_minus")
+
+[node name="TA_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="TA_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/TA_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Totenangst"
+
+[node name="TA_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/TA_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="TA_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/TA_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TA_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/TA_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_minus")
+
+[node name="NG_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="NG_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/NG_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Neugier"
+
+[node name="NG_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/NG_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="NG_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/NG_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NG_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/NG_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_minus")
+
+[node name="JZ_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="JZ_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/JZ_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jähzorn"
+
+[node name="JZ_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/JZ_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="JZ_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/JZ_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="JZ_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/AttributeColumns/NegativeColumn/JZ_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_minus")
+
+[node name="VitalsRow" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 27
+
+[node name="VitalsColumn" type="VBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="LE_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="LE_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/LE_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Lebensenergie"
+
+[node name="LE_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/LE_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="LE_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/LE_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LE_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/LE_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="AE_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="AE_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/AE_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Astralenergie"
+
+[node name="AE_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/AE_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "00 / 00"
+horizontal_alignment = 2
+
+[node name="AE_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/AE_Row"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AE_Mark" type="TextureButton" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/VitalsColumn/AE_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_plus")
+
+[node name="CombatValuesColumn" type="VBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="MR_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="MR_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn/MR_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Magieresistenz"
+
+[node name="MR_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn/MR_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="MR_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn/MR_Row"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RS_Row" type="HBoxContainer" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="RS_Name" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn/RS_Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rüstungsschutz"
+
+[node name="RS_Value" type="Label" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn/RS_Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="RS_MarkGap" type="Control" parent="Layout/AttributesPaper/AttributesMargin/AttributesBox/VitalsRow/CombatValuesColumn/RS_Row"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BottomPaper" type="TextureRect" parent="Layout"]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 233.0
+offset_right = 521.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("t_paper_bottom")
+
+[node name="BottomMargin" type="MarginContainer" parent="Layout/BottomPaper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 14
+
+[node name="BottomBox" type="VBoxContainer" parent="Layout/BottomPaper/BottomMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="DeityRow" type="HBoxContainer" parent="Layout/BottomPaper/BottomMargin/BottomBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 0
+theme_override_constants/separation = 6
+
+[node name="DeityTitle" type="Label" parent="Layout/BottomPaper/BottomMargin/BottomBox/DeityRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Schutzgott:"
+
+[node name="DeityLabel" type="Label" parent="Layout/BottomPaper/BottomMargin/BottomBox/DeityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ingerimm"
+
+[node name="StatusGrid" type="GridContainer" parent="Layout/BottomPaper/BottomMargin/BottomBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = -5
+columns = 2
+
+[node name="StatsRow" type="HBoxContainer" parent="Layout/BottomPaper/BottomMargin/BottomBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="StatsColumn" type="VBoxContainer" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow"]
+custom_minimum_size = Vector2(98, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -3
+
+[node name="StatHeight" type="Label" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 0
+text = "Größe:"
+
+[node name="StatWeight" type="Label" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 0
+text = "Gewicht:"
+
+[node name="StatLoad" type="Label" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 0
+text = "Last:"
+
+[node name="StatStamina" type="Label" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 0
+text = "Ausdauer:"
+
+[node name="StatusIcons" type="GridContainer" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 1
+columns = 2
+
+[node name="SickIcon" type="TextureRect" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatusIcons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(21, 23)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("s_sick")
+stretch_mode = 3
+
+[node name="StoneIcon" type="TextureRect" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatusIcons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(21, 23)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("s_stone")
+stretch_mode = 3
+
+[node name="PoisonIcon" type="TextureRect" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatusIcons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(21, 23)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("s_poison")
+stretch_mode = 3
+
+[node name="UnconIcon" type="TextureRect" parent="Layout/BottomPaper/BottomMargin/BottomBox/StatsRow/StatusIcons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(21, 23)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("s_uncon")
+stretch_mode = 3
+
+[node name="Buttons" type="VBoxContainer" parent="Layout"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 200.0
+offset_right = 636.0
+offset_bottom = 357.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 2
+
+[node name="Journal" type="TextureButton" parent="Layout/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_journal")
+
+[node name="AutoButton" type="Button" parent="Layout/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+tooltip_text = "Der Computer verteilt alle offenen Steigerungen dieses Helden."
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/focus = SubResource("btn_focus")
+theme_override_styles/disabled = SubResource("btn_disabled")
+theme_override_styles/hover = SubResource("btn_hover")
+theme_override_styles/pressed = SubResource("btn_pressed")
+theme_override_styles/normal = SubResource("btn_normal")
+text = "Computer verteilt"
+
+[node name="SpellsButton" type="Button" parent="Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/focus = SubResource("btn_focus")
+theme_override_styles/disabled = SubResource("btn_disabled")
+theme_override_styles/hover = SubResource("btn_hover")
+theme_override_styles/pressed = SubResource("btn_pressed")
+theme_override_styles/normal = SubResource("btn_normal")
+text = "Zauber"
+
+[node name="SkillsButton" type="Button" parent="Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/focus = SubResource("btn_focus")
+theme_override_styles/disabled = SubResource("btn_disabled")
+theme_override_styles/hover = SubResource("btn_hover")
+theme_override_styles/pressed = SubResource("btn_pressed")
+theme_override_styles/normal = SubResource("btn_normal")
+text = "Talente"
+
+[node name="AttributesButton" type="Button" parent="Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/focus = SubResource("btn_focus")
+theme_override_styles/disabled = SubResource("btn_disabled")
+theme_override_styles/hover = SubResource("btn_hover")
+theme_override_styles/pressed = SubResource("btn_pressed")
+theme_override_styles/normal = SubResource("btn_normal")
+text = "Eigenschaften"
+
+[node name="BackButton" type="Button" parent="Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/focus = SubResource("btn_focus")
+theme_override_styles/disabled = SubResource("btn_disabled")
+theme_override_styles/hover = SubResource("btn_hover")
+theme_override_styles/pressed = SubResource("btn_pressed")
+theme_override_styles/normal = SubResource("btn_normal")
+text = "Zurück zum Spiel"
+
+[node name="SkillsPage" parent="Layout" instance=ExtResource("p_page")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 112.0
+offset_top = 58.0
+offset_right = 516.0
+offset_bottom = 358.0
+tab_style = SubResource("btn_normal")
+tab_style_disabled = SubResource("btn_disabled")
+
+[node name="SpellsPage" parent="Layout" instance=ExtResource("p_page")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 112.0
+offset_top = 58.0
+offset_right = 516.0
+offset_bottom = 358.0
+kind = 1
+tab_style = SubResource("btn_normal")
+tab_style_disabled = SubResource("btn_disabled")
+
+[node name="PortraitRow" type="HBoxContainer" parent="Layout"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 110.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ArrowLeft" type="TextureButton" parent="Layout/PortraitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(13, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_arrowl")
+ignore_texture_size = true
+stretch_mode = 4
+flip_h = true
+
+[node name="Portrait" type="TextureRect" parent="Layout/PortraitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="EnergyBars" parent="Layout/PortraitRow" instance=ExtResource("7_bars")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ArrowRight" type="TextureButton" parent="Layout/PortraitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(13, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_arrowr")
+ignore_texture_size = true
+stretch_mode = 4
+flip_h = true
+
+[node name="LootPanel" parent="Layout" instance=ExtResource("p_loot")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 65.0
+offset_right = 246.0
+offset_bottom = 360.0
+
+[node name="HoverFrame" type="Control" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("h_frame")
+
+[node name="Tooltip" type="Control" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("h_tip")

@@ -1,0 +1,278 @@
+{
+ "titel": "Kapitel 23: Phex-Tempel unter Tiefhusen – Geheimtüren, Rätsel, Aufdeckspiel, Opferstock, Statue",
+ "quelle": "Dracon (Star Trail, Phex Temple); DUNGEONS.md 5 (PT3, PT6–PT25, Kampffelder, Geheimtüren)",
+ "hinweis": "Melina (beste Sinnesschärfe) geht voran: die Geheimtüren verlangen Sinnesschärfe +10 bis +20, ein Spieler sucht einfach noch einmal. Hensgers Tür (8,30), Geheimtüren (6,26) und (4,24); die Rätselplatte (16,14) will „NACHTS“ und gibt die Geheimtür (7,13) frei, dahinter das Aufdeckspiel (3,11) für die Geheimtür (4,2). Der Hinterhalt an der Boron-Statue (3,10) bringt den blauen Schlüssel für Tür 16; mehr als 50 Dukaten am Opferstock (29,14) öffnen (17,6) und schalten die Bolzenfalle ab. Über die Geheimtüren (21,2) und (26,8) zur Statue: verbeugen, die Auflösung anhören, gehen. Die Luke (30,3) führt hinaus nach Tiefhusen; dort behandelt der Heiler, was sich die Gruppe im Tempel eingefangen hat. Was Heiler und Heilkunde nicht heilen, heilt die Notfall-Testhilfe.",
+ "start": "22_phextempel",
+ "schritte": [
+  {
+   "testhilfe": "win auto on"
+  },
+  {
+   "vorn": {
+    "talent": "Sinnesschaerfe",
+    "erschwernis": 20
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      8,
+      30
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     8,
+     30
+    ]
+   },
+   "max": 4
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      6,
+      26
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     6,
+     26
+    ]
+   },
+   "max": 40
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      4,
+      24
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     4,
+     24
+    ]
+   },
+   "max": 40
+  },
+  {
+   "wiederhole": [
+    {
+     "antworten": [
+      "NACHTS"
+     ]
+    },
+    {
+     "klopfe": [
+      16,
+      14
+     ]
+    }
+   ],
+   "bis": {
+    "merker": "phextempel_riddle_plate_solved",
+    "wert": 1
+   },
+   "max": 4
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      7,
+      13
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     7,
+     13
+    ]
+   },
+   "max": 40
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      3,
+      11
+     ]
+    }
+   ],
+   "bis": {
+    "merker": "phextempel_memory_game_solved",
+    "wert": 1
+   },
+   "max": 4
+  },
+  {
+   "kontrollpunkt": "23_aufdeckspiel"
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      3,
+      10
+     ]
+    }
+   ],
+   "bis": {
+    "gegenstand": 308
+   },
+   "max": 3
+  },
+  {
+   "wiederhole": [
+    {
+     "antworten": [
+      "selbst etwas darbringen",
+      60
+     ]
+    },
+    {
+     "klopfe": [
+      29,
+      14
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     17,
+     6
+    ]
+   },
+   "max": 4
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      4,
+      2
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     4,
+     2
+    ]
+   },
+   "max": 60
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      21,
+      2
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     21,
+     2
+    ]
+   },
+   "max": 60
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      26,
+      8
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     26,
+     8
+    ]
+   },
+   "max": 60
+  },
+  {
+   "kontrollpunkt": "23_statue"
+  },
+  {
+   "antworten": [
+    "Euch vor der Statue verbeugen",
+    "Gehen"
+   ]
+  },
+  {
+   "gehe": [
+    26,
+    3
+   ]
+  },
+  {
+   "erwarte": {
+    "merker": "phextempel_statue_scene_seen",
+    "wert": 1
+   }
+  },
+  {
+   "erwarte": {
+    "merker": "tiefhusen_hensger_hostile",
+    "wert": 0
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      30,
+      3
+     ]
+    }
+   ],
+   "bis": {
+    "karte": "TIEFHUS"
+   },
+   "max": 4
+  },
+  {
+   "erwarte": {
+    "feld": [
+     20,
+     28
+    ]
+   }
+  },
+  {
+   "heiler": 7
+  },
+  {
+   "behandle": true
+  },
+  {
+   "notheilung": true
+  },
+  {
+   "satt": true
+  },
+  {
+   "zeige_gepaeck": true
+  },
+  {
+   "kontrollpunkt": "23_tiefhusen"
+  }
+ ]
+}

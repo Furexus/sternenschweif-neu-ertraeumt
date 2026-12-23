@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://combat/dice_formula.gd" id="1_dice"]
+[ext_resource type="SpriteFrames" path="res://assets/eigen/fight/iso_chars/vampire/vampire.tres" id="2_figure"]
+[ext_resource type="Texture2D" path="res://assets/eigen/fight/iso_chars/vampire/portrait.png" id="3_portrait"]
+[ext_resource type="Script" path="res://combat/enemy.gd" id="4_enemy"]
+
+[sub_resource type="Resource" id="d0"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 15
+
+[sub_resource type="Resource" id="d1"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 13
+
+[sub_resource type="Resource" id="d2"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 15
+
+[sub_resource type="Resource" id="d3"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 12
+
+[sub_resource type="Resource" id="d4"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 14
+
+[sub_resource type="Resource" id="d5"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 14
+
+[sub_resource type="Resource" id="d6"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 16
+
+[sub_resource type="Resource" id="d10"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 70
+
+[sub_resource type="Resource" id="d11"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d12"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 3
+
+[sub_resource type="Resource" id="d13"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 12
+
+[sub_resource type="Resource" id="d14"]
+script = ExtResource("1_dice")
+count = 1
+sides = 6
+modifier = 5
+
+[sub_resource type="Resource" id="d15"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d16"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d17"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d18"]
+script = ExtResource("1_dice")
+count = 1
+sides = 6
+modifier = 0
+
+[resource]
+script = ExtResource("4_enemy")
+monster_id = 200
+display_name = "Vampir"
+figure = ExtResource("2_figure")
+portrait = ExtResource("3_portrait")
+level = 8
+size = 1
+is_animal = false
+armed = true
+two_cell = false
+attributes = Dictionary[String, ExtResource("1_dice")]({
+"CH": SubResource("d2"),
+"FF": SubResource("d3"),
+"GE": SubResource("d4"),
+"IN": SubResource("d5"),
+"KK": SubResource("d6"),
+"KL": SubResource("d1"),
+"MU": SubResource("d0")
+})
+life = SubResource("d10")
+astral = SubResource("d11")
+armour = SubResource("d12")
+magic_resistance = SubResource("d13")
+attacks_per_round = 1
+attack = 15
+parry = 11
+damage_1 = SubResource("d14")
+damage_2 = SubResource("d15")
+movement_points = 8
+flee_at_life = 0
+missiles = 0
+missile_damage = SubResource("d16")
+throwing_weapons = 0
+throwing_damage = SubResource("d17")
+spell_type = 255
+immune_to_mundane_weapons = false
+immunity_flags = 0
+life_drain = SubResource("d18")
+ap_reward = 0

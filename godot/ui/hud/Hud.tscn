@@ -1,0 +1,318 @@
+[gd_scene load_steps=8 format=3 uid="uid://cxg1p4vkvms1v"]
+
+[ext_resource type="Script" uid="uid://b6fgt5qjo51pq" path="res://ui/hud/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://ds65wrll106y8" path="res://assets/eigen/ui/3d_ui/hud_frame.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://dqqnxp1sdfkxj" path="res://assets/eigen/ui/3d_ui/hud_socket.png" id="3_socket"]
+[ext_resource type="PackedScene" path="res://ui/common/EnergyBars.tscn" id="4_bars"]
+[ext_resource type="PackedScene" path="res://ui/hud/TimeDisplay.tscn" id="5_time"]
+[ext_resource type="FontFile" uid="uid://dl3b0enje3xdr" path="res://assets/nlt/ui/fonts/font_nvf.fnt" id="6_font"]
+
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/hud/pack_donkey.png" id="7_donkey"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TimeDisplay" parent="." instance=ExtResource("5_time")]
+offset_left = 500.0
+offset_top = 47.0
+offset_right = 621.0
+offset_bottom = 99.0
+
+[node name="Frame" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("2_frame")
+
+[node name="PlaceName" type="Label" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+offset_left = 10.0
+offset_top = 275.0
+offset_right = 505.0
+offset_bottom = 288.0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 8
+vertical_alignment = 1
+
+[node name="PackDonkey" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+offset_left = 478.0
+offset_top = 274.0
+offset_right = 494.0
+offset_bottom = 289.0
+mouse_default_cursor_shape = 2
+texture = ExtResource("7_donkey")
+
+[node name="Sockets" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Socket0" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 497.0
+offset_top = 120.0
+offset_right = 529.0
+offset_bottom = 149.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket1" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 120.0
+offset_right = 580.0
+offset_bottom = 149.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket2" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 120.0
+offset_right = 631.0
+offset_bottom = 149.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket2"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket3" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 497.0
+offset_top = 156.0
+offset_right = 529.0
+offset_bottom = 185.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket3"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket4" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 156.0
+offset_right = 580.0
+offset_bottom = 185.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket4"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket5" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 156.0
+offset_right = 631.0
+offset_bottom = 185.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket5"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket6" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 497.0
+offset_top = 192.0
+offset_right = 529.0
+offset_bottom = 221.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket6"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket7" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 192.0
+offset_right = 580.0
+offset_bottom = 221.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket7"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Socket8" type="TextureRect" parent="Sockets"]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 192.0
+offset_right = 631.0
+offset_bottom = 221.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="Icon" type="TextureRect" parent="Sockets/Socket8"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="AutomapArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 497.0
+offset_top = 120.0
+offset_right = 631.0
+offset_bottom = 245.0
+mouse_filter = 2
+
+[node name="Portraits" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Portrait0" type="TextureRect" parent="Portraits"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 294.0
+offset_right = 83.0
+offset_bottom = 358.0
+mouse_filter = 2
+
+[node name="Bars" parent="Portraits/Portrait0" instance=ExtResource("4_bars")]
+layout_mode = 0
+offset_left = 65.0
+offset_right = 76.0
+offset_bottom = 64.0
+
+[node name="Portrait1" type="TextureRect" parent="Portraits"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 294.0
+offset_right = 163.0
+offset_bottom = 358.0
+mouse_filter = 2
+
+[node name="Bars" parent="Portraits/Portrait1" instance=ExtResource("4_bars")]
+layout_mode = 0
+offset_left = 65.0
+offset_right = 76.0
+offset_bottom = 64.0
+
+[node name="Portrait2" type="TextureRect" parent="Portraits"]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 294.0
+offset_right = 243.0
+offset_bottom = 358.0
+mouse_filter = 2
+
+[node name="Bars" parent="Portraits/Portrait2" instance=ExtResource("4_bars")]
+layout_mode = 0
+offset_left = 65.0
+offset_right = 76.0
+offset_bottom = 64.0
+
+[node name="Portrait3" type="TextureRect" parent="Portraits"]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 294.0
+offset_right = 323.0
+offset_bottom = 358.0
+mouse_filter = 2
+
+[node name="Bars" parent="Portraits/Portrait3" instance=ExtResource("4_bars")]
+layout_mode = 0
+offset_left = 65.0
+offset_right = 76.0
+offset_bottom = 64.0
+
+[node name="Portrait4" type="TextureRect" parent="Portraits"]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 294.0
+offset_right = 403.0
+offset_bottom = 358.0
+mouse_filter = 2
+
+[node name="Bars" parent="Portraits/Portrait4" instance=ExtResource("4_bars")]
+layout_mode = 0
+offset_left = 65.0
+offset_right = 76.0
+offset_bottom = 64.0
+
+[node name="Portrait5" type="TextureRect" parent="Portraits"]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 294.0
+offset_right = 483.0
+offset_bottom = 358.0
+mouse_filter = 2
+
+[node name="Bars" parent="Portraits/Portrait5" instance=ExtResource("4_bars")]
+layout_mode = 0
+offset_left = 65.0
+offset_right = 76.0
+offset_bottom = 64.0
+
+[node name="PortraitGuest" type="TextureRect" parent="Portraits"]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 294.0
+offset_right = 609.0
+offset_bottom = 358.0
+mouse_filter = 2
+
+[node name="Bars" parent="Portraits/PortraitGuest" instance=ExtResource("4_bars")]
+layout_mode = 0
+offset_left = 65.0
+offset_right = 76.0
+offset_bottom = 64.0

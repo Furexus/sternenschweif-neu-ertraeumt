@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/common/popup_question.gd" id="1_question"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/popup/popup_frame.png" id="2_frame"]
+[ext_resource type="PackedScene" path="res://ui/common/PopupOption.tscn" id="4_option"]
+
+[node name="PopupQuestion" type="NinePatchRect"]
+offset_right = 160.0
+offset_bottom = 60.0
+texture = ExtResource("2_frame")
+patch_margin_left = 32
+patch_margin_top = 16
+patch_margin_right = 32
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("1_question")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Lines" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Question" type="RichTextLabel" parent="Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="Yes" parent="Margin/Lines" instance=ExtResource("4_option")]
+unique_name_in_owner = true
+layout_mode = 2
+own_text = "Ja"
+
+[node name="No" parent="Margin/Lines" instance=ExtResource("4_option")]
+unique_name_in_owner = true
+layout_mode = 2
+own_text = "Nein"

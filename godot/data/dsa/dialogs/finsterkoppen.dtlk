@@ -1,0 +1,2203 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "finsterkoppen",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "finsterkoppen.FINS01",
+   "title": "FINS01 · Inradon Xermosch",
+   "notes": "Gesprächsskript FINS01.TLK, Gesprächsnummer 0x14, Rückruf 2. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 8,
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 4,
+    "if": 3,
+    "counter": 3,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Inradon Xermosch",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 127
+     },
+     "tolerance": 8,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS01.TLK",
+      "number": 20,
+      "callback": 2
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "ingerimm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "salamanderstein",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "zwergenbinge",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "sequence_2",
+      "k4": "sequence_3",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "sequence_4",
+      "k8": "if_1"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_mine_key_state",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "if_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "finster_mine_key_state",
+     "op": "set",
+     "value": 2,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_mine_key_state",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "receive_item_1",
+      "false": "if_3"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 195,
+     "count": 1,
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "finster_mine_key_state",
+     "op": "set",
+     "value": 3,
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_mine_key_state",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "common_answer_9",
+      "false": "text_8"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS01.TLK",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "finster_mine_key_state",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS02",
+   "title": "FINS02 · Dragoran, Sohn des Denderan",
+   "notes": "Gesprächsskript FINS02.TLK, Gesprächsnummer 0x15, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Dragoran, Sohn des Denderan",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 128
+     },
+     "tolerance": 0,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "text_1"
+     },
+     "dsa": {
+      "tlk": "FINS02.TLK",
+      "number": 21,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS02.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS03",
+   "title": "FINS03 · Schwarzbart",
+   "notes": "Gesprächsskript FINS03.TLK, Gesprächsnummer 0x16, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 6,
+    "common_answer": 8,
+    "topics": 1,
+    "sequence": 4,
+    "effect": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Schwarzbart",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 129
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS03.TLK",
+      "number": 22,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS03.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS03.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "sequence_1",
+      "k5": "effect_1",
+      "k6": "sequence_2",
+      "k7": "sequence_3",
+      "k8": "sequence_4"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS03.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS03.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS03.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS03.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS04",
+   "title": "FINS04 · Vothan Dengeler",
+   "notes": "Gesprächsskript FINS04.TLK, Gesprächsnummer 0x17, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 2,
+    "topics": 1,
+    "effect": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Vothan Dengeler",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 130
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS04.TLK",
+      "number": 23,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS04.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS04.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "effect_1",
+      "k3": "text_3",
+      "k4": "text_4"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS04.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS04.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS05",
+   "title": "FINS05 · Xagula, Tochter der Xebrima",
+   "notes": "Gesprächsskript FINS05.TLK, Gesprächsnummer 0x18, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 6,
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 5
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Xagula, Tochter der Xebrima",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 131
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS05.TLK",
+      "number": 24,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS05.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "sequence_1",
+      "k4": "sequence_2",
+      "k5": "sequence_3",
+      "k6": "sequence_4",
+      "k7": "sequence_5",
+      "k8": "common_answer_9"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS05.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS05.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS05.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS05.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS05.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS06",
+   "title": "FINS06 · Arombolosch Eisenarm",
+   "notes": "Gesprächsskript FINS06.TLK, Gesprächsnummer 0x19, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 5,
+    "text": 5
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Arombolosch Eisenarm",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 132
+     },
+     "tolerance": 5,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS06.TLK",
+      "number": 25,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "zwergenbinge",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "sequence_2",
+      "k5": "sequence_3",
+      "k6": "common_answer_7",
+      "k7": "sequence_4",
+      "k8": "sequence_5"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS06.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS06.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS06.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS06.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_9"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS06.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS07",
+   "title": "FINS07 · Ogrim, Sohn des Olgosch",
+   "notes": "Gesprächsskript FINS07.TLK, Gesprächsnummer 0x1a, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 8,
+    "topics": 1,
+    "sequence": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ogrim, Sohn des Olgosch",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 133
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS07.TLK",
+      "number": 26,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS07.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "sequence_2",
+      "k4": "sequence_3",
+      "k5": "sequence_4",
+      "k6": "common_answer_7",
+      "k7": "common_answer_8"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS07.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS07.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS07.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS07.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS08",
+   "title": "FINS08 · Thoram, Sohn der Cadrima",
+   "notes": "Gesprächsskript FINS08.TLK, Gesprächsnummer 0x1b, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Thoram, Sohn der Cadrima",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 134
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS08.TLK",
+      "number": 27,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS08.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "peraine",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "sequence_2",
+      "k4": "sequence_3",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "common_answer_8",
+      "k8": "common_answer_9"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS08.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS08.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS08.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finsterkoppen.FINS09",
+   "title": "FINS09 · Gundgrima",
+   "notes": "Gesprächsskript FINS09.TLK, Gesprächsnummer 0x1c, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 7,
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 5
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Gundgrima",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 126
+     },
+     "tolerance": 7,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "FINS09.TLK",
+      "number": 28,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS09.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS09.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "sequence_1",
+      "k4": "sequence_2",
+      "k5": "sequence_3",
+      "k6": "sequence_4",
+      "k7": "sequence_5",
+      "k8": "common_answer_9"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS09.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS09.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS09.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS09.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_7",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINS09.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

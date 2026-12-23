@@ -1,0 +1,2532 @@
+{
+ "_meta": {
+  "doku": "docs/regeln/SPEICHERN_LADEN.md"
+ },
+ "kopf": {
+  "0x000": "12 Byte 'DSA VERSION\\0'",
+  "0x00C": "4 Byte Version 01 02 01 00 (Spielnummer 2)",
+  "0x010": "'DESC' + 256 Byte Beschreibung (ohne Laengenfeld)",
+  "0x114": "Blockkette: 4 Byte Kennung, u16 Laenge (0xFFFF -> u32 Laenge folgt)"
+ },
+ "bloecke": [
+  {
+   "kennung": "CHAR",
+   "inhalt": "7x, je 1519 Byte = Heldenstruktur ab Byte 12 (wie CHR ohne Vorspann)"
+  },
+  {
+   "kennung": "PART",
+   "inhalt": "6x, je 73 Byte = Gruppe; die 7 Mitgliederplätze (u32) werden als Heldenindex + 4 gespeichert (0 = leer)"
+  },
+  {
+   "kennung": "XDIA",
+   "inhalt": "130 Byte = Gesprächszustand: 100 Byte freigeschaltete Themen (je Thema 1 Byte), 30 Byte Ärger-Tabelle (TOLERANCE)"
+  },
+  {
+   "kennung": "TIME",
+   "inhalt": "11 Byte Uhr: u32 Ticks (+1), dann Tageszeit, Wochentag, Tag, Monat, Jahr und zwei weitere Bytes"
+  },
+  {
+   "kennung": "AMAP",
+   "inhalt": "2 Byte Automap-Zustand"
+  },
+  {
+   "kennung": "GLOB",
+   "inhalt": "Merkerblock",
+   "laenge": 298,
+   "merker": [
+    {
+     "block_offset": "0x002",
+     "laenge": 6,
+     "name": "Gruppengröße je Gruppe"
+    },
+    {
+     "block_offset": "0x00C",
+     "laenge": 56,
+     "name": "Götterstimmung (14 Götter, je 4 Byte)"
+    },
+    {
+     "block_offset": "0x044",
+     "laenge": 1,
+     "name": "game_npc_farewell_pending"
+    },
+    {
+     "block_offset": "0x046",
+     "laenge": 2,
+     "name": "Anzahl der Gruppen"
+    },
+    {
+     "block_offset": "0x048",
+     "laenge": 2,
+     "name": "Nummer der aktiven Gruppe"
+    },
+    {
+     "block_offset": "0x078",
+     "laenge": 1,
+     "name": "blut1_unused_timer"
+    },
+    {
+     "block_offset": "0x080",
+     "laenge": 1,
+     "name": "binge2_altar_coins_heller"
+    },
+    {
+     "block_offset": "0x084",
+     "laenge": 1,
+     "name": "binge7_treasure_coins_heller"
+    },
+    {
+     "block_offset": "0x09C",
+     "laenge": 1,
+     "name": "Blickrichtung beim Betreten eines Gebäudes"
+    },
+    {
+     "block_offset": "0x0C1",
+     "laenge": 1,
+     "name": "Platzhalter (wird beim Laden neu gesetzt)"
+    },
+    {
+     "block_offset": "0x126",
+     "laenge": 1,
+     "name": "phextempel_donation_sum_ducats"
+    },
+    {
+     "block_offset": "0x128",
+     "laenge": 1,
+     "name": "phextempel_poltergeist_timer"
+    }
+   ]
+  },
+  {
+   "kennung": "RUNV",
+   "inhalt": "Merkerblock",
+   "laenge": 201,
+   "merker": [
+    {
+     "block_offset": "0x001",
+     "laenge": 200,
+     "name": "Zeitgeber (50 Plätze zu 4 Byte)"
+    },
+    {
+     "block_offset": "0x075",
+     "laenge": 1,
+     "name": "Zeitgeber 29: Tageszähler „eingesaut“"
+    },
+    {
+     "block_offset": "0x079",
+     "laenge": 1,
+     "name": "Zeitgeber Index 30: eingesaut (Ebene 2)"
+    },
+    {
+     "block_offset": "0x081",
+     "laenge": 1,
+     "name": "Zeitgeber Index 32: Zwinger-Gestank"
+    },
+    {
+     "block_offset": "0x085",
+     "laenge": 1,
+     "name": "Zeitgeber Index 33: Patrouille (3,14)"
+    },
+    {
+     "block_offset": "0x089",
+     "laenge": 1,
+     "name": "Zeitgeber Index 34: Brunnenheilung Ebene 1"
+    },
+    {
+     "block_offset": "0x08D",
+     "laenge": 1,
+     "name": "Zeitgeber Index 35: Brunnenheilung Ebene 2"
+    },
+    {
+     "block_offset": "0x091",
+     "laenge": 1,
+     "name": "Zeitgeber Brunnenfass (Index 36)"
+    },
+    {
+     "block_offset": "0x095",
+     "laenge": 1,
+     "name": "lowangen_well_healing_timer"
+    }
+   ]
+  },
+  {
+   "kennung": "MONS",
+   "inhalt": "Merkerblock",
+   "laenge": 124,
+   "merker": []
+  },
+  {
+   "kennung": "PLAY",
+   "inhalt": "Merkerblock",
+   "laenge": 651,
+   "merker": [
+    {
+     "block_offset": "0x001",
+     "laenge": 1,
+     "name": "Option: Grafikeffekte"
+    },
+    {
+     "block_offset": "0x002",
+     "laenge": 1,
+     "name": "Option: schrittweise gehen"
+    },
+    {
+     "block_offset": "0x004",
+     "laenge": 1,
+     "name": "Option: Sprache als Text"
+    },
+    {
+     "block_offset": "0x005",
+     "laenge": 1,
+     "name": "Option: Drucken"
+    },
+    {
+     "block_offset": "0x006",
+     "laenge": 1,
+     "name": "Option: Textdarstellung"
+    },
+    {
+     "block_offset": "0x009",
+     "laenge": 1,
+     "name": "Option: manueller Kampf"
+    },
+    {
+     "block_offset": "0x00A",
+     "laenge": 1,
+     "name": "Option: Computerkampf"
+    },
+    {
+     "block_offset": "0x00B",
+     "laenge": 1,
+     "name": "Option: Kampfhintergrund"
+    },
+    {
+     "block_offset": "0x00C",
+     "laenge": 1,
+     "name": "Option: Dialogboxen"
+    },
+    {
+     "block_offset": "0x00D",
+     "laenge": 1,
+     "name": "Option: Musik"
+    },
+    {
+     "block_offset": "0x00E",
+     "laenge": 1,
+     "name": "Option: Geräusche"
+    },
+    {
+     "block_offset": "0x00F",
+     "laenge": 1,
+     "name": "Option: Sprachausgabe"
+    },
+    {
+     "block_offset": "0x010",
+     "laenge": 3,
+     "name": "Lautstärken"
+    },
+    {
+     "block_offset": "0x013",
+     "laenge": 1,
+     "name": "Spielmodus (Anfänger/Fortgeschritten)"
+    },
+    {
+     "block_offset": "0x014",
+     "laenge": 1,
+     "name": "Option: Bildschirmschoner"
+    },
+    {
+     "block_offset": "0x015",
+     "laenge": 2,
+     "name": "Druckformat"
+    },
+    {
+     "block_offset": "0x043",
+     "laenge": 1,
+     "name": "reise_antharon_met"
+    },
+    {
+     "block_offset": "0x053",
+     "laenge": 1,
+     "name": "game_document_missing"
+    },
+    {
+     "block_offset": "0x056",
+     "laenge": 1,
+     "name": "game_artherion_hint_1"
+    },
+    {
+     "block_offset": "0x057",
+     "laenge": 1,
+     "name": "game_artherion_hint_2"
+    },
+    {
+     "block_offset": "0x058",
+     "laenge": 1,
+     "name": "game_artherion_met"
+    },
+    {
+     "block_offset": "0x063",
+     "laenge": 1,
+     "name": "punkt_mine_entrance_from_outside"
+    },
+    {
+     "block_offset": "0x065",
+     "laenge": 1,
+     "name": "Abklingzähler TAVLOW01–07"
+    },
+    {
+     "block_offset": "0x06F",
+     "laenge": 1,
+     "name": "kvirasim_intro_topics_1"
+    },
+    {
+     "block_offset": "0x071",
+     "laenge": 1,
+     "name": "kvirasim_intro_flag_1"
+    },
+    {
+     "block_offset": "0x072",
+     "laenge": 1,
+     "name": "kvirasim_intro_topics_2"
+    },
+    {
+     "block_offset": "0x073",
+     "laenge": 1,
+     "name": "game_first_inn_dream_seen"
+    },
+    {
+     "block_offset": "0x074",
+     "laenge": 1,
+     "name": "lowangen_ailian_known"
+    },
+    {
+     "block_offset": "0x075",
+     "laenge": 1,
+     "name": "kvirasim_intro_topics_3"
+    },
+    {
+     "block_offset": "0x077",
+     "laenge": 1,
+     "name": "game_artherion_hint_3"
+    },
+    {
+     "block_offset": "0x078",
+     "laenge": 1,
+     "name": "kvirasim_tavern_no_greeting_after_intro"
+    },
+    {
+     "block_offset": "0x07B",
+     "laenge": 1,
+     "name": "finster_mine_key_state"
+    },
+    {
+     "block_offset": "0x07E",
+     "laenge": 1,
+     "name": "lowangen_roglima_legend_told"
+    },
+    {
+     "block_offset": "0x07F",
+     "laenge": 1,
+     "name": "lowangen_kysira_charisma_passed"
+    },
+    {
+     "block_offset": "0x080",
+     "laenge": 1,
+     "name": "lowangen_zaskia_tip"
+    },
+    {
+     "block_offset": "0x082",
+     "laenge": 1,
+     "name": "gashok_bolt_received"
+    },
+    {
+     "block_offset": "0x083",
+     "laenge": 1,
+     "name": "gashok_ashes_seen"
+    },
+    {
+     "block_offset": "0x084",
+     "laenge": 1,
+     "name": "gashok_deregorn_house_unlocked"
+    },
+    {
+     "block_offset": "0x085",
+     "laenge": 1,
+     "name": "gashok_deregorn_state"
+    },
+    {
+     "block_offset": "0x086",
+     "laenge": 1,
+     "name": "tiefhusen_drunkard_state"
+    },
+    {
+     "block_offset": "0x087",
+     "laenge": 1,
+     "name": "tiefhusen_drunkard_recommended_hensger"
+    },
+    {
+     "block_offset": "0x088",
+     "laenge": 1,
+     "name": "tiefhusen_hensger_paid"
+    },
+    {
+     "block_offset": "0x089",
+     "laenge": 1,
+     "name": "tiefhusen_hensger_too_little_money_once"
+    },
+    {
+     "block_offset": "0x08A",
+     "laenge": 1,
+     "name": "tiefhusen_hensger_hostile"
+    },
+    {
+     "block_offset": "0x08B",
+     "laenge": 1,
+     "name": "tjolmar_dwarf_at_ingramosch_door_talked"
+    },
+    {
+     "block_offset": "0x08C",
+     "laenge": 1,
+     "name": "game_first_inn_dream_seen_2"
+    },
+    {
+     "block_offset": "0x08D",
+     "laenge": 1,
+     "name": "lowangen_market_hall_visited"
+    },
+    {
+     "block_offset": "0x08E",
+     "laenge": 1,
+     "name": "lowangen_magistrate_notices_read"
+    },
+    {
+     "block_offset": "0x08F",
+     "laenge": 1,
+     "name": "lowangen_order_castle_quest_state"
+    },
+    {
+     "block_offset": "0x090",
+     "laenge": 1,
+     "name": "lowangen_parcel_state"
+    },
+    {
+     "block_offset": "0x091",
+     "laenge": 1,
+     "name": "lowangen_brooch_state"
+    },
+    {
+     "block_offset": "0x092",
+     "laenge": 1,
+     "name": "lowangen_guardhouse_follow_up"
+    },
+    {
+     "block_offset": "0x093",
+     "laenge": 1,
+     "name": "lowangen_north_gate_state"
+    },
+    {
+     "block_offset": "0x094",
+     "laenge": 1,
+     "name": "lowangen_south_gate_dialog_active"
+    },
+    {
+     "block_offset": "0x095",
+     "laenge": 1,
+     "name": "lowangen_dragan_quest_vinsalter_accepted"
+    },
+    {
+     "block_offset": "0x096",
+     "laenge": 1,
+     "name": "lowangen_vinsalter_answered_today"
+    },
+    {
+     "block_offset": "0x097",
+     "laenge": 1,
+     "name": "lowangen_ailian_state"
+    },
+    {
+     "block_offset": "0x098",
+     "laenge": 1,
+     "name": "lowangen_vindaria_knock_count"
+    },
+    {
+     "block_offset": "0x099",
+     "laenge": 1,
+     "name": "kvirasim_elsurion_quest_state"
+    },
+    {
+     "block_offset": "0x09A",
+     "laenge": 1,
+     "name": "lowangen_dragan_tip_jandora"
+    },
+    {
+     "block_offset": "0x09B",
+     "laenge": 1,
+     "name": "lowangen_dragan_tip_brin"
+    },
+    {
+     "block_offset": "0x09C",
+     "laenge": 1,
+     "name": "lowangen_dragan_tip_raisha"
+    },
+    {
+     "block_offset": "0x09D",
+     "laenge": 1,
+     "name": "lowangen_dragan_tip_falkert"
+    },
+    {
+     "block_offset": "0x09E",
+     "laenge": 1,
+     "name": "lowangen_dragan_quests_done"
+    },
+    {
+     "block_offset": "0x09F",
+     "laenge": 1,
+     "name": "lowangen_dragan_owes_information"
+    },
+    {
+     "block_offset": "0x0A0",
+     "laenge": 1,
+     "name": "lowangen_booked_lodging"
+    },
+    {
+     "block_offset": "0x0A1",
+     "laenge": 1,
+     "name": "game_patrol_defeated"
+    },
+    {
+     "block_offset": "0x0A2",
+     "laenge": 1,
+     "name": "final2_garden_tools_key_found"
+    },
+    {
+     "block_offset": "0x0A3",
+     "laenge": 1,
+     "name": "final2_jugs_herb_found"
+    },
+    {
+     "block_offset": "0x0A4",
+     "laenge": 1,
+     "name": "final2_fishhook_taken"
+    },
+    {
+     "block_offset": "0x0A5",
+     "laenge": 1,
+     "name": "final2_otter_pelt_taken"
+    },
+    {
+     "block_offset": "0x0A6",
+     "laenge": 1,
+     "name": "final2_small_change_taken"
+    },
+    {
+     "block_offset": "0x0A7",
+     "laenge": 1,
+     "name": "final2_recipe_taken"
+    },
+    {
+     "block_offset": "0x0A8",
+     "laenge": 1,
+     "name": "final2_secret_door_5_2_open"
+    },
+    {
+     "block_offset": "0x0A9",
+     "laenge": 1,
+     "name": "final2_secret_door_18_17_open"
+    },
+    {
+     "block_offset": "0x0AA",
+     "laenge": 1,
+     "name": "final2_sun_lock_open"
+    },
+    {
+     "block_offset": "0x0AB",
+     "laenge": 1,
+     "name": "final3_secret_door_17_14_open"
+    },
+    {
+     "block_offset": "0x0AC",
+     "laenge": 1,
+     "name": "final3_secret_door_12_11_open"
+    },
+    {
+     "block_offset": "0x0AD",
+     "laenge": 1,
+     "name": "final3_name_riddle_solved"
+    },
+    {
+     "block_offset": "0x0AE",
+     "laenge": 1,
+     "name": "final3_music_played"
+    },
+    {
+     "block_offset": "0x0AF",
+     "laenge": 1,
+     "name": "final3_dragon_claw_column_plundered"
+    },
+    {
+     "block_offset": "0x0B0",
+     "laenge": 1,
+     "name": "Verängstigter noch nicht überredet"
+    },
+    {
+     "block_offset": "0x0B1",
+     "laenge": 1,
+     "name": "final3_number_lock_open"
+    },
+    {
+     "block_offset": "0x0B2",
+     "laenge": 1,
+     "name": "final3_number_lock_failures"
+    },
+    {
+     "block_offset": "0x0B3",
+     "laenge": 1,
+     "name": "final3_fight_23_29_won"
+    },
+    {
+     "block_offset": "0x0B4",
+     "laenge": 1,
+     "name": "final3_fight_25_28_won"
+    },
+    {
+     "block_offset": "0x0B5",
+     "laenge": 1,
+     "name": "final3_fight_21_25_won"
+    },
+    {
+     "block_offset": "0x0B6",
+     "laenge": 1,
+     "name": "final3_fight_4_29_won"
+    },
+    {
+     "block_offset": "0x0B7",
+     "laenge": 1,
+     "name": "final3_fight_27_21_won"
+    },
+    {
+     "block_offset": "0x0B8",
+     "laenge": 1,
+     "name": "final3_fight_11_23_won"
+    },
+    {
+     "block_offset": "0x0B9",
+     "laenge": 1,
+     "name": "final3_fight_19_19_won"
+    },
+    {
+     "block_offset": "0x0BA",
+     "laenge": 1,
+     "name": "final3_fight_19_14_won"
+    },
+    {
+     "block_offset": "0x0BB",
+     "laenge": 1,
+     "name": "final3_fight_8_12_won"
+    },
+    {
+     "block_offset": "0x0BC",
+     "laenge": 1,
+     "name": "final3_fight_7_2_won"
+    },
+    {
+     "block_offset": "0x0BD",
+     "laenge": 1,
+     "name": "final3_fight_7_4_won"
+    },
+    {
+     "block_offset": "0x0BE",
+     "laenge": 1,
+     "name": "final3_fight_13_1_won"
+    },
+    {
+     "block_offset": "0x0BF",
+     "laenge": 1,
+     "name": "final3_fight_14_29_won"
+    },
+    {
+     "block_offset": "0x0C0",
+     "laenge": 1,
+     "name": "final3_desk_secret_compartment_opened"
+    },
+    {
+     "block_offset": "0x0C2",
+     "laenge": 1,
+     "name": "lowangen_raisha_shop_locked"
+    },
+    {
+     "block_offset": "0x0C3",
+     "laenge": 1,
+     "name": "lowangen_falkert_days"
+    },
+    {
+     "block_offset": "0x0C5",
+     "laenge": 1,
+     "name": "suempfe_causeway_41_30_collapsed"
+    },
+    {
+     "block_offset": "0x0C6",
+     "laenge": 1,
+     "name": "suempfe_causeway_41_29_collapsed"
+    },
+    {
+     "block_offset": "0x0C8",
+     "laenge": 1,
+     "name": "suempfe_einbeeren_harvested"
+    },
+    {
+     "block_offset": "0x0C9",
+     "laenge": 1,
+     "name": "suempfe_belmart_found"
+    },
+    {
+     "block_offset": "0x0CA",
+     "laenge": 1,
+     "name": "suempfe_snake_field_12_25_entered"
+    },
+    {
+     "block_offset": "0x0CB",
+     "laenge": 1,
+     "name": "suempfe_snake_field_24_23_entered"
+    },
+    {
+     "block_offset": "0x0CC",
+     "laenge": 1,
+     "name": "suempfe_snake_field_33_26_entered"
+    },
+    {
+     "block_offset": "0x0CD",
+     "laenge": 1,
+     "name": "suempfe_snake_field_36_25_entered"
+    },
+    {
+     "block_offset": "0x0D0",
+     "laenge": 1,
+     "name": "suempfe_rantzen_remaining"
+    },
+    {
+     "block_offset": "0x0D1",
+     "laenge": 1,
+     "name": "suempfe_gulmond_harvested"
+    },
+    {
+     "block_offset": "0x0D2",
+     "laenge": 1,
+     "name": "suempfe_lizard_village_visited"
+    },
+    {
+     "block_offset": "0x0D4",
+     "laenge": 1,
+     "name": "suempfe_rantzen_field_unlocked"
+    },
+    {
+     "block_offset": "0x0D5",
+     "laenge": 1,
+     "name": "lowangen_jandora_price_level"
+    },
+    {
+     "block_offset": "0x0D6",
+     "laenge": 1,
+     "name": "suempfe_hedge_cut_through"
+    },
+    {
+     "block_offset": "0x0E6",
+     "laenge": 1,
+     "name": "lowangen_patrol_flag_1"
+    },
+    {
+     "block_offset": "0x0E7",
+     "laenge": 1,
+     "name": "lowangen_patrol_flag_2"
+    },
+    {
+     "block_offset": "0x0E8",
+     "laenge": 1,
+     "name": "lowangen_patrol_guard_count"
+    },
+    {
+     "block_offset": "0x0E9",
+     "laenge": 1,
+     "name": "lowangen_beggar_gang_size"
+    },
+    {
+     "block_offset": "0x0EE",
+     "laenge": 1,
+     "name": "gashok_tavern_rumour_count"
+    },
+    {
+     "block_offset": "0x0EF",
+     "laenge": 1,
+     "name": "gashok_ritual_state"
+    },
+    {
+     "block_offset": "0x0F0",
+     "laenge": 1,
+     "name": "suempfe_lizards_insulted"
+    },
+    {
+     "block_offset": "0x0F1",
+     "laenge": 1,
+     "name": "suempfe_lizards_help_declined"
+    },
+    {
+     "block_offset": "0x0F2",
+     "laenge": 1,
+     "name": "suempfe_monster_killed"
+    },
+    {
+     "block_offset": "0x0F3",
+     "laenge": 1,
+     "name": "suempfe_witch_quest_state"
+    },
+    {
+     "block_offset": "0x0F4",
+     "laenge": 1,
+     "name": "gashok_valpor_visits"
+    },
+    {
+     "block_offset": "0x0F5",
+     "laenge": 1,
+     "name": "gashok_erholt_state"
+    },
+    {
+     "block_offset": "0x0F6",
+     "laenge": 1,
+     "name": "game_murder_pursuit_days"
+    },
+    {
+     "block_offset": "0x0F7",
+     "laenge": 1,
+     "name": "finster_wrath_counter"
+    },
+    {
+     "block_offset": "0x0F9",
+     "laenge": 1,
+     "name": "Spiel hat begonnen"
+    },
+    {
+     "block_offset": "0x0FA",
+     "laenge": 1,
+     "name": "game_salamander_stone_lost"
+    },
+    {
+     "block_offset": "0x0FB",
+     "laenge": 1,
+     "name": "game_days_since_stone_lost"
+    },
+    {
+     "block_offset": "0x0FC",
+     "laenge": 1,
+     "name": "kvirasim_intro_seen"
+    },
+    {
+     "block_offset": "0x0FD",
+     "laenge": 1,
+     "name": "kvirasim_intro_flag_2"
+    },
+    {
+     "block_offset": "0x0FE",
+     "laenge": 1,
+     "name": "binge5_smoke_hours"
+    },
+    {
+     "block_offset": "0x0FF",
+     "laenge": 1,
+     "name": "binge2_collapsing_wall_countdown"
+    },
+    {
+     "block_offset": "0x100",
+     "laenge": 1,
+     "name": "binge3_pit_open"
+    },
+    {
+     "block_offset": "0x101",
+     "laenge": 1,
+     "name": "binge_rat_hole_1_emptied"
+    },
+    {
+     "block_offset": "0x102",
+     "laenge": 1,
+     "name": "binge_rat_hole_2_emptied"
+    },
+    {
+     "block_offset": "0x103",
+     "laenge": 1,
+     "name": "binge2_tool_corner_opened"
+    },
+    {
+     "block_offset": "0x104",
+     "laenge": 1,
+     "name": "binge2_skeleton_parchment_taken"
+    },
+    {
+     "block_offset": "0x105",
+     "laenge": 1,
+     "name": "binge2_relief_torches_burning"
+    },
+    {
+     "block_offset": "0x106",
+     "laenge": 1,
+     "name": "binge_chimney_plate_examined"
+    },
+    {
+     "block_offset": "0x107",
+     "laenge": 1,
+     "name": "binge2_skeleton_flask_taken"
+    },
+    {
+     "block_offset": "0x108",
+     "laenge": 1,
+     "name": "Anlaufseite (10 oder 12)"
+    },
+    {
+     "block_offset": "0x109",
+     "laenge": 1,
+     "name": "tiefhusen_hensger_met"
+    },
+    {
+     "block_offset": "0x10A",
+     "laenge": 1,
+     "name": "tiefhusen_hensger_price_ducats"
+    },
+    {
+     "block_offset": "0x10B",
+     "laenge": 1,
+     "name": "binge4_lorry_seen"
+    },
+    {
+     "block_offset": "0x10C",
+     "laenge": 1,
+     "name": "binge4_pit_covered"
+    },
+    {
+     "block_offset": "0x10D",
+     "laenge": 1,
+     "name": "binge2_asthenil_ring_taken"
+    },
+    {
+     "block_offset": "0x10E",
+     "laenge": 1,
+     "name": "finster_banned_dwarves_angry"
+    },
+    {
+     "block_offset": "0x10F",
+     "laenge": 1,
+     "name": "lowangen_showhouse_aftermath"
+    },
+    {
+     "block_offset": "0x110",
+     "laenge": 1,
+     "name": "phextempel_supplies_taken"
+    },
+    {
+     "block_offset": "0x111",
+     "laenge": 1,
+     "name": "phextempel_recipe_taken"
+    },
+    {
+     "block_offset": "0x113",
+     "laenge": 1,
+     "name": "phextempel_pit_triggered"
+    },
+    {
+     "block_offset": "0x114",
+     "laenge": 1,
+     "name": "phextempel_switch_field_toggle"
+    },
+    {
+     "block_offset": "0x115",
+     "laenge": 1,
+     "name": "gashok_ritual_inquisitors_recognized"
+    },
+    {
+     "block_offset": "0x116",
+     "laenge": 1,
+     "name": "gashok_ritual_inquisitors_not_recognized"
+    },
+    {
+     "block_offset": "0x117",
+     "laenge": 1,
+     "name": "gashok_passer_by_questioned"
+    },
+    {
+     "block_offset": "0x118",
+     "laenge": 1,
+     "name": "strasse_s2_beggar_done"
+    },
+    {
+     "block_offset": "0x119",
+     "laenge": 1,
+     "name": "strasse_s3_priest_done"
+    },
+    {
+     "block_offset": "0x11A",
+     "laenge": 1,
+     "name": "strasse_s5_notice_read"
+    },
+    {
+     "block_offset": "0x11B",
+     "laenge": 1,
+     "name": "phextempel_statue_scene_seen"
+    },
+    {
+     "block_offset": "0x11C",
+     "laenge": 1,
+     "name": "phextempel_bolt_trap_armed"
+    },
+    {
+     "block_offset": "0x11D",
+     "laenge": 1,
+     "name": "phextempel_bolt_trap_disabled_by_donation"
+    },
+    {
+     "block_offset": "0x11E",
+     "laenge": 1,
+     "name": "phextempel_ambush_defeated"
+    },
+    {
+     "block_offset": "0x11F",
+     "laenge": 1,
+     "name": "phextempel_scroll_taken"
+    },
+    {
+     "block_offset": "0x120",
+     "laenge": 1,
+     "name": "phextempel_riddle_plate_solved"
+    },
+    {
+     "block_offset": "0x121",
+     "laenge": 1,
+     "name": "phextempel_memory_game_solved"
+    },
+    {
+     "block_offset": "0x122",
+     "laenge": 1,
+     "name": "phextempel_secret_door_7_13_found_locked"
+    },
+    {
+     "block_offset": "0x123",
+     "laenge": 1,
+     "name": "phextempel_secret_door_4_2_found_locked"
+    },
+    {
+     "block_offset": "0x124",
+     "laenge": 1,
+     "name": "phextempel_secret_door_17_6_found_locked"
+    },
+    {
+     "block_offset": "0x125",
+     "laenge": 1,
+     "name": "blut1_alarm_counter"
+    },
+    {
+     "block_offset": "0x126",
+     "laenge": 1,
+     "name": "blut1_full_alarm"
+    },
+    {
+     "block_offset": "0x127",
+     "laenge": 1,
+     "name": "blut_sneak_alarm_counter"
+    },
+    {
+     "block_offset": "0x128",
+     "laenge": 1,
+     "name": "blut2_alarm"
+    },
+    {
+     "block_offset": "0x129",
+     "laenge": 1,
+     "name": "blut3_bolt_hits_counter"
+    },
+    {
+     "block_offset": "0x12A",
+     "laenge": 1,
+     "name": "blut3_alarm"
+    },
+    {
+     "block_offset": "0x12D",
+     "laenge": 1,
+     "name": "blut1_weapon_rack_29_2_done"
+    },
+    {
+     "block_offset": "0x12E",
+     "laenge": 1,
+     "name": "blut1_guard_fight_27_4_won"
+    },
+    {
+     "block_offset": "0x12F",
+     "laenge": 1,
+     "name": "blut1_pot_helmet_taken"
+    },
+    {
+     "block_offset": "0x130",
+     "laenge": 1,
+     "name": "blut1_statue_plundered"
+    },
+    {
+     "block_offset": "0x131",
+     "laenge": 1,
+     "name": "blut1_statue_destroyed"
+    },
+    {
+     "block_offset": "0x132",
+     "laenge": 1,
+     "name": "blut1_statue_ignored"
+    },
+    {
+     "block_offset": "0x133",
+     "laenge": 1,
+     "name": "blut1_hornets_destroyed"
+    },
+    {
+     "block_offset": "0x134",
+     "laenge": 1,
+     "name": "blut1_pit_19_5_state"
+    },
+    {
+     "block_offset": "0x135",
+     "laenge": 1,
+     "name": "blut1_pit_21_25_state"
+    },
+    {
+     "block_offset": "0x136",
+     "laenge": 1,
+     "name": "blut1_rockfall_a_triggered"
+    },
+    {
+     "block_offset": "0x137",
+     "laenge": 1,
+     "name": "blut1_rockfall_b_triggered"
+    },
+    {
+     "block_offset": "0x138",
+     "laenge": 1,
+     "name": "blut1_dwarf_skeleton_plundered"
+    },
+    {
+     "block_offset": "0x139",
+     "laenge": 1,
+     "name": "blut1_beer_drunk_today"
+    },
+    {
+     "block_offset": "0x13A",
+     "laenge": 1,
+     "name": "blut1_gravesh_dagger_taken"
+    },
+    {
+     "block_offset": "0x13B",
+     "laenge": 1,
+     "name": "blut1_dog_cage_state"
+    },
+    {
+     "block_offset": "0x13C",
+     "laenge": 1,
+     "name": "blut1_tripwire_found"
+    },
+    {
+     "block_offset": "0x13D",
+     "laenge": 1,
+     "name": "blut1_tripwire_missed"
+    },
+    {
+     "block_offset": "0x13E",
+     "laenge": 1,
+     "name": "blut1_hay_burning"
+    },
+    {
+     "block_offset": "0x13F",
+     "laenge": 1,
+     "name": "blut1_latrine_entered"
+    },
+    {
+     "block_offset": "0x140",
+     "laenge": 1,
+     "name": "blut1_great_hall_entered"
+    },
+    {
+     "block_offset": "0x141",
+     "laenge": 1,
+     "name": "blut1_beer_barrel_empty"
+    },
+    {
+     "block_offset": "0x142",
+     "laenge": 1,
+     "name": "blut1_other_barrel_tasted"
+    },
+    {
+     "block_offset": "0x143",
+     "laenge": 1,
+     "name": "blut1_kitchen_eaten"
+    },
+    {
+     "block_offset": "0x144",
+     "laenge": 1,
+     "name": "blut1_guard_fight_14_16_won"
+    },
+    {
+     "block_offset": "0x145",
+     "laenge": 1,
+     "name": "blut1_bolt_trap_from_north"
+    },
+    {
+     "block_offset": "0x146",
+     "laenge": 1,
+     "name": "blut1_beetle_pit_from_east"
+    },
+    {
+     "block_offset": "0x147",
+     "laenge": 1,
+     "name": "blut1_beetle_pit_triggered"
+    },
+    {
+     "block_offset": "0x148",
+     "laenge": 1,
+     "name": "blut2_war_dogs_door_44_defeated"
+    },
+    {
+     "block_offset": "0x149",
+     "laenge": 1,
+     "name": "blut2_war_dogs_door_46_defeated"
+    },
+    {
+     "block_offset": "0x14A",
+     "laenge": 1,
+     "name": "blut2_kennel_10_7_searched"
+    },
+    {
+     "block_offset": "0x14B",
+     "laenge": 1,
+     "name": "blut2_kennel_ring_taken"
+    },
+    {
+     "block_offset": "0x14C",
+     "laenge": 1,
+     "name": "blut2_guard_post_13_5_defeated"
+    },
+    {
+     "block_offset": "0x14D",
+     "laenge": 1,
+     "name": "blut2_shelf_16_21_suspicious"
+    },
+    {
+     "block_offset": "0x14E",
+     "laenge": 1,
+     "name": "blut2_shelf_16_21_hole_found"
+    },
+    {
+     "block_offset": "0x14F",
+     "laenge": 1,
+     "name": "blut2_guard_post_22_6_defeated"
+    },
+    {
+     "block_offset": "0x150",
+     "laenge": 1,
+     "name": "blut2_guard_post_13_8_defeated"
+    },
+    {
+     "block_offset": "0x151",
+     "laenge": 1,
+     "name": "blut2_guard_post_16_11_defeated"
+    },
+    {
+     "block_offset": "0x152",
+     "laenge": 1,
+     "name": "blut2_guard_post_20_11_defeated"
+    },
+    {
+     "block_offset": "0x153",
+     "laenge": 1,
+     "name": "blut2_guard_post_18_15_defeated"
+    },
+    {
+     "block_offset": "0x154",
+     "laenge": 1,
+     "name": "blut2_room_15_20_from_west"
+    },
+    {
+     "block_offset": "0x155",
+     "laenge": 1,
+     "name": "blut2_statue_gold_scraped"
+    },
+    {
+     "block_offset": "0x156",
+     "laenge": 1,
+     "name": "blut2_rockfall_a_triggered"
+    },
+    {
+     "block_offset": "0x157",
+     "laenge": 1,
+     "name": "blut2_rockfall_b_triggered"
+    },
+    {
+     "block_offset": "0x158",
+     "laenge": 1,
+     "name": "blut2_pit_13_24_open"
+    },
+    {
+     "block_offset": "0x159",
+     "laenge": 1,
+     "name": "blut2_maggot_fight_won"
+    },
+    {
+     "block_offset": "0x15A",
+     "laenge": 1,
+     "name": "blut2_room_24_26_from_west"
+    },
+    {
+     "block_offset": "0x15B",
+     "laenge": 1,
+     "name": "blut2_maggot_finds"
+    },
+    {
+     "block_offset": "0x15C",
+     "laenge": 1,
+     "name": "blut2_beetles_27_20_defeated"
+    },
+    {
+     "block_offset": "0x15D",
+     "laenge": 1,
+     "name": "blut2_beetles_29_23_defeated"
+    },
+    {
+     "block_offset": "0x15E",
+     "laenge": 1,
+     "name": "blut2_beetles_23_28_defeated"
+    },
+    {
+     "block_offset": "0x15F",
+     "laenge": 1,
+     "name": "blut2_room_11_10_from_east"
+    },
+    {
+     "block_offset": "0x160",
+     "laenge": 1,
+     "name": "blut2_guard_post_10_13_defeated"
+    },
+    {
+     "block_offset": "0x161",
+     "laenge": 1,
+     "name": "blut2_latrine_seen"
+    },
+    {
+     "block_offset": "0x162",
+     "laenge": 1,
+     "name": "blut2_guard_post_5_15_defeated"
+    },
+    {
+     "block_offset": "0x163",
+     "laenge": 1,
+     "name": "blut2_guard_post_3_5_defeated"
+    },
+    {
+     "block_offset": "0x164",
+     "laenge": 1,
+     "name": "blut2_pit_3_18_open"
+    },
+    {
+     "block_offset": "0x165",
+     "laenge": 1,
+     "name": "blut2_pit_3_12_open"
+    },
+    {
+     "block_offset": "0x166",
+     "laenge": 1,
+     "name": "blut2_guard_post_3_25_defeated"
+    },
+    {
+     "block_offset": "0x167",
+     "laenge": 1,
+     "name": "blut2_kettle_eaten"
+    },
+    {
+     "block_offset": "0x168",
+     "laenge": 1,
+     "name": "blut2_table_plundered"
+    },
+    {
+     "block_offset": "0x169",
+     "laenge": 1,
+     "name": "blut2_straw_amulet_taken"
+    },
+    {
+     "block_offset": "0x16A",
+     "laenge": 1,
+     "name": "blut2_web_skeleton_plundered"
+    },
+    {
+     "block_offset": "0x16B",
+     "laenge": 1,
+     "name": "blut2_web_19_26_cut"
+    },
+    {
+     "block_offset": "0x16C",
+     "laenge": 1,
+     "name": "blut2_web_19_33_cut"
+    },
+    {
+     "block_offset": "0x16D",
+     "laenge": 1,
+     "name": "blut2_spiders_19_33_defeated"
+    },
+    {
+     "block_offset": "0x16E",
+     "laenge": 1,
+     "name": "blut2_web_16_34_cut"
+    },
+    {
+     "block_offset": "0x16F",
+     "laenge": 1,
+     "name": "blut2_spiders_16_34_defeated"
+    },
+    {
+     "block_offset": "0x170",
+     "laenge": 1,
+     "name": "blut2_web_16_36_cut"
+    },
+    {
+     "block_offset": "0x171",
+     "laenge": 1,
+     "name": "blut2_spiders_14_37_defeated"
+    },
+    {
+     "block_offset": "0x172",
+     "laenge": 1,
+     "name": "blut2_web_14_37_cut"
+    },
+    {
+     "block_offset": "0x173",
+     "laenge": 1,
+     "name": "blut2_web_9_34_cut"
+    },
+    {
+     "block_offset": "0x174",
+     "laenge": 1,
+     "name": "blut2_spiders_9_34_defeated"
+    },
+    {
+     "block_offset": "0x175",
+     "laenge": 1,
+     "name": "blut2_web_7_32_cut"
+    },
+    {
+     "block_offset": "0x176",
+     "laenge": 1,
+     "name": "blut2_web_3_32_cut"
+    },
+    {
+     "block_offset": "0x177",
+     "laenge": 1,
+     "name": "blut2_spiders_3_32_defeated"
+    },
+    {
+     "block_offset": "0x178",
+     "laenge": 1,
+     "name": "blut2_web_9_39_cut"
+    },
+    {
+     "block_offset": "0x179",
+     "laenge": 1,
+     "name": "blut2_spiders_9_39_defeated"
+    },
+    {
+     "block_offset": "0x17A",
+     "laenge": 1,
+     "name": "blut2_web_3_43_cut"
+    },
+    {
+     "block_offset": "0x17B",
+     "laenge": 1,
+     "name": "blut2_spiders_3_43_defeated"
+    },
+    {
+     "block_offset": "0x17C",
+     "laenge": 1,
+     "name": "blut2_spider_nest_destroyed"
+    },
+    {
+     "block_offset": "0x17D",
+     "laenge": 1,
+     "name": "blut2_rockfall_c_triggered"
+    },
+    {
+     "block_offset": "0x17E",
+     "laenge": 1,
+     "name": "blut2_rockfall_d_triggered"
+    },
+    {
+     "block_offset": "0x17F",
+     "laenge": 1,
+     "name": "blut2_queen_niche_plundered"
+    },
+    {
+     "block_offset": "0x180",
+     "laenge": 1,
+     "name": "blut2_field_amulet_taken"
+    },
+    {
+     "block_offset": "0x181",
+     "laenge": 1,
+     "name": "blut3_smithy_entered"
+    },
+    {
+     "block_offset": "0x182",
+     "laenge": 1,
+     "name": "blut3_material_room_seen"
+    },
+    {
+     "block_offset": "0x183",
+     "laenge": 1,
+     "name": "blut3_war_banner_torn"
+    },
+    {
+     "block_offset": "0x184",
+     "laenge": 1,
+     "name": "blut3_battleaxe_taken"
+    },
+    {
+     "block_offset": "0x185",
+     "laenge": 1,
+     "name": "blut3_guard_post_13_4_defeated"
+    },
+    {
+     "block_offset": "0x186",
+     "laenge": 1,
+     "name": "blut3_guard_post_14_6_defeated"
+    },
+    {
+     "block_offset": "0x187",
+     "laenge": 1,
+     "name": "blut3_guard_post_10_6_defeated"
+    },
+    {
+     "block_offset": "0x188",
+     "laenge": 1,
+     "name": "blut3_guard_post_22_3_defeated"
+    },
+    {
+     "block_offset": "0x18A",
+     "laenge": 1,
+     "name": "lowangen_stone_lost_to_gavron"
+    },
+    {
+     "block_offset": "0x18C",
+     "laenge": 1,
+     "name": "binge_rat_hole_3_emptied"
+    },
+    {
+     "block_offset": "0x18D",
+     "laenge": 1,
+     "name": "binge2_junk_opened"
+    },
+    {
+     "block_offset": "0x18E",
+     "laenge": 1,
+     "name": "binge7_stone_plate_found"
+    },
+    {
+     "block_offset": "0x191",
+     "laenge": 1,
+     "name": "binge7_casket_recovered"
+    },
+    {
+     "block_offset": "0x192",
+     "laenge": 1,
+     "name": "Doppeltür-Animation (1–3)"
+    },
+    {
+     "block_offset": "0x193",
+     "laenge": 1,
+     "name": "binge2_altar_vision_seen"
+    },
+    {
+     "block_offset": "0x194",
+     "laenge": 1,
+     "name": "binge3_lever_6_13_state"
+    },
+    {
+     "block_offset": "0x195",
+     "laenge": 1,
+     "name": "binge3_pressure_plate_5_10_state"
+    },
+    {
+     "block_offset": "0x196",
+     "laenge": 1,
+     "name": "binge3_bolt_trap_1_discovered"
+    },
+    {
+     "block_offset": "0x197",
+     "laenge": 1,
+     "name": "binge3_bolt_trap_2_discovered"
+    },
+    {
+     "block_offset": "0x198",
+     "laenge": 1,
+     "name": "binge3_falling_block_down"
+    },
+    {
+     "block_offset": "0x19A",
+     "laenge": 1,
+     "name": "binge3_crank_state"
+    },
+    {
+     "block_offset": "0x19B",
+     "laenge": 1,
+     "name": "binge5_water_wheel_turned"
+    },
+    {
+     "block_offset": "0x19C",
+     "laenge": 1,
+     "name": "binge6_stone_plate_tried"
+    },
+    {
+     "block_offset": "0x19D",
+     "laenge": 1,
+     "name": "binge3_plate_16_3_seen"
+    },
+    {
+     "block_offset": "0x19E",
+     "laenge": 1,
+     "name": "binge3_bolt_trap_3_discovered"
+    },
+    {
+     "block_offset": "0x19F",
+     "laenge": 1,
+     "name": "binge6_stone_plate_attempts_left"
+    },
+    {
+     "block_offset": "0x1A0",
+     "laenge": 1,
+     "name": "binge3_bolt_trap_2_triggered"
+    },
+    {
+     "block_offset": "0x1A1",
+     "laenge": 1,
+     "name": "binge3_bolt_trap_3_triggered"
+    },
+    {
+     "block_offset": "0x1A3",
+     "laenge": 1,
+     "name": "binge_relief_torch_hours"
+    },
+    {
+     "block_offset": "0x1A5",
+     "laenge": 1,
+     "name": "binge3_wardrobe_seen"
+    },
+    {
+     "block_offset": "0x1A6",
+     "laenge": 1,
+     "name": "binge6_magic_waterskin_found"
+    },
+    {
+     "block_offset": "0x1A7",
+     "laenge": 1,
+     "name": "binge6_stone_plate_opened"
+    },
+    {
+     "block_offset": "0x1A8",
+     "laenge": 1,
+     "name": "binge3_kobold_met"
+    },
+    {
+     "block_offset": "0x1A9",
+     "laenge": 1,
+     "name": "binge3_kobold_riddle_solved"
+    },
+    {
+     "block_offset": "0x1AA",
+     "laenge": 1,
+     "name": "binge4_lorry_position"
+    },
+    {
+     "block_offset": "0x1AB",
+     "laenge": 1,
+     "name": "Eintrittsseite"
+    },
+    {
+     "block_offset": "0x1AC",
+     "laenge": 1,
+     "name": "binge7_cistern_grate_removed"
+    },
+    {
+     "block_offset": "0x1AD",
+     "laenge": 1,
+     "name": "binge7_someone_wet"
+    },
+    {
+     "block_offset": "0x1AE",
+     "laenge": 1,
+     "name": "binge4_beam_fallen"
+    },
+    {
+     "block_offset": "0x1AF",
+     "laenge": 1,
+     "name": "binge4_party_warned_of_beam"
+    },
+    {
+     "block_offset": "0x1B0",
+     "laenge": 1,
+     "name": "binge4_collapsed_tunnel_attempts"
+    },
+    {
+     "block_offset": "0x1B4",
+     "laenge": 1,
+     "name": "binge2_rotten_chest_opened"
+    },
+    {
+     "block_offset": "0x1B5",
+     "laenge": 1,
+     "name": "binge4_skeleton_defeated"
+    },
+    {
+     "block_offset": "0x1B6",
+     "laenge": 1,
+     "name": "binge7_parchment_read"
+    },
+    {
+     "block_offset": "0x1B7",
+     "laenge": 1,
+     "name": "lowangen_dragan_variants"
+    },
+    {
+     "block_offset": "0x1B8",
+     "laenge": 1,
+     "name": "binge7_treasure_plundered"
+    },
+    {
+     "block_offset": "0x1B9",
+     "laenge": 1,
+     "name": "suempfe_lizards_thanked"
+    },
+    {
+     "block_offset": "0x1BA",
+     "laenge": 1,
+     "name": "binge2_silver_key_in_right_gate"
+    },
+    {
+     "block_offset": "0x1BB",
+     "laenge": 1,
+     "name": "binge7_sword_forged"
+    },
+    {
+     "block_offset": "0x1BC",
+     "laenge": 1,
+     "name": "game_completed"
+    },
+    {
+     "block_offset": "0x1BD",
+     "laenge": 1,
+     "name": "binge2_gold_key_in_left_gate"
+    },
+    {
+     "block_offset": "0x1BE",
+     "laenge": 1,
+     "name": "lowangen_honest_report_possible"
+    },
+    {
+     "block_offset": "0x1BF",
+     "laenge": 1,
+     "name": "Abklingzähler eines Tavernen-Gesprächspartners (W5+5 Tage)"
+    },
+    {
+     "block_offset": "0x1C0",
+     "laenge": 1,
+     "name": "tiefhusen_tavern_talk_cooldown"
+    },
+    {
+     "block_offset": "0x1C1",
+     "laenge": 1,
+     "name": "Abklingzähler eines Tavernen-Gesprächspartners (W5+5 Tage)"
+    },
+    {
+     "block_offset": "0x1C2",
+     "laenge": 1,
+     "name": "Abklingzähler eines Tavernen-Gesprächspartners (W5+5 Tage)"
+    },
+    {
+     "block_offset": "0x1C3",
+     "laenge": 1,
+     "name": "binge6_pool_entry_handled"
+    },
+    {
+     "block_offset": "0x1C4",
+     "laenge": 1,
+     "name": "binge4_loot_1_7_empty"
+    },
+    {
+     "block_offset": "0x1C5",
+     "laenge": 1,
+     "name": "binge3_ramp_failed_attempts"
+    },
+    {
+     "block_offset": "0x1C6",
+     "laenge": 1,
+     "name": "binge5_ambush_defeated"
+    },
+    {
+     "block_offset": "0x1C7",
+     "laenge": 1,
+     "name": "gashok_night_passer_by_met"
+    },
+    {
+     "block_offset": "0x1C9",
+     "laenge": 1,
+     "name": "binge7_glow_plates_stepped"
+    },
+    {
+     "block_offset": "0x1CA",
+     "laenge": 1,
+     "name": "binge7_leather_sign_read"
+    },
+    {
+     "block_offset": "0x1CB",
+     "laenge": 1,
+     "name": "binge7_sacrilege"
+    },
+    {
+     "block_offset": "0x1CC",
+     "laenge": 1,
+     "name": "Schritt auf (9,5)"
+    },
+    {
+     "block_offset": "0x1CD",
+     "laenge": 1,
+     "name": "binge7_salamander_stone_taken"
+    },
+    {
+     "block_offset": "0x1CE",
+     "laenge": 1,
+     "name": "binge7_forging_started"
+    },
+    {
+     "block_offset": "0x1CF",
+     "laenge": 1,
+     "name": "binge7_golem_dead"
+    },
+    {
+     "block_offset": "0x1D0",
+     "laenge": 1,
+     "name": "binge7_medallion_given"
+    },
+    {
+     "block_offset": "0x1D1",
+     "laenge": 1,
+     "name": "binge7_forging_time_left"
+    },
+    {
+     "block_offset": "0x1D2",
+     "laenge": 1,
+     "name": "binge7_stone_door_close_countdown"
+    },
+    {
+     "block_offset": "0x1D3",
+     "laenge": 1,
+     "name": "binge7_stone_traded_for_sword"
+    },
+    {
+     "block_offset": "0x1D4",
+     "laenge": 1,
+     "name": "binge7_stairs_15_2_locked"
+    },
+    {
+     "block_offset": "0x1D5",
+     "laenge": 1,
+     "name": "gashok_mill_ruin_searched"
+    },
+    {
+     "block_offset": "0x1D8",
+     "laenge": 1,
+     "name": "punkt_lowangen_arrival_scene_pending"
+    },
+    {
+     "block_offset": "0x1D9",
+     "laenge": 1,
+     "name": "blut3_torch_room_seen"
+    },
+    {
+     "block_offset": "0x1DA",
+     "laenge": 1,
+     "name": "blut3_mummy_defeated"
+    },
+    {
+     "block_offset": "0x1DB",
+     "laenge": 1,
+     "name": "blut3_sarcophagus_opened"
+    },
+    {
+     "block_offset": "0x1DC",
+     "laenge": 1,
+     "name": "blut3_straw_24_19_herb_found"
+    },
+    {
+     "block_offset": "0x1DD",
+     "laenge": 1,
+     "name": "blut3_hall_entrance_12_21_entered"
+    },
+    {
+     "block_offset": "0x1DE",
+     "laenge": 1,
+     "name": "blut3_pit_14_21_armed"
+    },
+    {
+     "block_offset": "0x1DF",
+     "laenge": 1,
+     "name": "blut3_pit_14_21_from_west"
+    },
+    {
+     "block_offset": "0x1E0",
+     "laenge": 1,
+     "name": "blut3_straw_19_28_jewellery_found"
+    },
+    {
+     "block_offset": "0x1E1",
+     "laenge": 1,
+     "name": "blut3_straw_13_16_jewellery_found"
+    },
+    {
+     "block_offset": "0x1E2",
+     "laenge": 1,
+     "name": "blut3_guard_post_25_7_defeated"
+    },
+    {
+     "block_offset": "0x1E3",
+     "laenge": 1,
+     "name": "blut3_guard_post_30_25_defeated"
+    },
+    {
+     "block_offset": "0x1E4",
+     "laenge": 1,
+     "name": "blut3_guard_post_30_21_defeated"
+    },
+    {
+     "block_offset": "0x1E5",
+     "laenge": 1,
+     "name": "blut3_guard_post_26_17_defeated"
+    },
+    {
+     "block_offset": "0x1E6",
+     "laenge": 1,
+     "name": "blut3_guard_post_21_22_defeated"
+    },
+    {
+     "block_offset": "0x1E7",
+     "laenge": 1,
+     "name": "blut3_guard_post_18_27_defeated"
+    },
+    {
+     "block_offset": "0x1E8",
+     "laenge": 1,
+     "name": "blut3_guard_post_14_25_defeated"
+    },
+    {
+     "block_offset": "0x1E9",
+     "laenge": 1,
+     "name": "blut3_guard_post_17_19_defeated"
+    },
+    {
+     "block_offset": "0x1EA",
+     "laenge": 1,
+     "name": "blut3_guard_post_17_16_defeated"
+    },
+    {
+     "block_offset": "0x1EB",
+     "laenge": 1,
+     "name": "blut3_guard_post_13_15_defeated"
+    },
+    {
+     "block_offset": "0x1EC",
+     "laenge": 1,
+     "name": "blut3_guard_post_15_12_defeated"
+    },
+    {
+     "block_offset": "0x1ED",
+     "laenge": 1,
+     "name": "blut3_grain_sacks_30_13_slit"
+    },
+    {
+     "block_offset": "0x1EE",
+     "laenge": 1,
+     "name": "blut3_grain_sacks_30_14_slit"
+    },
+    {
+     "block_offset": "0x1EF",
+     "laenge": 1,
+     "name": "blut3_grain_sacks_30_15_slit"
+    },
+    {
+     "block_offset": "0x1F0",
+     "laenge": 1,
+     "name": "blut3_grain_sacks_30_16_slit"
+    },
+    {
+     "block_offset": "0x1F1",
+     "laenge": 1,
+     "name": "binge5_ambush_loot_empty"
+    },
+    {
+     "block_offset": "0x1F2",
+     "laenge": 1,
+     "name": "blut3_goulash_eaten"
+    },
+    {
+     "block_offset": "0x1F3",
+     "laenge": 1,
+     "name": "blut3_straw_6_18_sword_found"
+    },
+    {
+     "block_offset": "0x1F4",
+     "laenge": 1,
+     "name": "blut3_hall_entrance_4_21_entered"
+    },
+    {
+     "block_offset": "0x1F5",
+     "laenge": 1,
+     "name": "blut3_bolt_trap_2_19_disarmed"
+    },
+    {
+     "block_offset": "0x1F6",
+     "laenge": 1,
+     "name": "blut3_bolt_trap_lever_off"
+    },
+    {
+     "block_offset": "0x1F7",
+     "laenge": 1,
+     "name": "blut3_great_hall_defeated"
+    },
+    {
+     "block_offset": "0x1F8",
+     "laenge": 1,
+     "name": "blut3_guard_post_5_17_defeated"
+    },
+    {
+     "block_offset": "0x1F9",
+     "laenge": 1,
+     "name": "blut3_guard_post_2_13_defeated"
+    },
+    {
+     "block_offset": "0x1FA",
+     "laenge": 1,
+     "name": "blut3_guard_post_3_9_defeated"
+    },
+    {
+     "block_offset": "0x1FB",
+     "laenge": 1,
+     "name": "final2_fight_28_5_won"
+    },
+    {
+     "block_offset": "0x1FC",
+     "laenge": 1,
+     "name": "final2_fight_8_2_won"
+    },
+    {
+     "block_offset": "0x1FD",
+     "laenge": 1,
+     "name": "final2_fight_4_2_won"
+    },
+    {
+     "block_offset": "0x1FE",
+     "laenge": 1,
+     "name": "final2_fight_2_11_won"
+    },
+    {
+     "block_offset": "0x1FF",
+     "laenge": 1,
+     "name": "final2_fight_7_13_won"
+    },
+    {
+     "block_offset": "0x200",
+     "laenge": 1,
+     "name": "final2_fight_4_28_won"
+    },
+    {
+     "block_offset": "0x201",
+     "laenge": 1,
+     "name": "final2_fight_11_23_won"
+    },
+    {
+     "block_offset": "0x202",
+     "laenge": 1,
+     "name": "final2_fight_15_12_won"
+    },
+    {
+     "block_offset": "0x203",
+     "laenge": 1,
+     "name": "final2_fight_15_28_won"
+    },
+    {
+     "block_offset": "0x204",
+     "laenge": 1,
+     "name": "final2_fight_21_12_won"
+    },
+    {
+     "block_offset": "0x205",
+     "laenge": 1,
+     "name": "final2_amulet_part_269_timer"
+    },
+    {
+     "block_offset": "0x206",
+     "laenge": 1,
+     "name": "final2_amulet_part_270_timer"
+    },
+    {
+     "block_offset": "0x207",
+     "laenge": 1,
+     "name": "final2_amulet_part_271_timer"
+    },
+    {
+     "block_offset": "0x208",
+     "laenge": 1,
+     "name": "final2_amulet_part_272_timer"
+    },
+    {
+     "block_offset": "0x209",
+     "laenge": 1,
+     "name": "final2_fight_23_29_won"
+    },
+    {
+     "block_offset": "0x20A",
+     "laenge": 1,
+     "name": "final2_fight_28_27_won"
+    },
+    {
+     "block_offset": "0x20B",
+     "laenge": 1,
+     "name": "final2_step_toggle"
+    },
+    {
+     "block_offset": "0x20D",
+     "laenge": 1,
+     "name": "stadt_trousers_event_state"
+    },
+    {
+     "block_offset": "0x20E",
+     "laenge": 1,
+     "name": "game_arrested_by_patrol"
+    },
+    {
+     "block_offset": "0x20F",
+     "laenge": 1,
+     "name": "game_salamander_stone_with_black_mages"
+    },
+    {
+     "block_offset": "0x210",
+     "laenge": 1,
+     "name": "tiefhusen_led_into_phex_temple"
+    },
+    {
+     "block_offset": "0x211",
+     "laenge": 1,
+     "name": "phextempel_fight_14_29_won"
+    },
+    {
+     "block_offset": "0x212",
+     "laenge": 1,
+     "name": "phextempel_fight_9_31_won"
+    },
+    {
+     "block_offset": "0x213",
+     "laenge": 1,
+     "name": "phextempel_fight_2_30_won"
+    },
+    {
+     "block_offset": "0x215",
+     "laenge": 1,
+     "name": "phextempel_priests_at_chest_8_defeated"
+    },
+    {
+     "block_offset": "0x216",
+     "laenge": 1,
+     "name": "phextempel_fight_10_14_won"
+    },
+    {
+     "block_offset": "0x217",
+     "laenge": 1,
+     "name": "phextempel_fight_10_10_won"
+    },
+    {
+     "block_offset": "0x21A",
+     "laenge": 1,
+     "name": "phextempel_fight_2_14_won"
+    },
+    {
+     "block_offset": "0x21C",
+     "laenge": 1,
+     "name": "phextempel_fight_28_13_won"
+    },
+    {
+     "block_offset": "0x21D",
+     "laenge": 1,
+     "name": "phextempel_fight_21_1_won"
+    },
+    {
+     "block_offset": "0x21E",
+     "laenge": 1,
+     "name": "gashok_deregorn_document_taken"
+    },
+    {
+     "block_offset": "0x220",
+     "laenge": 1,
+     "name": "lowangen_vinsalter_joined"
+    },
+    {
+     "block_offset": "0x221",
+     "laenge": 1,
+     "name": "lowangen_gavron_pursuit_stage"
+    },
+    {
+     "block_offset": "0x224",
+     "laenge": 1,
+     "name": "suempfe_tower_fight_won"
+    },
+    {
+     "block_offset": "0x225",
+     "laenge": 1,
+     "name": "blut2_imprisonment_running"
+    },
+    {
+     "block_offset": "0x226",
+     "laenge": 1,
+     "name": "blut2_imprisonment_days"
+    },
+    {
+     "block_offset": "0x227",
+     "laenge": 1,
+     "name": "blut2_thurazz_talked"
+    },
+    {
+     "block_offset": "0x228",
+     "laenge": 1,
+     "name": "blut2_praiodan_talked"
+    },
+    {
+     "block_offset": "0x229",
+     "laenge": 1,
+     "name": "lowangen_dragan_quest_parcel_accepted"
+    },
+    {
+     "block_offset": "0x22B",
+     "laenge": 1,
+     "name": "finster_house_in_wrath_branch"
+    },
+    {
+     "block_offset": "0x22C",
+     "laenge": 1,
+     "name": "final1_grate_fallen_once"
+    },
+    {
+     "block_offset": "0x22D",
+     "laenge": 1,
+     "name": "final1_hooks_state"
+    },
+    {
+     "block_offset": "0x22E",
+     "laenge": 1,
+     "name": "final1_skull_ornament_stage"
+    },
+    {
+     "block_offset": "0x22F",
+     "laenge": 1,
+     "name": "tjolmar_vault_entered"
+    },
+    {
+     "block_offset": "0x230",
+     "laenge": 1,
+     "name": "final1_thorn_tree_state"
+    },
+    {
+     "block_offset": "0x231",
+     "laenge": 1,
+     "name": "final1_branch_walls_stage"
+    },
+    {
+     "block_offset": "0x232",
+     "laenge": 1,
+     "name": "final1_guards_8_6_defeated"
+    },
+    {
+     "block_offset": "0x233",
+     "laenge": 1,
+     "name": "final1_guards_14_6_defeated"
+    },
+    {
+     "block_offset": "0x234",
+     "laenge": 1,
+     "name": "final1_troll_defeated"
+    },
+    {
+     "block_offset": "0x235",
+     "laenge": 1,
+     "name": "final1_ice_well_state"
+    },
+    {
+     "block_offset": "0x236",
+     "laenge": 1,
+     "name": "final1_hesinde_offering_made"
+    },
+    {
+     "block_offset": "0x237",
+     "laenge": 1,
+     "name": "final1_ghouls_defeated"
+    },
+    {
+     "block_offset": "0x238",
+     "laenge": 1,
+     "name": "final1_illusion_wall_28_15_open"
+    },
+    {
+     "block_offset": "0x239",
+     "laenge": 1,
+     "name": "final1_illusion_wall_24_17_state"
+    },
+    {
+     "block_offset": "0x23A",
+     "laenge": 1,
+     "name": "final1_spiders_24_8_defeated"
+    },
+    {
+     "block_offset": "0x23C",
+     "laenge": 1,
+     "name": "tiefhusen_hensger_trigger_disabled"
+    },
+    {
+     "block_offset": "0x23D",
+     "laenge": 1,
+     "name": "phextempel_poltergeist_state"
+    },
+    {
+     "block_offset": "0x23E",
+     "laenge": 1,
+     "name": "phextempel_fight_18_20_won"
+    },
+    {
+     "block_offset": "0x23F",
+     "laenge": 1,
+     "name": "phextempel_fight_26_29_won"
+    },
+    {
+     "block_offset": "0x240",
+     "laenge": 1,
+     "name": "phextempel_fight_27_30_won"
+    },
+    {
+     "block_offset": "0x241",
+     "laenge": 1,
+     "name": "phextempel_fight_28_29_won"
+    },
+    {
+     "block_offset": "0x242",
+     "laenge": 1,
+     "name": "phextempel_fight_27_28_won"
+    },
+    {
+     "block_offset": "0x243",
+     "laenge": 1,
+     "name": "phextempel_passage_27_26_open"
+    },
+    {
+     "block_offset": "0x244",
+     "laenge": 1,
+     "name": "blut3_door_trap_0_disarmed"
+    },
+    {
+     "block_offset": "0x245",
+     "laenge": 1,
+     "name": "blut3_copper_disc_taken"
+    },
+    {
+     "block_offset": "0x246",
+     "laenge": 1,
+     "name": "blut1_guard_post_29_2_defeated"
+    },
+    {
+     "block_offset": "0x247",
+     "laenge": 1,
+     "name": "blut1_guard_post_21_3_defeated"
+    },
+    {
+     "block_offset": "0x248",
+     "laenge": 1,
+     "name": "blut1_guard_post_15_3_defeated"
+    },
+    {
+     "block_offset": "0x249",
+     "laenge": 1,
+     "name": "blut1_guard_post_4_2_defeated"
+    },
+    {
+     "block_offset": "0x24A",
+     "laenge": 1,
+     "name": "blut1_guard_post_16_9_defeated"
+    },
+    {
+     "block_offset": "0x24B",
+     "laenge": 1,
+     "name": "blut2_brandy_bottle_taken"
+    },
+    {
+     "block_offset": "0x24C",
+     "laenge": 1,
+     "name": "blut3_latrine_from_north"
+    },
+    {
+     "block_offset": "0x24D",
+     "laenge": 1,
+     "name": "final2_level3_just_entered"
+    },
+    {
+     "block_offset": "0x24E",
+     "laenge": 1,
+     "name": "final3_fight_14_12_won"
+    },
+    {
+     "block_offset": "0x24F",
+     "laenge": 1,
+     "name": "final3_man_in_black_appeared"
+    },
+    {
+     "block_offset": "0x250",
+     "laenge": 1,
+     "name": "final1_final_fight_won"
+    },
+    {
+     "block_offset": "0x251",
+     "laenge": 1,
+     "name": "final1_spiders_1_1_defeated"
+    },
+    {
+     "block_offset": "0x252",
+     "laenge": 1,
+     "name": "blut1_straw_21_2_coins_found"
+    },
+    {
+     "block_offset": "0x253",
+     "laenge": 1,
+     "name": "blut1_straw_13_2_coins_found"
+    },
+    {
+     "block_offset": "0x254",
+     "laenge": 1,
+     "name": "blut1_straw_16_11_sabre_taken"
+    },
+    {
+     "block_offset": "0x255",
+     "laenge": 1,
+     "name": "blut1_straw_10_8_orc_sabre_found"
+    },
+    {
+     "block_offset": "0x256",
+     "laenge": 1,
+     "name": "blut1_straw_11_8_jewellery_found"
+    },
+    {
+     "block_offset": "0x257",
+     "laenge": 1,
+     "name": "blut1_straw_15_10_potion_found"
+    },
+    {
+     "block_offset": "0x258",
+     "laenge": 1,
+     "name": "Endkampf abgebrochen"
+    },
+    {
+     "block_offset": "0x259",
+     "laenge": 1,
+     "name": "blut1_ogre_weapons_destroyed"
+    },
+    {
+     "block_offset": "0x25B",
+     "laenge": 1,
+     "name": "blut2_was_imprisoned"
+    },
+    {
+     "block_offset": "0x25D",
+     "laenge": 1,
+     "name": "lowangen_returned_through_tunnel"
+    },
+    {
+     "block_offset": "0x25E",
+     "laenge": 1,
+     "name": "game_travel_location_state"
+    },
+    {
+     "block_offset": "0x25F",
+     "laenge": 1,
+     "name": "lowangen_brooch_taken_from_showhouse"
+    },
+    {
+     "block_offset": "0x260",
+     "laenge": 1,
+     "name": "final3_salamander_stone_taken_by_man_in_black"
+    },
+    {
+     "block_offset": "0x261",
+     "laenge": 1,
+     "name": "binge3_air_counter"
+    }
+   ]
+  },
+  {
+   "kennung": "LOCS",
+   "inhalt": "Merkerblock",
+   "laenge": 307,
+   "merker": [
+    {
+     "block_offset": "0x06D",
+     "laenge": 1,
+     "name": "Hausverbot im Tempel (Peraine Kvirasim, Phex Lowangen)"
+    },
+    {
+     "block_offset": "0x0F3",
+     "laenge": 1,
+     "name": "Lowanger Herberge i hat heute Betten"
+    },
+    {
+     "block_offset": "0x0F8",
+     "laenge": 1,
+     "name": "Tageswurf 20 % je Laden 8–12"
+    },
+    {
+     "block_offset": "0x105",
+     "laenge": 1,
+     "name": "lowangen_lodging_22_free_today"
+    },
+    {
+     "block_offset": "0x106",
+     "laenge": 1,
+     "name": "lowangen_lodging_24_free_today"
+    }
+   ]
+  },
+  {
+   "kennung": "TEMP",
+   "inhalt": "je Datei aus ..\\TEMP\\*.* ausser CHARS1.DAT: 14 Byte Dateiname + Inhalt"
+  }
+ ],
+ "nicht_gespeicherte_merker": [
+  {
+   "name": "finster_wrath_warning_shown"
+  },
+  {
+   "name": "Spielende-Grund (1 Gefangenschaft, 4 Salamanderstein verloren)"
+  },
+  {
+   "name": "lowangen_signal_14"
+  },
+  {
+   "name": "Uhr-Fenster 20–22 Uhr"
+  },
+  {
+   "name": "Uhr-Fenster 6–9 Uhr"
+  },
+  {
+   "name": "game_party_check_requested"
+  },
+  {
+   "name": "zuletzt geprüftes Feld für die Zufalls-Täuschung (nur im Spiel)"
+  },
+  {
+   "name": "blut1_statue_offered_ducats"
+  }
+ ]
+}

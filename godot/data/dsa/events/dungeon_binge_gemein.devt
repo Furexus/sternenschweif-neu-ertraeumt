@@ -1,0 +1,2780 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "binge",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §7); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "binge.BA-1",
+   "title": "BA-1 · Der Kaminschacht",
+   "notes": "Hinauf aus Dungeon 10: Sackgasse unter der Steinplatte; nach dem Abstieg wird jeder verfügbare, noch nicht verrußte Held verrußt (Zustand „verrußt“, CH −2 auf den aktuellen Wert); Waschen hebt das auf (B5-5, B6-2, B7-10). Hinauf/hinab: Feld (2,1), Blick 3. Dungeon 14/15 werden über den Kamin nie erreicht. Abseilen: Seil (Item 121) oder ein Magier mit Stabzauber-Stufe ≥ 3; die dritte Stufe ist ein Absturz – der Held verlässt die Gruppe mit seinem Geldanteil.\nDoku: docs/regeln/DUNGEONS.md §7",
+   "next_ids": {
+    "if": 19,
+    "text": 23,
+    "mc": 6,
+    "effect": 12,
+    "random": 3,
+    "hidden_check": 3,
+    "select_hero": 4,
+    "set_flag": 1,
+    "loot": 1,
+    "travel_to": 10,
+    "party": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf den Kamin (1,1) einer Binge-Ebene; die Ebene ruft dieses Ereignis mit tmp_mine_level = Dungeonnummer (10 = BINGE2, 11 = BINGE3, 12 = BINGE4, 13 = BINGE5, 14/15 = BINGE6A/B, 16 = BINGE7)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 16
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 34
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 35
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 36
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2",
+      "o2": "if_13"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 35
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 45
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_3",
+      "o2": "if_18"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "effect_1",
+      "true": "text_4"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "each_hero",
+     "branches": [],
+     "percent": 100,
+     "next": {
+      "hit": "hidden_check_1",
+      "after": "effect_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 10,
+      "modifier": -2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_3"
+     },
+     "ref": "random_1"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Eine Krampe gibt unter {hero:random_1} nach. {hero:random_1:Er} rutscht ab, schrammt mit Knien und Ellbogen an der Schachtwand entlang und bekommt erst zwei Stiegen tiefer wieder Halt.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_1",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {},
+     "limit": 1
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Die Eisenkrampen sind rostig und glitschig vom Ruß, manche sitzen locker im Gestein. Jeder muss selbst sehen, wo er Halt findet.",
+     "next": {
+      "out": "random_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "effect_1",
+      "true": "text_6"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "each_hero",
+     "branches": [],
+     "percent": 100,
+     "next": {
+      "hit": "hidden_check_2",
+      "after": "effect_1"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 10,
+      "modifier": -2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_5"
+     },
+     "ref": "random_2"
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Eine Krampe gibt unter {hero:random_2} nach. {hero:random_2:Er} rutscht ab, schrammt mit Knien und Ellbogen an der Schachtwand entlang und bekommt erst zwei Stiegen tiefer wieder Halt.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_2",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {},
+     "limit": 1
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Die Eisenkrampen sind rostig und glitschig vom Ruß, manche sitzen locker im Gestein. Jeder muss selbst sehen, wo er Halt findet.",
+     "next": {
+      "out": "random_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "text_10"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 37
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 38
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 39
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_4",
+      "o2": "effect_7"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "effect_5"
+     },
+     "lacks_status": "sooty"
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 41
+      }
+     ],
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "sooty",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "-2",
+     "value": {
+      "kind": "attribute",
+      "id": "charisma"
+     },
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge_chimney_plate_examined",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_8",
+      "false": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_empty",
+       "args": [
+        "spoil_35"
+       ],
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_9",
+      "false": "effect_4"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge_chimney_plate_examined",
+     "value": true,
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 40
+      }
+     ],
+     "next": {
+      "out": "loot_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}"
+     ]
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_35",
+     "persistent": true,
+     "items": [
+      {
+       "item": 145,
+       "count": 1
+      },
+      {
+       "item": 208,
+       "count": 1
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 42
+      }
+     ],
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 11
+      }
+     ],
+     "next": {
+      "true": "travel_to_1",
+      "false": "if_8"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE2",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 12
+      }
+     ],
+     "next": {
+      "true": "travel_to_2",
+      "false": "if_9"
+     }
+    },
+    "travel_to_2": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE3",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 13
+      }
+     ],
+     "next": {
+      "true": "travel_to_3",
+      "false": "if_10"
+     }
+    },
+    "travel_to_3": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE4",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 14
+      }
+     ],
+     "next": {
+      "true": "travel_to_4",
+      "false": "if_11"
+     }
+    },
+    "travel_to_4": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE5",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 15
+      }
+     ],
+     "next": {
+      "true": "travel_to_5",
+      "false": "if_12"
+     }
+    },
+    "travel_to_5": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE5",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 16
+      }
+     ],
+     "next": {
+      "true": "travel_to_6"
+     }
+    },
+    "travel_to_6": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE5",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "effect_9",
+      "true": "text_12"
+     }
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "each_hero",
+     "branches": [],
+     "percent": 100,
+     "next": {
+      "hit": "hidden_check_3",
+      "after": "effect_9"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 10,
+      "modifier": -2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_11"
+     },
+     "ref": "random_3"
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Eine Krampe gibt unter {hero:random_3} nach. {hero:random_3:Er} rutscht ab, schrammt mit Knien und Ellbogen an der Schachtwand entlang und bekommt erst zwei Stiegen tiefer wieder Halt.",
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "random_3",
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {},
+     "limit": 1
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Die Eisenkrampen sind rostig und glitschig vom Ruß, manche sitzen locker im Gestein. Jeder muss selbst sehen, wo er Halt findet.",
+     "next": {
+      "out": "random_3"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "text_13",
+      "false": "if_15"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "travel_to_7"
+     }
+    },
+    "travel_to_7": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE3",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 11
+      }
+     ],
+     "next": {
+      "true": "text_14",
+      "false": "if_16"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "travel_to_8"
+     }
+    },
+    "travel_to_8": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE4",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 12
+      }
+     ],
+     "next": {
+      "true": "text_15",
+      "false": "if_17"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "travel_to_9"
+     }
+    },
+    "travel_to_9": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE5",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_17": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_mine_level",
+       "op": "==",
+       "value": 13
+      }
+     ],
+     "next": {
+      "true": "text_16"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "travel_to_10"
+     }
+    },
+    "travel_to_10": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE7",
+     "x": 2,
+     "y": 1,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "if_18": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 121,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "effect_11",
+      "false": "select_hero_4"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_19"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      9
+     ],
+     "ref": null,
+     "next": {
+      "out": "if_19",
+      "none": "text_18"
+     }
+    },
+    "if_19": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "staff_level"
+       },
+       "who": "ref",
+       "ref": "select_hero_4",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "text_17",
+      "false": "text_18"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "effect_12"
+     },
+     "text_args": [
+      "{hero:select_hero_4}",
+      "{hero:select_hero_4:seinen}"
+     ]
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 53
+      }
+     ],
+     "next": {}
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 46
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 52
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 47
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_3}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 48
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_3:ihn}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_20",
+      "o1": "text_21"
+     }
+    },
+    "text_21": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 49
+      }
+     ],
+     "next": {
+      "out": "mc_5"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "mc_5": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 47
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_3}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 48
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_3:ihn}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_20",
+      "o1": "text_22"
+     }
+    },
+    "text_22": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 50
+      }
+     ],
+     "next": {
+      "out": "mc_6"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "mc_6": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 47
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_3}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 48
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_3:ihn}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_20",
+      "o1": "text_23"
+     }
+    },
+    "text_23": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "party_1"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "party_1": {
+     "type": "party",
+     "action": "hero_leave",
+     "npc": "",
+     "ref": "select_hero_3",
+     "take_money": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge.BA-2",
+   "title": "BA-2 · Rattenlöcher",
+   "notes": "Menü wiederholt sich bis zum Abbruch. Geholt: Loch 1 `binge_rat_hole_1_emptied`, 2 `binge_rat_hole_2_emptied`, 3 `binge_rat_hole_3_emptied` – danach ein leeres Loch. Jede Aktion ②/③: +5 Min.\nDoku: docs/regeln/DUNGEONS.md §7",
+   "next_ids": {
+    "select_hero": 3,
+    "text": 24,
+    "mc": 1,
+    "effect": 13,
+    "if": 9,
+    "counter": 2,
+    "hidden_check": 5,
+    "receive_item": 2,
+    "set_flag": 4,
+    "comment": 2,
+    "random": 2,
+    "combat": 1,
+    "item_effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Blick auf ein Rattenloch; die Ebene ruft dieses Ereignis mit tmp_rat_hole = 1–3 (Ebene 3: (0,3) = 1, (9,10) = 2; weitere in den Ebenen 5 und 7)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 4
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 5
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 6
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3",
+      "o2": "effect_1",
+      "o3": "effect_13"
+     },
+     "cancelable": true
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rat_hole",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "binge_rat_hole_1_emptied",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "if_2",
+      "true": "hidden_check_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rat_hole",
+       "op": "==",
+       "value": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "binge_rat_hole_2_emptied",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "if_3",
+      "true": "hidden_check_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_rat_hole",
+       "op": "==",
+       "value": 3
+      },
+      {
+       "kind": "flag",
+       "flag": "binge_rat_hole_3_emptied",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "counter_1",
+      "true": "text_18"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_roll_d3",
+     "op": "set",
+     "value": "1W3",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d3",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:ihn}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-2",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "rabies",
+     "next": {
+      "out": "text_2"
+     },
+     "chance": 5
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:sein}"
+     ]
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "dexterity",
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_6",
+      "fail": "text_7"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}"
+     ]
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 250,
+     "count": 1,
+     "next": {
+      "out": "effect_4"
+     },
+     "hero_ref": "select_hero_1"
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+573",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge_rat_hole_1_emptied",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:ihn}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-2",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "rabies",
+     "next": {
+      "out": "text_2"
+     },
+     "chance": 5
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "dexterity",
+      "modifier": 4
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_14",
+      "fail": "text_17"
+     },
+     "ref": "select_hero_1"
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "nth",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_15",
+      "none": "text_16"
+     },
+     "index": 2
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1W4",
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "effect_8",
+      "true": "random_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "wound_fever",
+     "next": {
+      "out": "comment_1"
+     },
+     "chance": 50
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "else": "comment_1",
+      "b1": "random_2"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 20
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "else": "effect_9",
+      "b1": "text_8"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "wound_fever",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Die Wunde von {hero:select_hero_1} will sich nicht schließen. Die Ränder sind gerötet und heiß, und tief darin schimmert etwas Dunkles – irgendetwas steckt noch in der Wunde. Ein Splitter, ein Fetzen Stoff, ein Krümel Erde: Bleibt es dort, wird sich die Wunde entzünden. Wer soll versuchen, es herauszuholen?",
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_9",
+      "out": "hidden_check_3"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "wound_fever",
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Allein kommt {hero:select_hero_1} nicht an die Stelle heran. {hero:select_hero_1:Er} stochert mit den Fingern in der Wunde, doch was darin steckt, sitzt zu tief. Schon am Abend ist die Wunde geschwollen und heiß – sie hat sich entzündet.",
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 46,
+      "modifier": -2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_10",
+      "fail": "text_11"
+     },
+     "ref": "select_hero_3"
+    },
+    "hidden_check_4": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 15,
+      "modifier": -3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_12",
+      "fail": "text_13"
+     },
+     "ref": "select_hero_1"
+    },
+    "hidden_check_5": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 15,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_12",
+      "fail": "text_13"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_10": {
+     "type": "text",
+     "text": "{hero:select_hero_3} wäscht die Wunde aus, setzt die Klinge an und bekommt das Ding mit einem schnellen, sicheren Schnitt zu fassen. Doch auch so ist es eine Qual: {hero:select_hero_1} muss stillhalten, während {hero:select_hero_3} in der Wunde sucht.",
+     "next": {
+      "out": "hidden_check_4"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "{hero:select_hero_3} stochert mit unsicheren Fingern in der Wunde herum, setzt zweimal neu an, und jedes Mal reißt das Fleisch ein wenig weiter auf. {hero:select_hero_1} beißt auf einen Lederriemen, der Schweiß rinnt {hero:select_hero_1:ihm} über die Stirn.",
+     "next": {
+      "out": "hidden_check_5"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "{hero:select_hero_1} hält still, bis alles vorbei ist. Endlich zieht {hero:select_hero_3} einen schwarzen Splitter heraus, und frisches, sauberes Blut quillt nach. Die Wunde wird gut verheilen.",
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "Im entscheidenden Augenblick zuckt {hero:select_hero_1} zurück. Der Splitter bricht ab, ein Rest bleibt tief im Fleisch stecken. Schon am Abend ist die Wunde geschwollen und heiß – sie hat sich entzündet.",
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge_rat_hole_2_emptied",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "effect_7"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "effect_7"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "effect_11"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:ihn}"
+     ]
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-2",
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "rabies",
+     "next": {
+      "out": "text_2"
+     },
+     "chance": 5
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "receive_item_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 145,
+     "count": 1,
+     "next": {
+      "out": "set_flag_3"
+     },
+     "hero_ref": "select_hero_1"
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge_rat_hole_3_emptied",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 22,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "counter_2",
+      "false": "if_9"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_roll_d3",
+     "op": "set",
+     "value": "1W3",
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d3",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_19",
+      "false": "text_20"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge_rats_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "text_21"
+     }
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_4",
+      "fled": "text_23"
+     },
+     "groups": [
+      {
+       "monster": 209,
+       "count": 4,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "text_21": {
+     "type": "text",
+     "text": "Aus dem Quieken wird ein Kreischen. Euch fällt auf, dass dieses Loch vermutlich mehr als einen Ausgang hat. Den Ratten fällt es auch auf. Sie quellen aus der Wand, angesengt, hungrig und ausgesprochen schlecht gelaunt.",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "binge_rats_defeated",
+     "value": true,
+     "next": {
+      "out": "text_22"
+     }
+    },
+    "text_22": {
+     "type": "text",
+     "text": "Die letzten Ratten verschwinden in einer Ritze, durch die eigentlich keine Ratte passt. Aus dem Loch riecht es nach verbranntem Fell. Ihr steckt die Fackel ein.",
+     "next": {}
+    },
+    "text_23": {
+     "type": "text",
+     "text": "Ihr überlasst den Ratten das Feld. Als Ihr später zurückblickt, sind sie wieder in ihrem Loch, und eine von ihnen sieht Euch nach.",
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 65,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "item_effect_1",
+      "false": "text_24"
+     }
+    },
+    "item_effect_1": {
+     "type": "item_effect",
+     "item": 65,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_24": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 20
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge.BA-3",
+   "title": "BA-3 · Der brennende Pelz an den Händen (Verlauf)",
+   "notes": "Zustand 1–5 = brennender Pelz (rechte Wand), 6 = harmlos (linke Wand, verläuft nicht), 0xff = geheilt und immun. Engine-Funktion fur_progress: Zustand 1–4 FF −1 und 1 LE, Zustand +1 (von 4 auf 5 erst bei FF 0); Zustand 5: 1 LE je Stunde. Geheilte erhalten stündlich FF +1 zurück bis zum Grundwert (dann Zustand 0) – Engine. Heilung auch durch Berühren der linken Wand (B5-6). Godot: Zeitauslöser stündlich je verfügbarem Helden.\nDoku: docs/regeln/DUNGEONS.md §7",
+   "next_ids": {
+    "select_hero": 2,
+    "effect": 7,
+    "if": 7,
+    "text": 12,
+    "mc": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Zeitgeber stündlich je lebendem Held mit brennendem Pelz (Zustand „Pelz an den Händen“ 1–5; Ansteckung B5-6)",
+     "clock": {
+      "every_minutes": 60,
+      "per_hero": true
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "trigger",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "fur_progress",
+     "args": [],
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "fur_state",
+       "args": [
+        "select_hero_1",
+        "1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seine}"
+     ]
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "fur_state",
+       "args": [
+        "select_hero_1",
+        "2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1:gen}"
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "fur_state",
+       "args": [
+        "select_hero_1",
+        "3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "if_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1:gen}"
+     ]
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "fur_state",
+       "args": [
+        "select_hero_1",
+        "4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "if_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seine}"
+     ]
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "fur_state",
+       "args": [
+        "select_hero_1",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 26
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 27
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 28
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "BINGE.LTX",
+         "index": 29
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o2": "if_6",
+      "o3": "if_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 30
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1",
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "water_available",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 31
+      }
+     ],
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "use_water",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 21
+      }
+     ],
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 22,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 65,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_2",
+      "false": "text_12"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_10",
+      "none": "text_11"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 32
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 32
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-(1W4+4)",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "fur_heal",
+     "args": [],
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_remove",
+     "status": "fur",
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 20
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge.BA-4",
+   "title": "BA-4 · Der Hammer schlägt elfmal",
+   "notes": "Stundentakt: erst prüfen, dann `binge_relief_torch_hours` + 1. Bei 11 der Text der Ebene (Dungeon 10 = BINGE2 BA0, 11 = BINGE3 BA1), bei 12 in BINGE3 BA2, die Fackeln sind aus, der Zähler beginnt wieder bei 0. Weitere Wirkung nicht bekannt.\nDoku: docs/regeln/DUNGEONS.md §7",
+   "next_ids": {
+    "if": 6,
+    "counter": 2,
+    "text": 3,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Zeitgeber stündlich, solange die Fackeln am Relief brennen (`binge2_relief_torches_burning`, B2-11)",
+     "clock": {
+      "every_minutes": 60
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge2_relief_torches_burning",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge_relief_torch_hours",
+     "op": "add",
+     "value": 1,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge_relief_torch_hours",
+       "op": "==",
+       "value": 11
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "if_5"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "BINGE2"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "BINGE3"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "counter_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge_relief_torch_hours",
+       "op": ">=",
+       "value": 12
+      }
+     ],
+     "next": {
+      "false": "counter_1",
+      "true": "if_6"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge2_relief_torches_burning",
+     "value": false,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "binge_relief_torch_hours",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "BINGE3"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "set_flag_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://combat/dice_formula.gd" id="1_dice"]
+[ext_resource type="SpriteFrames" path="res://assets/eigen/fight/iso_chars/spider_demon/spider_demon.tres" id="2_figure"]
+[ext_resource type="Texture2D" path="res://assets/eigen/fight/iso_chars/spider_demon/portrait.png" id="3_portrait"]
+[ext_resource type="Script" path="res://combat/enemy.gd" id="4_enemy"]
+
+[sub_resource type="Resource" id="d0"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d1"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d2"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d3"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d4"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d5"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d6"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 20
+
+[sub_resource type="Resource" id="d7"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 95
+
+[sub_resource type="Resource" id="d8"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 4
+
+[sub_resource type="Resource" id="d9"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 12
+
+[sub_resource type="Resource" id="d10"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d11"]
+script = ExtResource("1_dice")
+count = 2
+sides = 6
+modifier = 4
+
+[sub_resource type="Resource" id="d12"]
+script = ExtResource("1_dice")
+count = 2
+sides = 6
+modifier = 4
+
+[sub_resource type="Resource" id="d13"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[sub_resource type="Resource" id="d14"]
+script = ExtResource("1_dice")
+count = 0
+sides = 0
+modifier = 0
+
+[resource]
+script = ExtResource("4_enemy")
+monster_id = 76
+display_name = "Spinnendämon"
+figure = ExtResource("2_figure")
+portrait = ExtResource("3_portrait")
+level = 8
+size = 2
+is_animal = true
+armed = false
+two_cell = false
+span = 2
+attributes = Dictionary[String, ExtResource("1_dice")]({
+"CH": SubResource("d0"),
+"FF": SubResource("d1"),
+"GE": SubResource("d2"),
+"IN": SubResource("d3"),
+"KK": SubResource("d4"),
+"KL": SubResource("d5"),
+"MU": SubResource("d6")
+})
+life = SubResource("d7")
+astral = SubResource("d10")
+armour = SubResource("d8")
+magic_resistance = SubResource("d9")
+attacks_per_round = 2
+attack = 16
+parry = 8
+damage_1 = SubResource("d11")
+damage_2 = SubResource("d12")
+movement_points = 8
+flee_at_life = 0
+missiles = 0
+missile_damage = SubResource("d13")
+natural_missiles = false
+throwing_weapons = 0
+throwing_damage = SubResource("d14")
+spell_type = 255
+immune_to_mundane_weapons = true
+immunity_flags = 0
+ap_reward = 100

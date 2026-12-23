@@ -1,0 +1,1339 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "binge6",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §7 Ebene 6); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "binge6.B6-2",
+   "title": "B6-2 · Ins Becken steigen",
+   "notes": "Nicht handlungsfähige Helden (tot, bewusstlos u. a.) bleiben zurück ({unfit_hero} = der eine, Engine unfit_heroes). Zwerge verweigern immer, alle anderen legen Schwimmen ±0 ab. Wer zurückbleibt bzw. verweigert, wird – solange noch mehr als ein Held marschiert – als eigene Gruppe am Beckenrand abgespalten (Knoten „Gruppe teilen“, nur solange danach noch jemand handeln kann).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 6",
+   "next_ids": {
+    "if": 8,
+    "each_hero": 3,
+    "set_flag": 3,
+    "text": 13,
+    "effect": 5,
+    "split_group": 4,
+    "hidden_check": 2,
+    "comment": 3,
+    "mc": 2,
+    "select_hero": 1,
+    "receive_item": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "BINGE6B (Becken voll): Feldwechsel auf (1,7) oder (1,12), einmal je Annäherung (`binge6_pool_entry_handled`; (1,6) und (1,13) setzen es zurück)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge6_pool_entry_handled",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "each_hero_1": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "text_1",
+      "after": "if_2"
+     },
+     "has_status": "sooty"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge6_pool_entry_handled",
+     "value": true,
+     "next": {
+      "out": "each_hero_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:each_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "value",
+     "amount": "+2",
+     "value": {
+      "kind": "attribute",
+      "id": "charisma"
+     },
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "status_remove",
+     "status": "sooty",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "unfit_heroes",
+       "args": [
+        "==",
+        "1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_3"
+     }
+    },
+    "each_hero_2": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      6
+     ],
+     "next": {
+      "each": "text_4",
+      "after": "each_hero_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "split_group_1"
+     },
+     "text_args": [
+      "{unfit_hero}",
+      "{unfit_hero:seinem}",
+      "{unfit_hero}"
+     ]
+    },
+    "split_group_1": {
+     "type": "split_group",
+     "who": "unfit",
+     "ref": null,
+     "with_guest": false,
+     "keep_able": true,
+     "move": false,
+     "next": {
+      "out": "each_hero_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "unfit_heroes",
+       "args": [
+        ">",
+        "1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "each_hero_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "split_group_2"
+     }
+    },
+    "split_group_2": {
+     "type": "split_group",
+     "who": "unfit",
+     "ref": null,
+     "with_guest": false,
+     "keep_able": true,
+     "move": false,
+     "next": {
+      "out": "each_hero_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "split_group_3"
+     },
+     "text_args": [
+      "{hero:each_hero_2}"
+     ]
+    },
+    "split_group_3": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "each_hero_2",
+     "with_guest": false,
+     "keep_able": true,
+     "move": false,
+     "next": {}
+    },
+    "each_hero_3": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "next": {
+      "each": "if_4",
+      "after": "if_5"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 14,
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_5"
+     },
+     "ref": "each_hero_3"
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "timer",
+       "timer": "water_protection",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "hidden_check_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "split_group_4"
+     },
+     "text_args": [
+      "{hero:each_hero_3}",
+      "{hero:each_hero_3:er}"
+     ]
+    },
+    "split_group_4": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "each_hero_3",
+     "with_guest": false,
+     "keep_able": true,
+     "move": false,
+     "next": {}
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "binge6_golden_axe_found",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "comment_1",
+      "true": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Am tiefsten Punkt des Beckens, weit unter Euch, glänzt im Licht der Fackeln etwas Goldenes zwischen den Steinen – der Griff einer Axt, wie es aussieht. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "hinabtauchen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weiterziehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "comment_1",
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_6",
+      "out": "hidden_check_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 14,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_8",
+      "fail": "text_9"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Es ist eine kleine Wurfaxt, kunstvoll mit Gold beschlagen – Zwergenarbeit, kein Rost hat sie angegriffen.",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "Fund",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 258,
+     "count": 1,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Mit kräftigen Zügen taucht {hero:select_hero_1} hinab und kommt mit letzter Luft und dem Fund wieder herauf.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge6_golden_axe_found",
+     "value": true,
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+25",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "74"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "comment_1",
+      "true": "text_10"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Prustend taucht {hero:select_hero_1} wieder auf und schnappt nach Luft. <Zu tief! Ich sehe es da unten liegen, aber so lange kann ich die Luft nicht anhalten.>",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Wollt Ihr es mit Zauberei versuchen?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "mit In See und Fluss hinabtauchen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "aufgeben?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "comment_1",
+      "o1": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "74",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_11",
+      "true": "effect_4"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Für In See und Fluss braucht es hier 7 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "74",
+      "7",
+      "0"
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_10",
+      "true": "text_13"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Es ist eine kleine Wurfaxt, kunstvoll mit Gold beschlagen – Zwergenarbeit, kein Rost hat sie angegriffen.",
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "comment_3": {
+     "type": "comment",
+     "text": "Fund",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 258,
+     "count": 1,
+     "next": {
+      "out": "comment_3"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "{hero:effect_4} spricht die Formel, und ein seltsames Gefühl breitet sich in der Brust aus, als wäre Wasser nichts anderes als dichtere Luft. Ohne Hast gleitet {hero:effect_4} in die Tiefe, atmet ruhig das kalte Wasser und kehrt nach wenigen Minuten mit dem Fund zurück.",
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "binge6_golden_axe_found",
+     "value": true,
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_4",
+     "stat": "ap",
+     "amount": "+25",
+     "next": {
+      "out": "comment_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge6.B6-3",
+   "title": "B6-3 · Tauchen im Becken",
+   "notes": "Mit W100 ≤ 10; Taucher = zufälliger marschfähiger Held, derselbe Wurf entscheidet (ist der Schlauch schon geborgen, gilt 10 als 8). 9: alle Gruppen im Becken (x 2–6, y 2–17 bzw. x 1, y 8–11) landen auf (1,13).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 6",
+   "next_ids": {
+    "counter": 2,
+    "if": 5,
+    "select_hero": 1,
+    "text": 5,
+    "move_groups": 1,
+    "mc": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "BINGE6B: jeder Feldwechsel im Becken (nicht auf den Randfeldern x = 1 / 7, y = 1 / 18)"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_roll_d100",
+     "op": "set",
+     "value": "1W100",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d100",
+       "op": "<=",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d100",
+       "op": "<=",
+       "value": 5
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 3
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge6_magic_waterskin_found",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d100",
+       "op": "==",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "counter_2",
+      "false": "if_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seinen}"
+     ]
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d100",
+       "op": "<=",
+       "value": 8
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "if_5"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_roll_d100",
+     "op": "set",
+     "value": 8,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 5
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_roll_d100",
+       "op": "==",
+       "value": 9
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 6
+      },
+      {
+       "file": "BINGE6.LTX",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "move_groups_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihn}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "move_groups_1": {
+     "type": "move_groups",
+     "which": "all",
+     "from": "2-6,2-17; 1,8-11",
+     "x": 1,
+     "y": 13,
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 185,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     },
+     "hero_ref": "select_hero_1"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge6_magic_waterskin_found",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge6.B6-4",
+   "title": "B6-4 · Die Steinplatte",
+   "notes": "Restversuche `binge6_stone_plate_attempts_left` (beim ersten Versuch := W3). Bei 1: der beste Held in Schlösser knacken (nur genannt) schlägt ein Werkzeug vor. Brecheisen (Item 26): die Platte gibt eine Treppe frei (Kachel (4,2) := 0x1b, Objektcode 0x65), die Gruppe steht auf (4,3).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 6",
+   "next_ids": {
+    "if": 5,
+    "text": 10,
+    "mc": 4,
+    "set_flag": 2,
+    "counter": 2,
+    "select_hero": 1,
+    "map_change": 1,
+    "travel_to": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "BINGE6A (Becken leer): Feldwechsel auf (4,2), bis sie geöffnet ist (`binge6_stone_plate_opened`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge6_stone_plate_opened",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge6_stone_plate_tried",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge6_stone_plate_attempts_left",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "if_5"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge6_stone_plate_tried",
+     "value": true,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "binge6_stone_plate_attempts_left",
+     "op": "set",
+     "value": "1W3",
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 0
+      },
+      {
+       "file": "BINGE6.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge6_stone_plate_attempts_left",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "if_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "binge6_stone_plate_attempts_left",
+     "op": "add",
+     "value": -1,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 48
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 26,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "text_9"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE6.LTX",
+         "index": 11
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE6.LTX",
+         "index": 12
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o2": "text_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge6_stone_plate_opened",
+     "value": true,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 4,
+     "y": 2,
+     "change": "tile",
+     "value": "0x1b",
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE6A",
+     "x": 4,
+     "y": 3,
+     "dir": null,
+     "special": "",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 0
+      },
+      {
+       "file": "BINGE6.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge6.B6-5",
+   "title": "B6-5 · Die Treppe unter der Platte",
+   "notes": "`binge7_stairs_15_2_locked` setzt Ebene 7, wenn das Lederzeug genommen wird (B7-7). Der Auslöser liegt im Port fest auf (4,2), daher die Bedingung „Platte geöffnet“.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 6",
+   "next_ids": {
+    "if": 2,
+    "text": 1,
+    "travel_to": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "BINGE6A: Blick auf die freigelegte Treppe (4,2) (Objektcode 0x65)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge6_stone_plate_opened",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge7_stairs_15_2_locked",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "travel_to_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE6.LTX",
+       "index": 20
+      }
+     ],
+     "next": {}
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE7",
+     "x": 15,
+     "y": 1,
+     "dir": 2,
+     "special": "",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

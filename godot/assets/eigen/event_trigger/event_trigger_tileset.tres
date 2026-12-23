@@ -1,0 +1,10 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://512qid70f5ck"]
+
+[ext_resource type="Texture2D" uid="uid://rgam0tgv66nb" path="res://assets/eigen/event_trigger/event_trigger_tile.png" id="1_tile"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trigger"]
+texture = ExtResource("1_tile")
+0:0/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_trigger")

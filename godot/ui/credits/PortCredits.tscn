@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/credits/port_credits.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/themes/character_generation_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/background_tile_update.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/large_paper.png" id="4_paper"]
+
+[sub_resource type="StyleBoxTexture" id="paper"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+texture = ExtResource("4_paper")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 28.0
+
+[node name="PortCredits" type="CanvasLayer"]
+layer = 96
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Background" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tile")
+stretch_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 10
+
+[node name="Paper" type="PanelContainer" parent="Root/Margin"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Column" type="VBoxContainer" parent="Root/Margin/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Root/Margin/Paper/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Credits des Ports"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Margin/Paper/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Lines" type="VBoxContainer" parent="Root/Margin/Paper/Column/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Margin/Paper/Column"]
+layout_mode = 2
+alignment = 2
+
+[node name="Back" type="Button" parent="Root/Margin/Paper/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Zurück"

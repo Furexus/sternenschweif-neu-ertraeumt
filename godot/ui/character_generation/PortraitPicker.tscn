@@ -1,0 +1,175 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/character_generation/portrait_picker.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/background_tile_update.png" id="2_tile"]
+
+[sub_resource type="StyleBoxTexture" id="stone"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_tile")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="preview"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.3, 0.15, 0.04, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.949, 0.851, 0.149, 1)
+anti_aliasing = false
+
+[node name="PortraitPicker" type="PanelContainer"]
+offset_right = 622.0
+offset_bottom = 258.0
+theme_override_styles/panel = SubResource("stone")
+script = ExtResource("1_script")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Lines"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Lines/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 9
+
+[node name="Toolbar" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ShowAll" type="Button" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = "Alle Portraits anzeigen"
+
+[node name="ClassFilter" type="OptionButton" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+
+[node name="GenderFilter" type="OptionButton" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+
+[node name="Mode" type="Label" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+horizontal_alignment = 1
+
+[node name="Wounded" type="Button" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "Das Bild für den angeschlagenen Zustand (Gift, Krankheit, wenig LE) wählen."
+toggle_mode = true
+text = "Angeschlagen"
+
+[node name="Import" type="Button" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "Ein eigenes Bild (*.png, *.jpg) laden. Rechtsklick auf ein eigenes Bild löscht es."
+text = "Eigenes laden"
+
+[node name="Close" type="Button" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Schließen"
+
+[node name="Preview" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("preview")
+
+[node name="Lines" type="VBoxContainer" parent="Preview"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Preview/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Vorschau"
+horizontal_alignment = 1
+
+[node name="Pictures" type="HBoxContainer" parent="Preview/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="NormalBox" type="VBoxContainer" parent="Preview/Lines/Pictures"]
+layout_mode = 2
+
+[node name="PreviewNormal" type="TextureRect" parent="Preview/Lines/Pictures/NormalBox"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Preview/Lines/Pictures/NormalBox"]
+layout_mode = 2
+text = "Normal"
+horizontal_alignment = 1
+
+[node name="BruisedBox" type="VBoxContainer" parent="Preview/Lines/Pictures"]
+layout_mode = 2
+
+[node name="PreviewBruised" type="TextureRect" parent="Preview/Lines/Pictures/BruisedBox"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Preview/Lines/Pictures/BruisedBox"]
+layout_mode = 2
+text = "Angeschlagen"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Preview/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PreviewOk" type="Button" parent="Preview/Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Übernehmen"
+
+[node name="PreviewCancel" type="Button" parent="Preview/Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Abbrechen"

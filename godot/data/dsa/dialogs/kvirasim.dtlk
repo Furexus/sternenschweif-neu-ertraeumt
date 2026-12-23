@@ -1,0 +1,1288 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "kvirasim",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "kvirasim.KVIR01",
+   "title": "KVIR01 · Peraida Hender",
+   "notes": "Gesprächsskript KVIR01.TLK, Gesprächsnummer 0x00, Rückruf 1. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 3,
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 1,
+    "effect": 1,
+    "counter": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Peraida Hender",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 135
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "KVIR01.TLK",
+      "number": 0,
+      "callback": 1
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR01.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "peraine",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "sequence_1",
+      "k4": "text_3",
+      "k5": "common_answer_5"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR01.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR01.TLK",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "ban_from_temple",
+     "args": [],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.KVIR02",
+   "title": "KVIR02 · Mariaka Windbreker",
+   "notes": "Gesprächsskript KVIR02.TLK, Gesprächsnummer 0x01, Rückruf 24. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 6,
+    "topics": 1,
+    "sequence": 2,
+    "effect": 2,
+    "end": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Mariaka Windbreker",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 136
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "KVIR02.TLK",
+      "number": 1,
+      "callback": 24
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR02.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR02.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "common_answer_4",
+      "k4": "effect_1",
+      "k5": "effect_2",
+      "k6": "common_answer_5",
+      "k7": "common_answer_6"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR02.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR02.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_lodging",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_meal",
+     "args": [],
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.KVIR03",
+   "title": "KVIR03 · Gisbert von Norburg",
+   "notes": "Gesprächsskript KVIR03.TLK, Gesprächsnummer 0x02, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1,
+    "common_answer": 4,
+    "topics": 1,
+    "effect": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Gisbert von Norburg",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 137
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "KVIR03.TLK",
+      "number": 2,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR03.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "effect_1",
+      "k4": "common_answer_4"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.KVIR04",
+   "title": "KVIR04 · Peraidelen Parigon",
+   "notes": "Gesprächsskript KVIR04.TLK, Gesprächsnummer 0x03, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Peraidelen Parigon",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 138
+     },
+     "tolerance": 0,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "text_1"
+     },
+     "dsa": {
+      "tlk": "KVIR04.TLK",
+      "number": 3,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR04.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.KVIR04B",
+   "title": "KVIR04B · Inrada Vormberg",
+   "notes": "Gesprächsskript KVIR04B.TLK, Gesprächsnummer 0x93, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 2,
+    "text": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Inrada Vormberg",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 78
+     },
+     "tolerance": 4,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "KVIR04B.TLK",
+      "number": 147,
+      "callback": 0
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "sequence_2",
+      "k4": "common_answer_5"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR04B.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR04B.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.KVIR05",
+   "title": "KVIR05 · Daleone Morgentau",
+   "notes": "Gesprächsskript KVIR05.TLK, Gesprächsnummer 0x04, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Daleone Morgentau",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 139
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "KVIR05.TLK",
+      "number": 4,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR05.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR05.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "sequence_2",
+      "k6": "common_answer_7"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR05.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR05.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.KVIR06",
+   "title": "KVIR06 · Jadwina Grünsten",
+   "notes": "Gesprächsskript KVIR06.TLK, Gesprächsnummer 0x05, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 7,
+    "topics": 1,
+    "sequence": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Jadwina Grünsten",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 140
+     },
+     "tolerance": 5,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "KVIR06.TLK",
+      "number": 5,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR06.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR06.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "rondra",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "sequence_3"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR06.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR06.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR06.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "kvirasim.KVIR07",
+   "title": "KVIR07 · Ancoron",
+   "notes": "Gesprächsskript KVIR07.TLK, Gesprächsnummer 0x06, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 2,
+    "common_answer": 6,
+    "topics": 1,
+    "sequence": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ancoron",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 141
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "KVIR07.TLK",
+      "number": 6,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR07.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "sequence_1",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "KVIR07.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

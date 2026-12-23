@@ -1,0 +1,89 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/character_generation/hero_file_browser.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/large_paper.png" id="2_paper"]
+
+[sub_resource type="StyleBoxTexture" id="paper"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("2_paper")
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
+
+[sub_resource type="StyleBoxFlat" id="list"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.3, 0.15, 0.04, 0.45)
+anti_aliasing = false
+
+[node name="HeroFileBrowser" type="PanelContainer"]
+custom_minimum_size = Vector2(360, 230)
+offset_right = 360.0
+offset_bottom = 230.0
+theme_override_styles/panel = SubResource("paper")
+script = ExtResource("1_script")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Held laden"
+horizontal_alignment = 1
+
+[node name="List" type="ItemList" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_selected_color = Color(0.949, 0.851, 0.149, 1)
+theme_override_colors/font_hovered_color = Color(0.949, 0.851, 0.149, 1)
+theme_override_styles/panel = SubResource("list")
+
+[node name="NameRow" type="HBoxContainer" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="Label" parent="Lines/NameRow"]
+layout_mode = 2
+text = "Dateiname:"
+
+[node name="FileName" type="LineEdit" parent="Lines/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 40
+
+[node name="Buttons" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Delete" type="Button" parent="Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Löschen"
+
+[node name="Cancel" type="Button" parent="Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Abbrechen"
+
+[node name="Confirm" type="Button" parent="Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Laden"

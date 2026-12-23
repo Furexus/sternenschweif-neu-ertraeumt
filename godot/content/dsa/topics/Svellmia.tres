@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="DialogTopicList" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://events/dialog_topic_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://events/dialog_topic_rule.gd" id="2_rule"]
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+topic = 18
+label = "Thasch"
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+topic = 17
+label = "Svelltsümpfe"
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+topic = 16
+label = "Svellttal"
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+set_flag = &"game_thasch_hint"
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+set_flag = &"game_svelltsuempfe_hint"
+
+[sub_resource type="Resource" id="Rule_6"]
+script = ExtResource("2_rule")
+set_flag = &"game_svellttal_hint"
+
+[sub_resource type="Resource" id="Rule_7"]
+script = ExtResource("2_rule")
+topic = 13
+label = "Ansvell"
+when_set = Array[StringName]([&"game_ansvell_hint"])
+
+[sub_resource type="Resource" id="Rule_8"]
+script = ExtResource("2_rule")
+topic = 44
+label = "Ingramosch"
+when_set = Array[StringName]([&"kvirasim_intro_topics_2"])
+
+[sub_resource type="Resource" id="Rule_9"]
+script = ExtResource("2_rule")
+topic = 58
+label = "Schwarzmagier"
+when_set = Array[StringName]([&"game_salamander_stone_with_black_mages"])
+
+[resource]
+script = ExtResource("1_list")
+note = "Themen zu Gesprächsbeginn in Svellmia (Original: Ort 15)"
+replaces_default = true
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5"), SubResource("Rule_6"), SubResource("Rule_7"), SubResource("Rule_8"), SubResource("Rule_9")])

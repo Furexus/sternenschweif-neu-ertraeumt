@@ -1,0 +1,31 @@
+{
+  "format": "nlt.events",
+  "version": 1,
+  "category": "static",
+  "id_prefix": "test",
+  "next_event_number": 1,
+  "_quelle": "Prüfereignis für tests/CheckFightSave.tscn: Kampf in einer Schleife „für jeden Helden“ in einem angesprungenen Unterereignis (Speichern im Kampf, 29.11.2026)",
+  "events": [
+    {
+      "id": "test.Aussen",
+      "title": "Äußeres Ereignis: springt in die Schleife, danach ein Merker",
+      "notes": "",
+      "nodes": {
+        "start": {"type": "start", "repeat": "always", "next": {"out": "jump_1"}},
+        "jump_1": {"type": "jump", "event": "test.Schleife", "file": "", "return": true, "next": {"out": "set_flag_1"}},
+        "set_flag_1": {"type": "set_flag", "flag": "test_fight_loop_done", "value": true, "next": {}}
+      }
+    },
+    {
+      "id": "test.Schleife",
+      "title": "Für jeden Helden ein Kampf, je Sieg +1",
+      "notes": "",
+      "nodes": {
+        "start": {"type": "start", "repeat": "always", "next": {"out": "each_hero_1"}},
+        "each_hero_1": {"type": "each_hero", "exclude_ref": null, "sex": "any", "classes": [], "next": {"each": "combat_1"}},
+        "combat_1": {"type": "combat", "enemies": "31", "can_flee": true, "next": {"won": "counter_1"}},
+        "counter_1": {"type": "counter", "counter": "test_fight_loop_wins", "op": "add", "value": 1, "next": {}}
+      }
+    }
+  ]
+}

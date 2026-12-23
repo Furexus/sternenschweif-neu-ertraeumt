@@ -1,0 +1,20 @@
+{
+ "titel": "Kapitel 19: Agdan zurück in die Ordensburg, Melina und Caldrin frei",
+ "quelle": "Dracon (Star Trail, Lowangen); ORTE_UND_EREIGNISSE.md LW7 und LOW48 Partner 4, REISE_EREIGNISSE.md P103",
+ "hinweis": "Aus dem Sumpf zur Burgruine (Kreuzung 103), mit dem Lowangen-Schlüssel durch den Geheimgang zurück nach Lowangen. In der Ordensburg nimmt Meister Eolan Agdan in Empfang und lässt die Geiseln frei (120 AP je Held). Die Gruppe bleibt noch in der Stadt.",
+ "start": "18_agdan",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"antworten": ["in das Gemäuer eindringen"]},
+  {"reise": 103},
+  {"erwarte": {"karte": "LOWANGEN"}},
+  {"kontrollpunkt": "19_lowangen"},
+  {"antworten": ["umsehen"]},
+  {"klopfe": [29, 3]},
+  {"erwarte": {"merker": "lowangen_order_castle_quest_state", "wert": 3}},
+  {"erwarte": {"held": "Melina"}},
+  {"erwarte": {"held": "Caldrin"}},
+  {"zeige_gepaeck": true},
+  {"kontrollpunkt": "19_ordensburg"}
+ ]
+}

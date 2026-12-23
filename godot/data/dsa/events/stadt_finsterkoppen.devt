@@ -1,0 +1,1965 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "finster",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/ORTE_UND_EREIGNISSE.md §7); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "finster.FK-Brogar",
+   "title": "FK-Brogar · Nachricht für den Ingerimm-Tempel",
+   "notes": "Port, A97 modern (Z-05): Hat die Gruppe Brogars Seele erlöst (`blut3_dwarf_soul_released`), dankt der Geweihte: Ingerimm +50.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "if": 1,
+    "set_flag": 1,
+    "text": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Betreten des Ingerimm-Tempels in der Halle (TempleService), einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "blut3_dwarf_soul_released",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "finster_brogar_news_told",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "finster_brogar_news_told",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ihr berichtet dem Geweihten von Brogar, Sohn des Brodax. Lange schweigt der alte Zwerg, dann legt er die Hand auf den Amboss vor dem Altar. „Brogar … wir hielten ihn für verschollen, seit vielen Wintern. Dass die Orks ihm nicht einmal den Tod gönnten! Ihr habt ihn heimgeschickt zu Ingerimms Esse. Das wird der Herr des Feuers Euch nicht vergessen.“ Er stimmt einen tiefen, dröhnenden Gesang an, und die Glut im Becken lodert hell auf.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+50",
+     "god": 11,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finster.FK1",
+   "title": "FK1 · Die Portalwachen (Eingang zur Halle)",
+   "notes": "Die Wachen prüfen die verfügbaren, nicht getarnten Helden in Gruppenreihenfolge; der erste Elf (10–12), die erste Hexe (7) oder der erste Druide (8) beendet die Suche. Ohne verfügbaren Helden wird die Gruppe ohne Text eingelassen. FINSTER.LTX 12 wird nicht benutzt.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "select_hero": 1,
+    "if": 14,
+    "text": 12,
+    "mc": 1,
+    "effect": 6,
+    "comment": 3,
+    "set_flag": 3,
+    "counter": 1,
+    "travel_to": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Außenort: Blick auf das Portal (20,11) (Objektcode 0x64, Modell B1PORTAL)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      10,
+      11,
+      12,
+      7,
+      8
+     ],
+     "ref": null,
+     "next": {
+      "out": "text_1",
+      "none": "if_14"
+     },
+     "lacks_status": "disguised"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "class"
+       },
+       "who": "ref",
+       "ref": "select_hero_1",
+       "op": ">=",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "if_4"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "class"
+       },
+       "who": "ref",
+       "ref": "select_hero_1",
+       "op": "==",
+       "value": 7
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "if_4"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "if_4"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Die Wachen lassen {hero:select_hero_1} nicht aus den Augen. Doch vielleicht erkennen sie nicht, was sie nicht sehen – oder was ihnen harmlos erscheint.",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "{hero:select_hero_1} nimmt mit Harmlos die Gestalt eines Kindes an",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_known",
+          "args": [
+           "47",
+           "1",
+           "select_hero_1"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "{hero:select_hero_1} verwandelt sich mit Adler, Wolf in einen Hund",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_known",
+          "args": [
+           "60",
+           "1",
+           "select_hero_1"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "{hero:select_hero_1} wird mit Visibili unsichtbar",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_known",
+          "args": [
+           "75",
+           "1",
+           "select_hero_1"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "Umkehren",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_5",
+      "o2": "if_8",
+      "o3": "if_11"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "47",
+        "1",
+        "select_hero_1"
+       ],
+       "value": true
+      },
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "60",
+        "1",
+        "select_hero_1"
+       ],
+       "value": true
+      },
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "75",
+        "1",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_5"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_3"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "47",
+        "0",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "effect_1"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Für Harmlos fehlt {hero:select_hero_1} die Kraft.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "47"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "finster_portal_disguise_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+40",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "finster_portal_disguise_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Die Wachen blinzeln verwirrt: Wo eben noch {hero:select_hero_1} stand, ist nichts Verdächtiges mehr zu sehen. Brummend wenden sie sich wieder der Gruppe zu.",
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "60",
+        "0",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_8",
+      "true": "effect_3"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Für Adler, Wolf fehlt {hero:select_hero_1} die Kraft.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "60"
+     ],
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_9"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "finster_portal_disguise_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "comment_2"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_3",
+     "stat": "ap",
+     "amount": "+40",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "finster_portal_disguise_ap",
+     "value": true,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Die Wachen blinzeln verwirrt: Wo eben noch {hero:select_hero_1} stand, ist nichts Verdächtiges mehr zu sehen. Brummend wenden sie sich wieder der Gruppe zu.",
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "75",
+        "0",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_10",
+      "true": "effect_5"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Für Visibili fehlt {hero:select_hero_1} die Kraft.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "75"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_11"
+     }
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "finster_portal_disguise_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "comment_3"
+     }
+    },
+    "comment_3": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_5",
+     "stat": "ap",
+     "amount": "+40",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "finster_portal_disguise_ap",
+     "value": true,
+     "next": {
+      "out": "comment_3"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Die Wachen blinzeln verwirrt: Wo eben noch {hero:select_hero_1} stand, ist nichts Verdächtiges mehr zu sehen. Brummend wenden sie sich wieder der Gruppe zu.",
+     "next": {
+      "out": "if_13"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "finster_in_hall",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "FINSTER",
+     "x": 20,
+     "y": 12,
+     "dir": 0,
+     "special": "",
+     "next": {}
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": "<=",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1",
+      "false": "text_12"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 8
+      },
+      {
+       "file": "FINSTER.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "finster.FK2",
+   "title": "FK2 · Der Zorn der Zwerge",
+   "notes": "Zähler `finster_wrath_counter` wird durch FK5 (Lüge) oder FK3 (bewaffneter Zwerg) auf 1 gesetzt und dann alle 5 Spielminuten um 1 erhöht (bis 10) – nur, solange die Gruppe im Außenort ist (Godot). Merker `finster_wrath_warning_shown` = Warnung gezeigt. Wer nach der Warnung über den Wegweiser geht, entkommt.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "if": 4,
+    "text": 4,
+    "effect": 3,
+    "counter": 3,
+    "set_flag": 3,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "jeder Feldwechsel im Außenort und in der Halle"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_wrath_counter",
+       "op": ">",
+       "value": 4
+      },
+      {
+       "kind": "flag",
+       "flag": "finster_wrath_warning_shown",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "if_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-20",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "finster_wrath_counter",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "finster_wrath_warning_shown",
+     "value": false,
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "game_over",
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Unvermittelt seht Ihr Euch einer großen Schar erboster Zwerge gegenüber. Mit Axtstielen und Fäusten treiben sie Euch unter Flüchen bis vor die Stadt und lassen Euch dort zerschlagen liegen. In Finsterkoppen seid Ihr nicht mehr willkommen.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-2W6",
+     "next": {
+      "out": "counter_2"
+     },
+     "limit": 1
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "finster_wrath_counter",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "finster_wrath_warning_shown",
+     "value": false,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "finster_in_hall",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "leave_town",
+     "args": [],
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_wrath_counter",
+       "op": ">",
+       "value": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "finster_wrath_warning_shown",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "finster_wrath_warning_shown",
+     "value": true,
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "instant_deaths",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_3",
+      "false": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Die Zwerge werden Euch das nicht durchgehen lassen. Ihr solltet Finsterkoppen schleunigst über den Wegweiser verlassen!",
+     "next": {
+      "out": "set_flag_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "finster.FK2-Zeit",
+   "title": "FK2-Zeit · Der Zorn der Zwerge wächst",
+   "notes": "Das Original zählt `finster_wrath_counter` alle 5 Spielminuten um 1 hoch (bis 10), solange die Gruppe im Außenort ist (Stadt 3). Hier rechnet das Ereignis bei jedem Schritt im Außenort die verstrichenen 5-Minuten-Takte seit finster_wrath_since nach; das Verlassen der Halle (FK5) setzt finster_wrath_since neu, so zählt die Zeit in der Halle nicht.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "if": 1,
+    "counter": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "jeder Feldwechsel im Außenort (Felder vom Portal nach Norden erreichbar)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_wrath_counter",
+       "op": ">=",
+       "value": 1
+      },
+      {
+       "kind": "counter",
+       "counter": "finster_wrath_counter",
+       "op": "<",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_ticks",
+     "op": "set",
+     "value": "(now_minutes - finster_wrath_since) / 5",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "finster_wrath_counter",
+     "op": "add",
+     "value": "tmp_ticks",
+     "max": 10,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "finster_wrath_since",
+     "op": "add",
+     "value": "tmp_ticks * 5",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finster.FK3",
+   "title": "FK3 · Zwergenhäuser",
+   "notes": "`finster_banned_dwarves_angry` = Hausverbot („Ingra zürnt“, gilt für jedes Gebäude außer dem Wegweiser). (x, y) = Gruppenposition: Prüfungen (x + y) mod 4 = 0 und (x + y) & 8 = 0 als Zähler tmp_position_sum mit Formeln. H63: Rast im Schuppen (Lager Modus 1, Schlafbonus +2 für jeden Helden). H68 ist im Original unerreichbar (`finster_house_in_wrath_branch` nur mit Hausverbot gesetzt, das nie endet; F32); hier wie vermutlich gemeint: In der unterirdischen Halle (Merker finster_in_hall, gesetzt von FK1, gelöscht von FK5/FK4) antwortet ein Zwerg mit H68 statt mit dem Angebot des Schuppens (Nutzerentscheidung 21.11.2026; nur ein Text, kein Fortschritt hängt daran). FINSTER.LTX 2–7 sind ungenutzte Kopien.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "if": 8,
+    "text": 14,
+    "mc": 2,
+    "counter": 5,
+    "media": 2,
+    "select_hero": 1,
+    "set_flag": 3,
+    "hidden_check": 1,
+    "effect": 2,
+    "rest": 1,
+    "random": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf eine Hausfront (Objektcode 1) ohne eigenen Ortscode – im Außenort und in der Halle"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "finster_banned_dwarves_angry",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "effect_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_position_sum",
+     "op": "set",
+     "value": "(party_x + party_y) % 4",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_position_sum",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "media_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "finster_house_in_wrath_branch",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "text_11"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_in_hall",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "if_3"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "finster_dwarf_mockery_met",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "if_4",
+      "true": "set_flag_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "animation",
+     "file": "GETOFF_3.BOB",
+     "index": 0,
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "temper"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "if_4",
+      "out": "text_3"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "finster_dwarf_mockery_met",
+     "value": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 15,
+      "modifier": 4
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_4",
+      "fail": "text_5"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Kaum hat sich die Tür einen Spalt geöffnet, mustert Euch ein grauhaariger Zwerg mit buschigen Brauen von oben bis unten – vor allem von unten. Dann spuckt er aus. „Langbeine“, knurrt er. „Stolpert durch unsere Hallen, stoßt Euch die Köpfe an unseren Türstürzen und glaubt, die Welt gehöre Euch, nur weil Ihr sie von weiter oben seht. Und Ihr da“ – sein dicker Finger zeigt auf {hero:select_hero_1} – „Ihr seht mir aus wie jemand, der seine Axt am falschen Ende hält.“",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:select_hero_1} spürt, wie {hero:select_hero_1:ihm} das Blut in die Wangen steigt. Die Hand zuckt zum Gürtel – und bleibt dort liegen. Ruhig erwidert {hero:select_hero_1:er} den Blick des Zwergs, bis der als Erster die Augen niederschlägt. Dann bricht der Alte in ein dröhnendes Lachen aus. „Ha! Nicht schlecht, Langbein. Die meisten von Euch hätten jetzt nach der Waffe gegriffen. Ihr habt mehr Zwerg in Euch, als man meinen sollte.“ Er nickt Euch anerkennend zu.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Das ist zu viel für {hero:select_hero_1}. „Hüte deine Zunge, du Bartwisch!“, fährt {hero:select_hero_1:er} den Zwerg an. „Sonst stutze ich dir den Bart, bis du darüber stolperst!“ Der Alte läuft rot an, und eine Weile fliegen Worte hin und her, die in keinem Tempel ausgesprochen werden sollten. Schließlich winkt der Zwerg verächtlich ab. „Pah. Hitzköpfe, allesamt.“ Immerhin – zu den Waffen greift keiner.",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 68
+      }
+     ],
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 62
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "counter_2",
+      "o2": "text_10"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_position_sum",
+     "op": "set",
+     "value": "(party_x + party_y) & 8",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_position_sum",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 64
+      }
+     ],
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 63
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "camp_sleep_bonus",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "rest_1"
+     }
+    },
+    "rest_1": {
+     "type": "rest",
+     "mode": "camp",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 65
+      }
+     ],
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 68
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "finster_house_in_wrath_branch",
+     "value": false,
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "cd_version",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_12",
+      "true": "set_flag_3"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+3",
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 70
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_13",
+      "else": "media_2"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "finster_house_in_wrath_branch",
+     "value": true,
+     "next": {
+      "out": "random_1"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 66
+      }
+     ],
+     "next": {}
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_wrath_counter",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_4"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "animation",
+     "file": "FK_GETOF.BOB",
+     "index": 0,
+     "next": {
+      "out": "text_14"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 67
+      }
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "finster_wrath_counter",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "finster_wrath_since",
+     "op": "set",
+     "value": "now_minutes",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finster.FK4",
+   "title": "FK4 · Wegweiser (Ortsausgang)",
+   "notes": "Ortscode 0x8a → Wegweiser (SUBLOCS 40), auch mit Hausverbot. Blickrichtung danach 1.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "text": 1,
+    "mc": 1,
+    "counter": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Außenort: Feldwechsel auf oder Blick auf (30,12) (Modell TRAVEL)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 448
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "finster_in_hall",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "leave_town",
+     "args": [],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finster.FK5",
+   "title": "FK5 · Die Portalwachen (Ausgang)",
+   "notes": "„Ja“ trotz Schlüssel ist eine Lüge: war `finster_wrath_counter` = 0, dann Hausverbot (`finster_banned_dwarves_angry`, dauerhaft) und `finster_wrath_counter` := 1 (FK2 läuft an, sobald die Gruppe draußen ist).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "if": 2,
+    "counter": 3,
+    "travel_to": 1,
+    "text": 2,
+    "mc": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Halle: Blick auf das Portal (20,11) von innen (Objektcode 0x64)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 195,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "counter_1",
+      "true": "text_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "finster_in_hall",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "FINSTER",
+     "x": 20,
+     "y": 10,
+     "dir": 2,
+     "special": "",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "finster_wrath_since",
+     "op": "set",
+     "value": "now_minutes",
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_2",
+      "o1": "if_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 16
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_wrath_counter",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "counter_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "finster_banned_dwarves_angry",
+     "value": true,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "finster_wrath_counter",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "counter_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "finster.FK6",
+   "title": "FK6 · Die Treppe in die Binge",
+   "notes": "Der Schlüssel wird hier nicht geprüft.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "text": 1,
+    "mc": 1,
+    "travel_to": 2,
+    "diary": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Halle: Blick auf die Treppe (2,0) (Objektcode 0x65, Modell B1STAIR2)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "travel_to_1",
+      "o2": "travel_to_2"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE2",
+     "x": 9,
+     "y": 1,
+     "dir": 0,
+     "special": "",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 386
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {}
+    },
+    "travel_to_2": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "FINSTER",
+     "x": 2,
+     "y": 1,
+     "dir": 0,
+     "special": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "finster.FK7",
+   "title": "FK7 · Den Schlüssel zurückgeben",
+   "notes": "Nur bei `finster_mine_key_state` = 3 und Schlüssel (Item 195); sonst wird der Tempel normal betreten (FK8). Abgabe beim ersten Träger, sonst vom Schlüsselbund (Item 325). `finster_mine_key_state` bleibt 3. Der Tempel wird in diesem Fall nicht betreten.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §7",
+   "next_ids": {
+    "if": 1,
+    "enter_building": 1,
+    "text": 3,
+    "mc": 1,
+    "remove_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Halle: Blick auf den Tempel (20,17) (Ortscode 0x81)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "finster_mine_key_state",
+       "op": "==",
+       "value": 3
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 195,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "enter_building_1",
+      "true": "text_1"
+     }
+    },
+    "enter_building_1": {
+     "type": "enter_building",
+     "building": "res://assets/nlt/data/buildings/temple/005 - Ingerimm-Tempel (Halle) (Finsterkoppen).tres",
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 20
+      }
+     ],
+     "next": {
+      "out": "remove_item_1"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 195,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINSTER.LTX",
+       "index": 21
+      }
+     ],
+     "next": {}
+    }
+   }
+  }
+ ]
+}

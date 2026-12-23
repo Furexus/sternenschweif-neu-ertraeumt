@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="GameContent" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://content/game_content.gd" id="1_content"]
+[ext_resource type="Resource" path="res://content/dsa/topics/default.tres" id="t_default"]
+[ext_resource type="Resource" path="res://content/dsa/topics/common.tres" id="t_common"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Ansvell.tres" id="t_7"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Aumond.tres" id="t_8"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Hillhaus.tres" id="t_9"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Neulowangen.tres" id="t_10"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Reichsend.tres" id="t_11"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Nordhag.tres" id="t_12"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Yrramis.tres" id="t_13"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Arsingen.tres" id="t_14"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Svellmia.tres" id="t_15"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Sibra.tres" id="t_16"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Hilvalla.tres" id="t_17"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Norhus.tres" id="t_18"]
+[ext_resource type="Resource" path="res://content/dsa/topics/Hiltorp.tres" id="t_19"]
+
+[resource]
+script = ExtResource("1_content")
+ruleset_id = &"dsa2"
+start_heroes_dir = "res://assets/nlt/characters/pre-made/heroes/"
+start_heroes_file = "start_heroes.json"
+start_heroes = PackedStringArray("YAZINDA", "DURIN", "ARVA_VON_HARBEN", "TJALF", "MELINA", "CALDRIN")
+npc_dir = "res://assets/nlt/characters/pre-made/playable_npcs/"
+npc_files = PackedStringArray("", "THURAZZ", "INGRAMOSCH", "PRAIODAN", "HELEN", "AGDAN", "ANTHARON", "KORIMA", "VINSALTER")
+npc_diary = PackedInt32Array(0, 248, 249, 250, 251, 252, 353, 390, 391)
+god_names_first = 4
+items_dir = "res://assets/nlt/items/"
+talents_dir = "res://rules/dsa2/talents/"
+hero_classes_dir = "res://rules/dsa2/hero_classes/"
+magic_schools_dir = "res://rules/dsa2/magic_schools/"
+buildings_dir = "res://assets/nlt/data/buildings/"
+hero_spells_dir = "res://assets/nlt/spells/hero/"
+monster_spells_dir = "res://assets/nlt/spells/monster/"
+enemies_dir = "res://assets/nlt/fight/enemies/"
+own_enemies_dir = "res://combat/enemies/"
+own_items_dir = "res://items/own/"
+fights_dir = "res://combat/fights/dsa/"
+events_dir = "res://data/dsa/events/"
+dialog_dirs = PackedStringArray("res://data/dsa/dialogs/", "res://data/dialogs/")
+place_names = Dictionary[String, String]({"KVIRASIM": "Kvirasim", "GASHOK": "Gashok", "LOWANGEN": "Lowangen", "TIEFHUS": "Tiefhusen", "TJOLMAR": "Tjolmar", "FINSTER": "Finsterkoppen", "PHEXTEMP": "Phex-Tempel", "NATURE": "Sümpfe", "BINGE2": "Binge 2", "BINGE3": "Binge 3", "BINGE4": "Binge 4", "BINGE5": "Binge 5", "BINGE6": "Binge 6", "BINGE7": "Binge 7", "BLUT1": "Blutzinnen 1", "BLUT2": "Blutzinnen 2", "BLUT3": "Blutzinnen 3", "FINAL1": "Tempel des Namenlosen 1", "FINAL2": "Tempel des Namenlosen 2", "FINAL3": "Tempel des Namenlosen 3", "OVERLAND": "Reise"})
+cities = PackedStringArray("KVIRASIM", "GASHOK", "LOWANGEN", "TIEFHUS", "TJOLMAR", "FINSTER")
+file_places = Dictionary[String, PackedStringArray]({"stadt_kvirasim": PackedStringArray("KVIRASIM"), "stadt_gashok": PackedStringArray("GASHOK"), "stadt_lowangen": PackedStringArray("LOWANGEN"), "stadt_tiefhusen": PackedStringArray("TIEFHUS"), "stadt_tjolmar": PackedStringArray("TJOLMAR"), "stadt_finsterkoppen": PackedStringArray("FINSTER"), "stadt_gemein": PackedStringArray("KVIRASIM", "GASHOK", "LOWANGEN", "TIEFHUS", "TJOLMAR", "FINSTER"), "dungeon_phextempel": PackedStringArray("PHEXTEMP"), "dungeon_suempfe": PackedStringArray("NATURE"), "dungeon_binge2": PackedStringArray("BINGE2"), "dungeon_binge3": PackedStringArray("BINGE3"), "dungeon_binge4": PackedStringArray("BINGE4"), "dungeon_binge5": PackedStringArray("BINGE5"), "dungeon_binge6": PackedStringArray("BINGE6"), "dungeon_binge7": PackedStringArray("BINGE7"), "dungeon_binge_gemein": PackedStringArray("BINGE2", "BINGE3", "BINGE4", "BINGE5", "BINGE6", "BINGE7"), "dungeon_blutzinnen1": PackedStringArray("BLUT1"), "dungeon_blutzinnen2": PackedStringArray("BLUT2"), "dungeon_blutzinnen3": PackedStringArray("BLUT3"), "dungeon_namenloser1": PackedStringArray("FINAL1"), "dungeon_namenloser2": PackedStringArray("FINAL2"), "dungeon_namenloser3": PackedStringArray("FINAL3"), "reise_abschnitte": PackedStringArray("OVERLAND"), "reise_punkte": PackedStringArray("OVERLAND"), "reise_zufall": PackedStringArray("OVERLAND"), "reise_lager": PackedStringArray("OVERLAND")})
+event_places = Dictionary[String, PackedStringArray]({"stadt.W1": PackedStringArray("KVIRASIM", "GASHOK", "LOWANGEN", "TIEFHUS", "TJOLMAR"), "stadt.W5": PackedStringArray("KVIRASIM", "GASHOK", "LOWANGEN", "TIEFHUS", "TJOLMAR")})
+special_fights = Dictionary[int, String]({1171: "Drache", 1173: "Feuergeist"})
+default_topics = ExtResource("t_default")
+common_topics = ExtResource("t_common")
+village_topics = Dictionary[String, Resource]({"Ansvell": ExtResource("t_7"), "Aumond": ExtResource("t_8"), "Hillhaus": ExtResource("t_9"), "Neulowangen": ExtResource("t_10"), "Reichsend": ExtResource("t_11"), "Nordhag": ExtResource("t_12"), "Yrramis": ExtResource("t_13"), "Arsingen": ExtResource("t_14"), "Svellmia": ExtResource("t_15"), "Sibra": ExtResource("t_16"), "Hilvalla": ExtResource("t_17"), "Norhus": ExtResource("t_18"), "Hiltorp": ExtResource("t_19")})

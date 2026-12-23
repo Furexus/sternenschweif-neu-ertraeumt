@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://locations/map_loader.gd" id="1_map"]
+[ext_resource type="Resource" path="res://audio/music/dsa/037_BLUT.tres" id="2_music"]
+
+[node name="BLUT2" type="Node3D"]
+script = ExtResource("1_map")
+map = "BLUT2"
+place = 2
+start_field = Vector2i(6, 23)
+start_facing = 1
+dungeon_number = 7
+dungeon_shade = Vector2i(14, 22)
+palette = "BLUT"
+music = ExtResource("2_music")
+
+[node name="Props" type="Node3D" parent="."]

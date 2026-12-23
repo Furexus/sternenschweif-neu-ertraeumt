@@ -1,0 +1,75 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/credits/original_credits.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/nlt/ui/fonts/font_nvf.fnt" id="2_font"]
+
+[sub_resource type="ViewportTexture" id="picture"]
+viewport_path = NodePath("Original")
+
+[node name="OriginalCredits" type="CanvasLayer"]
+layer = 96
+script = ExtResource("1_script")
+
+[node name="Original" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(320, 200)
+render_target_update_mode = 4
+
+[node name="Image" type="TextureRect" parent="Original"]
+unique_name_in_owner = true
+offset_right = 320.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Frame" type="ReferenceRect" parent="Original"]
+unique_name_in_owner = true
+offset_right = 35.0
+offset_bottom = 35.0
+mouse_filter = 2
+border_color = Color(1, 0, 0, 1)
+editor_only = false
+
+[node name="Text" type="RichTextLabel" parent="Original"]
+unique_name_in_owner = true
+offset_left = 14.0
+offset_top = 3.0
+offset_right = 194.0
+offset_bottom = 83.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Root" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Black" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Picture" type="TextureRect" parent="Root"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("picture")
+expand_mode = 1
+stretch_mode = 5

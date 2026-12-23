@@ -1,0 +1,1479 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 29,
+ "footprint": [
+  1,
+  1
+ ],
+ "_hinweis": "Eigene Grafik (tools/amoebe_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_se_001.png",
+      "size": [
+       28,
+       22
+      ],
+      "top_left": [
+       -13,
+       -16
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_s_001.png",
+      "size": [
+       26,
+       22
+      ],
+      "top_left": [
+       -14,
+       -16
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_sw_001.png",
+      "size": [
+       27,
+       23
+      ],
+      "top_left": [
+       -13,
+       -16
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_w_001.png",
+      "size": [
+       28,
+       22
+      ],
+      "top_left": [
+       -13,
+       -16
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_nw_001.png",
+      "size": [
+       28,
+       23
+      ],
+      "top_left": [
+       -15,
+       -16
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_n_001.png",
+      "size": [
+       26,
+       23
+      ],
+      "top_left": [
+       -12,
+       -16
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_ne_001.png",
+      "size": [
+       27,
+       22
+      ],
+      "top_left": [
+       -14,
+       -16
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/stand/giant_amoeba_stand_e_001.png",
+      "size": [
+       28,
+       22
+      ],
+      "top_left": [
+       -15,
+       -16
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/corpse/giant_amoeba_corpse_001.png",
+      "size": [
+       33,
+       20
+      ],
+      "top_left": [
+       -17,
+       -11
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_se_001.png",
+      "size": [
+       31,
+       21
+      ],
+      "top_left": [
+       -13,
+       -12
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_se_002.png",
+      "size": [
+       32,
+       22
+      ],
+      "top_left": [
+       -9,
+       -11
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_se_003.png",
+      "size": [
+       26,
+       23
+      ],
+      "top_left": [
+       -2,
+       -11
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_sw_001.png",
+      "size": [
+       33,
+       22
+      ],
+      "top_left": [
+       -19,
+       -13
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_sw_002.png",
+      "size": [
+       30,
+       21
+      ],
+      "top_left": [
+       -23,
+       -10
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_sw_003.png",
+      "size": [
+       28,
+       23
+      ],
+      "top_left": [
+       -24,
+       -11
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_nw_001.png",
+      "size": [
+       32,
+       24
+      ],
+      "top_left": [
+       -19,
+       -17
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_nw_002.png",
+      "size": [
+       32,
+       22
+      ],
+      "top_left": [
+       -23,
+       -19
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_nw_003.png",
+      "size": [
+       26,
+       23
+      ],
+      "top_left": [
+       -24,
+       -21
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_ne_001.png",
+      "size": [
+       33,
+       22
+      ],
+      "top_left": [
+       -14,
+       -16
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_ne_002.png",
+      "size": [
+       30,
+       22
+      ],
+      "top_left": [
+       -7,
+       -18
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/step/giant_amoeba_step_ne_003.png",
+      "size": [
+       28,
+       22
+      ],
+      "top_left": [
+       -4,
+       -21
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_se_001.png",
+      "size": [
+       31,
+       21
+      ],
+      "top_left": [
+       -13,
+       -12
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_se_002.png",
+      "size": [
+       32,
+       22
+      ],
+      "top_left": [
+       -9,
+       -11
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_se_003.png",
+      "size": [
+       26,
+       23
+      ],
+      "top_left": [
+       -2,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_se_004.png",
+      "size": [
+       31,
+       20
+      ],
+      "top_left": [
+       -1,
+       -7
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_se_005.png",
+      "size": [
+       32,
+       22
+      ],
+      "top_left": [
+       0,
+       -6
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_se_006.png",
+      "size": [
+       27,
+       23
+      ],
+      "top_left": [
+       6,
+       -6
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_sw_001.png",
+      "size": [
+       33,
+       22
+      ],
+      "top_left": [
+       -19,
+       -13
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_sw_002.png",
+      "size": [
+       30,
+       21
+      ],
+      "top_left": [
+       -23,
+       -10
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_sw_003.png",
+      "size": [
+       28,
+       23
+      ],
+      "top_left": [
+       -24,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_sw_004.png",
+      "size": [
+       31,
+       23
+      ],
+      "top_left": [
+       -27,
+       -8
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_sw_005.png",
+      "size": [
+       31,
+       21
+      ],
+      "top_left": [
+       -32,
+       -5
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_sw_006.png",
+      "size": [
+       27,
+       22
+      ],
+      "top_left": [
+       -34,
+       -6
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_nw_001.png",
+      "size": [
+       32,
+       24
+      ],
+      "top_left": [
+       -19,
+       -17
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_nw_002.png",
+      "size": [
+       32,
+       22
+      ],
+      "top_left": [
+       -23,
+       -19
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_nw_003.png",
+      "size": [
+       26,
+       23
+      ],
+      "top_left": [
+       -24,
+       -21
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_nw_004.png",
+      "size": [
+       31,
+       24
+      ],
+      "top_left": [
+       -30,
+       -22
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_nw_005.png",
+      "size": [
+       32,
+       23
+      ],
+      "top_left": [
+       -32,
+       -24
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_nw_006.png",
+      "size": [
+       27,
+       22
+      ],
+      "top_left": [
+       -33,
+       -26
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_ne_001.png",
+      "size": [
+       33,
+       22
+      ],
+      "top_left": [
+       -14,
+       -16
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_ne_002.png",
+      "size": [
+       30,
+       22
+      ],
+      "top_left": [
+       -7,
+       -18
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_ne_003.png",
+      "size": [
+       28,
+       22
+      ],
+      "top_left": [
+       -4,
+       -21
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_ne_004.png",
+      "size": [
+       31,
+       21
+      ],
+      "top_left": [
+       -4,
+       -21
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_ne_005.png",
+      "size": [
+       31,
+       23
+      ],
+      "top_left": [
+       1,
+       -23
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/giant_amoeba/double_step/giant_amoeba_double_step_ne_006.png",
+      "size": [
+       27,
+       22
+      ],
+      "top_left": [
+       7,
+       -26
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_se_001.png",
+      "size": [
+       36,
+       31
+      ],
+      "top_left": [
+       -18,
+       -23
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_se_002.png",
+      "size": [
+       43,
+       40
+      ],
+      "top_left": [
+       -21,
+       -28
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_se_003.png",
+      "size": [
+       37,
+       40
+      ],
+      "top_left": [
+       -18,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_se_004.png",
+      "size": [
+       34,
+       29
+      ],
+      "top_left": [
+       -17,
+       -21
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_sw_001.png",
+      "size": [
+       36,
+       36
+      ],
+      "top_left": [
+       -19,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_sw_002.png",
+      "size": [
+       42,
+       41
+      ],
+      "top_left": [
+       -20,
+       -30
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_sw_003.png",
+      "size": [
+       41,
+       40
+      ],
+      "top_left": [
+       -21,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_sw_004.png",
+      "size": [
+       36,
+       38
+      ],
+      "top_left": [
+       -17,
+       -29
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_nw_001.png",
+      "size": [
+       35,
+       34
+      ],
+      "top_left": [
+       -17,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_nw_002.png",
+      "size": [
+       43,
+       36
+      ],
+      "top_left": [
+       -21,
+       -22
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_nw_003.png",
+      "size": [
+       38,
+       41
+      ],
+      "top_left": [
+       -20,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_nw_004.png",
+      "size": [
+       35,
+       38
+      ],
+      "top_left": [
+       -16,
+       -27
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_ne_001.png",
+      "size": [
+       34,
+       32
+      ],
+      "top_left": [
+       -16,
+       -23
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_ne_002.png",
+      "size": [
+       43,
+       34
+      ],
+      "top_left": [
+       -22,
+       -21
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_ne_003.png",
+      "size": [
+       41,
+       42
+      ],
+      "top_left": [
+       -21,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/magic_hit/giant_amoeba_magic_hit_ne_004.png",
+      "size": [
+       38,
+       31
+      ],
+      "top_left": [
+       -19,
+       -21
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_se_001.png",
+      "size": [
+       24,
+       27
+      ],
+      "top_left": [
+       -13,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_se_002.png",
+      "size": [
+       23,
+       30
+      ],
+      "top_left": [
+       -12,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_se_003.png",
+      "size": [
+       23,
+       31
+      ],
+      "top_left": [
+       -12,
+       -26
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_se_004.png",
+      "size": [
+       34,
+       23
+      ],
+      "top_left": [
+       -13,
+       -15
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_se_005.png",
+      "size": [
+       36,
+       21
+      ],
+      "top_left": [
+       -11,
+       -12
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_se_006.png",
+      "size": [
+       28,
+       23
+      ],
+      "top_left": [
+       -13,
+       -16
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_sw_001.png",
+      "size": [
+       25,
+       27
+      ],
+      "top_left": [
+       -11,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_sw_002.png",
+      "size": [
+       24,
+       30
+      ],
+      "top_left": [
+       -12,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_sw_003.png",
+      "size": [
+       23,
+       31
+      ],
+      "top_left": [
+       -11,
+       -26
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_sw_004.png",
+      "size": [
+       33,
+       23
+      ],
+      "top_left": [
+       -21,
+       -15
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_sw_005.png",
+      "size": [
+       39,
+       21
+      ],
+      "top_left": [
+       -25,
+       -12
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_sw_006.png",
+      "size": [
+       28,
+       23
+      ],
+      "top_left": [
+       -14,
+       -16
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_nw_001.png",
+      "size": [
+       24,
+       28
+      ],
+      "top_left": [
+       -11,
+       -21
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_nw_002.png",
+      "size": [
+       23,
+       32
+      ],
+      "top_left": [
+       -11,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_nw_003.png",
+      "size": [
+       23,
+       32
+      ],
+      "top_left": [
+       -11,
+       -27
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_nw_004.png",
+      "size": [
+       34,
+       31
+      ],
+      "top_left": [
+       -21,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_nw_005.png",
+      "size": [
+       36,
+       33
+      ],
+      "top_left": [
+       -25,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_nw_006.png",
+      "size": [
+       28,
+       31
+      ],
+      "top_left": [
+       -15,
+       -24
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_ne_001.png",
+      "size": [
+       25,
+       27
+      ],
+      "top_left": [
+       -14,
+       -21
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_ne_002.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       -12,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_ne_003.png",
+      "size": [
+       23,
+       32
+      ],
+      "top_left": [
+       -12,
+       -27
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_ne_004.png",
+      "size": [
+       33,
+       31
+      ],
+      "top_left": [
+       -12,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_ne_005.png",
+      "size": [
+       39,
+       31
+      ],
+      "top_left": [
+       -14,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/attack/giant_amoeba_attack_ne_006.png",
+      "size": [
+       28,
+       30
+      ],
+      "top_left": [
+       -14,
+       -24
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_se_001.png",
+      "size": [
+       29,
+       19
+      ],
+      "top_left": [
+       -15,
+       -13
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_se_002.png",
+      "size": [
+       27,
+       19
+      ],
+      "top_left": [
+       -16,
+       -12
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_se_003.png",
+      "size": [
+       30,
+       19
+      ],
+      "top_left": [
+       -16,
+       -13
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_se_004.png",
+      "size": [
+       29,
+       20
+      ],
+      "top_left": [
+       -15,
+       -14
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_sw_001.png",
+      "size": [
+       28,
+       20
+      ],
+      "top_left": [
+       -12,
+       -13
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_sw_002.png",
+      "size": [
+       30,
+       19
+      ],
+      "top_left": [
+       -13,
+       -13
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_sw_003.png",
+      "size": [
+       28,
+       18
+      ],
+      "top_left": [
+       -13,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_sw_004.png",
+      "size": [
+       27,
+       21
+      ],
+      "top_left": [
+       -12,
+       -14
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_nw_001.png",
+      "size": [
+       29,
+       22
+      ],
+      "top_left": [
+       -14,
+       -14
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_nw_002.png",
+      "size": [
+       28,
+       21
+      ],
+      "top_left": [
+       -11,
+       -12
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_nw_003.png",
+      "size": [
+       31,
+       19
+      ],
+      "top_left": [
+       -14,
+       -12
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_nw_004.png",
+      "size": [
+       29,
+       22
+      ],
+      "top_left": [
+       -14,
+       -15
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_ne_001.png",
+      "size": [
+       28,
+       19
+      ],
+      "top_left": [
+       -16,
+       -12
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_ne_002.png",
+      "size": [
+       30,
+       18
+      ],
+      "top_left": [
+       -17,
+       -10
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_ne_003.png",
+      "size": [
+       28,
+       18
+      ],
+      "top_left": [
+       -15,
+       -10
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/parry/giant_amoeba_parry_ne_004.png",
+      "size": [
+       27,
+       20
+      ],
+      "top_left": [
+       -15,
+       -13
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/petrified/giant_amoeba_petrified_se_001.png",
+      "size": [
+       28,
+       22
+      ],
+      "top_left": [
+       -13,
+       -16
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/petrified/giant_amoeba_petrified_sw_001.png",
+      "size": [
+       27,
+       23
+      ],
+      "top_left": [
+       -13,
+       -16
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/petrified/giant_amoeba_petrified_nw_001.png",
+      "size": [
+       28,
+       23
+      ],
+      "top_left": [
+       -15,
+       -16
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/petrified/giant_amoeba_petrified_ne_001.png",
+      "size": [
+       27,
+       22
+      ],
+      "top_left": [
+       -14,
+       -16
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_001.png",
+      "size": [
+       25,
+       27
+      ],
+      "top_left": [
+       -11,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_002.png",
+      "size": [
+       23,
+       31
+      ],
+      "top_left": [
+       -11,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_003.png",
+      "size": [
+       27,
+       28
+      ],
+      "top_left": [
+       -13,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_004.png",
+      "size": [
+       22,
+       32
+      ],
+      "top_left": [
+       -10,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_005.png",
+      "size": [
+       28,
+       22
+      ],
+      "top_left": [
+       -13,
+       -14
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_006.png",
+      "size": [
+       32,
+       19
+      ],
+      "top_left": [
+       -14,
+       -12
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_007.png",
+      "size": [
+       33,
+       17
+      ],
+      "top_left": [
+       -15,
+       -10
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_008.png",
+      "size": [
+       34,
+       18
+      ],
+      "top_left": [
+       -16,
+       -10
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_009.png",
+      "size": [
+       34,
+       19
+      ],
+      "top_left": [
+       -17,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_010.png",
+      "size": [
+       33,
+       20
+      ],
+      "top_left": [
+       -17,
+       -11
+      ]
+     },
+     {
+      "file": "iso_chars/giant_amoeba/die/giant_amoeba_die_011.png",
+      "size": [
+       33,
+       20
+      ],
+      "top_left": [
+       -17,
+       -11
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

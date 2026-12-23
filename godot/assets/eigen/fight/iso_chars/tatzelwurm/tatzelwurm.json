@@ -1,0 +1,1501 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 44,
+ "footprint": [
+  3,
+  3
+ ],
+ "_hinweis": "Eigene Grafik (tools/tatzelwurm_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_se_001.png",
+      "size": [
+       64,
+       39
+      ],
+      "top_left": [
+       -33,
+       -29
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_s_001.png",
+      "size": [
+       38,
+       40
+      ],
+      "top_left": [
+       -20,
+       -31
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_sw_001.png",
+      "size": [
+       58,
+       38
+      ],
+      "top_left": [
+       -31,
+       -27
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_w_001.png",
+      "size": [
+       79,
+       42
+      ],
+      "top_left": [
+       -42,
+       -34
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_nw_001.png",
+      "size": [
+       64,
+       50
+      ],
+      "top_left": [
+       -31,
+       -39
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_n_001.png",
+      "size": [
+       38,
+       59
+      ],
+      "top_left": [
+       -18,
+       -42
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_ne_001.png",
+      "size": [
+       58,
+       54
+      ],
+      "top_left": [
+       -27,
+       -39
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/stand/tatzelwurm_stand_e_001.png",
+      "size": [
+       79,
+       43
+      ],
+      "top_left": [
+       -37,
+       -34
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/corpse/tatzelwurm_corpse_001.png",
+      "size": [
+       56,
+       44
+      ],
+      "top_left": [
+       -26,
+       -24
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_se_001.png",
+      "size": [
+       68,
+       38
+      ],
+      "top_left": [
+       -32,
+       -28
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_se_002.png",
+      "size": [
+       69,
+       42
+      ],
+      "top_left": [
+       -30,
+       -27
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_se_003.png",
+      "size": [
+       68,
+       39
+      ],
+      "top_left": [
+       -26,
+       -24
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_sw_001.png",
+      "size": [
+       62,
+       35
+      ],
+      "top_left": [
+       -35,
+       -24
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_sw_002.png",
+      "size": [
+       62,
+       33
+      ],
+      "top_left": [
+       -39,
+       -22
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_sw_003.png",
+      "size": [
+       59,
+       37
+      ],
+      "top_left": [
+       -42,
+       -21
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_nw_001.png",
+      "size": [
+       68,
+       50
+      ],
+      "top_left": [
+       -36,
+       -39
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_nw_002.png",
+      "size": [
+       70,
+       49
+      ],
+      "top_left": [
+       -40,
+       -41
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_nw_003.png",
+      "size": [
+       68,
+       49
+      ],
+      "top_left": [
+       -42,
+       -43
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_ne_001.png",
+      "size": [
+       62,
+       56
+      ],
+      "top_left": [
+       -27,
+       -41
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_ne_002.png",
+      "size": [
+       61,
+       57
+      ],
+      "top_left": [
+       -23,
+       -43
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/step/tatzelwurm_step_ne_003.png",
+      "size": [
+       59,
+       55
+      ],
+      "top_left": [
+       -17,
+       -43
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_se_001.png",
+      "size": [
+       68,
+       39
+      ],
+      "top_left": [
+       -32,
+       -29
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_se_002.png",
+      "size": [
+       71,
+       44
+      ],
+      "top_left": [
+       -31,
+       -28
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_se_003.png",
+      "size": [
+       70,
+       41
+      ],
+      "top_left": [
+       -27,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_se_004.png",
+      "size": [
+       67,
+       37
+      ],
+      "top_left": [
+       -22,
+       -21
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_se_005.png",
+      "size": [
+       69,
+       37
+      ],
+      "top_left": [
+       -20,
+       -20
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_se_006.png",
+      "size": [
+       71,
+       39
+      ],
+      "top_left": [
+       -19,
+       -19
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_sw_001.png",
+      "size": [
+       62,
+       35
+      ],
+      "top_left": [
+       -35,
+       -24
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_sw_002.png",
+      "size": [
+       67,
+       35
+      ],
+      "top_left": [
+       -38,
+       -23
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_sw_003.png",
+      "size": [
+       60,
+       34
+      ],
+      "top_left": [
+       -42,
+       -21
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_sw_004.png",
+      "size": [
+       59,
+       40
+      ],
+      "top_left": [
+       -46,
+       -21
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_sw_005.png",
+      "size": [
+       58,
+       40
+      ],
+      "top_left": [
+       -49,
+       -19
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_sw_006.png",
+      "size": [
+       59,
+       38
+      ],
+      "top_left": [
+       -52,
+       -17
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_nw_001.png",
+      "size": [
+       68,
+       50
+      ],
+      "top_left": [
+       -36,
+       -39
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_nw_002.png",
+      "size": [
+       71,
+       51
+      ],
+      "top_left": [
+       -40,
+       -40
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_nw_003.png",
+      "size": [
+       70,
+       49
+      ],
+      "top_left": [
+       -43,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_nw_004.png",
+      "size": [
+       66,
+       51
+      ],
+      "top_left": [
+       -45,
+       -46
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_nw_005.png",
+      "size": [
+       69,
+       50
+      ],
+      "top_left": [
+       -49,
+       -47
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_nw_006.png",
+      "size": [
+       71,
+       49
+      ],
+      "top_left": [
+       -52,
+       -48
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_ne_001.png",
+      "size": [
+       62,
+       56
+      ],
+      "top_left": [
+       -27,
+       -41
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_ne_002.png",
+      "size": [
+       67,
+       58
+      ],
+      "top_left": [
+       -29,
+       -44
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_ne_003.png",
+      "size": [
+       60,
+       56
+      ],
+      "top_left": [
+       -18,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_ne_004.png",
+      "size": [
+       59,
+       53
+      ],
+      "top_left": [
+       -13,
+       -44
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_ne_005.png",
+      "size": [
+       58,
+       55
+      ],
+      "top_left": [
+       -9,
+       -46
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/tatzelwurm/double_step/tatzelwurm_double_step_ne_006.png",
+      "size": [
+       59,
+       56
+      ],
+      "top_left": [
+       -7,
+       -48
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_se_001.png",
+      "size": [
+       69,
+       58
+      ],
+      "top_left": [
+       -36,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_se_002.png",
+      "size": [
+       73,
+       67
+      ],
+      "top_left": [
+       -37,
+       -53
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_se_003.png",
+      "size": [
+       74,
+       66
+      ],
+      "top_left": [
+       -41,
+       -51
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_se_004.png",
+      "size": [
+       66,
+       48
+      ],
+      "top_left": [
+       -35,
+       -35
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_sw_001.png",
+      "size": [
+       64,
+       64
+      ],
+      "top_left": [
+       -32,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_sw_002.png",
+      "size": [
+       69,
+       67
+      ],
+      "top_left": [
+       -32,
+       -53
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_sw_003.png",
+      "size": [
+       72,
+       49
+      ],
+      "top_left": [
+       -34,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_sw_004.png",
+      "size": [
+       67,
+       67
+      ],
+      "top_left": [
+       -31,
+       -53
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_nw_001.png",
+      "size": [
+       69,
+       64
+      ],
+      "top_left": [
+       -32,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_nw_002.png",
+      "size": [
+       73,
+       73
+      ],
+      "top_left": [
+       -35,
+       -56
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_nw_003.png",
+      "size": [
+       73,
+       62
+      ],
+      "top_left": [
+       -33,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_nw_004.png",
+      "size": [
+       69,
+       64
+      ],
+      "top_left": [
+       -34,
+       -47
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_ne_001.png",
+      "size": [
+       64,
+       68
+      ],
+      "top_left": [
+       -32,
+       -49
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_ne_002.png",
+      "size": [
+       70,
+       77
+      ],
+      "top_left": [
+       -37,
+       -58
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_ne_003.png",
+      "size": [
+       70,
+       72
+      ],
+      "top_left": [
+       -37,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/magic_hit/tatzelwurm_magic_hit_ne_004.png",
+      "size": [
+       68,
+       60
+      ],
+      "top_left": [
+       -36,
+       -43
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_se_001.png",
+      "size": [
+       60,
+       45
+      ],
+      "top_left": [
+       -31,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_se_002.png",
+      "size": [
+       57,
+       51
+      ],
+      "top_left": [
+       -30,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_se_003.png",
+      "size": [
+       53,
+       54
+      ],
+      "top_left": [
+       -29,
+       -47
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_se_004.png",
+      "size": [
+       78,
+       41
+      ],
+      "top_left": [
+       -33,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_se_005.png",
+      "size": [
+       86,
+       47
+      ],
+      "top_left": [
+       -31,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_se_006.png",
+      "size": [
+       89,
+       48
+      ],
+      "top_left": [
+       -32,
+       -29
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_sw_001.png",
+      "size": [
+       54,
+       44
+      ],
+      "top_left": [
+       -27,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_sw_002.png",
+      "size": [
+       52,
+       50
+      ],
+      "top_left": [
+       -24,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_sw_003.png",
+      "size": [
+       51,
+       58
+      ],
+      "top_left": [
+       -23,
+       -52
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_sw_004.png",
+      "size": [
+       66,
+       44
+      ],
+      "top_left": [
+       -43,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_sw_005.png",
+      "size": [
+       81,
+       44
+      ],
+      "top_left": [
+       -54,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_sw_006.png",
+      "size": [
+       86,
+       47
+      ],
+      "top_left": [
+       -59,
+       -27
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_nw_001.png",
+      "size": [
+       60,
+       56
+      ],
+      "top_left": [
+       -29,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_nw_002.png",
+      "size": [
+       56,
+       62
+      ],
+      "top_left": [
+       -26,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_nw_003.png",
+      "size": [
+       53,
+       67
+      ],
+      "top_left": [
+       -24,
+       -55
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_nw_004.png",
+      "size": [
+       78,
+       48
+      ],
+      "top_left": [
+       -45,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_nw_005.png",
+      "size": [
+       86,
+       57
+      ],
+      "top_left": [
+       -55,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_nw_006.png",
+      "size": [
+       89,
+       57
+      ],
+      "top_left": [
+       -57,
+       -46
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_ne_001.png",
+      "size": [
+       54,
+       59
+      ],
+      "top_left": [
+       -27,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_ne_002.png",
+      "size": [
+       52,
+       64
+      ],
+      "top_left": [
+       -28,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_ne_003.png",
+      "size": [
+       51,
+       61
+      ],
+      "top_left": [
+       -28,
+       -48
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_ne_004.png",
+      "size": [
+       66,
+       52
+      ],
+      "top_left": [
+       -23,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_ne_005.png",
+      "size": [
+       82,
+       59
+      ],
+      "top_left": [
+       -27,
+       -45
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/attack/tatzelwurm_attack_ne_006.png",
+      "size": [
+       86,
+       60
+      ],
+      "top_left": [
+       -27,
+       -45
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_se_001.png",
+      "size": [
+       64,
+       38
+      ],
+      "top_left": [
+       -35,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_se_002.png",
+      "size": [
+       65,
+       38
+      ],
+      "top_left": [
+       -37,
+       -28
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_se_003.png",
+      "size": [
+       69,
+       38
+      ],
+      "top_left": [
+       -37,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_se_004.png",
+      "size": [
+       65,
+       39
+      ],
+      "top_left": [
+       -35,
+       -29
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_sw_001.png",
+      "size": [
+       56,
+       37
+      ],
+      "top_left": [
+       -28,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_sw_002.png",
+      "size": [
+       55,
+       37
+      ],
+      "top_left": [
+       -26,
+       -26
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_sw_003.png",
+      "size": [
+       51,
+       39
+      ],
+      "top_left": [
+       -22,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_sw_004.png",
+      "size": [
+       57,
+       37
+      ],
+      "top_left": [
+       -29,
+       -26
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_nw_001.png",
+      "size": [
+       64,
+       42
+      ],
+      "top_left": [
+       -29,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_nw_002.png",
+      "size": [
+       64,
+       36
+      ],
+      "top_left": [
+       -27,
+       -23
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_nw_003.png",
+      "size": [
+       69,
+       38
+      ],
+      "top_left": [
+       -32,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_nw_004.png",
+      "size": [
+       65,
+       44
+      ],
+      "top_left": [
+       -30,
+       -33
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_ne_001.png",
+      "size": [
+       56,
+       49
+      ],
+      "top_left": [
+       -28,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_ne_002.png",
+      "size": [
+       55,
+       46
+      ],
+      "top_left": [
+       -29,
+       -29
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_ne_003.png",
+      "size": [
+       51,
+       44
+      ],
+      "top_left": [
+       -29,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/parry/tatzelwurm_parry_ne_004.png",
+      "size": [
+       57,
+       51
+      ],
+      "top_left": [
+       -28,
+       -35
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/petrified/tatzelwurm_petrified_se_001.png",
+      "size": [
+       64,
+       39
+      ],
+      "top_left": [
+       -33,
+       -29
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/petrified/tatzelwurm_petrified_sw_001.png",
+      "size": [
+       58,
+       38
+      ],
+      "top_left": [
+       -31,
+       -27
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/petrified/tatzelwurm_petrified_nw_001.png",
+      "size": [
+       64,
+       50
+      ],
+      "top_left": [
+       -31,
+       -39
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/petrified/tatzelwurm_petrified_ne_001.png",
+      "size": [
+       58,
+       54
+      ],
+      "top_left": [
+       -27,
+       -39
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_001.png",
+      "size": [
+       57,
+       44
+      ],
+      "top_left": [
+       -29,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_002.png",
+      "size": [
+       55,
+       47
+      ],
+      "top_left": [
+       -26,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_003.png",
+      "size": [
+       63,
+       49
+      ],
+      "top_left": [
+       -35,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_004.png",
+      "size": [
+       53,
+       48
+      ],
+      "top_left": [
+       -23,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_005.png",
+      "size": [
+       56,
+       37
+      ],
+      "top_left": [
+       -28,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_006.png",
+      "size": [
+       60,
+       38
+      ],
+      "top_left": [
+       -31,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_007.png",
+      "size": [
+       63,
+       41
+      ],
+      "top_left": [
+       -33,
+       -25
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_008.png",
+      "size": [
+       62,
+       42
+      ],
+      "top_left": [
+       -32,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_009.png",
+      "size": [
+       58,
+       43
+      ],
+      "top_left": [
+       -28,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_010.png",
+      "size": [
+       56,
+       44
+      ],
+      "top_left": [
+       -26,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_011.png",
+      "size": [
+       56,
+       44
+      ],
+      "top_left": [
+       -26,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_012.png",
+      "size": [
+       56,
+       44
+      ],
+      "top_left": [
+       -26,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/tatzelwurm/die/tatzelwurm_die_013.png",
+      "size": [
+       56,
+       44
+      ],
+      "top_left": [
+       -26,
+       -24
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

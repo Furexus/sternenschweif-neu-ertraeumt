@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/character_generation/class_picker.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/background_tile_update.png" id="2_tile"]
+
+[sub_resource type="StyleBoxTexture" id="stone"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_tile")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ClassPicker" type="PanelContainer"]
+offset_right = 506.0
+offset_bottom = 258.0
+theme_override_styles/panel = SubResource("stone")
+script = ExtResource("1_script")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Lines/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+text = "Klasse wählen"
+
+[node name="Requirements" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Voraussetzungen"
+
+[node name="Close" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Abbrechen"
+
+[node name="Scroll" type="ScrollContainer" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="Pictures" type="HBoxContainer" parent="Lines/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6

@@ -1,0 +1,3521 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "tiefhusen",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/ORTE_UND_EREIGNISSE.md §9); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "tiefhusen.TH1",
+   "title": "TH1 · Stadtausgang Süd",
+   "notes": "Wegweiser 7; unabhängig von der Antwort wird die Gruppe vorher auf (23,35) zurückgesetzt und die Ansicht neu aufgebaut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "travel_to": 1,
+    "text": 1,
+    "mc": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "travel_to_1"
+     },
+     "where": "Feldwechsel auf oder Blick auf (23,36) oder (23,37)"
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "TIEFHUS",
+     "x": 23,
+     "y": 35,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 448
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "leave_town",
+     "args": [],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH3",
+   "title": "TH3 · Bootsverbot",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "comment": 3,
+    "text": 9,
+    "if": 4,
+    "mc": 2,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "effect": 5,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Feldwechsel auf oder Blick auf (14,9) (Anleger)"
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 73
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_orc_boat_dived",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "comment_1",
+      "true": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Neben dem Anleger ragt der Bug eines versenkten Orkboots aus dem Schlick, ein paar Schritt unter der Wasseroberfläche. Zwischen den zersplitterten Planken hängt ein prall gefüllter Lederbeutel. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "hinabtauchen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weiterziehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "comment_1",
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_2",
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 14,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_4",
+      "fail": "text_5"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Im Lederbeutel klimpern Silbertaler – die Beute eines Raubzugs, die mit dem Boot unterging.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "Fund",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+3W20*10",
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Mit kräftigen Zügen taucht {hero:select_hero_1} hinab und kommt mit letzter Luft und dem Fund wieder herauf.",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_orc_boat_dived",
+     "value": true,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+25",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "74"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "comment_1",
+      "true": "text_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Prustend taucht {hero:select_hero_1} wieder auf und schnappt nach Luft. <Zu tief! Ich sehe es da unten liegen, aber so lange kann ich die Luft nicht anhalten.>",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Wollt Ihr es mit Zauberei versuchen?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "mit In See und Fluss hinabtauchen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "aufgeben?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "comment_1",
+      "o1": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "74",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_7",
+      "true": "effect_3"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Für In See und Fluss braucht es hier 7 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "74",
+      "7",
+      "0"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Im Lederbeutel klimpern Silbertaler – die Beute eines Raubzugs, die mit dem Boot unterging.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "comment_3": {
+     "type": "comment",
+     "text": "Fund",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+3W20*10",
+     "next": {
+      "out": "comment_3"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:effect_3} spricht die Formel, und ein seltsames Gefühl breitet sich in der Brust aus, als wäre Wasser nichts anderes als dichtere Luft. Ohne Hast gleitet {hero:effect_3} in die Tiefe, atmet ruhig das kalte Wasser und kehrt nach wenigen Minuten mit dem Fund zurück.",
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tiefhusen_orc_boat_dived",
+     "value": true,
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_3",
+     "stat": "ap",
+     "amount": "+25",
+     "next": {
+      "out": "comment_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.Alma",
+   "title": "Alma · A97: Alma, die Schwester des Boten",
+   "notes": "NE-1 (Nutzerentscheidung 22.12.2026): Solange der Bote Jost (reise_eigene.Toter) nicht gefunden ist, bittet sie die Gruppe, ihn südlich von Lowangen zu suchen. Mit dem Brief (Item 411): „Wie ein Held“ 5 Dukaten, „An einer Wurst“ (nur nach Nekropathia) Tsa +50; je Held 20 AP. Unerkannt bestattet: 10 AP je Held.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "if": 6,
+    "text": 10,
+    "mc": 1,
+    "set_flag": 3,
+    "effect": 4,
+    "remove_item": 2,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (22,26): das Wohnhaus (22,27) nordöstlich des Phex-Tempels"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Niemand öffnet.",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_alma_told",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Alma winkt Euch mit einem mehligen Handtuch herein, ohne vom Teig aufzusehen. Auf dem Fensterbrett steht ein kleiner, vertrockneter Strauß Feldblumen. Daneben steht ein frischer.",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "reise_dead_traveller_known",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "if_4"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "„Wie ein Held.“",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "„An einer Wurst.“",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "flag",
+          "flag": "reise_dead_traveller_questioned",
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4",
+      "o2": "text_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "„Jost?“, ruft eine Frau und reißt die Tür auf. Sie hat Mehl an den Händen. Dann sieht sie den Brief in den Euren, und ihr Blick bleibt an der Handschrift hängen. Sie liest ihn im Stehen. Sie liest ihn zweimal. „Er schreibt, er bringt Blumen mit“, sagt sie schließlich.\nNach einer Weile faltet Alma das Blatt sehr sorgfältig zusammen. „Wie ist er gestorben?“, fragt sie. Antwortet Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_alma_told",
+     "value": true,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+20",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+500",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+50",
+     "god": 8,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 411,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "effect_2",
+      "not_found": "effect_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "„Er stand allein auf der Straße“, sagt Ihr. „Er hat nicht aufgegeben, bis zuletzt.“ Das ist, genau genommen, nicht einmal gelogen.\nAlma nickt langsam und richtet sich auf, und auf einmal sieht sie ein wenig größer aus. „Das hätte ich ihm gar nicht zugetraut“, sagt sie. „Als Kind hat er sich vor Gänsen versteckt.“ Sie drückt Euch fünf Dukaten in die Hand, das Botengeld, das er nicht mehr abholen wird, und lässt sich nicht davon abbringen.",
+     "next": {
+      "out": "remove_item_1"
+     }
+    },
+    "remove_item_2": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 411,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "effect_3",
+      "not_found": "effect_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "„An einer Wurst“, sagt Ihr.\nEs wird sehr still. Almas Mundwinkel zucken. Sie presst die Hand auf den Mund, aber es hilft nichts, es bricht aus ihr heraus: Sie lacht, bis ihr die Tränen über das mehlige Gesicht laufen. „Ich habe es ihm gesagt!“, japst sie. „Jeden Tag! Kau, Jost, habe ich gesagt, kau!“ Sie lacht zum ersten Mal seit Wochen, und irgendwann ist es Weinen und dann wieder Lachen.\nBeim Abschied gibt sie jedem von Euch ein Stück Kuchen mit. „Kleine Bissen“, sagt sie streng.",
+     "next": {
+      "out": "remove_item_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "reise_dead_traveller_buried",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "if_5"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Alma beschreibt Euch ihren Bruder: den Mantel, die Stiefel, die Blumen. Bei den Blumen seht Ihr zu Boden. Ihr erzählt ihr von dem Mann im Graben, dem jemand die Stiefel genommen hatte, aber nicht den Strauß, und von dem Hügel am Feldrand, unter dem er jetzt liegt.\nSie sagt lange nichts. „Dann hat ihn wenigstens jemand zugedeckt“, sagt sie schließlich. „Er hat immer so leicht gefroren.“",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tiefhusen_alma_told",
+     "value": true,
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_alma_brother_asked",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "text_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Alma öffnet, noch bevor Ihr klopfen könnt. Sie sieht Euch an, dann an Euch vorbei auf die leere Gasse. „Noch nichts?“, fragt sie. „Südlich von Lowangen, immer an der Straße.“ Hinter ihr auf dem Tisch stehen zwei Teller.",
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "reise_dead_traveller_seen",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_10"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Noch ehe Ihr klopft, fliegt die Tür auf. „Jost?“, ruft eine Frau mit mehligen Händen. Dann sieht sie Euch, und das Strahlen verschwindet aus ihrem Gesicht. „Ach. Verzeiht.“\nSie heißt Alma und backt für das halbe Viertel. Ihr Bruder Jost ist Bote, und seit einer Woche überfällig. „Er trödelt nie. Er trödelt nur bei Blumen“, sagt sie. „Er bringt mir jedes Mal einen Strauß vom Wegrand mit und behauptet, er hätte ihn gekauft.“",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "„Er trägt die Post zwischen Lowangen, Yrramis, Reichsend und Nordhag. Südlich von Lowangen also, immer an der Straße entlang, denn quer durch die Wiesen geht er nur für Blumen. Wenn Ihr dort unten vorbeikommt, seht Ihr dann nach ihm?“ Sie wischt sich die Hände an der Schürze ab, obwohl sie schon sauber sind. „Seine Briefe hat er immer ins Mantelfutter eingenäht. Daran erkennt Ihr ihn. Und an den Blumen.“",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "tiefhusen_alma_brother_asked",
+     "value": true,
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Alma aus Tiefhusen vermisst ihren Bruder Jost, einen Boten. Er trägt die Post zwischen Lowangen, Yrramis, Reichsend und Nordhag, also auf den Straßen südlich von Lowangen. Er pflückt ihr Blumen, und seine Briefe näht er ins Mantelfutter ein.",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Ein Strauß Feldblumen. Ihr seht einander an und sagt nichts. Ihr seid an ihm vorübergegangen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH4",
+   "title": "TH4 · Geschlossener Phex-Tempel",
+   "notes": "Der Tempel (SUBLOCS 121) ist nicht betretbar.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (20,29)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 72
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH5",
+   "title": "TH5 · Wache vor Burg Tiefhusen",
+   "notes": "Die Burg ist nicht betretbar.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "text": 11,
+    "if": 9,
+    "select_hero": 1,
+    "mc": 2,
+    "hidden_check": 1,
+    "set_flag": 4,
+    "diary": 1,
+    "effect": 10,
+    "comment": 1,
+    "receive_item": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf das Objekt mit Code 100 (vor der Burg, INF-Beschriftung (12,15))"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 70
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_castle_guard_charmed",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "comment_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 20
+     },
+     "exclude_ref": null,
+     "sex": "female",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2",
+      "none": "comment_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Der Gardist mustert Euch noch einen Augenblick länger, als nötig wäre – vor allem die Frauen unter Euch. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "mit dem Wachposten anbändeln?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "set_flag_1",
+      "o2": "comment_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 20,
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     },
+     "ref": "select_hero_1"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_castle_guard_charmed",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Der Wachposten vor Burg Tiefhusen hat geplaudert: Der Burgherr zeigt sich nicht mehr, die Vorräte werden knapp, und nachts soll es aus dem Keller merkwürdige Geräusche geben.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:select_hero_1} tritt lächelnd näher und lobt die Rüstung des Gardisten. Nach ein paar Augenblicken senkt er die Lanze und beginnt zu plaudern: Der Burgherr sei seit Wochen nicht mehr im Hof gewesen, die Vorräte würden knapp, und nachts höre man aus dem Keller merkwürdige Geräusche – „Ratten, sagt der Hauptmann. Groß wie Hunde, sage ich.“ Dann räuspert er sich: „Aber hinein darf ich Euch trotzdem nicht lassen.“",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:select_hero_1} lächelt den Gardisten an, doch der verzieht keine Miene. „Spart Euch die Mühe. Weiter!“",
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter: Tarnung (Z-18)",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_castle_chest_taken",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "47"
+       ],
+       "value": true
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "60"
+       ],
+       "value": true
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "75"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Wollt Ihr versuchen, Euch getarnt an der Wache vorbei in die Burg zu schleichen?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Mit Harmlos als Kind vorbeischlüpfen",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "47"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Mit Adler, Wolf als Hund vorbeitrotten",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "60"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Mit Visibili unsichtbar vorbeigehen",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "75"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "Weitergehen",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4",
+      "o2": "if_6",
+      "o3": "if_8"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "47"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "effect_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Für Harmlos fehlt jedem, der den Zauber beherrscht, die Kraft.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "47"
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Ein kleines Kind schlüpft an der Wache vorbei, die nur grinsend den Kopf schüttelt. In einer Kammer neben dem Stall findet {hero:effect_2} eine unverschlossene Truhe mit einem Beutel Münzen und einem Fläschchen und schleicht damit wieder hinaus.",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 146,
+     "count": 1,
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+1W6*100",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tiefhusen_castle_chest_taken",
+     "value": true,
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_2",
+     "stat": "ap",
+     "amount": "+40",
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "60"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_8",
+      "true": "effect_5"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Für Adler, Wolf fehlt jedem, der den Zauber beherrscht, die Kraft.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "60"
+     ],
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Ein struppiger Hund trottet schnuppernd an der Wache vorbei, die ihm nur einen gelangweilten Blick schenkt. Im Hof der Burg ist niemand zu sehen. In einer Kammer neben dem Stall findet {hero:effect_5} eine unverschlossene Truhe und schleppt, so gut es mit den Zähnen geht, heraus, was darin liegt: einen Beutel Münzen und ein Fläschchen. Unbemerkt trottet {hero:effect_5} zurück.",
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 146,
+     "count": 1,
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+1W6*100",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "tiefhusen_castle_chest_taken",
+     "value": true,
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_5",
+     "stat": "ap",
+     "amount": "+40",
+     "next": {}
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "75"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_10",
+      "true": "effect_8"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Für Visibili fehlt jedem, der den Zauber beherrscht, die Kraft.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "75"
+     ],
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_8"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_11"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Unsichtbar geht {hero:effect_8} an der Wache vorbei in den Burghof. In einer Kammer neben dem Stall steht eine unverschlossene Truhe; {hero:effect_8} nimmt einen Beutel Münzen und ein Fläschchen heraus und verlässt die Burg so lautlos, wie {hero:effect_8} gekommen ist.",
+     "next": {
+      "out": "receive_item_3"
+     }
+    },
+    "receive_item_3": {
+     "type": "receive_item",
+     "item": 146,
+     "count": 1,
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+1W6*100",
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "tiefhusen_castle_chest_taken",
+     "value": true,
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_8",
+     "stat": "ap",
+     "amount": "+40",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH8",
+   "title": "TH8 · Der Säufer in der Taverne",
+   "notes": "`tiefhusen_drunkard_state` = 0 (nach einem Abbruch 1 – der Tageswechsel setzt 1 wieder auf 0). Den Abklingzähler `tiefhusen_tavern_talk_cooldown` (W5 + 5 zählt herunter) prüft und setzt die Taverne beim Auswählen des Gastes (Godot: BuildingTalk.table_guest). Jede ①-Antwort bezahlt ein Bier (1 H, nur wenn mindestens 1 H da ist).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "if": 5,
+    "text": 14,
+    "mc": 4,
+    "counter": 3,
+    "select_hero": 1,
+    "effect": 10,
+    "hidden_check": 3,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "„Mit jemandem reden“ in einer der vier Tiefhusener Tavernen: Gesprächspartner 0x94, Rückruf Knoten 1"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tiefhusen_drunkard_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 196
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "„Ich wette, ich vertrage mehr als Du! Wer zuerst unter dem Tisch liegt, zahlt die Zeche.“",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "money",
+          "op": ">=",
+          "value": 6
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o3": "select_hero_1",
+      "o2": "text_10",
+      "o1": "if_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tiefhusen_drunkard_state",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 18
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Das war zu viel. {hero:select_hero_1} will den Becher noch abstellen, verfehlt aber den Tisch, und die Gaststube beginnt sich gemächlich im Kreis zu drehen. Der Säufer lacht dröhnend, klopft {hero:select_hero_1} gönnerhaft auf die Schulter – was beinahe ausreicht, um {hero:select_hero_1} vom Stuhl zu stoßen – und streicht die gewonnenen Wetten seiner Zechkumpane ein. „Kommt wieder, wenn ihr groß seid!“ Aus ihm ist heute nichts mehr herauszubekommen, und Ihr müsst Euren Zecher stützen, als Ihr die Taverne verlasst.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "drunk",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Der Säufer reißt die trüben Augen auf, als hättet Ihr ihm einen Sack Dukaten angeboten. „Eine Wette? Mit mir? Hahaha!“ Er klatscht so kräftig auf den Tisch, dass die Krüge hüpfen. „Wirt! Zwei Große! Mein junger Freund hier will mir das Trinken beibringen!“ {hero:select_hero_1} setzt sich ihm gegenüber. Die Gäste an den Nachbartischen rücken neugierig näher, und irgendwo werden schon die ersten Wetten abgeschlossen – nicht auf {hero:select_hero_1}.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 18,
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_2",
+      "success": "text_5"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Die erste Runde: zwei Krüge dunkles Tiefhusener Bier, schäumend und kalt. Der Säufer leert den seinen in einem Zug, wischt sich den Schaum aus dem Bart und rülpst zufrieden. {hero:select_hero_1} hält tapfer mit.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-2",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:select_hero_1} stellt den leeren Krug ab, ohne mit der Wimper zu zucken. Der Säufer zieht anerkennend die Augenbrauen hoch. „Nicht schlecht. Aber das war ja nur zum Anwärmen. Wirt! Den Selbstgebrannten!“",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 18,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_2",
+      "success": "text_7"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Die zweite Runde: Der Wirt stellt zwei Becher mit einer klaren Flüssigkeit auf den Tisch, die verdächtig nach Lampenöl riecht. „Rübenschnaps“, erklärt der Säufer liebevoll. „Den brennt der Wirt selbst, im Keller. Auf Ex!“ Ihr seht, wie ihm Tränen in die Augen schießen – vor Rührung, behauptet er.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-2",
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Der Schnaps brennt wie flüssiges Feuer, aber {hero:select_hero_1} bleibt aufrecht sitzen. Der Säufer dagegen beginnt ganz leicht hin und her zu schwanken, und seine Zunge wird merklich schwerer. „Isch … isch bin beeindruckt. Aber jetz … jetz wird's ernst.“",
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 18,
+      "modifier": 6
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_2",
+      "success": "text_9"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Die dritte Runde: Auf ein Zeichen des Säufers holt der Wirt eine verstaubte, bauchige Flasche ohne Etikett unter der Theke hervor. Ein Raunen geht durch die Gaststube. „Thorwaler Premer Feuer“, flüstert jemand ehrfürchtig. „Davon ist schon ein Ochse umgefallen.“ Zwei winzige Gläser werden gefüllt. Der Säufer hebt seins mit zitternder Hand.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-2",
+     "next": {
+      "out": "hidden_check_3"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:select_hero_1} kippt das Premer Feuer hinunter, und für einen Augenblick dreht sich die ganze Gaststube. Doch dann klärt sich der Blick wieder – gerade rechtzeitig, um zu sehen, wie der Säufer mit einem seligen Lächeln langsam zur Seite kippt und unter den Tisch rutscht. Die Gäste johlen. Von unten dringt eine schwere Stimme herauf: „Gewonnen … ihr habt gewonnen. Isch zahl … Wirt, schreib's an.“ Dann, nach einer Weile: „Ihr wollt wissen wegen dem Sternenschweif, ja? Da müsst ihr den ollen Hensger fragen. Unten am Fluss, rote Haare, schmuddeliger Kerl. Sagt ihm, ich schick euch. Aber passt auf … der Hensger issn Lump. Da sind schon Leute im Fluss gefunden worn …“ Der Rest geht in lautem Schnarchen unter.",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+6",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_drunkard_recommended_hensger",
+     "value": true,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tiefhusen_drunkard_state",
+     "op": "set",
+     "value": 2,
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "effect_7",
+      "false": "text_11"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-1",
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 4
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 5
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 17
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 18
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "counter_1",
+      "o1": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "effect_8",
+      "false": "text_12"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-1",
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 7
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 8
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 19
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 20
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "counter_1",
+      "o1": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "effect_9",
+      "false": "text_13"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-1",
+     "next": {
+      "out": "text_13"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 10
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 11
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 21
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 22
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "counter_1",
+      "o1": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "effect_10",
+      "false": "text_14"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-1",
+     "next": {
+      "out": "text_14"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 13
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 14
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 15
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tiefhusen_drunkard_recommended_hensger",
+     "value": true,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "tiefhusen_drunkard_state",
+     "op": "set",
+     "value": 2,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH9",
+   "title": "TH9 · Hensger am Fluss – erstes Treffen",
+   "notes": "P = Preis in Dukaten (Zähler tmp_price), startet bei 0; jede Antwort ändert ihn. Immer `tiefhusen_hensger_met` := 1, `tiefhusen_drunkard_recommended_hensger` := 0 (Treffen verbraucht). Original-Fehler (behoben, F26): bei „Nein“ wird P nicht gespeichert (`tiefhusen_hensger_price_ducats` bleibt 0) – abends kostete Hensger dann 0 D, obwohl TH78 einen Preis nennt; hier gilt der genannte Preis. Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "if": 5,
+    "text": 16,
+    "counter": 18,
+    "mc": 9,
+    "set_flag": 6,
+    "media": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf Hensgers Figur (Objektcode 0x78); im Speichersparmodus (im Port aus) auch beim Betreten von (28,7)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_hostile",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 77
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_met",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_drunkard_recommended_hensger",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "counter_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 76
+      }
+     ],
+     "next": {}
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 23
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 124
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 25
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 26
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 27
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "counter_10",
+      "o2": "counter_13",
+      "o3": "counter_15"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_hensger_met",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tiefhusen_drunkard_recommended_hensger",
+     "value": false,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "text_args": [
+      "{calc:tmp_price}"
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_price",
+       "op": "<",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_2",
+      "false": "text_4"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 68
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 69
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "counter_3",
+      "o2": "counter_5"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "tiefhusen_hensger_price_ducats",
+     "op": "set",
+     "value": "tmp_price",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "image",
+     "file": "HEADS.NVF",
+     "index": 124,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": "tiefhusen_hensger_price_ducats*100"
+      }
+     ],
+     "next": {
+      "true": "text_5",
+      "false": "if_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-tiefhusen_hensger_price_ducats*100",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "tiefhusen_hensger_paid",
+     "value": true,
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_too_little_money_once",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "text_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "tiefhusen_hensger_too_little_money_once",
+     "value": true,
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 71
+      }
+     ],
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "tiefhusen_drunkard_recommended_hensger",
+     "value": false,
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 78
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     },
+     "text_args": [
+      "{calc:tmp_price}"
+     ]
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "tiefhusen_hensger_price_ducats",
+     "op": "set",
+     "value": "tmp_price",
+     "next": {}
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 20,
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 49
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 50
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 51
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "counter_6",
+      "o2": "if_3"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 10,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 48
+      }
+     ],
+     "next": {
+      "out": "set_flag_6"
+     }
+    },
+    "set_flag_6": {
+     "type": "set_flag",
+     "flag": "tiefhusen_hensger_hostile",
+     "value": true,
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 40
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 44
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 45
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 46
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_10",
+      "o3": "counter_7"
+     }
+    },
+    "counter_7": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 10,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 41
+      }
+     ],
+     "next": {
+      "out": "mc_5"
+     }
+    },
+    "mc_5": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 45
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 46
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 47
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_10",
+      "o2": "counter_8",
+      "o3": "text_9"
+     }
+    },
+    "counter_8": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 10,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 42
+      }
+     ],
+     "next": {
+      "out": "mc_6"
+     }
+    },
+    "mc_6": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 45
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 46
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 47
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_10",
+      "o2": "counter_9",
+      "o3": "text_9"
+     }
+    },
+    "counter_9": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 10,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 28
+      }
+     ],
+     "next": {
+      "out": "mc_7"
+     }
+    },
+    "mc_7": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 29
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 30
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 31
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "counter_11",
+      "o2": "text_9",
+      "o3": "counter_12"
+     }
+    },
+    "counter_10": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 20,
+     "next": {
+      "out": "text_14"
+     }
+    },
+    "counter_11": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 30,
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "counter_12": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": -15,
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 32
+      }
+     ],
+     "next": {
+      "out": "mc_8"
+     }
+    },
+    "mc_8": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 34
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 35
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 36
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_13",
+      "o2": "counter_14",
+      "o3": "text_9"
+     }
+    },
+    "counter_13": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 10,
+     "next": {
+      "out": "text_15"
+     }
+    },
+    "counter_14": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 20,
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "mc_9"
+     }
+    },
+    "mc_9": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 37
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 38
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 39
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "counter_16",
+      "o2": "counter_17",
+      "o3": "counter_18"
+     }
+    },
+    "counter_15": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 30,
+     "next": {
+      "out": "text_16"
+     }
+    },
+    "counter_16": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 35,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "counter_17": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": -10,
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "counter_18": {
+     "type": "counter",
+     "counter": "tmp_price",
+     "op": "add",
+     "value": 30,
+     "next": {
+      "out": "text_11"
+     }
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH10",
+   "title": "TH10 · Hensger – Bezahlung",
+   "notes": "Direkt nach „Ja“ in TH9 läuft die Bezahlung dort sofort. Später nur zwischen 20:00 und 22:00, sonst TH74.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "if": 4,
+    "text": 4,
+    "media": 1,
+    "effect": 1,
+    "set_flag": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Hensger später ansprechen (Objektcode 0x78 bzw. (28,7) wie TH9)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_met",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_paid",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_hostile",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "clock",
+       "from": "20:00",
+       "to": "22:00"
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "media_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 74
+      }
+     ],
+     "next": {}
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "image",
+     "file": "HEADS.NVF",
+     "index": 124,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": "tiefhusen_hensger_price_ducats*100"
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-tiefhusen_hensger_price_ducats*100",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_hensger_paid",
+     "value": true,
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_too_little_money_once",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tiefhusen_hensger_too_little_money_once",
+     "value": true,
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 71
+      }
+     ],
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "tiefhusen_drunkard_recommended_hensger",
+     "value": false,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH11",
+   "title": "TH11 · Hensger – Führung zum Keller",
+   "notes": "Nur zwischen 6:00 und 9:00, sonst TH75. Keller: Dungeon 5 (Phextempel), Feld (16,27), Blick Süd; `tiefhusen_led_into_phex_temple` := 1. Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "if": 2,
+    "text": 4,
+    "mc": 2,
+    "diary": 1,
+    "travel_to": 2,
+    "set_flag": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Hensger ansprechen (Objektcode 0x78 bzw. (28,7))"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_met",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_paid",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_hostile",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "clock",
+       "from": "06:00",
+       "to": "09:00"
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 75
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 124
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 56
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 57
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3",
+      "o2": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 58
+      }
+     ],
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "GLOBLTXT.LTX",
+       "index": 384
+      }
+     ],
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "PHEXTEMP",
+     "x": 16,
+     "y": 27,
+     "dir": 2,
+     "special": "",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_led_into_phex_temple",
+     "value": true,
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 59
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 60
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "TIEFHUS.LTX",
+         "index": 61
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3",
+      "o2": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "tiefhusen_hensger_paid",
+     "value": false,
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "tiefhusen_drunkard_recommended_hensger",
+     "value": false,
+     "next": {
+      "out": "travel_to_2"
+     }
+    },
+    "travel_to_2": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "TIEFHUS",
+     "x": 20,
+     "y": 28,
+     "dir": 2,
+     "special": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH11-Keller",
+   "title": "TH11-Keller · Allein im Phex-Tempel",
+   "notes": "Der Bildaufbau zeigt den vorgemerkten Text TH79 mit dem Klang 0xa5 und löscht `tiefhusen_led_into_phex_temple` (G15.1 R18).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "if": 1,
+    "media": 1,
+    "text": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Merkerauslöser: `tiefhusen_led_into_phex_temple` = 1 (nach TH11, erstes Bild im Phex-Tempel)",
+     "clock": {
+      "flag": "tiefhusen_led_into_phex_temple",
+      "op": "==",
+      "value": 1
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_led_into_phex_temple",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 165,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 79
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_led_into_phex_temple",
+     "value": false,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "tiefhusen.TH12",
+   "title": "TH12 · Verhaftung / Hinrichtung in der Herberge",
+   "notes": "`tiefhusen_hensger_hostile` setzt der Bruch mit Hensger (TH9) oder die Statuenszene im Phex-Tempel (DUNGEONS.md PT10). Der `game_document_missing`-Zweig ist im normalen Spiel praktisch unerreichbar. A55 aus (G20.3, Forum C-02/B-33): beim ersten Mal nur Drohung und Rauswurf (Merker TH12_GEWARNT), erst danach wie im Original.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §9",
+   "next_ids": {
+    "if": 3,
+    "text": 3,
+    "set_flag": 2,
+    "end": 2,
+    "travel_to": 1,
+    "enter_building": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Betreten einer Tiefhusener Herberge mit bereits gemietetem Zimmer oder sofort nach dem Mieten"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_hensger_hostile",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "tiefhusen_execution_no_warning",
+       "value": false
+      },
+      {
+       "kind": "counter",
+       "counter": "tiefhusen_inn_warned",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Kaum seid Ihr eingetreten, baut sich der Wirt mit zwei kräftigen Knechten vor Euch auf. »Ihr seid das Gesindel, das unseren ehrbaren Hensger angegriffen hat! Schert Euch hinaus – und lasst Euch in keiner Herberge dieser Stadt wieder blicken, sonst holen wir die Büttel, und dann baumelt Ihr am Galgen!« Unter den feindseligen Blicken der Gäste verlasst Ihr das Haus.",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_inn_warned",
+     "value": true,
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_document_missing",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 62
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 63
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 64
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 65
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     },
+     "image": {
+      "file": "FEATR64.NVF",
+      "index": 33
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_arrested_by_patrol",
+     "value": true,
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "GASHOK",
+     "x": 14,
+     "y": 11,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "enter_building_1"
+     }
+    },
+    "enter_building_1": {
+     "type": "enter_building",
+     "building": "res://assets/nlt/data/buildings/inn/002 - Dach und Fach (Gashok).tres",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 66
+      },
+      {
+       "file": "TIEFHUS.LTX",
+       "index": 67
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "image": {
+      "file": "FEATR64.NVF",
+      "index": 34
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-100",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "game_over",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="DialogTopicList" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://events/dialog_topic_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://events/dialog_topic_rule.gd" id="2_rule"]
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+topic = 14
+label = "Salamandersteine"
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+topic = 15
+label = "Finsterkamm"
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+topic = 9
+label = "Lowangen"
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+topic = 8
+label = "Gashok"
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+set_flag = &"game_salamander_stones_hint"
+
+[sub_resource type="Resource" id="Rule_6"]
+script = ExtResource("2_rule")
+set_flag = &"game_finsterkamm_hint"
+
+[sub_resource type="Resource" id="Rule_7"]
+script = ExtResource("2_rule")
+set_flag = &"game_lowangen_hint"
+
+[sub_resource type="Resource" id="Rule_8"]
+script = ExtResource("2_rule")
+set_flag = &"game_gashok_hint"
+
+[sub_resource type="Resource" id="Rule_9"]
+script = ExtResource("2_rule")
+topic = 54
+label = "Aschehaufen"
+when_set = Array[StringName]([&"gashok_ashes_seen"])
+when_clear = Array[StringName]([&"gashok_ritual_inquisitors_not_recognized", &"gashok_ritual_inquisitors_recognized"])
+
+[sub_resource type="Resource" id="Rule_10"]
+script = ExtResource("2_rule")
+topic = 57
+label = "Mühle"
+when_set = Array[StringName]([&"gashok_mill_ruin_searched"])
+when_clear = Array[StringName]([&"game_artherion_hint_3"])
+
+[sub_resource type="Resource" id="Rule_11"]
+script = ExtResource("2_rule")
+topic = 55
+label = "Auswärtige"
+when_set = Array[StringName]([&"gashok_passer_by_questioned"])
+when_clear = Array[StringName]([&"gashok_valpor_visits"])
+
+[sub_resource type="Resource" id="Rule_12"]
+script = ExtResource("2_rule")
+topic = 51
+label = "Bannstrahler"
+when_set = Array[StringName]([&"gashok_ritual_inquisitors_recognized"])
+
+[sub_resource type="Resource" id="Rule_13"]
+script = ExtResource("2_rule")
+topic = 52
+label = "Vermummte"
+when_set = Array[StringName]([&"gashok_ritual_inquisitors_not_recognized"])
+when_clear = Array[StringName]([&"gashok_ritual_inquisitors_recognized"])
+
+[sub_resource type="Resource" id="Rule_14"]
+script = ExtResource("2_rule")
+topic = 53
+label = "Attentat"
+when_set = Array[StringName]([&"gashok_bolt_received"])
+
+[sub_resource type="Resource" id="Rule_15"]
+script = ExtResource("2_rule")
+topic = 56
+label = "V. H. von Kuslik"
+when_set = Array[StringName]([&"gashok_valpor_visits"])
+
+[sub_resource type="Resource" id="Rule_16"]
+script = ExtResource("2_rule")
+topic = 49
+label = "Artherion"
+when_set = Array[StringName]([&"game_artherion_hint_3"])
+
+[resource]
+script = ExtResource("1_list")
+note = "Themen zu Gesprächsbeginn in GASHOK (Original: Ort 2)"
+replaces_default = true
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5"), SubResource("Rule_6"), SubResource("Rule_7"), SubResource("Rule_8"), SubResource("Rule_9"), SubResource("Rule_10"), SubResource("Rule_11"), SubResource("Rule_12"), SubResource("Rule_13"), SubResource("Rule_14"), SubResource("Rule_15"), SubResource("Rule_16")])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogTopicList" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://events/dialog_topic_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://events/dialog_topic_rule.gd" id="2_rule"]
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+topic = 43
+label = "Salamanderstein"
+when_set = Array[StringName]([&"kvirasim_intro_flag_1"])
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+topic = 45
+label = "Sternenschweif"
+when_set = Array[StringName]([&"game_first_inn_dream_seen"])
+
+[resource]
+script = ExtResource("1_list")
+note = "Gilt überall zuletzt (Original: gemeinsames Ende)"
+replaces_default = false
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_1"), SubResource("Rule_2")])

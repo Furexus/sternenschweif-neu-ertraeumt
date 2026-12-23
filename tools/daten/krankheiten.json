@@ -1,0 +1,218 @@
+{
+ "_meta": {
+  "thema": "T3 Krankheiten: Entstehung, Verlauf, Schaden",
+  "aenderung": "Ersetzt die erste, rein auf DSA1 beruhende Fassung. Wo DSA1 und DSA2 abweichen, gilt DSA2. Alle Abweichungen unter 'unterschiede_dsa1_dsa2'.",
+  "hinweis": "Krankheits-Record je Held und Krankheit (5 Byte, Index 1..7). Ausruestung: 31 Plaetze a 27 Byte."
+ },
+ "record": {
+  "groesse": "5 Byte je Krankheit, Index 1..7",
+  "byte0": "Zustand: -1 = aktiv, 1 = Genesungsphase, 0 = gesund",
+  "byte1": "Tageszaehler t, 0-BASIERT. Wird am Ende jedes Durchlaufs fuer jede Krankheit mit Zustand != 0 um 1 erhoeht. Der erste Krankheitstag laeuft mit t=0.",
+  "byte2": "bereits abgezogene KK",
+  "byte3": "bereits abgezogene GE",
+  "byte4": "Bitfeld; Bit 0 = Einmal-Effekt beim Ausbruch ist angewandt (DSA1: einfaches Byte)"
+ },
+ "namen": {"1":"Wundfieber","2":"Dumpfschaedel","3":"Blaue Keuche","4":"Paralyse","5":"Schlachtfeldfieber","6":"Frostschaeden","7":"Tollwut"},
+ "globltxt": "Krankheit i -> GLOBLTXT 43+i (44..50)",
+
+ "entstehung": {
+  "ansteckungswurf": "wenn W100 <= p UND die Krankheit nicht aktiv ist -> erkranken. p ist eine echte Prozentzahl.",
+  "erkranken": "nur wenn nicht tot UND Slot == 0 (auch die Genesungsphase blockt!) UND (krankheit != 2 ODER Blaue-Keuche-Slot == 0). Setzt Slot = -1, t = 0, Zaehler = 0, Bitfeld-Bits 0 und 1 geloescht.",
+  "proben": "Die Ansteckung selbst enthaelt KEINE Probe - reiner 1W100. Viele Ereignisse haengen den Wurf aber an eine vorher MISSLUNGENE Probe (meist GE, bei der Kraeutersuche eine Talentprobe); die Probe entscheidet nur, OB gewuerfelt wird. Nur zwei Stellen koppeln eine Eigenschaft an die Wahrscheinlichkeit selbst: Paralyse p = 40 - KK, und in DSA1 (nicht DSA2) Dumpfschaedel p = 20 - KK.",
+  "korrektur": "Die Formel '20 - effektives KK' fuer Dumpfschaedel ist DSA1. In Sternenschweif kommt sie nicht vor; dort sind alle Dumpfschaedel-Wahrscheinlichkeiten fest (1/3/5/6/8/10/20 %) und haengen an Wetterstufe und Kleidung.",
+  "ansteckung_vs_erstinfektion": "Technisch identisch. Die Ansteckung laeuft ueber alle Helden der Gruppe ausser der Quelle und prueft je Held W100 <= p. Unterschied ist nur der Ausloeser: dort ein Ereignis, hier die Tagesabrechnung eines bereits Erkrankten.",
+
+  "aufrufstellen": [
+   {"krankheit":6,"p":5,"ausloeser":"Wildnis-Lager, Winter oder Gelaende 4, weder Schlafsack noch Decke"},
+   {"krankheit":6,"p":2,"ausloeser":"Wildnis-Lager, Winter oder Gelaende 4, Decke vorhanden"},
+   {"krankheit":6,"p":2,"ausloeser":"Wildnis-Lager, uebrige Jahreszeiten (Sommer nur auf Gelaende 5), weder Schlafsack noch Decke"},
+   {"krankheit":2,"p":6,"ausloeser":"Reise, Wetterstufe 4, Platz 0 (Kopf) UND Platz 9 (Umhang) frei"},
+   {"krankheit":2,"p":3,"ausloeser":"Reise, Wetterstufe 4, eines der beiden belegt"},
+   {"krankheit":2,"p":1,"ausloeser":"Reise, Wetterstufe 4, beide belegt"},
+   {"krankheit":2,"p":3,"ausloeser":"Reise, Wetterstufe 3, beide frei"},
+   {"krankheit":2,"p":1,"ausloeser":"Reise, Wetterstufe 3, eines belegt"},
+   {"krankheit":6,"p":3,"ausloeser":"Reise, Kaelte, kein Wintermantel auf Platz 9 UND Platz 14 (Schuhe) leer"},
+   {"krankheit":6,"p":1,"ausloeser":"Reise, Kaelte, eines von beiden vorhanden"},
+   {"krankheit":6,"p":1,"ausloeser":"Reise, Sommer auf Gelaende 5 bzw. Gelaende 4 im Sommer, eines vorhanden"},
+   {"krankheit":2,"p":8,"ausloeser":"Kraeutersuche im Lager bei Wetterstufe 3 oder 4"},
+   {"krankheit":6,"p":20,"ausloeser":"Reiseereignis (Kaelteeinbruch)"},
+   {"krankheit":2,"p":10,"ausloeser":"Reiseereignis Bach/Furt: misslungene GE-Probe +2"},
+   {"krankheit":2,"p":20,"ausloeser":"dasselbe Ereignis, zweite Stufe"},
+   {"krankheit":2,"p":10,"ausloeser":"dasselbe Ereignis, dritter Held"},
+   {"krankheit":2,"p":10,"ausloeser":"dasselbe Ereignis, Helfer"},
+   {"krankheit":2,"p":5,"ausloeser":"generische Gruppen-Furt: misslungene GE-Probe, Held verliert ein Proviantpaket"},
+   {"krankheit":1,"p":10,"ausloeser":"Ereignis mit 1W2+2 LE Schaden"},
+   {"krankheit":7,"p":5,"ausloeser":"Tierbiss-Ereignis (2 LE Schaden)"},
+   {"krankheit":1,"p":45,"ausloeser":"dasselbe Tierbiss-Ereignis"},
+   {"krankheit":7,"p":5,"ausloeser":"drei weitere Tierbiss-Ereignisse (2 LE Schaden)"},
+   {"krankheit":1,"p":50,"ausloeser":"Tierbiss-Ereignis"},
+   {"krankheit":7,"p":1,"ausloeser":"IM KAMPF: Treffer eines Gegners mit Tollwut-Merkmal"},
+   {"krankheit":4,"p":"40 - KK","ausloeser":"Reiseereignis nach misslungener GE-Probe"},
+   {"krankheit":1,"p":100,"ausloeser":"Ereignis, setzt direkt"},
+   {"krankheit":5,"p":4,"ausloeser":"NACH JEDEM KAMPF: W100 < 5 auf den lebenden Helden mit den wenigsten LE, der nicht auf voller LE ist"},
+   {"krankheit":3,"p":4,"ausloeser":"Verschlimmerung: W100 < 5 pro Dumpfschaedel-Tag"}
+  ]
+ },
+
+ "wetter": {
+  "struct": {"+0":"Jahreszeit (word)","+2":"Wetterstufe 0..4 (byte) - der von den Krankheitspruefungen gelesene Wert","+3":"interner Index 0..9 (byte)"},
+  "fortschreibung": "index += 1W5 - 2; Sommer: index -= 1; Winter: index += 1; Wrap in 0..9; Stufe = [2,3,4,3,2,2,0,1,0,2][index]; auf 0..4 begrenzt",
+  "bedeutung": "0 = kein schlechtes Wetter, 4 = schwerstes Unwetter"
+ },
+
+ "jahreszeiten": {
+  "hinweis": "wie in DSA1",
+  "0": {"name":"Winter","monate":[7,8,9],"goetter":["Firun","Tsa","Phex"]},
+  "1": {"name":"Fruehling","monate":[10,11,12],"goetter":["Peraine","Ingerimm","Rahja"]},
+  "2": {"name":"Sommer","monate":[1,2,3],"goetter":["Praios","Rondra","Efferd"]},
+  "3": {"name":"Herbst","monate":[4,5,6],"goetter":["Travia","Boron","Hesinde"]}
+ },
+
+ "gelaende": {
+  "quelle": "Byte 4 des 10-Byte-Streckensatzes; im Lager die Landschaft des Lagers",
+  "kalt": [4,5],
+  "offen": "vollstaendige Zuordnung aller Gelaendetypen -> T5"
+ },
+
+ "ausruestung": {
+  "plaetze_gesamt": "31 Plaetze a 27 Byte (15 Koerper-, 16 Rucksackplaetze)",
+  "plaetze": {
+   "0": {"inhalt":"Kopfbedeckung","geprueft_fuer":"Dumpfschaedel"},
+   "9": {"inhalt":"Umhang / Robe / Wintermantel","geprueft_fuer":"Dumpfschaedel, Frostschaeden"},
+   "14": {"inhalt":"Schuhwerk","geprueft_fuer":"Frostschaeden, Barfuss-Regel"}
+  },
+  "widerspruch_zu_bestehender_doku": "Aus den Pruefungen folgt: ITEMS.DAT Byte 4 ('Ruestungsart') IST der Koerperplatz-Index (Helm 0, Hose 5, Ruestung 10, Schuhe 14); Byte 3 = 16 ('erweitertes Equipment') setzt ein Stueck auf Platz 9 (Wintermantel, Roben). Damit sind die Platznamen in docs/formate/CHARACTER_SCREEN.md falsch (09_TorsoSlot, 13_FootSlot, 14_BellySlot) und INVENTAR_BASIS = 0x196+135 in tools/chr.py ist um 5 Plaetze zu weit (richtig: 0x196). NICHT nebenbei geaendert - M3-Baustelle.",
+  "dumpfschaedel_reise": {"stufe4":{"nichts":6,"eines":3,"beides":1},"stufe3":{"nichts":3,"eines":1,"beides":0},"stufe0_2":0},
+  "frostschaeden_reise": {"mantel_und_schuhe":0,"eines":1,"keines":3},
+  "frostschaeden_lager": {"winter_oder_gelaende4":{"schlafsack":0,"nur_decke":2,"nichts":5},"sonst":{"schlafsack_oder_decke":0,"nichts":2},"sommer_ohne_gelaende5":0}
+ },
+
+ "schlafqualitaet_camp": {
+  "hinweis": "Ergebnis ist der Schlafzuschlag je Held",
+  "modifikatoren": {
+   "schlafsack_294_oder_decke_72": "+1",
+   "winter_ohne_schlafsack": "-2",
+   "gelaende_4_oder_5_ohne_decke": "-2",
+   "schwer_verwundet_2xLE_kleiner_gleich_LEmax": "-1W5",
+   "hunger_oder_durst_groesser_99": "-5",
+   "wachdienst_stoerungen": "-1 bzw. -2 je Ereignis"
+  },
+  "lagerstufe": "getrennter Wert: Basis 1; Essbesteck (87) -> 2; Essgeschirr (88) oder Kupferkessel (295) -> +1; ohne Zunderkaestchen (85) / Fackel (22) / Laterne (249) -> -2"
+ },
+
+ "herberge": "BESTAETIGT: In der Herberge kann man NIE krank werden. Die Herberge nutzt nur den Gruppenschlaf, nie die Lager-Schlafqualitaet. Der einzige schlafbezogene Krankheitswurf steckt im Wildnis-Zweig der Lager-Schlafqualitaet.",
+
+ "takt": "Der Krankheitsverlauf laeuft je Held beim Tageswechsel. Reihenfolge Krankheit 1..7, je erst 'verschlimmern' (Zustand -1), dann 'genesen' (Zustand 1); danach die Tageszaehler, zuletzt die Todespruefung.",
+
+ "krankheiten": [
+  {"index":1,"name":"Wundfieber",
+   "einmalig":"-",
+   "taeglich":"LE -= 2W6 + (1 - t). Wenn KK > 1: Zaehler+1, KK -1.",
+   "ansteckung":"keine",
+   "ende":"t > 13 -> Genesungsphase; dort pro Tag 1 KK zurueck, bis der Zaehler 0 ist",
+   "selbstheilung":true,
+   "permanent":"nein"},
+
+  {"index":2,"name":"Dumpfschaedel",
+   "einmalig":"Beim Ausbruch (Bit 0): GE -2 und KK -5. DSA1 zusaetzlich alle 7 Eigenschaften -2 - in DSA2 NICHT. Die Abzuege bleiben, solange die Krankheit laeuft, und kommen erst bei der Genesung zurueck; sie werden nicht taeglich wiederholt.",
+   "taeglich":"LE -= 1W6 - 1 (0..5)",
+   "ansteckung":"ab t > 2: Ansteckung mit Krankheit 2, 20 %",
+   "verschlimmerung":"W100 < 5 (= 4 %) pro Tag: Dumpfschaedel endet (Abzuege zurueck) und der Held erkrankt SOFORT an Blauer Keuche (3).",
+   "ende":"sobald 1W3+4 < t - der Schwellenwert (5..7) wird JEDEN TAG NEU gewuerfelt",
+   "selbstheilung":true,
+   "permanent":"nein"},
+
+  {"index":3,"name":"Blaue Keuche",
+   "einmalig":"Beim Ausbruch: GE -= GE/2 und KK -= KK/2 (Betraege in byte2/byte3 gemerkt). DSA1 zusaetzlich alle 7 Eigenschaften -4 - in DSA2 NICHT.",
+   "taeglich":"LE -= 1W6 + 2",
+   "ansteckung":"Ansteckung mit Krankheit 2 (Dumpfschaedel), 20 % - nicht 3 wie in DSA1",
+   "erstinfektion":"NUR ueber den 4-%-Wurf des Dumpfschaedels oder ueber Ansteckung von einem bereits Erkrankten. Es gibt im ganzen Programm KEINE Ereignis-Ansteckung mit Krankheit 3. Schlachtfeldfieber fuehrt nicht dorthin.",
+   "ende":"ab t > 3 mit 25 % pro Tag",
+   "selbstheilung":true,
+   "permanent":"JA: KK dauerhaft -1 (Basis- und Originalwert), LE_max dauerhaft -= t/3, aktuelle LE ebenfalls -= t/3"},
+
+  {"index":4,"name":"Paralyse",
+   "einmalig":"-",
+   "taeglich":"GE -= 1W6 UND KK -= 1W6 (beide mitgezaehlt). KEIN LE-Schaden.",
+   "ansteckung":"keine",
+   "entstehung":"Reiseereignis, p = 40 - KK nach misslungener GE-Probe",
+   "ende":"sobald 1W3+4 < t (5..7); Genesungsphase gibt pro Tag je 1 GE und 1 KK zurueck",
+   "selbstheilung":true,
+   "permanent":"nein (in DSA1 ja, wegen eines Bugs - siehe unterschiede)"},
+
+  {"index":5,"name":"Schlachtfeldfieber",
+   "einmalig":"bei t 4..7 einmalig KK -5",
+   "taeglich":"t = 0..3: gar nichts. t = 4..7: LE -= (Elf ? 2W6 : 1W6) + (t-1). 'Elf' = Heldenklasse >= 10.",
+   "ansteckung":"bei t 4..7: Ansteckung mit Krankheit 5, 5 %",
+   "entstehung":"NACH JEDEM KAMPF: 4 % auf den lebenden Helden mit den wenigsten LE, der nicht auf voller LE ist. Das ist der 'schwer verwundet'-Mechanismus - er gehoert zum Schlachtfeldfieber, nicht zum Wundfieber.",
+   "kritische_phase":"ab t >= 8: Wurf 1W100 <= 20 (Elfen <= 30) -> LE wird auf 0 gesetzt = TOD; sonst Genesung. Die Krankheit endet also immer am achten Tag, nur auf eine von zwei Arten.",
+   "ende":"Genesung gibt die 5 KK zurueck",
+   "selbstheilung":true,
+   "permanent":"nein (ausser dem toedlichen Ausgang)"},
+
+  {"index":6,"name":"Frostschaeden",
+   "einmalig":"-",
+   "taeglich":"Wurf 1W100 <= t*5 -> GE DAUERHAFT -1 (Basis- und Originalwert). Danach LE -= 1W6; wenn KK != 0: Zaehler+1, KK -1; wenn GE != 0: Zaehler+1, GE -1.",
+   "ansteckung":"keine",
+   "entstehung":"Wildnis-Lager, Reise bei Kaelte, Kaelte-Reiseereignis (20 %)",
+   "ende":"KEINE SELBSTHEILUNG. Nichts setzt den Zustand von selbst auf Genesung. Laeuft bis zur Behandlung - und kostet dabei taeglich KK -1 und GE -1, ist also ohne Behandlung binnen weniger Tage toedlich.",
+   "selbstheilung":false,
+   "permanent":"JA: pro Tag mit t*5 % Chance 1 Punkt GE dauerhaft"},
+
+  {"index":7,"name":"Tollwut",
+   "einmalig":"-",
+   "taeglich":"LE -= min(t,3) W6 - bei t = 0 werden NULL Wuerfel geworfen, am ersten Tag gibt es also KEINEN LE-Schaden. KK -= 2 (Zaehler +2).",
+   "ansteckung":"Ansteckung mit Krankheit 7, 10 %",
+   "entstehung":"IM KAMPF bei Treffern von Gegnern mit Tollwut-Merkmal (1 %) sowie vier Tierbiss-Ereignisse ausserhalb des Kampfes (je 5 %).",
+   "sonderwirkung":"ab t > 2 einmal pro Tag rabies()",
+   "ende":"sobald 1W6+6 < t (Dauer 7..12 Tage); Genesungsphase gibt pro Tag 1 KK zurueck",
+   "selbstheilung":true,
+   "permanent":"nein"}
+ ],
+
+ "tod": "Nach allen sieben Krankheiten, einmal je Held: wenn KK < 1 ODER GE < 1, werden alle krankheitsbedingten KK/GE-Abzuege zurueckgenommen und die LE auf 0 gesetzt - der Held ist tot. (DSA1: 5000 LE Schaden, gleiche Wirkung.) Das ist der eigentliche Killer: Paralyse, Frostschaeden und Tollwut toeten ueber den Eigenschaftsverfall, lange bevor der LE-Schaden gefaehrlich wird.",
+
+ "rabies": {
+  "ausloeser":"Tollwut ab t > 2, einmal pro Tag",
+  "ablauf":"Der Tollwuetige greift die eigene Gruppe an. Drei Optionen: (1) niederschlagen - der Tollwuetige verliert die Haelfte seiner aktuellen LE, danach Heilversuch eines anderen Helden mit Erschwernis +10; (2) beruhigen - ein anderer Held braucht eine bestandene CH-Probe, danach ebenfalls Heilversuch +10; (3) Zauber - ein Magiekundiger mit >= 15 AE wirkt Sanftmut, bei Erfolg -15 AE und Heilversuch +10.",
+  "misserfolg":"Misslingt alles (oder ist der Tollwuetige allein), erleidet JEDER andere Held der Gruppe 1W6+2 LE Schaden und der Held verfaellt in Berserkerwut.",
+  "konfidenz":"DSA1 vollstaendig gelesen, DSA2 bisher nur strukturell abgeglichen"
+ },
+
+ "heilung": {
+  "konfidenz":"DSA1-Werte, in DSA2 NICHT verifiziert - eigener TODO",
+  "wege":["Talent 'Krankheit heilen' mit passendem Heilkraut","Heiler in der Stadt","Anti-Krankheitselixier","Wunderkur"],
+  "heiler":"Preis = Krankheitspreis[k] * 10; Erfolg wenn 1W100 <= 120 - Heilerqualitaet*10 + Krankheitszuschlag[k]",
+  "disease_prices":{"1":6,"2":4,"3":9,"4":8,"5":8,"6":7,"7":10},
+  "disease_delays":{"1":-10,"2":20,"3":-20,"4":-30,"5":-20,"6":0,"7":-30}
+ },
+
+ "unterschiede_dsa1_dsa2": [
+  {"punkt":"Dumpfschaedel-Wahrscheinlichkeit","dsa1":"20 - KK","dsa2":"feste Werte, abhaengig von Wetterstufe und Kleidung"},
+  {"punkt":"Wetter","dsa1":"existiert nicht","dsa2":"Stufe 0-4, steuert Dumpfschaedel und Frostschaeden"},
+  {"punkt":"Winterkleidung / Schuhe / Schlafsack / Decke","dsa1":"nirgends geprueft","dsa2":"steuern Frostschaeden und Schlafqualitaet"},
+  {"punkt":"Frostschaeden-Herkunft","dsa1":"keine (nie gesetzt)","dsa2":"Wildnis-Lager, Reise, Kaelteereignis"},
+  {"punkt":"Paralyse-Herkunft","dsa1":"keine","dsa2":"Reiseereignis, p = 40 - KK"},
+  {"punkt":"Schlachtfeldfieber-Herkunft","dsa1":"keine","dsa2":"4 % nach jedem Kampf, trifft den am staerksten verwundeten Helden"},
+  {"punkt":"Tollwut-Herkunft","dsa1":"keine","dsa2":"Kampftreffer bestimmter Gegner (1 %), Tierbisse (5 %)"},
+  {"punkt":"Dumpfschaedel Einmal-Effekt","dsa1":"alle 7 Eigenschaften -2, zusaetzlich GE -2, KK -5","dsa2":"nur GE -2, KK -5"},
+  {"punkt":"Blaue Keuche Einmal-Effekt","dsa1":"alle 7 Eigenschaften -4, zusaetzlich KK/GE halbiert","dsa2":"nur KK/GE halbiert"},
+  {"punkt":"Blaue Keuche steckt an mit","dsa1":"Krankheit 3","dsa2":"Krankheit 2"},
+  {"punkt":"Paralyse-Genesung","dsa1":"Original-Bug: Bedingung invertiert, GE/KK kamen nie zurueck","dsa2":"korrigiert"},
+  {"punkt":"Frostschaeden-Genesung","dsa1":"derselbe Bug","dsa2":"korrigiert"},
+  {"punkt":"erneute Ansteckung","dsa1":"blockt nur bei Zustand -1","dsa2":"blockt auch in der Genesungsphase"},
+  {"punkt":"Dumpfschaedel bei Blauer Keuche","dsa1":"moeglich","dsa2":"blockiert"},
+  {"punkt":"Tod durch KK/GE <= 0","dsa1":"5000 LE Schaden","dsa2":"LE wird auf 0 gesetzt"},
+  {"punkt":"Erreichbarkeit","dsa1":"Paralyse, Schlachtfeldfieber, Frostschaeden und Tollwut sind ueber KEINEN Codepfad erreichbar - nur ueber Ansteckung, die aber einen bereits Erkrankten voraussetzt","dsa2":"alle sieben erreichbar"}
+ ],
+
+ "offen": {
+  "t5_gelaende":"Byte 4 des Streckensatzes: vollstaendige Zuordnung der Gelaendetypen; 4 und 5 sind 'kalt'.",
+  "t5_barfuss":"Schuhpruefung auf der Reise (gehoert in die Reise-Doku): geprueft wird Stiefel (51) / Schuhe (50) / Lederstiefel (312) auf Platz 14. Barfuss = 1 LE Schaden pro Reiseabschnitt UND Marschleistung der Gruppe -1. Schuhverschleiss: pro Abschnitt 1/80 (Schuhe) bzw. 1/120 (Stiefel, Lederstiefel) -> Verschleisszaehler (Platz 14 + 16) +1; bei 10 gehen sie kaputt und werden entfernt. Ebenfalls dort: schwer verwundete Helden (2*LE <= LE_max und LE < 15, oder 3*LE <= LE_max) nehmen beim Marschieren zusaetzlich Schaden in Hoehe der Marschintensitaet.",
+  "t5_wetter":"wann genau die Wetter-Zustandsmaschine fortgeschrieben wird",
+  "t6_monster_flag":"welche Gegner Tollwut uebertragen; steht in den Monster-Stammdaten",
+  "t6_tierbisse":"die vier Tierbiss-Ereignisse genauer zuordnen",
+  "t3_heilung":"Krankheitsheilung in DSA2 verifizieren (Talent, Heiler, Elixier, Wunderkur)",
+  "t3_rabies":"Tollwutanfall in DSA2 gegen DSA1 pruefen"
+ }
+}

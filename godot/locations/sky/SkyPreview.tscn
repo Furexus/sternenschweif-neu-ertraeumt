@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://locations/sky/sky_preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" path="res://locations/sky/SkyPreviewCell.tscn" id="2_cell"]
+
+[node name="SkyPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1420.0
+offset_bottom = 580.0
+script = ExtResource("1_preview")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.12, 0.12, 1)
+
+[node name="Grid" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="Level0" parent="Grid" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Level1" parent="Grid" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Level2" parent="Grid" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Level3" parent="Grid" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Level4" parent="Grid" instance=ExtResource("2_cell")]
+layout_mode = 2

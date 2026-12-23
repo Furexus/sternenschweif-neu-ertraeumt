@@ -1,0 +1,2363 @@
+{
+ "_source": "Erzeugt von build_vocab_mireth.py aus docs/mireth/charaktere; danach frei anpassbar. Gegenstände aus gegenstaende_v1.json, dazu Pflanzen, Zutaten, Tränke, Gifte und Elixiere.",
+ "item_types": [
+  {
+   "id": "weapon",
+   "name": "Waffe",
+   "subtypes": [
+    {
+     "id": "unarmed",
+     "name": "Waffenlos"
+    },
+    {
+     "id": "daggers",
+     "name": "Dolche und Messer"
+    },
+    {
+     "id": "blunt",
+     "name": "Hiebwaffen"
+    },
+    {
+     "id": "axes",
+     "name": "Äxte"
+    },
+    {
+     "id": "swords",
+     "name": "Schwerter und Säbel"
+    },
+    {
+     "id": "polearms",
+     "name": "Stangenwaffen"
+    },
+    {
+     "id": "two_handed",
+     "name": "Zweihänder"
+    },
+    {
+     "id": "bows",
+     "name": "Bögen"
+    },
+    {
+     "id": "crossbows",
+     "name": "Armbrüste"
+    },
+    {
+     "id": "firearms",
+     "name": "Feuerwaffen"
+    },
+    {
+     "id": "thrown",
+     "name": "Wurfwaffen und Schleuder"
+    }
+   ]
+  },
+  {
+   "id": "ammunition",
+   "name": "Munition",
+   "subtypes": []
+  },
+  {
+   "id": "armor",
+   "name": "Rüstung",
+   "subtypes": [
+    {
+     "id": "torso",
+     "name": "Rumpf"
+    },
+    {
+     "id": "limbs",
+     "name": "Arme/Beine"
+    },
+    {
+     "id": "head",
+     "name": "Kopf"
+    },
+    {
+     "id": "feet",
+     "name": "Füße"
+    },
+    {
+     "id": "shield",
+     "name": "Schild"
+    }
+   ]
+  },
+  {
+   "id": "clothing",
+   "name": "Kleidung",
+   "subtypes": [
+    {
+     "id": "cloak",
+     "name": "Mantel"
+    },
+    {
+     "id": "clothes",
+     "name": "Kleidung"
+    },
+    {
+     "id": "belt",
+     "name": "Gürtel/Halterung"
+    }
+   ]
+  },
+  {
+   "id": "jewelry",
+   "name": "Schmuck",
+   "subtypes": []
+  },
+  {
+   "id": "food",
+   "name": "Essen",
+   "subtypes": []
+  },
+  {
+   "id": "drink",
+   "name": "Getränk",
+   "subtypes": []
+  },
+  {
+   "id": "drink_container",
+   "name": "Trinkbehälter",
+   "subtypes": []
+  },
+  {
+   "id": "tool",
+   "name": "Werkzeug",
+   "subtypes": []
+  },
+  {
+   "id": "camp",
+   "name": "Lager",
+   "subtypes": []
+  },
+  {
+   "id": "container",
+   "name": "Behälter",
+   "subtypes": []
+  },
+  {
+   "id": "instrument",
+   "name": "Instrument",
+   "subtypes": []
+  },
+  {
+   "id": "animal",
+   "name": "Tier",
+   "subtypes": []
+  },
+  {
+   "id": "herb",
+   "name": "Pflanze/Kraut",
+   "subtypes": []
+  },
+  {
+   "id": "potion",
+   "name": "Trank/Salbe",
+   "subtypes": []
+  },
+  {
+   "id": "poison",
+   "name": "Gift",
+   "subtypes": []
+  },
+  {
+   "id": "elixir",
+   "name": "Großes Elixier",
+   "subtypes": []
+  },
+  {
+   "id": "ingredient",
+   "name": "Seltene Zutat",
+   "subtypes": []
+  },
+  {
+   "id": "misc",
+   "name": "Sonstiges",
+   "subtypes": []
+  }
+ ],
+ "item_groups": [
+  {
+   "id": "sword",
+   "name": "Schwerter & Säbel"
+  },
+  {
+   "id": "axe",
+   "name": "Äxte & Beile"
+  },
+  {
+   "id": "dagger",
+   "name": "Dolche & Messer"
+  },
+  {
+   "id": "blunt",
+   "name": "Keulen, Kolben & Hämmer"
+  },
+  {
+   "id": "polearm",
+   "name": "Stangenwaffen"
+  },
+  {
+   "id": "blackfur",
+   "name": "Schwarzpelz-Waffen"
+  },
+  {
+   "id": "bow",
+   "name": "Bögen"
+  },
+  {
+   "id": "crossbow",
+   "name": "Armbrüste"
+  },
+  {
+   "id": "firearm",
+   "name": "Feuerwaffen"
+  },
+  {
+   "id": "thrown",
+   "name": "Wurfwaffen"
+  },
+  {
+   "id": "ammunition",
+   "name": "Munition"
+  },
+  {
+   "id": "edged",
+   "name": "schneidend (hat eine Klinge)"
+  },
+  {
+   "id": "ranged",
+   "name": "Fernkampf"
+  },
+  {
+   "id": "two_handed",
+   "name": "zweihändig"
+  },
+  {
+   "id": "light",
+   "name": "Lichtquelle"
+  },
+  {
+   "id": "pelt",
+   "name": "Fell"
+  }
+ ],
+ "items": [
+  {
+   "id": "knife",
+   "name": "Messer",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": "dagger",
+   "name": "Dolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": "parrying_dagger",
+   "name": "Parierdolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": "poison_dagger",
+   "name": "Giftdolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": "ritual_dagger",
+   "name": "Ritualdolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": "hunting_knife",
+   "name": "Fangmesser",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": "short_sword",
+   "name": "Katzbalger",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": "long_sword",
+   "name": "Langschwert",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": "bastard_sword",
+   "name": "Anderthalbhänder",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": "sabre",
+   "name": "Säbel",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": "rapier",
+   "name": "Rapier",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": "sirqa",
+   "name": "Sirqa",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": "qalis",
+   "name": "Qalis",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": "double_qalis",
+   "name": "Doppelqalis",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": "greatsword",
+   "name": "Zweihänder",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": "flamberge",
+   "name": "Flamberg",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": "club",
+   "name": "Knüppel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "mace",
+   "name": "Streitkolben",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "morning_star",
+   "name": "Morgenstern",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "war_flail",
+   "name": "Kriegsflegel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "war_hammer",
+   "name": "Kriegshammer",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "ravens_beak",
+   "name": "Rabenschnabel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "staff",
+   "name": "Wanderstab",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "whip",
+   "name": "Peitsche",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "hatchet",
+   "name": "Beil",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": "battle_axe",
+   "name": "Streitaxt",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": "barte",
+   "name": "Barte",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": "boarding_axe",
+   "name": "Enteraxt",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": "long_axe",
+   "name": "Langaxt",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": "felling_axe",
+   "name": "Holzfälleraxt",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": "wooden_spear",
+   "name": "Holzspeer",
+   "type": "weapon",
+   "subtype": "polearms",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": "boar_spear",
+   "name": "Saufeder",
+   "type": "weapon",
+   "subtype": "polearms",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": "pike",
+   "name": "Spieß",
+   "type": "weapon",
+   "subtype": "polearms",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": "halberd",
+   "name": "Hellebarde",
+   "type": "weapon",
+   "subtype": "polearms",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": "trident",
+   "name": "Dreizack",
+   "type": "weapon",
+   "subtype": "polearms",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": "scythe",
+   "name": "Sense",
+   "type": "weapon",
+   "subtype": "polearms",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": "throwing_axe",
+   "name": "Wurfbeil",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "thrown",
+    "ranged"
+   ]
+  },
+  {
+   "id": "throwing_knife",
+   "name": "Wurfmesser",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "thrown",
+    "ranged"
+   ]
+  },
+  {
+   "id": "sling",
+   "name": "Schleuder",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "thrown",
+    "ranged"
+   ]
+  },
+  {
+   "id": "short_bow",
+   "name": "Kurzbogen",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "bow",
+    "ranged"
+   ]
+  },
+  {
+   "id": "long_bow",
+   "name": "Langbogen",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "bow",
+    "ranged"
+   ]
+  },
+  {
+   "id": "composite_bow",
+   "name": "Kompositbogen",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "bow",
+    "ranged"
+   ]
+  },
+  {
+   "id": "light_crossbow",
+   "name": "Leichte Armbrust",
+   "type": "weapon",
+   "subtype": "crossbows",
+   "groups": [
+    "crossbow",
+    "ranged"
+   ]
+  },
+  {
+   "id": "heavy_crossbow",
+   "name": "Schwere Armbrust",
+   "type": "weapon",
+   "subtype": "crossbows",
+   "groups": [
+    "crossbow",
+    "ranged"
+   ]
+  },
+  {
+   "id": "arquebus",
+   "name": "Arkebuse",
+   "type": "weapon",
+   "subtype": "firearms",
+   "groups": [
+    "firearm",
+    "ranged"
+   ]
+  },
+  {
+   "id": "musket",
+   "name": "Muskete",
+   "type": "weapon",
+   "subtype": "firearms",
+   "groups": [
+    "firearm",
+    "ranged"
+   ]
+  },
+  {
+   "id": "flintlock_pistol",
+   "name": "Steinschlosspistole",
+   "type": "weapon",
+   "subtype": "firearms",
+   "groups": [
+    "firearm",
+    "ranged"
+   ]
+  },
+  {
+   "id": "snaphance",
+   "name": "Schnapphahnflinte",
+   "type": "weapon",
+   "subtype": "firearms",
+   "groups": [
+    "firearm",
+    "ranged"
+   ]
+  },
+  {
+   "id": "bf_cleaver",
+   "name": "Schwarzpelz-Hackmesser",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "blackfur"
+   ]
+  },
+  {
+   "id": "bf_axe",
+   "name": "Spaltbeil",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "blackfur"
+   ]
+  },
+  {
+   "id": "bf_hookspear",
+   "name": "Hakenspeer",
+   "type": "weapon",
+   "subtype": "polearms",
+   "groups": [
+    "blackfur"
+   ]
+  },
+  {
+   "id": "leather_jerkin",
+   "name": "Lederwams",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "gambeson",
+   "name": "Waffenrock (Gambeson)",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "leather_armour",
+   "name": "Lederharnisch",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "chain_shirt",
+   "name": "Kettenhemd",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "scale_armour",
+   "name": "Schuppenpanzer",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "breastplate",
+   "name": "Brustharnisch",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "half_armour",
+   "name": "Halbharnisch",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "full_armour",
+   "name": "Vollharnisch",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "robe",
+   "name": "Robe",
+   "type": "armor",
+   "subtype": "torso",
+   "groups": []
+  },
+  {
+   "id": "leather_bracers",
+   "name": "Lederarmschienen",
+   "type": "armor",
+   "subtype": "limbs",
+   "groups": []
+  },
+  {
+   "id": "chain_sleeves",
+   "name": "Kettenärmel",
+   "type": "armor",
+   "subtype": "limbs",
+   "groups": []
+  },
+  {
+   "id": "plate_arms",
+   "name": "Armzeug (Platte)",
+   "type": "armor",
+   "subtype": "limbs",
+   "groups": []
+  },
+  {
+   "id": "leather_trousers",
+   "name": "Lederhose",
+   "type": "armor",
+   "subtype": "limbs",
+   "groups": []
+  },
+  {
+   "id": "chain_leggings",
+   "name": "Kettenbeinlinge",
+   "type": "armor",
+   "subtype": "limbs",
+   "groups": []
+  },
+  {
+   "id": "plate_legs",
+   "name": "Beinzeug (Platte)",
+   "type": "armor",
+   "subtype": "limbs",
+   "groups": []
+  },
+  {
+   "id": "brim_hat",
+   "name": "Krempenhut",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "hood",
+   "name": "Gugel",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "fur_cap",
+   "name": "Pelzmütze",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "desert_scarf",
+   "name": "Wüstentuch",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "leather_cap",
+   "name": "Lederkappe",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "kettle_hat",
+   "name": "Eisenhut (Kesselhut)",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "lobster_helm",
+   "name": "Zischägge",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "great_helm",
+   "name": "Topfhelm",
+   "type": "armor",
+   "subtype": "head",
+   "groups": []
+  },
+  {
+   "id": "buckler",
+   "name": "Buckler",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "wicker_shield",
+   "name": "Weidenschild",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "round_shield",
+   "name": "Rundschild",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "adarga",
+   "name": "Lederschild (Adarga)",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "targe",
+   "name": "Tartsche",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "kite_shield",
+   "name": "Mandelschild",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "rondache",
+   "name": "Rondartsche",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "pavise",
+   "name": "Setzschild (Pavese)",
+   "type": "armor",
+   "subtype": "shield",
+   "groups": []
+  },
+  {
+   "id": "shoes",
+   "name": "Bundschuh",
+   "type": "armor",
+   "subtype": "feet",
+   "groups": []
+  },
+  {
+   "id": "hiking_boots",
+   "name": "Wanderstiefel",
+   "type": "armor",
+   "subtype": "feet",
+   "groups": []
+  },
+  {
+   "id": "riding_boots",
+   "name": "Reitstiefel",
+   "type": "armor",
+   "subtype": "feet",
+   "groups": []
+  },
+  {
+   "id": "snowshoes",
+   "name": "Schneeschuhe",
+   "type": "armor",
+   "subtype": "feet",
+   "groups": []
+  },
+  {
+   "id": "skis",
+   "name": "Ski",
+   "type": "armor",
+   "subtype": "feet",
+   "groups": []
+  },
+  {
+   "id": "barefoot",
+   "name": "barfuß",
+   "type": "armor",
+   "subtype": "feet",
+   "groups": []
+  },
+  {
+   "id": "wool_cloak",
+   "name": "Wollumhang",
+   "type": "clothing",
+   "subtype": "cloak",
+   "groups": []
+  },
+  {
+   "id": "winter_coat",
+   "name": "Wintermantel",
+   "type": "clothing",
+   "subtype": "cloak",
+   "groups": []
+  },
+  {
+   "id": "fur_coat",
+   "name": "Pelzmantel",
+   "type": "clothing",
+   "subtype": "cloak",
+   "groups": []
+  },
+  {
+   "id": "oilskin",
+   "name": "Ölzeug (Wachsmantel)",
+   "type": "clothing",
+   "subtype": "cloak",
+   "groups": []
+  },
+  {
+   "id": "desert_coat",
+   "name": "Wüstenmantel",
+   "type": "clothing",
+   "subtype": "cloak",
+   "groups": []
+  },
+  {
+   "id": "clothes_simple",
+   "name": "Gewand, einfach",
+   "type": "clothing",
+   "subtype": "clothes",
+   "groups": []
+  },
+  {
+   "id": "clothes_burgher",
+   "name": "Gewand, bürgerlich",
+   "type": "clothing",
+   "subtype": "clothes",
+   "groups": []
+  },
+  {
+   "id": "clothes_fine",
+   "name": "Gewand, fein",
+   "type": "clothing",
+   "subtype": "clothes",
+   "groups": []
+  },
+  {
+   "id": "leather_belt",
+   "name": "Ledergürtel",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "cord_belt",
+   "name": "Kordelgürtel",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "baldric",
+   "name": "Schwertgehänge",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "bandolier",
+   "name": "Bandelier",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "quiver",
+   "name": "Köcher",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "bolt_case",
+   "name": "Bolzentasche",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "knife_belt",
+   "name": "Wurfmessergurt",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "bow_case",
+   "name": "Bogenfutteral",
+   "type": "clothing",
+   "subtype": "belt",
+   "groups": []
+  },
+  {
+   "id": "amulet",
+   "name": "Amulett",
+   "type": "jewelry",
+   "groups": []
+  },
+  {
+   "id": "ring",
+   "name": "Ring (Silber)",
+   "type": "jewelry",
+   "groups": []
+  },
+  {
+   "id": "circlet",
+   "name": "Stirnreif",
+   "type": "jewelry",
+   "groups": []
+  },
+  {
+   "id": "silver_jewelry",
+   "name": "Silberschmuck",
+   "type": "jewelry",
+   "groups": []
+  },
+  {
+   "id": "gold_jewelry",
+   "name": "Goldschmuck",
+   "type": "jewelry",
+   "groups": []
+  },
+  {
+   "id": "blanket",
+   "name": "Decke",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "bedroll",
+   "name": "Schlafsack (Fell)",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "tarp",
+   "name": "Zeltplane",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "tent_1",
+   "name": "Steckzelt (1 Person)",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "tent_2",
+   "name": "Steckzelt (2 Personen)",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "yurt",
+   "name": "Jurte (4–6 Personen)",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "hammock",
+   "name": "Hängematte",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "tinderbox",
+   "name": "Zunderkästchen",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "tinder",
+   "name": "Zunder",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "kindling",
+   "name": "Reisig",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "firewood",
+   "name": "Feuerholz",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "kettle",
+   "name": "Kupferkessel",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "pan",
+   "name": "Pfanne",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "mess_kit",
+   "name": "Kochgeschirr",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "strainer",
+   "name": "Seihtuch",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "soap",
+   "name": "Seife",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "bandages",
+   "name": "Verbandszeug",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "surgeon_kit",
+   "name": "Feldscherbesteck",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "repair_kit",
+   "name": "Flickzeug",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "whetstone",
+   "name": "Schleifstein",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "alchemy_set",
+   "name": "Alchemieset",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "sickle",
+   "name": "Sichel",
+   "type": "camp",
+   "groups": []
+  },
+  {
+   "id": "rope",
+   "name": "Seil (15 m)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "grapnel",
+   "name": "Wurfhaken",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "rope_ladder",
+   "name": "Strickleiter (8 m)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "pitons",
+   "name": "Kletterhaken (10)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "crampons",
+   "name": "Steigeisen",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "lantern",
+   "name": "Laterne",
+   "type": "tool",
+   "groups": [
+    "light"
+   ]
+  },
+  {
+   "id": "torch",
+   "name": "Fackel",
+   "type": "tool",
+   "groups": [
+    "light"
+   ]
+  },
+  {
+   "id": "candle",
+   "name": "Kerze",
+   "type": "tool",
+   "groups": [
+    "light"
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "Öl (Flasche)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "crowbar",
+   "name": "Brecheisen",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "lockpicks",
+   "name": "Dietriche",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "shovel",
+   "name": "Schaufel",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "pickaxe",
+   "name": "Spitzhacke",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "fishing_kit",
+   "name": "Angelhaken und Schnur",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "net",
+   "name": "Netz",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "snares",
+   "name": "Schlingen (5)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "bullet_mould",
+   "name": "Kugelform",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "writing_kit",
+   "name": "Schreibzeug",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "paper",
+   "name": "Papier (10 Bogen)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "compass",
+   "name": "Kompass („Nordstein“)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "spyglass",
+   "name": "Fernrohr",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "mirror",
+   "name": "Spiegel (Messing)",
+   "type": "tool",
+   "groups": []
+  },
+  {
+   "id": "pouch",
+   "name": "Beutel",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "satchel",
+   "name": "Umhängetasche",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "kraxe",
+   "name": "Kraxe (Rückentragekorb)",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "knapsack",
+   "name": "Felleisen (Rucksack)",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "saddlebags",
+   "name": "Satteltaschen",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "pack_saddle",
+   "name": "Packsattel",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "cart",
+   "name": "Karren",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "purse",
+   "name": "Geldbeutel",
+   "type": "container",
+   "groups": []
+  },
+  {
+   "id": "vial",
+   "name": "Phiole",
+   "type": "misc",
+   "groups": []
+  },
+  {
+   "id": "glass_bottle",
+   "name": "Glasflasche",
+   "type": "misc",
+   "groups": []
+  },
+  {
+   "id": "bronze_flask",
+   "name": "Bronzeflasche",
+   "type": "misc",
+   "groups": []
+  },
+  {
+   "id": "pelt_hare",
+   "name": "Fell (Hase)",
+   "type": "misc",
+   "groups": [
+    "pelt"
+   ]
+  },
+  {
+   "id": "pelt_fox",
+   "name": "Fell (Fuchs)",
+   "type": "misc",
+   "groups": [
+    "pelt"
+   ]
+  },
+  {
+   "id": "pelt_otter",
+   "name": "Fell (Otter)",
+   "type": "misc",
+   "groups": [
+    "pelt"
+   ]
+  },
+  {
+   "id": "pelt_wolf",
+   "name": "Fell (Wolf)",
+   "type": "misc",
+   "groups": [
+    "pelt"
+   ]
+  },
+  {
+   "id": "pelt_blackfur",
+   "name": "Fell (Schwarzpelz)",
+   "type": "misc",
+   "groups": [
+    "pelt"
+   ]
+  },
+  {
+   "id": "dice",
+   "name": "Würfel",
+   "type": "misc",
+   "groups": []
+  },
+  {
+   "id": "cards",
+   "name": "Spielkarten",
+   "type": "misc",
+   "groups": []
+  },
+  {
+   "id": "pilgrim_badge",
+   "name": "Pilgerzeichen der Stummen",
+   "type": "misc",
+   "groups": []
+  },
+  {
+   "id": "well_token",
+   "name": "Brunnenmarke der Hüter",
+   "type": "misc",
+   "groups": []
+  },
+  {
+   "id": "flute",
+   "name": "Flöte",
+   "type": "instrument",
+   "groups": []
+  },
+  {
+   "id": "lute",
+   "name": "Laute",
+   "type": "instrument",
+   "groups": []
+  },
+  {
+   "id": "fiddle",
+   "name": "Fiedel",
+   "type": "instrument",
+   "groups": []
+  },
+  {
+   "id": "drum",
+   "name": "Trommel",
+   "type": "instrument",
+   "groups": []
+  },
+  {
+   "id": "harp",
+   "name": "Harfe",
+   "type": "instrument",
+   "groups": []
+  },
+  {
+   "id": "waterskin",
+   "name": "Wasserschlauch",
+   "type": "drink_container",
+   "groups": []
+  },
+  {
+   "id": "canteen",
+   "name": "Feldflasche",
+   "type": "drink_container",
+   "groups": []
+  },
+  {
+   "id": "water_barrel",
+   "name": "Wasserfass",
+   "type": "drink_container",
+   "groups": []
+  },
+  {
+   "id": "wine_bottle",
+   "name": "Weinflasche (Glas)",
+   "type": "drink_container",
+   "groups": []
+  },
+  {
+   "id": "clay_bottle",
+   "name": "Tonflasche",
+   "type": "drink_container",
+   "groups": []
+  },
+  {
+   "id": "beer_keg",
+   "name": "Bierfässchen",
+   "type": "drink_container",
+   "groups": []
+  },
+  {
+   "id": "wooden_arrow",
+   "name": "Holzpfeil",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "hunting_arrow",
+   "name": "Jagdpfeil",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "war_arrow",
+   "name": "Kriegspfeil (Ahle)",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "broadhead_arrow",
+   "name": "Breitkopfpfeil",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "fire_arrow",
+   "name": "Brandpfeil",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "blunt_arrow",
+   "name": "Stumpfer Pfeil",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "bolt",
+   "name": "Bolzen",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "armour_bolt",
+   "name": "Panzerbolzen",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "lead_ball",
+   "name": "Bleikugel",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "lead",
+   "name": "Blei (Barren)",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "powder",
+   "name": "Schwarzpulver",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "powder_horn",
+   "name": "Pulverhorn",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "match_cord",
+   "name": "Lunte",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "ramrod",
+   "name": "Ladestock",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "musket_rest",
+   "name": "Musketengabel",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "sling_stone",
+   "name": "Schleuderstein",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "sling_lead",
+   "name": "Bleischleuderkugel",
+   "type": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "bread",
+   "name": "Brot",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "hardtack",
+   "name": "Hartbrot (Zwieback)",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "oats",
+   "name": "Hafer",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "dried_peas",
+   "name": "Trockenerbsen",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "algae_bread",
+   "name": "Algenbrot",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "hand_cheese",
+   "name": "Handkäse",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "cottage_cheese",
+   "name": "Hüttenkäse",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "bacon",
+   "name": "Speck",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "nuts",
+   "name": "Nüsse",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "sausage",
+   "name": "Dauerwurst",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "salt_meat",
+   "name": "Pökelfleisch",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "smoked_fish",
+   "name": "Räucherfisch",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "stockfish",
+   "name": "Stockfisch",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "pemmican",
+   "name": "Fettfleisch",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "fresh_meat",
+   "name": "Frisches Fleisch",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "fresh_fish",
+   "name": "Frischer Fisch",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "berries",
+   "name": "Beeren",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "apples",
+   "name": "Äpfel",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "turnips",
+   "name": "Rüben",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "onions",
+   "name": "Zwiebeln",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "carrots",
+   "name": "Möhren",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "cabbage",
+   "name": "Kohlkopf",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "spinach",
+   "name": "Spinat",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "sauerkraut",
+   "name": "Sauerkraut",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "dates",
+   "name": "Datteln",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "honey",
+   "name": "Honig",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "liquorice",
+   "name": "Lakritze",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "sweets",
+   "name": "Zuckerwerk",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "salt",
+   "name": "Salz",
+   "type": "food",
+   "groups": []
+  },
+  {
+   "id": "water",
+   "name": "Wasser",
+   "type": "drink",
+   "groups": []
+  },
+  {
+   "id": "small_beer",
+   "name": "Dünnbier",
+   "type": "drink",
+   "groups": []
+  },
+  {
+   "id": "strong_beer",
+   "name": "Starkbier",
+   "type": "drink",
+   "groups": []
+  },
+  {
+   "id": "wine",
+   "name": "Wein (Flasche)",
+   "type": "drink",
+   "groups": []
+  },
+  {
+   "id": "brandy",
+   "name": "Branntwein (Flasche)",
+   "type": "drink",
+   "groups": []
+  },
+  {
+   "id": "milk",
+   "name": "Milch",
+   "type": "drink",
+   "groups": []
+  },
+  {
+   "id": "herb_tea",
+   "name": "Kräutertee",
+   "type": "drink",
+   "groups": []
+  },
+  {
+   "id": "donkey",
+   "name": "Esel",
+   "type": "animal",
+   "groups": []
+  },
+  {
+   "id": "mule",
+   "name": "Maultier",
+   "type": "animal",
+   "groups": []
+  },
+  {
+   "id": "horse",
+   "name": "Pferd",
+   "type": "animal",
+   "groups": []
+  },
+  {
+   "id": "camel",
+   "name": "Kamel",
+   "type": "animal",
+   "groups": []
+  },
+  {
+   "id": "woundclover",
+   "name": "Wundklee",
+   "type": "herb",
+   "groups": [],
+   "info": "gekaut +1W6 LE; Zutat für den Heiltrank"
+  },
+  {
+   "id": "bloodwort",
+   "name": "Blutwurz",
+   "type": "herb",
+   "groups": [],
+   "info": "stillt Blutungen (hebt Blutgras auf); Wunden heilen +10"
+  },
+  {
+   "id": "healing_sponge",
+   "name": "Heilschwamm",
+   "type": "herb",
+   "groups": [],
+   "info": "im Schlaf doppelte LE-Erholung; Zutat für den Starken Heiltrank. Wer ihn sammelt, atmet Sporen (Myzelfieber)"
+  },
+  {
+   "id": "heartstone_moss",
+   "name": "Herzmoos",
+   "type": "herb",
+   "groups": [],
+   "info": "+2W6 LE, wärmt (Wärmefaktor +1 für eine Nacht)"
+  },
+  {
+   "id": "fever_bark",
+   "name": "Fieberrinde",
+   "type": "herb",
+   "groups": [],
+   "info": "Tee senkt das Fieber: Krisenprobe +10 bei Brustfieber, Wundbrand, Moorfieber"
+  },
+  {
+   "id": "spoonwort",
+   "name": "Löffelkraut",
+   "type": "herb",
+   "groups": [],
+   "info": "zählt als frische Kost (setzt fresh_food_days zurück); heilt Mundfäule"
+  },
+  {
+   "id": "lung_moss",
+   "name": "Lungenmoos",
+   "type": "herb",
+   "groups": [],
+   "info": "gegen Kaltweh und Brustfieber (Ausbruch −2 Tage)"
+  },
+  {
+   "id": "watercress",
+   "name": "Brunnenkresse",
+   "type": "herb",
+   "groups": [],
+   "info": "zeigt sauberes Wasser an (kein Risiko für Brunnenruhr); zählt als frische Kost"
+  },
+  {
+   "id": "bitter_tuber",
+   "name": "Bitterknolle",
+   "type": "herb",
+   "groups": [],
+   "info": "allgemeines Gegengift bis Stufe 3 (als Trank besser)"
+  },
+  {
+   "id": "sootleaf",
+   "name": "Rußblatt",
+   "type": "herb",
+   "groups": [],
+   "info": "gegen Grabfieber; Blemmyer-Reviere sind nahe (Aschestellen)"
+  },
+  {
+   "id": "wakeroot",
+   "name": "Wachwurz",
+   "type": "herb",
+   "groups": [],
+   "info": "Müdigkeit −30 sofort; nach 12 Stunden +40 (der Einbruch)"
+  },
+  {
+   "id": "strongroot",
+   "name": "Kraftwurz",
+   "type": "herb",
+   "groups": [],
+   "info": "KK +10 für 6 Stunden; Zutat für das Kraftelixier"
+  },
+  {
+   "id": "glowroot",
+   "name": "Glutwurz",
+   "type": "herb",
+   "groups": [],
+   "info": "wärmt: Wärmefaktor +1 für einen Tag"
+  },
+  {
+   "id": "coolleaf",
+   "name": "Kühlblatt",
+   "type": "herb",
+   "groups": [],
+   "info": "Durst steigt einen Tag lang halb so schnell"
+  },
+  {
+   "id": "duskberry",
+   "name": "Dämmerbeere",
+   "type": "herb",
+   "groups": [],
+   "info": "Sicht bei Nacht: Abzüge durch Dunkelheit halb, für eine Nacht"
+  },
+  {
+   "id": "slumberherb",
+   "name": "Schlummerkraut",
+   "type": "herb",
+   "groups": [],
+   "info": "tiefer Schlaf: volle Erholung auch im schlechten Lager; heilt Kopfdrücken"
+  },
+  {
+   "id": "calm_smoke",
+   "name": "Ruhekraut (Pfeifenkraut)",
+   "type": "herb",
+   "groups": [],
+   "info": "Empfindsamkeit zählt einen Tag lang 15 niedriger (für Eigensinn und Gegenproben)"
+  },
+  {
+   "id": "quickgrass",
+   "name": "Flinkgras",
+   "type": "herb",
+   "groups": [],
+   "info": "Marschieren +10 für einen Tag; Pferde fressen es gern"
+  },
+  {
+   "id": "spirit_bell",
+   "name": "Geisterglocke",
+   "type": "herb",
+   "groups": [],
+   "info": "stellt im Schlaf Astralpunkte wieder her. Zeigt starke Geister an: Wo sie wächst, tanzt die Fährtenleserin besser. Wo die Nemesis einen Geist getötet hat, welkt sie"
+  },
+  {
+   "id": "moonmoss",
+   "name": "Mondmoos",
+   "type": "herb",
+   "groups": [],
+   "info": "+Astralpunkte sofort (wenig); Zutat für den Tanztrank"
+  },
+  {
+   "id": "blue_ice_bloom",
+   "name": "Blaueisblüte",
+   "type": "herb",
+   "groups": [],
+   "info": "+viele Astralpunkte; sehr selten, durch die Pfade geschützt"
+  },
+  {
+   "id": "iron_age_copper_moss",
+   "name": "Kupfermoos",
+   "type": "ingredient",
+   "groups": [],
+   "info": "Elixier des Verstandes"
+  },
+  {
+   "id": "heartstone",
+   "name": "Herzstein",
+   "type": "ingredient",
+   "groups": [],
+   "info": "Elixier des Verstandes, Elixier der Zähigkeit"
+  },
+  {
+   "id": "kings_resin",
+   "name": "Königsharz",
+   "type": "ingredient",
+   "groups": [],
+   "info": "Elixier der Jugend? (siehe unten); auch Grabwachs"
+  },
+  {
+   "id": "healing_draught",
+   "name": "Heiltrank",
+   "type": "potion",
+   "groups": [],
+   "info": "+2W6+5 LE (QS verdoppelt ab QS 3)"
+  },
+  {
+   "id": "strong_healing",
+   "name": "Starker Heiltrank",
+   "type": "potion",
+   "groups": [],
+   "info": "+4W6+10 LE, stillt Blutungen"
+  },
+  {
+   "id": "antidote",
+   "name": "Gegengift",
+   "type": "potion",
+   "groups": [],
+   "info": "heilt Gift bis Stufe 2 + QS"
+  },
+  {
+   "id": "fever_draught",
+   "name": "Fiebertrank",
+   "type": "potion",
+   "groups": [],
+   "info": "Krisenprobe +20"
+  },
+  {
+   "id": "warming_salve",
+   "name": "Wärmesalbe",
+   "type": "potion",
+   "groups": [],
+   "info": "Wärmefaktor +1 für zwei Tage; heilt Frostbiss im Frühstadium"
+  },
+  {
+   "id": "wake_draught",
+   "name": "Wachtrank",
+   "type": "potion",
+   "groups": [],
+   "info": "eine Nacht ohne Schlaf ohne Müdigkeit; danach zwei Tage schlechter Schlaf"
+  },
+  {
+   "id": "strength_elixir",
+   "name": "Kraftelixier",
+   "type": "potion",
+   "groups": [],
+   "info": "KK +20 für einen Tag"
+  },
+  {
+   "id": "sleep_draught",
+   "name": "Schlaftrunk",
+   "type": "potion",
+   "groups": [],
+   "info": "tiefer Schlaf; auch als leichtes Gift"
+  },
+  {
+   "id": "dance_draught",
+   "name": "Tanztrank",
+   "type": "potion",
+   "groups": [],
+   "info": "+Astralpunkte (Fährtenleserin); leichter Rausch"
+  },
+  {
+   "id": "blade_poisons",
+   "name": "Klingengifte",
+   "type": "poison",
+   "groups": [],
+   "info": "Stärke = Giftstufe; QS 4: eine Stufe stärker"
+  },
+  {
+   "id": "smoke_pot",
+   "name": "Rauchtopf",
+   "type": "potion",
+   "groups": [],
+   "info": "Rauch- und Furchtgift als Wurfwaffe"
+  },
+  {
+   "id": "fire_pot",
+   "name": "Brandtopf",
+   "type": "potion",
+   "groups": [],
+   "info": "Feuer auf einer Fläche, Schwarzpelze fliehen"
+  },
+  {
+   "id": "black_powder",
+   "name": "Schwarzpulver",
+   "type": "potion",
+   "groups": [],
+   "info": "Munition für Feuerwaffen (hier geht die frühere Pulverkunde auf)"
+  },
+  {
+   "id": "dusk_sleep",
+   "name": "Dämmerschlaf (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Ziel schläft nach 1W3 Runden ein (Kampf: fällt aus, bis es geweckt oder getroffen wird); Überland: schläft 8 Stunden"
+  },
+  {
+   "id": "toad_numb",
+   "name": "Krötenstarre (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Lähmung: eine Aktion je Runde weniger (siehe Kampf), GE −20; 1 Stunde"
+  },
+  {
+   "id": "burnroot",
+   "name": "Brennwurz (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "brennender Schmerz: LE −3 je Runde für 5 Runden"
+  },
+  {
+   "id": "grey_poppy",
+   "name": "Graumohnrauch (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Wahn: Ziel greift einen zufälligen Nachbarn an, Freund oder Feind; 1W6 Runden"
+  },
+  {
+   "id": "bleeder",
+   "name": "Blutgras (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Blut gerinnt nicht: jede Wunde blutet (LE −1 je Runde und Wunde), bis sie versorgt ist"
+  },
+  {
+   "id": "mute_leaf",
+   "name": "Stummblatt (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Ziel kann für Stunden nicht sprechen. Sperrt Eliras Magie, denn Magie ist „Sprechen\". Die Stummen setzen es gegen Magier ein, bevor sie sie einmauern."
+  },
+  {
+   "id": "wilt",
+   "name": "Welke (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "KK und ZÄH −20 für einen Tag; die Traglast sinkt, das Gepäck wird zu schwer"
+  },
+  {
+   "id": "dread",
+   "name": "Bangwurz (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Furcht: Gegenprobe gegen Empfindsamkeit (Richtung hoch) oder Flucht; bei Tieren sicher"
+  },
+  {
+   "id": "blind_dust",
+   "name": "Blindstaub (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Ziel ist 1W3 Runden blind (Angriff und Verteidigung +40 schwerer)"
+  },
+  {
+   "id": "slow_death",
+   "name": "Grabwachs (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "schleichend: drei Tage lang nichts, dann LE −5 am Tag bis zum Tod; nur mit hoher QS zu erkennen und zu heilen. Ein Meuchlergift für die Handlung"
+  },
+  {
+   "id": "time_dew",
+   "name": "Myzeltau (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "Das Ziel verliert den Takt: 1W6 Runden lang würfelt es jede Runde, ob es handelt (50 %)"
+  },
+  {
+   "id": "manticore_venom",
+   "name": "Mantikorgift (Gift)",
+   "type": "poison",
+   "groups": [],
+   "info": "LE −4 je Runde für 3 Runden, dazu Krötenstarre"
+  },
+  {
+   "id": "elixir_intellect",
+   "name": "Elixier des Verstandes",
+   "type": "elixir",
+   "groups": [],
+   "info": "VER +5 dauerhaft, einmal je Figur"
+  },
+  {
+   "id": "elixir_beauty",
+   "name": "Elixier der Schönheit",
+   "type": "elixir",
+   "groups": [],
+   "info": "SCH +5 dauerhaft oder heilt alle bleibenden Narben"
+  },
+  {
+   "id": "elixir_calm",
+   "name": "Elixier der Ruhe",
+   "type": "elixir",
+   "groups": [],
+   "info": "Empfindsamkeit −10 dauerhaft"
+  },
+  {
+   "id": "elixir_constitution",
+   "name": "Elixier der Zähigkeit",
+   "type": "elixir",
+   "groups": [],
+   "info": "ZÄH +5 dauerhaft, über die Stufengrenze hinaus"
+  }
+ ]
+}

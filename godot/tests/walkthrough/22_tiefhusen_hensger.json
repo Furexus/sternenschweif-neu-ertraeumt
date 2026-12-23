@@ -1,0 +1,32 @@
+{
+ "titel": "Kapitel 22: Tiefhusen – der Säufer, Hensger, in den Keller unter dem Phex-Tempel",
+ "quelle": "Dracon (Star Trail, Tiefhusen); Kunar (Hensger 2-3-2); ORTE_UND_EREIGNISSE.md TH8–TH11",
+ "hinweis": "In der Taverne „Der Dolch und das Schwert“ redet die Gruppe mit dem Säufer und spendiert ihm Bier, bis er Hensger empfiehlt. Hensger am Fluss (Blick auf (28,6)) nennt mit den Antworten 2-3-2 einen Preis von 10 Dukaten, sofort bezahlt. Nacht in der Herberge Nordlicht; zwischen 6 und 9 Uhr führt Hensger die Gruppe in den Keller – den Phex-Tempel (der Merker der Führung gilt nur bis zum ersten Bild). Für den Altar im Tempel braucht die Gruppe mindestens 80 Dukaten.",
+ "start": "21_draussen",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"reise": "Tiefhusen"},
+  {"erwarte": {"karte": "TIEFHUS"}},
+  {"kontrollpunkt": "22_tiefhusen"},
+  {"zeit": {"bis": 20}},
+  {"antworten": ["An einen besetzten Tisch", "Sternenschweif", "Heda, Wirt", "Wie war das denn jetzt", "Bestimmt eine spannende", "Wir kennen die Geschichte"]},
+  {"klopfe": [27, 27]},
+  {"dienst": ["talk"]},
+  {"verlasse": true},
+  {"erwarte": {"merker": "tiefhusen_drunkard_recommended_hensger", "wert": 1}},
+  {"antworten": ["Und wenn schon", "Na gut, geheimnisvoller Mann", "Wieviel?", "Ja"]},
+  {"klopfe": [28, 6]},
+  {"erwarte": {"merker": "tiefhusen_hensger_paid", "wert": 1}},
+  {"klopfe": [28, 15]},
+  {"dienst": ["room", "sleep"]},
+  {"zeit": {"bis": 7}},
+  {"satt": true},
+  {"erwarte": {"kasse_min": 8000}},
+  {"kontrollpunkt": "22_hensger"},
+  {"antworten": ["vorgehen"]},
+  {"klopfe": [28, 6]},
+  {"erwarte": {"karte": "PHEXTEMP", "feld": [16, 27]}},
+  {"zeige_karte": true},
+  {"kontrollpunkt": "22_phextempel"}
+ ]
+}

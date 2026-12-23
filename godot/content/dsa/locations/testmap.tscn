@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bafakd21voh2m"]
+
+[ext_resource type="Script" uid="uid://dmia0at6rdcv8" path="res://locations/map_loader.gd" id="1_map"]
+[ext_resource type="Resource" path="res://audio/music/dsa/028_KVIRASIM.tres" id="2_music"]
+
+[node name="testmap" type="Node3D"]
+script = ExtResource("1_map")
+excluded_models = PackedStringArray("BLUESKY")
+place = 0
+event_place = "KVIRASIM"
+palette = "TOWNPAL"
+music = ExtResource("2_music")
+water_event_file = "res://data/dsa/events/stadt_gemein.devt"
+water_event_id = "stadt.W1"
+
+[node name="Props" type="Node3D" parent="."]

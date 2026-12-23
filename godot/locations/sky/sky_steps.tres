@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkySteps" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://locations/sky/sky_steps.gd" id="1_steps"]
+
+[resource]
+script = ExtResource("1_steps")
+gradient_colors = PackedInt32Array(8, 8, 6, 6, 6)
+cloud_colors = PackedInt32Array(0, 4, 4, 4, 4)
+manual_colors = Array[PackedColorArray]([PackedColorArray(), PackedColorArray(), PackedColorArray(), PackedColorArray(), PackedColorArray()])
+dither = Array[bool]([true, true, true, true, true])

@@ -1,0 +1,1490 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 44,
+ "footprint": [
+  1,
+  1
+ ],
+ "_hinweis": "Eigene Grafik (tools/gargyl_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_se_001.png",
+      "size": [
+       23,
+       32
+      ],
+      "top_left": [
+       -11,
+       -29
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_s_001.png",
+      "size": [
+       26,
+       30
+      ],
+      "top_left": [
+       -13,
+       -27
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_sw_001.png",
+      "size": [
+       32,
+       33
+      ],
+      "top_left": [
+       -13,
+       -29
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_w_001.png",
+      "size": [
+       33,
+       35
+      ],
+      "top_left": [
+       -15,
+       -31
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_nw_001.png",
+      "size": [
+       23,
+       38
+      ],
+      "top_left": [
+       -12,
+       -32
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_n_001.png",
+      "size": [
+       26,
+       36
+      ],
+      "top_left": [
+       -13,
+       -30
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_ne_001.png",
+      "size": [
+       32,
+       34
+      ],
+      "top_left": [
+       -19,
+       -32
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/stand/gargyle_stand_e_001.png",
+      "size": [
+       33,
+       35
+      ],
+      "top_left": [
+       -18,
+       -31
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/corpse/gargyle_corpse_001.png",
+      "size": [
+       21,
+       13
+      ],
+      "top_left": [
+       -10,
+       -9
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_se_001.png",
+      "size": [
+       43,
+       32
+      ],
+      "top_left": [
+       -18,
+       -33
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_se_002.png",
+      "size": [
+       44,
+       32
+      ],
+      "top_left": [
+       -15,
+       -31
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_se_003.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       -1,
+       -24
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_sw_001.png",
+      "size": [
+       43,
+       32
+      ],
+      "top_left": [
+       -25,
+       -33
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_sw_002.png",
+      "size": [
+       44,
+       32
+      ],
+      "top_left": [
+       -29,
+       -31
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_sw_003.png",
+      "size": [
+       32,
+       33
+      ],
+      "top_left": [
+       -23,
+       -24
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_nw_001.png",
+      "size": [
+       43,
+       35
+      ],
+      "top_left": [
+       -25,
+       -39
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_nw_002.png",
+      "size": [
+       44,
+       35
+      ],
+      "top_left": [
+       -29,
+       -41
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_nw_003.png",
+      "size": [
+       25,
+       38
+      ],
+      "top_left": [
+       -24,
+       -37
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_ne_001.png",
+      "size": [
+       43,
+       37
+      ],
+      "top_left": [
+       -18,
+       -39
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_ne_002.png",
+      "size": [
+       44,
+       37
+      ],
+      "top_left": [
+       -15,
+       -41
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/step/gargyle_step_ne_003.png",
+      "size": [
+       33,
+       34
+      ],
+      "top_left": [
+       -9,
+       -37
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_se_001.png",
+      "size": [
+       34,
+       31
+      ],
+      "top_left": [
+       -15,
+       -31
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_se_002.png",
+      "size": [
+       44,
+       32
+      ],
+      "top_left": [
+       -15,
+       -34
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_se_003.png",
+      "size": [
+       47,
+       37
+      ],
+      "top_left": [
+       -6,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_se_004.png",
+      "size": [
+       43,
+       32
+      ],
+      "top_left": [
+       -8,
+       -30
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_se_005.png",
+      "size": [
+       35,
+       31
+      ],
+      "top_left": [
+       -2,
+       -25
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_se_006.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       9,
+       -19
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_sw_001.png",
+      "size": [
+       34,
+       32
+      ],
+      "top_left": [
+       -19,
+       -31
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_sw_002.png",
+      "size": [
+       44,
+       33
+      ],
+      "top_left": [
+       -29,
+       -34
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_sw_003.png",
+      "size": [
+       46,
+       37
+      ],
+      "top_left": [
+       -41,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_sw_004.png",
+      "size": [
+       43,
+       32
+      ],
+      "top_left": [
+       -35,
+       -30
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_sw_005.png",
+      "size": [
+       35,
+       33
+      ],
+      "top_left": [
+       -33,
+       -25
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_sw_006.png",
+      "size": [
+       32,
+       33
+      ],
+      "top_left": [
+       -33,
+       -19
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_nw_001.png",
+      "size": [
+       34,
+       36
+      ],
+      "top_left": [
+       -19,
+       -38
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_nw_002.png",
+      "size": [
+       43,
+       35
+      ],
+      "top_left": [
+       -29,
+       -43
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_nw_003.png",
+      "size": [
+       47,
+       49
+      ],
+      "top_left": [
+       -41,
+       -59
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_nw_004.png",
+      "size": [
+       43,
+       35
+      ],
+      "top_left": [
+       -35,
+       -46
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_nw_005.png",
+      "size": [
+       35,
+       35
+      ],
+      "top_left": [
+       -33,
+       -44
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_nw_006.png",
+      "size": [
+       25,
+       38
+      ],
+      "top_left": [
+       -34,
+       -42
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_ne_001.png",
+      "size": [
+       34,
+       36
+      ],
+      "top_left": [
+       -15,
+       -38
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_ne_002.png",
+      "size": [
+       43,
+       37
+      ],
+      "top_left": [
+       -14,
+       -43
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_ne_003.png",
+      "size": [
+       46,
+       50
+      ],
+      "top_left": [
+       -5,
+       -59
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_ne_004.png",
+      "size": [
+       43,
+       36
+      ],
+      "top_left": [
+       -8,
+       -46
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_ne_005.png",
+      "size": [
+       35,
+       35
+      ],
+      "top_left": [
+       -2,
+       -44
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/gargyle/double_step/gargyle_double_step_ne_006.png",
+      "size": [
+       33,
+       34
+      ],
+      "top_left": [
+       1,
+       -42
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_se_001.png",
+      "size": [
+       36,
+       43
+      ],
+      "top_left": [
+       -20,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_se_002.png",
+      "size": [
+       46,
+       51
+      ],
+      "top_left": [
+       -28,
+       -41
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_se_003.png",
+      "size": [
+       37,
+       44
+      ],
+      "top_left": [
+       -19,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_se_004.png",
+      "size": [
+       34,
+       42
+      ],
+      "top_left": [
+       -17,
+       -35
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_sw_001.png",
+      "size": [
+       38,
+       44
+      ],
+      "top_left": [
+       -17,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_sw_002.png",
+      "size": [
+       45,
+       53
+      ],
+      "top_left": [
+       -18,
+       -44
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_sw_003.png",
+      "size": [
+       46,
+       38
+      ],
+      "top_left": [
+       -20,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_sw_004.png",
+      "size": [
+       40,
+       42
+      ],
+      "top_left": [
+       -17,
+       -34
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_nw_001.png",
+      "size": [
+       38,
+       42
+      ],
+      "top_left": [
+       -18,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_nw_002.png",
+      "size": [
+       48,
+       46
+      ],
+      "top_left": [
+       -20,
+       -36
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_nw_003.png",
+      "size": [
+       36,
+       46
+      ],
+      "top_left": [
+       -19,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_nw_004.png",
+      "size": [
+       34,
+       45
+      ],
+      "top_left": [
+       -16,
+       -35
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_ne_001.png",
+      "size": [
+       39,
+       39
+      ],
+      "top_left": [
+       -22,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_ne_002.png",
+      "size": [
+       45,
+       42
+      ],
+      "top_left": [
+       -27,
+       -35
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_ne_003.png",
+      "size": [
+       46,
+       47
+      ],
+      "top_left": [
+       -26,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/magic_hit/gargyle_magic_hit_ne_004.png",
+      "size": [
+       40,
+       40
+      ],
+      "top_left": [
+       -22,
+       -34
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_se_001.png",
+      "size": [
+       32,
+       39
+      ],
+      "top_left": [
+       -18,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_se_002.png",
+      "size": [
+       39,
+       50
+      ],
+      "top_left": [
+       -23,
+       -47
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_se_003.png",
+      "size": [
+       54,
+       46
+      ],
+      "top_left": [
+       -29,
+       -47
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_se_004.png",
+      "size": [
+       29,
+       35
+      ],
+      "top_left": [
+       -8,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_se_005.png",
+      "size": [
+       32,
+       32
+      ],
+      "top_left": [
+       -9,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_se_006.png",
+      "size": [
+       26,
+       30
+      ],
+      "top_left": [
+       -11,
+       -27
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_sw_001.png",
+      "size": [
+       33,
+       40
+      ],
+      "top_left": [
+       -14,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_sw_002.png",
+      "size": [
+       39,
+       51
+      ],
+      "top_left": [
+       -16,
+       -47
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_sw_003.png",
+      "size": [
+       24,
+       57
+      ],
+      "top_left": [
+       -12,
+       -57
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_sw_004.png",
+      "size": [
+       51,
+       28
+      ],
+      "top_left": [
+       -29,
+       -23
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_sw_005.png",
+      "size": [
+       36,
+       32
+      ],
+      "top_left": [
+       -23,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_sw_006.png",
+      "size": [
+       32,
+       32
+      ],
+      "top_left": [
+       -15,
+       -27
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_nw_001.png",
+      "size": [
+       32,
+       40
+      ],
+      "top_left": [
+       -14,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_nw_002.png",
+      "size": [
+       39,
+       49
+      ],
+      "top_left": [
+       -16,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_nw_003.png",
+      "size": [
+       54,
+       43
+      ],
+      "top_left": [
+       -25,
+       -45
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_nw_004.png",
+      "size": [
+       29,
+       40
+      ],
+      "top_left": [
+       -21,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_nw_005.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -23,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_nw_006.png",
+      "size": [
+       26,
+       38
+      ],
+      "top_left": [
+       -15,
+       -33
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_ne_001.png",
+      "size": [
+       33,
+       36
+      ],
+      "top_left": [
+       -19,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_ne_002.png",
+      "size": [
+       39,
+       45
+      ],
+      "top_left": [
+       -23,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_ne_003.png",
+      "size": [
+       25,
+       56
+      ],
+      "top_left": [
+       -13,
+       -55
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_ne_004.png",
+      "size": [
+       51,
+       36
+      ],
+      "top_left": [
+       -22,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_ne_005.png",
+      "size": [
+       36,
+       38
+      ],
+      "top_left": [
+       -13,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/attack/gargyle_attack_ne_006.png",
+      "size": [
+       32,
+       36
+      ],
+      "top_left": [
+       -17,
+       -33
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_se_001.png",
+      "size": [
+       24,
+       30
+      ],
+      "top_left": [
+       -11,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_se_002.png",
+      "size": [
+       24,
+       29
+      ],
+      "top_left": [
+       -10,
+       -26
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_se_003.png",
+      "size": [
+       24,
+       28
+      ],
+      "top_left": [
+       -10,
+       -25
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_se_004.png",
+      "size": [
+       24,
+       31
+      ],
+      "top_left": [
+       -11,
+       -28
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_sw_001.png",
+      "size": [
+       34,
+       31
+      ],
+      "top_left": [
+       -13,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_sw_002.png",
+      "size": [
+       36,
+       30
+      ],
+      "top_left": [
+       -14,
+       -26
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_sw_003.png",
+      "size": [
+       36,
+       30
+      ],
+      "top_left": [
+       -14,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_sw_004.png",
+      "size": [
+       33,
+       32
+      ],
+      "top_left": [
+       -13,
+       -28
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_nw_001.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -13,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_nw_002.png",
+      "size": [
+       24,
+       37
+      ],
+      "top_left": [
+       -14,
+       -29
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_nw_003.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -14,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_nw_004.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -13,
+       -31
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_ne_001.png",
+      "size": [
+       34,
+       33
+      ],
+      "top_left": [
+       -21,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_ne_002.png",
+      "size": [
+       36,
+       31
+      ],
+      "top_left": [
+       -22,
+       -29
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_ne_003.png",
+      "size": [
+       36,
+       31
+      ],
+      "top_left": [
+       -22,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/parry/gargyle_parry_ne_004.png",
+      "size": [
+       33,
+       33
+      ],
+      "top_left": [
+       -20,
+       -31
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/petrified/gargyle_petrified_se_001.png",
+      "size": [
+       23,
+       32
+      ],
+      "top_left": [
+       -11,
+       -29
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/petrified/gargyle_petrified_sw_001.png",
+      "size": [
+       32,
+       33
+      ],
+      "top_left": [
+       -13,
+       -29
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/petrified/gargyle_petrified_nw_001.png",
+      "size": [
+       23,
+       38
+      ],
+      "top_left": [
+       -12,
+       -32
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/petrified/gargyle_petrified_ne_001.png",
+      "size": [
+       32,
+       34
+      ],
+      "top_left": [
+       -19,
+       -32
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_001.png",
+      "size": [
+       31,
+       39
+      ],
+      "top_left": [
+       -12,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_002.png",
+      "size": [
+       34,
+       42
+      ],
+      "top_left": [
+       -11,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_003.png",
+      "size": [
+       39,
+       51
+      ],
+      "top_left": [
+       -16,
+       -47
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_004.png",
+      "size": [
+       34,
+       36
+      ],
+      "top_left": [
+       -13,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_005.png",
+      "size": [
+       36,
+       30
+      ],
+      "top_left": [
+       -14,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_006.png",
+      "size": [
+       38,
+       27
+      ],
+      "top_left": [
+       -15,
+       -22
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_007.png",
+      "size": [
+       39,
+       23
+      ],
+      "top_left": [
+       -15,
+       -18
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_008.png",
+      "size": [
+       41,
+       20
+      ],
+      "top_left": [
+       -19,
+       -14
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_009.png",
+      "size": [
+       21,
+       13
+      ],
+      "top_left": [
+       -10,
+       -9
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_010.png",
+      "size": [
+       21,
+       13
+      ],
+      "top_left": [
+       -10,
+       -9
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_011.png",
+      "size": [
+       21,
+       13
+      ],
+      "top_left": [
+       -10,
+       -9
+      ]
+     },
+     {
+      "file": "iso_chars/gargyle/die/gargyle_die_012.png",
+      "size": [
+       21,
+       13
+      ],
+      "top_left": [
+       -10,
+       -9
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

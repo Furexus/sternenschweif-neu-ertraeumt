@@ -1,0 +1,28 @@
+{
+ "titel": "Kapitel 9: Binge Ebene 4 – Geröll wegräumen, Kupferschlüssel aus dem Versteck, über die Grube, Treppe hinab",
+ "quelle": "Reihenfolge nach der Star-Trail-Komplettlösung (Lord Marcus Dracon); DUNGEONS.md 7 (B4-1, B4-10, B4-13, B4-16) und Beutesatz 0x28",
+ "hinweis": "Über die Grube nur angeseilt springen (Seil aus dem Gerümpel in Ebene 2): misslingt der Sprung, kostet das W2 LE, ohne Seil stirbt der Held. Es springt Tjalf (GE 13, die anderen 10–12).",
+ "start": "08_binge_ebene3",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"erwarte": {"gegenstand": 73}},
+  {"klopfe": [3, 2]},
+  {"klopfe": [3, 3]},
+  {"klopfe": [2, 3]},
+  {"klopfe": [1, 3]},
+  {"klopfe": [1, 4]},
+  {"klopfe": [1, 5]},
+  {"klopfe": [1, 6]},
+  {"antworten": ["Kupferschlüssel"]},
+  {"gehe": [1, 7]},
+  {"erwarte": {"gegenstand": 209}},
+  {"erwarte": {"merker": "binge4_loot_1_7_empty", "wert": 1}},
+  {"kontrollpunkt": "09_binge_ebene4_schluessel"},
+  {"erwarte": {"gegenstand": 121}},
+  {"vorn": "Tjalf"},
+  {"wiederhole": [{"antworten": ["Ja", "Ja"]}, {"klopfe": [11, 14]}], "bis": {"feld": [10, 14]}, "max": 12},
+  {"klopfe": [0, 18]},
+  {"erwarte": {"karte": "BINGE5"}},
+  {"kontrollpunkt": "09_binge_ebene4"}
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "titel": "Kapitel 27: Tempel des Namenlosen – Zahlenschloss, ARKANDOR, Drachenklaue, der Endkampf, das Outro",
+ "quelle": "Dracon (Star Trail, Tjolmar vault level 3); DUNGEONS.md FN3-3 bis FN3-9; INTRO_OUTRO.md 3",
+ "hinweis": "Das Zahlenschloss (21,29) will 1945 und öffnet (22,29). Die Inschriften ergeben ARKANDOR für die Namensstatue (6,23); dann ist (4,28) frei zur Säule (1,30) mit Helm und Drachenklaue. Wer sich dort fürchtet, wird mitgeschleppt. Die Geheimtüren (17,14) und (12,11) (Schlösser knacken +12, so oft nötig) und die Doppeltür (17,3) führen zum Endkampf bei (23,9). Danach ist die Wand (21,4) offen; die Treppe (31,3) führt hinaus – das Outro.",
+ "start": "26_ebene3",
+ "schritte": [
+  {
+   "testhilfe": "win auto on"
+  },
+  {
+   "immer": {
+    "Praios steh": "windelweich",
+    "hat eine Geheimtür entdeckt": "Ja",
+    "Namen des Herrn": "ARKANDOR"
+   }
+  },
+  {
+   "antworten": [
+    1945
+   ]
+  },
+  {
+   "gehe": [
+    21,
+    29
+   ]
+  },
+  {
+   "erwarte": {
+    "merker": "final3_number_lock_open",
+    "wert": 1
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      6,
+      23
+     ]
+    }
+   ],
+   "bis": {
+    "merker": "final3_name_riddle_solved",
+    "wert": 1
+   },
+   "max": 6
+  },
+  {
+   "kontrollpunkt": "27_arkandor"
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      1,
+      30
+     ]
+    }
+   ],
+   "bis": {
+    "gegenstand": 328
+   },
+   "max": 6
+  },
+  {
+   "kontrollpunkt": "27_drachenklaue"
+  },
+  {
+   "vorn": {
+    "talent": "Schloesser knacken",
+    "erschwernis": 12
+   }
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      17,
+      14
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     17,
+     14
+    ]
+   },
+   "max": 40
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      12,
+      11
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     12,
+     11
+    ]
+   },
+   "max": 40
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      17,
+      3
+     ]
+    }
+   ],
+   "bis": {
+    "begehbar": [
+     17,
+     3
+    ]
+   },
+   "max": 6
+  },
+  {
+   "kontrollpunkt": "27_vor_endkampf"
+  },
+  {
+   "wiederhole": [
+    {
+     "gehe": [
+      23,
+      9
+     ]
+    }
+   ],
+   "bis": {
+    "merker": "final1_final_fight_won",
+    "wert": 1
+   },
+   "max": 6
+  },
+  {
+   "erwarte": {
+    "gegenstand": 279
+   }
+  },
+  {
+   "zeige_karte": true
+  },
+  {
+   "kontrollpunkt": "27_sieg"
+  },
+  {
+   "wiederhole": [
+    {
+     "klopfe": [
+      31,
+      3
+     ]
+    }
+   ],
+   "bis": {
+    "merker": "game_completed",
+    "wert": 1
+   },
+   "max": 6
+  }
+ ]
+}

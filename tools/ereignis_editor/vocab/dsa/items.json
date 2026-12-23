@@ -1,0 +1,2442 @@
+{
+ "_source": "Erzeugt von build_vocab.py aus den DSA-Referenzdaten; danach frei anpassbar. Typen teils per Namensliste zugeordnet – bitte kuratieren.",
+ "item_types": [
+  {
+   "id": "weapon",
+   "name": "Waffe",
+   "subtypes": [
+    {
+     "id": "swords",
+     "name": "Schwerter"
+    },
+    {
+     "id": "blunt",
+     "name": "Hiebwaffen"
+    },
+    {
+     "id": "daggers",
+     "name": "Stichwaffen"
+    },
+    {
+     "id": "spears",
+     "name": "Speere/Stäbe"
+    },
+    {
+     "id": "axes",
+     "name": "Äxte"
+    },
+    {
+     "id": "two_handed",
+     "name": "Zweihänder"
+    },
+    {
+     "id": "bows",
+     "name": "Schusswaffen"
+    },
+    {
+     "id": "thrown",
+     "name": "Wurfwaffen"
+    },
+    {
+     "id": "ammunition",
+     "name": "Munition"
+    }
+   ]
+  },
+  {
+   "id": "armor",
+   "name": "Rüstung",
+   "subtypes": [
+    {
+     "id": "head",
+     "name": "Kopf"
+    },
+    {
+     "id": "limbs",
+     "name": "Arm-/Beinschutz"
+    },
+    {
+     "id": "legs",
+     "name": "Beine"
+    },
+    {
+     "id": "shield",
+     "name": "Schild"
+    },
+    {
+     "id": "body",
+     "name": "Körper"
+    },
+    {
+     "id": "feet",
+     "name": "Füße"
+    }
+   ]
+  },
+  {
+   "id": "herb",
+   "name": "Kraut",
+   "subtypes": []
+  },
+  {
+   "id": "potion",
+   "name": "Trank/Elixier",
+   "subtypes": []
+  },
+  {
+   "id": "poison",
+   "name": "Gift",
+   "subtypes": []
+  },
+  {
+   "id": "alchemy",
+   "name": "Alchemie",
+   "subtypes": []
+  },
+  {
+   "id": "food",
+   "name": "Nahrung",
+   "subtypes": []
+  },
+  {
+   "id": "drink",
+   "name": "Getränk",
+   "subtypes": []
+  },
+  {
+   "id": "tool",
+   "name": "Werkzeug/Ausrüstung",
+   "subtypes": []
+  },
+  {
+   "id": "light",
+   "name": "Licht",
+   "subtypes": []
+  },
+  {
+   "id": "instrument",
+   "name": "Instrument",
+   "subtypes": []
+  },
+  {
+   "id": "jewelry",
+   "name": "Schmuck/Amulett",
+   "subtypes": []
+  },
+  {
+   "id": "key",
+   "name": "Schlüssel",
+   "subtypes": []
+  },
+  {
+   "id": "document",
+   "name": "Schrift/Dokument",
+   "subtypes": []
+  },
+  {
+   "id": "recipe",
+   "name": "Rezept",
+   "subtypes": []
+  },
+  {
+   "id": "money",
+   "name": "Geld",
+   "subtypes": []
+  },
+  {
+   "id": "misc",
+   "name": "Sonstiges",
+   "subtypes": []
+  }
+ ],
+ "item_groups": [
+  {
+   "id": "sword",
+   "name": "Schwerter & Säbel"
+  },
+  {
+   "id": "axe",
+   "name": "Äxte & Beile"
+  },
+  {
+   "id": "dagger",
+   "name": "Dolche & Messer"
+  },
+  {
+   "id": "blunt",
+   "name": "Keulen, Kolben & Hämmer"
+  },
+  {
+   "id": "polearm",
+   "name": "Speere & Stangenwaffen"
+  },
+  {
+   "id": "staff",
+   "name": "Stäbe"
+  },
+  {
+   "id": "whip",
+   "name": "Peitschen"
+  },
+  {
+   "id": "farm_tool",
+   "name": "Bauernwerkzeug"
+  },
+  {
+   "id": "bow",
+   "name": "Bögen"
+  },
+  {
+   "id": "crossbow",
+   "name": "Armbrüste"
+  },
+  {
+   "id": "thrown",
+   "name": "Wurfwaffen"
+  },
+  {
+   "id": "ammunition",
+   "name": "Munition"
+  },
+  {
+   "id": "edged",
+   "name": "schneidend (hat eine Klinge)"
+  },
+  {
+   "id": "ranged",
+   "name": "Fernkampf"
+  },
+  {
+   "id": "two_handed",
+   "name": "zweihändig"
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "name": "Schwert",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Knüppel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Säbel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Messer",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Speer",
+   "type": "weapon",
+   "subtype": "spears",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Kurzschwert",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Schild",
+   "type": "armor",
+   "subtype": "shield"
+  },
+  {
+   "id": 8,
+   "name": "Kriegsbeil",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Kurzbogen",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "bow",
+    "ranged"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Pfeil",
+   "type": "weapon",
+   "subtype": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Streitaxt",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "axe",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Armbrust",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "crossbow",
+    "ranged"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Bolzen",
+   "type": "weapon",
+   "subtype": "ammunition",
+   "groups": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Dolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Eisenschild",
+   "type": "armor",
+   "subtype": "shield"
+  },
+  {
+   "id": 16,
+   "name": "Wurfbeil",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "axe",
+    "thrown",
+    "edged",
+    "ranged"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Wurfstern",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "thrown",
+    "edged",
+    "ranged"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Zweihänder",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Langbogen",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "bow",
+    "ranged"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Morgenstern",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Vulkanglasdolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Fackel",
+   "type": "light"
+  },
+  {
+   "id": 23,
+   "name": "Bier",
+   "type": "drink"
+  },
+  {
+   "id": 24,
+   "name": "Wurfhaken",
+   "type": "tool"
+  },
+  {
+   "id": 25,
+   "name": "Laterne",
+   "type": "light"
+  },
+  {
+   "id": 26,
+   "name": "Brecheisen",
+   "type": "tool"
+  },
+  {
+   "id": 27,
+   "name": "Hammer",
+   "type": "tool"
+  },
+  {
+   "id": 28,
+   "name": "Angelhaken",
+   "type": "tool"
+  },
+  {
+   "id": 29,
+   "name": "Buch",
+   "type": "document"
+  },
+  {
+   "id": 30,
+   "name": "Wasserschlauch",
+   "type": "drink"
+  },
+  {
+   "id": 31,
+   "name": "Glasflasche",
+   "type": "tool"
+  },
+  {
+   "id": 32,
+   "name": "Strickleiter",
+   "type": "tool"
+  },
+  {
+   "id": 33,
+   "name": "Wurfaxt",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "axe",
+    "thrown",
+    "edged",
+    "ranged"
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Messingspiegel",
+   "type": "tool"
+  },
+  {
+   "id": 35,
+   "name": "Dietriche",
+   "type": "tool"
+  },
+  {
+   "id": 36,
+   "name": "Schreibzeug",
+   "type": "tool"
+  },
+  {
+   "id": 37,
+   "name": "Harfe",
+   "type": "instrument"
+  },
+  {
+   "id": 38,
+   "name": "Trinkhorn",
+   "type": "tool"
+  },
+  {
+   "id": 39,
+   "name": "Silberschmuck",
+   "type": "jewelry"
+  },
+  {
+   "id": 40,
+   "name": "Kletterhaken",
+   "type": "tool"
+  },
+  {
+   "id": 41,
+   "name": "Öl",
+   "type": "light"
+  },
+  {
+   "id": 42,
+   "name": "Bronzeflasche",
+   "type": "tool"
+  },
+  {
+   "id": 43,
+   "name": "Eisenhelm",
+   "type": "armor",
+   "subtype": "head"
+  },
+  {
+   "id": 44,
+   "name": "Pike",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Proviantpaket",
+   "type": "food"
+  },
+  {
+   "id": 46,
+   "name": "Flöte",
+   "type": "instrument"
+  },
+  {
+   "id": 47,
+   "name": "Alchimieset",
+   "type": "tool"
+  },
+  {
+   "id": 48,
+   "name": "Hemd",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 49,
+   "name": "Hose",
+   "type": "armor",
+   "subtype": "legs"
+  },
+  {
+   "id": 50,
+   "name": "Schuhe",
+   "type": "armor",
+   "subtype": "feet"
+  },
+  {
+   "id": 51,
+   "name": "Stiefel",
+   "type": "armor",
+   "subtype": "feet"
+  },
+  {
+   "id": 52,
+   "name": "Schneeschuhe",
+   "type": "armor",
+   "subtype": "feet"
+  },
+  {
+   "id": 53,
+   "name": "Lederharnisch",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 54,
+   "name": "Schuppenpanzer",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 55,
+   "name": "Shurinknollengift",
+   "type": "poison"
+  },
+  {
+   "id": 56,
+   "name": "Araxgift",
+   "type": "poison"
+  },
+  {
+   "id": 57,
+   "name": "Angstgift",
+   "type": "poison"
+  },
+  {
+   "id": 58,
+   "name": "Schlafgift",
+   "type": "poison"
+  },
+  {
+   "id": 59,
+   "name": "Goldleim",
+   "type": "poison"
+  },
+  {
+   "id": 60,
+   "name": "Vierblättrige Einbeere",
+   "type": "herb"
+  },
+  {
+   "id": 61,
+   "name": "Wirselkraut",
+   "type": "herb"
+  },
+  {
+   "id": 62,
+   "name": "Eitriger Krötenschemel",
+   "type": "herb"
+  },
+  {
+   "id": 63,
+   "name": "Gulmond Blatt",
+   "type": "herb"
+  },
+  {
+   "id": 64,
+   "name": "Tarnele",
+   "type": "herb"
+  },
+  {
+   "id": 65,
+   "name": "Fackel",
+   "type": "light"
+  },
+  {
+   "id": 66,
+   "name": "Streitkolben",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 67,
+   "name": "Degen",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Florett",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Kampfstab",
+   "type": "weapon",
+   "subtype": "spears",
+   "groups": [
+    "staff"
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Kristallkugel",
+   "type": "misc"
+  },
+  {
+   "id": 71,
+   "name": "Peitsche",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "whip"
+   ]
+  },
+  {
+   "id": 72,
+   "name": "Decke",
+   "type": "tool"
+  },
+  {
+   "id": 73,
+   "name": "Schaufel",
+   "type": "tool"
+  },
+  {
+   "id": 74,
+   "name": "Goldschmuck",
+   "type": "jewelry"
+  },
+  {
+   "id": 75,
+   "name": "Robe",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 76,
+   "name": "Robe",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 77,
+   "name": "Topfhelm",
+   "type": "armor",
+   "subtype": "head"
+  },
+  {
+   "id": 78,
+   "name": "Lederhelm",
+   "type": "armor",
+   "subtype": "head"
+  },
+  {
+   "id": 79,
+   "name": "Waffenrock",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 80,
+   "name": "Kettenhemd",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 81,
+   "name": "Krötenhaut",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 82,
+   "name": "Plattenzeug",
+   "type": "armor",
+   "subtype": "limbs"
+  },
+  {
+   "id": 83,
+   "name": "Kettenzeug",
+   "type": "armor",
+   "subtype": "limbs"
+  },
+  {
+   "id": 84,
+   "name": "Lederzeug",
+   "type": "armor",
+   "subtype": "limbs"
+  },
+  {
+   "id": 85,
+   "name": "Zunderkästchen",
+   "type": "tool"
+  },
+  {
+   "id": 86,
+   "name": "Schleifstein",
+   "type": "tool"
+  },
+  {
+   "id": 87,
+   "name": "Essbesteck",
+   "type": "tool"
+  },
+  {
+   "id": 88,
+   "name": "Essgeschirr",
+   "type": "tool"
+  },
+  {
+   "id": 89,
+   "name": "Lakritze",
+   "type": "food"
+  },
+  {
+   "id": 90,
+   "name": "Bonbons",
+   "type": "food"
+  },
+  {
+   "id": 91,
+   "name": "Weinflasche",
+   "type": "drink"
+  },
+  {
+   "id": 92,
+   "name": "Schnapsflasche",
+   "type": "drink"
+  },
+  {
+   "id": 93,
+   "name": "Hacke",
+   "type": "tool"
+  },
+  {
+   "id": 94,
+   "name": "Praios Amulett",
+   "type": "jewelry"
+  },
+  {
+   "id": 95,
+   "name": "Laute",
+   "type": "instrument"
+  },
+  {
+   "id": 96,
+   "name": "Wintermantel",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 97,
+   "name": "Netz",
+   "type": "tool"
+  },
+  {
+   "id": 98,
+   "name": "Wurfmesser",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "dagger",
+    "thrown",
+    "edged",
+    "ranged"
+   ]
+  },
+  {
+   "id": 99,
+   "name": "Sichel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "farm_tool",
+    "edged"
+   ]
+  },
+  {
+   "id": 100,
+   "name": "Sense",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "farm_tool",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 101,
+   "name": "Kriegshammer",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 102,
+   "name": "Dreizack",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": 103,
+   "name": "Hellebarde",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "polearm",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 104,
+   "name": "Dreschflegel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt",
+    "farm_tool"
+   ]
+  },
+  {
+   "id": 105,
+   "name": "Zweililien",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "polearm",
+    "staff",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 106,
+   "name": "Ochsenherde",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt",
+    "two_handed"
+   ]
+  },
+  {
+   "id": 107,
+   "name": "Basiliskenzunge",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 108,
+   "name": "Ogerfänger",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 109,
+   "name": "Mengbilar",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 110,
+   "name": "Dolch (schwer)",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 111,
+   "name": "Rondrakamm",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 112,
+   "name": "Entermesser",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 113,
+   "name": "Bastardschwert",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 114,
+   "name": "Tuzakmesser",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 115,
+   "name": "Rabenschnabel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 116,
+   "name": "Brabakbengel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt",
+    "two_handed"
+   ]
+  },
+  {
+   "id": 117,
+   "name": "Rapier",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 118,
+   "name": "Khunchomer",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 119,
+   "name": "Doppelkhunchomer",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 120,
+   "name": "Kupferscheibe",
+   "type": "misc"
+  },
+  {
+   "id": 121,
+   "name": "Seil",
+   "type": "tool"
+  },
+  {
+   "id": 122,
+   "name": "Shurinknolle",
+   "type": "herb"
+  },
+  {
+   "id": 123,
+   "name": "Belmart Blatt",
+   "type": "herb"
+  },
+  {
+   "id": 124,
+   "name": "Donfstengel",
+   "type": "herb"
+  },
+  {
+   "id": 125,
+   "name": "Menchalkaktus",
+   "type": "herb"
+  },
+  {
+   "id": 126,
+   "name": "Alraune",
+   "type": "herb"
+  },
+  {
+   "id": 127,
+   "name": "Atmonblüte",
+   "type": "herb"
+  },
+  {
+   "id": 128,
+   "name": "Ilmenblatt",
+   "type": "herb"
+  },
+  {
+   "id": 129,
+   "name": "Finagebäumchen",
+   "type": "herb"
+  },
+  {
+   "id": 130,
+   "name": "Jorugawurzel",
+   "type": "herb"
+  },
+  {
+   "id": 131,
+   "name": "Thonnysblüte",
+   "type": "herb"
+  },
+  {
+   "id": 132,
+   "name": "Lotosblüte",
+   "type": "herb"
+  },
+  {
+   "id": 133,
+   "name": "Zauberstab",
+   "type": "weapon",
+   "subtype": "spears",
+   "groups": [
+    "staff"
+   ]
+  },
+  {
+   "id": 134,
+   "name": "Skraja",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": 135,
+   "name": "Kriegsbeil",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": 136,
+   "name": "Orknase",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": 137,
+   "name": "Schneidzahn",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "axe",
+    "thrown",
+    "edged",
+    "ranged"
+   ]
+  },
+  {
+   "id": 138,
+   "name": "Robbentöter",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 139,
+   "name": "Wolfmesser",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 140,
+   "name": "Hexenbesen",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "staff"
+   ]
+  },
+  {
+   "id": 141,
+   "name": "Lotosgift",
+   "type": "poison"
+  },
+  {
+   "id": 142,
+   "name": "Kukris",
+   "type": "poison"
+  },
+  {
+   "id": 143,
+   "name": "Bannstaub",
+   "type": "poison"
+  },
+  {
+   "id": 144,
+   "name": "Krötenschemelgift",
+   "type": "poison"
+  },
+  {
+   "id": 145,
+   "name": "Heiltrank",
+   "type": "potion"
+  },
+  {
+   "id": 146,
+   "name": "Starker Heiltrank",
+   "type": "potion"
+  },
+  {
+   "id": 147,
+   "name": "MU Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 148,
+   "name": "KL Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 149,
+   "name": "CH Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 150,
+   "name": "FF Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 151,
+   "name": "GE Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 152,
+   "name": "IN Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 153,
+   "name": "KK Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 154,
+   "name": "Zaubertrank",
+   "type": "potion"
+  },
+  {
+   "id": 155,
+   "name": "Starker Zaubertrank",
+   "type": "potion"
+  },
+  {
+   "id": 156,
+   "name": "Olginwurzel",
+   "type": "herb"
+  },
+  {
+   "id": 157,
+   "name": "Kairanhalm",
+   "type": "herb"
+  },
+  {
+   "id": 158,
+   "name": "Bastardschwert",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 159,
+   "name": "Orknase",
+   "type": "weapon",
+   "subtype": "axes",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": 160,
+   "name": "Kurzschwert",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 161,
+   "name": "Sichel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "farm_tool",
+    "edged"
+   ]
+  },
+  {
+   "id": 162,
+   "name": "Feueramulett",
+   "type": "jewelry"
+  },
+  {
+   "id": 163,
+   "name": "Amulett (blau)",
+   "type": "jewelry"
+  },
+  {
+   "id": 164,
+   "name": "Depotschein",
+   "type": "document"
+  },
+  {
+   "id": 165,
+   "name": "Ring (rot)",
+   "type": "jewelry"
+  },
+  {
+   "id": 166,
+   "name": "Expurgicum",
+   "type": "alchemy"
+  },
+  {
+   "id": 167,
+   "name": "Rezept für Expurgicum",
+   "type": "recipe"
+  },
+  {
+   "id": 168,
+   "name": "Vomicum",
+   "type": "alchemy"
+  },
+  {
+   "id": 169,
+   "name": "Rezept für Vomicum",
+   "type": "recipe"
+  },
+  {
+   "id": 170,
+   "name": "Depotschein",
+   "type": "document"
+  },
+  {
+   "id": 171,
+   "name": "Stirnreif (silber)",
+   "type": "jewelry"
+  },
+  {
+   "id": 172,
+   "name": "Säbel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 173,
+   "name": "Amulett (rot)",
+   "type": "jewelry"
+  },
+  {
+   "id": 174,
+   "name": "Amulett (grün)",
+   "type": "jewelry"
+  },
+  {
+   "id": 175,
+   "name": "Travia Amulett",
+   "type": "jewelry"
+  },
+  {
+   "id": 176,
+   "name": "Depotschein",
+   "type": "document"
+  },
+  {
+   "id": 177,
+   "name": "Mondscheibe (rot)",
+   "type": "misc"
+  },
+  {
+   "id": 178,
+   "name": "Zweihänder",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 179,
+   "name": "Asthenilmesser",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 180,
+   "name": "Gegengift",
+   "type": "potion"
+  },
+  {
+   "id": 181,
+   "name": "Erzklumpen",
+   "type": "misc"
+  },
+  {
+   "id": 182,
+   "name": "Totenkopfgürtel",
+   "type": "misc"
+  },
+  {
+   "id": 183,
+   "name": "Kraftgürtel",
+   "type": "misc"
+  },
+  {
+   "id": 184,
+   "name": "Brotbeutel (magisch)",
+   "type": "food"
+  },
+  {
+   "id": 185,
+   "name": "Wasserschlauch (magisch)",
+   "type": "drink"
+  },
+  {
+   "id": 186,
+   "name": "Rezept für Heiltrank",
+   "type": "recipe"
+  },
+  {
+   "id": 187,
+   "name": "Schlüssel (grob)",
+   "type": "key"
+  },
+  {
+   "id": 188,
+   "name": "Amulett",
+   "type": "jewelry"
+  },
+  {
+   "id": 189,
+   "name": "Lobpreisungen",
+   "type": "document"
+  },
+  {
+   "id": 190,
+   "name": "Mitgliederliste",
+   "type": "document"
+  },
+  {
+   "id": 191,
+   "name": "Rezeptbuch",
+   "type": "recipe"
+  },
+  {
+   "id": 192,
+   "name": "Münzen (rot)",
+   "type": "misc"
+  },
+  {
+   "id": 193,
+   "name": "Kukrisdolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 194,
+   "name": "Bronzeschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 195,
+   "name": "Goldschlüssel (reich verziert)",
+   "type": "key"
+  },
+  {
+   "id": 196,
+   "name": "Helm",
+   "type": "armor",
+   "subtype": "head"
+  },
+  {
+   "id": 197,
+   "name": "Kettenhemd",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 198,
+   "name": "Kettenhemd",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 199,
+   "name": "Schwert",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 200,
+   "name": "Kukrismengbilar",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 201,
+   "name": "Silberschlüssel (reich verziert)",
+   "type": "key"
+  },
+  {
+   "id": 202,
+   "name": "Rezept für Gegengift",
+   "type": "recipe"
+  },
+  {
+   "id": 203,
+   "name": "Rezept für Hylailer Feuer",
+   "type": "recipe"
+  },
+  {
+   "id": 204,
+   "name": "Rezept für Kraftelixier",
+   "type": "recipe"
+  },
+  {
+   "id": 205,
+   "name": "Rezept für Mutelixier",
+   "type": "recipe"
+  },
+  {
+   "id": 206,
+   "name": "Rezept für Zaubertrank",
+   "type": "recipe"
+  },
+  {
+   "id": 207,
+   "name": "Ring (blau)",
+   "type": "jewelry"
+  },
+  {
+   "id": 208,
+   "name": "Doppelbartschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 209,
+   "name": "Kupferschlüssel (groß)",
+   "type": "key"
+  },
+  {
+   "id": 210,
+   "name": "Silberschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 211,
+   "name": "Goldschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 212,
+   "name": "Pfeilschlüssel (rot)",
+   "type": "key"
+  },
+  {
+   "id": 213,
+   "name": "Silberhelm",
+   "type": "armor",
+   "subtype": "head"
+  },
+  {
+   "id": 214,
+   "name": "Silberstreitkolben",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 215,
+   "name": "Silberschmuck",
+   "type": "jewelry"
+  },
+  {
+   "id": 216,
+   "name": "Speer",
+   "type": "weapon",
+   "subtype": "spears",
+   "groups": [
+    "polearm"
+   ]
+  },
+  {
+   "id": 217,
+   "name": "Stirnreif (blau)",
+   "type": "jewelry"
+  },
+  {
+   "id": 218,
+   "name": "Wurfdolch",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "dagger",
+    "thrown",
+    "edged",
+    "ranged"
+   ]
+  },
+  {
+   "id": 219,
+   "name": "Bogenschlüssel (rot)",
+   "type": "key"
+  },
+  {
+   "id": 220,
+   "name": "Ring (grün)",
+   "type": "jewelry"
+  },
+  {
+   "id": 221,
+   "name": "Schmuck (rot)",
+   "type": "jewelry"
+  },
+  {
+   "id": 222,
+   "name": "Brillenschlüssel (golden)",
+   "type": "key"
+  },
+  {
+   "id": 223,
+   "name": "Anti-Krankheitselixier",
+   "type": "potion"
+  },
+  {
+   "id": 224,
+   "name": "Asthenil Dolch",
+   "type": "weapon",
+   "subtype": "daggers",
+   "groups": [
+    "dagger",
+    "edged"
+   ]
+  },
+  {
+   "id": 225,
+   "name": "Holzkohle",
+   "type": "tool"
+  },
+  {
+   "id": 226,
+   "name": "MU Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 227,
+   "name": "KL Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 228,
+   "name": "CH Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 229,
+   "name": "FF Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 230,
+   "name": "GE Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 231,
+   "name": "IN Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 232,
+   "name": "KK Elixier",
+   "type": "potion"
+  },
+  {
+   "id": 233,
+   "name": "Robe",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 234,
+   "name": "Schild (gold)",
+   "type": "armor",
+   "subtype": "shield"
+  },
+  {
+   "id": 235,
+   "name": "Asthenilschwert",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 236,
+   "name": "Wunderkur",
+   "type": "potion"
+  },
+  {
+   "id": 237,
+   "name": "Schlaftrunk",
+   "type": "potion"
+  },
+  {
+   "id": 238,
+   "name": "Miasthmaticum",
+   "type": "alchemy"
+  },
+  {
+   "id": 239,
+   "name": "Hylailer Feuer",
+   "type": "alchemy"
+  },
+  {
+   "id": 240,
+   "name": "Rezept für Starken Heiltrank",
+   "type": "recipe"
+  },
+  {
+   "id": 241,
+   "name": "Rezept für Wunderkur",
+   "type": "recipe"
+  },
+  {
+   "id": 242,
+   "name": "Rezept für Schlaftrunk",
+   "type": "recipe"
+  },
+  {
+   "id": 243,
+   "name": "Rezept für Starken Zaubertrank",
+   "type": "recipe"
+  },
+  {
+   "id": 244,
+   "name": "Rezept für Miasthmaticum",
+   "type": "recipe"
+  },
+  {
+   "id": 245,
+   "name": "Stirnreif (grün)",
+   "type": "jewelry"
+  },
+  {
+   "id": 246,
+   "name": "Buch",
+   "type": "document"
+  },
+  {
+   "id": 247,
+   "name": "Schmuck (grün)",
+   "type": "jewelry"
+  },
+  {
+   "id": 248,
+   "name": "Schwarze Statuette",
+   "type": "jewelry"
+  },
+  {
+   "id": 249,
+   "name": "Laterne",
+   "type": "light"
+  },
+  {
+   "id": 250,
+   "name": "Edelsteine",
+   "type": "jewelry"
+  },
+  {
+   "id": 251,
+   "name": "Ring (silber)",
+   "type": "jewelry"
+  },
+  {
+   "id": 252,
+   "name": "Salamanderstein",
+   "type": "misc"
+  },
+  {
+   "id": 253,
+   "name": "Brosche",
+   "type": "jewelry"
+  },
+  {
+   "id": 254,
+   "name": "Herzschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 255,
+   "name": "Schwert des Artherion",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 256,
+   "name": "Bogen des Artherion",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "bow",
+    "ranged"
+   ]
+  },
+  {
+   "id": 257,
+   "name": "Schwere Armbrust",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "crossbow",
+    "ranged"
+   ]
+  },
+  {
+   "id": 258,
+   "name": "Wurfaxt (golden)",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "axe",
+    "thrown",
+    "edged",
+    "ranged"
+   ]
+  },
+  {
+   "id": 259,
+   "name": "Schädelschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 260,
+   "name": "Kristall",
+   "type": "misc"
+  },
+  {
+   "id": 261,
+   "name": "Stab",
+   "type": "misc"
+  },
+  {
+   "id": 262,
+   "name": "Leuchtstab (grün)",
+   "type": "light"
+  },
+  {
+   "id": 263,
+   "name": "Leuchtstab (orange)",
+   "type": "light"
+  },
+  {
+   "id": 264,
+   "name": "Kristallkugel",
+   "type": "misc"
+  },
+  {
+   "id": 265,
+   "name": "Stirnband",
+   "type": "jewelry"
+  },
+  {
+   "id": 266,
+   "name": "Knochenschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 267,
+   "name": "Trockenwirselkraut",
+   "type": "herb"
+  },
+  {
+   "id": 268,
+   "name": "Klare Flüssigkeit",
+   "type": "alchemy"
+  },
+  {
+   "id": 269,
+   "name": "Amuletteil",
+   "type": "jewelry"
+  },
+  {
+   "id": 270,
+   "name": "Amuletteil",
+   "type": "jewelry"
+  },
+  {
+   "id": 271,
+   "name": "Amuletteil",
+   "type": "jewelry"
+  },
+  {
+   "id": 272,
+   "name": "Amuletteil",
+   "type": "jewelry"
+  },
+  {
+   "id": 273,
+   "name": "Gußeisenschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 274,
+   "name": "Orksäbel",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 275,
+   "name": "Orkschmuck",
+   "type": "jewelry"
+  },
+  {
+   "id": 276,
+   "name": "Orkbeil",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "axe",
+    "edged"
+   ]
+  },
+  {
+   "id": 277,
+   "name": "Gruufhai",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt",
+    "two_handed"
+   ]
+  },
+  {
+   "id": 278,
+   "name": "Ringelpanzer",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 279,
+   "name": "Salamanderstein",
+   "type": "misc"
+  },
+  {
+   "id": 280,
+   "name": "Zwergengoldschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 281,
+   "name": "Kupferschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 282,
+   "name": "Mondsichelamulett",
+   "type": "jewelry"
+  },
+  {
+   "id": 283,
+   "name": "Ork-Tuchrüstung",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 284,
+   "name": "Borndorn",
+   "type": "weapon",
+   "subtype": "thrown",
+   "groups": [
+    "polearm",
+    "thrown",
+    "ranged"
+   ]
+  },
+  {
+   "id": 285,
+   "name": "Ork-Lederrüstung",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 286,
+   "name": "Asthenilring",
+   "type": "jewelry"
+  },
+  {
+   "id": 287,
+   "name": "Edelsteine (grün)",
+   "type": "jewelry"
+  },
+  {
+   "id": 288,
+   "name": "Münzen (grün)",
+   "type": "misc"
+  },
+  {
+   "id": 289,
+   "name": "Fisch",
+   "type": "food"
+  },
+  {
+   "id": 290,
+   "name": "Fisch",
+   "type": "food"
+  },
+  {
+   "id": 291,
+   "name": "Otterfell",
+   "type": "misc"
+  },
+  {
+   "id": 292,
+   "name": "Ring (schwarz)",
+   "type": "jewelry"
+  },
+  {
+   "id": 293,
+   "name": "Luchsohr",
+   "type": "misc"
+  },
+  {
+   "id": 294,
+   "name": "Schlafsack",
+   "type": "tool"
+  },
+  {
+   "id": 295,
+   "name": "Kupferkessel",
+   "type": "tool"
+  },
+  {
+   "id": 296,
+   "name": "Superheiltrank",
+   "type": "potion"
+  },
+  {
+   "id": 297,
+   "name": "Dokument des Bannstrahlordens",
+   "type": "document"
+  },
+  {
+   "id": 298,
+   "name": "Streitkolben",
+   "type": "weapon",
+   "subtype": "blunt",
+   "groups": [
+    "blunt"
+   ]
+  },
+  {
+   "id": 299,
+   "name": "Runendokument",
+   "type": "document"
+  },
+  {
+   "id": 300,
+   "name": "Luchsschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 301,
+   "name": "Bogenschlüssel (silbern)",
+   "type": "key"
+  },
+  {
+   "id": 302,
+   "name": "Zangenschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 303,
+   "name": "Zinnschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 304,
+   "name": "Goldschlüssel (klein)",
+   "type": "key"
+  },
+  {
+   "id": 305,
+   "name": "Silberschlüssel (klein)",
+   "type": "key"
+  },
+  {
+   "id": 306,
+   "name": "Eisenschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 307,
+   "name": "Lowangen-Schlüssel",
+   "type": "key"
+  },
+  {
+   "id": 308,
+   "name": "Schlüssel (blau)",
+   "type": "key"
+  },
+  {
+   "id": 309,
+   "name": "Vierblättrige Einbeere (trocken)",
+   "type": "herb"
+  },
+  {
+   "id": 310,
+   "name": "Vierblättrige Einbeere (trocken)",
+   "type": "herb"
+  },
+  {
+   "id": 311,
+   "name": "Lederhose",
+   "type": "armor",
+   "subtype": "legs"
+  },
+  {
+   "id": 312,
+   "name": "Lederstiefel",
+   "type": "armor",
+   "subtype": "feet"
+  },
+  {
+   "id": 313,
+   "name": "Lederwams",
+   "type": "armor",
+   "subtype": "body"
+  },
+  {
+   "id": 314,
+   "name": "Pergamente",
+   "type": "document"
+  },
+  {
+   "id": 315,
+   "name": "Feuerpulver",
+   "type": "alchemy"
+  },
+  {
+   "id": 316,
+   "name": "Steinmedaillon",
+   "type": "jewelry"
+  },
+  {
+   "id": 317,
+   "name": "Orkbogen",
+   "type": "weapon",
+   "subtype": "bows",
+   "groups": [
+    "bow",
+    "ranged"
+   ]
+  },
+  {
+   "id": 318,
+   "name": "Dämonenbuch",
+   "type": "document"
+  },
+  {
+   "id": 319,
+   "name": "Magistratsdokument",
+   "type": "document"
+  },
+  {
+   "id": 320,
+   "name": "Edelstein",
+   "type": "jewelry"
+  },
+  {
+   "id": 321,
+   "name": "Spiegelamulett",
+   "type": "jewelry"
+  },
+  {
+   "id": 322,
+   "name": "Wein",
+   "type": "drink"
+  },
+  {
+   "id": 323,
+   "name": "Armreif (rot)",
+   "type": "jewelry"
+  },
+  {
+   "id": 324,
+   "name": "Armreif (grün)",
+   "type": "jewelry"
+  },
+  {
+   "id": 325,
+   "name": "Schlüsselbund",
+   "type": "key"
+  },
+  {
+   "id": 326,
+   "name": "Sumpfrantze",
+   "type": "misc"
+  },
+  {
+   "id": 327,
+   "name": "Helm",
+   "type": "armor",
+   "subtype": "head"
+  },
+  {
+   "id": 328,
+   "name": "Drachenklaue",
+   "type": "misc"
+  },
+  {
+   "id": 329,
+   "name": "Kult-Dokument",
+   "type": "document"
+  },
+  {
+   "id": 330,
+   "name": "Päckchen",
+   "type": "misc"
+  },
+  {
+   "id": 331,
+   "name": "Dokument",
+   "type": "document"
+  },
+  {
+   "id": 332,
+   "name": "Dokument",
+   "type": "document"
+  },
+  {
+   "id": 333,
+   "name": "Sumpfrantzendokument",
+   "type": "document"
+  },
+  {
+   "id": 334,
+   "name": "Heidekraut",
+   "type": "herb"
+  },
+  {
+   "id": 335,
+   "name": "Heidekraut",
+   "type": "herb"
+  },
+  {
+   "id": 336,
+   "name": "Noctrux-Dokument",
+   "type": "document"
+  },
+  {
+   "id": 337,
+   "name": "Kristallkugel",
+   "type": "misc"
+  },
+  {
+   "id": 338,
+   "name": "Rezept für Geldscheißer",
+   "type": "recipe"
+  },
+  {
+   "id": 339,
+   "name": "Geldscheißer",
+   "type": "misc"
+  },
+  {
+   "id": 340,
+   "name": "Schwert",
+   "type": "weapon",
+   "subtype": "swords",
+   "groups": [
+    "sword",
+    "edged"
+   ]
+  },
+  {
+   "id": 341,
+   "name": "Phiole",
+   "type": "alchemy"
+  },
+  {
+   "id": 342,
+   "name": "Wagenschmiere",
+   "type": "tool"
+  },
+  {
+   "id": 343,
+   "name": "Kurbel",
+   "type": "tool"
+  },
+  {
+   "id": 344,
+   "name": "Kette",
+   "type": "jewelry"
+  },
+  {
+   "id": 345,
+   "name": "Drachenkopfring",
+   "type": "jewelry"
+  },
+  {
+   "id": 346,
+   "name": "Dokument",
+   "type": "document"
+  },
+  {
+   "id": 347,
+   "name": "Flammenschlüssel",
+   "type": "key"
+  },
+  {
+   "id": 348,
+   "name": "Drachentöter",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 349,
+   "name": "Zweihänder",
+   "type": "weapon",
+   "subtype": "two_handed",
+   "groups": [
+    "sword",
+    "two_handed",
+    "edged"
+   ]
+  },
+  {
+   "id": 350,
+   "name": "Phexenhelm",
+   "type": "armor",
+   "subtype": "head"
+  },
+  {
+   "id": 351,
+   "name": "Phexenschild",
+   "type": "armor",
+   "subtype": "shield"
+  },
+  {
+   "id": 352,
+   "name": "Dukaten",
+   "type": "money"
+  }
+ ]
+}

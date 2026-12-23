@@ -1,0 +1,64 @@
+{
+ "titel": "Kapitel 24: Nach Tjolmar – Ingramoschs Tür, hinab ins Gewölbe",
+ "quelle": "Dracon (Star Trail, Tjolmar); ORTE_UND_EREIGNISSE.md TJ1; DUNGEONS.md 9 (FN1-1)",
+ "hinweis": "In Tiefhusen kauft die Gruppe Heiltränke und isst sich satt, dann geht es nach Tjolmar. An Ingramoschs Tür (5,13) öffnet ein unfreundlicher Zwerg, weil der Salamanderstein glüht; auf „Die Wahrheit“ schlägt er die Tür zu, die Gruppe bricht sie auf und gerät ins Gewölbe unter dem Haus, wo am Eingang ein Hinterhalt wartet.",
+ "start": "23_tiefhusen",
+ "schritte": [
+  {
+   "testhilfe": "win auto on"
+  },
+  {
+   "einkauf": [
+    [
+     146,
+     4
+    ]
+   ]
+  },
+  {
+   "satt": true
+  },
+  {
+   "reise": "Tjolmar"
+  },
+  {
+   "erwarte": {
+    "karte": "TJOLMAR"
+   }
+  },
+  {
+   "kontrollpunkt": "24_tjolmar"
+  },
+  {
+   "zeige_karte": true
+  },
+  {
+   "antworten": [
+    "Die Wahrheit",
+    "sie aufbrechen"
+   ]
+  },
+  {
+   "klopfe": [
+    5,
+    13
+   ]
+  },
+  {
+   "erwarte": {
+    "karte": "FINAL1"
+   }
+  },
+  {
+   "erwarte": {
+    "gegenstand": 346
+   }
+  },
+  {
+   "zeige_karte": true
+  },
+  {
+   "kontrollpunkt": "24_gewoelbe"
+  }
+ ]
+}

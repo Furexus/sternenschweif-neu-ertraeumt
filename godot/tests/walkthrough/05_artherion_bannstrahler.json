@@ -1,0 +1,32 @@
+{
+ "titel": "Kapitel 5: Artherions Hütte, dann in Gashok über Valpor zu Deregorn und dem Dokument",
+ "quelle": "Reihenfolge nach der Star-Trail-Komplettlösung (Lord Marcus Dracon); REISE_EREIGNISSE.md (A82, P87), ORTE_UND_EREIGNISSE.md 6 (G10, G11, G14), GESPRAECHE.md (GASINFO2)",
+ "start": "04_gashok_muehle",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"zeit": {"bis": 8}},
+  {"heiler": 2},
+  {"notheilung": true},
+  {"einkauf": [[45, 12]]},
+  {"erwarte": {"kasse_min": 200}},
+  {"antworten": ["Gut Freund", "Nicht alle sind so"]},
+  {"reise": 87},
+  {"erwarte": {"merker": "game_artherion_met", "wert": 1}},
+  {"erwarte": {"merker": "gashok_passer_by_questioned", "wert": 1}},
+  {"reise": "Gashok"},
+  {"erwarte": {"karte": "GASHOK"}},
+  {"antworten": ["foreigner", "getoff"]},
+  {"gespraech": "gashok.GASINFO2"},
+  {"erwarte": {"merker": "gashok_valpor_visits", "wert": 1}},
+  {"antworten": ["Seid Ihr Valpor", "Wir suchen nach einem", "Wo denn"]},
+  {"klopfe": [15, 26]},
+  {"erwarte": {"merker": "gashok_deregorn_house_unlocked", "wert": 1}},
+  {"zeit": {"bis": 19}},
+  {"antworten": ["Seid Ihr Deregorn", "Weil Ihr dann des Todes"]},
+  {"klopfe": [8, 15]},
+  {"erwarte": {"kampf": "won"}},
+  {"erwarte": {"merker": "gashok_deregorn_document_taken", "wert": 1}},
+  {"erwarte": {"gegenstand": 297}},
+  {"kontrollpunkt": "05_artherion_bannstrahler"}
+ ]
+}

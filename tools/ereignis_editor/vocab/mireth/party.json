@@ -1,0 +1,316 @@
+{
+ "_source": "Erzeugt von build_vocab_mireth.py aus docs/mireth/charaktere; danach frei anpassbar. Krankheiten und Gifte aus MIRETH_KRANKHEITEN_GIFTE_PFLANZEN.md.",
+ "companions": [
+  {
+   "id": "kael",
+   "name": "Kael"
+  },
+  {
+   "id": "elira",
+   "name": "Elira"
+  },
+  {
+   "id": "guardian",
+   "name": "Der Wächter"
+  },
+  {
+   "id": "juggler",
+   "name": "Der Gaukler"
+  },
+  {
+   "id": "healer",
+   "name": "Die Heilerin"
+  },
+  {
+   "id": "tracker",
+   "name": "Die Fährtenleserin"
+  },
+  {
+   "id": "guest",
+   "name": "Gast-NPC"
+  }
+ ],
+ "statuses": [
+  {
+   "id": "poisoned",
+   "name": "vergiftet (allgemein)",
+   "kind": "state"
+  },
+  {
+   "id": "sick",
+   "name": "krank (allgemein)",
+   "kind": "state"
+  },
+  {
+   "id": "exhausted",
+   "name": "erschöpft",
+   "kind": "state"
+  },
+  {
+   "id": "unconscious",
+   "name": "bewusstlos",
+   "kind": "state"
+  },
+  {
+   "id": "asleep",
+   "name": "schläft",
+   "kind": "state"
+  },
+  {
+   "id": "drunk",
+   "name": "betrunken",
+   "kind": "state"
+  },
+  {
+   "id": "frightened",
+   "name": "verängstigt",
+   "kind": "state"
+  },
+  {
+   "id": "panic",
+   "name": "in Panik",
+   "kind": "state"
+  },
+  {
+   "id": "bleeding",
+   "name": "blutet",
+   "kind": "state"
+  },
+  {
+   "id": "blind",
+   "name": "blind",
+   "kind": "state"
+  },
+  {
+   "id": "snow_blind",
+   "name": "schnee- bzw. salzblind",
+   "kind": "state"
+  },
+  {
+   "id": "wounded",
+   "name": "verwundet",
+   "kind": "state"
+  },
+  {
+   "id": "scarred",
+   "name": "vernarbt (dauerhaft)",
+   "kind": "state"
+  },
+  {
+   "id": "head_ache",
+   "name": "Kopfdrücken",
+   "kind": "disease",
+   "effect": "VER, IN und MU −10; Wissens- und Sinnesproben +10; 1–2 Tage",
+   "severity": "leicht",
+   "cause": "Hitze, Kälte ohne Kopfbedeckung, Schlafmangel, Zechen"
+  },
+  {
+   "id": "cold_ache",
+   "name": "Kaltweh",
+   "kind": "disease",
+   "effect": "ZÄH −10; Husten: Schleichen der Gruppe +15 schwerer (lockt Blemmyer an); 4–7 Tage; kann zu Brustfieber werden",
+   "severity": "leicht",
+   "cause": "Nässe und Kälte, Ansteckung in der Gruppe (10 % am Tag)"
+  },
+  {
+   "id": "chest_fever",
+   "name": "Brustfieber",
+   "kind": "disease",
+   "effect": "LE −2 am Tag, KK und ZÄH −15, Marschieren +20 schwerer; Krise",
+   "severity": "schwer",
+   "cause": "verschlepptes Kaltweh (5 % am Tag ohne Rast)"
+  },
+  {
+   "id": "marsh_fever",
+   "name": "Moorfieber",
+   "kind": "disease",
+   "effect": "Fieberschübe alle 3 Tage (ein Tag LE −3 und alle Proben +10), dazwischen fast gesund; kehrt nach Monaten zurück",
+   "severity": "mittel, chronisch",
+   "cause": "Stiche in Marsch und Moor, im Sommer"
+  },
+  {
+   "id": "wound_rot",
+   "name": "Wundbrand",
+   "kind": "disease",
+   "effect": "Wunde heilt nicht; LE −1 am Tag, ab Tag 3 −3; Krise",
+   "severity": "schwer",
+   "cause": "unversorgte Wunde (je Wunde 15 %), Tierbisse (bis 50 %)"
+  },
+  {
+   "id": "grave_fever",
+   "name": "Grabfieber",
+   "kind": "disease",
+   "effect": "Ausschlag (Schönheit −5), ZÄH −10, LE −1 am Tag; 5–8 Tage",
+   "severity": "mittel",
+   "cause": "Leichen anfassen, Gräber öffnen, Knochenwald, Schlachtfelder (10–25 %)"
+  },
+  {
+   "id": "black_breath",
+   "name": "Der Schwarze Hauch",
+   "kind": "disease",
+   "effect": "schwarze Beulen, LE −4 am Tag, alle Eigenschaften −15; Krise mit ZÄH +20 schwerer; ohne Pflege meist tödlich; das Dorf verschließt die Tore",
+   "severity": "tödlich",
+   "cause": "Flöhe (Rotpelze, Heerlager, Elendsviertel), Ansteckung (25 % am Tag)"
+  },
+  {
+   "id": "mouth_rot",
+   "name": "Mundfäule",
+   "kind": "disease",
+   "effect": "Zahnfleischbluten, Wunden heilen nur halb, KK −10; wird schlimmer, bis Frisches gegessen wird",
+   "severity": "mittel",
+   "cause": "über 20 Tage ohne frische Kost"
+  },
+  {
+   "id": "frostbite",
+   "name": "Frostbiss",
+   "kind": "disease",
+   "effect": "FF und GE −10; misslungene Krise: ein Finger oder Zeh ist verloren (FF −5 dauerhaft, Schönheit −5)",
+   "severity": "mittel",
+   "cause": "Kälte zwei Stufen über dem Wärmefaktor, nasse Füße im Eis"
+  },
+  {
+   "id": "sunstroke",
+   "name": "Sonnenstich",
+   "kind": "disease",
+   "effect": "am selben Tag: alle Proben +20, Durst doppelt; ein Tag Rast im Schatten heilt",
+   "severity": "leicht, akut",
+   "cause": "Wüste zur Mittagszeit ohne Kopfbedeckung, Durst über 60"
+  },
+  {
+   "id": "foam_rage",
+   "name": "Schäumwut",
+   "kind": "disease",
+   "effect": "Ausbruch nach 1–3 Wochen: Wasserscheu, Wutanfälle (Eigensinn: greift Gefährten an); fast immer tödlich, nur im Frühstadium heilbar",
+   "severity": "tödlich",
+   "cause": "Bisse von Wolf, Hund, Rotpelz (1–5 %)"
+  },
+  {
+   "id": "well_flux",
+   "name": "Brunnenruhr",
+   "kind": "disease",
+   "effect": "Durst doppelt so schnell, ZÄH −10, LE −1 am Tag; 4–6 Tage; Ansteckung über gemeinsames Wasser",
+   "severity": "mittel",
+   "cause": "verdorbenes Wasser, ein verdorbener Brunnen, Heerlager"
+  },
+  {
+   "id": "spore_fever",
+   "name": "Myzelfieber",
+   "kind": "disease",
+   "effect": "Husten, Zeitlosigkeit: im Kampf fällt jede dritte Aktion aus oder kommt doppelt; wochenlang; unbehandelt schleichend schlimmer. Pilzstecher wissen Rat",
+   "severity": "mittel, chronisch",
+   "cause": "Sporen im Myzelum (5 % je Tag am Saum, 20 % im Inneren)"
+  },
+  {
+   "id": "stillness",
+   "name": "Stillsucht",
+   "kind": "disease",
+   "effect": "Antrieb erlischt: Eigensinn „will nicht weitergehen\", Marschieren +20 schwerer; heilt nur durch Abstand zu den Feldern und durch Menschen, die einen rufen",
+   "severity": "mittel",
+   "cause": "zu langer Aufenthalt in den Stillen Feldern (ab dem dritten Tag)"
+  },
+  {
+   "id": "white_rot",
+   "name": "Weißholz",
+   "kind": "disease",
+   "effect": "Haut um die Wunde wird kreidig und hart; GE −5 je Woche; misslungene Krise: das Glied versteift dauerhaft. Heilung: Ausschneiden (Wunden heilen, schmerzhaft)",
+   "severity": "schwer",
+   "cause": "Splitter von Knochenholz, Wunden im Knochenwald (10 %)"
+  },
+  {
+   "id": "dusk_sleep",
+   "name": "Dämmerschlaf",
+   "kind": "poison",
+   "level": "2–3",
+   "delivery": "Trank, Klinge",
+   "effect": "Ziel schläft nach 1W3 Runden ein (Kampf: fällt aus, bis es geweckt oder getroffen wird); Überland: schläft 8 Stunden"
+  },
+  {
+   "id": "toad_numb",
+   "name": "Krötenstarre",
+   "kind": "poison",
+   "level": "2",
+   "delivery": "Klinge, Kontakt",
+   "effect": "Lähmung: eine Aktion je Runde weniger (siehe Kampf), GE −20; 1 Stunde"
+  },
+  {
+   "id": "burnroot",
+   "name": "Brennwurz",
+   "kind": "poison",
+   "level": "2",
+   "delivery": "Klinge",
+   "effect": "brennender Schmerz: LE −3 je Runde für 5 Runden"
+  },
+  {
+   "id": "grey_poppy",
+   "name": "Graumohnrauch",
+   "kind": "poison",
+   "level": "3",
+   "delivery": "Rauch (Topf)",
+   "effect": "Wahn: Ziel greift einen zufälligen Nachbarn an, Freund oder Feind; 1W6 Runden"
+  },
+  {
+   "id": "bleeder",
+   "name": "Blutgras",
+   "kind": "poison",
+   "level": "2",
+   "delivery": "Klinge",
+   "effect": "Blut gerinnt nicht: jede Wunde blutet (LE −1 je Runde und Wunde), bis sie versorgt ist"
+  },
+  {
+   "id": "mute_leaf",
+   "name": "Stummblatt",
+   "kind": "poison",
+   "level": "3",
+   "delivery": "Trank, Staub",
+   "effect": "Ziel kann für Stunden nicht sprechen. Sperrt Eliras Magie, denn Magie ist „Sprechen\". Die Stummen setzen es gegen Magier ein, bevor sie sie einmauern."
+  },
+  {
+   "id": "wilt",
+   "name": "Welke",
+   "kind": "poison",
+   "level": "2",
+   "delivery": "Trank",
+   "effect": "KK und ZÄH −20 für einen Tag; die Traglast sinkt, das Gepäck wird zu schwer"
+  },
+  {
+   "id": "dread",
+   "name": "Bangwurz",
+   "kind": "poison",
+   "level": "2",
+   "delivery": "Rauch, Trank",
+   "effect": "Furcht: Gegenprobe gegen Empfindsamkeit (Richtung hoch) oder Flucht; bei Tieren sicher"
+  },
+  {
+   "id": "blind_dust",
+   "name": "Blindstaub",
+   "kind": "poison",
+   "level": "1",
+   "delivery": "Staub (Wurf)",
+   "effect": "Ziel ist 1W3 Runden blind (Angriff und Verteidigung +40 schwerer)"
+  },
+  {
+   "id": "slow_death",
+   "name": "Grabwachs",
+   "kind": "poison",
+   "level": "5",
+   "delivery": "Trank",
+   "effect": "schleichend: drei Tage lang nichts, dann LE −5 am Tag bis zum Tod; nur mit hoher QS zu erkennen und zu heilen. Ein Meuchlergift für die Handlung"
+  },
+  {
+   "id": "time_dew",
+   "name": "Myzeltau",
+   "kind": "poison",
+   "level": "3",
+   "delivery": "Klinge, Kontakt",
+   "effect": "Das Ziel verliert den Takt: 1W6 Runden lang würfelt es jede Runde, ob es handelt (50 %)"
+  },
+  {
+   "id": "manticore_venom",
+   "name": "Mantikorgift",
+   "kind": "poison",
+   "level": "4",
+   "delivery": "Klinge (nur Giftdolch)",
+   "effect": "LE −4 je Runde für 3 Runden, dazu Krötenstarre"
+  }
+ ]
+}

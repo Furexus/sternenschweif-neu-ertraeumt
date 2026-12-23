@@ -1,0 +1,62 @@
+[gd_scene load_steps=16 format=3 uid="uid://wa8jvtw0vibc"]
+
+[ext_resource type="Script" uid="uid://cj5wgp3q28gd0" path="res://world/world.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://du23s6d2lxxl3" path="res://world/clock.gd" id="2_clock"]
+[ext_resource type="Script" uid="uid://cxt7gx3isjyqh" path="res://world/condition_system.gd" id="4_conditions"]
+[ext_resource type="Script" uid="uid://dka4a7u8tumfo" path="res://world/needs_system.gd" id="5_needs"]
+[ext_resource type="Script" uid="uid://c1y2bugspxjqa" path="res://world/weather_system.gd" id="6_weather"]
+[ext_resource type="Script" uid="uid://ch8jmgd35foag" path="res://world/timer_system.gd" id="7_timers"]
+[ext_resource type="Script" uid="uid://dmgcj5s84201n" path="res://world/item_system.gd" id="8_items"]
+[ext_resource type="Script" uid="uid://bpo6e61imxyl7" path="res://world/trade_system.gd" id="9_trade"]
+[ext_resource type="Script" uid="uid://d388rgn2rqr1s" path="res://world/inn_system.gd" id="10_inns"]
+[ext_resource type="Script" uid="uid://ekwj58fwjqfu" path="res://world/jail_system.gd" id="11_jail"]
+[ext_resource type="Script" uid="uid://jsbv0l5ovcxp" path="res://world/event_clock_system.gd" id="12_event_clock"]
+[ext_resource type="Script" uid="uid://bbia0ay6mg5na" path="res://world/talk_system.gd" id="13_talks"]
+[ext_resource type="Script" uid="uid://du532lugl7kgd" path="res://world/diary_system.gd" id="14_diary"]
+[ext_resource type="Script" path="res://world/roll_log.gd" id="16_rolls"]
+[ext_resource type="Script" uid="uid://k20a4dn8xma5" path="res://world/level_up_system.gd" id="15_level_up"]
+
+[node name="World" type="Node"]
+script = ExtResource("1_world")
+
+[node name="Clock" type="Node" parent="."]
+script = ExtResource("2_clock")
+
+[node name="Conditions" type="Node" parent="."]
+script = ExtResource("4_conditions")
+
+[node name="Needs" type="Node" parent="."]
+script = ExtResource("5_needs")
+
+[node name="Weather" type="Node" parent="."]
+script = ExtResource("6_weather")
+
+[node name="Timers" type="Node" parent="."]
+script = ExtResource("7_timers")
+
+[node name="Items" type="Node" parent="."]
+script = ExtResource("8_items")
+
+[node name="Trade" type="Node" parent="."]
+script = ExtResource("9_trade")
+
+[node name="Inns" type="Node" parent="."]
+script = ExtResource("10_inns")
+
+[node name="Jail" type="Node" parent="."]
+script = ExtResource("11_jail")
+
+[node name="EventClock" type="Node" parent="."]
+script = ExtResource("12_event_clock")
+
+[node name="Talks" type="Node" parent="."]
+script = ExtResource("13_talks")
+
+[node name="Diary" type="Node" parent="."]
+script = ExtResource("14_diary")
+
+[node name="RollLog" type="Node" parent="."]
+script = ExtResource("16_rolls")
+
+[node name="LevelUp" type="Node" parent="."]
+script = ExtResource("15_level_up")

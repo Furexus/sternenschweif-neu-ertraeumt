@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogTopicList" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://events/dialog_topic_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://events/dialog_topic_rule.gd" id="2_rule"]
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+topic = 16
+label = "Svellttal"
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+set_flag = &"game_svellttal_hint"
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+topic = 44
+label = "Ingramosch"
+when_set = Array[StringName]([&"kvirasim_intro_topics_2"])
+
+[resource]
+script = ExtResource("1_list")
+note = "Themen zu Gesprächsbeginn in Norhus (Original: Ort 18)"
+replaces_default = true
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3")])

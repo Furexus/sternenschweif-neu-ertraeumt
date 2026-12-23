@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://combat/dice/chrome_shine.gdshader" id="1_shader"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_shader")
+shader_parameter/progress = -1.0
+shader_parameter/extent = Vector2(100, 20)
+shader_parameter/band_width = 0.15
+shader_parameter/slant = 0.35
+shader_parameter/shine_color = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.9

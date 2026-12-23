@@ -1,0 +1,905 @@
+{
+ "_source": "Erzeugt von build_vocab.py aus den DSA-Referenzdaten; danach frei anpassbar.",
+ "spell_categories": [
+  {
+   "id": "antimagie",
+   "name": "Antimagie"
+  },
+  {
+   "id": "beherrschung",
+   "name": "Beherrschung"
+  },
+  {
+   "id": "daemonologie",
+   "name": "Dämonologie"
+  },
+  {
+   "id": "elemente",
+   "name": "Elemente"
+  },
+  {
+   "id": "bewegung",
+   "name": "Bewegung"
+  },
+  {
+   "id": "heilung",
+   "name": "Heilung"
+  },
+  {
+   "id": "hellsicht",
+   "name": "Hellsicht"
+  },
+  {
+   "id": "illusion",
+   "name": "Illusion"
+  },
+  {
+   "id": "kampf",
+   "name": "Kampf"
+  },
+  {
+   "id": "verstaendigung",
+   "name": "Verständigung"
+  },
+  {
+   "id": "verwandlung",
+   "name": "Verwandlung"
+  },
+  {
+   "id": "veraenderung",
+   "name": "Veränderung"
+  }
+ ],
+ "spells": [
+  {
+   "id": 1,
+   "name": "Beherrschung",
+   "category": "antimagie",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Destructibo",
+   "category": "antimagie",
+   "check": [
+    "cleverness",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Gardianum",
+   "category": "antimagie",
+   "check": [
+    "intuition",
+    "charisma",
+    "strength"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Illusion",
+   "category": "antimagie",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Verwandlung",
+   "category": "antimagie",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Bann und Fessel",
+   "category": "beherrschung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "strength"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Bannbaladin",
+   "category": "beherrschung",
+   "check": [
+    "intuition",
+    "charisma",
+    "charisma"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Böser Blick",
+   "category": "beherrschung",
+   "check": [
+    "courage",
+    "charisma",
+    "charisma"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Große Gier",
+   "category": "beherrschung",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Große Verwirrung",
+   "category": "beherrschung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Herr der Tiere",
+   "category": "beherrschung",
+   "check": [
+    "courage",
+    "courage",
+    "charisma"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Horriphobus",
+   "category": "beherrschung",
+   "check": [
+    "courage",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Magischer Raub",
+   "category": "beherrschung",
+   "check": [
+    "courage",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Respondami",
+   "category": "beherrschung",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Sanftmut",
+   "category": "beherrschung",
+   "check": [
+    "courage",
+    "charisma",
+    "charisma"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Somnigravis",
+   "category": "beherrschung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "charisma"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Zwingtanz",
+   "category": "beherrschung",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Furor Blut",
+   "category": "daemonologie",
+   "check": [
+    "courage",
+    "courage",
+    "charisma"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Geister Bannen",
+   "category": "daemonologie",
+   "check": [
+    "courage",
+    "courage",
+    "charisma"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Geister Rufen",
+   "category": "daemonologie",
+   "check": [
+    "courage",
+    "courage",
+    "charisma"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Heptagon",
+   "category": "daemonologie",
+   "check": [
+    "courage",
+    "courage",
+    "charisma"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Krähenruf",
+   "category": "daemonologie",
+   "check": [
+    "courage",
+    "charisma",
+    "charisma"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Skelettarius",
+   "category": "daemonologie",
+   "check": [
+    "courage",
+    "courage",
+    "charisma"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Elementare",
+   "category": "elemente",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Nihilatio",
+   "category": "elemente",
+   "check": [
+    "cleverness",
+    "strength",
+    "strength"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Solidirid",
+   "category": "elemente",
+   "check": [
+    "intuition",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Axxeleratus",
+   "category": "bewegung",
+   "check": [
+    "cleverness",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Foramen",
+   "category": "bewegung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Motoricus",
+   "category": "bewegung",
+   "check": [
+    "cleverness",
+    "dexterity",
+    "strength"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Spurlos",
+   "category": "bewegung",
+   "check": [
+    "intuition",
+    "agility",
+    "agility"
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Transversalis",
+   "category": "bewegung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Über Eis",
+   "category": "bewegung",
+   "check": [
+    "cleverness",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Balsam",
+   "category": "heilung",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Hexenspeichel",
+   "category": "heilung",
+   "check": [
+    "intuition",
+    "charisma",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Klarum Purum",
+   "category": "heilung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Ruhe Körper",
+   "category": "heilung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "strength"
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Tiere Heilen",
+   "category": "heilung",
+   "check": [
+    "courage",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Adleraug",
+   "category": "hellsicht",
+   "check": [
+    "cleverness",
+    "intuition",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Analüs",
+   "category": "hellsicht",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "intuition"
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Eigenschaften",
+   "category": "hellsicht",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Exposami",
+   "category": "hellsicht",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "intuition"
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Odem Arcanum",
+   "category": "hellsicht",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Penetrizzel",
+   "category": "hellsicht",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Sensibar",
+   "category": "hellsicht",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Chamaeleoni",
+   "category": "illusion",
+   "check": [
+    "intuition",
+    "charisma",
+    "agility"
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Duplicatus",
+   "category": "illusion",
+   "check": [
+    "cleverness",
+    "charisma",
+    "agility"
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Harmlos",
+   "category": "illusion",
+   "check": [
+    "cleverness",
+    "charisma",
+    "agility"
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Hexenknoten",
+   "category": "illusion",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Blitz",
+   "category": "kampf",
+   "check": [
+    "cleverness",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Ecliptifactus",
+   "category": "kampf",
+   "check": [
+    "courage",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Eisenrost",
+   "category": "kampf",
+   "check": [
+    "cleverness",
+    "charisma",
+    "agility"
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Fulminictus",
+   "category": "kampf",
+   "check": [
+    "cleverness",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Ignifaxius",
+   "category": "kampf",
+   "check": [
+    "cleverness",
+    "agility",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 54,
+   "name": "Plumbumbarum",
+   "category": "kampf",
+   "check": [
+    "charisma",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 55,
+   "name": "Radau",
+   "category": "kampf",
+   "check": [
+    "courage",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 56,
+   "name": "Saft Kraft",
+   "category": "kampf",
+   "check": [
+    "courage",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Scharfes Auge",
+   "category": "kampf",
+   "check": [
+    "intuition",
+    "agility",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 58,
+   "name": "Hexenblick",
+   "category": "verstaendigung",
+   "check": [
+    "intuition",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Nekropathia",
+   "category": "verstaendigung",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Adler Wolf",
+   "category": "verwandlung",
+   "check": [
+    "courage",
+    "intuition",
+    "agility"
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Arcano",
+   "category": "verwandlung",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 62,
+   "name": "Armatrutz",
+   "category": "verwandlung",
+   "check": [
+    "intuition",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 63,
+   "name": "CH steigern",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "charisma"
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Feuerbann",
+   "category": "verwandlung",
+   "check": [
+    "courage",
+    "courage",
+    "strength"
+   ]
+  },
+  {
+   "id": 65,
+   "name": "FF steigern",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 66,
+   "name": "GE steigern",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "agility"
+   ]
+  },
+  {
+   "id": 67,
+   "name": "IN steigern",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 68,
+   "name": "KK steigern",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "strength"
+   ]
+  },
+  {
+   "id": 69,
+   "name": "KL steigern",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 70,
+   "name": "MU steigern",
+   "category": "verwandlung",
+   "check": [
+    "courage",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 71,
+   "name": "Mutabili",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "agility",
+    "strength"
+   ]
+  },
+  {
+   "id": 72,
+   "name": "Paralü",
+   "category": "verwandlung",
+   "check": [
+    "intuition",
+    "charisma",
+    "strength"
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Salander",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "intuition",
+    "charisma"
+   ]
+  },
+  {
+   "id": 74,
+   "name": "See und Fluss",
+   "category": "verwandlung",
+   "check": [
+    "courage",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 75,
+   "name": "Visibili",
+   "category": "verwandlung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "agility"
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Abvenenum",
+   "category": "veraenderung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 77,
+   "name": "Aeolitus",
+   "category": "veraenderung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "strength"
+   ]
+  },
+  {
+   "id": 78,
+   "name": "Brenne",
+   "category": "veraenderung",
+   "check": [
+    "courage",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 79,
+   "name": "Claudibus",
+   "category": "veraenderung",
+   "check": [
+    "cleverness",
+    "dexterity",
+    "strength"
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Dunkelheit",
+   "category": "veraenderung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 81,
+   "name": "Erstarre",
+   "category": "veraenderung",
+   "check": [
+    "courage",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 82,
+   "name": "Flim Flam",
+   "category": "veraenderung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "dexterity"
+   ]
+  },
+  {
+   "id": 83,
+   "name": "Schmelze",
+   "category": "veraenderung",
+   "check": [
+    "courage",
+    "cleverness",
+    "strength"
+   ]
+  },
+  {
+   "id": 84,
+   "name": "Silentium",
+   "category": "veraenderung",
+   "check": [
+    "cleverness",
+    "cleverness",
+    "charisma"
+   ]
+  },
+  {
+   "id": 85,
+   "name": "Sturmgebrüll",
+   "category": "veraenderung",
+   "check": [
+    "cleverness",
+    "charisma",
+    "strength"
+   ]
+  }
+ ]
+}

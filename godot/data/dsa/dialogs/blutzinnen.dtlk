@@ -1,0 +1,337 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "blutzinnen",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "blutzinnen.BLUT_0",
+   "title": "BLUT_0 · Thurazz",
+   "notes": "Dialogbaum BLUT.TLK, Partner 0 (Ablauf: Kopf von gespraeche_baeume.py).\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "mc": 2,
+    "party": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 124
+     },
+     "tolerance": null,
+     "next": {
+      "greeting": "text_1"
+     },
+     "dsa": {
+      "tlk": "BLUT.TLK",
+      "partner": 0
+     },
+     "where": "BZ2-3: Zellentrakt (1,13)/(1,14)",
+     "name_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 0
+      }
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 3
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 4
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_3",
+      "o3": "text_4",
+      "cancelled": "text_2"
+     },
+     "cancelable": true
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 8
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 9
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_4",
+      "cancelled": "text_2"
+     },
+     "cancelable": true
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "party_1"
+     }
+    },
+    "party_1": {
+     "type": "party",
+     "action": "join",
+     "npc": "thurazz",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "blutzinnen.BLUT_1",
+   "title": "BLUT_1 · Praiodan vom Tann",
+   "notes": "Dialogbaum BLUT.TLK, Partner 1 (Ablauf: Kopf von gespraeche_baeume.py). Praiodan ist NPC 3 der Engine (Wortliste: orc_cave_warrior).\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "mc": 2,
+    "party": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 126
+     },
+     "tolerance": null,
+     "next": {
+      "greeting": "text_1"
+     },
+     "dsa": {
+      "tlk": "BLUT.TLK",
+      "partner": 1
+     },
+     "where": "BZ2-3: Zellentrakt (1,19)/(1,20)",
+     "name_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 10
+      }
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 12
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 13
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 14
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_3",
+      "o3": "text_4",
+      "cancelled": "text_2"
+     },
+     "cancelable": true
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 15
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 18
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BLUT.TLK",
+         "index": 19
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_4",
+      "cancelled": "text_2"
+     },
+     "cancelable": true
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BLUT.TLK",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "party_1"
+     }
+    },
+    "party_1": {
+     "type": "party",
+     "action": "join",
+     "npc": "orc_cave_warrior",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://locations/map_loader.gd" id="1_map"]
+[ext_resource type="Resource" path="res://audio/music/dsa/042_SWAMP.tres" id="2_music"]
+
+[node name="NATURE" type="Node3D"]
+script = ExtResource("1_map")
+map = "NATURE"
+place = 1
+start_field = Vector2i(41, 31)
+start_facing = 2
+dungeon_number = 4
+palette = "NATPAL"
+music = ExtResource("2_music")
+water_event_file = "res://data/dsa/events/dungeon_suempfe.devt"
+water_event_id = "suempfe.SU-15"
+
+[node name="Props" type="Node3D" parent="."]

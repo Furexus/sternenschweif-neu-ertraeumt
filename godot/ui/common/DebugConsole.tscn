@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/common/debug_console.gd" id="1_console"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_console"]
+bg_color = Color(0, 0, 0, 0.85)
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[node name="DebugConsole" type="CanvasLayer"]
+script = ExtResource("1_console")
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_console")
+
+[node name="Lines" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Output" type="Label" parent="Panel/Lines/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+clip_text = true
+vertical_alignment = 2
+
+[node name="Input" type="LineEdit" parent="Panel/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Befehl (help)"
+keep_editing_on_text_submit = true

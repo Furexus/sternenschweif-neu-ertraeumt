@@ -1,0 +1,6413 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "final1",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §9 Ebene 1); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "final1.FN1-1",
+   "title": "FN1-1 · Der Hinterhalt am Eingang",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "counter": 1,
+    "text": 1,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Gleich nach dem Betreten (`tjolmar_vault_entered` = 1, gesetzt von TJ1; im Bildaufbau)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tjolmar_vault_entered",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "text_1"
+     },
+     "groups": [
+      {
+       "monster": 64,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 119,
+       "count": 3,
+       "band": 2,
+       "round": 0
+      }
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tjolmar_vault_entered",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 85
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 346,
+     "count": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-2",
+   "title": "FN1-2 · Die Haustür (28,0)",
+   "notes": "Ja vor dem Endkampf: zurück ins Haus (Ortstyp 6 Wohnhaus in Tjolmar, Feld (5,12), Blick Nord; das Original räumt vorher Grafik- und Ansichtswerte auf – im Port nichts nötig). Ja nach dem Endkampf (`final1_final_fight_won`): danach startet das Spiel das Outro (INTRO_OUTRO.md). Nein: ein Feld zurück (y := 1).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "text": 3,
+    "mc": 1,
+    "if": 3,
+    "travel_to": 3,
+    "media": 10,
+    "set_flag": 1,
+    "counter": 1,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Öffnen der Tür (28,0)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 116
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_1",
+      "o2": "travel_to_3"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_completed",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "travel_to_1",
+      "false": "if_2"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "TJOLMAR",
+     "x": 5,
+     "y": 12,
+     "dir": 0,
+     "special": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_final_fight_won",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "travel_to_2"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO01",
+     "next": {
+      "out": "media_2"
+     },
+     "speech": [
+      45,
+      49
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 0
+      }
+     ]
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO02",
+     "next": {
+      "out": "media_3"
+     },
+     "speech": [
+      46,
+      51
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 1
+      }
+     ]
+    },
+    "media_3": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO03",
+     "next": {
+      "out": "media_4"
+     },
+     "speech": [
+      47
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 2
+      }
+     ]
+    },
+    "media_4": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO04",
+     "next": {
+      "out": "media_5"
+     },
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 3
+      }
+     ]
+    },
+    "media_5": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO05",
+     "next": {
+      "out": "media_6"
+     },
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 4
+      }
+     ]
+    },
+    "media_6": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO06",
+     "next": {
+      "out": "media_7"
+     },
+     "speech": [
+      50
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 5
+      }
+     ]
+    },
+    "media_7": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO07",
+     "next": {
+      "out": "media_8"
+     },
+     "speech": [
+      48
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 6
+      }
+     ]
+    },
+    "media_8": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO08",
+     "next": {
+      "out": "media_9"
+     },
+     "speech": [
+      52
+     ],
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 7
+      }
+     ]
+    },
+    "media_9": {
+     "type": "media",
+     "kind": "video",
+     "file": "OUTRO09",
+     "next": {
+      "out": "set_flag_1"
+     },
+     "subtitle_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 8
+      }
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "several_groups",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "media_10"
+     }
+    },
+    "media_10": {
+     "type": "media",
+     "kind": "music",
+     "file": "MUSIC",
+     "index": 40,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "media_10"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_completed",
+     "value": true,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_days_since_stone_lost",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "OUTRO.LTX",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "game_won",
+     "next": {}
+    },
+    "travel_to_2": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "TJOLMAR",
+     "x": 5,
+     "y": 12,
+     "dir": 0,
+     "special": "",
+     "next": {}
+    },
+    "travel_to_3": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "FINAL1",
+     "x": 28,
+     "y": 1,
+     "dir": null,
+     "special": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-3-30-20",
+   "title": "FN1-3-30-20 · Die Fallen-Treppe (30,20)",
+   "notes": "Jeder Held wird zu einer eigenen Gruppe; jede landet auf einem zufälligen Feld der Liste (6,1), (18,3), (13,2), (29,7), (6,7), (9,8), (13,8), (6,17), (7,19), (17,17) – Engine scatter_groups.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "effect_1"
+     },
+     "where": "Blick auf die Treppe (30,20) (Objektcode 0x64)"
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "scatter_groups",
+     "args": [
+      "6,1",
+      "18,3",
+      "13,2",
+      "29,7",
+      "6,7",
+      "9,8",
+      "13,8",
+      "6,17",
+      "7,19",
+      "17,17"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-4",
+   "title": "FN1-4 · Der Troll auf der Truhe (1,6)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "combat": 1,
+    "text": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (1,6), bis zum Sieg (`final1_troll_defeated`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_troll_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "curiosity"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "170",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 103
+      }
+     ],
+     "next": {
+      "out": "combat_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1:gen}",
+      "{hero:select_hero_1:seine}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_troll_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-5",
+   "title": "FN1-5 · Das Totenkopf-Ornament",
+   "notes": "Stufe `final1_skull_ornament_stage`. Haken gezogen: `final1_hooks_state` := 1, der gewählte Held hält die Haken (Engine hook_holder). Bei Nein oder nach Stufe 2 → Stufe 3. +10 Min.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "select_hero": 4,
+    "effect": 4,
+    "if": 3,
+    "hidden_check": 2,
+    "text": 13,
+    "counter": 3,
+    "mc": 3,
+    "set_flag": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "effect_1"
+     },
+     "where": "Blick auf (15,1) oder (15,3) (Objektcode 0x66)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_skull_ornament_stage",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "hidden_check_1",
+      "false": "if_2"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 8
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_1",
+      "success": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 75
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 76
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_skull_ornament_stage",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_skull_ornament_stage",
+     "op": "set",
+     "value": 3,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_skull_ornament_stage",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "hidden_check_2",
+      "false": "if_3"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 12
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_3",
+      "success": "text_4"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 77
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 78
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihn}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "final1_skull_ornament_stage",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 79
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_6",
+      "o2": "counter_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 83
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 80
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2:er}",
+      "{hero:select_hero_2}"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_hooks_state",
+     "value": true,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "hook_holder",
+     "args": [
+      "select_hero_2"
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_skull_ornament_stage",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "text_11"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 81
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_9",
+      "o2": "counter_2"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 83
+      }
+     ],
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 82
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_3:er}"
+     ]
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final1_hooks_state",
+     "value": true,
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "hook_holder",
+     "args": [
+      "select_hero_3"
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 79
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_12",
+      "o2": "counter_2"
+     }
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_13"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 83
+      }
+     ],
+     "next": {
+      "out": "select_hero_4"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 80
+      }
+     ],
+     "next": {
+      "out": "set_flag_3"
+     },
+     "text_args": [
+      "{hero:select_hero_4:er}",
+      "{hero:select_hero_4}"
+     ]
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "final1_hooks_state",
+     "value": true,
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "hook_holder",
+     "args": [
+      "select_hero_4"
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-5-Weiter",
+   "title": "FN1-5-Weiter · Die Haken schnappen zurück",
+   "notes": "{hook_holder} = Held, der die Haken hält.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "text": 1,
+    "counter": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Die Gruppe des Hakenhalters betritt (16,2), (17,1), (17,2) oder (17,3)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_hooks_state",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "kind": "engine",
+       "name": "hook_holder_in_moving_group",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 84
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     },
+     "text_args": [
+      "{hook_holder}",
+      "{hook_holder:seine}"
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_hooks_state",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "hook_holder",
+     "args": [
+      "none"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-6-Fallen",
+   "title": "FN1-6-Fallen · Das Gitter fällt",
+   "notes": "Gitter (19,1) unten (Feldobjekt 22, Kachel 0x3e), Geräusch 0xa5, `final1_hooks_state` := 2. Wer dann noch die Haken hält: W4 LE.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 3,
+    "map_change": 1,
+    "media": 1,
+    "counter": 1,
+    "text": 3,
+    "set_flag": 1,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (18,1)/(19,2) (erstes Fallen) bzw. (20,2)/(21,1) (zweites Fallen), solange das Gitter oben ist"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_hooks_state",
+       "op": "!=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_grate_fallen_once",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "hook_holder_on",
+       "args": [
+        "15",
+        "2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 19,
+     "y": 1,
+     "change": "tile",
+     "value": "0x3e",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 165,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_hooks_state",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 65
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_grate_fallen_once",
+     "value": true,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 66
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 123
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hook_holder}",
+      "{hook_holder:er}",
+      "{hook_holder:ihn}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "hook_holder_damage",
+     "args": [
+      "1W4"
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "hook_holder",
+     "args": [
+      "none"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-6",
+   "title": "FN1-6 · Das Gitter (19,1)",
+   "notes": "Hochschieben gelingt nur, wenn der Hakenhalter in einer anderen Gruppe auf (15,2) steht (die Gruppe muss sich teilen): Gitter oben (Feldobjekt 13, Kachel 0x41), `final1_hooks_state` := 0. Jede Wahl: +10 Min.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "text": 5,
+    "mc": 1,
+    "if": 1,
+    "effect": 3,
+    "map_change": 1,
+    "counter": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf das Gitter (19,1) (Objektcode 0x65)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 67
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "FINAL.LTX",
+         "index": 68
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "FINAL.LTX",
+         "index": 69
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "FINAL.LTX",
+         "index": 70
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1",
+      "o2": "effect_2",
+      "o3": "effect_3"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_hooks_state",
+       "op": "==",
+       "value": 2
+      },
+      {
+       "kind": "engine",
+       "name": "hook_holder_on",
+       "args": [
+        "15",
+        "2"
+       ],
+       "value": true
+      },
+      {
+       "kind": "engine",
+       "name": "hook_holder_other_group",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 74
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 19,
+     "y": 1,
+     "change": "tile",
+     "value": "0x41",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_hooks_state",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 73
+      }
+     ],
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 71
+      }
+     ],
+     "next": {}
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 72
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-7",
+   "title": "FN1-7 · Der Dornenbaum",
+   "notes": "`final1_thorn_tree_state`: 0 unberührt, 1 untersucht, 2 Schlüssel genommen. Gift 2 = Araxgift (DSA-Giftliste, Index 2).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 2,
+    "text": 6,
+    "mc": 2,
+    "select_hero": 2,
+    "effect": 6,
+    "counter": 2,
+    "hidden_check": 1,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (17,2) (Objektcode 0x67, F1BUSH)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_thorn_tree_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 86
+      },
+      {
+       "file": "FINAL.LTX",
+       "index": 87
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 89
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 88
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seinem}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "arax_poison",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-4",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_thorn_tree_state",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_thorn_tree_state",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 90
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 11,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_5",
+      "fail": "text_6"
+     },
+     "ref": "select_hero_2"
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 347,
+     "count": 1,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_thorn_tree_state",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 92
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 91
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:ihm}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "status_add",
+     "status": "arax_poison",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-3",
+     "next": {
+      "out": "receive_item_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-8-Wand",
+   "title": "FN1-8-Wand · Die Ast-Wände",
+   "notes": "Richtige Reihenfolge (30,0) → (29,3) → (31,2) öffnet die Wand (27,2) (Stufe 3); falsche Wand: Stufe 0. +10 Min.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "effect": 1,
+    "if": 5,
+    "text": 4,
+    "counter": 6,
+    "map_change": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "effect_1"
+     },
+     "where": "Blick auf eine Wand F1WALL6 (Objektcode 0x69) in (26–31, 0–4) – Godot übergibt das Feld in tmp_field_x/tmp_field_y"
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 30
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "if_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_branch_walls_stage",
+       "op": "==",
+       "value": 0
+      },
+      {
+       "kind": "counter",
+       "counter": "final1_branch_walls_stage",
+       "op": "==",
+       "value": 4
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "counter_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 93
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 29
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "==",
+       "value": 3
+      },
+      {
+       "kind": "counter",
+       "counter": "final1_branch_walls_stage",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 93
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 2,
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 31
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "==",
+       "value": 2
+      },
+      {
+       "kind": "counter",
+       "counter": "final1_branch_walls_stage",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "if_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 95
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 27,
+     "y": 2,
+     "change": "tile",
+     "value": "0x3A",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": ">=",
+       "value": 28
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "<=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "counter_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 94
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-8-Feld",
+   "title": "FN1-8-Feld · Die Ast-Wand schließt sich / öffnet sich",
+   "notes": "Ab Stufe 3: (25,1)/(25,3)/(26,1)/(26,3)/(26,4) und niemand auf (26,2)/(27,2) → Wand zu (Stufe 4, Geräusch 0x7c). Stufe 4: von (26,2) aus wieder offen (Stufe 5). Stufe 5: (28,1)/(29,1)/(29,2) → zu (Stufe 0).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 3,
+    "text": 3,
+    "media": 2,
+    "map_change": 3,
+    "counter": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (25,1), (25,3), (26,1), (26,3), (26,4), (26,2), (28,1), (29,1), (29,2) – Godot übergibt das Feld in tmp_field_x/tmp_field_y"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_branch_walls_stage",
+       "op": "==",
+       "value": 3
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "<=",
+       "value": 26
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "!=",
+       "value": 2
+      },
+      {
+       "kind": "engine",
+       "name": "no_group_on",
+       "args": [
+        "26,2",
+        "27,2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 96
+      }
+     ],
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 124,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 27,
+     "y": 2,
+     "change": "restore",
+     "value": "",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 4,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_branch_walls_stage",
+       "op": "==",
+       "value": 4
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 26
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 97
+      }
+     ],
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 27,
+     "y": 2,
+     "change": "tile",
+     "value": "0x3A",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 5,
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_branch_walls_stage",
+       "op": "==",
+       "value": 5
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": ">=",
+       "value": 28
+      }
+     ],
+     "next": {
+      "true": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 96
+      }
+     ],
+     "next": {
+      "out": "media_2"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 124,
+     "next": {
+      "out": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 27,
+     "y": 2,
+     "change": "restore",
+     "value": "",
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "final1_branch_walls_stage",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-9",
+   "title": "FN1-9 · Der blaue Gong",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "text": 5,
+    "mc": 2,
+    "if": 2,
+    "combat": 1,
+    "media": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf eine Wand F1WALL7 (Objektcode 0x68) – Godot übergibt das Feld in tmp_field_x/tmp_field_y"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 98
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_field_x",
+       "op": "==",
+       "value": 13
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_field_y",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 99
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 100
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "field",
+       "fields": "10,0; 10,3; 12,3"
+      },
+      {
+       "kind": "flag",
+       "flag": "final1_guards_8_6_defeated",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final1_guards_14_6_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 100,
+       "count": 4,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 119,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 101
+      }
+     ],
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 150,
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_guards_8_6_defeated",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final1_guards_14_6_defeated",
+     "value": true,
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 102
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-10",
+   "title": "FN1-10 · Die Hesinde-Statue (5,13)",
+   "notes": "Nur bei Hesinde ≥ 100. Hat ein verfügbarer Magiebegabter ≥ 4 AE: AE-Opfer (AE-Maximum −4 dauerhaft, Schmelze auf 15 bzw. +2, Aberglaube −1 wenn > 2, +50 AP), sonst LE-Opfer (LE-Maximum −7, KL +1 wenn < 17, sonst Aberglaube −1, +50 AP). Zu wenig AE/LE: der Held fällt auf 1 LE (AE-Fall auch AE −4), Aberglaube +1. Jede Gruppe +20 AP – auch nach Nein, im Original bei jedem Herantreten (im Port einmal, F54). +15 Min. Andere Statuen (Code 0x6a): nur +10 Min.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 11,
+    "text": 9,
+    "effect": 18,
+    "counter": 1,
+    "mc": 2,
+    "select_hero": 2,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Statue (5,13) (Objektcode 0x6a) aus Spalte 5, solange `final1_hesinde_offering_made` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_hesinde_offering_made",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "god_favor",
+       "god": 6,
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "if_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 115
+      }
+     ],
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_hesinde_ap_given",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1",
+      "false": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {}
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_hesinde_ap_given",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "ae"
+       },
+       "who": "best",
+       "op": ">=",
+       "value": 4
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_6"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 104
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "if_3",
+      "o1": "text_3"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "ref": null,
+     "next": {
+      "out": "if_5",
+      "none": "text_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 105
+      }
+     ],
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "ae"
+       },
+       "who": "ref",
+       "ref": "select_hero_1",
+       "op": ">=",
+       "value": 4
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_hesinde_offering_made",
+     "value": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+50",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "negative",
+        "id": "superstition"
+       },
+       "who": "ref",
+       "ref": "select_hero_1",
+       "op": ">",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "effect_3"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "-1",
+     "value": {
+      "kind": "negative",
+      "id": "superstition"
+     },
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "spell",
+        "id": 83
+       },
+       "who": "ref",
+       "ref": "select_hero_1",
+       "op": "<",
+       "value": 13
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "spell",
+        "id": 83
+       },
+       "who": "ref",
+       "ref": "select_hero_1",
+       "op": "<",
+       "value": 17
+      }
+     ],
+     "next": {
+      "true": "effect_7",
+      "false": "if_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 108
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seinen}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "-4",
+     "value": {
+      "kind": "value",
+      "id": "ae_max"
+     },
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "=15",
+     "value": {
+      "kind": "spell",
+      "id": 83
+     },
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "+2",
+     "value": {
+      "kind": "spell",
+      "id": 83
+     },
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 107
+      }
+     ],
+     "next": {
+      "out": "effect_10"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+50",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "+1",
+     "value": {
+      "kind": "negative",
+      "id": "superstition"
+     },
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "=1",
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "-4",
+     "value": {
+      "kind": "value",
+      "id": "ae_max"
+     },
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 106
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "if_3",
+      "o1": "text_7"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_9",
+      "none": "text_9"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 105
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "le"
+       },
+       "who": "ref",
+       "ref": "select_hero_2",
+       "op": ">=",
+       "value": 7
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "text_9"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final1_hesinde_offering_made",
+     "value": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+50",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "negative",
+        "id": "superstition"
+       },
+       "who": "ref",
+       "ref": "select_hero_2",
+       "op": ">",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "effect_13",
+      "false": "effect_12"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "value",
+     "amount": "-1",
+     "value": {
+      "kind": "negative",
+      "id": "superstition"
+     },
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "attribute",
+        "id": "cleverness"
+       },
+       "who": "ref",
+       "ref": "select_hero_2",
+       "op": "<",
+       "value": 17
+      }
+     ],
+     "next": {
+      "true": "effect_15",
+      "false": "if_10"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 109
+      }
+     ],
+     "next": {
+      "out": "effect_14"
+     },
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:seinen}",
+      "{hero:select_hero_2:er}",
+      "{hero:select_hero_2:sein}"
+     ]
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "value",
+     "amount": "-7",
+     "value": {
+      "kind": "value",
+      "id": "le_max"
+     },
+     "next": {
+      "out": "if_11"
+     }
+    },
+    "effect_15": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "value",
+     "amount": "+1",
+     "value": {
+      "kind": "attribute",
+      "id": "cleverness"
+     },
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 107
+      }
+     ],
+     "next": {
+      "out": "effect_18"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "effect_16": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+50",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "effect_17": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "value",
+     "amount": "+1",
+     "value": {
+      "kind": "negative",
+      "id": "superstition"
+     },
+     "next": {
+      "out": "effect_16"
+     }
+    },
+    "effect_18": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "=1",
+     "next": {
+      "out": "effect_17"
+     }
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-11",
+   "title": "FN1-11 · Der Eisbrunnen und die Kriegerin",
+   "notes": "`final1_ice_well_state`: 0 gefroren; 1 geschmolzen durch den Zauber Schmelze auf (3,13), (4,13), (2,14) oder (2,15) (Engine/Zauberwirkung: Feldobjekt (1,12) := 13, Kachel 0x45, +10 Min.); die Uhr zählt alle 5 Min. bis 3 weiter (FN1-11-Zeit); 4 Schlüssel genommen. Nach 10 Minuten ist die Kriegerin nicht mehr zu erreichen. Original-Fehler (behoben, F43): bei Zustand 3 ließ sich der Schlüssel beliebig oft nehmen – hier danach Zustand 4. Bild CHEADS.NVF (Nummer je nach Kriegerin).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 6,
+    "text": 14,
+    "mc": 4,
+    "select_hero": 2,
+    "hidden_check": 2,
+    "comment": 1,
+    "effect": 11,
+    "counter": 4,
+    "party": 1,
+    "receive_item": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf den Brunnen (1,12)/(1,13) (Objektcode 0x6b); nach dem Schmelzen auch Feldwechsel auf (1–3,12–14)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_ice_well_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "if_5"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 110
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Nein – lieber den Eisblock mit Hacken aufschlagen",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1",
+      "o2": "effect_5",
+      "o3": "select_hero_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_ice_surfaces",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Rund um das Becken ist das übergelaufene Wasser zu einer spiegelglatten Fläche gefroren. Kälte steigt von ihr auf, und im Schein Eurer Lichter schimmert sie wie schwarzes Glas, in dem sich Eure Gesichter verzerrt spiegeln.",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 113
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:seine}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seine}"
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_ice_surfaces",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_3",
+      "true": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "status",
+       "status": "ice_walk",
+       "who": "ref",
+       "ref": "select_hero_1",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "hidden_check_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Das Eis knirscht unter den Sohlen von {hero:select_hero_1} wie frisch gefallener Schnee. Sicheren Schrittes geht {hero:select_hero_1:er} hinüber zum Becken.",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 9,
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_5",
+      "auto": "comment_1",
+      "fail": "text_6"
+     },
+     "ref": "select_hero_1",
+     "auto_success": {
+      "classes": [
+       7
+      ],
+      "items": [
+       140
+      ],
+      "rule": "no_broom_flight"
+     },
+     "auto_success_text": "{hero:hidden_check_1} schwingt sich auf {hero:hidden_check_1:seinen} Hexenbesen und fliegt über das Eis."
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:select_hero_1} tastet sich mit ausgebreiteten Armen Schritt für Schritt über das Eis. Einmal gerät {hero:select_hero_1:er} ins Rutschen, fängt sich aber mit einer geschmeidigen Drehung und erreicht den Rand des Beckens.",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "auf dem Hexenbesen über das Eis (A94)",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:select_hero_1} wagt zwei vorsichtige Schritte – dann gleiten {hero:select_hero_1:seine} Füße einfach davon. Hart schlägt {hero:select_hero_1:er} auf das Eis und schlittert gegen die steinerne Einfassung des Brunnens.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-(1W6)",
+     "next": {
+      "out": "text_3"
+     },
+     "limit": 1
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "frostbite",
+     "next": {
+      "out": "effect_3"
+     },
+     "chance": 20
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "-2",
+     "value": {
+      "kind": "attribute",
+      "id": "dexterity"
+     },
+     "next": {
+      "out": "effect_4"
+     },
+     "duration_hours": 1
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_ice_well_state",
+       "op": "<=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "if_6"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 114
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "party_1",
+      "o2": "text_12"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_8",
+      "none": "text_9"
+     },
+     "carrying": {
+      "items": [
+       93
+      ],
+      "slot": null,
+      "all": false,
+      "negate": true
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "{hero:select_hero_2} sieht sich ratlos um: Ohne eine eigene Hacke kann {hero:select_hero_2:er} nicht mitschlagen, und allein sind die anderen dem Eis nicht gewachsen. Jeder von Euch bräuchte eine Hacke.",
+     "next": {}
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "strength",
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "all",
+     "next": {
+      "success": "text_10",
+      "fail": "text_11"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Ihr nehmt Eure Hacken und schlagt gemeinsam auf den Eisblock ein. Splitter fliegen, die Schläge hallen durch das Gewölbe, und eine grimmige Kälte kriecht Euch die Stiele hinauf in die Arme.",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+30",
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Mit einem letzten Schlag zerspringt der Block. Krachend brechen die Eisbrocken auseinander, Wasser sprudelt aus dem Brunnen, und die Kriegerin sinkt aus ihrem Gefängnis.",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_ice_well_state",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Ihr schlagt, bis Euch die Arme schmerzen, doch das Eis gibt kaum nach. Die Kälte hat sich in Eure Finger gefressen; durchgefroren lasst Ihr die Hacken sinken.",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-1",
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_add",
+     "status": "frostbite",
+     "next": {},
+     "chance": 2
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 112
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1",
+      "o2": "counter_3"
+     }
+    },
+    "party_1": {
+     "type": "party",
+     "action": "join",
+     "npc": "helen",
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 347,
+     "count": 1,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_ice_well_state",
+     "op": "set",
+     "value": 4,
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {}
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "final1_ice_well_state",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+15",
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_ice_well_state",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "text_13",
+      "false": "text_14"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 112
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_2"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 347,
+     "count": 1,
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "final1_ice_well_state",
+     "op": "set",
+     "value": 4,
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 111
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-11-Zeit",
+   "title": "FN1-11-Zeit · Die Kriegerin erstarrt wieder",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "counter": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Zeitgeber alle 5 Spielminuten, solange `final1_ice_well_state` = 1 oder 2",
+     "clock": {
+      "every_minutes": 5
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_ice_well_state",
+       "op": ">=",
+       "value": 1
+      },
+      {
+       "kind": "counter",
+       "counter": "final1_ice_well_state",
+       "op": "<=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_ice_well_state",
+     "op": "add",
+     "value": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-12",
+   "title": "FN1-12 · Die Ghule (17,17–19)",
+   "notes": "Jeder verfügbare Held Totenangst −2; der erste mit Ergebnis > 0 (sonst bei mehr als einem Helden der mit der höchsten Totenangst) wird eigene Gruppe und flieht auf (21,17).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 14,
+    "combat": 1,
+    "hidden_check": 1,
+    "select_hero": 3,
+    "text": 10,
+    "mc": 2,
+    "effect": 4,
+    "comment": 2,
+    "set_flag": 3,
+    "split_group": 2,
+    "travel_to": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (17,17), (17,18) oder (17,19), bis zum Sieg (`final1_ghouls_defeated`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_ghouls_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "hidden_check_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_3"
+     },
+     "groups": [
+      {
+       "monster": 79,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "negative",
+      "id": "necrophobia",
+      "modifier": -2
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "resist": "if_2",
+      "succumb": "if_3"
+     },
+     "display": "failed_notice"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "necrophobia"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "combat_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 117
+      }
+     ],
+     "next": {
+      "out": "split_group_1"
+     },
+     "text_args": [
+      "{hero:hidden_check_1}",
+      "{hero:hidden_check_1:er}",
+      "{hero:hidden_check_1:er}"
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "70",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "spell",
+      "id": 70
+     },
+     "exclude_ref": "hidden_check_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_1",
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "70",
+        "7",
+        "select_hero_2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} ist kreidebleich geworden und geht rückwärts, einen Schritt, noch einen. Beim nächsten wird es ein Laufen sein. Soll {hero:select_hero_2} mit Mut steigern eingreifen?",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_1",
+      "o1": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "70",
+        "7",
+        "select_hero_2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_3",
+      "true": "effect_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Für Mut steigern braucht es hier 7 AE – so viel Kraft hat {hero:select_hero_2} nicht mehr.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "70",
+      "7",
+      "0"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_7",
+      "true": "text_5"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:select_hero_2} murmelt die Formel. {hero:hidden_check_1} hört aufmerksam zu, nickt und hat danach genauso viel Angst wie vorher, nur jetzt mit einem Lied im Ohr.",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_ghouls_courage_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_ghouls_courage_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:select_hero_2} erwischt {hero:hidden_check_1} gerade noch am Ärmel und zischt die Formel. {hero:hidden_check_1} bleibt stehen. Atmet ein. Dreht sich um.\nDie Ghule sehen plötzlich aus, als hätten sie sich das anders vorgestellt.",
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "split_group_1": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "hidden_check_1",
+     "with_guest": false,
+     "keep_able": false,
+     "move": false,
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "hidden_check_1",
+     "location": "FINAL1",
+     "x": 21,
+     "y": 17,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 117
+      }
+     ],
+     "next": {
+      "out": "split_group_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "70",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "select_hero_3"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "spell",
+      "id": 70
+     },
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "text_6",
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "70",
+        "7",
+        "select_hero_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "text_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:select_hero_1} ist kreidebleich geworden und geht rückwärts, einen Schritt, noch einen. Beim nächsten wird es ein Laufen sein. Soll {hero:select_hero_3} mit Mut steigern eingreifen?",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_6",
+      "o1": "if_11"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "70",
+        "7",
+        "select_hero_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_8",
+      "true": "effect_3"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Für Mut steigern braucht es hier 7 AE – so viel Kraft hat {hero:select_hero_3} nicht mehr.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "70",
+      "7",
+      "0"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_13",
+      "true": "text_10"
+     }
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_7",
+      "true": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:select_hero_3} murmelt die Formel. {hero:select_hero_1} hört aufmerksam zu, nickt und hat danach genauso viel Angst wie vorher, nur jetzt mit einem Lied im Ohr.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_ghouls_courage_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "comment_2"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final1_ghouls_courage_ap",
+     "value": true,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "{hero:select_hero_3} erwischt {hero:select_hero_1} gerade noch am Ärmel und zischt die Formel. {hero:select_hero_1} bleibt stehen. Atmet ein. Dreht sich um.\nDie Ghule sehen plötzlich aus, als hätten sie sich das anders vorgestellt.",
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "split_group_2": {
+     "type": "split_group",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "with_guest": false,
+     "keep_able": false,
+     "move": false,
+     "next": {
+      "out": "travel_to_2"
+     }
+    },
+    "travel_to_2": {
+     "type": "travel_to",
+     "who": "ref",
+     "ref": "select_hero_1",
+     "location": "FINAL1",
+     "x": 21,
+     "y": 17,
+     "dir": null,
+     "special": "",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "final1_ghouls_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-13-28-15",
+   "title": "FN1-13-28-15 · Illusionswand (28, 15)",
+   "notes": "Die Wand wird durchlässig (Feldobjekt 7). Verlässt man sie wieder ((26,15), (27,14), (27,16), (29,14) bzw. (26,17)), schließt sie sich (Geräusch 0x7c; wer darin stand, wird beiseitegeschoben – FN1-13-Zu). (24,17) bleibt nach dem Nehmen der Statuette dauerhaft offen. Port (A97): Magiekunde, Illusionen zerstören löst sie auf (`final1_illusion_wall_28_15_dissolved`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 6,
+    "select_hero": 1,
+    "map_change": 3,
+    "text": 7,
+    "counter": 2,
+    "hidden_check": 1,
+    "set_flag": 3,
+    "mc": 1,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (28, 15) (Objektcode 0x6e, F1WALLB)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_wall_28_15_dissolved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 28,
+     "y": 15,
+     "change": "walkable",
+     "value": "",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 120
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_28_15_open",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "select_hero_1",
+      "true": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_wall_28_15_recognized",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "hidden_check_1",
+      "true": "text_2"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 39,
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "select_hero_1",
+      "success": "if_4"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 28,
+     "y": 15,
+     "change": "walkable",
+     "value": "",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Wieder flimmert die Wand vor Euch kaum merklich. Ihr wisst längst: Das ist kein Stein, sondern ein Trugbild.",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} stutzt und kneift die Augen zusammen. Mit der Wand im Osten stimmt etwas nicht: Die Fugen flimmern kaum merklich, als läge ein feiner Schleier über dem Stein, und ein leises Kribbeln liegt in der Luft. „Das ist keine Wand“, murmelt {hero:hidden_check_1}, „das ist ein Trugbild!“",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "field",
+       "fields": "27,15"
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "text_4"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_illusion_wall_28_15_recognized",
+     "value": true,
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} stutzt und kneift die Augen zusammen. Mit der Wand im Westen stimmt etwas nicht: Die Fugen flimmern kaum merklich, als läge ein feiner Schleier über dem Stein, und ein leises Kribbeln liegt in der Luft. „Das ist keine Wand“, murmelt {hero:hidden_check_1}, „das ist ein Trugbild!“",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final1_illusion_wall_28_15_recognized",
+     "value": true,
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "die Illusion mit Illusionen zerstören auflösen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "4"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_5"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_28_15_open",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "4",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "effect_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Für Illusionen zerstören braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "4",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "text_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel und zeichnet die Zeichen in die Luft. Das Mauerwerk flackert, wird durchscheinend und zerfließt wie Nebel in der Morgensonne. Wo eben noch eine Wand stand, liegt nun ein offener Durchgang.",
+     "next": {
+      "out": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 28,
+     "y": 15,
+     "change": "tile",
+     "value": "0x22",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "final1_illusion_wall_28_15_dissolved",
+     "value": true,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel, doch das Trugbild flackert nur kurz und steht dann so fest wie zuvor.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-13-24-17",
+   "title": "FN1-13-24-17 · Illusionswand (24, 17)",
+   "notes": "Die Wand wird durchlässig (Feldobjekt 7). Verlässt man sie wieder ((26,15), (27,14), (27,16), (29,14) bzw. (26,17)), schließt sie sich (Geräusch 0x7c; wer darin stand, wird beiseitegeschoben – FN1-13-Zu). (24,17) bleibt nach dem Nehmen der Statuette dauerhaft offen. Port (A97): Magiekunde, Illusionen zerstören löst sie auf (`final1_illusion_wall_24_17_dissolved`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 5,
+    "select_hero": 1,
+    "map_change": 3,
+    "text": 8,
+    "counter": 2,
+    "hidden_check": 1,
+    "set_flag": 2,
+    "mc": 1,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (24, 17) (Objektcode 0x6e, F1WALLB)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_wall_24_17_dissolved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 24,
+     "y": 17,
+     "change": "walkable",
+     "value": "",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 120
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 124
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_24_17_state",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "select_hero_1",
+      "true": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_wall_24_17_recognized",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "hidden_check_1",
+      "true": "text_3"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 39,
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "select_hero_1",
+      "success": "text_4"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 24,
+     "y": 17,
+     "change": "walkable",
+     "value": "",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Wieder flimmert die Wand vor Euch kaum merklich. Ihr wisst längst: Das ist kein Stein, sondern ein Trugbild.",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} stutzt und kneift die Augen zusammen. Mit der Wand im Westen stimmt etwas nicht: Die Fugen flimmern kaum merklich, als läge ein feiner Schleier über dem Stein, und ein leises Kribbeln liegt in der Luft. „Das ist keine Wand“, murmelt {hero:hidden_check_1}, „das ist ein Trugbild!“",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_illusion_wall_24_17_recognized",
+     "value": true,
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 124
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "die Illusion mit Illusionen zerstören auflösen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "4"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_24_17_state",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "4",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "effect_1"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Für Illusionen zerstören braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "4",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "text_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel und zeichnet die Zeichen in die Luft. Das Mauerwerk flackert, wird durchscheinend und zerfließt wie Nebel in der Morgensonne. Wo eben noch eine Wand stand, liegt nun ein offener Durchgang.",
+     "next": {
+      "out": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 24,
+     "y": 17,
+     "change": "tile",
+     "value": "0x23",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final1_illusion_wall_24_17_dissolved",
+     "value": true,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel, doch das Trugbild flackert nur kurz und steht dann so fest wie zuvor.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-13-Zu",
+   "title": "FN1-13-Zu · Die Illusionswand schließt sich",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 3,
+    "media": 2,
+    "effect": 2,
+    "map_change": 2,
+    "counter": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (26,15), (27,14), (27,16), (29,14) (Wand (28,15)) bzw. (26,17) (Wand (24,17)) – Godot übergibt die Wand in tmp_wall (1 = (28,15), 2 = (24,17))"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "timer",
+       "timer": "illusion_bane",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_wall",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_wall_28_15_open",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_wall_28_15_dissolved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "media_1",
+      "false": "if_3"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 124,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "push_groups_out_of",
+     "args": [
+      "28",
+      "15"
+     ],
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 28,
+     "y": 15,
+     "change": "blocked",
+     "value": "",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_28_15_open",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_wall",
+       "op": "==",
+       "value": 2
+      },
+      {
+       "kind": "counter",
+       "counter": "final1_illusion_wall_24_17_state",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_wall_24_17_dissolved",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "media_2"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 124,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "push_groups_out_of",
+     "args": [
+      "24",
+      "17"
+     ],
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 24,
+     "y": 17,
+     "change": "blocked",
+     "value": "",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_24_17_state",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-13-Bann",
+   "title": "FN1-13-Bann · Illusionen zerstören auf Ebene 1",
+   "notes": "Beide Illusionswände werden zehn Minuten lang durchlässig (Zeitgeber `illusion_bane`); danach schließen sie sich wie gewohnt, sobald die Gruppe ein Nachbarfeld betritt (FN1-13-Zu). 15 AP beim ersten Mal.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "select_hero": 1,
+    "if": 2,
+    "comment": 1,
+    "effect": 1,
+    "set_flag": 1,
+    "text": 1,
+    "timer": 1,
+    "map_change": 2,
+    "counter": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Port (A97, Z-13): Spruch Illusionen zerstören in Ebene 1 (Godot `MagicDSA2.ILLUSION_EVENTS`)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_illusion_bane_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_illusion_bane_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Kaum ist die Formel gesprochen, flimmert die Luft. An zwei Stellen verblasst das Mauerwerk zu einem durchscheinenden Schleier – Illusionen, nichts weiter. Lange wird der Zauber sie nicht bannen.",
+     "next": {
+      "out": "timer_1"
+     }
+    },
+    "timer_1": {
+     "type": "timer",
+     "timer": "illusion_bane",
+     "minutes": "10",
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 28,
+     "y": 15,
+     "change": "walkable",
+     "value": "",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_28_15_open",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_illusion_wall_24_17_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 24,
+     "y": 17,
+     "change": "walkable",
+     "value": "",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_24_17_state",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-13-Statue",
+   "title": "FN1-13-Statue · Die schwarze Statue",
+   "notes": "Ja: Statuette, die Wand (24,17) bleibt dauerhaft offen (Kacheln 0x23/0x22).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "text": 1,
+    "mc": 1,
+    "receive_item": 1,
+    "effect": 1,
+    "counter": 1,
+    "map_change": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Statue (Objektcode 0x6f)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_illusion_wall_24_17_state",
+       "op": "!=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 121
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 248,
+     "count": 1,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final1_illusion_wall_24_17_state",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 24,
+     "y": 17,
+     "change": "tile",
+     "value": "0x23",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-14-Schrank",
+   "title": "FN1-14-Schrank · Schränke",
+   "notes": "(7,2), (7,3), (6,2): Beutesatz 60; übrige Schränke Satz 61. +10 Min.; leer: FN119.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 3,
+    "effect": 1,
+    "text": 2,
+    "loot": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "effect_1"
+     },
+     "where": "Blick auf einen Schrank (Objektcode 0x6d F1LOCKER, 0x6e F1WALLB) – Godot übergibt das Feld in tmp_field_x/tmp_field_y"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "field",
+       "fields": "7,2; 7,3; 6,2"
+      }
+     ],
+     "next": {
+      "true": "if_2",
+      "false": "if_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_empty",
+       "args": [
+        "spoil_60"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "loot_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 119
+      }
+     ],
+     "next": {}
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_60",
+     "persistent": true,
+     "dynamic": true,
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_empty",
+       "args": [
+        "spoil_61"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "loot_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 119
+      }
+     ],
+     "next": {}
+    },
+    "loot_2": {
+     "type": "loot",
+     "stock": "spoil_61",
+     "persistent": true,
+     "dynamic": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-15-8-6",
+   "title": "FN1-15-8-6 · Kampf beim Betreten (8,6)/(8,7)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (8,6)/(8,7); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_guards_8_6_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 54,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 100,
+       "count": 1,
+       "band": 0,
+       "round": 3
+      },
+      {
+       "monster": 119,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_guards_8_6_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-15-14-6",
+   "title": "FN1-15-14-6 · Kampf beim Betreten (14,6)/(14,7)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (14,6)/(14,7); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_guards_14_6_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 54,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 100,
+       "count": 1,
+       "band": 0,
+       "round": 3
+      },
+      {
+       "monster": 119,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_guards_14_6_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-15-24-8",
+   "title": "FN1-15-24-8 · Kampf beim Betreten (24,8)/(25,8)/(26,8)/(25,7)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (24,8)/(25,8)/(26,8)/(25,7); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_spiders_24_8_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 38,
+       "count": 4,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 39,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 39,
+       "count": 4,
+       "band": 0,
+       "round": 5
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_spiders_24_8_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-15-1-1",
+   "title": "FN1-15-1-1 · Kampf beim Betreten (1,1)/(1,2)/(2,1)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (1,1)/(1,2)/(2,1); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_spiders_1_1_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 37,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 39,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final1_spiders_1_1_defeated",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-T",
+   "title": "FN1-T · Türen",
+   "notes": "Türsystem (DUNGEONS.md §3). (4,9): Tür 168, Schlosstyp 3, offen 0x0c; (11,6): Tür 169, Schlosstyp 3, offen 0x0c; (18,9): Tür 170, Schlosstyp 3, offen 0x0c; (27,11): Tür 171, Schlosstyp 8, offen 0x0c; (19,11): Tür 172, Schlosstyp 8, offen 0x0c; (11,11): Tür 173, Schlosstyp 8, offen 0x0c; (19,17): Tür 174, Schlosstyp 13, offen 0x0d; (29,11): Tür 175, Schlosstyp 13, offen 0x0c. Tür 174 braucht den Flammenschlüssel (347) – er bleibt stecken und wird entfernt (FN118, siehe FN1-T-174); Tür 175 die Schwarze Statuette (248).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "if": 16,
+    "effect": 8,
+    "map_change": 8
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf eine Tür (Objektcode 1) – Godot übergibt die Türnummer (tmp_door_number)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 168
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "if_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "168"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "168"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 4,
+     "y": 9,
+     "change": "tile",
+     "value": "0xc",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 169
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "if_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "169"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "169"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 11,
+     "y": 6,
+     "change": "tile",
+     "value": "0xc",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 170
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "if_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "170"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "170"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 18,
+     "y": 9,
+     "change": "tile",
+     "value": "0xc",
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 171
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "if_9"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "171"
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "171"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 27,
+     "y": 11,
+     "change": "tile",
+     "value": "0xc",
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 172
+      }
+     ],
+     "next": {
+      "true": "effect_5",
+      "false": "if_11"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "172"
+     ],
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "172"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_5"
+     }
+    },
+    "map_change_5": {
+     "type": "map_change",
+     "location": "",
+     "x": 19,
+     "y": 11,
+     "change": "tile",
+     "value": "0xc",
+     "next": {}
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 173
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "if_13"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "173"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "173"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_6"
+     }
+    },
+    "map_change_6": {
+     "type": "map_change",
+     "location": "",
+     "x": 11,
+     "y": 11,
+     "change": "tile",
+     "value": "0xc",
+     "next": {}
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 174
+      }
+     ],
+     "next": {
+      "true": "effect_7",
+      "false": "if_15"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "174"
+     ],
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "174"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_7"
+     }
+    },
+    "map_change_7": {
+     "type": "map_change",
+     "location": "",
+     "x": 19,
+     "y": 17,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 175
+      }
+     ],
+     "next": {
+      "true": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "175"
+     ],
+     "next": {
+      "out": "if_16"
+     }
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "175"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_8"
+     }
+    },
+    "map_change_8": {
+     "type": "map_change",
+     "location": "",
+     "x": 29,
+     "y": 11,
+     "change": "tile",
+     "value": "0xc",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final1.FN1-T-174",
+   "title": "FN1-T-174 · Der Flammenschlüssel bleibt stecken",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "next_ids": {
+    "text": 1,
+    "remove_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Nach dem Öffnen der Tür 174 (19,17)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 118
+      }
+     ],
+     "next": {
+      "out": "remove_item_1"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 347,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {}
+    }
+   }
+  }
+ ]
+}

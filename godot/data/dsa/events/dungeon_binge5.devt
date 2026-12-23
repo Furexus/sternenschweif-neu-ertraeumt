@@ -1,0 +1,2128 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "binge5",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §7 Ebene 5); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "binge5.B5-1-11-18",
+   "title": "B5-1-11-18 · Treppe hinab in den Schacht",
+   "notes": "Wasserrad gedreht (`binge5_water_wheel_turned`): BINGE6A (Dungeon 14, Becken leer), sonst BINGE6B (Dungeon 15, voll).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "if": 1,
+    "travel_to": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf die Treppe (11,18) (Objektcode 0x66)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge5_water_wheel_turned",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "travel_to_1",
+      "false": "travel_to_2"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE6A",
+     "x": 1,
+     "y": 18,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    },
+    "travel_to_2": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE6B",
+     "x": 1,
+     "y": 18,
+     "dir": 3,
+     "special": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-2",
+   "title": "B5-2 · Der Hinterhalt",
+   "notes": "Bis zum Sieg (`binge5_ambush_defeated`). Danach bei jedem Betreten erneut Beutesatz 0x29, bis er leer ist (`binge5_ambush_loot_empty`).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "if": 3,
+    "combat": 1,
+    "text": 1,
+    "loot": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (6,3)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge5_ambush_defeated",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "if_3"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_2"
+     },
+     "groups": [
+      {
+       "monster": 115,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 95,
+       "count": 5,
+       "band": 1,
+       "round": 0
+      }
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_41",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "stock_empty",
+       "args": [
+        "spoil_41"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge5_ambush_loot_empty",
+     "value": true,
+     "next": {}
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge5_ambush_defeated",
+     "value": true,
+     "next": {
+      "out": "loot_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge5_ambush_loot_empty",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "loot_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-3",
+   "title": "B5-3 · Der Feuerschlund",
+   "notes": "Jeder geworfene Gegenstand (1 Stück) ist weg und bringt Ingerimm +10. Lässt er sich nicht ablegen (persönlich): BE10. Feuerpulver (Item 315): ① die Gruppe flieht auf (4,4), ② jeder Held W11 LE.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "if": 2,
+    "text": 9,
+    "mc": 3,
+    "select_hero": 2,
+    "item_handover": 1,
+    "effect": 2,
+    "travel_to": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (2,3) (Objektcode 0x64, K5ABYSS)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 121,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "stat",
+       "stat": {
+        "kind": "value",
+        "id": "staff_level"
+       },
+       "who": "best",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE5.LTX",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE5.LTX",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3",
+      "o2": "select_hero_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 0
+      },
+      {
+       "file": "BINGE5.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "item_handover_1": {
+     "type": "item_handover",
+     "accept": null,
+     "consume": true,
+     "next": {
+      "rejected": "text_5",
+      "accepted": "effect_1"
+     },
+     "hero_ref": "select_hero_1"
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "item_handover_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 10
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "given_item",
+       "ref": "item_handover_1",
+       "value": true,
+       "item": 315
+      }
+     ],
+     "next": {
+      "true": "text_6"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+10",
+     "god": 11,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 5
+      },
+      {
+       "file": "BINGE5.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "BINGE5.LTX",
+         "index": 6
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "BINGE5.LTX",
+         "index": 7
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_7",
+      "o2": "text_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "BINGE5",
+     "x": 4,
+     "y": 4,
+     "dir": null,
+     "special": "",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-1W11",
+     "next": {}
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_9"
+     },
+     "carrying": {
+      "items": [
+       121
+      ],
+      "slot": null
+     },
+     "or_first": true
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 11
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2:er}",
+      "{hero:select_hero_2:er}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-4",
+   "title": "B5-4 · Das Wasserrad",
+   "notes": "Gedreht (`binge5_water_wheel_turned` := 1, nicht umkehrbar): Wasser fließt durch die Rinnen (x 2–8 auf y 8, x 10 auf y 9–17); Teilgruppen in BINGE6B werden nach BINGE6A versetzt.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "select_hero": 1,
+    "text": 3,
+    "mc": 1,
+    "if": 1,
+    "set_flag": 1,
+    "map_change": 6,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Blick auf das Rad (10,3) (Objektcode 0x6b, K5WHEEL)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:seine}"
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge5_water_wheel_turned",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 15
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge5_water_wheel_turned",
+     "value": true,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 1,
+     "y": 8,
+     "change": "tile",
+     "value": "0x16",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 9,
+     "y": 8,
+     "change": "tile",
+     "value": "0x17",
+     "next": {
+      "out": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 10,
+     "y": 18,
+     "change": "tile",
+     "value": "0x18",
+     "next": {
+      "out": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 10,
+     "y": 8,
+     "change": "tile",
+     "value": "0x19",
+     "next": {
+      "out": "map_change_5"
+     }
+    },
+    "map_change_5": {
+     "type": "map_change",
+     "location": "",
+     "x": "2-8",
+     "y": 8,
+     "change": "tile",
+     "value": "0x14",
+     "next": {
+      "out": "map_change_6"
+     }
+    },
+    "map_change_6": {
+     "type": "map_change",
+     "location": "",
+     "x": 10,
+     "y": "9-17",
+     "change": "tile",
+     "value": "0x15",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "relocate_map_groups",
+     "args": [
+      "BINGE6B",
+      "BINGE6A"
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-5",
+   "title": "B5-5 · Ruß abwaschen",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 1,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf ein Feld der Wasserrinnen (x 2–8 auf y 8, x 10 auf y 9–17), sobald das Rad gedreht ist (`binge5_water_wheel_turned`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "binge5_water_wheel_turned",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     },
+     "has_status": "sooty"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 29
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "value",
+     "amount": "+2",
+     "value": {
+      "kind": "attribute",
+      "id": "charisma"
+     },
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_remove",
+     "status": "sooty",
+     "next": {
+      "out": "select_hero_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-6-links",
+   "title": "B5-6-links · Die schimmernde Wand (links)",
+   "notes": "Pelzzustand je Held (siehe BA-3; Zustand „Pelz an den Händen“, Art und Stufe Engine fur_state/fur_set). 1. Jeder verfügbare Held mit dem anderen Pelz (Zustand 1–5) wird geheilt (Zustand 0xff, immun). 2. Wurde niemand geheilt und brennt nichts (`binge5_smoke_hours` = 0): Berührer = erster verfügbarer Held ohne Pelz – gibt es keinen und trägt jemand schon diesen Pelz, nur das Abfackel-Angebot. GE +2. Misslungen: harmloser Pelz (6); das Waschen kostet eine Wasserschlauch-Füllung und hilft nicht. Abfackeln: die Flamme erlischt.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "each_hero": 1,
+    "counter": 2,
+    "if": 5,
+    "text": 8,
+    "effect": 5,
+    "select_hero": 1,
+    "mc": 2,
+    "hidden_check": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf die linkse Wand (6,6)/(7,6) (Objektcode 0x67, K5SPONG1)"
+    },
+    "each_hero_1": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "if_1",
+      "after": "if_2"
+     },
+     "has_status": "fur"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_healed_count",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "each_hero_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "fur_kind_is",
+       "args": [
+        "each_hero_1",
+        "burning"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:each_hero_1}",
+      "{hero:each_hero_1:seinen}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "engine",
+     "name": "fur_heal",
+     "args": [],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "status_remove",
+     "status": "fur",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_healed_count",
+     "op": "add",
+     "value": 1,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_healed_count",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge5_smoke_hours",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1",
+      "none": "text_2"
+     },
+     "lacks_status": "fur"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_5"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 19
+      },
+      {
+       "file": "BINGE5.LTX",
+       "index": 20
+      },
+      {
+       "file": "BINGE5.LTX",
+       "index": 21
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:gen}"
+     ]
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "fur_set",
+     "args": [
+      "6"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "fur",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "water_available",
+       "args": [],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "use_water",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 22,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 249,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 85,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_7",
+      "true": "text_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 28
+      }
+     ],
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 18
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-6-rechts",
+   "title": "B5-6-rechts · Die schimmernde Wand (rechts)",
+   "notes": "Pelzzustand je Held (siehe BA-3; Zustand „Pelz an den Händen“, Art und Stufe Engine fur_state/fur_set). 1. Jeder verfügbare Held mit dem anderen Pelz (Zustand 6) wird geheilt (Zustand 0xff, immun). 2. Wurde niemand geheilt und brennt nichts (`binge5_smoke_hours` = 0): Berührer = erster verfügbarer Held ohne Pelz – gibt es keinen und trägt jemand schon diesen Pelz, nur das Abfackel-Angebot. GE +2. Misslungen: brennender Pelz (1). Abfackeln: die Wand verschwindet (Kacheln (9,6), (10,6) := 6), `binge5_smoke_hours` := 6 Rauchstunden (B5-7).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "each_hero": 1,
+    "counter": 3,
+    "if": 4,
+    "text": 6,
+    "effect": 4,
+    "select_hero": 1,
+    "mc": 1,
+    "hidden_check": 1,
+    "map_change": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf die rechtse Wand (9,6)/(10,6) (Objektcode 0x69, K5SPONG2)"
+    },
+    "each_hero_1": {
+     "type": "each_hero",
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "next": {
+      "each": "if_1",
+      "after": "if_2"
+     },
+     "has_status": "fur"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_healed_count",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "each_hero_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "fur_kind_is",
+       "args": [
+        "each_hero_1",
+        "harmless"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:each_hero_1}",
+      "{hero:each_hero_1:seinen}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "engine",
+     "name": "fur_heal",
+     "args": [],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "each_hero_1",
+     "stat": "status_remove",
+     "status": "fur",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_healed_count",
+     "op": "add",
+     "value": 1,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_healed_count",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge5_smoke_hours",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1",
+      "none": "text_2"
+     },
+     "lacks_status": "fur"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_4"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3",
+      "fail": "text_4"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 19
+      },
+      {
+       "file": "BINGE5.LTX",
+       "index": 20
+      },
+      {
+       "file": "BINGE5.LTX",
+       "index": 26
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:gen}"
+     ]
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "engine",
+     "name": "fur_set",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "status_add",
+     "status": "fur",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 22,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 249,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 85,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "text_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 28
+      }
+     ],
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 9,
+     "y": 6,
+     "change": "tile",
+     "value": "0x6",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 10,
+     "y": 6,
+     "change": "tile",
+     "value": "0x6",
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "binge5_smoke_hours",
+     "op": "set",
+     "value": 6,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-7",
+   "title": "B5-7 · Beißender Qualm",
+   "notes": "`binge5_smoke_hours` zählt der Stundentakt (gemein.Stundentakt) herunter.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "if": 2,
+    "counter": 2,
+    "text": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Zeitgeber alle 5 Spielminuten, solange `binge5_smoke_hours` ≠ 0 (stündlich −1, also 6 Stunden), Gruppe in BINGE5 auf x ≥ 6 und y ≤ 5",
+     "clock": {
+      "every_minutes": 5
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "binge5_smoke_hours",
+       "op": "!=",
+       "value": 0
+      },
+      {
+       "kind": "location",
+       "values": [
+        "BINGE5"
+       ]
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_pos_x",
+     "op": "set",
+     "value": "party_x",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_pos_x",
+       "op": ">=",
+       "value": 6
+      },
+      {
+       "kind": "counter",
+       "counter": "tmp_pos_y",
+       "op": "<=",
+       "value": 5
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_pos_y",
+     "op": "set",
+     "value": "party_y",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-1W3",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-8",
+   "title": "B5-8 · Die Salzschicht",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (8,6) (Objektcode 0x68, K5SPONG3)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 24
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-9",
+   "title": "B5-9 · Die Wasserspeier",
+   "notes": "Sieg: die Statuen verschwinden (Kacheln 0x2b–0x2e). Ohne Sieg wiederholbar.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "combat": 1,
+    "text": 1,
+    "map_change": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf eine der vier Brunnenstatuen (3,12), (5,12), (3,14), (5,14) (Objektcode 0x6c, K5FOUNT1)"
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "map_change_1"
+     },
+     "groups": [
+      {
+       "monster": 97,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 96,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE5.LTX",
+       "index": 27
+      }
+     ],
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 3,
+     "y": 12,
+     "change": "tile",
+     "value": "0x2b",
+     "next": {
+      "out": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 5,
+     "y": 12,
+     "change": "tile",
+     "value": "0x2c",
+     "next": {
+      "out": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 5,
+     "y": 14,
+     "change": "tile",
+     "value": "0x2d",
+     "next": {
+      "out": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 3,
+     "y": 14,
+     "change": "tile",
+     "value": "0x2e",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-10-8-0",
+   "title": "B5-10-8-0 · Rattenloch 3",
+   "notes": "Gemeinsames Ereignis BA-2 (dungeon_binge_gemein).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "counter": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf das Rattenloch (8,0)"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_rat_hole",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "binge.BA-2",
+     "file": "dungeon_binge_gemein.devt",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-10-Kamin",
+   "title": "B5-10-Kamin · Der Kamin",
+   "notes": "Gemeinsames Ereignis BA-1 (dungeon_binge_gemein).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "counter": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Blick auf den Kamin (1,1)"
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_mine_level",
+     "op": "set",
+     "value": 13,
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "binge.BA-1",
+     "file": "dungeon_binge_gemein.devt",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge5.B5-11",
+   "title": "B5-11 · Türen",
+   "notes": "Türsystem (DUNGEONS.md §3). (5,3): Tür 155, Schlosstyp 11, offen 0x28; (4,6): Tür 156, Schlosstyp 7, offen 0x29; (1,9): Tür 157, Schlosstyp 3, offen 0x29; (7,17): Tür 158, Schlosstyp 3, offen 0x29. Tür 155 braucht den Kupferschlüssel (groß), Item 209.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 5",
+   "next_ids": {
+    "if": 8,
+    "effect": 4,
+    "map_change": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf eine Tür (Objektcode 1) – Godot übergibt die Türnummer (tmp_door_number)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 155
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "if_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "155"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "155"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 5,
+     "y": 3,
+     "change": "tile",
+     "value": "0x28",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 156
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "if_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "156"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "156"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 4,
+     "y": 6,
+     "change": "tile",
+     "value": "0x29",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 157
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "if_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "157"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "157"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 1,
+     "y": 9,
+     "change": "tile",
+     "value": "0x29",
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 158
+      }
+     ],
+     "next": {
+      "true": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "158"
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "158"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 7,
+     "y": 17,
+     "change": "tile",
+     "value": "0x29",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

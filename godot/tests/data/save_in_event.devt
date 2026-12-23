@@ -1,0 +1,23 @@
+{
+  "format": "nlt.events",
+  "version": 1,
+  "category": "static",
+  "id_prefix": "test",
+  "next_event_number": 1,
+  "_quelle": "Prüfereignis für tests/CheckSaveAnywhere.tscn: Speichern in einem Ereignisfenster (29.11.2026)",
+  "events": [
+    {
+      "id": "test.Speichern",
+      "title": "Wirkung, zwei Fenster, dazwischen ein Zähler",
+      "notes": "",
+      "nodes": {
+        "start": {"type": "start", "repeat": "always", "next": {"out": "effect_1"}},
+        "effect_1": {"type": "effect", "target": "party", "ref": null, "stat": "le", "amount": "-3", "next": {"out": "text_1"}},
+        "text_1": {"type": "text", "text": "Erstes Fenster", "next": {"out": "counter_1"}},
+        "counter_1": {"type": "counter", "counter": "test_event_steps", "op": "add", "value": 1, "next": {"out": "text_2"}},
+        "text_2": {"type": "text", "text": "Zweites Fenster", "next": {"out": "set_flag_1"}},
+        "set_flag_1": {"type": "set_flag", "flag": "test_event_done", "value": true, "next": {}}
+      }
+    }
+  ]
+}

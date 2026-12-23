@@ -1,0 +1,19 @@
+{
+ "titel": "Kapitel 20: Lowangen verlassen, Reise in die Blutzinnen",
+ "quelle": "Dracon (Star Trail, Blood Peaks); REISE_EREIGNISSE.md P103, P170, P66; ORTE_UND_EREIGNISSE.md LW7",
+ "hinweis": "Vor dem Aufbruch versorgt die Heilerin Kysira die Wunden, die Gruppe kauft Heiltränke und Proviant und isst sich satt. Lowangen verlässt sie durch den Tunnel der Ordensburg (Burgruine, Kreuzung 103). In die Blutzinnen geht es durch die Höhle in der Steilwand (Kreuzung 170) nach Ebene 3.",
+ "start": "19_ordensburg",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"heiler": 4},
+  {"einkauf": [[146, 4], [45, 10]]},
+  {"satt": true},
+  {"antworten": ["Lowangen endlich verlassen"]},
+  {"klopfe": [29, 3]},
+  {"antworten": ["die Höhle betreten"]},
+  {"reise": 170},
+  {"erwarte": {"karte": "BLUT3"}},
+  {"kontrollpunkt": "20_blutzinnen"},
+  {"zeige_karte": true}
+ ]
+}

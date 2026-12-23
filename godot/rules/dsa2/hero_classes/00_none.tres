@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="HeroClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/hero_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_class = 0
+male_name = "keine Klasse"
+female_name = "keine Klasse"
+spellcaster = false
+min_attributes = {}
+max_negative_attributes = {}
+skill_increases = 0
+spell_increases = 0
+forbidden_items = PackedInt32Array()
+start_skills = Dictionary[String, int]({})
+start_spells = Dictionary[String, int]({})
+start_life = 0
+start_astral = 0
+height_range = Vector2i(0, 0)
+weight_offset = 0
+start_money = Array[Vector3i]([])
+creation_spells = PackedInt32Array()
+attribute_preference = PackedStringArray()
+negative_preference = PackedStringArray()
+mr_bonus = 0
+transferable_increases = 0
+auto_skills = PackedStringArray()
+auto_skill_targets = PackedInt32Array()
+auto_spells = PackedInt32Array()

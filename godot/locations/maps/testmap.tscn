@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3 uid="uid://k7m10vgsalp1"]
+
+[ext_resource type="PackedScene" uid="uid://nn4mtk3l05nw" path="res://locations/maps/KVIRASIM.tscn" id="1_base"]
+
+[node name="testmap" instance=ExtResource("1_base")]
+
+[node name="Start" parent="." index="1"]
+tile_map_data = PackedByteArray(0, 0, 15, 0, 8, 0, 0, 0, 3, 0, 0, 0, 0, 0)
+
+[node name="stadt_W5" parent="Events" index="0"]
+self_modulate = Color(1, 0, 0, 0.4)
+tile_map_data = PackedByteArray()
+only_models = PackedStringArray()
+
+[node name="kvirasim_K1" parent="Events" index="1"]
+self_modulate = Color(0, 1, 0, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-0" parent="Events" index="2"]
+self_modulate = Color(0, 1, 1, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-1" parent="Events" index="3"]
+self_modulate = Color(1, 0.501961, 0, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-2" parent="Events" index="4"]
+self_modulate = Color(0.501961, 1, 0, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-3" parent="Events" index="5"]
+self_modulate = Color(0, 1, 0.501961, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-4" parent="Events" index="6"]
+self_modulate = Color(0, 0.501961, 1, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-5" parent="Events" index="7"]
+self_modulate = Color(0.501961, 0, 1, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-6" parent="Events" index="8"]
+self_modulate = Color(1, 0, 0.501961, 0.4)
+only_models = PackedStringArray()
+
+[node name="kvirasim_K6-7" parent="Events" index="9"]
+self_modulate = Color(1, 0.25098, 0.25098, 0.4)
+only_models = PackedStringArray()
+
+[node name="strasse_Verteiler" parent="Events" index="10"]
+self_modulate = Color(0.25098, 1, 0.25098, 0.4)
+tile_map_data = PackedByteArray()
+only_models = PackedStringArray()
+
+[node name="CampZone" parent="Camp" index="0"]
+self_modulate = Color(1, 0.501961, 0, 0.4)

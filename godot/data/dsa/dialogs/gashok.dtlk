@@ -1,0 +1,7735 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "gashok",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "gashok.GASINFO2",
+   "title": "GASINFO2 · Gerlanje",
+   "notes": "Gesprächsskript GASINFO2.TLK, Gesprächsnummer 0xa4, Rückruf 44. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 14,
+    "topics": 1,
+    "sequence": 4,
+    "text": 3,
+    "set_flag": 3,
+    "if": 2,
+    "counter": 1,
+    "learn_topic": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Gerlanje",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 159
+     },
+     "tolerance": 8,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASINFO2.TLK",
+      "number": 164,
+      "callback": 44
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "foreigner",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "kuslik",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "common_answer_8",
+      "k8": "common_answer_9",
+      "k9": "sequence_1",
+      "k10": "sequence_2",
+      "k11": "sequence_3",
+      "k12": "sequence_4"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_10"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASINFO2.TLK",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_2",
+     "value": true,
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_11"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASINFO2.TLK",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_valpor_visits",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "gashok_valpor_visits",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "kuslik",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_12"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASINFO2.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_13",
+      "s2": "common_answer_14"
+     }
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_2"
+     }
+    },
+    "learn_topic_2": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.TAVGAS01",
+   "title": "TAVGAS01 · Ingolf Kanborn",
+   "notes": "Gesprächsskript TAVGAS01.TLK, Gesprächsnummer 0xa0, Rückruf 43. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 8,
+    "topics": 1,
+    "sequence": 1,
+    "text": 13,
+    "counter": 5,
+    "end": 3,
+    "if": 5,
+    "jump": 2,
+    "random": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ingolf Kanborn",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 196
+     },
+     "tolerance": 6,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TAVGAS01.TLK",
+      "number": 160,
+      "callback": 43
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "kuslik",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "sequence_1",
+      "k7": "common_answer_8",
+      "k8": "if_1",
+      "k9": "if_3",
+      "k10": "if_5"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS01.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_2",
+      "false": "random_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "jump_1",
+      "false": "random_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "gashok_tavern_rumour_count",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "gashok.G13",
+     "file": "stadt_gashok.devt",
+     "next": {}
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 20
+      },
+      {
+       "id": "b2",
+       "percent": 20
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 20
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_2",
+      "b2": "text_3",
+      "b3": "text_4",
+      "b4": "text_5",
+      "else": "text_6"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_4",
+      "false": "random_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "jump_2",
+      "false": "random_2"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "gashok_tavern_rumour_count",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "jump_2": {
+     "type": "jump",
+     "event": "gashok.G13",
+     "file": "stadt_gashok.devt",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 20
+      },
+      {
+       "id": "b2",
+       "percent": 20
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 20
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_7",
+      "b2": "text_8",
+      "b3": "text_9",
+      "b4": "text_10",
+      "else": "text_11"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_tavern_rounds_paid",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_12",
+      "false": "text_13"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS01.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS01.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.TAVGAS02",
+   "title": "TAVGAS02 · Eilif Windorn",
+   "notes": "Gesprächsskript TAVGAS02.TLK, Gesprächsnummer 0xa1, Rückruf 43. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 8,
+    "topics": 1,
+    "sequence": 1,
+    "text": 13,
+    "counter": 5,
+    "end": 3,
+    "if": 5,
+    "jump": 2,
+    "random": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Eilif Windorn",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 77
+     },
+     "tolerance": 7,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TAVGAS02.TLK",
+      "number": 161,
+      "callback": 43
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "kuslik",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "sequence_1",
+      "k7": "common_answer_8",
+      "k8": "if_1",
+      "k9": "if_3",
+      "k10": "if_5"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS02.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_2",
+      "false": "random_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "jump_1",
+      "false": "random_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "gashok_tavern_rumour_count",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "gashok.G13",
+     "file": "stadt_gashok.devt",
+     "next": {}
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 20
+      },
+      {
+       "id": "b2",
+       "percent": 20
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 20
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_2",
+      "b2": "text_3",
+      "b3": "text_4",
+      "b4": "text_5",
+      "else": "text_6"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_4",
+      "false": "random_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "jump_2",
+      "false": "random_2"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "gashok_tavern_rumour_count",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "jump_2": {
+     "type": "jump",
+     "event": "gashok.G13",
+     "file": "stadt_gashok.devt",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 20
+      },
+      {
+       "id": "b2",
+       "percent": 20
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 20
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_7",
+      "b2": "text_8",
+      "b3": "text_9",
+      "b4": "text_10",
+      "else": "text_11"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_tavern_rounds_paid",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_12",
+      "false": "text_13"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS02.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS02.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.TAVGAS03",
+   "title": "TAVGAS03 · Rijke Barnstein",
+   "notes": "Gesprächsskript TAVGAS03.TLK, Gesprächsnummer 0xa2, Rückruf 43. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 8,
+    "topics": 1,
+    "counter": 6,
+    "end": 4,
+    "if": 5,
+    "jump": 2,
+    "random": 2,
+    "text": 12
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Rijke Barnstein",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 198
+     },
+     "tolerance": 8,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "TAVGAS03.TLK",
+      "number": 162,
+      "callback": 43
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "kuslik",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "common_answer_8",
+      "k8": "if_1",
+      "k9": "if_3",
+      "k10": "if_5"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_3",
+      "false": "random_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "jump_1",
+      "false": "random_1"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "gashok_tavern_rumour_count",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "gashok.G13",
+     "file": "stadt_gashok.devt",
+     "next": {}
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 20
+      },
+      {
+       "id": "b2",
+       "percent": 20
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 20
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "b2": "text_2",
+      "b3": "text_3",
+      "b4": "text_4",
+      "else": "text_5"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_5",
+      "false": "random_2"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_tavern_rumour_count",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "jump_2",
+      "false": "random_2"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "gashok_tavern_rumour_count",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "jump_2": {
+     "type": "jump",
+     "event": "gashok.G13",
+     "file": "stadt_gashok.devt",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 20
+      },
+      {
+       "id": "b2",
+       "percent": 20
+      },
+      {
+       "id": "b3",
+       "percent": 20
+      },
+      {
+       "id": "b4",
+       "percent": 20
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_6",
+      "b2": "text_7",
+      "b3": "text_8",
+      "b4": "text_9",
+      "else": "text_10"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 51
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 53
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "XDS.LTX",
+       "index": 55
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_tavern_rounds_paid",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_11",
+      "false": "text_12"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS03.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "TAVGAS03.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH01",
+   "title": "GASH01 · Bruder Praiodan",
+   "notes": "Gesprächsskript GASH01.TLK, Gesprächsnummer 0x07, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 4,
+    "common_answer": 5,
+    "topics": 1,
+    "sequence": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Bruder Praiodan",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 144
+     },
+     "tolerance": 2,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH01.TLK",
+      "number": 7,
+      "callback": 42
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH01.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH01.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "sequence_2"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH01.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH01.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH02",
+   "title": "GASH02 · Alara Hilman",
+   "notes": "Gesprächsskript GASH02.TLK, Gesprächsnummer 0x08, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "common_answer": 6,
+    "topics": 1,
+    "sequence": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Alara Hilman",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 145
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH02.TLK",
+      "number": 8,
+      "callback": 42
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH02.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH02.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "boron",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "sequence_2",
+      "k5": "sequence_3"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH02.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH02.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH02.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH03",
+   "title": "GASH03 · Hella Vandemor",
+   "notes": "Gesprächsskript GASH03.TLK, Gesprächsnummer 0x09, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 6,
+    "common_answer": 6,
+    "topics": 1,
+    "sequence": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Hella Vandemor",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 146
+     },
+     "tolerance": 2,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH03.TLK",
+      "number": 9,
+      "callback": 42
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH03.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH03.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "common_answer_5",
+      "k5": "sequence_4"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH03.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH03.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH03.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH03.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH04",
+   "title": "GASH04 · Rogullf der Dicke",
+   "notes": "Gesprächsskript GASH04.TLK, Gesprächsnummer 0x0a, Rückruf 24. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 10,
+    "common_answer": 8,
+    "topics": 1,
+    "effect": 2,
+    "end": 7,
+    "sequence": 5,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2,
+    "counter": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Rogullf der Dicke",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 147
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH04.TLK",
+      "number": 10,
+      "callback": 24
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "effect_1",
+      "k3": "effect_2",
+      "k4": "common_answer_3",
+      "k5": "sequence_1",
+      "k6": "sequence_2",
+      "k7": "sequence_3",
+      "k8": "sequence_4",
+      "k9": "sequence_5",
+      "k10": "text_8",
+      "k11": "text_9",
+      "k12": "text_10"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_lodging",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_meal",
+     "args": [],
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_8",
+      "s2": "text_7"
+     }
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "end_3"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
+     }
+    },
+    "end_6": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH04.TLK",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_7"
+     }
+    },
+    "end_7": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH05",
+   "title": "GASH05 · Elliane Siebenstein",
+   "notes": "Gesprächsskript GASH05.TLK, Gesprächsnummer 0x0b, Rückruf 24. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 26,
+    "common_answer": 1,
+    "topics": 1,
+    "sequence": 8,
+    "effect": 2,
+    "end": 7,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2,
+    "counter": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Elliane Siebenstein",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 148
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_2",
+      "farewell": "text_3",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH05.TLK",
+      "number": 11,
+      "callback": 24
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 27
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k13",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "effect_1",
+      "k5": "effect_2",
+      "k6": "sequence_4",
+      "k7": "sequence_5",
+      "k8": "sequence_6",
+      "k9": "sequence_7",
+      "k10": "sequence_8",
+      "k11": "text_24",
+      "k12": "text_25",
+      "k13": "text_26",
+      "unknown": "text_1"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "text_5",
+      "s3": "text_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_7",
+      "s2": "text_8",
+      "s3": "text_9"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_10",
+      "s2": "text_11",
+      "s3": "text_12"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 8
+      }
+     ],
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 9
+      }
+     ],
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 10
+      }
+     ],
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_lodging",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "inn_meal",
+     "args": [],
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      },
+      {
+       "id": "s3"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_13",
+      "s2": "text_14",
+      "s3": "text_15"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 13
+      }
+     ],
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 14
+      }
+     ],
+     "next": {}
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 15
+      }
+     ],
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_16",
+      "s2": "text_17"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 16
+      }
+     ],
+     "next": {}
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 17
+      }
+     ],
+     "next": {}
+    },
+    "sequence_6": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_18",
+      "s2": "text_19"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 18
+      }
+     ],
+     "next": {}
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 19
+      }
+     ],
+     "next": {}
+    },
+    "sequence_7": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_20",
+      "s2": "text_21"
+     }
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 20
+      }
+     ],
+     "next": {}
+    },
+    "text_21": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 21
+      }
+     ],
+     "next": {}
+    },
+    "sequence_8": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_22",
+      "s2": "text_23"
+     }
+    },
+    "text_22": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "end_3"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "text_23": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_24": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_25": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
+     }
+    },
+    "end_6": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_26": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH05.TLK",
+       "index": 26
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_7"
+     }
+    },
+    "end_7": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH06",
+   "title": "GASH06 · Der Svellttaler",
+   "notes": "Gesprächsskript GASH06.TLK, Gesprächsnummer 0x0c, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 12,
+    "common_answer": 10,
+    "topics": 1,
+    "sequence": 8,
+    "effect": 1,
+    "end": 6,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2,
+    "counter": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Der Svellttaler",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 149
+     },
+     "tolerance": 5,
+     "next": {
+      "farewell": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH06.TLK",
+      "number": 12,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k13",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "sequence_4",
+      "k5": "common_answer_6",
+      "k6": "sequence_5",
+      "k7": "effect_1",
+      "k8": "sequence_6",
+      "k9": "sequence_7",
+      "k10": "sequence_8",
+      "k11": "text_10",
+      "k12": "text_11",
+      "k13": "text_12"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_6": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_7",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_7": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_9",
+      "s2": "text_8"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "end_2"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_8": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_9",
+      "s2": "common_answer_10"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 9
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH06.TLK",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
+     }
+    },
+    "end_6": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH07",
+   "title": "GASH07 · Praiodane Warsing",
+   "notes": "Gesprächsskript GASH07.TLK, Gesprächsnummer 0x0d, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 10,
+    "common_answer": 8,
+    "topics": 1,
+    "effect": 1,
+    "end": 8,
+    "sequence": 3,
+    "counter": 6,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Praiodane Warsing",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 150
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH07.TLK",
+      "number": 13,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "boron",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "rondra",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k13",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "effect_1",
+      "k2": "common_answer_2",
+      "k3": "common_answer_3",
+      "k4": "sequence_1",
+      "k5": "common_answer_5",
+      "k6": "common_answer_6",
+      "k7": "sequence_2",
+      "k8": "text_5",
+      "k9": "sequence_3",
+      "k10": "text_7",
+      "k11": "text_8",
+      "k12": "text_9",
+      "k13": "text_10"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_8",
+      "s2": "text_6"
+     }
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "end_3"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
+     }
+    },
+    "end_6": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_7"
+     }
+    },
+    "end_7": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH07.TLK",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_8"
+     }
+    },
+    "end_8": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH08",
+   "title": "GASH08 · Menchegal der Ältere",
+   "notes": "Gesprächsskript GASH08.TLK, Gesprächsnummer 0x0e, Rückruf 25. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 15,
+    "common_answer": 1,
+    "topics": 1,
+    "effect": 1,
+    "end": 8,
+    "sequence": 2,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2,
+    "counter": 6
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Menchegal der Ältere",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 151
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH08.TLK",
+      "number": 14,
+      "callback": 25
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "text_3",
+      "k2": "effect_1",
+      "k3": "text_4",
+      "k4": "text_5",
+      "k5": "text_6",
+      "k6": "text_7",
+      "k7": "sequence_1",
+      "k8": "sequence_2",
+      "k9": "text_12",
+      "k10": "text_13",
+      "k11": "text_14",
+      "k12": "text_15"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "tavern_meal",
+     "args": [],
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_8",
+      "s2": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "end_2"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_10",
+      "s2": "text_11"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 10
+      }
+     ],
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
+     }
+    },
+    "end_6": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_7"
+     }
+    },
+    "end_7": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH08.TLK",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_8"
+     }
+    },
+    "end_8": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH09",
+   "title": "GASH09 · Rowena Pauspiarken",
+   "notes": "Gesprächsskript GASH09.TLK, Gesprächsnummer 0x0f, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "sequence": 6,
+    "text": 11,
+    "common_answer": 11,
+    "topics": 1,
+    "counter": 5,
+    "end": 5,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Rowena Pauspiarken",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 152
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "sequence_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_2",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH09.TLK",
+      "number": 15,
+      "callback": 42
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_1",
+      "s2": "common_answer_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k13",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_2",
+      "k2": "common_answer_4",
+      "k3": "common_answer_5",
+      "k4": "sequence_3",
+      "k5": "common_answer_7",
+      "k6": "common_answer_8",
+      "k7": "sequence_4",
+      "k8": "text_6",
+      "k9": "sequence_5",
+      "k10": "sequence_6",
+      "k11": "text_9",
+      "k12": "text_10",
+      "k13": "text_11"
+     }
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_9"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_10",
+      "s2": "text_7"
+     }
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_6": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_8",
+      "s2": "common_answer_11"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH09.TLK",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH10",
+   "title": "GASH10 · Ernbrecht Tralloper",
+   "notes": "Gesprächsskript GASH10.TLK, Gesprächsnummer 0x10, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 8,
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 2,
+    "counter": 6,
+    "end": 6,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ernbrecht Tralloper",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 153
+     },
+     "tolerance": 3,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH10.TLK",
+      "number": 16,
+      "callback": 42
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "peraine",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k13",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "common_answer_6",
+      "k6": "common_answer_7",
+      "k7": "common_answer_8",
+      "k8": "text_3",
+      "k9": "sequence_2",
+      "k10": "text_5",
+      "k11": "text_6",
+      "k12": "text_7",
+      "k13": "text_8"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_9",
+      "s2": "text_4"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH10.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
+     }
+    },
+    "end_6": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH11",
+   "title": "GASH11 · Raul Zumendick",
+   "notes": "Gesprächsskript GASH11.TLK, Gesprächsnummer 0x11, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 10,
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 4,
+    "counter": 5,
+    "end": 5,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Raul Zumendick",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 154
+     },
+     "tolerance": 6,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH11.TLK",
+      "number": 17,
+      "callback": 42
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "sequence_1",
+      "k5": "common_answer_6",
+      "k6": "sequence_2",
+      "k7": "text_5",
+      "k8": "sequence_3",
+      "k9": "sequence_4",
+      "k10": "text_8",
+      "k11": "text_9",
+      "k12": "text_10"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_9",
+      "s2": "text_7"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH11.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH12",
+   "title": "GASH12 · Praiadne Oldenstein",
+   "notes": "Gesprächsskript GASH12.TLK, Gesprächsnummer 0x12, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 11,
+    "common_answer": 8,
+    "topics": 1,
+    "sequence": 5,
+    "counter": 6,
+    "end": 6,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Praiadne Oldenstein",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 155
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH12.TLK",
+      "number": 18,
+      "callback": 42
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "boron",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "sequence_2",
+      "k5": "sequence_3",
+      "k6": "sequence_4",
+      "k7": "text_6",
+      "k8": "text_7",
+      "k9": "sequence_5",
+      "k10": "text_9",
+      "k11": "text_10",
+      "k12": "text_11"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_2",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_8",
+      "s2": "text_8"
+     }
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH12.TLK",
+       "index": 10
+      }
+     ],
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
+     }
+    },
+    "end_6": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.GASH13",
+   "title": "GASH13 · Ginya Ingborn",
+   "notes": "Gesprächsskript GASH13.TLK, Gesprächsnummer 0x13, Rückruf 42. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 10,
+    "common_answer": 9,
+    "topics": 1,
+    "sequence": 4,
+    "counter": 5,
+    "end": 5,
+    "if": 1,
+    "learn_topic": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Ginya Ingborn",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 156
+     },
+     "tolerance": 4,
+     "next": {
+      "greeting": "text_1",
+      "farewell": "text_2",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GASH13.TLK",
+      "number": 19,
+      "callback": 42
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "lowangen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "praios",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "attempt",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "artherion",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "mill",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "ashes",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "vermummte",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "bannstrahler",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "common_answer_2",
+      "k2": "common_answer_3",
+      "k3": "common_answer_4",
+      "k4": "common_answer_5",
+      "k5": "sequence_1",
+      "k6": "sequence_2",
+      "k7": "sequence_3",
+      "k8": "text_6",
+      "k9": "sequence_4",
+      "k10": "text_8",
+      "k11": "text_9",
+      "k12": "text_10"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_3",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "common_answer_9",
+      "s2": "text_7"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {
+      "out": "learn_topic_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "learn_topic_1": {
+     "type": "learn_topic",
+     "topic": "artherion",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
+     }
+    },
+    "end_2": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
+     }
+    },
+    "end_3": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
+     }
+    },
+    "end_4": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASH13.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
+     }
+    },
+    "end_5": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

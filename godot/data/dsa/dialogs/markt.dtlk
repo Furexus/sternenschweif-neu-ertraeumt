@@ -1,0 +1,1985 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "markt",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "markt.MARKETWM",
+   "title": "MARKETWM · Waffenhändler",
+   "notes": "Gesprächsskript MARKETWM.TLK, Gesprächsnummer 0x97, Rückruf 27. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 18,
+    "topics": 1,
+    "random": 3,
+    "if": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Waffenhändler",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 161
+     },
+     "tolerance": 10,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "MARKETWM.TLK",
+      "number": 151,
+      "callback": 27
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "random_1",
+      "k2": "random_2",
+      "k3": "random_3",
+      "k4": "common_answer_8",
+      "k5": "if_1",
+      "k6": "if_2",
+      "k7": "if_3",
+      "k8": "if_4",
+      "k9": "common_answer_17",
+      "k10": "common_answer_18"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_2",
+      "else": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_4",
+      "else": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_6",
+      "else": "common_answer_7"
+     }
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_9",
+      "false": "common_answer_10"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_11",
+      "false": "common_answer_12"
+     }
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_13",
+      "false": "common_answer_14"
+     }
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_15",
+      "false": "common_answer_16"
+     }
+    },
+    "common_answer_15": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_16": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_17": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_18": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "markt.MARKETWF",
+   "title": "MARKETWF · Waffenhändlerin",
+   "notes": "Gesprächsskript MARKETWF.TLK, Gesprächsnummer 0x98, Rückruf 27. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 18,
+    "topics": 1,
+    "random": 3,
+    "if": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Waffenhändlerin",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 164
+     },
+     "tolerance": 10,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "MARKETWF.TLK",
+      "number": 152,
+      "callback": 27
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "random_1",
+      "k2": "random_2",
+      "k3": "random_3",
+      "k4": "common_answer_8",
+      "k5": "if_1",
+      "k6": "if_2",
+      "k7": "if_3",
+      "k8": "if_4",
+      "k9": "common_answer_17",
+      "k10": "common_answer_18"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_2",
+      "else": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_4",
+      "else": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_6",
+      "else": "common_answer_7"
+     }
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_9",
+      "false": "common_answer_10"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_11",
+      "false": "common_answer_12"
+     }
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_13",
+      "false": "common_answer_14"
+     }
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_15",
+      "false": "common_answer_16"
+     }
+    },
+    "common_answer_15": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_16": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_17": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_18": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "markt.MARKETGM",
+   "title": "MARKETGM · Händler",
+   "notes": "Gesprächsskript MARKETGM.TLK, Gesprächsnummer 0x99, Rückruf 27. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 18,
+    "topics": 1,
+    "random": 3,
+    "if": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Händler",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 163
+     },
+     "tolerance": 10,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "MARKETGM.TLK",
+      "number": 153,
+      "callback": 27
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "random_1",
+      "k2": "random_2",
+      "k3": "random_3",
+      "k4": "common_answer_8",
+      "k5": "if_1",
+      "k6": "if_2",
+      "k7": "if_3",
+      "k8": "if_4",
+      "k9": "common_answer_17",
+      "k10": "common_answer_18"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_2",
+      "else": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_4",
+      "else": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_6",
+      "else": "common_answer_7"
+     }
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_9",
+      "false": "common_answer_10"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_11",
+      "false": "common_answer_12"
+     }
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_13",
+      "false": "common_answer_14"
+     }
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_15",
+      "false": "common_answer_16"
+     }
+    },
+    "common_answer_15": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_16": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_17": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_18": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "markt.MARKETGF",
+   "title": "MARKETGF · Händlerin",
+   "notes": "Gesprächsskript MARKETGF.TLK, Gesprächsnummer 0x9a, Rückruf 27. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 18,
+    "topics": 1,
+    "random": 3,
+    "if": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Händlerin",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 166
+     },
+     "tolerance": 10,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "MARKETGF.TLK",
+      "number": 154,
+      "callback": 27
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "trading",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "phex",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "random_1",
+      "k2": "random_2",
+      "k3": "random_3",
+      "k4": "common_answer_8",
+      "k5": "if_1",
+      "k6": "if_2",
+      "k7": "if_3",
+      "k8": "if_4",
+      "k9": "common_answer_17",
+      "k10": "common_answer_18"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_2",
+      "else": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_4",
+      "else": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_6",
+      "else": "common_answer_7"
+     }
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_9",
+      "false": "common_answer_10"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_11",
+      "false": "common_answer_12"
+     }
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_13",
+      "false": "common_answer_14"
+     }
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_15",
+      "false": "common_answer_16"
+     }
+    },
+    "common_answer_15": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_16": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_17": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_18": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "markt.MARKETHM",
+   "title": "MARKETHM · Kräuterhändler",
+   "notes": "Gesprächsskript MARKETHM.TLK, Gesprächsnummer 0x9b, Rückruf 27. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 19,
+    "topics": 1,
+    "random": 3,
+    "if": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Kräuterhändler",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 162
+     },
+     "tolerance": 10,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "MARKETHM.TLK",
+      "number": 155,
+      "callback": 27
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "random_1",
+      "k2": "random_2",
+      "k3": "random_3",
+      "k4": "common_answer_8",
+      "k5": "if_1",
+      "k6": "if_2",
+      "k7": "if_3",
+      "k8": "if_4",
+      "k9": "common_answer_17",
+      "k10": "common_answer_18",
+      "k11": "common_answer_19"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_2",
+      "else": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_4",
+      "else": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_6",
+      "else": "common_answer_7"
+     }
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_9",
+      "false": "common_answer_10"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_11",
+      "false": "common_answer_12"
+     }
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_13",
+      "false": "common_answer_14"
+     }
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_15",
+      "false": "common_answer_16"
+     }
+    },
+    "common_answer_15": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_16": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_17": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_18": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_19": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "markt.MARKETHF",
+   "title": "MARKETHF · Kräuterhändlerin",
+   "notes": "Gesprächsskript MARKETHF.TLK, Gesprächsnummer 0x9c, Rückruf 27. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "common_answer": 19,
+    "topics": 1,
+    "random": 3,
+    "if": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Kräuterhändlerin",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 165
+     },
+     "tolerance": 10,
+     "next": {
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "MARKETHF.TLK",
+      "number": 156,
+      "callback": 27
+     }
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "kvirasim",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "gashok",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "tiefhusen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "tjolmar",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "herbs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "diseases",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "poisons",
+       "visible": "always",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "random_1",
+      "k2": "random_2",
+      "k3": "random_3",
+      "k4": "common_answer_8",
+      "k5": "if_1",
+      "k6": "if_2",
+      "k7": "if_3",
+      "k8": "if_4",
+      "k9": "common_answer_17",
+      "k10": "common_answer_18",
+      "k11": "common_answer_19"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_2",
+      "else": "common_answer_3"
+     }
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_4",
+      "else": "common_answer_5"
+     }
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "common_answer_6",
+      "else": "common_answer_7"
+     }
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "false",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_9",
+      "false": "common_answer_10"
+     }
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_11",
+      "false": "common_answer_12"
+     }
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_13",
+      "false": "common_answer_14"
+     }
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "common_answer_15",
+      "false": "common_answer_16"
+     }
+    },
+    "common_answer_15": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_16": {
+     "type": "common_answer",
+     "list": "ignorance",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_17": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_18": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    },
+    "common_answer_19": {
+     "type": "common_answer",
+     "list": "true",
+     "topic": "",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

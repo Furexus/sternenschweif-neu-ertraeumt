@@ -1,0 +1,187 @@
+[gd_resource type="Theme" load_steps=17 format=3 uid="uid://c0o2yh2pnmg4c"]
+
+[ext_resource type="FontFile" uid="uid://c3jqybndws3qy" path="res://assets/eigen/fonts/CelticTime_ger.ttf" id="1_font"]
+[ext_resource type="Texture2D" uid="uid://c2brq6eqe0o8k" path="res://assets/eigen/ui/character_generation/checked.png" id="2_checked"]
+[ext_resource type="Texture2D" uid="uid://2ujuhkdorby6" path="res://assets/eigen/ui/character_generation/unchecked.png" id="3_unchecked"]
+[ext_resource type="Texture2D" uid="uid://bmruxl0nbpfpm" path="res://assets/eigen/ui/options/arrow_down.png" id="4_arrow"]
+
+[sub_resource type="StyleBoxFlat" id="button_disabled"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.36, 0.22, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.62, 0.32, 0.08, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.949, 0.851, 0.149, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="button_pressed"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.46, 0.22, 0.04, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="button_normal"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.5725, 0.2863, 0.0627, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="scroll_grabber"]
+bg_color = Color(0.5725, 0.2863, 0.0627, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="scroll_grabber_hover"]
+bg_color = Color(0.7, 0.38, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.949, 0.851, 0.149, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="scroll_track"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.25, 0.12, 0.04, 0.55)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="line_edit_focus"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.3, 0.15, 0.04, 0.8)
+border_width_bottom = 1
+border_color = Color(0.949, 0.851, 0.149, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="line_edit"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.3, 0.15, 0.04, 0.6)
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="popup_hover"]
+bg_color = Color(0.62, 0.32, 0.08, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="popup_panel"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3, 0.15, 0.04, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.03, 0, 1)
+anti_aliasing = false
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 16
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(0.62, 0.52, 0.42, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.949, 0.851, 0.149, 1)
+Button/colors/font_hover_pressed_color = Color(0.949, 0.851, 0.149, 1)
+Button/colors/font_pressed_color = Color(0.949, 0.851, 0.149, 1)
+Button/styles/disabled = SubResource("button_disabled")
+Button/styles/focus = SubResource("empty")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/hover_pressed = SubResource("button_pressed")
+Button/styles/normal = SubResource("button_normal")
+Button/styles/pressed = SubResource("button_pressed")
+CheckBox/colors/font_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_disabled_color = Color(0.62, 0.52, 0.42, 1)
+CheckBox/colors/font_hover_color = Color(0.949, 0.851, 0.149, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.949, 0.851, 0.149, 1)
+CheckBox/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckBox/constants/h_separation = 5
+CheckBox/icons/checked = ExtResource("2_checked")
+CheckBox/icons/checked_disabled = ExtResource("2_checked")
+CheckBox/icons/unchecked = ExtResource("3_unchecked")
+CheckBox/icons/unchecked_disabled = ExtResource("3_unchecked")
+CheckBox/styles/disabled = SubResource("empty")
+CheckBox/styles/focus = SubResource("empty")
+CheckBox/styles/hover = SubResource("empty")
+CheckBox/styles/hover_pressed = SubResource("empty")
+CheckBox/styles/normal = SubResource("empty")
+CheckBox/styles/pressed = SubResource("empty")
+HScrollBar/styles/grabber = SubResource("scroll_grabber")
+HScrollBar/styles/grabber_highlight = SubResource("scroll_grabber_hover")
+HScrollBar/styles/grabber_pressed = SubResource("scroll_grabber_hover")
+HScrollBar/styles/scroll = SubResource("scroll_track")
+Label/colors/font_color = Color(1, 1, 1, 1)
+LineEdit/colors/caret_color = Color(0.949, 0.851, 0.149, 1)
+LineEdit/colors/font_color = Color(0.949, 0.851, 0.149, 1)
+LineEdit/colors/font_placeholder_color = Color(0.85, 0.75, 0.6, 1)
+LineEdit/styles/focus = SubResource("line_edit_focus")
+LineEdit/styles/normal = SubResource("line_edit")
+LineEdit/styles/read_only = SubResource("line_edit")
+OptionButton/colors/font_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_disabled_color = Color(0.62, 0.52, 0.42, 1)
+OptionButton/colors/font_hover_color = Color(0.949, 0.851, 0.149, 1)
+OptionButton/colors/font_pressed_color = Color(0.949, 0.851, 0.149, 1)
+OptionButton/constants/arrow_margin = 4
+OptionButton/icons/arrow = ExtResource("4_arrow")
+OptionButton/styles/disabled = SubResource("button_disabled")
+OptionButton/styles/focus = SubResource("empty")
+OptionButton/styles/hover = SubResource("button_hover")
+OptionButton/styles/hover_pressed = SubResource("button_pressed")
+OptionButton/styles/normal = SubResource("button_normal")
+OptionButton/styles/pressed = SubResource("button_pressed")
+PopupMenu/colors/font_color = Color(1, 1, 1, 1)
+PopupMenu/colors/font_disabled_color = Color(0.62, 0.52, 0.42, 1)
+PopupMenu/colors/font_hover_color = Color(0.949, 0.851, 0.149, 1)
+PopupMenu/styles/hover = SubResource("popup_hover")
+PopupMenu/styles/panel = SubResource("popup_panel")
+VScrollBar/styles/grabber = SubResource("scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("scroll_grabber_hover")
+VScrollBar/styles/grabber_pressed = SubResource("scroll_grabber_hover")
+VScrollBar/styles/scroll = SubResource("scroll_track")

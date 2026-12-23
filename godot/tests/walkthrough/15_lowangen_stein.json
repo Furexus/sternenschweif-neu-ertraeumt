@@ -1,0 +1,25 @@
+{
+ "titel": "Kapitel 15: Lowangen – Ankunft, Dragan, Gavron verfolgen, der Salamanderstein bei Ailian",
+ "quelle": "Dracon (Star Trail, Lowangen); ORTE_UND_EREIGNISSE.md LW1, LW14, LW24, LW15",
+ "hinweis": "Ab der Ankunft bleiben 12 Tage, den Salamanderstein zurückzuholen: wie ein Spieler zuerst Gavron (abends in der Taverne Orkentod), Vinsalter danach. Die Orks haben allen Proviant genommen und in Lowangen gibt es kaum Essen: bis zum Abend wartet die Gruppe in der Herberge „Kleiner Fürst“, dort ruht der Hunger (in der Stadt gibt es keinen Durst). Die Verfolgung vorsichtig (nicht einholen), dann endet sie bei Ailian. Die Gassenwissen-Probe legt der letzte Held ab: der Beste dafür geht ans Ende; wer den Anschluss verliert, wird vor dem nächsten Abend wieder eingesammelt. Die Beute bei Ailian ist schwer (Rüstungen, Waffen) und füllt die Rucksäcke: zuerst den Salamanderstein nehmen.",
+ "start": "14_lowangen_ankunft",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"gehe": [11, 42]},
+  {"antworten": ["oder zahlen?"]},
+  {"gehe": [12, 26]},
+  {"antworten": ["gavron"]},
+  {"klopfe": [1, 23]},
+  {"erwarte": {"merker": "lowangen_dragan_quest_vinsalter_accepted", "wert": 1}},
+  {"kontrollpunkt": "15_dragan_auftrag"},
+  {"klopfe": [7, 27]},
+  {"zeit": {"bis": 20}},
+  {"verlasse": true},
+  {"wiederhole": [{"hinten": {"talent": "Gassenwissen", "erschwernis": 5}}, {"antworten": ["Hinterher", "vorsichtig verfolgen", "vorsichtig verfolgen"]}, {"klopfe": [4, 23]}], "zwischen": [{"sammle": true}, {"klopfe": [7, 27]}, {"zeit": {"bis": 20}}, {"verlasse": true}], "bis": {"merker": "lowangen_ailian_state", "wert": 3}, "max": 8},
+  {"kontrollpunkt": "15_gavron_verfolgt"},
+  {"antworten": ["den Salamanderstein zu holen", "So nicht, Schurke", "Ja", "Salamanderstein"]},
+  {"klopfe": [25, 11]},
+  {"erwarte": {"gegenstand": 279}},
+  {"kontrollpunkt": "15_salamanderstein"}
+ ]
+}

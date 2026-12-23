@@ -1,0 +1,8469 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "local_random",
+ "id_prefix": "strasse",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "strasse.Verteiler",
+   "title": "Verteiler · Straßenereignis (Verteiler)",
+   "notes": "Wurf n = W22; Finsterkoppen hat eine eigene Tabelle (nur n = 1–4 lösen etwas aus). Die Ereignisse der Stadt lösen in diesem Schritt nicht aus.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "random": 2,
+    "jump": 26
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "2 % je Feldwechsel in der Stadt, nicht auf Wasserfeldern",
+     "trigger": {
+      "chance": 2,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "FINSTER"
+       ]
+      }
+     ],
+     "next": {
+      "false": "random_1",
+      "true": "random_2"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 4.55
+      },
+      {
+       "id": "b2",
+       "percent": 4.55
+      },
+      {
+       "id": "b3",
+       "percent": 4.55
+      },
+      {
+       "id": "b4",
+       "percent": 4.55
+      },
+      {
+       "id": "b5",
+       "percent": 4.55
+      },
+      {
+       "id": "b6",
+       "percent": 4.55
+      },
+      {
+       "id": "b7",
+       "percent": 4.55
+      },
+      {
+       "id": "b8",
+       "percent": 4.55
+      },
+      {
+       "id": "b9",
+       "percent": 4.55
+      },
+      {
+       "id": "b10",
+       "percent": 4.55
+      },
+      {
+       "id": "b11",
+       "percent": 4.55
+      },
+      {
+       "id": "b12",
+       "percent": 4.55
+      },
+      {
+       "id": "b13",
+       "percent": 4.55
+      },
+      {
+       "id": "b14",
+       "percent": 4.55
+      },
+      {
+       "id": "b15",
+       "percent": 4.55
+      },
+      {
+       "id": "b16",
+       "percent": 4.55
+      },
+      {
+       "id": "b17",
+       "percent": 4.55
+      },
+      {
+       "id": "b18",
+       "percent": 4.55
+      },
+      {
+       "id": "b19",
+       "percent": 4.55
+      },
+      {
+       "id": "b20",
+       "percent": 4.55
+      },
+      {
+       "id": "b21",
+       "percent": 4.55
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "jump_1",
+      "b2": "jump_2",
+      "b3": "jump_3",
+      "b4": "jump_4",
+      "b5": "jump_5",
+      "b6": "jump_6",
+      "b7": "jump_7",
+      "b8": "jump_8",
+      "b9": "jump_9",
+      "b10": "jump_10",
+      "b11": "jump_11",
+      "b12": "jump_12",
+      "b13": "jump_13",
+      "b14": "jump_14",
+      "b15": "jump_15",
+      "b16": "jump_16",
+      "b17": "jump_17",
+      "b18": "jump_18",
+      "b19": "jump_19",
+      "b20": "jump_20",
+      "b21": "jump_21",
+      "else": "jump_22"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "strasse.S1",
+     "next": {}
+    },
+    "jump_2": {
+     "type": "jump",
+     "event": "strasse.S2",
+     "next": {}
+    },
+    "jump_3": {
+     "type": "jump",
+     "event": "strasse.S3",
+     "next": {}
+    },
+    "jump_4": {
+     "type": "jump",
+     "event": "strasse.S4",
+     "next": {}
+    },
+    "jump_5": {
+     "type": "jump",
+     "event": "strasse.S5",
+     "next": {}
+    },
+    "jump_6": {
+     "type": "jump",
+     "event": "strasse.S6",
+     "next": {}
+    },
+    "jump_7": {
+     "type": "jump",
+     "event": "strasse.S7",
+     "next": {}
+    },
+    "jump_8": {
+     "type": "jump",
+     "event": "strasse.S8",
+     "next": {}
+    },
+    "jump_9": {
+     "type": "jump",
+     "event": "strasse.S9",
+     "next": {}
+    },
+    "jump_10": {
+     "type": "jump",
+     "event": "strasse.S10",
+     "next": {}
+    },
+    "jump_11": {
+     "type": "jump",
+     "event": "strasse.S11",
+     "next": {}
+    },
+    "jump_12": {
+     "type": "jump",
+     "event": "strasse.S12",
+     "next": {}
+    },
+    "jump_13": {
+     "type": "jump",
+     "event": "strasse.S13",
+     "next": {}
+    },
+    "jump_14": {
+     "type": "jump",
+     "event": "strasse.S14",
+     "next": {}
+    },
+    "jump_15": {
+     "type": "jump",
+     "event": "strasse.S15",
+     "next": {}
+    },
+    "jump_16": {
+     "type": "jump",
+     "event": "strasse.S16",
+     "next": {}
+    },
+    "jump_17": {
+     "type": "jump",
+     "event": "strasse.S17",
+     "next": {}
+    },
+    "jump_18": {
+     "type": "jump",
+     "event": "strasse.S18",
+     "next": {}
+    },
+    "jump_19": {
+     "type": "jump",
+     "event": "strasse.S19",
+     "next": {}
+    },
+    "jump_20": {
+     "type": "jump",
+     "event": "strasse.S20",
+     "next": {}
+    },
+    "jump_21": {
+     "type": "jump",
+     "event": "strasse.S21",
+     "next": {}
+    },
+    "jump_22": {
+     "type": "jump",
+     "event": "strasse.S22",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 4.55
+      },
+      {
+       "id": "b2",
+       "percent": 4.55
+      },
+      {
+       "id": "b3",
+       "percent": 4.55
+      },
+      {
+       "id": "b4",
+       "percent": 4.55
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "jump_23",
+      "b2": "jump_24",
+      "b3": "jump_25",
+      "b4": "jump_26"
+     }
+    },
+    "jump_23": {
+     "type": "jump",
+     "event": "strasse.SF1",
+     "next": {}
+    },
+    "jump_24": {
+     "type": "jump",
+     "event": "strasse.SF2",
+     "next": {}
+    },
+    "jump_25": {
+     "type": "jump",
+     "event": "strasse.SF3",
+     "next": {}
+    },
+    "jump_26": {
+     "type": "jump",
+     "event": "strasse.SF4",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S1",
+   "title": "S1 · Prozession",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: GASHOK; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 0
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.S2",
+   "title": "S2 · Bettler (Gashok)",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 2,
+    "text": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: GASHOK; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "strasse_s2_beggar_done",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 1
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 54
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "strasse_s2_beggar_done",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S3",
+   "title": "S3 · Priester",
+   "notes": "Kein Schaden, auch nicht beim Stolpern. Abbruch = ①.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 2,
+    "text": 5,
+    "mc": 2,
+    "select_hero": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: GASHOK; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "strasse_s3_priest_done",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 2
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 55
+      }
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 3
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 4
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1",
+      "o2": "text_3"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 5
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{sex:select_hero_1:STREET.LTX#6|STREET.LTX#7}"
+     ]
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 8
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 9
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 10
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4",
+      "o2": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 11
+      }
+     ],
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "strasse_s3_priest_done",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S4",
+   "title": "S4 · Alte Frau",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, GASHOK, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "GASHOK",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 35
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 38
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{sex:select_hero_1:STREET.LTX#36|STREET.LTX#37}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 11
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 63
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "strasse.S5",
+   "title": "S5 · Aushang",
+   "notes": "Zähler `strasse_s5_notice_read` + 1 (bis 2); ab 2 kein Text.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 3,
+    "media": 1,
+    "counter": 1,
+    "select_hero": 1,
+    "text": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, GASHOK, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "GASHOK",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "media_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "strasse_s5_notice_read",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "select_hero_1",
+      "false": "if_3"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "image",
+     "file": "F_STREET.NVF",
+     "index": 12,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "strasse_s5_notice_read",
+     "op": "add",
+     "value": 1,
+     "max": 2,
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 39
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "strasse_s5_notice_read",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "counter_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 40
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.S6",
+   "title": "S6 · Reissack",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, GASHOK, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "GASHOK",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 42
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 14
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.S7",
+   "title": "S7 · Bettler / Bettlerin / Krüppel",
+   "notes": "Ja: wenn Gruppengeld ≥ 100 H → alle Götter +1; dann 100 H abziehen. Original-Fehler (behoben, F21): auch bei weniger Geld (Geld wird negativ) – hier höchstens, was da ist. Nein: alle Götter −3. k = W3 − 1 wählt die Antworttexte (unabhängig von der Variante); bei k = 2 bittet der Bettler nach einem Nein noch einmal (S65).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 20,
+    "random": 4,
+    "comment": 1,
+    "hidden_check": 4,
+    "set_flag": 8,
+    "text": 42,
+    "diary": 4,
+    "effect": 39,
+    "mc": 12,
+    "select_hero": 1,
+    "receive_item": 4,
+    "counter": 4,
+    "timer": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "random_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 33.3
+      },
+      {
+       "id": "b2",
+       "percent": 33.3
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "random_2",
+      "b2": "if_9",
+      "else": "random_4"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "A97: Ratschlag des Bettlers",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_tip_kvirasim",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "if_3"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 22,
+      "modifier": 0
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_tip_kvirasim",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Der Bettler zieht {hero:hidden_check_1} am Ärmel und flüstert: „Kauft Euren Proviant hier, Herrschaften. Im Sumpf wächst nichts, was man essen will, und in Lowangen hungern sie schon, seit die Orks vor den Mauern liegen.“",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Ein Bettler in Kvirasim riet uns, hier Proviant zu kaufen: Im Sumpf findet man nichts, und im belagerten Lowangen wird das Essen knapp.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_tip_lowangen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_2",
+      "false": "if_4"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 22,
+      "modifier": 3
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_tip_lowangen",
+     "value": true,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Der Bettler sieht sich um, dann raunt er {hero:hidden_check_2} zu: „Wer aus der Stadt will, ohne dass die Orks es merken, fragt nach der schwarzen Jandora. Aber sie nimmt nicht wenig für ihre Dienste.“",
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "Ein Bettler in Lowangen verriet uns: Wer unbemerkt aus der belagerten Stadt will, soll nach der schwarzen Jandora fragen. Billig ist sie nicht.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_2",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_tip_tiefhus",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_3",
+      "false": "if_5"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 22,
+      "modifier": 3
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_tip_tiefhus",
+     "value": true,
+     "next": {
+      "out": "hidden_check_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Der Bettler grinst zahnlos und flüstert {hero:hidden_check_3} ins Ohr: „Der Phex-Tempel ist zu, aber die Phexdiener sind nicht fort. Fragt im Morgengrauen am Fluss nach einem gewissen Hensger.“",
+     "next": {
+      "out": "diary_3"
+     }
+    },
+    "diary_3": {
+     "type": "diary",
+     "text": "Ein Bettler in Tiefhusen meinte, die Phexdiener der Stadt seien nicht fort, obwohl ihr Tempel geschlossen ist. Im Morgengrauen solle man am Fluss nach einem gewissen Hensger fragen.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_3",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_tip_tjolmar",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_4"
+     }
+    },
+    "hidden_check_4": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 22,
+      "modifier": 3
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_tip_tjolmar",
+     "value": true,
+     "next": {
+      "out": "hidden_check_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Der Bettler deutet mit dem Kinn nach Westen und murmelt {hero:hidden_check_4} zu: „Das Haus des Zwerges Ingramosch dort drüben ist mit Zauberei verschlossen. Kein Brecheisen und kein Foramen bringt diese Tür auf.“",
+     "next": {
+      "out": "diary_4"
+     }
+    },
+    "diary_4": {
+     "type": "diary",
+     "text": "Ein Bettler in Tjolmar warnte uns: Die Tür des Zwerges Ingramosch im Westen der Stadt ist mit starker Zauberei verschlossen. Gewöhnliche Mittel öffnen sie nicht.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_4",
+     "stat": "ap",
+     "amount": "+5",
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 33.3
+      },
+      {
+       "id": "b2",
+       "percent": 33.3
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_5",
+      "b2": "text_8",
+      "else": "text_11"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 3
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 54
+      }
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_6",
+      "o2": "effect_7"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 19
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#22}"
+     ]
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 3
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 54
+      }
+     ]
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_7",
+      "o2": "effect_10"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_9",
+      "false": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 20
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#22}"
+     ]
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 13
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 3
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 54
+      }
+     ]
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_8",
+      "o2": "text_14"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_12",
+      "false": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_13"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 21
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#22}"
+     ]
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 65
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_8",
+      "o2": "effect_13"
+     }
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 33.3
+      },
+      {
+       "id": "b2",
+       "percent": 33.3
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_23",
+      "b2": "text_26",
+      "else": "text_29"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "random_3",
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "spell",
+      "id": 58
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7
+     ],
+     "ref": null,
+     "next": {
+      "none": "random_3",
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "58",
+        "1",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "random_3",
+      "true": "if_11"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_witch_kvirasim",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_5",
+      "false": "if_12"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_witch_kvirasim",
+     "value": true,
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ae",
+     "amount": "-1",
+     "next": {
+      "out": "text_15"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text": "Die Bettlerin am Straßenrand streckt die Hand aus, und {hero:select_hero_1} greift schon nach dem Geldbeutel, da kribbelt es hinter {hero:select_hero_1:seiner} Stirn. Ganz von selbst tastet der Hexenblick nach der alten Frau, und ihre Augen leuchten rötlich auf.\n„Ach“, sagt die Bettlerin und zieht die Hand wieder ein. „Eine Schwester. Dann lassen wir das.“ Sie rückt auf ihrer Decke zur Seite, als biete sie einen Sessel an.",
+     "next": {
+      "out": "text_16"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text": "„Ihr bettelt?“, fragt {hero:select_hero_1} leise.\n„Ich sitze“, sagt die Alte würdevoll. „Den Rest denken sich die Leute. Du glaubst nicht, was sie alles erzählen, wenn sie meinen, es höre nur eine Bettlerin zu.“ Sie zählt ihre Einnahmen, nickt zufrieden und drückt {hero:select_hero_1} ein Wirselkraut in die Hand. „Gegen die Welt“, sagt sie. „Und wenn du einkaufen willst, geh heute zu Jadwina Grünsten. Ihr ist in der Nacht eine Ziege durchs Lager gelaufen. Sie hat aufgehört zu weinen, aber gerechnet hat sie heute noch nicht wieder.“",
+     "next": {
+      "out": "receive_item_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 61,
+     "count": 1,
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "strasse_witch_bargain_shop",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "timer_1"
+     }
+    },
+    "timer_1": {
+     "type": "timer",
+     "timer": "strasse_witch_bargain",
+     "minutes": "1440 - now_minutes % 1440",
+     "next": {
+      "out": "effect_15"
+     }
+    },
+    "effect_15": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_witch_lowangen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_6",
+      "false": "if_13"
+     }
+    },
+    "set_flag_6": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_witch_lowangen",
+     "value": true,
+     "next": {
+      "out": "effect_16"
+     }
+    },
+    "effect_16": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ae",
+     "amount": "-1",
+     "next": {
+      "out": "text_17"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text": "Die Bettlerin am Straßenrand streckt die Hand aus, und {hero:select_hero_1} greift schon nach dem Geldbeutel, da kribbelt es hinter {hero:select_hero_1:seiner} Stirn. Ganz von selbst tastet der Hexenblick nach der alten Frau, und ihre Augen leuchten rötlich auf.\n„Ach“, sagt die Bettlerin und zieht die Hand wieder ein. „Eine Schwester. Dann lassen wir das.“ Sie rückt auf ihrer Decke zur Seite, als biete sie einen Sessel an.",
+     "next": {
+      "out": "text_18"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text": "„Ihr bettelt?“, fragt {hero:select_hero_1} leise.\n„Ich sitze“, sagt die Alte würdevoll. „Den Rest denken sich die Leute. Du glaubst nicht, was sie alles erzählen, wenn sie meinen, es höre nur eine Bettlerin zu.“ Sie zählt ihre Einnahmen, nickt zufrieden und drückt {hero:select_hero_1} ein Wirselkraut in die Hand. „Gegen die Welt“, sagt sie. „Und wenn du einkaufen willst, geh heute zu Ugo Plotz. Er hat seiner Frau zum Traviabund ein Sieb geschenkt. Der Mann verkauft dir heute alles, solange du nett zu ihm bist.“",
+     "next": {
+      "out": "receive_item_2"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 61,
+     "count": 1,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "strasse_witch_bargain_shop",
+     "op": "set",
+     "value": 11,
+     "next": {
+      "out": "timer_2"
+     }
+    },
+    "timer_2": {
+     "type": "timer",
+     "timer": "strasse_witch_bargain",
+     "minutes": "1440 - now_minutes % 1440",
+     "next": {
+      "out": "effect_17"
+     }
+    },
+    "effect_17": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_witch_tiefhus",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_7",
+      "false": "if_14"
+     }
+    },
+    "set_flag_7": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_witch_tiefhus",
+     "value": true,
+     "next": {
+      "out": "effect_18"
+     }
+    },
+    "effect_18": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ae",
+     "amount": "-1",
+     "next": {
+      "out": "text_19"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text": "Die Bettlerin am Straßenrand streckt die Hand aus, und {hero:select_hero_1} greift schon nach dem Geldbeutel, da kribbelt es hinter {hero:select_hero_1:seiner} Stirn. Ganz von selbst tastet der Hexenblick nach der alten Frau, und ihre Augen leuchten rötlich auf.\n„Ach“, sagt die Bettlerin und zieht die Hand wieder ein. „Eine Schwester. Dann lassen wir das.“ Sie rückt auf ihrer Decke zur Seite, als biete sie einen Sessel an.",
+     "next": {
+      "out": "text_20"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "text_20": {
+     "type": "text",
+     "text": "„Ihr bettelt?“, fragt {hero:select_hero_1} leise.\n„Ich sitze“, sagt die Alte würdevoll. „Den Rest denken sich die Leute. Du glaubst nicht, was sie alles erzählen, wenn sie meinen, es höre nur eine Bettlerin zu.“ Sie zählt ihre Einnahmen, nickt zufrieden und drückt {hero:select_hero_1} ein Wirselkraut in die Hand. „Gegen die Welt“, sagt sie. „Und wenn du einkaufen willst, geh heute zu Meldavia Gosht. Sie hat bis zum Morgen gewürfelt, und nicht gut. Vor Mitternacht merkt die nicht, was sie dir verspricht.“",
+     "next": {
+      "out": "receive_item_3"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "receive_item_3": {
+     "type": "receive_item",
+     "item": 61,
+     "count": 1,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "strasse_witch_bargain_shop",
+     "op": "set",
+     "value": 17,
+     "next": {
+      "out": "timer_3"
+     }
+    },
+    "timer_3": {
+     "type": "timer",
+     "timer": "strasse_witch_bargain",
+     "minutes": "1440 - now_minutes % 1440",
+     "next": {
+      "out": "effect_19"
+     }
+    },
+    "effect_19": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "strasse_beggar_witch_tjolmar",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_8",
+      "false": "random_3"
+     }
+    },
+    "set_flag_8": {
+     "type": "set_flag",
+     "flag": "strasse_beggar_witch_tjolmar",
+     "value": true,
+     "next": {
+      "out": "effect_20"
+     }
+    },
+    "effect_20": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ae",
+     "amount": "-1",
+     "next": {
+      "out": "text_21"
+     }
+    },
+    "text_21": {
+     "type": "text",
+     "text": "Die Bettlerin am Straßenrand streckt die Hand aus, und {hero:select_hero_1} greift schon nach dem Geldbeutel, da kribbelt es hinter {hero:select_hero_1:seiner} Stirn. Ganz von selbst tastet der Hexenblick nach der alten Frau, und ihre Augen leuchten rötlich auf.\n„Ach“, sagt die Bettlerin und zieht die Hand wieder ein. „Eine Schwester. Dann lassen wir das.“ Sie rückt auf ihrer Decke zur Seite, als biete sie einen Sessel an.",
+     "next": {
+      "out": "text_22"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "text_22": {
+     "type": "text",
+     "text": "„Ihr bettelt?“, fragt {hero:select_hero_1} leise.\n„Ich sitze“, sagt die Alte würdevoll. „Den Rest denken sich die Leute. Du glaubst nicht, was sie alles erzählen, wenn sie meinen, es höre nur eine Bettlerin zu.“ Sie zählt ihre Einnahmen, nickt zufrieden und drückt {hero:select_hero_1} ein Wirselkraut in die Hand. „Gegen die Welt“, sagt sie. „Und wenn du einkaufen willst, geh heute zu Halina Druffin. Ihre Schwiegermutter ist zu Besuch und lobt jeden Kunden zur Tür hinaus. Wer lange genug feilscht, tut Halina einen Gefallen.“",
+     "next": {
+      "out": "receive_item_4"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     }
+    },
+    "receive_item_4": {
+     "type": "receive_item",
+     "item": 61,
+     "count": 1,
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "strasse_witch_bargain_shop",
+     "op": "set",
+     "value": 22,
+     "next": {
+      "out": "timer_4"
+     }
+    },
+    "timer_4": {
+     "type": "timer",
+     "timer": "strasse_witch_bargain",
+     "minutes": "1440 - now_minutes % 1440",
+     "next": {
+      "out": "effect_21"
+     }
+    },
+    "effect_21": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {}
+    },
+    "text_23": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "mc_5"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 56
+      }
+     ]
+    },
+    "mc_5": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_15",
+      "o2": "effect_24"
+     }
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_23",
+      "false": "effect_22"
+     }
+    },
+    "effect_22": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_24"
+     }
+    },
+    "effect_23": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_22"
+     }
+    },
+    "text_24": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_24": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_25"
+     }
+    },
+    "text_25": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 19
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#23}"
+     ]
+    },
+    "text_26": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "mc_6"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 56
+      }
+     ]
+    },
+    "mc_6": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_16",
+      "o2": "effect_27"
+     }
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_26",
+      "false": "effect_25"
+     }
+    },
+    "effect_25": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_27"
+     }
+    },
+    "effect_26": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_25"
+     }
+    },
+    "text_27": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_27": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_28"
+     }
+    },
+    "text_28": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 20
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#23}"
+     ]
+    },
+    "text_29": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "mc_7"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 4
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 56
+      }
+     ]
+    },
+    "mc_7": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_17",
+      "o2": "text_32"
+     }
+    },
+    "if_17": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_29",
+      "false": "effect_28"
+     }
+    },
+    "effect_28": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_30"
+     }
+    },
+    "effect_29": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_28"
+     }
+    },
+    "text_30": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_30": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_31"
+     }
+    },
+    "text_31": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 21
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#23}"
+     ]
+    },
+    "text_32": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 65
+      }
+     ],
+     "next": {
+      "out": "mc_8"
+     }
+    },
+    "mc_8": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_17",
+      "o2": "effect_30"
+     }
+    },
+    "random_4": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 33.3
+      },
+      {
+       "id": "b2",
+       "percent": 33.3
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_33",
+      "b2": "text_36",
+      "else": "text_39"
+     }
+    },
+    "text_33": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "mc_9"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 5
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 57
+      }
+     ]
+    },
+    "mc_9": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_18",
+      "o2": "effect_33"
+     }
+    },
+    "if_18": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_32",
+      "false": "effect_31"
+     }
+    },
+    "effect_31": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_34"
+     }
+    },
+    "effect_32": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_31"
+     }
+    },
+    "text_34": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_33": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_35"
+     }
+    },
+    "text_35": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 19
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#22}"
+     ]
+    },
+    "text_36": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "mc_10"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 5
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 57
+      }
+     ]
+    },
+    "mc_10": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_19",
+      "o2": "effect_36"
+     }
+    },
+    "if_19": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_35",
+      "false": "effect_34"
+     }
+    },
+    "effect_34": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_37"
+     }
+    },
+    "effect_35": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_34"
+     }
+    },
+    "text_37": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_36": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_38"
+     }
+    },
+    "text_38": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 20
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#22}"
+     ]
+    },
+    "text_39": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "mc_11"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 5
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 57
+      }
+     ]
+    },
+    "mc_11": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_20",
+      "o2": "text_42"
+     }
+    },
+    "if_20": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "true": "effect_38",
+      "false": "effect_37"
+     }
+    },
+    "effect_37": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(100, money)",
+     "next": {
+      "out": "text_40"
+     }
+    },
+    "effect_38": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {
+      "out": "effect_37"
+     }
+    },
+    "text_40": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 18
+      }
+     ],
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "effect_39": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_41"
+     }
+    },
+    "text_41": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 21
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{text:STREET.LTX#22}"
+     ]
+    },
+    "text_42": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 65
+      }
+     ],
+     "next": {
+      "out": "mc_12"
+     }
+    },
+    "mc_12": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_20",
+      "o2": "effect_39"
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.S8",
+   "title": "S8 · Kleiner Junge",
+   "notes": "Zahleneingabe 0–99 Silberstücke; Vorgabe 10 (bei weniger als 100 H Geld/10). Ja: Betrag × 10 H abziehen; bei Betrag > 0 alle Götter +1.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 3,
+    "text": 4,
+    "mc": 1,
+    "effect": 3,
+    "input_number": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 26
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 6
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 58
+      }
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "effect_1",
+      "o1": "input_number_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "-3",
+     "god": "all",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 27
+      }
+     ],
+     "next": {}
+    },
+    "input_number_1": {
+     "type": "input_number",
+     "counter": "tmp_gift_amount",
+     "min": "0",
+     "max": "min(99, money/10)",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 28
+      }
+     ],
+     "next": {
+      "cancelled": "effect_1",
+      "out": "effect_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_gift_amount",
+       "op": "<",
+       "value": 10
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_3"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-tmp_gift_amount*10",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 30
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 29
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_gift_amount",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "god_favor",
+     "amount": "+1",
+     "god": "all",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S9",
+   "title": "S9 · Hure / Stricher",
+   "notes": "Kosten = verfügbare Helden × 100 H müssen kleiner als das Gruppengeld sein, sonst nichts. Danach mit 30 % (W10 ≤ 3): jeder Held mit 30 % Dumpfschädel.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 2,
+    "random": 3,
+    "text": 4,
+    "mc": 2,
+    "effect": 6
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">",
+       "value": "party_size*100"
+      }
+     ],
+     "next": {
+      "true": "random_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "else": "text_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 31
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 7
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 59
+      }
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2"
+     }
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 30
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "effect_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-party_size*100",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+party_size*30",
+     "next": {
+      "out": "random_2"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_add",
+     "status": "numbskull",
+     "next": {},
+     "chance": 30
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 31
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 8
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 60
+      }
+     ]
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4"
+     }
+    },
+    "random_3": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 30
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "effect_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-party_size*100",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+party_size*30",
+     "next": {
+      "out": "random_3"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_add",
+     "status": "numbskull",
+     "next": {},
+     "chance": 30
+    }
+   }
+  },
+  {
+   "id": "strasse.S10",
+   "title": "S10 · Reiter",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, GASHOK, TJOLMAR; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "GASHOK",
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 41
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 13
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 64
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "strasse.S11",
+   "title": "S11 · Salamanderstand",
+   "notes": "Kauf: 1000 H weg, kein Gegenstand (der Salamander entwischt laut Text).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 2,
+    "text": 4,
+    "mc": 2,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, GASHOK, TIEFHUS, TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "GASHOK",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 32
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 9
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 61
+      }
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 1000
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 66
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-1000",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 67
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S12",
+   "title": "S12 · Kleines Mädchen",
+   "notes": "Gruppe erhält 10 H (ein NPC-Begleiter nimmt ggf. seinen Anteil, party_income).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 34
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 10
+     },
+     "title_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 62
+      }
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "party_income",
+     "args": [
+      "10"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S13",
+   "title": "S13 · Jongleur und Menge",
+   "notes": "Zauberkundiger: Waldelf, Auelf, Firnelf, Magier, Hexe, Druide (je der erste). Nur in Lowangen bei ①-②: Kerker 1 Tag.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 2,
+    "select_hero": 1,
+    "text": 4,
+    "mc": 2,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      12,
+      10,
+      11,
+      9,
+      7,
+      8
+     ],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     },
+     "tries": [
+      {
+       "classes": [
+        12
+       ]
+      },
+      {
+       "classes": [
+        10
+       ]
+      },
+      {
+       "classes": [
+        11
+       ]
+      },
+      {
+       "classes": [
+        9
+       ]
+      },
+      {
+       "classes": [
+        7
+       ]
+      },
+      {
+       "classes": [
+        8
+       ]
+      }
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 43
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{sex:select_hero_1:STREET.LTX#44|STREET.LTX#45}",
+      "{hero:select_hero_1}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 15
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 46
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 47
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 48
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "text_args": [
+      "{sex:select_hero_1:STREET.LTX#49|STREET.LTX#50}"
+     ]
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 51
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 52
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "text_4"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 68
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "dungeon_jail",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 53
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "strasse.S14",
+   "title": "S14 · Der alte Peridor",
+   "notes": "Held H = niedrigstes Charisma (Grundwert). Prügel bzw. „weiter Eurer Wege“: H wird auf 4 LE geprügelt. Zahlung: 1000 H, bei weniger Geld das gesamte Gruppengeld. Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 2,
+    "select_hero": 1,
+    "text": 8,
+    "mc": 4,
+    "effect": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: TIEFHUS; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "charisma"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 90
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 22
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 91
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 92
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_3",
+      "o1": "text_6"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 97
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihn}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "=4",
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 104
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihn}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "=4",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 1000
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 102
+      }
+     ],
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-1000",
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 103
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "=0",
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 93
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 94
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 95
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 96
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_7",
+      "o3": "text_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 98
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 99
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 100
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2",
+      "o2": "text_2"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 101
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 99
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 100
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2",
+      "o2": "text_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.S15",
+   "title": "S15 · Warnung vor Peridor",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: TIEFHUS; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 105
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 26
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.S16",
+   "title": "S16 · Taschendieb",
+   "notes": "Die Gruppe erhält den fallengelassenen Dolch (Item 14). Port, A97 (T-14, Nutzerentscheidung 18.12.2026): danach „Den Spieß umdrehen“, Taschendieb +2 eines gewählten Helden; gelungen 2W6+2 D und Dietriche (35), 10 AP; misslungen ruft er die Wache, und die Gruppe flieht (Stadtgarde, stille Flucht).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 3,
+    "select_hero": 2,
+    "receive_item": 3,
+    "text": 8,
+    "mc": 1,
+    "hidden_check": 1,
+    "effect": 3,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: TIEFHUS; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 14,
+     "count": 1,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 82
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 83
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 18
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "den Spieß umdrehen und ihm seinen Beutel abnehmen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "ihn seinem Schicksal überlassen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Eine Stunde später, auf dem Platz vor dem Rathaus, seht Ihr ihn wieder: denselben schmächtigen Kerl mit der speckigen Kappe und den flinken Augen. Er lehnt an einem Brunnen, tut, als bewundere er die Tauben, und schielt dabei nach den Gürteln der Vorübergehenden. An seinem eigenen Gürtel baumelt ein prall gefüllter Lederbeutel – offenbar war der Tag für ihn bisher erfolgreicher als die Begegnung mit Euch. Ob man dem Burschen nicht eine Lektion in seinem eigenen Handwerk erteilen sollte? Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 49,
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_4",
+      "fail": "text_7"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Wer von Euch soll sich an den Dieb heranmachen?",
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_lucky_penny_found",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:select_hero_2} schlendert gemächlich über den Platz, bleibt neben dem Brunnen stehen und fragt den Burschen höflich nach dem Weg zum Hafen. Während er mit einer ausladenden Geste in die falsche Richtung zeigt, gleitet {hero:select_hero_2}s Hand an seinem Gürtel entlang – ein kurzer Ruck am Riemen, und schon wandert der Beutel unter den eigenen Umhang. „Habt Dank, guter Mann!“ Der Dieb nickt gönnerhaft, und {hero:select_hero_2} verschwindet in der Menge. Erst ein ganzes Stück weiter, in einer stillen Gasse, öffnet Ihr den Beutel: Dukaten und Silberstücke, sicher von mehr als einem ahnungslosen Bürger, und darunter ein feines Bündel Dietriche. Aus der Ferne hört Ihr einen wütenden Aufschrei – er hat es wohl gerade bemerkt.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+2W6*100+200",
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 35,
+     "count": 1,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Ganz unten im Beutel liegt noch etwas: eine durchbohrte Münze an einer dünnen goldenen Kette. Auf der einen Seite ist ein Fuchskopf geprägt, die andere ist blank gerieben, als hätten schon viele flinke Finger sie um Glück gebeten. Heute hat sie wohl den Besitzer gewechselt.",
+     "next": {
+      "out": "receive_item_3"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_lucky_penny_found",
+     "value": true,
+     "next": {}
+    },
+    "receive_item_3": {
+     "type": "receive_item",
+     "item": 407,
+     "count": 1,
+     "next": {
+      "partial": "text_6",
+      "out": "set_flag_1"
+     },
+     "hero_ref": "select_hero_2"
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Doch Euer Gepäck ist so voll, dass dafür kein Platz mehr bleibt. Schweren Herzens lasst Ihr das Stück zurück.",
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:select_hero_2} schlendert über den Platz und tastet sich an den Dieb heran – doch der Bursche hat Augen im Hinterkopf. Als sich {hero:select_hero_2}s Finger um den Riemen schließen, fährt er herum und packt das Handgelenk. Für einen Herzschlag starrt er {hero:select_hero_2} an, dann breitet sich ein boshaftes Grinsen auf seinem Gesicht aus. „Haltet den Dieb!“, kreischt er aus Leibeskräften. „Wache! Wache! Diese Fremden bestehlen ehrbare Bürger!“ Köpfe drehen sich, Marktfrauen zeigen mit dem Finger auf Euch, und vom Rathaus her hört Ihr bereits genagelte Stiefel auf dem Pflaster.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "guard_escape",
+     "args": [
+      "3"
+     ],
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Euch bleibt nur die Flucht. Ihr rennt durch Gassen und Hinterhöfe, über einen Misthaufen und durch eine Wäscheleine, bis das Geschrei hinter Euch verebbt. Schwer atmend lehnt Ihr Euch schließlich an eine Hauswand. Den Dieb seht Ihr heute bestimmt nicht wieder – und die Wache hoffentlich auch nicht.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S17",
+   "title": "S17 · Ork und Kind",
+   "notes": "Abbruch = ②.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 3,
+    "text": 9,
+    "mc": 2,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "comment": 1,
+    "effect": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: TIEFHUS; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TIEFHUS"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 74
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 75
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 17
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 76
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 77
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_8",
+      "o2": "text_9"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 40
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 40,
+      "modifier": 0
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_3",
+      "success": "text_4"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 74
+      }
+     ],
+     "next": {
+      "out": "select_hero_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 17
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 75
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 17
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 76
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 77
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_6",
+      "o1": "text_7"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Der Ork murmelt etwas in seiner Sprache, leise und kehlig. {hero:select_hero_1} horcht auf. „Er sagt: ‚Nicht weinen, kleine Kriegerin. Meine Tochter fällt auch immer hin. Und jedes Mal steht sie wieder auf‘“, übersetzt {hero:select_hero_1:er} verblüfft.",
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 75
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 17
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 80
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 81
+      }
+     ],
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "tiefhusen_orc_officer_understood",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "tiefhusen_orc_officer_understood",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 78
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 79
+      }
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 78
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 79
+      }
+     ],
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 80
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 81
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S18",
+   "title": "S18 · „Das ist doch Bengram!“",
+   "notes": "Vereinfachung: im Original nehmen die zwei Helden mit den schlechtesten GE+3-Ergebnissen Schaden; hier die zwei mit der niedrigsten GE. IN-Probe misslungen: Rückzug (Flucht Modus 3). Mut reicht nicht: je W4 + 1 Schaden, dann Flucht Modus 1 (alle entkommen, aufgeteilt).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 2,
+    "select_hero": 4,
+    "text": 4,
+    "hidden_check": 2,
+    "effect": 6
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: TJOLMAR; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "m",
+     "classes": [
+      6
+     ],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 69
+      }
+     ],
+     "next": {
+      "out": "hidden_check_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 16
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "courage",
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "count",
+     "next": {
+      "success": "select_hero_2",
+      "fail": "select_hero_3"
+     },
+     "count": {
+      "what": "success",
+      "op": ">",
+      "value": "party/2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "attribute",
+      "id": "intuition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "intuition",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_2",
+      "success": "text_3"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 71
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "guard_escape",
+     "args": [
+      "3"
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 72
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 73
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_2}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_2:ihn}"
+     ]
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "agility"
+     },
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_4"
+     }
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "attribute",
+      "id": "agility"
+     },
+     "exclude_ref": [
+      "select_hero_3",
+      "select_hero_1"
+     ],
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_4",
+      "none": "effect_5"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 70
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_3}",
+      "{hero:select_hero_4}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "le",
+     "amount": "-(1W4+1)",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_4",
+     "stat": "le",
+     "amount": "-(1W4+1)",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "guard_escape",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "le",
+     "amount": "-(1W4+1)",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "guard_escape",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S19",
+   "title": "S19 · Alte Frau mit Eimer",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "mc": 1,
+    "select_hero": 1,
+    "effect": 1,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 84
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 19
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 85
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 86
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 87
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 88
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 89
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihn}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+1",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 126,
+     "count": 1,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S20",
+   "title": "S20 · Amulettverkäuferin",
+   "notes": "Kauf 800 H: Item 188 „Amulett“ (W100 ≤ 50) oder Item 163 „Amulett (blau)“. Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 10,
+    "select_hero": 1,
+    "text": 9,
+    "mc": 1,
+    "effect": 4,
+    "comment": 2,
+    "set_flag": 2,
+    "random": 2,
+    "counter": 2,
+    "hidden_check": 1,
+    "receive_item": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: KVIRASIM, GASHOK, LOWANGEN, TIEFHUS, TJOLMAR; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "KVIRASIM",
+        "GASHOK",
+        "LOWANGEN",
+        "TIEFHUS",
+        "TJOLMAR"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "superstition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 113
+      }
+     ],
+     "next": {
+      "out": "if_6"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 28
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "das Amulett erst mit Odem Arcanum ansehen",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "counter",
+          "counter": "tmp_amulet",
+          "op": "==",
+          "value": 0
+         },
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "42"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o3": "if_2",
+      "o2": "text_7",
+      "o1": "if_8"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "42",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "effect_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Für Odem Arcanum braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "42",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_4",
+      "true": "if_5"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "mc_1",
+      "true": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "{hero:effect_1} blinzelt, und die Welt wird grau. Alles. Auch die Alte, auch das Amulett, auch der Himmel. Nach einer Weile kommen die Farben zurück, aber klüger ist davon niemand.",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "strasse_amulet_odem_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "random_1"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "strasse_amulet_odem_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "counter_1",
+      "else": "counter_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_amulet",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:effect_1} blinzelt, und die Welt wird grau, bis auf die Dinge, in denen Kraft wohnt. Das Amulett bleibt grau. {hero:effect_1} sieht genauer hin. Es ist ein Kiesel. Ein hübscher, aber ein Kiesel.\n„Nun?“, fragt die Alte. „Es schützt vor allem!“ Vor allem vor Zauberei, denkt {hero:effect_1}: Hier ist weit und breit keine.",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_amulet",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:effect_1} blinzelt, und die Welt wird grau. Nur in der runzligen Hand der Alten glüht es, blau wie ein Bergsee in der Mittagssonne. „Und wo, sagt Ihr, habt Ihr das her?“, fragt {hero:effect_1} so beiläufig wie möglich.\n„Gefunden“, sagt die Alte. „Die anderen sind Kiesel. Der da war so aufdringlich.“",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "hidden_check_1",
+      "false": "mc_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_6",
+      "fail": "mc_1"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "strasse_amulet_seller_seen_through_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "comment_2"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "strasse_amulet_seller_seen_through_ap",
+     "value": true,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} beobachtet die Frau genauer: Während sie von Unheil und finsteren Mächten raunt, huscht ihr Blick immer wieder zu Euren Geldbeuteln. Sie glaubt selbst kein Wort von dem, was sie sagt – das Amulett ist wertlos.",
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 114
+      }
+     ],
+     "next": {}
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 800
+      }
+     ],
+     "next": {
+      "false": "text_8",
+      "true": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 116
+      }
+     ],
+     "next": {}
+    },
+    "random_2": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 50
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "receive_item_1",
+      "else": "receive_item_2"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 188,
+     "count": 1,
+     "next": {}
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 163,
+     "count": 1,
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_amulet",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "receive_item_1",
+      "false": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_amulet",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "receive_item_2",
+      "false": "random_2"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 115
+      }
+     ],
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-800",
+     "next": {
+      "out": "if_9"
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.S21",
+   "title": "S21 · Der verlorene Beutel (Thonnys)",
+   "notes": "② und ③ (auch „einfach weitergehen“): alle Thonnysblüten (Item 131) weg, dann Kerker 1 Tag. Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "text": 4,
+    "mc": 1,
+    "remove_item": 2,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: LOWANGEN; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 106
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 27
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 107
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 108
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 109
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_3",
+      "o3": "text_4"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 110
+      }
+     ],
+     "next": {}
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 131,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "effect_1",
+      "not_found": "effect_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 111
+      }
+     ],
+     "next": {
+      "out": "remove_item_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "dungeon_jail",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    },
+    "remove_item_2": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 131,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "effect_2",
+      "not_found": "effect_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 112
+      }
+     ],
+     "next": {
+      "out": "remove_item_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "dungeon_jail",
+     "args": [
+      "1"
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.S22",
+   "title": "S22 · Predigerin des Lichts",
+   "notes": "Retter = höchste Intuition (ist das das Opfer: erster Held, notfalls zweiter marschfähiger). Misslungen: das Opfer verlässt die Gruppe dauerhaft und nimmt seinen Geldanteil (Gruppengeld ÷ Heldenzahl) mit.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 6,
+    "text": 21,
+    "mc": 3,
+    "select_hero": 4,
+    "effect": 8,
+    "counter": 3,
+    "hidden_check": 3,
+    "receive_item": 2,
+    "set_flag": 2,
+    "party": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: GASHOK; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "GASHOK"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">=",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 117
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 20
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 118
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 119
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "superstition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "text_3"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 121
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 122
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_1}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "oder ihr mit Praios' eigenem Gesetz widersprechen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "counter",
+          "counter": "tmp_preacher_argued",
+          "op": "==",
+          "value": 0
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_2",
+      "o3": "text_8"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_preacher_argued",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 120
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Da erwacht die Frau aus ihrer Starre. Ihre Augen glänzen, während sie Praios preist, den Fürsten der Götter, und den Orden vom Bannstrahl. Sein Gesetz stehe über allem, wer es nicht ganz und gar befolge, sei verloren. Zauberei, Elfenvolk und Aberglaube seien Flecken auf Dere, die das Licht ausbrennen müsse. Auch {hero:select_hero_1} steht völlig erschlagen da!\nWollt Ihr",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 124
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "STREET.LTX",
+         "index": 125
+        }
+       ],
+       "text_args": [
+        "{hero:select_hero_1}"
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "oder ihr mit Praios' eigenem Gesetz widersprechen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "counter",
+          "counter": "tmp_preacher_argued",
+          "op": "==",
+          "value": 0
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_2",
+      "o3": "text_15"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_4",
+      "true": "text_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 123
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Schwärmerisch malt die Frau ein Leben in strenger Ordnung aus, unter dem Schutz des Ordens, und in dunkelstem Schwarz die Strafe für alle, die sich dem Licht verweigern. {hero:select_hero_1} steht mit offenem Mund da und hängt an ihren Lippen.\nWollt Ihr",
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "attribute",
+      "id": "intuition"
+     },
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "intuition",
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_7",
+      "fail": "party_1"
+     },
+     "ref": "select_hero_2"
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+30",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 126
+      }
+     ],
+     "next": {
+      "out": "hidden_check_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 127
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_2}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+5",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "effect_4",
+      "out": "counter_2"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Wer von Euch soll ihr widersprechen?",
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 19,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_11",
+      "fail": "text_14"
+     },
+     "ref": "select_hero_3"
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:select_hero_3} tritt vor. „Ihr sprecht vom Gesetz des Herrn Praios, gute Frau. Doch er ist der Himmlische Richter, und Richten heißt: Anklage, Beweis und Urteil – nicht Angst und Fackeln.“\n„Das Licht braucht keinen Beweis!“, ruft die Frau. „Wer zögert, hat schon gewählt!“",
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "„Dann wart Ihr wohl auch dabei, als man in Gashok einem Müller ohne Urteil die Mühle anzündete?“, fragt {hero:select_hero_3}. „Praios verlangt Wahrheit und Demut. Wer sich selbst zum Richter macht, maßt sich an, was allein ihm und seinen Geweihten zusteht.“",
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_preacher_argued",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "strasse_preacher_amulet_given",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_12",
+      "false": "text_13"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Ein Murmeln geht durch die Menge. {hero:select_hero_1} blinzelt, als erwache {hero:select_hero_1} aus einem Traum. „Was habe ich mir nur gedacht?“ Die Frau rollt ihr Pergament zusammen, faucht „Der Bannstrahl vergisst nicht!“ und verschwindet in der nächsten Gasse.",
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Da tritt ein alter Mann in verblichenem Gelb und Weiß auf {hero:select_hero_3} zu, ein Tempeldiener des Praios. „Der Bannstrahl predigt Feuer, wo der Herr Gericht verlangt. Ihr aber habt sein Gesetz verteidigt.“ Er nimmt sein Amulett ab und legt es {hero:select_hero_3} in die Hand. „Tragt es. Der Herr des Lichts sieht, wer ihm wahrhaft dient.“",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 94,
+     "count": 1,
+     "next": {
+      "out": "effect_6"
+     },
+     "hero_ref": "select_hero_3"
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "strasse_preacher_amulet_given",
+     "value": true,
+     "next": {}
+    },
+    "text_13": {
+     "type": "text",
+     "text": "Am Rand der Menge steht der alte Tempeldiener des Praios und nickt {hero:select_hero_3} anerkennend zu.",
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text": "„Hört Ihr? So redet, wer die Flamme fürchtet!“, ruft die Frau, und die Leute lachen {hero:select_hero_3} aus.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "select_hero_2",
+      "out": "counter_3"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text": "Wer von Euch soll ihr widersprechen?",
+     "next": {
+      "out": "select_hero_4"
+     }
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 19,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_18",
+      "fail": "text_21"
+     },
+     "ref": "select_hero_4"
+    },
+    "text_16": {
+     "type": "text",
+     "text": "{hero:select_hero_4} tritt vor. „Ihr sprecht vom Gesetz des Herrn Praios, gute Frau. Doch er ist der Himmlische Richter, und Richten heißt: Anklage, Beweis und Urteil – nicht Angst und Fackeln.“\n„Das Licht braucht keinen Beweis!“, ruft die Frau. „Wer zögert, hat schon gewählt!“",
+     "next": {
+      "out": "text_17"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text": "„Dann wart Ihr wohl auch dabei, als man in Gashok einem Müller ohne Urteil die Mühle anzündete?“, fragt {hero:select_hero_4}. „Praios verlangt Wahrheit und Demut. Wer sich selbst zum Richter macht, maßt sich an, was allein ihm und seinen Geweihten zusteht.“",
+     "next": {
+      "out": "hidden_check_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "tmp_preacher_argued",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+10",
+     "next": {
+      "out": "text_16"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "strasse_preacher_amulet_given",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_19",
+      "false": "text_20"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text": "Ein Murmeln geht durch die Menge. {hero:select_hero_1} blinzelt, als erwache {hero:select_hero_1} aus einem Traum. „Was habe ich mir nur gedacht?“ Die Frau rollt ihr Pergament zusammen, faucht „Der Bannstrahl vergisst nicht!“ und verschwindet in der nächsten Gasse.",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text": "Da tritt ein alter Mann in verblichenem Gelb und Weiß auf {hero:select_hero_4} zu, ein Tempeldiener des Praios. „Der Bannstrahl predigt Feuer, wo der Herr Gericht verlangt. Ihr aber habt sein Gesetz verteidigt.“ Er nimmt sein Amulett ab und legt es {hero:select_hero_4} in die Hand. „Tragt es. Der Herr des Lichts sieht, wer ihm wahrhaft dient.“",
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 94,
+     "count": 1,
+     "next": {
+      "out": "effect_8"
+     },
+     "hero_ref": "select_hero_4"
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_4",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "strasse_preacher_amulet_given",
+     "value": true,
+     "next": {}
+    },
+    "text_20": {
+     "type": "text",
+     "text": "Am Rand der Menge steht der alte Tempeldiener des Praios und nickt {hero:select_hero_4} anerkennend zu.",
+     "next": {}
+    },
+    "text_21": {
+     "type": "text",
+     "text": "„Hört Ihr? So redet, wer die Flamme fürchtet!“, ruft die Frau, und die Leute lachen {hero:select_hero_4} aus.",
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "party_1": {
+     "type": "party",
+     "action": "hero_leave",
+     "npc": "",
+     "ref": "select_hero_1",
+     "take_money": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.Nahrungshaendler",
+   "title": "Nahrungshaendler · A97: Der Nahrungshändler mit den leeren Körben",
+   "notes": "Port (A97, Nutzerentscheidung 18.12.2026): Ein Händler verkauft in der belagerten Stadt Körbe mit Brot, Bier, Hartkäse und Wurst – eine Illusion, die Körbe sind leer. Verdeckte Magiekunde-Probe aller Helden: gelungen Illusionen zerstören (Büttel nehmen ihn fest: jeder Held 30 AP, der Zaubernde weitere 30, danach nie wieder) oder zur Rede stellen (er flieht); misslungen beliebig viele Körbe zu 1 D, die Helden bekommen nichts (Nahrungshaendler-Trug). Er kauft nichts an.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 4,
+    "hidden_check": 1,
+    "timer": 1,
+    "text": 9,
+    "mc": 2,
+    "input_number": 1,
+    "effect": 4,
+    "jump": 1,
+    "diary": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "jeder Feldwechsel in der Stadt mit 2 %; Städte: LOWANGEN; Zeit: Tag (7:00–19:00), einmal am Tag",
+     "trigger": {
+      "chance": 2,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      },
+      {
+       "kind": "timer",
+       "timer": "lowangen_food_illusionist_today",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "lowangen_food_illusionist_arrested",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "timer_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 39,
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "mc_1",
+      "success": "text_4"
+     }
+    },
+    "timer_1": {
+     "type": "timer",
+     "timer": "lowangen_food_illusionist_today",
+     "minutes": "1440 - now_minutes % 1440",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "An einer Straßenecke hat ein feister Händler einen Karren aufgestellt, um den sich die Leute drängen. Darauf stapeln sich Weidenkörbe, randvoll mit frischem Brot, Krügen voll Bier, Laiben von Hartkäse und dicken Ringen Hausmacherwurst. „Greift zu, Leute, greift zu!“, ruft er. „Ein Korb für nur einen Dukaten – so billig gibt es in ganz Lowangen nichts mehr, solange die Orks vor den Toren stehen!“",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Körbe kaufen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 100
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "input_number_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "„Kein Dukaten, kein Korb“, brummt der Händler und wendet sich dem nächsten Kunden zu.",
+     "next": {}
+    },
+    "input_number_1": {
+     "type": "input_number",
+     "counter": "tmp_baskets",
+     "min": "1",
+     "max": "money / 100",
+     "text": "Wie viele Körbe wollt Ihr kaufen (je 1 Dukat)?",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-tmp_baskets * 100",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Der Händler streicht die Münzen ein, drückt Euch die Körbe in die Arme und ruft schon nach dem nächsten Kunden.",
+     "next": {
+      "out": "jump_1"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "strasse.Nahrungshaendler-Trug",
+     "next": {}
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "die Illusion mit Illusionen zerstören bannen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "4"
+          ],
+          "value": true
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "ihn zur Rede stellen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_5",
+      "o1": "if_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} betrachtet die Körbe genauer und runzelt die Stirn. Das Brot duftet nicht, der Käse wirft keinen Schatten, und über dem Karren liegt ein kaum spürbares Kribbeln. Mit diesen Körben stimmt etwas nicht – hier ist Magie im Spiel. Wollt Ihr",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "„Was verkauft Ihr da eigentlich?“, fragt {hero:hidden_check_1} laut und tritt an den Karren. Der Händler erbleicht, lässt Karren und Körbe stehen und rennt davon. Ehe Ihr Euch durch die Menge gedrängt habt, ist er in den Gassen verschwunden. Als Ihr Euch umdreht, sind auch die Körbe fort.",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "4",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_6",
+      "true": "effect_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Für Illusionen zerstören braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "4",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "text_9"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:effect_2} spricht die Formel. Die Luft über dem Karren flimmert, und mit einem leisen Seufzen fallen Brot, Bier, Käse und Wurst in sich zusammen. Zurück bleiben leere, staubige Weidenkörbe. Für einen Augenblick ist es totenstill.",
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Dann bricht ein Sturm der Entrüstung los. „Betrüger!“ – „Er hat uns die letzten Münzen abgeknöpft!“ Die Kunden umringen den Händler, der vergeblich nach einem Ausweg sucht. Schon drängen sich mehrere Stadtbüttel durch die Menge, packen ihn an den Armen und führen ihn ab. Einige Leute klopfen Euch dankbar auf die Schultern.",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "In Lowangen haben wir einen Händler entlarvt, der den hungernden Leuten Körbe voller Trugbilder verkaufte. Die Stadtbüttel haben ihn abgeführt.",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_2",
+     "stat": "ap",
+     "amount": "+30",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "lowangen_food_illusionist_arrested",
+     "value": true,
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:effect_2} spricht die Formel, doch die Körbe sehen so prall aus wie zuvor. Der Händler wirft Euch einen misstrauischen Blick zu, packt eilig seinen Karren und verschwindet in der Menge.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.Nahrungshaendler-Trug",
+   "title": "Nahrungshaendler-Trug · A97: Die Körbe lösen sich auf",
+   "notes": "Doku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "text": 1,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Sprung aus Nahrungshaendler nach dem Kauf"
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Nach einigen Minuten wollt Ihr Euch an Euren Vorräten stärken. Doch als Ihr in die Körbe greift, fasst Ihr ins Leere: Brot, Bier, Käse und Wurst flimmern, werden durchscheinend und verfliegen wie Rauch. Zurück bleibt nichts, nicht einmal die Körbe. Ihr seid auf eine Illusion hereingefallen – und der Händler ist längst über alle Berge.",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "In Lowangen hat uns ein Händler Körbe mit Essen verkauft, die sich als Trugbild entpuppten. Das Geld ist fort.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.Kartenhaendler",
+   "title": "Kartenhaendler · A97: Der Kartenhändler (Geographie)",
+   "notes": "Port (A97, Nutzerentscheidung 18.12.2026, G-3): „die beste Karte des Svellttals“ für 20 D. Verdeckte Probe Geographie +2 des besten Helden: gelungen erkennt er, dass die Hälfte erfunden ist – die Karte kostet dann 5 D. Gekauft wird in beiden Fällen dasselbe: die echten Wege um Lowangen werden bekannt.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 3,
+    "hidden_check": 1,
+    "timer": 1,
+    "text": 6,
+    "effect": 3,
+    "set_flag": 1,
+    "mc": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "jeder Feldwechsel in der Stadt mit 2 %; Städte: LOWANGEN; Zeit: Tag (7:00–19:00), einmal am Tag, bis die Karte gekauft ist",
+     "trigger": {
+      "chance": 2,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      },
+      {
+       "kind": "timer",
+       "timer": "lowangen_map_seller_today",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "lowangen_map_bought",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "timer_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 34,
+      "modifier": 2
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "mc_1",
+      "success": "text_4"
+     }
+    },
+    "timer_1": {
+     "type": "timer",
+     "timer": "lowangen_map_seller_today",
+     "minutes": "1440 - now_minutes % 1440",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ein hagerer Mann mit Tintenflecken an den Fingern hat am Straßenrand einen Klapptisch aufgebaut. Darauf liegen zusammengerollte Pergamente, ein Tintenfass und ein Messingzirkel. „Karten!“, ruft er. „Die beste Karte des Svellttals, gezeichnet nach den Berichten der kühnsten Reisenden! Jeder Weg, jede Furt, jedes Dorf – für nur zwanzig Dukaten!“ Er entrollt ein Blatt: sauber gezeichnete Flüsse, Wälder und Hügel, die Wege mit roter Tinte eingetragen.",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "mark_section_known",
+     "args": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "96",
+      "102",
+      "103",
+      "107",
+      "108"
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "lowangen_map_bought",
+     "value": true,
+     "next": {}
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "die Karte für 20 Dukaten kaufen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 2000
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "effect_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Ihr kramt in Euren Taschen, doch so viel Geld habt Ihr nicht. Der Händler zuckt die Schultern und wendet sich dem nächsten Vorübergehenden zu.",
+     "next": {}
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-2000",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Ihr bezahlt den Händler und rollt die Karte zufrieden zusammen. Erst später fällt Euch auf, dass manche Wege seltsam verlaufen – doch einige stimmen tatsächlich, und die tragt Ihr in Eure eigene Karte ein.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "die Karte für 5 Dukaten kaufen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} beugt sich über die Karte und runzelt die Stirn. Der Svellt macht hier einen Bogen, den er nie gemacht hat, ein Pass führt mitten durch einen Gipfel, und von einem Dorf namens Hirschfurt hat {hero:hidden_check_1} noch nie gehört. Gut die Hälfte der Wege ist schlicht erfunden. „Schöne Karte“, sagt {hero:hidden_check_1:er} trocken. „Schade nur, dass die Hälfte davon in Eurem Kopf liegt und nicht im Svellttal.“ Der Händler wird blass und senkt die Stimme. „Fünf Dukaten. Und kein Wort zur Stadtwache, ja?“",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 500
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "effect_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Ihr kramt in Euren Taschen, doch so viel Geld habt Ihr nicht. Der Händler zuckt die Schultern und wendet sich dem nächsten Vorübergehenden zu.",
+     "next": {}
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-500",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Ihr legt fünf Dukaten auf den Tisch. Gemeinsam mit {hero:hidden_check_1} streicht Ihr die erfundenen Wege durch; was übrig bleibt, stimmt mit dem überein, was Ihr selbst gesehen oder gehört habt. Diese Wege tragt Ihr in Eure eigene Karte ein.",
+     "next": {
+      "out": "effect_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.Hehler",
+   "title": "Hehler · A97: Hehler (Gassenwissen)",
+   "notes": "Port (A97, T-08, Nutzerentscheidung 15.12.2026): verdeckte Gassenwissen-Probe aller Helden; gelingt sie einem, findet die Gruppe einen Hehler (einmal am Tag). In Lowangen zu 25 % einen Waffenhehler, zu 5 % eine Essenshändlerin. 20 AP beim ersten Fund.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 3,
+    "hidden_check": 1,
+    "comment": 3,
+    "effect": 1,
+    "set_flag": 1,
+    "timer": 1,
+    "random": 1,
+    "shop": 3,
+    "mc": 3,
+    "text": 3
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "jeder Feldwechsel in der Stadt mit 2 %; Städte: LOWANGEN, GASHOK; Zeit: immer",
+     "trigger": {
+      "chance": 2,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN",
+        "GASHOK"
+       ]
+      },
+      {
+       "kind": "timer",
+       "timer": "strasse_fence_today",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 22,
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "timer_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "strasse_fence_found_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "strasse_fence_found_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "welcher Hehler",
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "timer_1": {
+     "type": "timer",
+     "timer": "strasse_fence_today",
+     "minutes": "1440 - now_minutes % 1440",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "LOWANGEN"
+       ]
+      }
+     ],
+     "next": {
+      "true": "random_1",
+      "false": "comment_3"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 25
+      },
+      {
+       "id": "b2",
+       "percent": 5
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "text_1",
+      "b2": "text_2",
+      "else": "comment_3"
+     }
+    },
+    "shop_1": {
+     "type": "shop",
+     "shop": "custom",
+     "number": 905,
+     "kind": "weapons",
+     "threshold": 0,
+     "markup": 0,
+     "food_markup": 0,
+     "limit": 0,
+     "next": {},
+     "fence": "weapons"
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "mit ihm handeln?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "shop_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} kennt die Zeichen an den Türen: Hinter einem Bretterverschlag wartet ein vierschrötiger Mann neben einer verhängten Kiste. „Waffen sind knapp, seit die Orks vor den Toren liegen. Ich nehm alles, was schneidet oder sticht, und zahl mehr als jeder Krämer.“ Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "shop_2": {
+     "type": "shop",
+     "shop": "custom",
+     "number": 906,
+     "kind": "general",
+     "threshold": 0,
+     "markup": 0,
+     "food_markup": 0,
+     "limit": 0,
+     "next": {},
+     "fence": "food",
+     "extra_items": [
+      45
+     ],
+     "prices": {
+      "45": 200
+     },
+     "food_price": 100
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "mit ihr handeln?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "shop_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} folgt einem Gerücht in einen Hinterhof. Dort hockt eine dürre Frau auf einem Sack und flüstert: „Proviant, ehrlich und sättigend. Zwei Dukaten das Paket. Und wenn Ihr selbst Essbares übrig habt: einen Dukaten das Stück.“ Wollt Ihr",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "comment_3": {
+     "type": "comment",
+     "text": "Hehler für Waren",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "shop_3": {
+     "type": "shop",
+     "shop": "custom",
+     "number": 904,
+     "kind": "general",
+     "threshold": 0,
+     "markup": 0,
+     "food_markup": 0,
+     "limit": 0,
+     "next": {},
+     "fence": "goods"
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "mit ihm handeln?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "shop_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "In einer Seitengasse raunt ein hagerer Kerl mit unstetem Blick {hero:hidden_check_1} an: „Ihr seht aus, als hättet Ihr was zu verkaufen. Orkzeug? Schmuck? Ich frag nicht, woher – und ich zahl besser als jeder Krämer.“ Wollt Ihr",
+     "next": {
+      "out": "mc_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.SF1",
+   "title": "SF1 · Zwergenkind mit Holzaxt",
+   "notes": "Held = der größte verfügbare Held (Körpergröße, Gleichstand: der erste).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: FINSTER; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "FINSTER"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "value",
+      "id": "height"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 128
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 129
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 130
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 131
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:gen}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:gen}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:gen}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 21
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "le",
+     "amount": "-1",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "strasse.SF2",
+   "title": "SF2 · Der Zwerg im Schlamm",
+   "notes": "Zauberkundiger in der Reihenfolge Magier, Druide, Hexe, Waldelf, Firnelf, Auelf (je der erste). Ohne: nichts.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: FINSTER; Zeit: Tag (7:00 < Uhrzeit ≤ 19:00)",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "FINSTER"
+       ]
+      },
+      {
+       "kind": "clock",
+       "from": "07:00",
+       "to": "19:00"
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      9,
+      8,
+      7,
+      12,
+      11,
+      10
+     ],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     },
+     "tries": [
+      {
+       "classes": [
+        9
+       ]
+      },
+      {
+       "classes": [
+        8
+       ]
+      },
+      {
+       "classes": [
+        7
+       ]
+      },
+      {
+       "classes": [
+        12
+       ]
+      },
+      {
+       "classes": [
+        11
+       ]
+      },
+      {
+       "classes": [
+        10
+       ]
+      }
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 132
+      },
+      {
+       "file": "STREET.LTX",
+       "index": 133
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}",
+      "{hero:select_hero_1:er}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 25
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.SF3",
+   "title": "SF3 · „Elfenarbeit, was?“",
+   "notes": "Gesucht wird über alle 31 Plätze die wertvollste Waffe (Waffe, nicht stapelbar, nicht Zauberstab 133/Hexenbesen 140; Wert = Preis × Einheit). Ohne Waffe: nichts.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: FINSTER; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "FINSTER"
+       ]
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "value",
+      "id": "weapon_value"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 134
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{weapon:select_hero_1}"
+     ],
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 24
+     }
+    }
+   }
+  },
+  {
+   "id": "strasse.SF4",
+   "title": "SF4 · Betrunkener Zwerg",
+   "notes": "Port, A97 (T-13, Nutzerentscheidung 18.12.2026): danach ein Kartenspiel mit einem zweiten Zwerg um seine magische Streitaxt (401) oder 100 D gegen 100 D, einmal im Spiel (`finster_card_game_played`).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "next_ids": {
+    "if": 3,
+    "text": 14,
+    "mc": 1,
+    "hidden_check": 4,
+    "set_flag": 2,
+    "effect": 9,
+    "select_hero": 2,
+    "receive_item": 1,
+    "diary": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Straßenwurf (über den Verteiler); Städte: FINSTER; Zeit: immer",
+     "trigger": {
+      "chance": 0,
+      "hidden_check": null,
+      "fire_on": "success"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "location",
+       "values": [
+        "FINSTER"
+       ]
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "STREET.LTX",
+       "index": 135
+      }
+     ],
+     "next": {
+      "out": "if_2"
+     },
+     "image": {
+      "file": "F_STREET.NVF",
+      "index": 23
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "finster_card_game_played",
+       "value": false
+      },
+      {
+       "kind": "money",
+       "op": ">=",
+       "value": 10000
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "um seine Streitaxt spielen (Euer Einsatz: 100 Dukaten)?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "um 100 Dukaten spielen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "lieber weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "set_flag_1",
+      "o2": "set_flag_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Kaum ist der Zwerg um die Ecke getorkelt, ruft Euch jemand von einer Bank vor einer Schenke an. Ein stämmiger Zwerg mit eisgrauem, zu zwei Zöpfen geflochtenem Bart winkt Euch heran; vor ihm liegen ein Stapel speckiger Karten und eine prächtige Streitaxt, deren Klinge mit feinen Runen bedeckt ist. „Gorbosch, Sohn des Gorbalosch“, stellt er sich vor und hebt seinen Krug. „Olbar ist hinüber, und mir fehlt ein Gegner für eine Runde Boltan. Ihr seht aus, als hättet Ihr Mut und ein paar Münzen. Ich spiele um hundert Dukaten – oder, wenn Euch der Sinn danach steht, um meine Axt. Hat mein Großvater geschmiedet.“ Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_4",
+      "success": "text_5"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "finster_card_game_played",
+     "value": true,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Gorbosch mischt die Karten mit seinen schwieligen Händen erstaunlich geschickt und teilt aus. Die erste Runde ist schnell vorbei: Er legt Karte um Karte, ohne lange zu überlegen, sticht Eure Trümpfe mit spielerischer Leichtigkeit und streicht den Stich mit einem zufriedenen Brummen ein. „Eins zu null für Angroschs Kinder“, grinst er in seinen Bart und nimmt einen tiefen Zug aus dem Krug. „Nächste Runde?“",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Auch die zweite und die dritte Runde gehen an Gorbosch, und das so mühelos, dass es beinahe schon kränkt. „Nehmt's nicht schwer“, lacht er und streicht die hundert Dukaten ein. „Ich spiele Boltan, seit Euer Großvater in den Windeln lag. Kommt wieder, wenn Ihr mehr Übung habt!“",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-10000",
+     "next": {}
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 43,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_7",
+      "fail": "text_8"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} beobachtet Gorbosch genau. Er betrügt nicht, ganz gewiss nicht – seine Hände liegen ruhig auf dem Tisch, jede Karte fällt offen. Aber er spielt so, als könne er durch die Rückseiten hindurchsehen: Er merkt sich jede gefallene Karte, rechnet blitzschnell, und hinter dem trunkenen Lachen verbirgt sich ein messerscharfer Verstand. Ehrlich ist dieser Zwerg nicht zu schlagen, das ist {hero:hidden_check_1} nun klar.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Wenn Ihr hier etwas gewinnen wollt, müsst Ihr dem Glück ein wenig nachhelfen. Wer von Euch soll es versuchen?",
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 401,
+     "count": 1,
+     "next": {
+      "out": "effect_3"
+     },
+     "hero_ref": "select_hero_1"
+    },
+    "text_7": {
+     "type": "text",
+     "text": "In der zweiten Runde lässt {hero:select_hero_1} beim Austeilen eine Karte im Ärmel verschwinden und spielt sie im rechten Augenblick aus. Gorbosch runzelt die Stirn, kratzt sich am Bart, sieht aber nichts. In der dritten Runde geht es genauso, und am Ende starrt der Zwerg ungläubig auf den Tisch. „Bei Angroschs Esse“, brummt er schließlich und schiebt Euch die Axt hin. „Das ist mir seit dem Krieg nicht mehr passiert. Gut gespielt, Menschling – wirklich gut gespielt.“ Er klopft {hero:select_hero_1} anerkennend auf die Schulter und bestellt sich, nachdenklich in seinen Bart murmelnd, einen neuen Krug.",
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "In Finsterkoppen haben wir mit dem Zwerg Gorbosch Karten gespielt. Ehrlich war er nicht zu schlagen – ehrlich haben wir es aber auch nicht versucht.",
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text": "In der zweiten Runde versucht {hero:select_hero_1}, eine Karte im Ärmel verschwinden zu lassen – doch Gorbosch ist schneller. Seine Pranke schließt sich wie ein Schraubstock um {hero:select_hero_1}s Handgelenk, und die Karte flattert auf den Tisch. „So, so“, sagt er gefährlich leise, und von den umliegenden Tischen drehen sich die ersten Zwerge um. „Betrug an einem Sohn Angroschs. Das kostet Euch Euren Einsatz – und sei froh, dass es nur der ist.“ Unter den finsteren Blicken der Zwerge zählt Ihr ihm die hundert Dukaten hin und macht, dass Ihr davonkommt.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-10000",
+     "next": {}
+    },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_10",
+      "success": "text_11"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "finster_card_game_played",
+     "value": true,
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Gorbosch mischt die Karten mit seinen schwieligen Händen erstaunlich geschickt und teilt aus. Die erste Runde ist schnell vorbei: Er legt Karte um Karte, ohne lange zu überlegen, sticht Eure Trümpfe mit spielerischer Leichtigkeit und streicht den Stich mit einem zufriedenen Brummen ein. „Eins zu null für Angroschs Kinder“, grinst er in seinen Bart und nimmt einen tiefen Zug aus dem Krug. „Nächste Runde?“",
+     "next": {
+      "out": "hidden_check_3"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Auch die zweite und die dritte Runde gehen an Gorbosch, und das so mühelos, dass es beinahe schon kränkt. „Nehmt's nicht schwer“, lacht er und streicht die hundert Dukaten ein. „Ich spiele Boltan, seit Euer Großvater in den Windeln lag. Kommt wieder, wenn Ihr mehr Übung habt!“",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-10000",
+     "next": {}
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_4"
+     }
+    },
+    "hidden_check_4": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 43,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_13",
+      "fail": "text_14"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_11": {
+     "type": "text",
+     "text": "{hero:hidden_check_3} beobachtet Gorbosch genau. Er betrügt nicht, ganz gewiss nicht – seine Hände liegen ruhig auf dem Tisch, jede Karte fällt offen. Aber er spielt so, als könne er durch die Rückseiten hindurchsehen: Er merkt sich jede gefallene Karte, rechnet blitzschnell, und hinter dem trunkenen Lachen verbirgt sich ein messerscharfer Verstand. Ehrlich ist dieser Zwerg nicht zu schlagen, das ist {hero:hidden_check_3} nun klar.",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_3",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "text_12"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Wenn Ihr hier etwas gewinnen wollt, müsst Ihr dem Glück ein wenig nachhelfen. Wer von Euch soll es versuchen?",
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+10000",
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "In der zweiten Runde lässt {hero:select_hero_2} beim Austeilen eine Karte im Ärmel verschwinden und spielt sie im rechten Augenblick aus. Gorbosch runzelt die Stirn, kratzt sich am Bart, sieht aber nichts. In der dritten Runde geht es genauso, und am Ende starrt der Zwerg ungläubig auf den Tisch. „Bei Angroschs Esse“, brummt er schließlich und zählt Euch hundert Dukaten hin. „Das ist mir seit dem Krieg nicht mehr passiert. Gut gespielt, Menschling – wirklich gut gespielt.“ Er klopft {hero:select_hero_2} anerkennend auf die Schulter und bestellt sich, nachdenklich in seinen Bart murmelnd, einen neuen Krug.",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "In Finsterkoppen haben wir mit dem Zwerg Gorbosch Karten gespielt. Ehrlich war er nicht zu schlagen – ehrlich haben wir es aber auch nicht versucht.",
+     "next": {}
+    },
+    "text_14": {
+     "type": "text",
+     "text": "In der zweiten Runde versucht {hero:select_hero_2}, eine Karte im Ärmel verschwinden zu lassen – doch Gorbosch ist schneller. Seine Pranke schließt sich wie ein Schraubstock um {hero:select_hero_2}s Handgelenk, und die Karte flattert auf den Tisch. „So, so“, sagt er gefährlich leise, und von den umliegenden Tischen drehen sich die ersten Zwerge um. „Betrug an einem Sohn Angroschs. Das kostet Euch Euren Einsatz – und sei froh, dass es nur der ist.“ Unter den finsteren Blicken der Zwerge zählt Ihr ihm die hundert Dukaten hin und macht, dass Ihr davonkommt.",
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-10000",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

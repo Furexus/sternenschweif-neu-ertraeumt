@@ -1,0 +1,1479 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 5,
+ "footprint": [
+  1,
+  1
+ ],
+ "_hinweis": "Eigene Grafik (tools/achaz_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_se_001.png",
+      "size": [
+       24,
+       34
+      ],
+      "top_left": [
+       -10,
+       -31
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_s_001.png",
+      "size": [
+       23,
+       34
+      ],
+      "top_left": [
+       -12,
+       -31
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_sw_001.png",
+      "size": [
+       32,
+       36
+      ],
+      "top_left": [
+       -13,
+       -32
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_w_001.png",
+      "size": [
+       33,
+       39
+      ],
+      "top_left": [
+       -13,
+       -36
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_nw_001.png",
+      "size": [
+       24,
+       46
+      ],
+      "top_left": [
+       -14,
+       -38
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_n_001.png",
+      "size": [
+       23,
+       45
+      ],
+      "top_left": [
+       -11,
+       -36
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_ne_001.png",
+      "size": [
+       32,
+       37
+      ],
+      "top_left": [
+       -19,
+       -33
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/stand/achaz_warrior_stand_e_001.png",
+      "size": [
+       33,
+       35
+      ],
+      "top_left": [
+       -20,
+       -32
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/corpse/achaz_warrior_corpse_001.png",
+      "size": [
+       41,
+       26
+      ],
+      "top_left": [
+       -19,
+       -21
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_se_001.png",
+      "size": [
+       29,
+       31
+      ],
+      "top_left": [
+       -11,
+       -28
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_se_002.png",
+      "size": [
+       29,
+       34
+      ],
+      "top_left": [
+       -8,
+       -26
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_se_003.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       0,
+       -24
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_sw_001.png",
+      "size": [
+       33,
+       32
+      ],
+      "top_left": [
+       -22,
+       -28
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_sw_002.png",
+      "size": [
+       33,
+       30
+      ],
+      "top_left": [
+       -25,
+       -26
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_sw_003.png",
+      "size": [
+       38,
+       33
+      ],
+      "top_left": [
+       -29,
+       -24
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_nw_001.png",
+      "size": [
+       29,
+       40
+      ],
+      "top_left": [
+       -18,
+       -36
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_nw_002.png",
+      "size": [
+       29,
+       41
+      ],
+      "top_left": [
+       -21,
+       -38
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_nw_003.png",
+      "size": [
+       24,
+       42
+      ],
+      "top_left": [
+       -24,
+       -39
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_ne_001.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -11,
+       -34
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_ne_002.png",
+      "size": [
+       33,
+       39
+      ],
+      "top_left": [
+       -8,
+       -36
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/step/achaz_warrior_step_ne_003.png",
+      "size": [
+       39,
+       36
+      ],
+      "top_left": [
+       -9,
+       -37
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_se_001.png",
+      "size": [
+       29,
+       31
+      ],
+      "top_left": [
+       -11,
+       -28
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_se_002.png",
+      "size": [
+       33,
+       34
+      ],
+      "top_left": [
+       -12,
+       -26
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_se_003.png",
+      "size": [
+       26,
+       33
+      ],
+      "top_left": [
+       -2,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_se_004.png",
+      "size": [
+       24,
+       31
+      ],
+      "top_left": [
+       3,
+       -22
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_se_005.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       7,
+       -21
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_se_006.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       10,
+       -19
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_sw_001.png",
+      "size": [
+       33,
+       32
+      ],
+      "top_left": [
+       -22,
+       -28
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_sw_002.png",
+      "size": [
+       29,
+       30
+      ],
+      "top_left": [
+       -25,
+       -25
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_sw_003.png",
+      "size": [
+       36,
+       30
+      ],
+      "top_left": [
+       -29,
+       -24
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_sw_004.png",
+      "size": [
+       45,
+       35
+      ],
+      "top_left": [
+       -34,
+       -23
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_sw_005.png",
+      "size": [
+       43,
+       35
+      ],
+      "top_left": [
+       -37,
+       -21
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_sw_006.png",
+      "size": [
+       38,
+       33
+      ],
+      "top_left": [
+       -39,
+       -19
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_nw_001.png",
+      "size": [
+       29,
+       40
+      ],
+      "top_left": [
+       -18,
+       -36
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_nw_002.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -21,
+       -37
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_nw_003.png",
+      "size": [
+       26,
+       41
+      ],
+      "top_left": [
+       -24,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_nw_004.png",
+      "size": [
+       24,
+       45
+      ],
+      "top_left": [
+       -27,
+       -41
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_nw_005.png",
+      "size": [
+       24,
+       45
+      ],
+      "top_left": [
+       -31,
+       -43
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_nw_006.png",
+      "size": [
+       24,
+       42
+      ],
+      "top_left": [
+       -34,
+       -44
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_ne_001.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -11,
+       -34
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_ne_002.png",
+      "size": [
+       29,
+       41
+      ],
+      "top_left": [
+       -4,
+       -36
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_ne_003.png",
+      "size": [
+       36,
+       37
+      ],
+      "top_left": [
+       -7,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_ne_004.png",
+      "size": [
+       45,
+       35
+      ],
+      "top_left": [
+       -11,
+       -39
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_ne_005.png",
+      "size": [
+       43,
+       34
+      ],
+      "top_left": [
+       -6,
+       -40
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/achaz_warrior/double_step/achaz_warrior_double_step_ne_006.png",
+      "size": [
+       39,
+       36
+      ],
+      "top_left": [
+       1,
+       -42
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_se_001.png",
+      "size": [
+       40,
+       42
+      ],
+      "top_left": [
+       -23,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_se_002.png",
+      "size": [
+       48,
+       49
+      ],
+      "top_left": [
+       -30,
+       -40
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_se_003.png",
+      "size": [
+       35,
+       47
+      ],
+      "top_left": [
+       -17,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_se_004.png",
+      "size": [
+       32,
+       40
+      ],
+      "top_left": [
+       -18,
+       -35
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_sw_001.png",
+      "size": [
+       31,
+       49
+      ],
+      "top_left": [
+       -16,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_sw_002.png",
+      "size": [
+       35,
+       56
+      ],
+      "top_left": [
+       -18,
+       -47
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_sw_003.png",
+      "size": [
+       47,
+       43
+      ],
+      "top_left": [
+       -18,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_sw_004.png",
+      "size": [
+       34,
+       48
+      ],
+      "top_left": [
+       -16,
+       -39
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_nw_001.png",
+      "size": [
+       38,
+       51
+      ],
+      "top_left": [
+       -15,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_nw_002.png",
+      "size": [
+       50,
+       53
+      ],
+      "top_left": [
+       -19,
+       -46
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_nw_003.png",
+      "size": [
+       34,
+       52
+      ],
+      "top_left": [
+       -18,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_nw_004.png",
+      "size": [
+       33,
+       53
+      ],
+      "top_left": [
+       -16,
+       -43
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_ne_001.png",
+      "size": [
+       30,
+       47
+      ],
+      "top_left": [
+       -14,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_ne_002.png",
+      "size": [
+       34,
+       53
+      ],
+      "top_left": [
+       -18,
+       -37
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_ne_003.png",
+      "size": [
+       47,
+       50
+      ],
+      "top_left": [
+       -28,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/magic_hit/achaz_warrior_magic_hit_ne_004.png",
+      "size": [
+       37,
+       44
+      ],
+      "top_left": [
+       -19,
+       -35
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_se_001.png",
+      "size": [
+       30,
+       35
+      ],
+      "top_left": [
+       -18,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_se_002.png",
+      "size": [
+       32,
+       35
+      ],
+      "top_left": [
+       -22,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_se_003.png",
+      "size": [
+       33,
+       35
+      ],
+      "top_left": [
+       -24,
+       -32
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_se_004.png",
+      "size": [
+       39,
+       30
+      ],
+      "top_left": [
+       -8,
+       -27
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_se_005.png",
+      "size": [
+       39,
+       32
+      ],
+      "top_left": [
+       -9,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_se_006.png",
+      "size": [
+       22,
+       33
+      ],
+      "top_left": [
+       -9,
+       -31
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_sw_001.png",
+      "size": [
+       29,
+       37
+      ],
+      "top_left": [
+       -14,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_sw_002.png",
+      "size": [
+       23,
+       38
+      ],
+      "top_left": [
+       -11,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_sw_003.png",
+      "size": [
+       24,
+       38
+      ],
+      "top_left": [
+       -11,
+       -34
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_sw_004.png",
+      "size": [
+       39,
+       29
+      ],
+      "top_left": [
+       -22,
+       -23
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_sw_005.png",
+      "size": [
+       37,
+       32
+      ],
+      "top_left": [
+       -19,
+       -26
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_sw_006.png",
+      "size": [
+       36,
+       34
+      ],
+      "top_left": [
+       -17,
+       -29
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_nw_001.png",
+      "size": [
+       30,
+       41
+      ],
+      "top_left": [
+       -12,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_nw_002.png",
+      "size": [
+       32,
+       38
+      ],
+      "top_left": [
+       -10,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_nw_003.png",
+      "size": [
+       33,
+       35
+      ],
+      "top_left": [
+       -9,
+       -32
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_nw_004.png",
+      "size": [
+       39,
+       38
+      ],
+      "top_left": [
+       -31,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_nw_005.png",
+      "size": [
+       39,
+       39
+      ],
+      "top_left": [
+       -30,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_nw_006.png",
+      "size": [
+       22,
+       46
+      ],
+      "top_left": [
+       -13,
+       -38
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_ne_001.png",
+      "size": [
+       29,
+       37
+      ],
+      "top_left": [
+       -15,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_ne_002.png",
+      "size": [
+       23,
+       38
+      ],
+      "top_left": [
+       -12,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_ne_003.png",
+      "size": [
+       24,
+       40
+      ],
+      "top_left": [
+       -13,
+       -29
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_ne_004.png",
+      "size": [
+       39,
+       37
+      ],
+      "top_left": [
+       -17,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_ne_005.png",
+      "size": [
+       37,
+       39
+      ],
+      "top_left": [
+       -18,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/attack/achaz_warrior_attack_ne_006.png",
+      "size": [
+       36,
+       39
+      ],
+      "top_left": [
+       -19,
+       -36
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_se_001.png",
+      "size": [
+       24,
+       32
+      ],
+      "top_left": [
+       -12,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_se_002.png",
+      "size": [
+       23,
+       31
+      ],
+      "top_left": [
+       -13,
+       -28
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_se_003.png",
+      "size": [
+       23,
+       31
+      ],
+      "top_left": [
+       -12,
+       -28
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_se_004.png",
+      "size": [
+       24,
+       33
+      ],
+      "top_left": [
+       -11,
+       -30
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_sw_001.png",
+      "size": [
+       36,
+       36
+      ],
+      "top_left": [
+       -13,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_sw_002.png",
+      "size": [
+       37,
+       36
+      ],
+      "top_left": [
+       -12,
+       -32
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_sw_003.png",
+      "size": [
+       38,
+       36
+      ],
+      "top_left": [
+       -13,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_sw_004.png",
+      "size": [
+       35,
+       36
+      ],
+      "top_left": [
+       -13,
+       -32
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_nw_001.png",
+      "size": [
+       24,
+       46
+      ],
+      "top_left": [
+       -12,
+       -36
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_nw_002.png",
+      "size": [
+       23,
+       45
+      ],
+      "top_left": [
+       -10,
+       -34
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_nw_003.png",
+      "size": [
+       23,
+       46
+      ],
+      "top_left": [
+       -11,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_nw_004.png",
+      "size": [
+       24,
+       46
+      ],
+      "top_left": [
+       -13,
+       -36
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_ne_001.png",
+      "size": [
+       36,
+       35
+      ],
+      "top_left": [
+       -23,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_ne_002.png",
+      "size": [
+       37,
+       32
+      ],
+      "top_left": [
+       -25,
+       -30
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_ne_003.png",
+      "size": [
+       38,
+       33
+      ],
+      "top_left": [
+       -25,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/parry/achaz_warrior_parry_ne_004.png",
+      "size": [
+       35,
+       35
+      ],
+      "top_left": [
+       -22,
+       -32
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/petrified/achaz_warrior_petrified_se_001.png",
+      "size": [
+       24,
+       34
+      ],
+      "top_left": [
+       -10,
+       -31
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/petrified/achaz_warrior_petrified_sw_001.png",
+      "size": [
+       32,
+       36
+      ],
+      "top_left": [
+       -13,
+       -32
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/petrified/achaz_warrior_petrified_nw_001.png",
+      "size": [
+       24,
+       46
+      ],
+      "top_left": [
+       -14,
+       -38
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/petrified/achaz_warrior_petrified_ne_001.png",
+      "size": [
+       32,
+       37
+      ],
+      "top_left": [
+       -19,
+       -33
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_001.png",
+      "size": [
+       24,
+       43
+      ],
+      "top_left": [
+       -13,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_002.png",
+      "size": [
+       25,
+       47
+      ],
+      "top_left": [
+       -12,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_003.png",
+      "size": [
+       28,
+       42
+      ],
+      "top_left": [
+       -13,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_004.png",
+      "size": [
+       44,
+       28
+      ],
+      "top_left": [
+       -24,
+       -23
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_005.png",
+      "size": [
+       36,
+       33
+      ],
+      "top_left": [
+       -15,
+       -29
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_006.png",
+      "size": [
+       37,
+       35
+      ],
+      "top_left": [
+       -13,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_007.png",
+      "size": [
+       42,
+       33
+      ],
+      "top_left": [
+       -17,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_008.png",
+      "size": [
+       40,
+       26
+      ],
+      "top_left": [
+       -19,
+       -22
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_009.png",
+      "size": [
+       42,
+       26
+      ],
+      "top_left": [
+       -19,
+       -20
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_010.png",
+      "size": [
+       41,
+       26
+      ],
+      "top_left": [
+       -19,
+       -21
+      ]
+     },
+     {
+      "file": "iso_chars/achaz_warrior/die/achaz_warrior_die_011.png",
+      "size": [
+       41,
+       26
+      ],
+      "top_left": [
+       -19,
+       -21
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

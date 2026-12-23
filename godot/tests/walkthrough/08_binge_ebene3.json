@@ -1,0 +1,32 @@
+{
+ "titel": "Kapitel 8: Binge Ebene 3 – Kurbel, Kurbelmechanik im Raum hinter dem Fallblock, Kobold Mumpitz mit Silberschlüssel, Treppe hinab",
+ "quelle": "Reihenfolge nach der Star-Trail-Komplettlösung (Lord Marcus Dracon); DUNGEONS.md 2 (Truhensystem), 7 (B3-1, B3-5, B3-6, B3-12, B3-13)",
+ "hinweis": "Truhe 36 hat Schlosstyp 8 (Dietriche +15): mehrere Versuche, ohne Testhilfe für die Stufe (die Gruppe hat nur die AP aus Kämpfen und Ereignissen). Die erbeuteten Säbel bis auf einen (Geschenk für den Kobold, Wert über 500 Heller; wer ihn trägt, geht vorn, denn der erste Held gibt – ein billigeres Geschenk gilt als unhöflich und der Kobold teilt die Gruppe beim Abschied) ablegen, sonst passt die Kurbel nicht mehr ins Gepäck.",
+ "start": "07_binge_ebene2",
+ "schritte": [
+  {"testhilfe": "win auto on"},
+  {"klopfe": [0, 14]},
+  {"erwarte": {"karte": "BINGE3"}},
+  {"ablegen": {"3": 1}},
+  {"truhe": {"feld": [3, 10], "wahl": 1, "versuche": 30}},
+  {"erwarte": {"gegenstand": 343}},
+  {"gehe": [18, 11]},
+  {"erwarte": {"merker": "binge3_falling_block_down", "wert": 1}},
+  {"antworten": ["das Kurbellager untersuchen"]},
+  {"klopfe": [19, 10]},
+  {"erwarte": {"merker": "binge3_crank_state", "wert": 1}},
+  {"antworten": ["genauer anschauen"]},
+  {"klopfe": [19, 10]},
+  {"erwarte": {"merker": "binge3_crank_state", "wert": 2}},
+  {"kontrollpunkt": "08_binge_ebene3_mechanik"},
+  {"vorn": 3},
+  {"antworten": ["Ja", "den Kobold weitersprechen", "ein Geschenk", "Säbel", "Euch vorstellen", "ELCH"]},
+  {"klopfe": [14, 1]},
+  {"erwarte": {"merker": "binge3_kobold_riddle_solved", "wert": 1}},
+  {"erwarte": {"gegenstand": 201}},
+  {"erwarte": {"feld": [18, 13]}},
+  {"klopfe": [12, 12]},
+  {"erwarte": {"karte": "BINGE4"}},
+  {"kontrollpunkt": "08_binge_ebene3"}
+ ]
+}

@@ -1,0 +1,2056 @@
+{
+ "_quelle": "Tabellen und Sonderregeln des Originals",
+ "_doku": "docs/regeln/KAMPF.md Abschnitt 15",
+ "fernkampf_stufen": [
+  "<=2",
+  "<=4",
+  "<=6",
+  "<=9",
+  "<=15",
+  "<=20",
+  ">20"
+ ],
+ "gegenstaende": [
+  {
+   "index": 1,
+   "name": "Schwert",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 2,
+    "kampftalent": "Schwerter"
+   }
+  },
+  {
+   "index": 2,
+   "name": "Knüppel",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 14,
+    "bruchfaktor": 6,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 3,
+   "name": "Säbel",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 4,
+   "name": "Messer",
+   "waffe": {
+    "tp": "1W6+0",
+    "kk_schwelle": 16,
+    "bruchfaktor": 4,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 0,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 5,
+   "name": "Speer",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 99,
+    "bruchfaktor": 5,
+    "at_mod": 0,
+    "pa_mod": -3,
+    "gattung": 6,
+    "kampftalent": "Speere",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      1,
+      1,
+      0,
+      0,
+      -1,
+      -99,
+      -99
+     ],
+     "probenbasis": 6,
+     "zeile": 1,
+     "wirksam_bis": "<=15"
+    }
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 6,
+   "name": "Kurzschwert",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 15,
+    "bruchfaktor": 1,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Schwerter"
+   }
+  },
+  {
+   "index": 7,
+   "name": "Schild",
+   "ruestung": {
+    "rs": 1,
+    "be": 0,
+    "platz": 9,
+    "schild": true
+   }
+  },
+  {
+   "index": 8,
+   "name": "Kriegsbeil",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 5,
+    "at_mod": 0,
+    "pa_mod": -3,
+    "gattung": 3,
+    "kampftalent": "Aexte"
+   }
+  },
+  {
+   "index": 9,
+   "name": "Kurzbogen",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "Schusswaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      -99
+     ],
+     "probenbasis": 4,
+     "zeile": 3,
+     "wirksam_bis": "<=20"
+    }
+   }
+  },
+  {
+   "index": 10,
+   "name": "Pfeil",
+   "waffe": {
+    "tp": "0W6+0",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "keines"
+   },
+   "sonder": [
+    "Munition fuer Boegen 9/19/256/317, linke Hand"
+   ]
+  },
+  {
+   "index": 11,
+   "name": "Streitaxt",
+   "waffe": {
+    "tp": "2W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 3,
+    "at_mod": -1,
+    "pa_mod": -4,
+    "gattung": 3,
+    "kampftalent": "Zweihaender"
+   }
+  },
+  {
+   "index": 12,
+   "name": "Armbrust",
+   "waffe": {
+    "tp": "1W6+6",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "Schusswaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      2,
+      2,
+      1,
+      0,
+      -1,
+      -2,
+      -3
+     ],
+     "probenbasis": 3,
+     "zeile": 5,
+     "wirksam_bis": ">20"
+    }
+   }
+  },
+  {
+   "index": 13,
+   "name": "Bolzen",
+   "waffe": {
+    "tp": "0W6+0",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "keines"
+   },
+   "sonder": [
+    "Munition fuer Armbrueste 12/257, linke Hand"
+   ]
+  },
+  {
+   "index": 14,
+   "name": "Dolch",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 15,
+    "bruchfaktor": 3,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 0,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 15,
+   "name": "Eisenschild",
+   "ruestung": {
+    "rs": 2,
+    "be": 1,
+    "platz": 9,
+    "schild": true
+   }
+  },
+  {
+   "index": 16,
+   "name": "Wurfbeil",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 99,
+    "bruchfaktor": 4,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      -99,
+      -99
+     ],
+     "probenbasis": 7,
+     "zeile": 2,
+     "wirksam_bis": "<=15"
+    }
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 17,
+   "name": "Wurfstern",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      1,
+      0,
+      0,
+      -1,
+      -99,
+      -99,
+      -99
+     ],
+     "probenbasis": 6,
+     "zeile": 0,
+     "wirksam_bis": "<=9"
+    }
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 18,
+   "name": "Zweihänder",
+   "waffe": {
+    "tp": "2W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 3,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   }
+  },
+  {
+   "index": 19,
+   "name": "Langbogen",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "Schusswaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      2,
+      2,
+      1,
+      0,
+      0,
+      -1,
+      -2
+     ],
+     "probenbasis": 4,
+     "zeile": 4,
+     "wirksam_bis": ">20"
+    }
+   }
+  },
+  {
+   "index": 20,
+   "name": "Morgenstern",
+   "waffe": {
+    "tp": "1W6+5",
+    "kk_schwelle": 15,
+    "bruchfaktor": 5,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 21,
+   "name": "Vulkanglasdolch",
+   "waffe": {
+    "tp": "1W6+0",
+    "kk_schwelle": 16,
+    "bruchfaktor": 6,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 0,
+    "kampftalent": "Stichwaffen"
+   },
+   "magisch": true
+  },
+  {
+   "index": 33,
+   "name": "Wurfaxt",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 99,
+    "bruchfaktor": 4,
+    "at_mod": -1,
+    "pa_mod": -4,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      -99,
+      -99
+     ],
+     "probenbasis": 7,
+     "zeile": 2,
+     "wirksam_bis": "<=15"
+    }
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 43,
+   "name": "Eisenhelm",
+   "ruestung": {
+    "rs": 3,
+    "be": 2,
+    "platz": 0,
+    "schild": false
+   }
+  },
+  {
+   "index": 44,
+   "name": "Pike",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 19,
+    "bruchfaktor": 7,
+    "at_mod": -1,
+    "pa_mod": -4,
+    "gattung": 1,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 48,
+   "name": "Hemd",
+   "ruestung": {
+    "rs": 1,
+    "be": 0,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 49,
+   "name": "Hose",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 5,
+    "schild": false
+   }
+  },
+  {
+   "index": 50,
+   "name": "Schuhe",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 14,
+    "schild": false
+   }
+  },
+  {
+   "index": 51,
+   "name": "Stiefel",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 14,
+    "schild": false
+   }
+  },
+  {
+   "index": 52,
+   "name": "Schneeschuhe",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 14,
+    "schild": false
+   }
+  },
+  {
+   "index": 53,
+   "name": "Lederharnisch",
+   "ruestung": {
+    "rs": 3,
+    "be": 3,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 54,
+   "name": "Schuppenpanzer",
+   "ruestung": {
+    "rs": 5,
+    "be": 4,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 55,
+   "name": "Shurinknollengift",
+   "waffengift": {
+    "typ": 1,
+    "wirkung": "+W(1..6) Schaden"
+   }
+  },
+  {
+   "index": 56,
+   "name": "Araxgift",
+   "waffengift": {
+    "typ": 2,
+    "wirkung": "Gegner BP -2, AT -1, PA -1"
+   }
+  },
+  {
+   "index": 57,
+   "name": "Angstgift",
+   "waffengift": {
+    "typ": 3,
+    "wirkung": "Ziel veraengstigt"
+   }
+  },
+  {
+   "index": 58,
+   "name": "Schlafgift",
+   "waffengift": {
+    "typ": 4,
+    "wirkung": "Ziel schlaeft"
+   }
+  },
+  {
+   "index": 59,
+   "name": "Goldleim",
+   "wurf": "Schaden W(1..20), RS des Gegners -2"
+  },
+  {
+   "index": 66,
+   "name": "Streitkolben",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 13,
+    "bruchfaktor": 1,
+    "at_mod": 0,
+    "pa_mod": -2,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 67,
+   "name": "Degen",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 16,
+    "bruchfaktor": 3,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 68,
+   "name": "Florett",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 16,
+    "bruchfaktor": 3,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 69,
+   "name": "Kampfstab",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 15,
+    "bruchfaktor": 5,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 1,
+    "kampftalent": "Speere"
+   }
+  },
+  {
+   "index": 71,
+   "name": "Peitsche",
+   "waffe": {
+    "tp": "1W6+0",
+    "kk_schwelle": 19,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": -6,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 75,
+   "name": "Robe",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 76,
+   "name": "Robe",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 77,
+   "name": "Topfhelm",
+   "ruestung": {
+    "rs": 2,
+    "be": 1,
+    "platz": 0,
+    "schild": false
+   }
+  },
+  {
+   "index": 78,
+   "name": "Lederhelm",
+   "ruestung": {
+    "rs": 1,
+    "be": 0,
+    "platz": 0,
+    "schild": false
+   }
+  },
+  {
+   "index": 79,
+   "name": "Waffenrock",
+   "ruestung": {
+    "rs": 2,
+    "be": 2,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 80,
+   "name": "Kettenhemd",
+   "ruestung": {
+    "rs": 4,
+    "be": 4,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 81,
+   "name": "Krötenhaut",
+   "ruestung": {
+    "rs": 3,
+    "be": 3,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 82,
+   "name": "Plattenzeug",
+   "ruestung": {
+    "rs": 2,
+    "be": 1,
+    "platz": 1,
+    "schild": false
+   }
+  },
+  {
+   "index": 83,
+   "name": "Kettenzeug",
+   "ruestung": {
+    "rs": 1,
+    "be": 1,
+    "platz": 1,
+    "schild": false
+   }
+  },
+  {
+   "index": 84,
+   "name": "Lederzeug",
+   "ruestung": {
+    "rs": 1,
+    "be": 0,
+    "platz": 1,
+    "schild": false
+   }
+  },
+  {
+   "index": 96,
+   "name": "Wintermantel",
+   "ruestung": {
+    "rs": 1,
+    "be": 1,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 98,
+   "name": "Wurfmesser",
+   "waffe": {
+    "tp": "1W6+0",
+    "kk_schwelle": 99,
+    "bruchfaktor": 4,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      1,
+      0,
+      0,
+      -1,
+      -99,
+      -99,
+      -99
+     ],
+     "probenbasis": 6,
+     "zeile": 0,
+     "wirksam_bis": "<=9"
+    }
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 99,
+   "name": "Sichel",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 17,
+    "bruchfaktor": 5,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 100,
+   "name": "Sense",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 17,
+    "bruchfaktor": 6,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 101,
+   "name": "Kriegshammer",
+   "waffe": {
+    "tp": "2W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": 2,
+    "at_mod": -2,
+    "pa_mod": -4,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 102,
+   "name": "Dreizack",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": 3,
+    "at_mod": 0,
+    "pa_mod": -3,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 103,
+   "name": "Hellebarde",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 15,
+    "bruchfaktor": 5,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 1,
+    "kampftalent": "Aexte"
+   }
+  },
+  {
+   "index": 104,
+   "name": "Dreschflegel",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 13,
+    "bruchfaktor": 6,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 105,
+   "name": "Zweililien",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 18,
+    "bruchfaktor": 4,
+    "at_mod": -1,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 106,
+   "name": "Ochsenherde",
+   "waffe": {
+    "tp": "3W6+3",
+    "kk_schwelle": 17,
+    "bruchfaktor": 4,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 107,
+   "name": "Basiliskenzunge",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 16,
+    "bruchfaktor": 4,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 108,
+   "name": "Ogerfänger",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 15,
+    "bruchfaktor": 4,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 109,
+   "name": "Mengbilar",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 16,
+    "bruchfaktor": 7,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 110,
+   "name": "Dolch (schwer)",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 15,
+    "bruchfaktor": 2,
+    "at_mod": -1,
+    "pa_mod": -2,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 111,
+   "name": "Rondrakamm",
+   "waffe": {
+    "tp": "2W6+2",
+    "kk_schwelle": 15,
+    "bruchfaktor": 3,
+    "at_mod": -2,
+    "pa_mod": -2,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   }
+  },
+  {
+   "index": 112,
+   "name": "Entermesser",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 113,
+   "name": "Bastardschwert",
+   "waffe": {
+    "tp": "1W6+5",
+    "kk_schwelle": 14,
+    "bruchfaktor": 2,
+    "at_mod": -1,
+    "pa_mod": -2,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   }
+  },
+  {
+   "index": 114,
+   "name": "Tuzakmesser",
+   "waffe": {
+    "tp": "1W6+6",
+    "kk_schwelle": 15,
+    "bruchfaktor": 1,
+    "at_mod": -2,
+    "pa_mod": -2,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   }
+  },
+  {
+   "index": 115,
+   "name": "Rabenschnabel",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 16,
+    "bruchfaktor": 3,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 116,
+   "name": "Brabakbengel",
+   "waffe": {
+    "tp": "1W6+5",
+    "kk_schwelle": 14,
+    "bruchfaktor": 1,
+    "at_mod": -1,
+    "pa_mod": -2,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 117,
+   "name": "Rapier",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 16,
+    "bruchfaktor": 4,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 118,
+   "name": "Khunchomer",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 119,
+   "name": "Doppelkhunchomer",
+   "waffe": {
+    "tp": "1W6+6",
+    "kk_schwelle": 15,
+    "bruchfaktor": 3,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 133,
+   "name": "Zauberstab",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 15,
+    "bruchfaktor": -99,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 1,
+    "kampftalent": "Speere"
+   },
+   "magisch": true
+  },
+  {
+   "index": 134,
+   "name": "Skraja",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 13,
+    "bruchfaktor": 4,
+    "at_mod": 0,
+    "pa_mod": -2,
+    "gattung": 2,
+    "kampftalent": "Aexte"
+   }
+  },
+  {
+   "index": 135,
+   "name": "Kriegsbeil",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 13,
+    "bruchfaktor": 2,
+    "at_mod": -2,
+    "pa_mod": -4,
+    "gattung": 3,
+    "kampftalent": "Aexte"
+   }
+  },
+  {
+   "index": 136,
+   "name": "Orknase",
+   "waffe": {
+    "tp": "1W6+5",
+    "kk_schwelle": 14,
+    "bruchfaktor": 2,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 3,
+    "kampftalent": "Aexte"
+   }
+  },
+  {
+   "index": 137,
+   "name": "Schneidzahn",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen"
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 138,
+   "name": "Robbentöter",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 139,
+   "name": "Wolfmesser",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 0,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 140,
+   "name": "Hexenbesen",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 15,
+    "bruchfaktor": -99,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   },
+   "magisch": true,
+   "sonder": [
+    "Voraussetzung fuer den Zauber Radau"
+   ]
+  },
+  {
+   "index": 141,
+   "name": "Lotosgift",
+   "wurf": "Schaden W(10..40)"
+  },
+  {
+   "index": 142,
+   "name": "Kukris",
+   "waffengift": {
+    "typ": 8,
+    "wirkung": "+W(20..99) Schaden"
+   }
+  },
+  {
+   "index": 143,
+   "name": "Bannstaub",
+   "wurf": "AE des Ziels -W(10..20) (nur wenn es AE hat)"
+  },
+  {
+   "index": 144,
+   "name": "Krötenschemelgift",
+   "waffengift": {
+    "typ": 6,
+    "wirkung": "+W(1..3) Schaden"
+   }
+  },
+  {
+   "index": 158,
+   "name": "Bastardschwert",
+   "waffe": {
+    "tp": "1W6+5",
+    "kk_schwelle": 14,
+    "bruchfaktor": -5,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   },
+   "magisch": true
+  },
+  {
+   "index": 159,
+   "name": "Orknase",
+   "waffe": {
+    "tp": "1W6+10",
+    "kk_schwelle": 14,
+    "bruchfaktor": -99,
+    "at_mod": -2,
+    "pa_mod": -8,
+    "gattung": 3,
+    "kampftalent": "Aexte"
+   },
+   "magisch": true
+  },
+  {
+   "index": 160,
+   "name": "Kurzschwert",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 15,
+    "bruchfaktor": -99,
+    "at_mod": 2,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Schwerter"
+   },
+   "magisch": true
+  },
+  {
+   "index": 161,
+   "name": "Sichel",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 17,
+    "bruchfaktor": 5,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   },
+   "magisch": true
+  },
+  {
+   "index": 162,
+   "name": "Feueramulett",
+   "magisch": true
+  },
+  {
+   "index": 163,
+   "name": "Amulett (blau)",
+   "magisch": true
+  },
+  {
+   "index": 165,
+   "name": "Ring (rot)",
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "MR",
+     "aenderung": 2
+    }
+   ]
+  },
+  {
+   "index": 166,
+   "name": "Expurgicum",
+   "waffengift": {
+    "typ": 10,
+    "wirkung": "+W(5..25) Schaden"
+   }
+  },
+  {
+   "index": 168,
+   "name": "Vomicum",
+   "waffengift": {
+    "typ": 11,
+    "wirkung": "+W(3..8) Schaden"
+   }
+  },
+  {
+   "index": 171,
+   "name": "Stirnreif (silber)",
+   "magisch": true
+  },
+  {
+   "index": 172,
+   "name": "Säbel",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   },
+   "magisch": true,
+   "sonder": [
+    "+1 Schaden gegen Skelette und Zombies"
+   ]
+  },
+  {
+   "index": 173,
+   "name": "Amulett (rot)",
+   "magisch": true
+  },
+  {
+   "index": 174,
+   "name": "Amulett (grün)",
+   "magisch": true
+  },
+  {
+   "index": 175,
+   "name": "Travia Amulett",
+   "magisch": true
+  },
+  {
+   "index": 178,
+   "name": "Zweihänder",
+   "waffe": {
+    "tp": "2W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": -99,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   },
+   "magisch": true
+  },
+  {
+   "index": 179,
+   "name": "Asthenilmesser",
+   "waffe": {
+    "tp": "1W6+0",
+    "kk_schwelle": 16,
+    "bruchfaktor": 0,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 0,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 182,
+   "name": "Totenkopfgürtel",
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "TA",
+     "aenderung": -4
+    }
+   ],
+   "sonder": [
+    "Skelette/Zombies machen keinen Schaden, je Treffer 5 % Zerfall"
+   ]
+  },
+  {
+   "index": 183,
+   "name": "Kraftgürtel",
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "KK",
+     "aenderung": 5
+    }
+   ]
+  },
+  {
+   "index": 184,
+   "name": "Brotbeutel (magisch)",
+   "magisch": true
+  },
+  {
+   "index": 185,
+   "name": "Wasserschlauch (magisch)",
+   "magisch": true
+  },
+  {
+   "index": 191,
+   "name": "Rezeptbuch",
+   "magisch": true
+  },
+  {
+   "index": 193,
+   "name": "Kukrisdolch",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 15,
+    "bruchfaktor": 3,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 0,
+    "kampftalent": "Stichwaffen"
+   },
+   "sonder": [
+    "Schaden W(20..99), gegen Arkandor W(4..25); wird danach zum Dolch (14)"
+   ]
+  },
+  {
+   "index": 196,
+   "name": "Helm",
+   "ruestung": {
+    "rs": 1,
+    "be": 0,
+    "platz": 0,
+    "schild": false
+   },
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "CH",
+     "aenderung": -1
+    }
+   ]
+  },
+  {
+   "index": 197,
+   "name": "Kettenhemd",
+   "ruestung": {
+    "rs": 2,
+    "be": 4,
+    "platz": 10,
+    "schild": false
+   },
+   "magisch": true,
+   "sonder": [
+    "-3 Schaden durch Skelette/Zombies, wenn als Ruestung getragen"
+   ]
+  },
+  {
+   "index": 198,
+   "name": "Kettenhemd",
+   "ruestung": {
+    "rs": 5,
+    "be": 3,
+    "platz": 10,
+    "schild": false
+   },
+   "magisch": true
+  },
+  {
+   "index": 199,
+   "name": "Schwert",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 0,
+    "at_mod": 2,
+    "pa_mod": 0,
+    "gattung": 2,
+    "kampftalent": "Schwerter"
+   },
+   "magisch": true
+  },
+  {
+   "index": 200,
+   "name": "Kukrismengbilar",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 16,
+    "bruchfaktor": 7,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Stichwaffen"
+   },
+   "sonder": [
+    "Schaden W(20..99), gegen Arkandor W(4..25); wird danach zum Mengbilar (109)"
+   ]
+  },
+  {
+   "index": 213,
+   "name": "Silberhelm",
+   "ruestung": {
+    "rs": 3,
+    "be": 2,
+    "platz": 0,
+    "schild": false
+   },
+   "magisch": true
+  },
+  {
+   "index": 214,
+   "name": "Silberstreitkolben",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 13,
+    "bruchfaktor": 1,
+    "at_mod": 0,
+    "pa_mod": -2,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   },
+   "sonder": [
+    "+4 Schaden gegen Skelette"
+   ]
+  },
+  {
+   "index": 215,
+   "name": "Silberschmuck",
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "TA",
+     "aenderung": -2
+    }
+   ]
+  },
+  {
+   "index": 216,
+   "name": "Speer",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 99,
+    "bruchfaktor": 5,
+    "at_mod": 1,
+    "pa_mod": 1,
+    "gattung": 6,
+    "kampftalent": "Speere",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "probenbasis": 4,
+     "zeile": 6,
+     "wirksam_bis": ">20"
+    }
+   },
+   "magisch": true,
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 217,
+   "name": "Stirnreif (blau)",
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "MR",
+     "aenderung": 2
+    }
+   ]
+  },
+  {
+   "index": 218,
+   "name": "Wurfdolch",
+   "waffe": {
+    "tp": "1W6+0",
+    "kk_schwelle": 99,
+    "bruchfaktor": 4,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "probenbasis": 2,
+     "zeile": 7,
+     "wirksam_bis": ">20"
+    }
+   },
+   "magisch": true,
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 220,
+   "name": "Ring (grün)",
+   "magisch": true,
+   "sonder": [
+    "halbiert Monster-Fulminictus/-Ignifaxius"
+   ]
+  },
+  {
+   "index": 224,
+   "name": "Asthenil Dolch",
+   "waffe": {
+    "tp": "1W6+1",
+    "kk_schwelle": 15,
+    "bruchfaktor": 0,
+    "at_mod": -2,
+    "pa_mod": -3,
+    "gattung": 0,
+    "kampftalent": "Stichwaffen"
+   }
+  },
+  {
+   "index": 233,
+   "name": "Robe",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 234,
+   "name": "Schild (gold)",
+   "ruestung": {
+    "rs": 2,
+    "be": 1,
+    "platz": 9,
+    "schild": true
+   }
+  },
+  {
+   "index": 235,
+   "name": "Asthenilschwert",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 2,
+    "kampftalent": "Schwerter"
+   }
+  },
+  {
+   "index": 238,
+   "name": "Miasthmaticum",
+   "wurf": "Schaden W(5..10)"
+  },
+  {
+   "index": 239,
+   "name": "Hylailer Feuer",
+   "wurf": "Schaden W(10..25)"
+  },
+  {
+   "index": 245,
+   "name": "Stirnreif (grün)",
+   "magisch": true
+  },
+  {
+   "index": 251,
+   "name": "Ring (silber)",
+   "magisch": true,
+   "wurf": "steht in der Wurfliste, hat aber keinen eigenen Fall: normales Benutzen"
+  },
+  {
+   "index": 252,
+   "name": "Salamanderstein",
+   "magisch": true
+  },
+  {
+   "index": 255,
+   "name": "Schwert des Artherion",
+   "waffe": {
+    "tp": "1W6+5",
+    "kk_schwelle": 14,
+    "bruchfaktor": -5,
+    "at_mod": 3,
+    "pa_mod": -1,
+    "gattung": 2,
+    "kampftalent": "Schwerter"
+   },
+   "magisch": true
+  },
+  {
+   "index": 256,
+   "name": "Bogen des Artherion",
+   "waffe": {
+    "tp": "1W6+6",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "Schusswaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      5,
+      5,
+      4,
+      3,
+      3,
+      2,
+      1
+     ],
+     "probenbasis": 4,
+     "zeile": 8,
+     "wirksam_bis": ">20"
+    }
+   },
+   "magisch": true
+  },
+  {
+   "index": 257,
+   "name": "Schwere Armbrust",
+   "waffe": {
+    "tp": "1W6+7",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "Schusswaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      3,
+      3,
+      2,
+      1,
+      0,
+      -1,
+      -2
+     ],
+     "probenbasis": 3,
+     "zeile": 9,
+     "wirksam_bis": ">20"
+    }
+   }
+  },
+  {
+   "index": 258,
+   "name": "Wurfaxt (golden)",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 99,
+    "bruchfaktor": 2,
+    "at_mod": -1,
+    "pa_mod": -4,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      -99,
+      -99
+     ],
+     "probenbasis": 7,
+     "zeile": 2,
+     "wirksam_bis": "<=15"
+    }
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 264,
+   "name": "Kristallkugel",
+   "magisch": true,
+   "sonder": [
+    "schuetzt vor Monster-Bannbaladin, -Boeser-Blick, -Horriphobus"
+   ]
+  },
+  {
+   "index": 265,
+   "name": "Stirnband",
+   "magisch": true
+  },
+  {
+   "index": 274,
+   "name": "Orksäbel",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 4,
+    "at_mod": -5,
+    "pa_mod": -5,
+    "gattung": 2,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 276,
+   "name": "Orkbeil",
+   "waffe": {
+    "tp": "1W6+5",
+    "kk_schwelle": 14,
+    "bruchfaktor": 4,
+    "at_mod": -5,
+    "pa_mod": -5,
+    "gattung": 3,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 277,
+   "name": "Gruufhai",
+   "waffe": {
+    "tp": "1W6+6",
+    "kk_schwelle": 15,
+    "bruchfaktor": 2,
+    "at_mod": -2,
+    "pa_mod": -4,
+    "gattung": 3,
+    "kampftalent": "Hiebwaffen"
+   }
+  },
+  {
+   "index": 278,
+   "name": "Ringelpanzer",
+   "ruestung": {
+    "rs": 4,
+    "be": 3,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 279,
+   "name": "Salamanderstein",
+   "magisch": true
+  },
+  {
+   "index": 280,
+   "name": "Zwergengoldschlüssel",
+   "magisch": true
+  },
+  {
+   "index": 283,
+   "name": "Ork-Tuchrüstung",
+   "ruestung": {
+    "rs": 2,
+    "be": 2,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 284,
+   "name": "Borndorn",
+   "waffe": {
+    "tp": "1W6+2",
+    "kk_schwelle": 99,
+    "bruchfaktor": 4,
+    "at_mod": -1,
+    "pa_mod": -3,
+    "gattung": 5,
+    "kampftalent": "Wurfwaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      -99
+     ],
+     "probenbasis": 4,
+     "zeile": 10,
+     "wirksam_bis": "<=20"
+    }
+   },
+   "sonder": [
+    "Wurfwaffe: wird beim Wurf verbraucht, rechte Hand"
+   ]
+  },
+  {
+   "index": 285,
+   "name": "Ork-Lederrüstung",
+   "ruestung": {
+    "rs": 3,
+    "be": 3,
+    "platz": 10,
+    "schild": false
+   }
+  },
+  {
+   "index": 286,
+   "name": "Asthenilring",
+   "magisch": true,
+   "sonder": [
+    "halbiert Feuergeist-Schaden und Monster-Fulminictus/-Ignifaxius"
+   ]
+  },
+  {
+   "index": 298,
+   "name": "Streitkolben",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 13,
+    "bruchfaktor": -99,
+    "at_mod": 0,
+    "pa_mod": -1,
+    "gattung": 1,
+    "kampftalent": "Hiebwaffen"
+   },
+   "magisch": true
+  },
+  {
+   "index": 311,
+   "name": "Lederhose",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 5,
+    "schild": false
+   },
+   "magisch": true
+  },
+  {
+   "index": 312,
+   "name": "Lederstiefel",
+   "ruestung": {
+    "rs": 0,
+    "be": 0,
+    "platz": 14,
+    "schild": false
+   },
+   "magisch": true
+  },
+  {
+   "index": 313,
+   "name": "Lederwams",
+   "ruestung": {
+    "rs": 2,
+    "be": 2,
+    "platz": 10,
+    "schild": false
+   },
+   "magisch": true
+  },
+  {
+   "index": 317,
+   "name": "Orkbogen",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 99,
+    "bruchfaktor": 0,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 4,
+    "kampftalent": "Schusswaffen",
+    "fernkampf": {
+     "schaden_je_stufe": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      -99
+     ],
+     "probenbasis": 4,
+     "zeile": 3,
+     "wirksam_bis": "<=20"
+    }
+   }
+  },
+  {
+   "index": 321,
+   "name": "Spiegelamulett",
+   "magisch": true
+  },
+  {
+   "index": 322,
+   "name": "Wein",
+   "magisch": true
+  },
+  {
+   "index": 323,
+   "name": "Armreif (rot)",
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "HA",
+     "aenderung": -3
+    }
+   ]
+  },
+  {
+   "index": 324,
+   "name": "Armreif (grün)",
+   "magisch": true,
+   "ausruestung": [
+    {
+     "wert": "CH",
+     "aenderung": 5
+    }
+   ]
+  },
+  {
+   "index": 327,
+   "name": "Helm",
+   "ruestung": {
+    "rs": 3,
+    "be": 0,
+    "platz": 0,
+    "schild": false
+   },
+   "magisch": true
+  },
+  {
+   "index": 336,
+   "name": "Noctrux-Dokument",
+   "magisch": true
+  },
+  {
+   "index": 340,
+   "name": "Schwert",
+   "waffe": {
+    "tp": "1W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": 2,
+    "at_mod": 0,
+    "pa_mod": 0,
+    "gattung": 2,
+    "kampftalent": "Schwerter"
+   },
+   "magisch": true
+  },
+  {
+   "index": 348,
+   "name": "Drachentöter",
+   "waffe": {
+    "tp": "1W6+3",
+    "kk_schwelle": 15,
+    "bruchfaktor": -99,
+    "at_mod": -2,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   },
+   "magisch": true,
+   "sonder": [
+    "+10 Schaden gegen Arkandor"
+   ]
+  },
+  {
+   "index": 349,
+   "name": "Zweihänder",
+   "waffe": {
+    "tp": "2W6+4",
+    "kk_schwelle": 14,
+    "bruchfaktor": -99,
+    "at_mod": -3,
+    "pa_mod": -4,
+    "gattung": 2,
+    "kampftalent": "Zweihaender"
+   }
+  },
+  {
+   "index": 350,
+   "name": "Phexenhelm",
+   "ruestung": {
+    "rs": 3,
+    "be": 0,
+    "platz": 0,
+    "schild": false
+   },
+   "magisch": true
+  },
+  {
+   "index": 351,
+   "name": "Phexenschild",
+   "ruestung": {
+    "rs": 2,
+    "be": 1,
+    "platz": 9,
+    "schild": true
+   },
+   "magisch": true
+  },
+  {
+   "index": 352,
+   "name": "Dukaten",
+   "magisch": true
+  }
+ ]
+}

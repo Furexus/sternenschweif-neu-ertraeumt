@@ -1,0 +1,4203 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "final2",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §9 Ebene 2); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "final2.FN2-1-19-27",
+   "title": "FN2-1-19-27 · Treppe hinab",
+   "notes": "`final2_level3_just_entered` := 1 (→ FN3-1).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "set_flag": 1,
+    "travel_to": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "set_flag_1"
+     },
+     "where": "Blick auf die Treppe (19,27) (Objektcode 2)"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_level3_just_entered",
+     "value": true,
+     "next": {
+      "out": "travel_to_1"
+     }
+    },
+    "travel_to_1": {
+     "type": "travel_to",
+     "who": "party",
+     "ref": null,
+     "location": "FINAL3",
+     "x": 19,
+     "y": 29,
+     "dir": 0,
+     "special": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-2",
+   "title": "FN2-2 · Die Bolzenfalle (4–8,23)",
+   "notes": "Jeder Held 1–6 LE, wenn die Gruppe rückwärts auf das Feld gegangen ist (Pfeiltaste zurück), sonst 3–18 LE.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 6,
+    "text": 4,
+    "mc": 1,
+    "effect": 4,
+    "comment": 1,
+    "counter": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_2"
+     },
+     "where": "Feldwechsel auf (4,23) … (8,23), jedes Mal"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "movement",
+       "values": [
+        "backward"
+       ]
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "effect_4"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_bolt_trap_motoricus",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 125
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "29"
+       ],
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "final2_bolt_trap_known",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Ihr kennt diese Stelle: Hier sitzt eine Bolzenfalle in der Wand, die Euch schon einmal erwischt hat.",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Mit Motoricus aus der Entfernung auslösen",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Weitergehen",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_1",
+      "o1": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "29",
+        "8"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_3",
+      "true": "effect_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Für Motoricus braucht es hier 8 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "29",
+      "8",
+      "0"
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:effect_1} lässt die Gruppe zurücktreten und tastet mit der Kraft des Geistes nach dem Auslöser. Ein Klicken – und die Bolzen prasseln in den leeren Gang. Mit derselben unsichtbaren Kraft verbiegt {hero:effect_1} danach den Spannhebel tief in der Wand: Diese Falle wird niemanden mehr treffen.",
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_motoricus_traps_disarmed",
+       "op": "<",
+       "value": 5
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "Falle entschärft",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_motoricus_traps_disarmed",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_bolt_trap_motoricus",
+     "value": true,
+     "next": {}
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final2_bolt_trap_known",
+     "value": true,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-1W6",
+     "next": {}
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-3W6",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-3-19-14",
+   "title": "FN2-3-19-14 · Skelettkrieger mit Amuletteil 269",
+   "notes": "Sieg: Zähler := 1, Amuletteil und öffnet den Durchgang (25,16) (Verfall siehe FN2-3-Zeit).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "counter": 2,
+    "media": 1,
+    "map_change": 1,
+    "text": 2,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (19, 14), solange `final2_amulet_part_269_timer` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_269_timer",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "counter_2"
+     },
+     "groups": [
+      {
+       "monster": 93,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_next_fight_mode",
+     "op": "set",
+     "value": 6,
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 159,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 25,
+     "y": 16,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final2_amulet_part_269_timer",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 64
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 269,
+     "count": 1,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Das Bruchstück ist eiskalt; es scheint an seinen Ort zurückzuwollen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-3-30-13",
+   "title": "FN2-3-30-13 · Skelettkrieger mit Amuletteil 270",
+   "notes": "Sieg: Zähler := 1, Amuletteil und öffnet den Durchgang (29,20) (Verfall siehe FN2-3-Zeit).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "counter": 2,
+    "media": 1,
+    "map_change": 1,
+    "text": 2,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (30, 13), solange `final2_amulet_part_270_timer` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_270_timer",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "counter_2"
+     },
+     "groups": [
+      {
+       "monster": 93,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_next_fight_mode",
+     "op": "set",
+     "value": 6,
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 159,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 29,
+     "y": 20,
+     "change": "tile",
+     "value": "0x3c",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final2_amulet_part_270_timer",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 64
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 270,
+     "count": 1,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Das Bruchstück ist eiskalt; es scheint an seinen Ort zurückzuwollen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-3-22-23",
+   "title": "FN2-3-22-23 · Skelettkrieger mit Amuletteil 271",
+   "notes": "Sieg: Zähler := 1, Amuletteil (Verfall siehe FN2-3-Zeit).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "counter": 2,
+    "media": 1,
+    "text": 2,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (22, 23), solange `final2_amulet_part_271_timer` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_271_timer",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "counter_2"
+     },
+     "groups": [
+      {
+       "monster": 93,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_next_fight_mode",
+     "op": "set",
+     "value": 6,
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 91,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final2_amulet_part_271_timer",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 64
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 271,
+     "count": 1,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Das Bruchstück ist eiskalt; es scheint an seinen Ort zurückzuwollen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-3-30-23",
+   "title": "FN2-3-30-23 · Skelettkrieger mit Amuletteil 272",
+   "notes": "Sieg: Zähler := 1, Amuletteil und öffnet den Durchgang (25,23) (Verfall siehe FN2-3-Zeit).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "counter": 2,
+    "media": 1,
+    "map_change": 1,
+    "text": 2,
+    "receive_item": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (30, 23), solange `final2_amulet_part_272_timer` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_272_timer",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "counter_2"
+     },
+     "groups": [
+      {
+       "monster": 93,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_next_fight_mode",
+     "op": "set",
+     "value": 6,
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 159,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 25,
+     "y": 23,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final2_amulet_part_272_timer",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 64
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 272,
+     "count": 1,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Das Bruchstück ist eiskalt; es scheint an seinen Ort zurückzuwollen.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-3-Zeit",
+   "title": "FN2-3-Zeit · Die Amuletteile verfallen",
+   "notes": "Bei jedem zweiten Feldwechsel (Wechselschalter `final2_step_toggle`) steigt jeder laufende Zähler um 1; bei 75 wird das Teil der Gruppe weggenommen (Geräusch 0x97) und der Zähler auf 0 gesetzt – der Skelettkrieger kämpft dann wieder; der Durchgang bleibt offen.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 15,
+    "set_flag": 2,
+    "counter": 8,
+    "text": 4,
+    "remove_item": 4,
+    "media": 4
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Jeder Feldwechsel in FINAL2, solange das Sonnenschloss nicht geöffnet ist (`final2_sun_lock_open` = 0)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_sun_lock_open",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_step_toggle",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "set_flag_1",
+      "false": "set_flag_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "amulet_pieces_decay",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_step_toggle",
+     "value": false,
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_269_timer",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_1",
+      "false": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_270_timer",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_3",
+      "false": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_271_timer",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_5",
+      "false": "if_7"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_272_timer",
+       "op": ">",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_7"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final2_step_toggle",
+     "value": true,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final2_amulet_part_269_timer",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_269_timer",
+       "op": "==",
+       "value": 50
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_269_timer",
+       "op": ">=",
+       "value": 75
+      }
+     ],
+     "next": {
+      "true": "remove_item_1",
+      "false": "if_5"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Eines der Amulettteile in Eurem Gepäck wird spürbar kälter. Lange werdet Ihr es nicht mehr halten können.",
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 269,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 151,
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final2_amulet_part_269_timer",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "final2_amulet_part_270_timer",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_270_timer",
+       "op": "==",
+       "value": 50
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "if_11"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_270_timer",
+       "op": ">=",
+       "value": 75
+      }
+     ],
+     "next": {
+      "true": "remove_item_2",
+      "false": "if_6"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Eines der Amulettteile in Eurem Gepäck wird spürbar kälter. Lange werdet Ihr es nicht mehr halten können.",
+     "next": {
+      "out": "if_11"
+     }
+    },
+    "remove_item_2": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 270,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "media_2"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 151,
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "final2_amulet_part_270_timer",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "final2_amulet_part_271_timer",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_271_timer",
+       "op": "==",
+       "value": 50
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "if_13"
+     }
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_271_timer",
+       "op": ">=",
+       "value": 75
+      }
+     ],
+     "next": {
+      "true": "remove_item_3",
+      "false": "if_7"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Eines der Amulettteile in Eurem Gepäck wird spürbar kälter. Lange werdet Ihr es nicht mehr halten können.",
+     "next": {
+      "out": "if_13"
+     }
+    },
+    "remove_item_3": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 271,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "media_3"
+     }
+    },
+    "media_3": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 151,
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "final2_amulet_part_271_timer",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "counter_7": {
+     "type": "counter",
+     "counter": "final2_amulet_part_272_timer",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_272_timer",
+       "op": "==",
+       "value": 50
+      }
+     ],
+     "next": {
+      "true": "text_4",
+      "false": "if_15"
+     }
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_amulet_part_272_timer",
+       "op": ">=",
+       "value": 75
+      }
+     ],
+     "next": {
+      "true": "remove_item_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Eines der Amulettteile in Eurem Gepäck wird spürbar kälter. Lange werdet Ihr es nicht mehr halten können.",
+     "next": {
+      "out": "if_15"
+     }
+    },
+    "remove_item_4": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 272,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": "all",
+     "next": {
+      "out": "media_4"
+     }
+    },
+    "media_4": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 151,
+     "next": {
+      "out": "counter_8"
+     }
+    },
+    "counter_8": {
+     "type": "counter",
+     "counter": "final2_amulet_part_272_timer",
+     "op": "set",
+     "value": 0,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-4-5-2",
+   "title": "FN2-4-5-2 · Geheimtür (5, 2)",
+   "notes": "Schlösser knacken +20 des ersten marschfähigen Helden.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "text": 2,
+    "map_change": 1,
+    "media": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (5, 2) (Objektcode 0x6a, F2SEC1), solange `final2_secret_door_5_2_open` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_secret_door_5_2_open",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 48,
+      "modifier": 20
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_1",
+      "success": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 17
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 5,
+     "y": 2,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 172,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_secret_door_5_2_open",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-4-18-17",
+   "title": "FN2-4-18-17 · Geheimtür (18, 17)",
+   "notes": "Schlösser knacken +10 des ersten marschfähigen Helden. Dazu der Bronzeschlüssel (Item 194).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 2,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "text": 3,
+    "map_change": 1,
+    "media": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (18, 17) (Objektcode 0x6a, F2SEC1), solange `final2_secret_door_18_17_open` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_secret_door_18_17_open",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 48,
+      "modifier": 10
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "text_1",
+      "success": "if_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 17
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:ihm}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 19
+      }
+     ],
+     "next": {
+      "out": "map_change_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 18,
+     "y": 17,
+     "change": "tile",
+     "value": "0x3b",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 172,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_secret_door_18_17_open",
+     "value": true,
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 194,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 18
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-4-28-26",
+   "title": "FN2-4-28-26 · Das Sonnenschloss (28,26)",
+   "notes": "Alle vier Amuletteile 269–272 nötig; sie werden weggenommen.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 2,
+    "select_hero": 1,
+    "text": 2,
+    "remove_item": 4,
+    "map_change": 1,
+    "media": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (28,26) (Objektcode 0x6a, F2SEC1), solange `final2_sun_lock_open` = 0"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_sun_lock_open",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 269,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 270,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 271,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 272,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 20
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 21
+      }
+     ],
+     "next": {
+      "out": "remove_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 269,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "remove_item_2"
+     }
+    },
+    "remove_item_2": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 270,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "remove_item_3"
+     }
+    },
+    "remove_item_3": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 271,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "remove_item_4"
+     }
+    },
+    "remove_item_4": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 272,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 28,
+     "y": 26,
+     "change": "tile",
+     "value": "0x3c",
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 172,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_sun_lock_open",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-30-3",
+   "title": "FN2-5-30-3 · Gartengeräte",
+   "notes": "Ja: Beutesatz 50. Danach Sinnesschärfe +5 des ersten marschfähigen Helden: Bronzeschlüssel (Item 194), einmalig (`final2_garden_tools_key_found`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "text": 4,
+    "mc": 1,
+    "select_hero": 1,
+    "if": 1,
+    "loot": 1,
+    "hidden_check": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf das Regal (30,3) (Objektcode 0x65/0x66)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "loot_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_garden_tools_key_found",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "hidden_check_1",
+      "false": "text_4"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_50",
+     "persistent": true,
+     "dynamic": true,
+     "next": {
+      "out": "select_hero_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "text_3"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "receive_item_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 194,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_garden_tools_key_found",
+     "value": true,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 2
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-Lebensmittel",
+   "title": "FN2-5-Lebensmittel · Lebensmittel",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf das Regal (20,5) oder (20,7)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 4
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-Krüge",
+   "title": "FN2-5-Krüge · Krüge",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf die Krüge (6,4), (8,8), (12,5)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 6
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-9-7",
+   "title": "FN2-5-9-7 · Krüge (9,7)",
+   "notes": "Beim zweiten Blick (Zähler tmp_jugs_9_7_looks – im Original ab dem zweiten Aufruf) Sinnesschärfe +5: Trockenwirselkraut (Item 267), einmalig (`final2_jugs_herb_found`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "text": 2,
+    "if": 1,
+    "counter": 1,
+    "select_hero": 1,
+    "hidden_check": 1,
+    "mc": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf die Krüge (9,7)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_jugs_9_7_looks",
+       "op": ">=",
+       "value": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "final2_jugs_herb_found",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final2_jugs_9_7_looks",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 267,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_jugs_herb_found",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-5-11",
+   "title": "FN2-5-5-11 · Bett",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "mc": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf das Bett (5, 11) (Objektcode 0x67)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fishhook_taken",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 14
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 28,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fishhook_taken",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 8
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-8-21",
+   "title": "FN2-5-8-21 · Bett",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "mc": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf das Bett (8, 21) (Objektcode 0x67)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_otter_pelt_taken",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 15
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 291,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_otter_pelt_taken",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 8
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-Bett",
+   "title": "FN2-5-Bett · Betten",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "text": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf ein anderes Bett (Objektcode 0x67) – Godot übergibt tmp_bed_in_use (1 = in Gebrauch)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_bed_in_use",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 8
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 13
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-9-27",
+   "title": "FN2-5-9-27 · Tisch mit Würfeln",
+   "notes": "200 H, einmalig (`final2_small_change_taken`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "text": 1,
+    "effect": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf den Tisch (9,27) (Objektcode 0x68)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_small_change_taken",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "+200",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_small_change_taken",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-5-27",
+   "title": "FN2-5-5-27 · Tisch mit Papieren",
+   "notes": "Sinnesschärfe +5: Rezept für Schlaftrunk (Item 242), einmalig (`final2_recipe_taken`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "select_hero": 1,
+    "if": 1,
+    "hidden_check": 1,
+    "text": 3,
+    "mc": 1,
+    "receive_item": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "select_hero_1"
+     },
+     "where": "Blick auf den Tisch (5,27) (Objektcode 0x68)"
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_recipe_taken",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "hidden_check_1",
+      "false": "text_3"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 51,
+      "modifier": 5
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_1",
+      "fail": "text_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 242,
+     "count": 1,
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_recipe_taken",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 10
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 10
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-5-Tisch",
+   "title": "FN2-5-Tisch · Tische",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "text": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf einen anderen Tisch (Objektcode 0x68)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 5
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-6",
+   "title": "FN2-6 · Der Brunnen",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "text": 1,
+    "mc": 1,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf den Brunnen (25,7) (Objektcode 0x64)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "FINAL.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "refill_water",
+     "args": [],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "=0",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-28-5",
+   "title": "FN2-K-28-5 · Kampf beim Betreten (28, 5)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (28, 5); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_28_5_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 18,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_28_5_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-8-2",
+   "title": "FN2-K-8-2 · Kampf beim Betreten (8, 2)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (8, 2); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_8_2_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 55,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 94,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_8_2_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-4-2",
+   "title": "FN2-K-4-2 · Kampf beim Betreten (4, 2)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (4, 2); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_4_2_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 54,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 19,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_4_2_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-2-11",
+   "title": "FN2-K-2-11 · Kampf beim Betreten (2, 11)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (2, 11); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_2_11_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 54,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_2_11_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-7-13",
+   "title": "FN2-K-7-13 · Kampf beim Betreten (7, 13)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (7, 13); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_7_13_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 53,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 55,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 19,
+       "count": 1,
+       "band": 0,
+       "round": 3
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_7_13_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-4-28",
+   "title": "FN2-K-4-28 · Kampf beim Betreten (4, 28)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (4, 28); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_4_28_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 55,
+       "count": 6,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 56,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 87,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_4_28_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-11-23",
+   "title": "FN2-K-11-23 · Kampf beim Betreten (11, 23)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (11, 23); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_11_23_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 5,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_11_23_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-15-12",
+   "title": "FN2-K-15-12 · Kampf beim Betreten (15, 12)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (15, 12); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_15_12_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 5,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_15_12_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-15-28",
+   "title": "FN2-K-15-28 · Kampf beim Betreten (15, 28)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (15, 28); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_15_28_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 5,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_15_28_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-21-12",
+   "title": "FN2-K-21-12 · Kampf beim Betreten (21, 12)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (21, 12); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_21_12_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 39,
+       "count": 5,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_21_12_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-23-29",
+   "title": "FN2-K-23-29 · Kampf beim Betreten (23, 29)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (23, 29); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_23_29_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 55,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 94,
+       "count": 4,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_23_29_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-K-28-27",
+   "title": "FN2-K-28-27 · Kampf beim Betreten (28, 27)",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (28, 27); nur bis zum Sieg"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_fight_28_27_won",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 55,
+       "count": 3,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 56,
+       "count": 2,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 87,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_fight_28_27_won",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-Spinnendaemon",
+   "title": "FN2-Spinnendaemon · A121: Der Spinnendämon",
+   "notes": "Magiekunde +2 des Besten: gelungen Warnung vor gewöhnlichem Stahl, 10 AP je Held beim ersten Mal. Spinnendämon (76, 2 × 2 Felder, immun gegen gewöhnliche Waffen) und zwei Höhlenspinnen (39) auf dem Brett des Altarkampfs.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 2,
+    "hidden_check": 1,
+    "text": 4,
+    "combat": 1,
+    "comment": 1,
+    "effect": 1,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (11–17,25), bis zum Sieg (`final2_spider_demon_defeated`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_new_monsters",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "final2_spider_demon_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 39,
+      "modifier": 2
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "combat_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Die Säulen dieser Halle sind mit schwarzen Fäden verhangen, so dick wie Schiffstaue. Etwas klickt. Erst hält man es für Tropfen, dann für Schritte, und dann zählt man mit: acht.\nVon der Decke lässt sich eine Spinne herab, so groß wie ein Ochsenkarren, mit Dornen auf dem Rücken. Zwischen ihren Panzerplatten glimmt es rot wie in einem Ofen. Zwei kleinere folgen ihr.",
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "165",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_2",
+      "fled": "text_4"
+     },
+     "replace_enemies": [
+      76,
+      39,
+      39
+     ]
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final2_spider_demon_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "final2_spider_demon_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "„Das ist keine Spinne“, flüstert {hero:hidden_check_1}. „Das hat nur jemand beschworen, der Spinnen mochte. Gewöhnlicher Stahl kratzt so etwas nicht. Nehmt, was verzaubert ist, oder sprecht Formeln!“",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "final2_spider_demon_defeated",
+     "value": true,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Der Spinnendämon rollt die Beine ein, und die Glut unter seinem Panzer verlischt. Einen Augenblick später liegt dort nur noch Asche, sauber zu einem Netz geformt. Keiner von Euch tritt hinein.",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Ihr hört das Klicken noch lange hinter Euch. Schnell ist es nicht. Aber es hat Zeit.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "final2.FN2-T",
+   "title": "FN2-T · Türen",
+   "notes": "Türsystem (DUNGEONS.md §3). (25,2): Tür 124, Schlosstyp 1, offen 0x0e; (28,6): Tür 125, Schlosstyp 0, offen 0x0d; (22,3): Tür 126, Schlosstyp 2, offen 0x0d; (16,3): Tür 127, Schlosstyp 1, offen 0x0d; (10,3): Tür 128, Schlosstyp 3, offen 0x0d; (2,9): Tür 129, Schlosstyp 0, offen 0x0d; (3,13): Tür 130, Schlosstyp 0, offen 0x0e; (3,19): Tür 131, Schlosstyp 0, offen 0x0e; (3,28): Tür 132, Schlosstyp 0, offen 0x0e; (21,13): Tür 133, Schlosstyp 3, offen 0x0d; (21,20): Tür 134, Schlosstyp 15, offen 0x0d; (24,29): Tür 135, Schlosstyp 3, offen 0x0e.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "next_ids": {
+    "if": 24,
+    "effect": 12,
+    "map_change": 12
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf eine Tür (Objektcode 1) – Godot übergibt die Türnummer (tmp_door_number)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 124
+      }
+     ],
+     "next": {
+      "true": "effect_1",
+      "false": "if_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "124"
+     ],
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "124"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_1"
+     }
+    },
+    "map_change_1": {
+     "type": "map_change",
+     "location": "",
+     "x": 25,
+     "y": 2,
+     "change": "tile",
+     "value": "0xe",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 125
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "if_5"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "125"
+     ],
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "125"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_2"
+     }
+    },
+    "map_change_2": {
+     "type": "map_change",
+     "location": "",
+     "x": 28,
+     "y": 6,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 126
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "if_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "126"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "126"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_3"
+     }
+    },
+    "map_change_3": {
+     "type": "map_change",
+     "location": "",
+     "x": 22,
+     "y": 3,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 127
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "if_9"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "127"
+     ],
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "127"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_4"
+     }
+    },
+    "map_change_4": {
+     "type": "map_change",
+     "location": "",
+     "x": 16,
+     "y": 3,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 128
+      }
+     ],
+     "next": {
+      "true": "effect_5",
+      "false": "if_11"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "128"
+     ],
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "128"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_5"
+     }
+    },
+    "map_change_5": {
+     "type": "map_change",
+     "location": "",
+     "x": 10,
+     "y": 3,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 129
+      }
+     ],
+     "next": {
+      "true": "effect_6",
+      "false": "if_13"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "129"
+     ],
+     "next": {
+      "out": "if_12"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "129"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_6"
+     }
+    },
+    "map_change_6": {
+     "type": "map_change",
+     "location": "",
+     "x": 2,
+     "y": 9,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_13": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 130
+      }
+     ],
+     "next": {
+      "true": "effect_7",
+      "false": "if_15"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "130"
+     ],
+     "next": {
+      "out": "if_14"
+     }
+    },
+    "if_14": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "130"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_7"
+     }
+    },
+    "map_change_7": {
+     "type": "map_change",
+     "location": "",
+     "x": 3,
+     "y": 13,
+     "change": "tile",
+     "value": "0xe",
+     "next": {}
+    },
+    "if_15": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 131
+      }
+     ],
+     "next": {
+      "true": "effect_8",
+      "false": "if_17"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "131"
+     ],
+     "next": {
+      "out": "if_16"
+     }
+    },
+    "if_16": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "131"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_8"
+     }
+    },
+    "map_change_8": {
+     "type": "map_change",
+     "location": "",
+     "x": 3,
+     "y": 19,
+     "change": "tile",
+     "value": "0xe",
+     "next": {}
+    },
+    "if_17": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 132
+      }
+     ],
+     "next": {
+      "true": "effect_9",
+      "false": "if_19"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "132"
+     ],
+     "next": {
+      "out": "if_18"
+     }
+    },
+    "if_18": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "132"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_9"
+     }
+    },
+    "map_change_9": {
+     "type": "map_change",
+     "location": "",
+     "x": 3,
+     "y": 28,
+     "change": "tile",
+     "value": "0xe",
+     "next": {}
+    },
+    "if_19": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 133
+      }
+     ],
+     "next": {
+      "true": "effect_10",
+      "false": "if_21"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "133"
+     ],
+     "next": {
+      "out": "if_20"
+     }
+    },
+    "if_20": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "133"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_10"
+     }
+    },
+    "map_change_10": {
+     "type": "map_change",
+     "location": "",
+     "x": 21,
+     "y": 13,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_21": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 134
+      }
+     ],
+     "next": {
+      "true": "effect_11",
+      "false": "if_23"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "134"
+     ],
+     "next": {
+      "out": "if_22"
+     }
+    },
+    "if_22": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "134"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_11"
+     }
+    },
+    "map_change_11": {
+     "type": "map_change",
+     "location": "",
+     "x": 21,
+     "y": 20,
+     "change": "tile",
+     "value": "0xd",
+     "next": {}
+    },
+    "if_23": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_number",
+       "op": "==",
+       "value": 135
+      }
+     ],
+     "next": {
+      "true": "effect_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "door",
+     "args": [
+      "135"
+     ],
+     "next": {
+      "out": "if_24"
+     }
+    },
+    "if_24": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "door_is_open",
+       "args": [
+        "135"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "map_change_12"
+     }
+    },
+    "map_change_12": {
+     "type": "map_change",
+     "location": "",
+     "x": 24,
+     "y": 29,
+     "change": "tile",
+     "value": "0xe",
+     "next": {}
+    }
+   }
+  }
+ ]
+}

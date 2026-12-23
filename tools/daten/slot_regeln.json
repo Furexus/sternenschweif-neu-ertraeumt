@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "thema": "T2 Gegenstaende / Ausruestung",
+    "quelle": "Spielverhalten des Originals",
+    "hinweis": "Regel, welcher Gegenstand auf welchen Koerper-/Ausruestungsslot passt. Im Original eine Funktion, keine Tabelle. Slot-Indizes sind die Reihenfolge des Originals, NICHT die Godot-CharacterScreen-Namen - Abgleich noetig (siehe unten)."
+  },
+  "item_satz_im_speicher": {
+    "basis": "die ITEMS.DAT-Saetze",
+    "eintragsgroesse": 14,
+    "felder": {
+      "+2": "art_bitfeld (Bit1=Waffe, Bit0=Ruestung)",
+      "+3": "erweitertes_equipment (ExtendedSlot-Bitmaske)",
+      "+4": "subtype (armour_type)"
+    }
+  },
+  "regel": {
+    "waffe": "Ist Bit1 (Waffe) im art_bitfeld gesetzt: nur Slots 3 oder 12 (Haende).",
+    "nicht_waffe_haende": "Jeder Nicht-Waffen-Gegenstand darf zusaetzlich in Slot 3 oder 12 (Haende).",
+    "ruestung_hauptslots": {
+      "0": "Helm: subtype==0 UND Ruestungsbit -> Slot 0 (Kopf); ODER ExtendedSlot Reif (0x20) -> Slot 0",
+      "10": "Koerperruestung: subtype==10 -> Slot 10 (Rumpf)",
+      "5": "Beinschienen: subtype==5 -> Slot 5 (Beine)",
+      "14": "Schuhwerk: subtype==14 -> Slot 14 (Fuesse)"
+    },
+    "extended_slots": {
+      "7": "Guertel (ExtendedSlot 0x01) -> Slot 7",
+      "8": "Amulett (ExtendedSlot 0x08) -> Slot 8 (Hals)",
+      "9": "Robe (ExtendedSlot 0x10) -> Slot 9",
+      "2_oder_11": "Armreif (ExtendedSlot 0x04) -> Slot 2 oder 11 (Handgelenke)",
+      "4_oder_13": "Ring (ExtendedSlot 0x02) -> Slot 4 oder 13 (Finger)",
+      "1_oder_6": "Beinschienen/Greaves (ExtendedSlot 0x40) -> Slot 1 oder 6"
+    },
+    "sonderfall_gebrochen": "Ist im art_bitfeld Bit1 des zweiten Bytes (ein Status-/Kaputt-Flag) gesetzt, darf der Gegenstand NUR in die Haende (3/12)."
+  },
+  "engine_slot_reihenfolge": {
+    "0": "Kopf (Helm/Reif)",
+    "1": "Greaves",
+    "2": "Handgelenk (Armreif)",
+    "3": "Hand",
+    "4": "Finger (Ring)",
+    "5": "Beine (Beinschienen)",
+    "6": "Greaves",
+    "7": "Guertel",
+    "8": "Hals (Amulett)",
+    "9": "Robe",
+    "10": "Rumpf (Koerperruestung)",
+    "11": "Handgelenk (Armreif)",
+    "12": "Hand",
+    "13": "Finger (Ring)",
+    "14": "Fuesse (Schuhwerk)"
+  },
+  "godot_abgleich_offen": "Erledigt (14.10.2026): Hero.ENGINE_BODY_SLOTS ordnet jedem Engine-Platz den Godot-Platznamen zu (dieselbe Zuordnung wie tools/chr.py KOERPER_PLAETZE); Item.fits_body_slot() setzt diese Regel um."
+}

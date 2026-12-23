@@ -1,0 +1,930 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "binge",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "binge.GOLEM",
+   "title": "GOLEM · Der Golem",
+   "notes": "Gesprächsskript GOLEM.TLK, Gesprächsnummer 0xa5, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 16,
+    "common_answer": 14,
+    "topics": 1,
+    "sequence": 13
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Der Golem",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 218
+     },
+     "tolerance": 99,
+     "next": {
+      "greeting": "text_2",
+      "farewell": "text_3",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "GOLEM.TLK",
+      "number": 165,
+      "callback": 0
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 15
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "elves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "dwarves",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "orcs",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "weather",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "finsterkamm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k6",
+       "topic": "finsterkoppen",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k7",
+       "topic": "smithery",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k8",
+       "topic": "weapons",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k9",
+       "topic": "ingerimm",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k10",
+       "topic": "zwergenbinge",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k11",
+       "topic": "salamanderstein",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k12",
+       "topic": "ingramosch",
+       "visible": "known",
+       "requires": null
+      },
+      {
+       "id": "k13",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "sequence_1",
+      "k2": "sequence_2",
+      "k3": "sequence_3",
+      "k4": "sequence_4",
+      "k5": "sequence_5",
+      "k6": "sequence_6",
+      "k7": "sequence_7",
+      "k8": "sequence_8",
+      "k9": "sequence_9",
+      "k10": "sequence_10",
+      "k11": "sequence_11",
+      "k12": "sequence_12",
+      "k13": "sequence_13",
+      "unknown": "text_1"
+     }
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_4",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_2": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_5",
+      "s2": "common_answer_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_3": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_3": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_6",
+      "s2": "common_answer_4"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_4": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_4": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_7",
+      "s2": "common_answer_5"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_5": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_5": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_8",
+      "s2": "common_answer_6"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_6": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_6": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_9",
+      "s2": "common_answer_7"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_7": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_7": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_10",
+      "s2": "common_answer_8"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 8
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_8": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_8": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_11",
+      "s2": "common_answer_9"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 9
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_9": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_9": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_12",
+      "s2": "common_answer_10"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 10
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_10": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_10": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_13",
+      "s2": "common_answer_11"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 11
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_11": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_11": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_14",
+      "s2": "common_answer_12"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 12
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_12": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_12": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_15",
+      "s2": "common_answer_13"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 13
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_13": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    },
+    "sequence_13": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_16",
+      "s2": "common_answer_14"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM.TLK",
+       "index": 14
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_14": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "binge.GOLEM2",
+   "title": "GOLEM2 · Golem",
+   "notes": "Dialogbaum GOLEM2.TLK, Partner 0 (Ablauf: Kopf von gespraeche_baeume.py). Abbruch der Gegenstandswahl fragt erneut (Z4) – im Original wiederholt sich die Wahl, bis etwas gewählt ist.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 5,
+    "mc": 4,
+    "item_handover": 2,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 217
+     },
+     "tolerance": null,
+     "next": {
+      "greeting": "text_1"
+     },
+     "dsa": {
+      "tlk": "GOLEM2.TLK",
+      "partner": 0
+     },
+     "where": "B7-12: Der Golem (Antwort ③)",
+     "name_ref": [
+      {
+       "file": "GOLEM2.TLK",
+       "index": 10
+      }
+     ]
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM2.TLK",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 3
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "item_handover_1",
+      "o2": "text_2",
+      "o3": "text_3",
+      "cancelled": "item_handover_1"
+     },
+     "cancelable": true
+    },
+    "item_handover_1": {
+     "type": "item_handover",
+     "accept": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 316,
+        "count": 1
+       }
+      ]
+     },
+     "consume": false,
+     "next": {
+      "accepted": "set_flag_1",
+      "rejected": "text_4",
+      "cancelled": "text_4"
+     },
+     "ui_text_refs": {
+      "hero": [
+       {
+        "file": "GOLEM2.TLK",
+        "index": 4
+       }
+      ],
+      "item": [
+       {
+        "file": "GOLEM2.TLK",
+        "index": 5
+       }
+      ]
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge7_medallion_given",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM2.TLK",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 3
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "item_handover_2",
+      "o2": "text_5",
+      "o3": "text_3",
+      "cancelled": "item_handover_2"
+     },
+     "cancelable": true
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM2.TLK",
+       "index": 7
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "item_handover_2",
+      "o2": "text_5",
+      "cancelled": "item_handover_2"
+     },
+     "cancelable": true
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM2.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GOLEM2.TLK",
+         "index": 3
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "item_handover_2",
+      "o2": "text_5",
+      "o3": "text_3",
+      "cancelled": "item_handover_2"
+     },
+     "cancelable": true
+    },
+    "item_handover_2": {
+     "type": "item_handover",
+     "accept": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 316,
+        "count": 1
+       }
+      ]
+     },
+     "consume": false,
+     "next": {
+      "accepted": "set_flag_2",
+      "rejected": "text_4",
+      "cancelled": "text_4"
+     },
+     "ui_text_refs": {
+      "hero": [
+       {
+        "file": "GOLEM2.TLK",
+        "index": 4
+       }
+      ],
+      "item": [
+       {
+        "file": "GOLEM2.TLK",
+        "index": 5
+       }
+      ]
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "binge7_medallion_given",
+     "value": true,
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GOLEM2.TLK",
+       "index": 8
+      }
+     ],
+     "next": {}
+    }
+   }
+  }
+ ]
+}

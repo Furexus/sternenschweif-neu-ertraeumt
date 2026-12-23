@@ -1,0 +1,1331 @@
+{
+ "format": "nlt.dialogs",
+ "version": 1,
+ "id_prefix": "suempfe",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse/gespraeche.py (docs/regeln/GESPRAECHE.md); Texte nur als Verweis auf die Original-TLK/LTX.",
+ "dialogs": [
+  {
+   "id": "suempfe.SWAMP2",
+   "title": "SWAMP2 · Dorfvorsteher",
+   "notes": "Gesprächsskript SWAMP2.TLK, Gesprächsnummer 0xa3, Rückruf 46. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "text": 10,
+    "common_answer": 2,
+    "topics": 1,
+    "if": 2,
+    "sequence": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "name": "Dorfvorsteher",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 169
+     },
+     "tolerance": 12,
+     "next": {
+      "greeting": "text_2",
+      "farewell": "text_3",
+      "refuse": "common_answer_1",
+      "topics": "topics_1"
+     },
+     "dsa": {
+      "tlk": "SWAMP2.TLK",
+      "number": 163,
+      "callback": 46
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 2
+      }
+     ],
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 0
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 1
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_1": {
+     "type": "common_answer",
+     "list": "refuse",
+     "topic": "",
+     "next": {}
+    },
+    "topics_1": {
+     "type": "topics",
+     "entries": [
+      {
+       "id": "k1",
+       "topic": "lodge",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k2",
+       "topic": "food",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k3",
+       "topic": "travel",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k4",
+       "topic": "svelltsuempfe",
+       "visible": "always",
+       "requires": null
+      },
+      {
+       "id": "k5",
+       "topic": "sternenschweif",
+       "visible": "known",
+       "requires": null
+      }
+     ],
+     "next": {
+      "k1": "text_4",
+      "k2": "text_5",
+      "k3": "if_1",
+      "k4": "if_2",
+      "k5": "sequence_1",
+      "unknown": "text_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 3
+      }
+     ],
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 4
+      }
+     ],
+     "next": {}
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_order_castle_quest_state",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "text_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 6
+      }
+     ],
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 5
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_order_castle_quest_state",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "text_9"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 8
+      }
+     ],
+     "next": {}
+    },
+    "text_9": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 7
+      }
+     ],
+     "next": {}
+    },
+    "sequence_1": {
+     "type": "sequence",
+     "branches": [
+      {
+       "id": "s1"
+      },
+      {
+       "id": "s2"
+      }
+     ],
+     "after_last": "repeat_last",
+     "next": {
+      "s1": "text_10",
+      "s2": "common_answer_2"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP2.TLK",
+       "index": 9
+      }
+     ],
+     "next": {}
+    },
+    "common_answer_2": {
+     "type": "common_answer",
+     "list": "not_more",
+     "topic": "",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SWAMP_0",
+   "title": "SWAMP_0 · Ein Echsenmensch",
+   "notes": "Dialogbaum SWAMP.TLK, Partner 0 (Ablauf: Kopf von gespraeche_baeume.py). Die Aufrufe nach Z2/Z5 sind leer.\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "if": 4,
+    "text": 9,
+    "mc": 2,
+    "set_flag": 3,
+    "dialog": 1,
+    "diary": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 168
+     },
+     "tolerance": null,
+     "next": {
+      "greeting": "if_1"
+     },
+     "dsa": {
+      "tlk": "SWAMP.TLK",
+      "partner": 0
+     },
+     "where": "SU-5: Echsendorf Ansvell",
+     "name_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 26
+      }
+     ]
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_insulted",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_lizards_help_declined",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_2",
+      "true": "if_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "suempfe_monster_killed",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "text_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "lizards_never_forgive",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_monster_killed",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 1
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 2
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 3
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "set_flag_1",
+      "o2": "text_2",
+      "o3": "text_3"
+     },
+     "cancelable": true
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_lizards_help_declined",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 6
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 7
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 8
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "set_flag_1",
+      "o2": "text_4",
+      "o3": "set_flag_2"
+     },
+     "cancelable": true
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "suempfe_lizards_insulted",
+     "value": true,
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 9
+      }
+     ],
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 10
+      }
+     ],
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "dialog_1"
+     }
+    },
+    "dialog_1": {
+     "type": "dialog",
+     "dialog": "suempfe.SWAMP2",
+     "partner": "",
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_dragon_stele_read",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_7",
+      "false": "effect_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Ihr wollt Euch schon verabschieden, da kommt die Rede auf die Säule am Knüppeldamm. Augenblicklich wird es still im Dorf. Sogar die Kinder hören auf zu planschen. „Ihr habt die Sssteine gelesssen“, sagt der Häuptling nach einer langen Pause, und seine Zunge schnellt vor und zurück. „Kein Warmblüter liessst die Sssteine. Dann wissst Ihr, wen wir einssst Vater nannten.“",
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Er führt Euch ein Stück abseits, wo niemand mithört, und spricht sehr leise. „Meine Großmutter brachte ihm noch Fisssche. Dann rief ihn der, der keinen Namen hat, und er ging. Wir schlugen sssein Zeichen aus dem Ssstein, damit er unsss vergisssst. Vor vielen Sssommern kamen Menssschen mit Eisssen. Sssie fragten nach dem Weg zu ihm und wollten Helden werden.“ Er gibt ein Geräusch von sich, das vielleicht ein Lachen ist. „Den Weg zurück hat unsss keiner gefragt.“",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Der Häuptling legt seine flache Klaue auf den feuchten Boden und wartet, als lausche er auf etwas. „Er lebt“, sagt er dann. „Auch heute noch, in diesssem Land, tief unter dem Ssstein, bei sssseinem Herrn. In manchen Nächten issst der Boden warm. Dann essssen wir keinen Fisssch und sssprechen nicht.“ Er sieht Euch lange an. „Wenn Ihr ihm begegnet, sssagt ihm nicht, dasss wir noch hier sssind.“",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Der Häuptling der Echsen in Ansvell hat es bestätigt: Der Drache von der Stele lebt, auch heute noch und in diesem Land. Er haust tief unter dem Stein, im Dienst des Gottes ohne Namen. Wo, weiß der Häuptling nicht – oder er will es nicht sagen.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+30",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "suempfe_lizards_thanked",
+     "value": true,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "suempfe.SWAMP_1",
+   "title": "SWAMP_1 · Eine alte Frau",
+   "notes": "Dialogbaum SWAMP.TLK, Partner 1 (Ablauf: Kopf von gespraeche_baeume.py).\nDoku: docs/regeln/GESPRAECHE.md",
+   "next_ids": {
+    "if": 7,
+    "text": 16,
+    "mc": 4,
+    "set_flag": 2,
+    "counter": 3,
+    "remove_item": 1,
+    "effect": 18,
+    "diary": 1,
+    "combat": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "dialog_start",
+     "portrait": {
+      "file": "HEADS.NVF",
+      "index": 215
+     },
+     "tolerance": null,
+     "next": {
+      "greeting": "if_1"
+     },
+     "dsa": {
+      "tlk": "SWAMP.TLK",
+      "partner": 1
+     },
+     "where": "SU-7: Hexenhaus",
+     "name_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 27
+      }
+     ]
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_order_castle_quest_state",
+       "op": "<",
+       "value": 2
+      }
+     ],
+     "next": {
+      "false": "if_2",
+      "true": "text_8"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "suempfe_witch_quest_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "if_3",
+      "true": "text_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "suempfe_witch_quest_state",
+       "op": "!=",
+       "value": -1
+      }
+     ],
+     "next": {
+      "true": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 337,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_6",
+      "false": "text_8"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 12
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 13
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 14
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 15
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "text_2",
+      "o3": "text_3"
+     },
+     "cancelable": true
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 18
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 19
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 20
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4",
+      "o2": "text_4",
+      "o3": "text_4"
+     },
+     "cancelable": true
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 17
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 18
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 19
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "SWAMP.TLK",
+         "index": 20
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4",
+      "o2": "text_4",
+      "o3": "text_4"
+     },
+     "cancelable": true
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 21
+      }
+     ],
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 22
+      }
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "swamp_witch_always_betrays",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "text_7"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "suempfe_witch_warned_rantzen",
+     "value": true,
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Ehe sie sich abwendet, hebt die Alte noch einmal den knochigen Finger. „Und hört gut zu: Die Sumpfrantzen sind meine Tiere. Verschont sie, wenn sie Euch begegnen – wer auch nur eine von ihnen erschlägt, der hat es sich mit mir verscherzt, Kugel hin oder her.“",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 23
+      }
+     ],
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "suempfe_witch_quest_state",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 24
+      }
+     ],
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "swamp_witch_always_betrays",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_witch_warned_rantzen",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "suempfe_rantzen_killed",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_9",
+      "false": "text_16"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ihr übergebt ihr die Kristallkugel.",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Ihr greift die Alte an.",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text": "Ihr behaltet die Kugel und geht.",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "remove_item_1",
+      "o2": "combat_1"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Die Alte erwartet Euch schon vor der Hütte; ihre Augen hängen an der Kristallkugel. „Ihr habt es geschafft, und meine Tiere habt Ihr verschont, wie ich es Euch geraten habe. Gebt mir die Kugel, und ich halte mein Wort.“",
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 334,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 326,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "lowangen_order_castle_quest_state",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "text_12",
+      "false": "text_13"
+     }
+    },
+    "remove_item_1": {
+     "type": "remove_item",
+     "source": "query",
+     "query": {
+      "op": "any",
+      "terms": [
+       {
+        "item": 337,
+        "count": 1
+       }
+      ]
+     },
+     "ref": null,
+     "count": 1,
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Behutsam nimmt die Alte die Kugel entgegen und streicht über das kühle Glas. „Nun zu meinem Teil. Was Ihr wissen wolltet:“",
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "„Nach Süden führen drei Wege aus dem Sumpf: ganz im Westen, in der Mitte und ganz im Osten. Meidet den Knüppeldamm vor dem östlichen Ausgang – er ist morsch, und bricht er unter Euch ein, ist Euch der Rückweg abgeschnitten.“",
+     "next": {
+      "out": "text_14"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "„Den Mann aus Lowangen habt Ihr ja schon gefunden, wie ich sehe.“",
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "„Den Mann aus Lowangen hat der Zauberer in eine Sumpfrantze verwandelt, wie so manchen vor ihm. Fangt ihn mit einem Netz und bringt ihn zum Rantzenfeld im Nordwesten des Sumpfs. Dort wächst das Kraut, das ihn zurückverwandelt – welches es ist, verrät Euch ein Schriftstück des Zauberers.“",
+     "next": {
+      "out": "text_11"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "=le_max",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "wound_fever",
+     "next": {
+      "out": "effect_3"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "numbskull",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "blue_cough",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "paralysis",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "battlefield_fever",
+     "next": {
+      "out": "effect_7"
+     }
+    },
+    "effect_7": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "frostbite",
+     "next": {
+      "out": "effect_8"
+     }
+    },
+    "effect_8": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "rabies",
+     "next": {
+      "out": "effect_9"
+     }
+    },
+    "effect_9": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "shurin_poison",
+     "next": {
+      "out": "effect_10"
+     }
+    },
+    "effect_10": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "arax_poison",
+     "next": {
+      "out": "effect_11"
+     }
+    },
+    "effect_11": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "fear_poison",
+     "next": {
+      "out": "effect_12"
+     }
+    },
+    "effect_12": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "sleep_poison",
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "gold_glue",
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "toadstool_poison",
+     "next": {
+      "out": "effect_15"
+     }
+    },
+    "effect_15": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "lotus_poison",
+     "next": {
+      "out": "effect_16"
+     }
+    },
+    "effect_16": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "kukris",
+     "next": {
+      "out": "effect_17"
+     }
+    },
+    "effect_17": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "status_remove",
+     "status": "bane_dust",
+     "next": {
+      "out": "effect_18"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text": "Dann murmelt sie ein paar Worte über Euch, und eine wohlige Wärme durchströmt Eure Glieder. Wunden schließen sich, Fieber und Gift weichen aus Euren Körpern.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_18": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+150",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Die Hexe im Sumpf hat ihr Wort gehalten: Für die Kristallkugel des Zauberers hat sie uns geheilt und uns den Weg nach Süden gewiesen. Dann ist sie auf ihrem Besen davongeflogen.",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "suempfe_witch_quest_state",
+     "op": "set",
+     "value": -1,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "suempfe_witch_left",
+     "value": true,
+     "next": {
+      "out": "text_15"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text": "„Lebt wohl – und lasst meine Tiere in Frieden.“ Die Alte holt einen Besen aus der Hütte, setzt ihren Raben auf die Schulter und schwingt sich in die Luft. Bald ist sie über den Wipfeln verschwunden.",
+     "next": {}
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SWAMP.TLK",
+       "index": 25
+      }
+     ],
+     "next": {
+      "out": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "169",
+     "can_flee": true,
+     "next": {
+      "won": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "suempfe_witch_quest_state",
+     "op": "set",
+     "value": -1,
+     "next": {}
+    }
+   }
+  }
+ ]
+}

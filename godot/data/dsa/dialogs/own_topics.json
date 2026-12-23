@@ -1,0 +1,114 @@
+{
+ "_quelle": "Eigene Stichwörter des Ports (nicht aus dem Original), die an einem Schalter der Regeloptionen hängen. Gelesen vom Spiel (events/own_topics.gd) und vom Dialogeditor (Stichwortliste). Beschreibung: tools/ereignis_editor/README.md, Abschnitt „Stichwörter mit Schalter“.",
+ "topics": [
+  {
+   "id": "donkey",
+   "name": "Esel",
+   "rule_option": "no_pack_donkey",
+   "rule_value": false,
+   "rule_label": "Packesel (A127)",
+   "questions": [
+    "Wisst Ihr, wo man hier einen Esel bekommt?",
+    "Unsere Rucksäcke sind schwer. Verkauft hier jemand Packesel?",
+    "Was haltet Ihr von einem Esel als Lasttier?"
+   ],
+   "excluded": [
+    "binge.GOLEM",
+    "reise.FRP87",
+    "lowangen.LOW63",
+    "reise.FST037"
+   ],
+   "answers": {
+    "priest": [
+     "»Der Esel ist ein demütiges Geschöpf, und die Götter haben ihn nicht ohne Grund so geduldig gemacht. Fragt bei den Krämern auf dem Marktplatz. Nur dort werden welche verkauft.«",
+     "»Einen Esel? Im Tempel gewiss nicht. Neulich hat einer die Altarblumen gefressen. Auf dem Marktplatz, bei den Krämern, da steht manchmal einer hinter dem Stand.«",
+     "»Wer seine Last teilt, geht leichter durchs Leben. Das gilt auch, wenn man sie mit einem Esel teilt. Die Krämer auf dem Markt verkaufen welche. Und seid gut zu ihm!«"
+    ],
+    "innkeeper": [
+     "»Solange er im Stall schläft und nicht im Zimmer, habe ich nichts gegen Esel. Kaufen könnt Ihr einen beim Krämer auf dem Marktplatz. Sonst nirgends, soviel ich weiß.«",
+     "»Mein letzter Gast mit Esel hat besser geschlafen als alle anderen: Er musste ja nichts tragen. Geht zum Marktplatz und fragt bei den Krämern.«",
+     "»Oh, bitte nicht! Um vier Uhr früh schreien die wie am Spieß. Aber wenn es sein muss: Die Krämer auf dem Markt haben welche.«"
+    ],
+    "tavern_host": [
+     "»Esel habe ich hier jeden Abend sitzen, die meisten zahlen sogar. Aber einen mit vier Beinen bekommt Ihr nur bei den Krämern auf dem Marktplatz.«",
+     "»Ich trage meine Fässer selbst. Mein Vetter hat einen Esel, vom Krämer auf dem Markt. Der hat einen geraden Rücken – der Vetter, meine ich.«",
+     "»Vor meiner Tür könnt Ihr ihn anbinden. Kaufen müsst Ihr ihn auf dem Marktplatz, beim Krämer. Im Laden braucht Ihr gar nicht erst zu fragen.«"
+    ],
+    "guest": [
+     "»'nen Esel? Hab ich zu Hause, der heißt wie mein Schwager. Eurer kommt vom Marktplatz, vom Krämer. Meiner auch. Also, der Esel.«",
+     "»Wenn Ihr einen kauft, stellt Euch im Kampf vor ihn! Ich hatte mal einen, der war so treu … und die Orks haben ihn einfach … Reden wir von etwas anderem. Beim Krämer auf dem Markt gibt es neue.«",
+     "»Kluge Tiere sind das. Klüger als mancher hier am Tisch. Die Krämer auf dem Marktplatz verkaufen welche.«"
+    ],
+    "smith": [
+     "»Hufe beschlage ich, aber mit Tieren handle ich nicht. Die Krämer auf dem Marktplatz haben Esel. Nehmt einen, der nicht beißt.«",
+     "»Für einen Amboss reicht auch ein Esel nicht. Aber für Eure Kettenhemden allemal. Auf dem Marktplatz, beim Krämer, da müsst Ihr hin.«",
+     "»Ein Esel erschrickt vor jedem Hammerschlag, bei mir bleibt der nicht lange stehen. Verkauft werden sie auf dem Markt, bei den Krämern.«"
+    ],
+    "healer": [
+     "»Das würde Eurem Rücken guttun. So, wie Ihr geht, tragt Ihr zu viel. Die Krämer auf dem Marktplatz verkaufen Packesel.«",
+     "»Eselsmilch ist gut für die Haut. Ihr sucht einen zum Tragen? Dann geht auf den Markt, zu den Krämern. In den Läden der Stadt gibt es keine.«"
+    ],
+    "shop": [
+     "»Hier drinnen? Einen Esel? Seht Euch um, der stünde mir mit dem Hintern im Mehl! Nein, die gibt es nur draußen auf dem Marktplatz, an den Ständen der Krämer.«",
+     "»Esel führe ich nicht. Meine Kollegen auf dem Marktplatz haben Platz dafür, dort bekommt Ihr einen. Aber nur an den Markttagen, wenn die Stände auch besetzt sind.«"
+    ],
+    "shop_weapons": [
+     "»Ich verkaufe, was sticht und schlägt. Was tritt, bekommt Ihr beim Krämer auf dem Marktplatz.«",
+     "»Esel tragen zwar Rüstungen, aber sie kaufen keine. Fragt die Krämer auf dem Markt.«"
+    ],
+    "shop_herbs": [
+     "»Bleibt mir mit dem Vieh vom Leib! Der letzte hat mir ein ganzes Bund Wirselkraut weggefressen. Auf dem Marktplatz, bei den Krämern, da gibt es welche.«",
+     "»Disteln fressen sie am liebsten, die habe ich hier. Den Esel dazu verkauft Euch der Krämer auf dem Markt.«"
+    ],
+    "market_general": [
+     "»Da seid Ihr bei mir genau richtig! Hinter dem Stand steht einer. Trägt doppelt so viele Sachen wie Ihr in Euren Rucksack bekommt, bis zu 4.000 Unzen. Sagt einfach, dass Ihr ihn kaufen wollt.«",
+     "»Einen Packesel? Hinten am Karren ist einer angebunden. Gutes Tier, frisst alles, auch die Plane. Aber passt im Kampf auf ihn auf, er wehrt sich nicht.«"
+    ],
+    "market_general_owner": [
+     "»Ihr habt doch schon einen! Und gut sieht er aus. Gebt ihm ab und zu einen Apfel, und wenn Orks kommen, stellt Euch vor ihn.«"
+    ],
+    "market_other": [
+     "»Nicht bei mir. Aber Ihr müsst nicht weit laufen: Geht hinüber zu den Krämern, hier auf dem Platz. Wo es nach Esel riecht, da steht er.«",
+     "»Der Krämer dort drüben hat welche. Ich höre sie den ganzen Tag. Bitte kauft einen, am besten den lauten.«"
+    ],
+    "depot": [
+     "»Einen Esel zum Unterstellen? Nein, hier lagern nur Dinge, die nicht schreien. Kaufen könnt Ihr einen bei den Krämern auf dem Marktplatz. Schade für mich: Wer einen Esel hat, braucht kein Lagerhaus.«"
+    ],
+    "brothel": [
+     "»Ihr habt vielleicht Wünsche! … Ach so, zum Tragen. Da geht Ihr am besten auf den Marktplatz, zu den Krämern.«"
+    ],
+    "dwarf": [
+     "»Ein Zwerg trägt seine Last selbst! Nun ja, meine Base hat ein Grubenpony. Aber einen Esel bekommt man nur bei Euch oben, bei den Krämern auf den Marktplätzen der Menschen.«",
+     "»Esel? Stur, zäh und mit einem guten Gespür für schlechte Stollen. Mir gefallen die. Fragt in der nächsten Stadt auf dem Marktplatz, bei den Krämern.«"
+    ],
+    "traveller": [
+     "»Hier draußen findet Ihr keinen. In den Städten verkaufen die Krämer auf dem Marktplatz Packesel, und nur die. Ich spare auch schon auf einen.«",
+     "»Wenn ich noch einmal jung wäre, ginge ich keinen Schritt mehr ohne Esel. Kauft einen, wenn Ihr in die nächste Stadt kommt! Auf dem Marktplatz, beim Krämer.«",
+     "»Die Orks essen Esel, wisst Ihr das? Wenn Ihr einen habt, lasst ihn nachts nicht allein. Zu kaufen gibt es sie bei den Krämern auf den Märkten.«"
+    ],
+    "town": [
+     "»Da müsst Ihr zum Marktplatz. Die Krämer dort verkaufen Packesel, die Läden in der Stadt aber nicht.«",
+     "»Einen Esel? Mein Nachbar hat einen. Der steht meistens auf der Straße und denkt nach. Der Esel, nicht der Nachbar. Gekauft hat er ihn beim Krämer auf dem Marktplatz.«",
+     "»Seit die Orks vor der Stadt stehen, sind Lasttiere knapp. Aber die Krämer auf dem Marktplatz finden immer noch welche. Fragt nicht, wo.«"
+    ]
+   },
+   "people": {
+    "tjolmar.TJOL06": [
+     "»Ein Esel? Ich bitte Euch! Vier Ochsen und ein ordentlicher Wagen, das ist ein Fuhrwerk. Aber gut, durch den Wald komme ich damit nicht. Die Krämer auf dem Marktplatz haben Esel, das Stück um die 30 Dukaten.«"
+    ],
+    "reise.FST167": [
+     "»Ein Esel bei der Herde, und kein Wolf traut sich heran. Schreien kann der! Meiner ist unverkäuflich. In der Stadt, bei den Krämern auf dem Marktplatz, da bekommt Ihr einen.«"
+    ],
+    "reise.FST001": [
+     "»Seht Ihr meinen Rücken? Dreißig Jahre Kessel und Pfannen. Hätte ich mir nur einen Esel gekauft! Die Krämer auf den Marktplätzen verkaufen welche. Macht es besser als ich.«"
+    ],
+    "reise.FST010": [
+     "»Esel zahlen bei mir so viel wie ein Mensch und machen halb so viel Ärger. Kaufen könnt Ihr einen auf dem Marktplatz in der Stadt, beim Krämer.«"
+    ],
+    "reise.FST204": [
+     "»Ein Esel verscheucht mir das Wild auf eine Meile. Wenn Ihr trotzdem einen wollt: Auf dem Markt in der Stadt, bei den Krämern.«"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1402 @@
+{
+ "ace": "",
+ "kind": "enemy",
+ "sprite_id": 24,
+ "footprint": [
+  1,
+  2
+ ],
+ "_hinweis": "Eigene Grafik (tools/esel_grafik.py)",
+ "animations": {
+  "stand": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_se_001.png",
+      "size": [
+       33,
+       37
+      ],
+      "top_left": [
+       -19,
+       -36
+      ]
+     }
+    ]
+   },
+   "s": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_s_001.png",
+      "size": [
+       22,
+       34
+      ],
+      "top_left": [
+       -11,
+       -33
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_sw_001.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -14,
+       -36
+      ]
+     }
+    ]
+   },
+   "w": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_w_001.png",
+      "size": [
+       44,
+       43
+      ],
+      "top_left": [
+       -18,
+       -41
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_nw_001.png",
+      "size": [
+       33,
+       52
+      ],
+      "top_left": [
+       -14,
+       -44
+      ]
+     }
+    ]
+   },
+   "n": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_n_001.png",
+      "size": [
+       22,
+       55
+      ],
+      "top_left": [
+       -11,
+       -45
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_ne_001.png",
+      "size": [
+       33,
+       52
+      ],
+      "top_left": [
+       -19,
+       -44
+      ]
+     }
+    ]
+   },
+   "e": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/stand/pack_donkey_stand_e_001.png",
+      "size": [
+       44,
+       43
+      ],
+      "top_left": [
+       -26,
+       -41
+      ]
+     }
+    ]
+   }
+  },
+  "corpse": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/corpse/pack_donkey_corpse_001.png",
+      "size": [
+       40,
+       28
+      ],
+      "top_left": [
+       -17,
+       -31
+      ]
+     }
+    ]
+   }
+  },
+  "step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_se_001.png",
+      "size": [
+       34,
+       35
+      ],
+      "top_left": [
+       -16,
+       -34
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_se_002.png",
+      "size": [
+       35,
+       38
+      ],
+      "top_left": [
+       -14,
+       -32
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_se_003.png",
+      "size": [
+       32,
+       36
+      ],
+      "top_left": [
+       -9,
+       -30
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_sw_001.png",
+      "size": [
+       32,
+       35
+      ],
+      "top_left": [
+       -16,
+       -33
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_sw_002.png",
+      "size": [
+       33,
+       35
+      ],
+      "top_left": [
+       -20,
+       -31
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_sw_003.png",
+      "size": [
+       32,
+       37
+      ],
+      "top_left": [
+       -23,
+       -30
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_nw_001.png",
+      "size": [
+       34,
+       50
+      ],
+      "top_left": [
+       -18,
+       -45
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_nw_002.png",
+      "size": [
+       36,
+       51
+      ],
+      "top_left": [
+       -21,
+       -48
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_nw_003.png",
+      "size": [
+       32,
+       52
+      ],
+      "top_left": [
+       -23,
+       -49
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_ne_001.png",
+      "size": [
+       32,
+       53
+      ],
+      "top_left": [
+       -16,
+       -46
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_ne_002.png",
+      "size": [
+       33,
+       51
+      ],
+      "top_left": [
+       -13,
+       -49
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/step/pack_donkey_step_ne_003.png",
+      "size": [
+       32,
+       52
+      ],
+      "top_left": [
+       -9,
+       -49
+      ]
+     }
+    ]
+   }
+  },
+  "double_step": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_se_001.png",
+      "size": [
+       34,
+       35
+      ],
+      "top_left": [
+       -16,
+       -34
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_se_002.png",
+      "size": [
+       36,
+       40
+      ],
+      "top_left": [
+       -15,
+       -33
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_se_003.png",
+      "size": [
+       34,
+       37
+      ],
+      "top_left": [
+       -10,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_se_004.png",
+      "size": [
+       32,
+       36
+      ],
+      "top_left": [
+       -6,
+       -28
+      ],
+      "marker": 1
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_se_005.png",
+      "size": [
+       33,
+       36
+      ],
+      "top_left": [
+       -3,
+       -27
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_se_006.png",
+      "size": [
+       32,
+       36
+      ],
+      "top_left": [
+       1,
+       -25
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_sw_001.png",
+      "size": [
+       32,
+       35
+      ],
+      "top_left": [
+       -16,
+       -33
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_sw_002.png",
+      "size": [
+       32,
+       36
+      ],
+      "top_left": [
+       -19,
+       -32
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_sw_003.png",
+      "size": [
+       33,
+       35
+      ],
+      "top_left": [
+       -24,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_sw_004.png",
+      "size": [
+       34,
+       39
+      ],
+      "top_left": [
+       -28,
+       -29
+      ],
+      "marker": 3
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_sw_005.png",
+      "size": [
+       36,
+       38
+      ],
+      "top_left": [
+       -31,
+       -27
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_sw_006.png",
+      "size": [
+       32,
+       37
+      ],
+      "top_left": [
+       -33,
+       -25
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_nw_001.png",
+      "size": [
+       34,
+       50
+      ],
+      "top_left": [
+       -18,
+       -45
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_nw_002.png",
+      "size": [
+       36,
+       50
+      ],
+      "top_left": [
+       -21,
+       -47
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_nw_003.png",
+      "size": [
+       34,
+       52
+      ],
+      "top_left": [
+       -24,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_nw_004.png",
+      "size": [
+       32,
+       53
+      ],
+      "top_left": [
+       -26,
+       -51
+      ],
+      "marker": 5
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_nw_005.png",
+      "size": [
+       33,
+       49
+      ],
+      "top_left": [
+       -30,
+       -52
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_nw_006.png",
+      "size": [
+       32,
+       52
+      ],
+      "top_left": [
+       -33,
+       -54
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_ne_001.png",
+      "size": [
+       32,
+       53
+      ],
+      "top_left": [
+       -16,
+       -46
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_ne_002.png",
+      "size": [
+       32,
+       54
+      ],
+      "top_left": [
+       -13,
+       -48
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_ne_003.png",
+      "size": [
+       32,
+       50
+      ],
+      "top_left": [
+       -9,
+       -50
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_ne_004.png",
+      "size": [
+       34,
+       51
+      ],
+      "top_left": [
+       -6,
+       -51
+      ],
+      "marker": 7
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_ne_005.png",
+      "size": [
+       36,
+       49
+      ],
+      "top_left": [
+       -5,
+       -52
+      ],
+      "marker": 25
+     },
+     {
+      "file": "iso_chars/pack_donkey/double_step/pack_donkey_double_step_ne_006.png",
+      "size": [
+       32,
+       52
+      ],
+      "top_left": [
+       1,
+       -54
+      ]
+     }
+    ]
+   }
+  },
+  "magic_hit": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_se_001.png",
+      "size": [
+       42,
+       43
+      ],
+      "top_left": [
+       -24,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_se_002.png",
+      "size": [
+       44,
+       60
+      ],
+      "top_left": [
+       -27,
+       -53
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_se_003.png",
+      "size": [
+       45,
+       49
+      ],
+      "top_left": [
+       -24,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_se_004.png",
+      "size": [
+       42,
+       45
+      ],
+      "top_left": [
+       -24,
+       -40
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_sw_001.png",
+      "size": [
+       41,
+       45
+      ],
+      "top_left": [
+       -19,
+       -40
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_sw_002.png",
+      "size": [
+       42,
+       56
+      ],
+      "top_left": [
+       -15,
+       -53
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_sw_003.png",
+      "size": [
+       46,
+       43
+      ],
+      "top_left": [
+       -19,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_sw_004.png",
+      "size": [
+       43,
+       46
+      ],
+      "top_left": [
+       -17,
+       -41
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_nw_001.png",
+      "size": [
+       42,
+       55
+      ],
+      "top_left": [
+       -19,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_nw_002.png",
+      "size": [
+       41,
+       58
+      ],
+      "top_left": [
+       -17,
+       -48
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_nw_003.png",
+      "size": [
+       47,
+       55
+      ],
+      "top_left": [
+       -21,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_nw_004.png",
+      "size": [
+       42,
+       58
+      ],
+      "top_left": [
+       -17,
+       -44
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_ne_001.png",
+      "size": [
+       42,
+       53
+      ],
+      "top_left": [
+       -24,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_ne_002.png",
+      "size": [
+       44,
+       60
+      ],
+      "top_left": [
+       -28,
+       -49
+      ],
+      "marker": 19
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_ne_003.png",
+      "size": [
+       47,
+       57
+      ],
+      "top_left": [
+       -26,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/magic_hit/pack_donkey_magic_hit_ne_004.png",
+      "size": [
+       45,
+       55
+      ],
+      "top_left": [
+       -26,
+       -45
+      ]
+     }
+    ]
+   }
+  },
+  "attack": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_se_001.png",
+      "size": [
+       29,
+       39
+      ],
+      "top_left": [
+       -20,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_se_002.png",
+      "size": [
+       30,
+       43
+      ],
+      "top_left": [
+       -20,
+       -48
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_se_003.png",
+      "size": [
+       34,
+       36
+      ],
+      "top_left": [
+       -18,
+       -35
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_se_004.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -18,
+       -37
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_sw_001.png",
+      "size": [
+       38,
+       41
+      ],
+      "top_left": [
+       -15,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_sw_002.png",
+      "size": [
+       32,
+       43
+      ],
+      "top_left": [
+       -10,
+       -48
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_sw_003.png",
+      "size": [
+       37,
+       37
+      ],
+      "top_left": [
+       -16,
+       -35
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_sw_004.png",
+      "size": [
+       35,
+       39
+      ],
+      "top_left": [
+       -15,
+       -37
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_nw_001.png",
+      "size": [
+       29,
+       49
+      ],
+      "top_left": [
+       -9,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_nw_002.png",
+      "size": [
+       30,
+       51
+      ],
+      "top_left": [
+       -10,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_nw_003.png",
+      "size": [
+       34,
+       45
+      ],
+      "top_left": [
+       -16,
+       -37
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_nw_004.png",
+      "size": [
+       33,
+       49
+      ],
+      "top_left": [
+       -15,
+       -41
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_ne_001.png",
+      "size": [
+       38,
+       49
+      ],
+      "top_left": [
+       -23,
+       -42
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_ne_002.png",
+      "size": [
+       32,
+       51
+      ],
+      "top_left": [
+       -22,
+       -44
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_ne_003.png",
+      "size": [
+       37,
+       45
+      ],
+      "top_left": [
+       -21,
+       -37
+      ],
+      "marker": 14
+     },
+     {
+      "file": "iso_chars/pack_donkey/attack/pack_donkey_attack_ne_004.png",
+      "size": [
+       35,
+       49
+      ],
+      "top_left": [
+       -20,
+       -41
+      ]
+     }
+    ]
+   }
+  },
+  "parry": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_se_001.png",
+      "size": [
+       30,
+       40
+      ],
+      "top_left": [
+       -19,
+       -40
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_se_002.png",
+      "size": [
+       29,
+       39
+      ],
+      "top_left": [
+       -20,
+       -41
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_se_003.png",
+      "size": [
+       32,
+       40
+      ],
+      "top_left": [
+       -21,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_se_004.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -20,
+       -37
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_sw_001.png",
+      "size": [
+       36,
+       41
+      ],
+      "top_left": [
+       -15,
+       -41
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_sw_002.png",
+      "size": [
+       38,
+       41
+      ],
+      "top_left": [
+       -15,
+       -42
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_sw_003.png",
+      "size": [
+       28,
+       40
+      ],
+      "top_left": [
+       -7,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_sw_004.png",
+      "size": [
+       31,
+       38
+      ],
+      "top_left": [
+       -11,
+       -36
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_nw_001.png",
+      "size": [
+       30,
+       51
+      ],
+      "top_left": [
+       -11,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_nw_002.png",
+      "size": [
+       29,
+       49
+      ],
+      "top_left": [
+       -9,
+       -41
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_nw_003.png",
+      "size": [
+       32,
+       47
+      ],
+      "top_left": [
+       -11,
+       -39
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_nw_004.png",
+      "size": [
+       32,
+       50
+      ],
+      "top_left": [
+       -12,
+       -42
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_ne_001.png",
+      "size": [
+       36,
+       51
+      ],
+      "top_left": [
+       -21,
+       -43
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_ne_002.png",
+      "size": [
+       38,
+       49
+      ],
+      "top_left": [
+       -23,
+       -42
+      ],
+      "marker": 13
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_ne_003.png",
+      "size": [
+       28,
+       46
+      ],
+      "top_left": [
+       -21,
+       -38
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/parry/pack_donkey_parry_ne_004.png",
+      "size": [
+       31,
+       50
+      ],
+      "top_left": [
+       -20,
+       -42
+      ]
+     }
+    ]
+   }
+  },
+  "petrified": {
+   "se": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/petrified/pack_donkey_petrified_se_001.png",
+      "size": [
+       33,
+       37
+      ],
+      "top_left": [
+       -19,
+       -36
+      ]
+     }
+    ]
+   },
+   "sw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/petrified/pack_donkey_petrified_sw_001.png",
+      "size": [
+       33,
+       38
+      ],
+      "top_left": [
+       -14,
+       -36
+      ]
+     }
+    ]
+   },
+   "nw": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/petrified/pack_donkey_petrified_nw_001.png",
+      "size": [
+       33,
+       52
+      ],
+      "top_left": [
+       -14,
+       -44
+      ]
+     }
+    ]
+   },
+   "ne": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/petrified/pack_donkey_petrified_ne_001.png",
+      "size": [
+       33,
+       52
+      ],
+      "top_left": [
+       -19,
+       -44
+      ]
+     }
+    ]
+   }
+  },
+  "die": {
+   "-": {
+    "frames": [
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_001.png",
+      "size": [
+       36,
+       39
+      ],
+      "top_left": [
+       -16,
+       -37
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_002.png",
+      "size": [
+       37,
+       37
+      ],
+      "top_left": [
+       -16,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_003.png",
+      "size": [
+       39,
+       37
+      ],
+      "top_left": [
+       -17,
+       -35
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_004.png",
+      "size": [
+       34,
+       36
+      ],
+      "top_left": [
+       -14,
+       -33
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_005.png",
+      "size": [
+       33,
+       34
+      ],
+      "top_left": [
+       -13,
+       -30
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_006.png",
+      "size": [
+       33,
+       36
+      ],
+      "top_left": [
+       -13,
+       -34
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_007.png",
+      "size": [
+       38,
+       35
+      ],
+      "top_left": [
+       -16,
+       -34
+      ],
+      "marker": 12
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_008.png",
+      "size": [
+       40,
+       28
+      ],
+      "top_left": [
+       -17,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_009.png",
+      "size": [
+       40,
+       30
+      ],
+      "top_left": [
+       -17,
+       -32
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_010.png",
+      "size": [
+       40,
+       28
+      ],
+      "top_left": [
+       -17,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_011.png",
+      "size": [
+       40,
+       28
+      ],
+      "top_left": [
+       -17,
+       -31
+      ]
+     },
+     {
+      "file": "iso_chars/pack_donkey/die/pack_donkey_die_012.png",
+      "size": [
+       40,
+       28
+      ],
+      "top_left": [
+       -17,
+       -31
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

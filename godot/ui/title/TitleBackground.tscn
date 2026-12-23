@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/eigen/title/main_menu.png" id="1_image"]
+[ext_resource type="Shader" path="res://ui/title/title_fog.gdshader" id="2_fog"]
+[ext_resource type="Shader" path="res://ui/title/title_rain.gdshader" id="3_rain"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
+shader = ExtResource("2_fog")
+shader_parameter/pixel_size = Vector2(640, 360)
+shader_parameter/fog_color = Color(0.72, 0.79, 0.8, 1)
+shader_parameter/opacity = 0.5
+shader_parameter/height = 0.3
+shader_parameter/drift = 9.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rain"]
+shader = ExtResource("3_rain")
+shader_parameter/angle_deg = 30.0
+shader_parameter/pixel_size = Vector2(640, 360)
+shader_parameter/rain_color = Color(0.8, 0.84, 0.88, 1)
+shader_parameter/intensity = 0.42
+shader_parameter/speed = 520.0
+
+[node name="TitleBackground" type="TextureRect"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_image")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Fog" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_fog")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rain" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_rain")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

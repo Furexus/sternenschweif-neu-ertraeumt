@@ -1,0 +1,23 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://jybbj324rchf"]
+
+[ext_resource type="FontFile" uid="uid://c3jqybndws3qy" path="res://assets/eigen/fonts/CelticTime_ger.ttf" id="1_pixelfont"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.16, 0.11, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.4, 0.25, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[resource]
+default_font = ExtResource("1_pixelfont")
+default_font_size = 16
+GridContainer/constants/h_separation = 4
+GridContainer/constants/v_separation = 3
+Label/colors/font_color = Color(1, 1, 1, 1)
+Panel/styles/panel = SubResource("StyleBoxFlat_slot")

@@ -1,0 +1,5727 @@
+{
+ "format": "nlt.events",
+ "version": 1,
+ "category": "static",
+ "id_prefix": "gashok",
+ "next_event_number": 1,
+ "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/ORTE_UND_EREIGNISSE.md §6); Texte nur als Verweis auf die Original-LTX.",
+ "events": [
+  {
+   "id": "gashok.G1",
+   "title": "G1 · Bolzen aus dem Hinterhalt",
+   "notes": "Opfer: erster verfügbarer Held der Klasse Hexe, sonst Waldelf, Auelf, Firnelf, Magier, Druide; ohne Zauberkundige ein zufälliger lebender Held (auch NPC). 15 LE fest, keine Probe, kein Rüstungsschutz. Toneffekt 0xab (Vermutung).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 2,
+    "media": 2,
+    "select_hero": 3,
+    "hidden_check": 1,
+    "text": 3,
+    "effect": 3,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "erster Feldwechsel in Gashok (jeder Feldwechsel ruft es zuerst auf, es feuert nur einmal)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_bolt_received",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "if_2"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 171,
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "media_1",
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 50
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 50,
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "fail": "media_1",
+      "success": "media_2"
+     },
+     "ref": "select_hero_1"
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "sound",
+     "file": "SOUND",
+     "index": 171,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "„Runter!“ {hero:select_hero_1} reißt die anderen mit sich zu Boden. Im selben Augenblick zischt ein Bolzen über Eure Köpfe hinweg und bohrt sich zitternd in einen Türbalken. Auf dem Dach gegenüber huscht ein Schatten davon, dann ist die Straße wieder still, als wäre nichts geschehen.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+10",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_bolt_received",
+     "value": true,
+     "next": {}
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "first",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7,
+      12,
+      10,
+      11,
+      9,
+      8
+     ],
+     "ref": null,
+     "next": {
+      "out": "text_2",
+      "none": "select_hero_3"
+     },
+     "tries": [
+      {
+       "classes": [
+        7
+       ]
+      },
+      {
+       "classes": [
+        12
+       ]
+      },
+      {
+       "classes": [
+        10
+       ]
+      },
+      {
+       "classes": [
+        11
+       ]
+      },
+      {
+       "classes": [
+        9
+       ]
+      },
+      {
+       "classes": [
+        8
+       ]
+      }
+     ]
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_bolt_received",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_2",
+     "stat": "le",
+     "amount": "-15",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 0
+      }
+     ],
+     "next": {
+      "out": "effect_3"
+     },
+     "text_args": [
+      "{hero:select_hero_3}"
+     ]
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "le",
+     "amount": "-15",
+     "next": {
+      "out": "set_flag_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "gashok.G2",
+   "title": "G2 · Asche auf dem Marktplatz",
+   "notes": "Schaltet das Mitternachtsritual frei (G16, über das Mieten eines Zimmers). A97 (Z-05): Danach ein Wispern über der Asche – wer Geister rufen kann, darf die Toten gleich ansprechen (G-Geist); der Spruch wirkt aber auch später überall in Gashok.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 6,
+    "set_flag": 1,
+    "text": 6,
+    "mc": 1,
+    "effect": 1,
+    "jump": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (10,11) (14,11) (15,12) (15,14) (14,16) (11,16) (10,14) (12,13); einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_ashes_seen",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_ashes_seen",
+     "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 1
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "gashok_ghosts_met",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Als der Wind die Asche aufwirbelt, meint Ihr ein Wispern zu hören, leise und klagend, als riefen viele Stimmen zugleich nach etwas, das sie nie bekamen. Wer hier verbrannt wurde, hat kein Grab gefunden – und keine Ruhe.",
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "20"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Die Asche liegt still, doch das Wispern bleibt. Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "die Toten mit Geister rufen ansprechen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weitergehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_4",
+      "o1": "if_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Ihr geht weiter. Das Wispern verliert sich im Lärm der Stadt.",
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "20",
+        "11"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "effect_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Für Geister rufen braucht es hier 11 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "20",
+      "11",
+      "0"
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "jump_1",
+      "false": "if_6"
+     }
+    },
+    "jump_1": {
+     "type": "jump",
+     "event": "gashok.G-Geist",
+     "next": {}
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "text_3"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel und lauscht. Ein kalter Hauch streicht vorüber, ein Wispern, kaum mehr als das Rascheln von Laub – dann ist es still. Was immer hier umgeht, hat sich Euch nicht gezeigt.",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.G-Geist",
+   "title": "G-Geist · Die Geister der Verbrannten",
+   "notes": "Port, A97 modern (Z-05, Nutzerentscheidung 15.12.2026): Die Opfer der Bannstrahler zeigen auf das Haus des Deregorn von Donnerbach (`gashok_deregorn_house_unlocked`, wie Valpors Hinweis), Tagebuch, jeder Held 20 AP. Ist Deregorn schon tot (`gashok_deregorn_state` = 0xff), finden die Geister Ruhe – ebenfalls Tagebuch und 20 AP.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 2,
+    "text": 4,
+    "set_flag": 2,
+    "diary": 2,
+    "effect": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Geister rufen irgendwo in Gashok (Zaubermenü, MagicDSA2) oder über der Asche (G2); einmalig"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_ghosts_met",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "set_flag_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Ein kalter Hauch streicht über die Dächer, doch die Toten von Gashok haben Euch gesagt, was sie zu sagen hatten.",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_deregorn_state",
+       "op": "==",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "text_3",
+      "false": "text_4"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_ghosts_met",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Fahle Gestalten erheben sich aus dem Nichts: Männer und Frauen, die Kleider versengt, die Gesichter rußgeschwärzt. Sie sprechen nicht, doch ihr Wispern füllt die Luft: Brand … Unschuld … Verrat.",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Die Geister wenden sich dem Haus am Markt neben dem Praiostempel zu, in dem Deregorn von Donnerbach wohnte. Dann senken sie die Köpfe, als nickten sie Euch zu. Der Mann, der sie in den Tod schickte, ist gerichtet – leise, fast erleichtert, verwehen sie wie Asche im Wind. (Jeder Held erhält 20 AP.)",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "In Gashok erschienen uns die Geister der Verbrannten. Ihr Mörder Deregorn von Donnerbach ist tot – nun haben sie ihre Ruhe gefunden.",
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+20",
+     "next": {}
+    },
+    "text_4": {
+     "type": "text",
+     "text": "Wie auf ein Zeichen heben die Geister die Arme und zeigen alle in dieselbe Richtung: auf das Haus direkt am Markt, neben dem Praiostempel – das Haus des Deregorn von Donnerbach. Dann verblassen sie, einer nach dem anderen. (Jeder Held erhält 20 AP.)",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_deregorn_house_unlocked",
+     "value": true,
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "In Gashok erschienen uns die Geister der Verbrannten. Sie zeigten auf das Haus des Deregorn von Donnerbach am Markt, neben dem Praiostempel. Er muss es sein, der die Bannstrahler zu den Morden angestiftet hat.",
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "ap",
+     "amount": "+20",
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.G3",
+   "title": "G3 · Nächtlicher Passant",
+   "notes": "`gashok_passer_by_questioned` := 1 nur, wenn in der ersten Auswahl ② gewählt wurde (Gesprächsthemen, Wirkung offen).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "random": 1,
+    "text": 7,
+    "mc": 3,
+    "set_flag": 2
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "bei jedem Feldwechsel in der Nacht mit 30 % (W100 ≤ 30); einmalig; unabhängig von G1/G2/G4 im selben Schritt"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "clock",
+       "from": "19:00",
+       "to": "07:00"
+      },
+      {
+       "kind": "flag",
+       "flag": "game_artherion_met",
+       "value": true
+      },
+      {
+       "kind": "flag",
+       "flag": "gashok_night_passer_by_met",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "random_1"
+     }
+    },
+    "random_1": {
+     "type": "random",
+     "mode": "once",
+     "branches": [
+      {
+       "id": "b1",
+       "percent": 30
+      }
+     ],
+     "percent": 5,
+     "next": {
+      "b1": "set_flag_1"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 23
+      },
+      {
+       "file": "GASHOK.LTX",
+       "index": 24
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 194
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 25
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 26
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 27
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "set_flag_2"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_night_passer_by_met",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 28
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 29
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 30
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 31
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_3",
+      "o3": "text_7"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_passer_by_questioned",
+     "value": true,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 33
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 34
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 35
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 36
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4",
+      "o2": "text_5",
+      "o3": "text_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 37
+      }
+     ],
+     "next": {}
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 38
+      }
+     ],
+     "next": {}
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 39
+      }
+     ],
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 32
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.G7",
+   "title": "G7 · Kräuterfrau Gerlanje",
+   "notes": "Dieses Zelt steht fest in der Karte und wird nicht abgebaut. Ortscode 0x8e → SUBLOCS 22 = Laden SHOP 6 (Kräuter). A97 (Z-02): Eine Hexe erkennt Gerlanje mit einem unwillkürlichen Hexenblick (1 AE) als Schwester; danach führt der Laden Alraune, Thonnys- und Lotosblüte, das Anti-Krankheitselixier für 10 D und alles andere 20 % billiger.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 3,
+    "text": 3,
+    "shop": 3,
+    "select_hero": 1,
+    "mc": 1,
+    "effect": 2,
+    "set_flag": 1,
+    "diary": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf das Zelt auf (14,15) (Objektcode 100)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      },
+      {
+       "kind": "flag",
+       "flag": "gashok_gerlanje_sister",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "if_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Gerlanje nickt Euch wissend zu und zieht, ohne ein Wort zu verlieren, die Truhe mit den besonderen Kräutern unter dem Tisch hervor.",
+     "next": {
+      "out": "shop_1"
+     }
+    },
+    "shop_1": {
+     "type": "shop",
+     "shop": "SHOP6",
+     "next": {},
+     "extra_items": [
+      126,
+      131,
+      132
+     ],
+     "discount": 20,
+     "prices": {
+      "223": 1000
+     }
+    },
+    "shop_2": {
+     "type": "shop",
+     "shop": "SHOP6",
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "shop_2",
+      "true": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "spell",
+      "id": 58
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [
+      7
+     ],
+     "ref": null,
+     "next": {
+      "none": "shop_2",
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_known",
+       "args": [
+        "58",
+        "1",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "shop_2",
+      "true": "effect_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Kaum steht Ihr im Zelt, da spürt {hero:select_hero_1} ein vertrautes Kribbeln hinter der Stirn. Ganz von selbst tastet der Hexenblick nach der Kraft, die in dieser Frau wohnt – und für einen Herzschlag leuchten Gerlanjes Augen in jenem rötlichen Schimmer auf, den nur eine Tochter Satuarias sehen kann. Den anderen entgeht es; für sie ist Gerlanje nur eine alte Kräuterfrau zwischen Bündeln von Salbei und Wacholder.\nAuch Gerlanje hat es bemerkt. Lange mustert sie {hero:select_hero_1}, dann lächelt sie schief. <Sieh an, eine Schwester. Selten genug, dass sich eine von uns nach Gashok verirrt. Die guten Sachen verkaufe ich nicht an die Städter – aber für Euch hole ich sie aus der Truhe. Und zahlen sollt Ihr auch nicht, was die Bürger zahlen.>",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Nach dem Hexenzirkel fragen",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Ihre Waren ansehen",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "shop_3",
+      "o1": "text_3"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ae",
+     "amount": "-1",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_gerlanje_sister",
+     "value": true,
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "shop_3": {
+     "type": "shop",
+     "shop": "SHOP6",
+     "next": {},
+     "extra_items": [
+      126,
+      131,
+      132
+     ],
+     "discount": 20,
+     "prices": {
+      "223": 1000
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "<Ein Zirkel? Hier im Svellttal?> Gerlanje lacht leise und rührt in einem dampfenden Kessel. <Die Orks und die Bannstrahler haben uns in alle Winde verstreut. Aber ganz allein sind wir nicht. Draußen in den Wäldern westlich von Arsingen jagt eine Frau in grünem Leder – sie schießt schneller, als die meisten Männer ziehen können. Sie ist eine von uns, auch wenn sie es keinem Fremden verrät. Begegnet Ihr ihr, dann lasst die Waffen stecken.>",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "Gerlanje, die Kräuterfrau in Gashok, ist eine Hexe. Sie hat uns von einer Jägerin in grünem Leder erzählt, die in den Wäldern westlich von Arsingen jagt – auch sie soll eine Tochter Satuarias sein.",
+     "next": {
+      "out": "shop_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "gashok.G9",
+   "title": "G9 · Mühlenruine (Sondergebäude 1)",
+   "notes": "Beliebig oft wiederholbar. Original-Fehler (hier nicht übernommen): G93 erscheint bei „Ergebnis ≠ 0“, also bei Erfolg und Misserfolg, nur nicht bei genau 0.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "text": 3,
+    "mc": 1,
+    "select_hero": 2,
+    "hidden_check": 1,
+    "effect": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "text_1"
+     },
+     "where": "Blick auf (4,29)"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 82
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 83
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 84
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "select_hero_1"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "negative",
+      "id": "curiosity"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "select_hero_2"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "attribute",
+      "id": "cleverness"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "cleverness",
+      "modifier": 2
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_2",
+      "fail": "text_3"
+     },
+     "ref": "select_hero_2"
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+3",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_mill_ruin_searched",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 85
+      },
+      {
+       "file": "GASHOK.LTX",
+       "index": 93
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_2}"
+     ]
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 85
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G10",
+   "title": "G10 · Haus Deregorn von Donnerbach (Sondergebäude 2)",
+   "notes": "Gespräch an der Tür nur einmal, zwischen 18:00 und 22:00, solange `gashok_deregorn_state` = 0. Kampf 167 als einziger mit Kampfparameter 1; Ergebnis 1 (Vermutung: Flucht) → `gashok_deregorn_state` := 0xfe (danach Variante b, erneuter Kampf möglich). Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 11,
+    "text": 19,
+    "effect": 6,
+    "set_flag": 5,
+    "receive_item": 2,
+    "combat": 1,
+    "counter": 5,
+    "mc": 5,
+    "comment": 1,
+    "hidden_check": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (8,15)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_deregorn_house_unlocked",
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "if_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 69
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_deregorn_state",
+       "op": "==",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "if_3",
+      "false": "combat_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_deregorn_document_taken",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 80
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_deregorn_document_taken",
+     "value": true,
+     "next": {
+      "out": "receive_item_1"
+     }
+    },
+    "receive_item_1": {
+     "type": "receive_item",
+     "item": 297,
+     "count": 1,
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 92
+      }
+     ],
+     "next": {}
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "167",
+     "can_flee": true,
+     "next": {
+      "lost": "counter_1",
+      "won": "counter_2",
+      "fled": "counter_4"
+     },
+     "fight_param": 1
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_party_check_requested",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "game_murder_pursuit_days",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "gashok_deregorn_state",
+     "op": "set",
+     "value": 255,
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 80
+      }
+     ],
+     "next": {
+      "out": "effect_2"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+5",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_deregorn_document_taken",
+     "value": true,
+     "next": {
+      "out": "receive_item_2"
+     }
+    },
+    "receive_item_2": {
+     "type": "receive_item",
+     "item": 297,
+     "count": 1,
+     "next": {}
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "gashok_deregorn_state",
+     "op": "set",
+     "value": 254,
+     "next": {}
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "clock",
+       "from": "18:00",
+       "to": "22:00"
+      },
+      {
+       "kind": "counter",
+       "counter": "gashok_deregorn_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_5",
+      "false": "text_19"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 70
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 191
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 71
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 72
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 73
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "Deregorn mit Respondami befragen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "14"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "gashok_deregorn_respondami",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o5",
+       "text": "mit Sensibar die Gefühle von Deregorn erkunden?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "44"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "gashok_deregorn_sensibar",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o4": "if_5",
+      "o5": "if_9",
+      "o1": "text_17",
+      "o2": "text_18"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "gashok_deregorn_state",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "„Nun? Ich habe nicht den ganzen Abend Zeit.“",
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 191
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "14",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_8",
+      "true": "effect_3"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Für Respondami braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "14",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_9",
+      "false": "if_8"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_suspect_respondami",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_4",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_3",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "gashok_suspect_respondami",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "{hero:effect_3} spricht die Formel und fixiert Deregorn mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen.",
+     "next": {
+      "out": "text_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "„Habt Ihr die Bannstrahler zu den Morden angestiftet?“\n\nDeregorn erbleicht. Seine Lippen zittern, als wollten sie etwas anderes sagen, doch heraus kommt nur: „… Ja.“ Im nächsten Augenblick hat er sich wieder gefasst und mustert Euch kalt.",
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "gashok_deregorn_respondami",
+     "value": true,
+     "next": {
+      "out": "if_7"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_11",
+      "false": "text_7"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "{hero:effect_3} spricht die Formel, doch Deregorn hält dem Blick stand. Der Zauber ist verpufft.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "44",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_12",
+      "true": "effect_5"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Für Sensibar braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "44",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_13",
+      "false": "if_11"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "{hero:effect_5} spricht die Formel und öffnet sich den Gefühlen von Deregorn. Ihr spürt kalte Verachtung, sonst nichts – er gibt nichts preis. Ihr müsst ihn aus der Reserve locken.",
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 23,
+      "modifier": 0
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_14",
+      "fail": "text_15"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "gashok_deregorn_sensibar",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} behauptet kühl, bei den Bannstrahlern habe man Briefe mit seinem Siegel gefunden. Für einen Herzschlag lodert Angst in ihm auf, dann ist da wieder kalte Verachtung – und kein Funken Reue. Dieser Mann weiß genau, wovon Ihr sprecht.",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text": "Was diese Gefühle bedeuten, könnt Ihr Euch nicht recht zusammenreimen.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_16",
+      "false": "text_7"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text": "{hero:effect_5} spricht die Formel, doch die Gefühle von Deregorn bleiben verschlossen.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 79
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 74
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 75
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 76
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 77
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_17",
+      "o3": "text_17"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 78
+      }
+     ],
+     "next": {
+      "out": "mc_5"
+     }
+    },
+    "mc_5": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "gashok.G11",
+   "title": "G11 · Haus Valpor von Kuslik (Sondergebäude 3)",
+   "notes": "`gashok_valpor_visits` wird im Gespräch GASINFO2 auf 1 gesetzt (G14); jeder Besuch zählt hoch – nach 4 Besuchen ohne Ergebnis öffnet niemand mehr. Preis = `gashok_valpor_visits` × 200 − 200 Heller nach dem Hochzählen (2, 4, 6, 8 D); bezahlt wird min(Preis, Gruppengeld), G54 nennt den vollen Preis. G62 ist im Original toter Text (Bedingung `gashok_valpor_visits` = 1 gilt nach dem Hochzählen nie, F31). Hier wie vermutlich gemeint: beim ersten Besuch (Zähler nach dem Hochzählen 2) gibt Valpor den Hinweis umsonst (G62), ab dem zweiten kostet er (Nutzerentscheidung 21.11.2026). Abbruch fragt erneut. A63 aus (G20.3, Forum C-14): keine Besuchsgrenze – ab dem fünften Besuch bleibt der Zähler bei 5 (Preis 6 D).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 11,
+    "text": 23,
+    "counter": 6,
+    "media": 2,
+    "mc": 5,
+    "effect": 6,
+    "comment": 1,
+    "set_flag": 5,
+    "hidden_check": 1,
+    "combat": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (15,26)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_valpor_visits",
+       "op": ">=",
+       "value": 1
+      },
+      {
+       "kind": "counter",
+       "counter": "gashok_valpor_visits",
+       "op": "<=",
+       "value": 4
+      }
+     ],
+     "next": {
+      "false": "if_2",
+      "true": "counter_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "valpor_four_visits",
+       "value": false
+      },
+      {
+       "kind": "counter",
+       "counter": "gashok_valpor_visits",
+       "op": "==",
+       "value": 5
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "media_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 69
+      }
+     ],
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_valpor_visits",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "gashok_valpor_visits",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "media_1"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "image",
+     "file": "HEADS.NVF",
+     "index": 157,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "image",
+     "file": "HEADS.NVF",
+     "index": 157,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 41
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 42
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 43
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "Valpor mit Respondami befragen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "14"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "gashok_valpor_respondami",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o5",
+       "text": "mit Sensibar die Gefühle von Valpor erkunden?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "44"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "gashok_valpor_sensibar",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o4": "if_4",
+      "o5": "if_8",
+      "o1": "combat_1",
+      "o2": "text_18",
+      "o3": "text_18"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 40
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 91
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "„Sonst noch etwas?“",
+     "next": {
+      "out": "mc_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 157
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "14",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_5",
+      "true": "effect_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "Für Respondami braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "14",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "if_7"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_suspect_respondami",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_suspect_respondami",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel und fixiert Valpor mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen.",
+     "next": {
+      "out": "text_7"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "„Habt Ihr die Bannstrahler zu den Morden angestiftet?“\n\n„Nein.“ Valpor blinzelt verwirrt. „Was fragt Ihr mich so etwas? Ich verkaufe Auskünfte, keine Morde.“",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_valpor_respondami",
+     "value": true,
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "text_4"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "{hero:effect_1} spricht die Formel, doch Valpor hält dem Blick stand. Der Zauber ist verpufft.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "44",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_9",
+      "true": "effect_3"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Für Sensibar braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "44",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_10",
+      "false": "if_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "{hero:effect_3} spricht die Formel und öffnet sich den Gefühlen von Valpor. Ihr spürt Gier – er überlegt, was Ihr ihm wohl zahlen werdet.",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_11",
+      "fail": "text_12"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "gashok_valpor_sensibar",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} sieht ihm in die Augen und fragt nach den Morden. Die Gier bleibt, doch keine Spur von Schuld oder Angst regt sich. Valpor ist ein Krämer, kein Mörder.",
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "Was diese Gefühle bedeuten, könnt Ihr Euch nicht recht zusammenreimen.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_3"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_13",
+      "false": "text_4"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "{hero:effect_3} spricht die Formel, doch die Gefühle von Valpor bleiben verschlossen.",
+     "next": {
+      "out": "text_4"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "167",
+     "can_flee": true,
+     "next": {
+      "lost": "counter_2",
+      "won": "counter_3",
+      "fled": "counter_5"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "game_party_check_requested",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "gashok_valpor_visits",
+     "op": "set",
+     "value": 255,
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "game_murder_pursuit_days",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "text_14"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_15"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 45
+      }
+     ],
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+5",
+     "next": {}
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "gashok_valpor_visits",
+     "op": "set",
+     "value": 255,
+     "next": {}
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "gashok_erholt_state",
+     "value": true,
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "gashok_deregorn_house_unlocked",
+     "value": true,
+     "next": {
+      "out": "counter_6"
+     }
+    },
+    "counter_6": {
+     "type": "counter",
+     "counter": "gashok_valpor_visits",
+     "op": "set",
+     "value": 255,
+     "next": {}
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_valpor_visits",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "true": "text_16",
+      "false": "text_17"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 62
+      }
+     ],
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 54
+      }
+     ],
+     "next": {
+      "out": "effect_6"
+     },
+     "text_args": [
+      "{calc:gashok_valpor_visits*2-4}"
+     ]
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "-min(gashok_valpor_visits*200-400, money)",
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 46
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 47
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 48
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 49
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_19",
+      "o2": "text_21",
+      "o3": "text_22"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 50
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 51
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 52
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 53
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_11",
+      "o2": "text_20"
+     }
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 55
+      }
+     ],
+     "next": {}
+    },
+    "text_21": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 56
+      }
+     ],
+     "next": {}
+    },
+    "text_22": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 57
+      }
+     ],
+     "next": {
+      "out": "mc_5"
+     }
+    },
+    "mc_5": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 58
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 59
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 60
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_23",
+      "o3": "if_11"
+     }
+    },
+    "text_23": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 61
+      }
+     ],
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.G12",
+   "title": "G12 · Haus Erholt von Tiefhusen (Sondergebäude 4)",
+   "notes": "`gashok_erholt_state`: 1 = Hinweis von Valpor, 0xff = schon besucht, 0xfe = Erholt tot. Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 11,
+    "text": 20,
+    "combat": 1,
+    "counter": 4,
+    "mc": 4,
+    "effect": 5,
+    "comment": 1,
+    "set_flag": 3,
+    "hidden_check": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Blick auf (16,7)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_erholt_state",
+       "op": "!=",
+       "value": 0
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "if_3"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 69
+      }
+     ],
+     "next": {}
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_erholt_state",
+       "op": "==",
+       "value": 254
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "combat_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 92
+      }
+     ],
+     "next": {}
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "167",
+     "can_flee": true,
+     "next": {
+      "lost": "counter_1",
+      "won": "counter_2"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_party_check_requested",
+     "op": "set",
+     "value": 1,
+     "next": {}
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "game_murder_pursuit_days",
+     "op": "set",
+     "value": 3,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "gashok_erholt_state",
+     "op": "set",
+     "value": 254,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 45
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+5",
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_erholt_state",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "counter_4",
+      "false": "if_11"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 63
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 190
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 64
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 65
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 66
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o4",
+       "text": "Erholt mit Respondami befragen?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "14"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "gashok_erholt_respondami",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      },
+      {
+       "id": "o5",
+       "text": "mit Sensibar die Gefühle von Erholt erkunden?",
+       "requires": {
+        "combine": "and",
+        "conditions": [
+         {
+          "kind": "rule_option",
+          "option": "no_extra_probes",
+          "value": false
+         },
+         {
+          "kind": "engine",
+          "name": "spell_castable",
+          "args": [
+           "44"
+          ],
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "gashok_erholt_sensibar",
+          "value": false
+         }
+        ]
+       },
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o4": "if_4",
+      "o5": "if_8",
+      "o1": "if_2",
+      "o3": "text_16",
+      "o2": "text_17"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "gashok_erholt_state",
+     "op": "set",
+     "value": 255,
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "„Ist… ist noch etwas?“",
+     "next": {
+      "out": "mc_2"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 190
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "14",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_7",
+      "true": "effect_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Für Respondami braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "14",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_8",
+      "false": "if_7"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_suspect_respondami",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_2",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_suspect_respondami",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "{hero:effect_2} spricht die Formel und fixiert Erholt mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen.",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "„Habt Ihr die Bannstrahler zu den Morden angestiftet?“\n\n„Nein!“ Der kleine Mann ringt die Hände. „Bei allen Zwölfen, nein! Was wollt Ihr von mir?“",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_erholt_respondami",
+     "value": true,
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_2"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_10",
+      "false": "text_6"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "{hero:effect_2} spricht die Formel, doch Erholt hält dem Blick stand. Der Zauber ist verpufft.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "44",
+        "5"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_11",
+      "true": "effect_4"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Für Sensibar braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "44",
+      "5",
+      "0"
+     ],
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_12",
+      "false": "if_10"
+     }
+    },
+    "text_12": {
+     "type": "text",
+     "text": "{hero:effect_4} spricht die Formel und öffnet sich den Gefühlen von Erholt. Ihr spürt Verwirrung und Angst – nichts als Verwirrung und Angst.",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 24,
+      "modifier": 0
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_13",
+      "fail": "text_14"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "gashok_erholt_sensibar",
+     "value": true,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "text_13": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} spricht ihn beruhigend auf die Morde an. Die Angst wird nicht schuldiger, nur ratloser: Dieser Mann fürchtet Euch, weil Ihr bewaffnet vor seiner Tür steht – nicht, weil er etwas zu verbergen hätte.",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_14": {
+     "type": "text",
+     "text": "Was diese Gefühle bedeuten, könnt Ihr Euch nicht recht zusammenreimen.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_4"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "text_15",
+      "false": "text_6"
+     }
+    },
+    "text_15": {
+     "type": "text",
+     "text": "{hero:effect_4} spricht die Formel, doch die Gefühle von Erholt bleiben verschlossen.",
+     "next": {
+      "out": "text_6"
+     }
+    },
+    "text_16": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 67
+      }
+     ],
+     "next": {}
+    },
+    "text_17": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 67
+      }
+     ],
+     "next": {
+      "out": "text_18"
+     }
+    },
+    "text_18": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 68
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_deregorn_state",
+       "op": "==",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "text_19",
+      "false": "text_20"
+     }
+    },
+    "text_19": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 94
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 190
+     }
+    },
+    "text_20": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 78
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ja",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Nein",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "if_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "gashok.G13",
+   "title": "G13 · Gerücht in der Taverne",
+   "notes": "Das Zählen (`gashok_tavern_rumour_count` über alle drei Gäste; vorher eine Ausweichantwort XD51–XD55 und Gesprächsende) steht im Gespräch (gashok.dtlk, TAVGAS01–03); dieses Ereignis ist nur das Gerücht. Abbruch fragt erneut.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 2,
+    "set_flag": 6,
+    "text": 8,
+    "mc": 4,
+    "counter": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "counter_1"
+     },
+     "where": "Rückruf 43 aus den Tavernengesprächen TAVGAS01–03 beim dritten Erreichen von Aktion 98 (0x62)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_2",
+     "value": true,
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {}
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 7
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 8
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 9
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_2",
+      "o2": "if_2",
+      "o3": "text_4"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "gashok_tavern_rumour_count",
+     "op": "set",
+     "value": 255,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 10
+      }
+     ],
+     "next": {}
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 16
+      }
+     ],
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 17
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 18
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 19
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o1": "text_8",
+      "o2": "text_7",
+      "o3": "text_6"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "game_artherion_hint_2",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "set_flag_4",
+      "false": "text_3"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_2",
+     "value": true,
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_3",
+     "value": true,
+     "next": {
+      "out": "set_flag_6"
+     }
+    },
+    "set_flag_6": {
+     "type": "set_flag",
+     "flag": "game_artherion_hint_1",
+     "value": true,
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 11
+      }
+     ],
+     "next": {
+      "out": "mc_3"
+     }
+    },
+    "mc_3": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 12
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 13
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 14
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "if_2",
+      "o3": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 21
+      }
+     ],
+     "next": {
+      "out": "if_1"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 22
+      }
+     ],
+     "next": {}
+    },
+    "text_7": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 15
+      }
+     ],
+     "next": {}
+    },
+    "text_8": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 81
+      },
+      {
+       "file": "GASHOK.LTX",
+       "index": 20
+      }
+     ],
+     "next": {
+      "out": "mc_4"
+     }
+    },
+    "mc_4": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 89
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 90
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o3",
+       "text_ref": [
+        {
+         "file": "GASHOK.LTX",
+         "index": 19
+        }
+       ],
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_7",
+      "o3": "text_6"
+     }
+    }
+   }
+  },
+  {
+   "id": "gashok.G16",
+   "title": "G16 · Mitternachtsritual der Bannstrahler",
+   "notes": "Scharf geschaltet beim Zimmermieten in einer der beiden Herbergen, wenn `gashok_ashes_seen` ≠ 0 und `gashok_ritual_state` = 0 → `gashok_ritual_state` := 1 (Godot); der Tageswechsel setzt 1 wieder auf 0. Ritual nur, wenn die Nachtruhe ab 8:00 beginnt (sonst verfällt es); kein Überfall (G17) in derselben Nacht. Held B = bester in Götter/Kulte (Eigenschaften + TaW).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 3,
+    "counter": 4,
+    "select_hero": 3,
+    "hidden_check": 2,
+    "text": 11,
+    "media": 1,
+    "set_flag": 4,
+    "mc": 1,
+    "diary": 1,
+    "effect": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Übernachten in „Dach und Fach“ (14,10) oder „Alle Wege“ (16,14) – beim Durchlaufen von Mitternacht"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "gashok_ritual_state",
+       "op": ">",
+       "value": 0
+      },
+      {
+       "kind": "counter",
+       "counter": "gashok_deregorn_state",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "rest_start_hour",
+       "op": ">=",
+       "value": 8
+      }
+     ],
+     "next": {
+      "true": "select_hero_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "gashok_ritual_state",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "select_hero_1": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "attribute",
+      "id": "intuition"
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 36
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "hidden_check_1"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 36,
+      "modifier": 3
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_4",
+      "fail": "text_5"
+     },
+     "ref": "select_hero_2"
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 2
+      }
+     ],
+     "next": {
+      "out": "select_hero_2"
+     },
+     "text_args": [
+      "{hero:select_hero_1}",
+      "{hero:select_hero_1:er}"
+     ]
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "animation",
+     "file": "BSTR_NO.BOB",
+     "index": 0,
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 5
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     },
+     "image": {
+      "file": "BSTR_FIR.BOB",
+      "index": 2
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 87
+      }
+     ],
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "game_sleep_quality_modifier",
+     "op": "add",
+     "value": -2,
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "gashok_ritual_state",
+     "op": "set",
+     "value": 255,
+     "next": {}
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "media_1",
+      "true": "text_6"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 86
+      },
+      {
+       "file": "GASHOK.LTX",
+       "index": 3
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "text_args": [
+      "{hero:select_hero_2}"
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_ritual_inquisitors_recognized",
+     "value": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GASHOK.LTX",
+       "index": 86
+      },
+      {
+       "file": "GASHOK.LTX",
+       "index": 4
+      }
+     ],
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_ritual_inquisitors_not_recognized",
+     "value": true,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "hinuntergehen und ihnen ins Gewissen reden?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "weiter vom Fenster aus zusehen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "media_1",
+      "o1": "text_7"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "choose",
+     "by": null,
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "none": "media_1",
+      "out": "text_8"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "Wer von Euch soll hinuntergehen?",
+     "next": {
+      "out": "select_hero_3"
+     }
+    },
+    "hidden_check_2": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 19,
+      "modifier": 7
+     },
+     "performer": "ref",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_10",
+      "fail": "text_11"
+     },
+     "ref": "select_hero_3"
+    },
+    "text_8": {
+     "type": "text",
+     "text": "{hero:select_hero_3} wirft sich den Umhang über, schleicht die knarrende Treppe hinab und tritt hinaus in die kalte Nachtluft. Auf dem Platz stehen die Gestalten im Kreis, weiße Roben mit goldenem Saum, und vor ihnen türmen sich Reisigbündel. Einer hält eine Fackel, ein anderer liest mit schneidender Stimme aus einem Buch. Als sie {hero:select_hero_3} bemerken, verstummen sie. Ihr Anführer, ein hagerer Mann mit der flammenden Sonne auf der Brust, hebt die Hand. „Geh zurück in dein Bett, Fremder. Dies ist eine Sache des Lichts.“",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "„Eine Sache des Lichts?“, erwidert {hero:select_hero_3} ruhig. „Ihr schleicht um Mitternacht durch eine schlafende Stadt und zündet Feuer, damit sich die Leute fürchten. Praios’ Licht scheint am Tag, für alle sichtbar. Was Ihr tut, tut Ihr im Dunkeln – wie Diebe. Und wen wollt Ihr heute Nacht richten? Ohne Anklage, ohne Urteil, ohne einen Geweihten, der Recht spricht?“",
+     "next": {
+      "out": "hidden_check_2"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "Ein Murmeln geht durch den Kreis. Ein junger Bannstrahler senkt die Fackel und sieht unsicher zu seinem Anführer. „Vielleicht ist das nicht der rechte Weg, Bruder“, murmelt er. Eine Frau nickt und tritt einen Schritt zurück. Der Anführer starrt {hero:select_hero_3} lange an, dann zischt er: „Wir sehen uns wieder.“ Er tritt die Fackel aus. Einer nach dem anderen verschwinden die weißen Roben in den Gassen, die Reisigbündel bleiben unberührt zurück. {hero:select_hero_3} kehrt ins Zimmer zurück, und der Rest der Nacht bleibt ruhig.",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "In Gashok haben wir nachts Bannstrahler des Praios dabei gestört, auf dem Platz ein Feuer zu entzünden. Sie sind abgezogen – aber ihr Anführer will uns wiedersehen.",
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "gashok_ritual_inquisitors_recognized",
+     "value": true,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "gashok_ritual_inquisitors_not_recognized",
+     "value": false,
+     "next": {
+      "out": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "select_hero_3",
+     "stat": "ap",
+     "amount": "+15",
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "gashok_ritual_state",
+     "op": "set",
+     "value": 255,
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text": "„Hört ihr den Fremden?“, höhnt der Anführer. „So spricht, wer das Licht scheut.“ Zwei der Gestalten treten mit erhobenen Knüppeln vor, und {hero:select_hero_3} zieht sich hastig ins Haus zurück. Vom Fenster aus seht Ihr, wie der Mann die Fackel senkt.",
+     "next": {
+      "out": "media_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "gashok.G17",
+   "title": "G17 · Lynchmob in der Herberge",
+   "notes": "Mit `game_arrested_by_patrol` ≠ 0 zwingt Godot die Gruppe beim Betreten der Herberge sofort zur Übernachtung. Zwischensequenz (GASBACK.NVF mit GASHOK1.ACE … GASHOK10.ACE) mit Untertiteln SEQ20–SEQ29; SEQ29 nur mit Dokument. A64 aus (G20.3, Forum C-15): ohne Dokument keine Hinrichtung – Prügel, alles Geld weg, Hausverbot in Gashoks Herbergen und Läden (Merker GASHOK_HAUSVERBOT, BuildingScreen), bis die Gruppe das Dokument vorzeigt.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 11,
+    "text": 11,
+    "mc": 2,
+    "effect": 6,
+    "comment": 2,
+    "set_flag": 9,
+    "counter": 5,
+    "hidden_check": 1,
+    "diary": 3,
+    "media": 2,
+    "end": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Übernachten in „Dach und Fach“ oder „Alle Wege“ (je durchlaufener Mitternacht)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "or",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_murder_pursuit_days",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "game_arrested_by_patrol",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "if_3"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 297,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_11",
+      "true": "media_2"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "no_extra_probes",
+       "value": false
+      }
+     ],
+     "next": {
+      "false": "if_2",
+      "true": "if_4"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text": "Mitten in der Nacht schreckt Ihr hoch: Unten poltert es, Stiefel trampeln über die Dielen, und Fackelschein flackert durch die Ritzen der Tür. Auf der Treppe drängen sich Leute aus Gashok – Fischer, Gerber, Mägde, manche noch im Nachthemd, alle mit Knüppeln, Mistgabeln oder Fackeln in den Fäusten. „Da drin sind sie, die Mörder!“, kreischt eine Frau. „Holt sie raus!“ Wollt Ihr",
+     "next": {
+      "out": "mc_1"
+     }
+    },
+    "mc_1": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "zu den Leuten sprechen?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "abwarten?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "if_9",
+      "o1": "hidden_check_1"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 297,
+          "count": 1
+         }
+        ]
+       },
+       "value": false
+      },
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "79",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text": "Schon als Ihr das Zimmer genommen habt, wollte Euch der Wirt den Schlüssel nicht recht aushändigen. „Ich würde heute abschließen“, murmelte er und polierte dabei einen Krug, der längst sauber war. „Zweimal. Ich sage ja nichts. Ich sage nur: Meine Frau schläft heute bei ihrer Mutter.“\nNun steht Ihr vor der Tür Eures Zimmers. Das Schloss ist so alt, dass man es mit einem strengen Blick öffnen könnte. Wollt Ihr",
+     "next": {
+      "out": "mc_2"
+     }
+    },
+    "mc_2": {
+     "type": "mc",
+     "options": [
+      {
+       "id": "o1",
+       "text": "die Tür mit Claudibus versiegeln?",
+       "requires": null,
+       "unavailable": "hide"
+      },
+      {
+       "id": "o2",
+       "text": "Euch schlafen legen?",
+       "requires": null,
+       "unavailable": "hide"
+      }
+     ],
+     "next": {
+      "o2": "text_1",
+      "o1": "if_5"
+     }
+    },
+    "if_5": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_castable",
+       "args": [
+        "79",
+        "7"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_3",
+      "true": "effect_1"
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text": "Für Claudibus braucht es hier 7 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
+     "next": {
+      "out": "text_2"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "engine",
+     "name": "cast_spell",
+     "args": [
+      "79",
+      "7",
+      "0"
+     ],
+     "next": {
+      "out": "if_6"
+     }
+    },
+    "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_succeeded",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "if_7",
+      "true": "text_5"
+     }
+    },
+    "if_7": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "spell_failed",
+       "args": [
+        "effect_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "text_4"
+     }
+    },
+    "text_4": {
+     "type": "text",
+     "text": "{hero:effect_1} legt die Hand auf das Holz. Es knackt vielversprechend, dann fällt innen die Klinke ab. Ihr stellt einen Stuhl davor. Er hat drei Beine.",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "if_8": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_inn_door_sealed_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_2",
+      "false": "comment_1"
+     }
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {
+      "out": "text_1"
+     }
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "effect_1",
+     "stat": "ap",
+     "amount": "+20",
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_inn_door_sealed_ap",
+     "value": true,
+     "next": {
+      "out": "comment_1"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text": "{hero:effect_1} legt die Hand auf das Holz. Es knackt, die Bretter rücken zusammen wie frierende Schafe, und wo eben noch ein Schlüsselloch war, ist jetzt Tür. Durch die kommt heute niemand. Sehr zufrieden legt Ihr Euch schlafen. Das Fenster steht offen, der frischen Luft wegen.",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_door_sealed",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "if_8"
+     }
+    },
+    "if_9": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "tmp_door_sealed",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "true": "text_6",
+      "false": "if_2"
+     }
+    },
+    "text_6": {
+     "type": "text",
+     "text": "Fäuste hämmern gegen die Tür, dann Knüppel, dann etwas Schweres, das vor Schmerz aufschreit. Die Tür bewegt sich nicht einen Fingerbreit. Draußen wird beraten. Es wird still, und Ihr nickt Euch schon zu, da schlägt unter dem Fenster eine Leiter an die Hauswand.\n„Die haben ja gar nicht zugemacht!“, ruft eine Stimme, ehrlich empört. Einer nach dem anderen klettern die Leute von Gashok ins Zimmer. Der Letzte schließt das Fenster hinter sich, weil es zieht.",
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "hidden_check_1": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "skill",
+      "id": 19,
+      "modifier": 5
+     },
+     "performer": "best",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "text_7",
+      "fail": "text_10"
+     }
+    },
+    "if_10": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_lynch_mob_calmed_ap",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "effect_3",
+      "false": "comment_2"
+     }
+    },
+    "comment_2": {
+     "type": "comment",
+     "text": "weiter",
+     "next": {}
+    },
+    "effect_3": {
+     "type": "effect",
+     "target": "ref",
+     "ref": "hidden_check_1",
+     "stat": "ap",
+     "amount": "+65",
+     "next": {
+      "out": "set_flag_2"
+     }
+    },
+    "set_flag_2": {
+     "type": "set_flag",
+     "flag": "gashok_lynch_mob_calmed_ap",
+     "value": true,
+     "next": {
+      "out": "comment_2"
+     }
+    },
+    "text_7": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} reißt die Tür auf und tritt den Leuten mit erhobenen, leeren Händen entgegen. Für einen Herzschlag ist es still – mit so viel Kühnheit hat niemand gerechnet. „Bürger von Gashok!“, ruft {hero:hidden_check_1} mit fester Stimme. „Ihr sucht einen Mörder. Das ist recht und billig, denn vergossenes Blut schreit nach Gerechtigkeit. Doch sagt mir: Wer von Euch hat gesehen, wie wir die Tat begingen? Wer von Euch kann vor Praios’ Antlitz schwören, dass wir es waren?“",
+     "next": {
+      "out": "text_8"
+     }
+    },
+    "text_8": {
+     "type": "text",
+     "text": "Ein Murmeln geht durch die Menge. Ein bulliger Gerber mit fleckiger Lederschürze schiebt sich nach vorn. „Alle sagen es!“, brüllt er. {hero:hidden_check_1} hält seinem Blick stand. „Alle sagen es – und morgen sagen alle, dass Gashok Unschuldige erschlagen hat, während der wahre Mörder in seinem Bett lag und lachte. Wollt Ihr ihm diesen Gefallen tun? Wollt Ihr vor Boron treten, mit Blut an den Händen, von dem Ihr nicht wisst, ob es schuldiges ist? Die Zwölfe sehen alles – auch das, was Ihr in dieser Nacht tut.“",
+     "next": {
+      "out": "text_9"
+     }
+    },
+    "text_9": {
+     "type": "text",
+     "text": "Der Gerber öffnet den Mund und schließt ihn wieder. Weiter hinten lässt eine alte Frau ihre Mistgabel sinken und schlägt das Zeichen der Zwölfe. „Das ist wahr“, sagt jemand leise, „gesehen hat es keiner.“ Einer nach dem anderen senken die Leute ihre Knüppel, und die Fackeln wandern die Treppe hinab, bis zuletzt nur noch der Gerber dasteht. „Wir behalten Euch im Auge“, knurrt er – dann schlurft auch er murrend davon. Unten fällt die Tür ins Schloss, und es wird still in der Herberge.",
+     "next": {
+      "out": "diary_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text": "In Gashok stand nachts ein Mob vor unserer Tür. Mit klugen Worten haben wir die Leute zur Vernunft gebracht – sie sind abgezogen, und niemand jagt uns mehr.",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "game_murder_pursuit_days",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "set_flag_3"
+     }
+    },
+    "set_flag_3": {
+     "type": "set_flag",
+     "flag": "game_arrested_by_patrol",
+     "value": false,
+     "next": {
+      "out": "set_flag_4"
+     }
+    },
+    "set_flag_4": {
+     "type": "set_flag",
+     "flag": "game_patrol_defeated",
+     "value": false,
+     "next": {
+      "out": "if_10"
+     }
+    },
+    "text_10": {
+     "type": "text",
+     "text": "{hero:hidden_check_1} tritt den Leuten entgegen und hebt beschwichtigend die Hände. „Bürger von Gashok, hört mich an! Wir sind keine …“ Weiter kommt {hero:hidden_check_1} nicht. Ein fauliger Kohlkopf fliegt knapp am Ohr vorbei, und das Gebrüll der Menge verschluckt jedes weitere Wort. „Lügner!“ – „Mörderpack!“ – „Schlagt sie tot!“ Die Ersten drängen schon durch die Tür.",
+     "next": {
+      "out": "if_9"
+     }
+    },
+    "if_11": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "rule_option",
+       "option": "gashok_lynch_execution",
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "media_1",
+      "false": "text_11"
+     }
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "cutscene",
+     "file": "gashok_lynch_mob",
+     "index": 0,
+     "next": {
+      "out": "effect_4"
+     }
+    },
+    "effect_4": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-50",
+     "next": {
+      "out": "counter_3"
+     }
+    },
+    "counter_3": {
+     "type": "counter",
+     "counter": "game_party_check_requested",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "game_over",
+     "next": {}
+    },
+    "text_11": {
+     "type": "text",
+     "text": "Mitten in der Nacht wird die Tür aufgerissen. Eine aufgebrachte Menge stürmt herein, zerrt Euch aus den Betten und prügelt mit Knüppeln und Fäusten auf Euch ein. »Mörderpack!« Als die Leute endlich von Euch ablassen, nehmen sie Euch jede Münze ab und werfen Euch auf die Straße. »Lasst Euch in keiner Herberge und keinem Laden dieser Stadt mehr blicken – es sei denn, Ihr könnt Eure Unschuld beweisen!«",
+     "next": {
+      "out": "effect_5"
+     }
+    },
+    "effect_5": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "le",
+     "amount": "-(1W3+2)",
+     "next": {
+      "out": "effect_6"
+     }
+    },
+    "effect_6": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "money",
+     "amount": "=0",
+     "next": {
+      "out": "set_flag_5"
+     }
+    },
+    "set_flag_5": {
+     "type": "set_flag",
+     "flag": "gashok_lynch_banned",
+     "value": true,
+     "next": {
+      "out": "diary_2"
+     }
+    },
+    "diary_2": {
+     "type": "diary",
+     "text": "In Gashok hält man uns für Mörder. Man hat uns verprügelt und ausgeraubt; keine Herberge und kein Laden der Stadt nimmt uns mehr auf, solange wir unsere Unschuld nicht beweisen können.",
+     "next": {
+      "out": "counter_4"
+     }
+    },
+    "counter_4": {
+     "type": "counter",
+     "counter": "game_murder_pursuit_days",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "set_flag_6"
+     }
+    },
+    "set_flag_6": {
+     "type": "set_flag",
+     "flag": "game_arrested_by_patrol",
+     "value": false,
+     "next": {
+      "out": "set_flag_7"
+     }
+    },
+    "set_flag_7": {
+     "type": "set_flag",
+     "flag": "game_patrol_defeated",
+     "value": false,
+     "next": {}
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "cutscene",
+     "file": "gashok_lynch_mob",
+     "index": 1,
+     "next": {
+      "out": "diary_3"
+     }
+    },
+    "diary_3": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "INN.LTX",
+       "index": 75
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     }
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "game_murder_pursuit_days",
+     "op": "set",
+     "value": 0,
+     "next": {
+      "out": "set_flag_8"
+     }
+    },
+    "set_flag_8": {
+     "type": "set_flag",
+     "flag": "game_arrested_by_patrol",
+     "value": false,
+     "next": {
+      "out": "set_flag_9"
+     }
+    },
+    "set_flag_9": {
+     "type": "set_flag",
+     "flag": "game_patrol_defeated",
+     "value": false,
+     "next": {}
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-8",
+   "title": "G18-8 · Wohnhaus mit Ratschlag 8",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (16, 3)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_8_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 32
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 207
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 33
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_8_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 207
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 33
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-9",
+   "title": "G18-9 · Wohnhaus mit Ratschlag 9",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (6, 7)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_9_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 34
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 208
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 35
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_9_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 208
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 35
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-10",
+   "title": "G18-10 · Wohnhaus mit Ratschlag 10",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (6, 17)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_10_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 36
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 209
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 37
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_10_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 209
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 37
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-11",
+   "title": "G18-11 · Wohnhaus mit Ratschlag 11",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (12, 25)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_11_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 38
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 210
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 39
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_11_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 210
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 39
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-12",
+   "title": "G18-12 · Wohnhaus mit Ratschlag 12",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (15, 8)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_12_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 40
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 211
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 41
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_12_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 211
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 41
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-13",
+   "title": "G18-13 · Wohnhaus mit Ratschlag 13",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (9, 3)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_13_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 42
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 212
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 43
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_13_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 212
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 43
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-14",
+   "title": "G18-14 · Wohnhaus mit Ratschlag 14",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (17, 24)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_14_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 44
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 213
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 45
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_14_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 213
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 45
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G18-15",
+   "title": "G18-15 · Wohnhaus mit Ratschlag 15",
+   "notes": "Die Koordinate ist die Standposition der Gruppe, nicht das Hausfeld. Erster Besuch: Ratschlag, danach H49.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "if": 1,
+    "text": 2,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Schritt in eine nicht belegte Hausfront, Gruppe steht auf (8, 24)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "gashok_advice_house_15_visited",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "text_2"
+     }
+    },
+    "text_1": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 46
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     },
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 214
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 47
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "gashok_advice_house_15_visited",
+     "value": true,
+     "next": {}
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 49
+      }
+     ],
+     "next": {},
+     "image": {
+      "file": "HEADS.NVF",
+      "index": 214
+     },
+     "title_ref": [
+      {
+       "file": "GETOFF.LTX",
+       "index": 47
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gashok.G19",
+   "title": "G19 · Folgen außerhalb der Stadt (Verweis)",
+   "notes": "`game_murder_pursuit_days` = 1 und weniger als 5 Begegnungen (`game_bailiff_patrol_count`): Patrouille der Büttel aus Gashok – umgesetzt in reise_abschnitte (G-Patrouille). Artherions Hütte: reise_punkte P87.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §6",
+   "next_ids": {
+    "comment": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "comment_1"
+     },
+     "where": "Überlandreise"
+    },
+    "comment_1": {
+     "type": "comment",
+     "text": "Verweis: siehe reise_abschnitte.devt (G-Patrouille) und reise_punkte.devt (P87).",
+     "next": {}
+    }
+   }
+  }
+ ]
+}
