@@ -1359,6 +1359,7 @@ func _check_ai_improved(screen: FightScreen) -> void:
 	var ai := screen.ai
 	var healer := screen.spawn_enemy(46, Vector2i(14, 12), false)
 	var balsam: Spell = screen.magic.monster_spells[6]
+	var saved_ai := Settings.rules.original_ai
 	Settings.rules.original_ai = true
 	if ai._monster_filter(healer, balsam) >= 0:
 		_fail("KI original: Balsam auf die eigene Seite ist brauchbar")
@@ -1389,7 +1390,7 @@ func _check_ai_improved(screen: FightScreen) -> void:
 	await ai.take_turn(robber)
 	if robber.missiles_left == robber.enemy.missiles:
 		_fail("Verbesserte KI: Schütze weicht nicht zurück und schießt nicht (Feld %s)" % robber.cell)
-	Settings.rules.original_ai = true
+	Settings.rules.original_ai = saved_ai
 
 
 ## Ecliptifactus (ABWEICHUNGEN_DSA2.md A7). DSA2: Zähler sinkt je Phase, Meldung SPELLS 88 lässt

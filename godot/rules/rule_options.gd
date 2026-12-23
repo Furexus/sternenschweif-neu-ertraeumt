@@ -10,7 +10,7 @@ extends Resource
 ## Autoload `Settings`.
 ##
 ## **Empfohlen** (Nutzerentscheidung 14.11.2026, Startbildschirm „Neues Spiel“, G13.1): echte Fehler behoben, die
-## bewusste Spielbalance von DSA2 bleibt – DSA2 bei `RECOMMENDED_DSA2` (A1, A3, A4, A5, A6, A7, A9, A26), sonst
+## bewusste Spielbalance von DSA2 bleibt – DSA2 bei `RECOMMENDED_DSA2` (A1, A3, A4, A5, A9, A26 …), sonst
 ## Regelwerk bzw. Ergänzung (auch A28 modern und A29 freie Verteilung der Würfe).
 
 enum Preset { DSA2, RULEBOOK, RECOMMENDED, CUSTOM }
@@ -23,7 +23,7 @@ enum BoardWeather { ORIGINAL, SNOW_ONLY, MODERN }
 
 ## Schalter, die bei „Empfohlen“ auf DSA2 bleiben (Spielbalance, keine Fehler)
 const RECOMMENDED_DSA2: Array[StringName] = [&"hero_attack_bonus", &"attack_base_from_parry_formula",
-	&"no_double_one_success", &"throwing_dagger_plus_nine", &"original_ai",
+	&"no_double_one_success", &"throwing_dagger_plus_nine",
 	&"no_single_one_success", &"full_skill_income", &"carrying_dsa2",
 	# Nutzerentscheidung 20.11.2026 (G15.6, F20): Standard wie das Original
 	&"impossible_march_spoils_night",
@@ -120,7 +120,8 @@ const CHOICES := {  # TR
 ## A6: Die Kampf-KI handelt wie in DSA2, mit ihren Lücken (z. B. Gegner sprechen nie Sprüche auf die
 ## eigene Seite, Zauberziele werden erst nach der Wahl geprüft). Ergänzung: „Verbesserte KI“
 ## (`FightAI`, docs/formate/KAMPF_UI.md 9).
-@export var original_ai := true
+## „Empfohlen“ ist seit 0.9.1.5 die verbesserte KI (Nutzerentscheidung 23.12.2026).
+@export var original_ai := false
 ## A7: Ecliptifactus belebt keinen Schatten, sondern verdoppelt n Runden lang den Waffenschaden
 ## des Zaubernden. Regelwerk: Der Schatten erhebt sich als eigener Kämpfer
 ## (`CombatMagicDSA2._ecliptifactus_shadow`, ABWEICHUNGEN_DSA2.md).
