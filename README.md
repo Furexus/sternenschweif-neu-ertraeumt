@@ -130,6 +130,6 @@ Auch dafür brauchst du die Originaldaten. Für die Entwicklung legst du sie nac
 - **Fremde Inhalte:** Schrift „Comfortaa“ (SIL Open Font License 1.1), Schrift „Celtic Time“ von LunarRay
   (gemeinfrei, die ergänzten Zeichen ebenso), gemeinfreie Klänge überwiegend von freesound.org; die vollständige
   Liste steht in [`CREDITS.md`](CREDITS.md) und im Spiel unter „Credits des Ports“.
-- „Das Schwarze Auge“ ist eine eingetragene Marke der Ulisses Spiele GmbH, Waldems. *Sternenschweif* © Attic
+- DAS SCHWARZE AUGE, AVENTURIEN, DERE, MYRANOR, THARUN, UTHURIA, RIESLAND und THE DARK EYE sind eingetragene Marken der Ulisses Spiele GmbH, Waldems. *Sternenschweif* © Attic
   Entertainment Software, 1994. Dieses Projekt ist ein inoffizielles Fanprojekt und steht mit den Rechteinhabern in
   keiner Verbindung.
