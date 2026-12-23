@@ -6,7 +6,7 @@
 
 **Ein Godot-Port von *Das Schwarze Auge: Sternenschweif* (Attic, 1994)**
 
-[**⬇ Herunterladen**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases) · [Installation](ANLEITUNG.md) · [Fehler melden](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇬🇧 English](README.en.md)
+[**⬇ Herunterladen**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases) · [Installation](ANLEITUNG.md) · [Einstieg für DSA-Veteranen](VETERANEN.md) · [Fehler melden](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇬🇧 English](README.en.md)
 
 Version 0.9 (Beta) · Windows · Deutsch und Englisch
 
@@ -40,6 +40,9 @@ zahlreiche Fehler des Originals behoben – und auf Wunsch Schalter für Schalte
 ## Was ist neu?
 
 Alles aufzuzählen sprengt jeden Rahmen – hier das Wichtigste. *(optional)* heißt: lässt sich in den Optionen abschalten.
+
+**Du kennst das Original schon?** Im [Einstieg für DSA-Veteranen](VETERANEN.md) steht genauer, was neu ist und wie du es auslöst:
+Wetter, Kampf, Magie, Talente, neue Gegner und Ereignisse (Spoiler sind eingeklappt).
 
 ### Oberfläche und Helden
 
@@ -81,7 +84,7 @@ Alles aufzuzählen sprengt jeden Rahmen – hier das Wichtigste. *(optional)* he
 ### Regeln
 
 - **Zahlreiche Fehler und Exploits behoben**, Klassen ausbalanciert (z. B. Druide und Hexe).
-- **Modern oder Original – du entscheidest:** 126 Regelschalter stellen einzelne Spielmechaniken um. Wer Sternenschweif
+- **Modern oder Original – du entscheidest:** 127 Regelschalter stellen einzelne Spielmechaniken um. Wer Sternenschweif
   möglichst wie 1994 spielen will, stellt alle auf „DSA2“.
 
 ## Stand: Version 0.9 (Beta)

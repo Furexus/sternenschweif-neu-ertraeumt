@@ -84,7 +84,7 @@ Far too much to list everything, so here are the highlights. *(optional)* means 
 ### Rules
 
 - **Many bugs and exploits fixed**, classes rebalanced (e.g. druid and witch).
-- **Modern or original – your choice:** 126 rule switches change individual game mechanics. If you want Star Trail as close
+- **Modern or original – your choice:** 127 rule switches change individual game mechanics. If you want Star Trail as close
   to 1994 as possible, set them all to “DSA2”.
 
 ## Status: version 0.9 (beta)
