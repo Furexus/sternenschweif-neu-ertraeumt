@@ -143,13 +143,20 @@ static func setup(scene: FightScene, map_name: String, travel_landscape: String,
 	var themes := themes_here(scene, map_name, travel_landscape)
 	var winter := is_winter(scene, themes)
 	var snow := winter and FightWeather.snowy_boards()
+	var dry := Settings.rules.no_fight_water
 	if scene.shuffle_decor or scene.has_meta(&"plan") or not place.is_empty():
 		clear(scene)
-		apply(scene, plan(scene, themes, randi(), place, snow))
-	elif snow and not scene.decor_placements.is_empty():
+		apply(scene, plan(scene, themes, randi(), place, snow, dry))
+	elif not scene.decor_placements.is_empty() and (snow or dry and has_water(scene.decor_placements)):
+		# feste Bretter: mit Schnee bzw. ohne Wasser (A129) neu verteilt, immer gleich
 		clear(scene)
-		apply(scene, plan(scene, themes, scene.fight_id, board(scene.fight_id).get("place", []), true))
+		apply(scene, plan(scene, themes, scene.fight_id, board(scene.fight_id).get("place", []), snow, dry))
 	_freeze(scene, winter)
+
+
+## Liegt Wasser, Furt oder Sumpf in der Verteilung?
+static func has_water(placements: Array) -> bool:
+	return placements.any(func(entry: Dictionary) -> bool: return entry.name in ["~water", "~ford", "~swamp"])
 
 
 ## Winter in der Landschaft: Schnee (Schalter A123) und Eis auf dem Wasser
@@ -272,9 +279,11 @@ static func _tiles_of(tile_set: TileSet, decor_name: String) -> Array:
 
 # --- Verteilen ----------------------------------------------------------------------------------------------------------
 
-## Was wohin kommt (Eingabe für `apply`); das Brett muss dabei im Original stehen. `fixed` = [[Name, x, y], …] zuerst.
-static func plan(scene: FightScene, themes: PackedStringArray, seed_value: int, fixed: Array = [], winter := false) -> Array:
+## Was wohin kommt (Eingabe für `apply`); das Brett muss dabei im Original stehen. `fixed` = [[Name, x, y], …] zuerst; `dry`: ohne
+## Wasser und Sumpf (A129)
+static func plan(scene: FightScene, themes: PackedStringArray, seed_value: int, fixed: Array = [], winter := false, dry := false) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var planner := FightDecorPlanner.new(scene, themes, rng, winter)
+	planner.dry = dry
 	return planner.run(fixed)

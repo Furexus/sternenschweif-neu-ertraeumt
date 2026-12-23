@@ -953,9 +953,8 @@ func _start_turn(slot: FightHeroSlot) -> void:
 func _resume_turn() -> void:
 	for slot in _hero_slots():
 		if slot.slot == int(_restore.get("active_slot", -1)):
+			slot.bp = int(_restore.get("bp_left", slot.bp))
 			_start_turn(slot)
-			bp_left = int(_restore.get("bp_left", bp_left))
-			_show_menu()
 			return
 	_next_phase()
 
@@ -1548,8 +1547,14 @@ func _set_portrait(portrait: TextureRect, texture: Texture2D, bars: Array) -> vo
 
 
 ## Menü zeigen. Rote Hinweisfelder („hier müsstest du stehen“) bleiben stehen, bis eine Handlung
-## gewählt wird.
+## gewählt wird. Wie im Original gibt es das Menü nur mit mindestens 1 BP: Bei 0 BP endet der Zug von selbst, auch
+## „Sichern“ geht dann nicht mehr (F100, Testspieler 23.12.2026).
 func _show_menu() -> void:
+	if bp_left <= 0:
+		mode = Mode.BUSY
+		_menu.hide()
+		end_turn.call_deferred()
+		return
 	mode = Mode.MENU
 	_show_target_figure(null)
 	%Title.format_args = [bp_left]

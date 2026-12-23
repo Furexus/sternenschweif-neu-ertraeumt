@@ -31,6 +31,8 @@ var _wall_fields := {}
 var _styled := {}
 var _doors := {}
 var _ground: FightGroundPlanner
+## Ohne Wasser und Sumpf (Schalter A129)
+var dry := false
 var _out: Array = []
 ## Zusammenhang der begehbaren Felder je Figurengröße 1–3 (Zahl der Teile)
 var _parts: Array[int] = [0, 0, 0, 0]

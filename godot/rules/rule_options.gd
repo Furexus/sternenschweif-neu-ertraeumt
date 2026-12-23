@@ -466,6 +466,9 @@ const CHOICES := {  # TR
 ## A122 (Nutzerwunsch 22.12.2026): Kampffelder nur mit den Objekten des Originals. Modern: Teile davon sind gegen eigene
 ## Varianten mit denselben Feldern getauscht, dazu Zusätze, Wandschmuck und flache Zier (`FightDecor`). Unabhängig von A121.
 @export var no_new_decorations := false
+## A129 (Nutzerwunsch 23.12.2026): Keine Bäche, Teiche und Sumpflöcher auf den Kampffeldern, die übrige neue Dekoration bleibt.
+## Modern: Wasser wie bisher (nur mit A122).
+@export var no_fight_water := false
 ## A124 (Nutzerwunsch 22.12.2026): Im Winter trägt das Eis auf Flüssen, Teichen und Sümpfen immer. Modern: es kann brechen –
 ## Schwimmen +3 oder 2W6 SP, nach dem Kampf drohen Frostschäden (`FightTerrain`, `ColdBath`). Wasser gibt es nur mit A122.
 @export var ice_never_breaks := false
@@ -561,7 +564,7 @@ const CATEGORIES: Array = [  # TR
 			&"confusion_minus_two", &"skelettarius_fifteen_ae"]],
 		["Heilkunde", [&"healing_arts_original"]],
 		["Gegner", [&"original_ai", &"fled_enemies_no_ap"]],
-		["Kampffeld", [&"no_new_decorations", &"fight_weather", &"ice_never_breaks", &"no_fight_pickup"]],
+		["Kampffeld", [&"no_new_decorations", &"no_fight_water", &"fight_weather", &"ice_never_breaks", &"no_fight_pickup"]],
 	]],
 	["Proben und Würfel", [
 		["Erfolg und Misserfolg", [&"no_double_one_success", &"no_single_one_success", &"zero_result_success"]],
@@ -717,6 +720,7 @@ const LABELS := {  # TR
 	&"animal_fights_as_text": "Kämpfe gegen Bären",
 	&"no_new_monsters": "Neue Gegner",
 	&"no_new_decorations": "Neue Dekorationen",
+	&"no_fight_water": "Wasser auf Kampffeldern",
 	&"fight_weather": "Wettereffekte im Kampf",
 	&"ice_never_breaks": "Wasser als Eis im Winterkampf",
 	&"no_tavern_brawls": "Tavernenraufereien",
@@ -864,6 +868,9 @@ const SIDES := {  # TR
 	&"no_new_decorations": [
 		"Die Kampffelder zeigen nur die Bäume, Felsen und Mauern des Originals.",
 		"Abwechslungsreiche Kampffelder: neue Bäume, Felsen, Sträucher und Mauern, dazu passend zum Ort Fässer, Wagen, Zelte, Möbel, Säulen, Kohlebecken und vieles mehr. Mauern gibt es aus Fachwerk, Ziegeln, Bruchstein, Marmor und mehr. Bäche, Teiche und Sümpfe liegen im Weg: Wer hineingeht, muss schwimmen können. Zufallskämpfe sehen jedes Mal anders aus. Ein Durchgang bleibt immer frei."],
+	&"no_fight_water": [
+		"Auf den Kampffeldern gibt es keine neuen Bäche, Teiche und Sumpflöcher. Die übrigen neuen Dekorationen bleiben.",
+		"Bäche, Teiche und Sumpflöcher liegen auf manchen Kampffeldern im Weg: Wer hineingeht, muss schwimmen können. Das gilt nur, wenn auch „Neue Dekorationen“ modern eingestellt ist."],
 	&"no_broom_flight": [
 		"Auch eine Hexe muss über Gruben springen, durch Furten waten, über Eis balancieren und klettern wie alle anderen.",
 		"Trägt eine Hexe ihren Hexenbesen bei sich, fliegt sie über Gruben, Wasser, Eis, Geröll und Kletterstellen hinweg – ohne Probe."],
@@ -1222,6 +1229,7 @@ const IDS := {
 	&"animal_fights_as_text": "A120",
 	&"no_new_monsters": "A121",
 	&"no_new_decorations": "A122",
+	&"no_fight_water": "A129",
 	&"fight_weather": "A123",
 	&"ice_never_breaks": "A124",
 	&"no_fight_pickup": "A125",

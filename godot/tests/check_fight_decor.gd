@@ -13,6 +13,7 @@ var _part := 0
 var _parts_total := 1
 var _waters := 0
 var _furniture := 0
+var _dried := 0
 
 
 func _ready() -> void:
@@ -106,14 +107,45 @@ func _check_scenes(seeds: int) -> void:
 			_expect(_state(scene) == state, "Kampf %d: geladen wie gespeichert" % int(fight.nr))
 			FightDecor.clear(scene)
 			_expect(_state(scene) == original, "Kampf %d: wieder original" % int(fight.nr))
+			# A129: dieselbe Verteilung ohne Wasser, sonst nach denselben Regeln
+			var dry_placements := FightDecor.plan(scene, scene.decor_themes, int(fight.nr) * 1000 + i, [], false, true)
+			_expect(not FightDecor.has_water(dry_placements) and not dry_placements.is_empty(), "Kampf %d: ohne Wasser" % int(fight.nr))
+			FightDecor.apply(scene, dry_placements)
+			_compare(int(fight.nr), scene, original, _state(scene), dry_placements, used)
+			FightDecor.clear(scene)
 			count += 1
 		scene.free()
+		if FightDecor.has_water(shown):
+			_check_dry_setup(int(fight.nr))
 	print("%d Verteilungen geprüft, je %.0f ms" % [count, planning / 1000.0 / maxi(count, 1)])
 	print("%d Bretter mit Wasser, %d Möbel an Wänden" % [_waters, _furniture])
+	print("%d feste Bretter mit Wasser, mit A129 trocken" % _dried)
 	_expect(_waters > 0 and (_furniture > 0 or _parts_total > 1), "Wasser und Wandmöbel kommen vor")
 	var unused := FightDecor.data().keys().filter(func(key: String) -> bool:
 		return not used.has(key) and not key.ends_with("_snow") and FightDecor.data()[key]["class"] != "masonry")
 	print("%d von %d Dekorationen kamen vor; nicht: %s" % [used.size(), FightDecor.data().size(), ", ".join(unused)])
+
+
+## Schalter A129 beim Kampfbeginn: das feste Brett verliert sein Wasser, behält aber Dekoration; ohne Schalter bleibt es
+func _check_dry_setup(number: int) -> void:
+	_dried += 1
+	var saved_rule: bool = Settings.rules.no_fight_water
+	for dry: bool in [false, true]:
+		Settings.rules.no_fight_water = dry
+		var scene: FightScene = (load(Database.fight_scene_path(number)) as PackedScene).instantiate()
+		scene.shuffle_decor = false
+		var before := scene.decor_placements.duplicate(true)
+		var winter := FightWeather.forced_snow
+		FightWeather.forced_snow = 0
+		FightDecor.setup(scene, "", "", true, {})
+		FightWeather.forced_snow = winter
+		if dry:
+			_expect(not FightDecor.has_water(scene.decor_placements) and not scene.decor_placements.is_empty()
+				and not (scene.get_node("%Ground") as FightGround).has_deep_water(), "Kampf %d: Schalter A129 nimmt das Wasser weg" % number)
+		else:
+			_expect(scene.decor_placements == before, "Kampf %d: ohne Schalter bleibt das Wasser" % number)
+		scene.free()
+	Settings.rules.no_fight_water = saved_rule
 
 
 func _state(scene: FightScene) -> Dictionary:

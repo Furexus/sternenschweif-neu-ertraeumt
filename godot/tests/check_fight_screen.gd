@@ -212,9 +212,15 @@ func _check_move(screen: FightScreen) -> void:
 	await screen._walk()
 	if slot.cell != path[bp - 1]:
 		_fail("Held steht auf %s statt %s" % [slot.cell, path[bp - 1]])
-	if screen.bp_left != 0 or not screen._move_option.disabled:
-		_fail("nach dem Laufen noch %d BP, Bewegen %s" % [screen.bp_left,
-				"gesperrt" if screen._move_option.disabled else "frei"])
+	# F100: ohne BP kein Menü (auch kein „Sichern“), der Zug endet von selbst und der nächste Held ist dran
+	if screen.bp_left != 0 or screen._menu.visible:
+		_fail("nach dem Laufen noch %d BP, Menü %s" % [screen.bp_left, "offen" if screen._menu.visible else "zu"])
+	for i in 300:
+		if screen._menu.visible:
+			break
+		await get_tree().process_frame
+	if not screen._menu.visible or screen.bp_left <= 0 or slot.bp != 0 or slot.last_action == FightHeroSlot.Action.GUARD:
+		_fail("Zug endet bei 0 BP nicht von selbst (Menü %s, %d BP)" % [screen._menu.visible, screen.bp_left])
 	await _save("fight_screen_walked.png")
 
 

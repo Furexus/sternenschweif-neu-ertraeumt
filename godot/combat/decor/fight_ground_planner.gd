@@ -30,11 +30,13 @@ func run() -> void:
 		_way(FightGround.Kind.COBBLES)
 	elif _chance(DIRT):
 		_way(FightGround.Kind.DIRT)
-	if _chance(RIVER):
+	if _planner.dry:
+		pass   # A129: nur Wege, kein Wasser
+	elif _chance(RIVER):
 		_river()
 	elif _chance(POND):
 		_pond(WATER, _rng.randf_range(1.6, 3.0))
-	if _chance(BOG):
+	if not _planner.dry and _chance(BOG):
 		for i in _rng.randi_range(2, 4):
 			_pond(FightGround.Kind.SWAMP, _rng.randf_range(1.1, 2.2))
 	for ground_name: String in FightGround.NAMES:
