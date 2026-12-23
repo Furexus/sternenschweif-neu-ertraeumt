@@ -31,7 +31,7 @@ ZIEL = REPO / "build" / "spiel" / "einrichtung"
 WERKZEUGE = ["einrichtung.py", "cd_abbild.py", "cd_laufwerk.py", "godot_export.py", "quellen.py"]
 ## Standardbibliotheken, die die Werkzeuge der Pipeline benutzen (PyInstaller sieht sie nicht, weil die Werkzeuge
 ## erst zur Laufzeit aus der Projektkopie geladen werden)
-VERSTECKT = ["argparse", "base64", "bisect", "collections", "csv", "ctypes", "datetime", "functools", "glob", "hashlib",
+VERSTECKT = ["argparse", "base64", "bisect", "collections", "concurrent.futures", "csv", "ctypes", "datetime", "functools", "glob", "hashlib",
              "html", "io", "itertools", "json", "math", "random", "re", "shutil", "sqlite3", "struct", "subprocess",
              "tempfile", "unicodedata", "wave", "xml.etree.ElementTree", "zipfile", "zlib", "PIL.Image", "PIL.ImageDraw",
              "PIL.ImageFont", "numpy"]

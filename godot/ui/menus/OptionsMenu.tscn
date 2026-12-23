@@ -559,6 +559,20 @@ unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Heldenportraits in 64 × 64, z. B. im Kampf, statt der Originalbilder (32 × 32)."
 
+[node name="HdTexturesRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/DisplayPage"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HdTexturesLabel" type="Label" parent="Margin/Lines/Body/Pages/DisplayPage/HdTexturesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Große 3D-Texturen"
+
+[node name="HdTextures" type="CheckButton" parent="Margin/Lines/Body/Pages/DisplayPage/HdTexturesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Wände, Böden und Häuser der 3D-Ansicht in doppelter Größe mit zusätzlichen Einzelheiten, statt der Originaltexturen."
+
 [node name="NativeAnimationSizeRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/DisplayPage"]
 layout_mode = 2
 theme_override_constants/separation = 6

@@ -16,7 +16,7 @@ const DEBUG_SECTION := "debug"
 const KEYS_SECTION := "keys"
 const GAME_SECTION := "game"
 ## Schlüssel je Abschnitt (Name der Variablen = Schlüssel in der Datei)
-const DISPLAY_KEYS: PackedStringArray = ["hd_portraits", "sky_style", "dungeon_light", "fire_style", "spell_style", "palette_limit", "footsteps", "check_dice",
+const DISPLAY_KEYS: PackedStringArray = ["hd_portraits", "hd_textures", "sky_style", "dungeon_light", "fire_style", "spell_style", "palette_limit", "footsteps", "check_dice",
 	"check_dice_sound", "hidden_checks_open", "fullscreen", "native_animation_size",
 	"equip_animations", "resolution", "all_resolutions", "resizable_window", "window_mode_chosen"]
 const AUDIO_KEYS: PackedStringArray = ["music_volume", "sfx_volume", "ambience_volume", "voice_volume", "music_on", "sfx_on",
@@ -38,6 +38,8 @@ var rules := RuleOptions.new()
 ## Anzeige: große Heldenportraits (`Character.portrait_large`, 64 × 64) statt der
 ## Originalbilder (32 × 32), z. B. im Kampfbildschirm
 var hd_portraits := true
+## 3D-Texturen in doppelter Größe mit zusätzlichen Einzelheiten (`MapLoader.sized_texture`; Nutzerwunsch 23.12.2026)
+var hd_textures := true
 
 enum SkyStyle {
 	## Himmel und Licht wie im Original (BLUESKY, Sterne, Dunsttabelle; `SkyState`)

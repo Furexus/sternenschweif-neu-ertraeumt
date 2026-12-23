@@ -739,6 +739,10 @@ func _build_cell(field: Vector2i) -> void:
 	node.scale = Vector3.ONE * scale_factor
 	node.set_meta("field", field)
 	node.set_meta("rotation", entry.rotation)
+	if file.get_basename().to_upper() in WIDE_VIEWS:
+		node.set_meta(&"wide_view", node.scale)
+		node.set_meta(&"wide_meshes", [mesh, _full_picture_mesh(file)])
+		_size_view(node, large_textures)
 	add_child(node)
 	if entry.walls == 0:
 		_add_animation(node, file)
@@ -858,6 +862,31 @@ func _edges_of(vertex: Vector3) -> int:
 		| (WALL_BITS[3] if is_equal_approx(vertex.x, -edge) else 0)
 
 
+## Modell eines Ausblicks (`WIDE_VIEWS`), dessen Flächen je ihre ganze Textur zeigen; das Original schneidet etwas ab
+func _full_picture_mesh(file: String) -> Mesh:
+	var key := file + "/full"
+	if _wall_cache.has(key):
+		return _wall_cache[key]
+	var source := _get_mesh(file)
+	var result := ArrayMesh.new()
+	for surface in source.get_surface_count():
+		var arrays := source.surface_get_arrays(surface)
+		var material := source.surface_get_material(surface) as BaseMaterial3D
+		if material != null and material.albedo_texture != null \
+				and material.albedo_texture.resource_path.get_file().get_basename() in WIDE_VIEW_PICTURES:
+			var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+			var area := Rect2(uvs[0], Vector2.ZERO)
+			for uv in uvs:
+				area = area.expand(uv)
+			for i in uvs.size():
+				uvs[i] = (uvs[i] - area.position) / area.size
+			arrays[Mesh.ARRAY_TEX_UV] = uvs
+		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		result.surface_set_material(surface, material)
+	_wall_cache[key] = result
+	return result
+
+
 func _load_mesh(file: String) -> Mesh:
 	var path := model_path(export_dir, file)
 	if not ResourceLoader.exists(path):
@@ -897,6 +926,72 @@ static func set_modern_materials(root: Node, on: bool) -> void:
 		_use_materials(node as MeshInstance3D)
 
 
+const TEXTURE_DIR := "/texturen/"
+const LARGE_TEXTURE_DIR := "/texturen_gross/"
+## Stand der großen Texturen (`Settings.hd_textures`), den alle Modelle gerade zeigen
+static var large_textures := false
+
+
+## Dieselbe Textur in der gewünschten Größe: groß aus `texturen_gross/` (Vorlage plus eigene Ebene,
+## `tools/texturen_gross.py`), sonst das Original; ohne große Fassung bleibt sie, wie sie ist
+static func sized_texture(texture: Texture2D, large: bool) -> Texture2D:
+	if texture == null:
+		return null
+	var path := texture.resource_path
+	var wanted := path.replace(TEXTURE_DIR, LARGE_TEXTURE_DIR) if large else path.replace(LARGE_TEXTURE_DIR, TEXTURE_DIR)
+	return load(wanted) if wanted != path and ResourceLoader.exists(wanted) else texture
+
+
+static func is_large(texture: Texture2D) -> bool:
+	return texture != null and texture.resource_path.contains(LARGE_TEXTURE_DIR)
+
+
+static func size_material(material: Material, large: bool) -> void:
+	if material is BaseMaterial3D:
+		var base := material as BaseMaterial3D
+		base.albedo_texture = sized_texture(base.albedo_texture, large)
+		# die großen Texturen würden in der Ferne ohne Mipmaps flimmern; die kleinen bleiben wie im Original
+		base.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC if is_large(base.albedo_texture) \
+			else BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	elif material is ShaderMaterial:
+		var shader := material as ShaderMaterial
+		var texture := sized_texture(shader.get_shader_parameter(&"albedo_texture") as Texture2D, large)
+		shader.set_shader_parameter(&"albedo_texture", texture)
+		shader.set_shader_parameter(&"mipmaps", is_large(texture))
+
+
+## Ausblicke aus einem Dungeon ins Freie (Bild auf der Feldkante). Vom Feld davor sähe man links und rechts noch einen
+## Streifen Mauer; mit den großen Texturen rückt das Bild deshalb so weit auf die Gruppe zu, dass es die Ansicht ausfüllt
+const WIDE_VIEWS: Array[String] = ["Z1EXIT", "B1PORTAL"]
+const WIDE_VIEW_PICTURES: Array[String] = ["b1city01", "z1exit1", "z1exit2"]
+## Eine Feldbreite (172 Einheiten) füllt vom Feld davor genau die 460 Punkte breite Ansicht, ein Texturpunkt ist dann ein
+## Bildpunkt (Größen in `tools/texturen_aussicht.py`; 258 Punkte Höhe, 70° Blickwinkel): Abstand 68,885 statt 86 Einheiten.
+## Die Höhe gibt um 0,3 % nach, damit 120 Einheiten genau 320 Punkte sind
+const WIDE_VIEW_SCALE := Vector3(1.0, 0.99709, 1.19901)
+
+
+static func _size_view(node: MeshInstance3D, large: bool) -> void:
+	node.scale = (node.get_meta(&"wide_view") as Vector3) * (WIDE_VIEW_SCALE if large else Vector3.ONE)
+	node.mesh = (node.get_meta(&"wide_meshes") as Array)[1 if large else 0]
+
+
+## Alle Original-Modelle unter `root` auf große Texturen (`on`) bzw. zurück auf die des Originals; neue übernehmen den Stand
+static func set_large_textures(root: Node, on: bool) -> void:
+	large_textures = on
+	if root == null:
+		return
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		if not node.has_meta(&"pixel_materials"):
+			continue
+		if node.has_meta(&"wide_view"):
+			_size_view(node as MeshInstance3D, on)
+		for key: StringName in [&"pixel_materials", &"modern_materials"]:
+			for material: Material in node.get_meta(key):
+				size_material(material, on)
+	for animation: Node in root.find_children("*", "TextureAnimation", true, false):
+		(animation as TextureAnimation).set_large_textures(on)
+
+
 static func _use_materials(node: MeshInstance3D) -> void:
 	if not node.has_meta(&"pixel_materials"):
 		return
@@ -923,6 +1018,7 @@ static func apply_pixel_material(node: MeshInstance3D, cutout: bool, double_side
 		var copy: BaseMaterial3D = mat.duplicate()
 		var cut := cutout or String(mat.resource_name).ends_with(CUT_SUFFIX)
 		copy.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		size_material(copy, large_textures)
 		if double_sided:
 			copy.cull_mode = BaseMaterial3D.CULL_DISABLED
 		if copy.albedo_texture == null:
@@ -945,6 +1041,7 @@ static func apply_pixel_material(node: MeshInstance3D, cutout: bool, double_side
 			shader.set_shader_parameter("albedo_texture", copy.albedo_texture)
 			shader.set_shader_parameter("albedo", copy.albedo_color)
 			shader.set_shader_parameter("scissor", cut)
+			shader.set_shader_parameter("mipmaps", is_large(copy.albedo_texture))
 			modern[i] = shader
 	node.set_meta(&"pixel_materials", standard)
 	node.set_meta(&"modern_materials", modern)

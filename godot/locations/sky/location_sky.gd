@@ -184,6 +184,8 @@ func apply(sky_state: SkyState, delta := 0.0) -> void:
 	var modern_materials := _modern_dungeon(sky_state)
 	if modern_materials != MapLoader.modern_materials and map != null:
 		MapLoader.set_modern_materials(map.get_parent(), modern_materials)
+	if not Engine.is_editor_hint() and Settings.hd_textures != MapLoader.large_textures and map != null:
+		MapLoader.set_large_textures(map.get_parent(), Settings.hd_textures)
 	if modern_materials:
 		_apply_classic(sky_state)
 		_apply_dungeon_lights(delta)

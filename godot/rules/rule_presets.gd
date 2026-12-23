@@ -13,6 +13,8 @@ const LIGHT_KEY := "display/dungeon_light"
 ## ebenso Feuer und Kampfzauber
 const FIRE_KEY := "display/fire_style"
 const SPELL_KEY := "display/spell_style"
+## und die großen 3D-Texturen
+const TEXTURE_KEY := "display/hd_textures"
 
 enum BuiltIn { RECOMMENDED, DSA, RULEBOOK }
 const BUILT_IN_NAMES := ["Empfohlen", "DSA (wie im Original)", "Regelwerk"]  # TR
@@ -27,6 +29,7 @@ static func keys() -> PackedStringArray:
 	result.append(LIGHT_KEY)
 	result.append(FIRE_KEY)
 	result.append(SPELL_KEY)
+	result.append(TEXTURE_KEY)
 	return result
 
 
@@ -47,6 +50,7 @@ static func built_in(which: BuiltIn) -> Dictionary:
 	values[LIGHT_KEY] = Settings.DungeonLight.CLASSIC if which == BuiltIn.DSA else Settings.DungeonLight.MODERN
 	values[FIRE_KEY] = Settings.FireStyle.TEXTURE if which == BuiltIn.DSA else Settings.FireStyle.SHADER
 	values[SPELL_KEY] = Settings.SpellStyle.ORIGINAL if which == BuiltIn.DSA else Settings.SpellStyle.MODERN
+	values[TEXTURE_KEY] = which != BuiltIn.DSA
 	return values
 
 

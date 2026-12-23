@@ -97,6 +97,8 @@ def schritte(kartenszenen_neu=False):
         ("karten", "Karten, 3D-Modelle, Texturen",
          PY + ["tools/nltmap.py", "--dat", STAR, "export", "extracted/STAR", str(EXE), "-o", NLT,
                "--raw", "extracted/RAW"]),
+        ("texturen_gross", "3D-Texturen in doppelter Größe: hochskalierte Vorlage plus eigene Ebene (nach den Karten)",
+         PY + ["tools/texturen_gross.py"]),
         ("automap", "Automap-Kachelsätze",
          PY + ["tools/nltmap.py", "--dat", STAR, "automap", "extracted/STAR", str(EXE), "-o",
                NLT + "/automap"]),

@@ -8,7 +8,6 @@ extends Node
 
 const EMBER_SHADER := preload("res://locations/fire_embers.gdshader")
 const FLAME_SHADER := preload("res://locations/fire_flames.gdshader")
-const DIR := "texturen/"
 ## Modell → Bilder der Reihe nach und Dauer eines Bilds in Sekunden; `maps` (leer = alle) begrenzt auf Karten
 const FRAMES := {
 	"WATER": {"frames": ["water1", "water2", "water3", "water4"], "seconds": 0.3},
@@ -74,7 +73,7 @@ func _group(model: String, plan: Dictionary, dir: String) -> Dictionary:
 	if not _groups.has(model):
 		var frames: Array[Texture2D] = []
 		for stem: String in plan.frames:
-			frames.append(load("%s/%s.png" % [dir, stem]))
+			frames.append(MapLoader.sized_texture(load("%s/%s.png" % [dir, stem]), MapLoader.large_textures))
 		_groups[model] = {"frames": frames, "seconds": SWAMP_SECONDS if map_name == SWAMP else float(plan.seconds),
 			"surfaces": [], "shown": -1}
 	return _groups[model]
@@ -102,6 +101,19 @@ func _process(delta: float) -> void:
 		group.surfaces = group.surfaces.filter(func(entry: Array) -> bool: return is_instance_valid(entry[0]))
 		for entry: Array in group.surfaces:
 			_show_texture(entry[0], entry[1], group.frames[shown])
+
+
+## Große Texturen an oder aus (`MapLoader.set_large_textures`): Bildfolgen und die gerade nicht gezeigten Materialien der
+## Feuerstellen umstellen; danach zeigt jede Fläche das laufende Bild neu
+func set_large_textures(on: bool) -> void:
+	for group: Dictionary in _groups.values():
+		for i in group.frames.size():
+			group.frames[i] = MapLoader.sized_texture(group.frames[i], on)
+		group.shown = -1
+	for fire in _fires:
+		for key: String in ["standard", "modern", "ember"]:
+			if fire.get(key) != null:
+				MapLoader.size_material(fire[key], on)
 
 
 ## Welches Bild gerade zu sehen ist (Prüfung); −1 ohne Bildfolge

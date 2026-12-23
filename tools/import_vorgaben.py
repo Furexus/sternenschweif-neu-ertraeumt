@@ -5,7 +5,8 @@ Ein frischer Klon soll nach der Pipeline dieselben Import-Einstellungen und UIDs
 
 1. **3D-Texturen** (`godot/assets/nlt/texturen/*.png`): VRAM-Kompression mit Mipmaps. Der Editor stellt eine Textur
    so um, sobald er sie zum ersten Mal in 3D sieht (`detect_3d`); ohne Vorgabe hätte ein frischer Klon bis dahin
-   unkomprimierte Texturen ohne Mipmaps.
+   unkomprimierte Texturen ohne Mipmaps. Die großen (`texturen_gross/*.png`) bleiben verlustfrei, damit die
+   Blockkompression ihre Farben nicht verändert, und haben ebenfalls Mipmaps.
 2. **UIDs**: Verfolgte Szenen und Ressourcen verweisen mit `uid="…"` auf erzeugte Dateien unter `res://assets/nlt/`.
    Diese Dateien bekommen genau die UID, die das Repository erwartet - in der `.import`-Datei (Bilder, Schriften,
    Klänge) bzw. im Kopf einer erzeugten `.tres`/`.tscn`. Sonst meldet Godot „invalid UID“ und schreibt beim
@@ -31,6 +32,7 @@ from quellen import REPO  # noqa: E402
 GODOT_DIR = REPO / "godot"
 NLT = "res://assets/nlt/"
 TEXTUREN = GODOT_DIR / "assets" / "nlt" / "texturen"
+TEXTUREN_GROSS = GODOT_DIR / "assets" / "nlt" / "texturen_gross"
 ## Schriften (BMFont, `ui_godot.py`): ihre Seitenbilder werden nicht als Textur importiert
 SCHRIFTEN = GODOT_DIR / "assets" / "nlt" / "ui" / "fonts"
 SKIP = '[remap]\n\nimporter="skip"\n'
@@ -43,6 +45,7 @@ PARAMS_3D = [
     ("process/hdr_as_srgb", "false"), ("process/hdr_clamp_exposure", "false"), ("process/size_limit", "0"),
     ("detect_3d/compress_to", "0"),
 ]
+PARAMS_3D_GROSS = [("compress/mode", "0")] + PARAMS_3D[1:]
 ## Importer je Endung für neu angelegte .import-Dateien
 IMPORTER = {".png": ("texture", "CompressedTexture2D"), ".fnt": ("font_data_bmfont", "FontFile"),
             ".wav": ("wav", "AudioStreamWAV"), ".mp3": ("mp3", "AudioStreamMP3"),
@@ -151,8 +154,9 @@ def main():
     a = ap.parse_args()
 
     vorgaben = {}   # Quelldatei -> [uid, params]
-    for png in sorted(TEXTUREN.glob("*.png")) if TEXTUREN.exists() else []:
-        vorgaben[png] = [None, PARAMS_3D]
+    for ordner, params in ((TEXTUREN, PARAMS_3D), (TEXTUREN_GROSS, PARAMS_3D_GROSS)):
+        for png in sorted(ordner.glob("*.png")):
+            vorgaben[png] = [None, params]
     fehlend = []
     for pfad, uid in verfolgte_verweise().items():
         quelle = GODOT_DIR / pfad[len("res://"):]

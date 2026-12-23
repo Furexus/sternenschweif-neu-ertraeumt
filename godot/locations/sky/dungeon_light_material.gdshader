@@ -5,8 +5,10 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert, specular_disabled;
 
-uniform sampler2D albedo_texture : source_color, filter_nearest, repeat_enable;
+uniform sampler2D albedo_texture : source_color, filter_nearest_mipmap_anisotropic, repeat_enable;
 uniform vec4 albedo : source_color = vec4(1.0);
+// Nur die großen Texturen nehmen Mipmaps (`MapLoader.size_material`), die des Originals bleiben immer in voller Schärfe
+uniform bool mipmaps = false;
 // Ausschnitt (Gitter, Zäune): Pixel mit Alpha unter 0,5 fallen weg
 uniform bool scissor = false;
 uniform float dark_low = 0.0012;
@@ -15,7 +17,7 @@ uniform float dark_high = 0.005;
 uniform float light_gain = 2.2;
 
 void fragment() {
-	vec4 color = texture(albedo_texture, UV) * albedo;
+	vec4 color = (mipmaps ? texture(albedo_texture, UV) : textureLod(albedo_texture, UV, 0.0)) * albedo;
 	ALBEDO = color.rgb;
 	ALPHA = scissor ? color.a : 1.0;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;

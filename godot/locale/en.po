@@ -393,12 +393,12 @@ msgid "Der Esel stemmt die Hufe in den Boden und legt die Ohren an. Mehr als %d 
 msgstr "The donkey digs in its hooves and lays back its ears. It will not carry more than %d ounces."
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1825
+#: combat/fight_screen.gd:1895
 msgid "%d Dukat"
 msgstr "%d ducat"
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1825
+#: combat/fight_screen.gd:1895
 msgid "%d Dukaten"
 msgstr "%d ducats"
 
@@ -459,7 +459,7 @@ msgid "Nach einer Stunde stolpert %s immer öfter und merkt nicht einmal, dass d
 msgstr "After an hour %s stumbles more and more often and doesn't even notice that the gloves are gone. The bare fingers are white and numb: frostbite."
 
 #: combat/cold_bath.gd:37
-#: combat/fight_screen.gd:1831
+#: combat/fight_screen.gd:1901
 #: events/event_placeholders.gd:105
 #: rules/dsa2/combat_magic.gd:744
 msgid " und "
@@ -638,10 +638,6 @@ msgstr "%s has no more arrows in the left hand and cannot attack. There are stil
 msgid "%s hat keine Bolzen mehr in der linken Hand und kann nicht mehr angreifen. Es gibt zwar noch Bolzen im Rucksack, aber %s hat nicht mehr genug BP, um sie in die linke Hand zu nehmen."
 msgstr "%s has no more bolts in the left hand and cannot attack. There are still bolts in the backpack, but %s does not have enough BP left to take them into the left hand."
 
-#: combat/fight_screen.gd:1258
-msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
-msgstr "%s has drunk its fill and dissolves into the darkness."
-
 #: combat/fight_screen.gd:127
 msgid "Inventar~(mind. 1 BP)"
 msgstr "Inventory~(min. 1 MP)"
@@ -653,6 +649,10 @@ msgstr "The computer controls your hero or the whole party."
 #: combat/fight_screen.gd:131
 msgid "Beendet die Runde. Bis zu deinem nächsten Zug steigt deine Parade um %d."
 msgstr "Ends the round. Until your next turn, your parry rises by %d."
+
+#: combat/fight_screen.gd:1312
+msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
+msgstr "%s has drunk its fill and dissolves into the darkness."
 
 #: combat/fight_screen.gd:132
 msgid "Beendet die Runde. Wie im Original wirkt Sichern wie Abwarten, ohne den Paradebonus von %d (Regelvariante A8)."
@@ -730,10 +730,6 @@ msgstr "%s does not know any of these spells well enough (spell value −5 or mo
 msgid "Die übrigen lassen sich im Kampf nicht sprechen."
 msgstr "The others cannot be cast in combat."
 
-#: combat/fight_screen.gd:1753
-msgid "Weitere ..."
-msgstr "More ..."
-
 #: combat/fight_screen.gd:177
 msgid "Probe: %s (%s), ZfW %d"
 msgstr "Test: %s (%s), spell value %d"
@@ -742,11 +738,15 @@ msgstr "Test: %s (%s), spell value %d"
 msgid " gegen MR"
 msgstr " against MR"
 
-#: combat/fight_screen.gd:1827
+#: combat/fight_screen.gd:1823
+msgid "Weitere ..."
+msgstr "More ..."
+
+#: combat/fight_screen.gd:1897
 msgid "%d Silbertaler"
 msgstr "%d silver crowns"
 
-#: combat/fight_screen.gd:1829
+#: combat/fight_screen.gd:1899
 msgid "%d Heller"
 msgstr "%d hellers"
 
@@ -768,12 +768,12 @@ msgstr "Not everything fits (backpacks full or carrying limit reached): %s. Do y
 msgid "– Runde %d –"
 msgstr "– Round %d –"
 
-#: combat/fight_screen.gd:3162
+#: combat/fight_screen.gd:3233
 #: ui/screens/CharacterScreen.tscn:502
 msgid "BP"
 msgstr "MP"
 
-#: combat/fight_screen.gd:341
+#: combat/fight_screen.gd:344
 msgid "Der Kampf tritt auf der Stelle. Eure Helden warten auf Befehle."
 msgstr "The fight is getting nowhere. Your heroes await your orders."
 
@@ -7910,7 +7910,7 @@ msgid "Wer soll den Zauber sprechen?"
 msgstr "Who should cast the spell?"
 
 #: events/event_flow_nodes.gd:108
-#: events/event_world_nodes.gd:151
+#: events/event_world_nodes.gd:153
 msgid "Ereignis %s, %s"
 msgstr "Event %s, %s"
 
@@ -7938,7 +7938,7 @@ msgstr "Event %s, %s is involved"
 #: events/event_hero_nodes.gd:55
 #: events/event_hero_nodes.gd:235
 #: events/event_hero_nodes.gd:240
-#: events/event_world_nodes.gd:87
+#: events/event_world_nodes.gd:89
 msgid "Ereignis %s: gewählter Held"
 msgstr "Event %s: chosen hero"
 
@@ -7990,11 +7990,11 @@ msgstr "nothing"
 msgid "Verdeckte Probe"
 msgstr "Hidden test"
 
-#: events/event_world_nodes.gd:170
+#: events/event_world_nodes.gd:172
 msgid "%s verliert einen Gegenstand"
 msgstr "%s loses an item"
 
-#: events/event_world_nodes.gd:185
+#: events/event_world_nodes.gd:187
 msgid "%s: betroffener Rucksackplatz"
 msgstr "%s: affected backpack slot"
 
@@ -11656,16 +11656,16 @@ msgstr "The forced march makes the party 30 % faster. At the start of each stret
 msgid "Der Eilmarsch macht die Gruppe auf dem ganzen Wegstück 30 % schneller."
 msgstr "The forced march makes the party 30 % faster over the whole stretch of road."
 
-#: rules/rule_presets.gd:18
+#: rules/rule_presets.gd:20
 msgid "DSA (wie im Original)"
 msgstr "DSA (as in the original)"
 
-#: rules/rule_presets.gd:18
+#: rules/rule_presets.gd:20
 #: ui/menus/options_menu.gd:29
 msgid "Empfohlen"
 msgstr "Recommended"
 
-#: rules/rule_presets.gd:18
+#: rules/rule_presets.gd:20
 #: ui/menus/options_menu.gd:29
 msgid "Regelwerk"
 msgstr "Rulebook"
@@ -11678,7 +11678,7 @@ msgstr "Hut by the Forest Lake"
 msgid "Sümpfe des Vergessens"
 msgstr "Swamps of Oblivion"
 
-#: travel/travel_mode.gd:246
+#: travel/travel_mode.gd:245
 msgid "Reiseereignis %s"
 msgstr "Travel event %s"
 
@@ -11795,7 +11795,7 @@ msgstr "Cancel"
 #: ui/menus/ClassEquipment.tscn:108
 #: ui/menus/GameMenu.tscn:195
 #: ui/menus/GameMenu.tscn:280
-#: ui/menus/OptionsMenu.tscn:987
+#: ui/menus/OptionsMenu.tscn:1001
 #: ui/menus/RulesHelp.tscn:111
 #: ui/new_game/Dsa1ImportScreen.tscn:123
 #: ui/new_game/NewGameSetup.tscn:256
@@ -12966,6 +12966,10 @@ msgstr "Load Game"
 msgid "Spiel speichern"
 msgstr "Save Game"
 
+#: ui/menus/OptionsMenu.tscn:1000
+msgid "Zurück; die Einstellungen werden gespeichert."
+msgstr "Back; the settings are saved."
+
 #: ui/menus/OptionsMenu.tscn:108
 msgid "Spiel"
 msgstr "Game"
@@ -13043,7 +13047,7 @@ msgid "Lautstärke: Umgebungsgeräusche"
 msgstr "Volume: ambient sounds"
 
 #: ui/menus/OptionsMenu.tscn:320
-#: ui/menus/OptionsMenu.tscn:677
+#: ui/menus/OptionsMenu.tscn:691
 msgid "Sprache"
 msgstr "Language"
 
@@ -13105,7 +13109,7 @@ msgid "Zurück zu Ton"
 msgstr "Back to Sound"
 
 #: ui/menus/OptionsMenu.tscn:445
-#: ui/menus/OptionsMenu.tscn:894
+#: ui/menus/OptionsMenu.tscn:908
 msgid "Voreinstellung"
 msgstr "Preset"
 
@@ -13163,158 +13167,166 @@ msgid "Heldenportraits in 64 × 64, z. B. im Kampf, statt der Originalbilder (32
 msgstr "Hero portraits in 64 × 64, e.g. in combat, instead of the original pictures (32 × 32)."
 
 #: ui/menus/OptionsMenu.tscn:569
+msgid "Große 3D-Texturen"
+msgstr "Large 3D textures"
+
+#: ui/menus/OptionsMenu.tscn:574
+msgid "Wände, Böden und Häuser der 3D-Ansicht in doppelter Größe mit zusätzlichen Einzelheiten, statt der Originaltexturen."
+msgstr "Walls, floors and houses of the 3D view at twice the size with additional detail, instead of the original textures."
+
+#: ui/menus/OptionsMenu.tscn:583
 msgid "Animationen in Originalgröße"
 msgstr "Animations at original size"
 
-#: ui/menus/OptionsMenu.tscn:574
+#: ui/menus/OptionsMenu.tscn:588
 msgid "Intro, Videos, Zwischensequenzen und die Animationen in Gebäuden und im Lager in ihrer echten Pixelgröße mittig zeigen, statt sie auf die Fläche zu vergrößern."
 msgstr "Show the intro, videos, cutscenes and the animations in buildings and in camp centred at their real pixel size instead of enlarging them to fill the area."
 
-#: ui/menus/OptionsMenu.tscn:583
+#: ui/menus/OptionsMenu.tscn:597
 msgid "Animationen beim Anlegen"
 msgstr "Animations when equipping"
 
-#: ui/menus/OptionsMenu.tscn:588
+#: ui/menus/OptionsMenu.tscn:602
 msgid "Wie im Original zeigt ein kleines Fenster, wie der Held Helm, Armschutz, Beinschutz, Armreif, Ring, Kette, Gürtel oder Stiefel anlegt. Ein Klick bricht die Animation ab. Empfohlen: an."
 msgstr "As in the original, a small window shows the hero putting on a helmet, arm guard, leg guard, bracelet, ring, necklace, belt or boots. A click cancels the animation. Recommended: on."
 
-#: ui/menus/OptionsMenu.tscn:597
+#: ui/menus/OptionsMenu.tscn:611
 msgid "Himmel und Licht"
 msgstr "Sky and light"
 
-#: ui/menus/OptionsMenu.tscn:603
+#: ui/menus/OptionsMenu.tscn:617
 msgid "Klassisch wie im Original oder modern mit Wolken, Licht und Wetter."
 msgstr "Classic like the original, or modern with clouds, light and weather."
 
-#: ui/menus/OptionsMenu.tscn:612
+#: ui/menus/OptionsMenu.tscn:626
 msgid "Licht in Dungeons"
 msgstr "Light in dungeons"
 
-#: ui/menus/OptionsMenu.tscn:618
+#: ui/menus/OptionsMenu.tscn:632
 msgid "Wie im Original: ab knapp drei Feldern wird es dunkel, je nach Licht der Gruppe. Modern: Fackeln, Laternen und Flim Flam leuchten als echte Lichter; ohne Licht ist es ganz schwarz."
 msgstr "As in the original: it gets dark beyond about three squares, depending on the party's light. Modern: torches, lanterns and Flim Flam shine as real lights; without light it is pitch black."
 
-#: ui/menus/OptionsMenu.tscn:627
+#: ui/menus/OptionsMenu.tscn:641
 msgid "Animiertes Feuer"
 msgstr "Animated fire"
 
-#: ui/menus/OptionsMenu.tscn:633
+#: ui/menus/OptionsMenu.tscn:647
 msgid "DSA2: Feuer sind wechselnde Bilder wie im Original. Modern: Glut und Flammen lodern als Shader."
 msgstr "DSA2: fires are alternating pictures as in the original. Modern: embers and flames blaze as shaders."
 
-#: ui/menus/OptionsMenu.tscn:642
+#: ui/menus/OptionsMenu.tscn:656
 msgid "Zauber im Kampf"
 msgstr "Spells in combat"
 
-#: ui/menus/OptionsMenu.tscn:648
+#: ui/menus/OptionsMenu.tscn:662
 msgid "Wie im Original: ein Stern fliegt zum Ziel. Modern: jeder Zauber hat ein eigenes Bild, und länger wirkende Zauber bleiben an der Figur sichtbar."
 msgstr "As in the original: a star flies to the target. Modern: every spell has its own look, and lasting spells stay visible on the figure."
 
-#: ui/menus/OptionsMenu.tscn:657
+#: ui/menus/OptionsMenu.tscn:671
 msgid "Nur Farben der DSA-Palette"
 msgstr "Only colours of the DSA palette"
 
-#: ui/menus/OptionsMenu.tscn:662
+#: ui/menus/OptionsMenu.tscn:676
 msgid "Die 3D-Ansicht zeigt nur Farben der Palette des Orts."
 msgstr "The 3D view shows only colours of the location's palette."
 
-#: ui/menus/OptionsMenu.tscn:683
+#: ui/menus/OptionsMenu.tscn:697
 msgid "Sprache des Spiels; „Automatisch“ nimmt die Sprache des Systems, wenn es sie gibt."
 msgstr "Language of the game; \"Automatic\" uses the system language if available."
 
-#: ui/menus/OptionsMenu.tscn:695
+#: ui/menus/OptionsMenu.tscn:709
 msgid "Textdarstellung"
 msgstr "Text Speed"
 
-#: ui/menus/OptionsMenu.tscn:701
+#: ui/menus/OptionsMenu.tscn:715
 msgid "Wie lange Textfenster ohne Antworten stehen bleiben, bevor sie sich schließen (Klick schließt sofort); auch die Meldungen im Kampf."
 msgstr "How long text windows without answers stay open before closing (a click closes them at once); also the messages in combat."
 
-#: ui/menus/OptionsMenu.tscn:710
+#: ui/menus/OptionsMenu.tscn:724
 msgid "Manueller Kampf"
 msgstr "Manual Combat"
 
-#: ui/menus/OptionsMenu.tscn:716
+#: ui/menus/OptionsMenu.tscn:730
 msgid "Tempo der Kampfanimationen, wenn ihr selbst kämpft."
 msgstr "Speed of the combat animations when you fight yourself."
 
-#: ui/menus/OptionsMenu.tscn:725
+#: ui/menus/OptionsMenu.tscn:739
 msgid "Computerkampf"
 msgstr "Computer Combat"
 
-#: ui/menus/OptionsMenu.tscn:731
+#: ui/menus/OptionsMenu.tscn:745
 msgid "Tempo, wenn der Computer für die Gruppe kämpft."
 msgstr "Speed when the computer fights for the party."
 
-#: ui/menus/OptionsMenu.tscn:740
+#: ui/menus/OptionsMenu.tscn:754
 msgid "Tooltips"
 msgstr "Tooltips"
 
-#: ui/menus/OptionsMenu.tscn:745
+#: ui/menus/OptionsMenu.tscn:759
 msgid "Erklärungen zu Werten und Regeln, wenn die Maus über einem Feld steht (Inventar; nicht im Original)."
 msgstr "Explanations of values and rules when the mouse is over a field (inventory; not in the original)."
 
-#: ui/menus/OptionsMenu.tscn:754
+#: ui/menus/OptionsMenu.tscn:768
 msgid "Tooltips der Symbole"
 msgstr "Icon tooltips"
 
-#: ui/menus/OptionsMenu.tscn:759
+#: ui/menus/OptionsMenu.tscn:773
 msgid "Name der Aktion, wenn die Maus über einem Symbol rechts neben der 3D-Ansicht steht (auch im Lager und in Gebäuden; nicht im Original)."
 msgstr "Name of the action when the mouse is over an icon to the right of the 3D view (also in camp and in buildings; not in the original)."
 
-#: ui/menus/OptionsMenu.tscn:768
+#: ui/menus/OptionsMenu.tscn:782
 msgid "Händler, Schmied, Lagerhaus"
 msgstr "Merchant, smith, depot"
 
-#: ui/menus/OptionsMenu.tscn:774
+#: ui/menus/OptionsMenu.tscn:788
 msgid "Kaufen, Verkaufen, Reparatur beim Schmied, Einlagern und Abholen im Lagerhaus. DSA2: Raster mit 15 Einträgen je Seite wie im Original. Modern: eine Liste zum Rollen, nach Gruppen, mit Werten, Beschreibung, Anzahl je Eintrag und Summe."
 msgstr "Buying, selling, repairs at the smith, storing and collecting at the depot. DSA2: a grid with 15 entries per page as in the original. Modern: a scrolling list by groups, with values, description, quantity per entry and sum."
 
-#: ui/menus/OptionsMenu.tscn:783
+#: ui/menus/OptionsMenu.tscn:797
 msgid "Zufall der Würfel"
 msgstr "Dice randomness"
 
-#: ui/menus/OptionsMenu.tscn:789
+#: ui/menus/OptionsMenu.tscn:803
 msgid "Seed für „Fest“: jedes neue Spiel beginnt mit diesen Würfen."
 msgstr "Seed for “Fixed”: every new game starts with these rolls."
 
-#: ui/menus/OptionsMenu.tscn:797
+#: ui/menus/OptionsMenu.tscn:811
 msgid "Wechselnd: jedes neue Spiel und jedes Laden würfelt neu. Mit dem Spielstand: nach dem Laden fallen dieselben Würfe wie beim ersten Mal. Fest: jedes neue Spiel beginnt mit dem Seed links, Laden wie „Mit dem Spielstand“."
 msgstr "Changing: every new game and every load rolls anew. With the save: after loading, the same rolls fall as the first time. Fixed: every new game starts with the seed on the left, loading as with “With the save”."
 
-#: ui/menus/OptionsMenu.tscn:809
+#: ui/menus/OptionsMenu.tscn:823
 msgid "Spielmodus"
 msgstr "Game Mode"
 
-#: ui/menus/OptionsMenu.tscn:815
+#: ui/menus/OptionsMenu.tscn:829
 msgid "Anfänger: der Computer verteilt bei jedem Stufenaufstieg alle Steigerungen. Fortgeschritten: der Spieler verteilt sie im Inventar. Lässt sich jederzeit umstellen; beim Wechsel zu „Anfänger“ verteilt der Computer gleich alles Offene."
 msgstr "Beginner: the computer assigns all increases at every level-up. Advanced: the player assigns them in the inventory. Can be changed at any time; switching to “Beginner” lets the computer assign everything open right away."
 
-#: ui/menus/OptionsMenu.tscn:825
+#: ui/menus/OptionsMenu.tscn:839
 msgid "Gilt für dieses Spiel und lässt sich jederzeit ändern. „Mittel“ ist das Original."
 msgstr "Applies to this game and can be changed at any time. “Medium” is the original."
 
-#: ui/menus/OptionsMenu.tscn:846
+#: ui/menus/OptionsMenu.tscn:860
 msgid "Würfel zeigen"
 msgstr "Show dice"
 
-#: ui/menus/OptionsMenu.tscn:851
+#: ui/menus/OptionsMenu.tscn:865
 msgid "Proben in Ereignissen und Gebäuden mit Würfelfenster zeigen."
 msgstr "Show tests in events and buildings with a dice window."
 
-#: ui/menus/OptionsMenu.tscn:860
+#: ui/menus/OptionsMenu.tscn:874
 msgid "Würfelgeräusch"
 msgstr "Dice sound"
 
-#: ui/menus/OptionsMenu.tscn:865
+#: ui/menus/OptionsMenu.tscn:879
 msgid "Beim Würfeln das Würfelgeräusch spielen."
 msgstr "Play the dice sound when rolling."
 
-#: ui/menus/OptionsMenu.tscn:874
+#: ui/menus/OptionsMenu.tscn:888
 msgid "Verdeckte Proben offen würfeln"
 msgstr "Roll hidden tests openly"
 
-#: ui/menus/OptionsMenu.tscn:879
+#: ui/menus/OptionsMenu.tscn:893
 msgid "Auch verdeckte Proben sichtbar würfeln (nicht im Original)."
 msgstr "Roll hidden tests visibly too (not in the original)."
 
@@ -13322,29 +13334,25 @@ msgstr "Roll hidden tests visibly too (not in the original)."
 msgid "Ton"
 msgstr "Sound"
 
-#: ui/menus/OptionsMenu.tscn:900
+#: ui/menus/OptionsMenu.tscn:914
 msgid "DSA2 wie im Original, nach Regelwerk oder eigene Auswahl."
 msgstr "Like the original, by the rulebook, or your own choice."
 
-#: ui/menus/OptionsMenu.tscn:945
+#: ui/menus/OptionsMenu.tscn:959
 msgid "Klick auf ein Feld, dann die neue Taste drücken (auch mit Strg, Umschalt oder Alt). Rechtsklick löscht die Taste."
 msgstr "Click a field, then press the new key (also with Ctrl, Shift or Alt). Right-click removes the key."
-
-#: ui/menus/OptionsMenu.tscn:979
-msgid "Diese Seite auf die Voreinstellung zurücksetzen."
-msgstr "Reset this page to the defaults."
-
-#: ui/menus/OptionsMenu.tscn:980
-msgid "Standard"
-msgstr "Defaults"
-
-#: ui/menus/OptionsMenu.tscn:986
-msgid "Zurück; die Einstellungen werden gespeichert."
-msgstr "Back; the settings are saved."
 
 #: ui/menus/OptionsMenu.tscn:99
 msgid "Bild"
 msgstr "Display"
+
+#: ui/menus/OptionsMenu.tscn:993
+msgid "Diese Seite auf die Voreinstellung zurücksetzen."
+msgstr "Reset this page to the defaults."
+
+#: ui/menus/OptionsMenu.tscn:994
+msgid "Standard"
+msgstr "Defaults"
 
 #: ui/menus/class_equipment.gd:11
 msgid "Rüstungen"
@@ -13484,11 +13492,11 @@ msgstr "Automatic (system language)"
 msgid "Taste drücken …"
 msgstr "Press a key …"
 
-#: ui/menus/options_menu.gd:467
+#: ui/menus/options_menu.gd:468
 msgid "Ereignisse (Achtung, Spoiler!)"
 msgstr "Events (caution, spoilers!)"
 
-#: ui/menus/options_menu.gd:470
+#: ui/menus/options_menu.gd:471
 msgid "Sackgassen (Achtung, Spoiler!)"
 msgstr "Dead ends (warning, spoilers!)"
 
@@ -13504,7 +13512,7 @@ msgstr "No setting found for “%s”."
 msgid "„%s“ lag bisher auf „%s“ und ist dort entfernt."
 msgstr "“%s” was assigned to “%s” and has been removed there."
 
-#: ui/menus/options_menu.gd:520
+#: ui/menus/options_menu.gd:521
 msgid "Anteil der Einnahmen aus Taschendiebstahl, Falschspiel und Auftritten, wenn der Schalter darüber auf „Modern“ steht."
 msgstr "Share of the income from pickpocketing, cheating at games and performances when the switch above is set to \"Modern\"."
 
