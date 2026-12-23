@@ -6,7 +6,7 @@
 
 **Ein Godot-Port von *Das Schwarze Auge: Sternenschweif* (Attic, 1994)**
 
-[**⬇ Herunterladen**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases) · [Installation](ANLEITUNG.md) · [Einstieg für DSA-Veteranen](VETERANEN.md) · [Fehler melden](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇬🇧 English](README.en.md)
+[**⬇ Herunterladen**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases) · [Installation](ANLEITUNG.md) · [Einstieg für DSA-Veteranen](VETERANEN.md) ([English](VETERANEN.en.md)) · [Fehler melden](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇬🇧 English](README.en.md)
 
 Version 0.9.1.5 (Beta) · Windows · Deutsch und Englisch
 

@@ -6,7 +6,7 @@
 
 ***Sternenschweif – Neu erträumt:* a Godot port of *Realms of Arkania: Star Trail* (Attic, 1994)**
 
-[**⬇ Download**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases) · [Installation](ANLEITUNG.md#installation--step-by-step) · [Report a bug](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇩🇪 Deutsch](README.md)
+[**⬇ Download**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases) · [Installation](ANLEITUNG.md#installation--step-by-step) · [Guide for veterans](VETERANEN.en.md) · [Report a bug](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇩🇪 Deutsch](README.md)
 
 Version 0.9 (beta) · Windows · English and German
 
@@ -43,6 +43,9 @@ If you add both, you can switch.
 ## What's new?
 
 Far too much to list everything, so here are the highlights. *(optional)* means you can turn it off in the options.
+
+**You already know the original?** The [Guide for Star Trail Veterans](VETERANEN.en.md) explains in more detail what is new and how to trigger it:
+weather, combat, magic, skills, travel and more (spoilers are collapsed).
 
 ### Interface and heroes
 

@@ -1,7 +1,7 @@
 # Einstieg für DSA-Veteranen
 
 Du kennst *Sternenschweif* von 1994 in- und auswendig? Dann steht hier nur, was **neu** ist und **wie du es auslöst**.
-Installation: [ANLEITUNG.md](ANLEITUNG.md) · Überblick: [README.md](README.md)
+Installation: [ANLEITUNG.md](ANLEITUNG.md) · Überblick: [README.md](README.md) · [🇬🇧 English](VETERANEN.en.md)
 
 **Spoiler:** Die neuen Gegner und die Gegenden mit neuen Ereignissen stecken in aufklappbaren Abschnitten. Alles andere ist spoilerfrei.
 
