@@ -9,8 +9,10 @@ Spieler kein ausgepacktes CD-Verzeichnis hat.
     python tools/cd_abbild.py hole CD/iso/DSA2_CD1.bin DATA/STAR.DAT ziel.dat
 """
 import argparse
+import re
 import struct
 import sys
+from pathlib import Path
 
 SEKTOR_ROH = 2352
 SEKTOR = 2048
@@ -88,6 +90,32 @@ class Abbild:
             ziel.write(self.sektor(lba, anzahl)[:stueck])
             rest -= stueck
             lba += anzahl
+
+
+def spurlaengen(cue):
+    """(BIN-Datei, [Länge jeder Audiospur in Sektoren]) eines Abbilds mit einer BIN für alle Spuren, sonst None. Gezählt
+    von INDEX 01 zu INDEX 01 wie beim Schneiden der Musik (`audio_godot.py`): Pausen in der CUE (INDEX 00, PREGAP) und
+    die Länge der Datenspur spielen keine Rolle"""
+    cue = Path(cue)
+    dateien, starts, nummer, typ = [], [], 0, ""
+    for zeile in cue.read_text(encoding="latin1").splitlines():
+        zeile = zeile.strip()
+        if m := re.match(r'FILE\s+"?(.+?)"?\s+BINARY$', zeile, re.I):
+            dateien.append(m.group(1))
+        elif m := re.match(r"TRACK (\d+) (\S+)", zeile):
+            nummer, typ = int(m.group(1)), m.group(2).upper()
+        elif m := re.match(r"INDEX 01 (\d+):(\d+):(\d+)", zeile):
+            mm, ss, ff = map(int, m.groups())
+            starts.append((nummer, typ, (mm * 60 + ss) * 75 + ff))
+    if len(dateien) != 1 or not starts:
+        return None
+    # der Name in der CUE, sonst die gleichnamige Datei daneben (umbenannte Abbilder)
+    kandidaten = [cue.parent / dateien[0].replace("\\", "/")] + [cue.with_suffix(e) for e in (".bin", ".img")]
+    datei = next((p for p in kandidaten if p.is_file()), None)
+    if datei is None or [s[0] for s in starts] != list(range(1, len(starts) + 1)):
+        return None
+    grenzen = [s[2] for s in starts] + [datei.stat().st_size // SEKTOR_ROH]
+    return datei, [grenzen[i + 1] - grenzen[i] for i, s in enumerate(starts) if s[1] == "AUDIO"]
 
 
 def main():

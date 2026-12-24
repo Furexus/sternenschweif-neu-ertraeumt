@@ -6,14 +6,16 @@
 
 1. Einen Windows-Rechner (64 Bit) mit etwa **5 GB freiem Platz**.
 2. **Dein eigenes Sternenschweif**, Version 1.02. Am einfachsten ist die Ausgabe von GOG
-   (*Realms of Arkania: Star Trail – Digital Deluxe Edition*). Die alten CDs gehen auch.
+   (*Realms of Arkania: Star Trail – Digital Deluxe Edition*) oder Steam (*Realms of Arkania 2 – Star Trail Classic*).
+   Die alten CDs gehen auch.
 
 Ohne das Originalspiel startet der Port nicht. Er bringt keine Grafiken, keine Musik und keine Texte daraus mit.
 
 ## 1. Original installieren
 
-Installiere Sternenschweif ganz normal, zum Beispiel über GOG. Merke dir den Ordner, in den es installiert wird.
+Installiere Sternenschweif ganz normal, zum Beispiel über GOG oder Steam. Merke dir den Ordner, in den es installiert wird.
 In GOG Galaxy findest du ihn über die Einstellungen des Spiels: **Installation verwalten → Ordner anzeigen**.
+In Steam: Rechtsklick auf das Spiel, **Verwalten → Lokale Dateien durchsuchen**.
 Wer die alten CDs benutzt, legt sie bereit.
 
 ## 2. Port herunterladen
@@ -63,7 +65,8 @@ die Spielstände bleiben erhalten.
 # Installation – step by step
 
 **You need** a 64-bit Windows PC with about 5 GB of free space and **your own copy of Star Trail**, version 1.02
-(easiest: *Realms of Arkania: Star Trail – Digital Deluxe Edition* from GOG; the old CDs work too).
+(easiest: *Realms of Arkania: Star Trail – Digital Deluxe Edition* from GOG or *Realms of Arkania 2 – Star Trail Classic* from
+Steam; the old CDs work too).
 The port contains no graphics, music or texts of the original and will not start without it.
 
 1. **Install the original** as usual and remember its folder.

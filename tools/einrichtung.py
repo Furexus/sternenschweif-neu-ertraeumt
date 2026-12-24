@@ -155,12 +155,14 @@ def _ogg_eintraege(gog):
 
 
 def liste_schreiben(gog=None):
+    from cd_abbild import spurlaengen
     repo = HIER.parent
     eintraege = []
     for ziel in BENOETIGT:
         pfad = repo / ziel
         eintrag = {"ziel": ziel, "bytes": pfad.stat().st_size}
         if ziel.endswith(".cue"):
+            eintrag["spuren"] = spurlaengen(pfad)[1]
             eintrag["cue"] = hashlib.sha256(cue_normalisiert(pfad.read_text(encoding="latin1")).encode()).hexdigest()
         else:
             eintrag["sha256"] = sha256(pfad)
@@ -233,6 +235,35 @@ def _cue_passt(pfad, e):
     return hashlib.sha256(cue_normalisiert(text).encode()).hexdigest() == e["cue"]
 
 
+## Abweichung je Audiospur (Sektoren, 75 = 1 s), bis zu der ein anderes Abbild derselben CD als gleich gilt
+SPUR_TOLERANZ = 75
+
+
+def _abbilder_nach_spuren(nach_groesse, liste, gefunden, abbilder):
+    """CD-Abbilder, die weder byte-gleich noch in der CUE gleich sind (z. B. die Steam-Ausgabe: Pause vor der ersten
+    Musikspur nur in der CUE, andere Leseversätze), an den Längen ihrer Audiospuren erkennen. BIN und CUE gehören
+    zusammen und werden nur gemeinsam übernommen"""
+    from cd_abbild import spurlaengen
+    offen = [e for e in liste if e.get("spuren")]
+    for pfad in sorted(p for ps in nach_groesse.values() for p in ps if p.suffix.lower() == ".cue"):
+        try:
+            ergebnis = spurlaengen(pfad)
+        except OSError:
+            continue
+        if ergebnis is None:
+            continue
+        datei, laengen = ergebnis
+        for e in offen:
+            if e["ziel"] not in gefunden and len(laengen) == len(e["spuren"]) and all(
+                    abs(a - b) <= SPUR_TOLERANZ for a, b in zip(laengen, e["spuren"])):
+                ziel_bin = e["ziel"][:-4] + ".bin"
+                if ziel_bin not in gefunden:
+                    melde("LOG", "CD-Abbild an den Musikspuren erkannt: %s" % datei)
+                gefunden[e["ziel"]], gefunden[ziel_bin] = Quelle(pfad), Quelle(datei)
+                abbilder.setdefault(1 if "CD1" in e["ziel"] else 2, datei)
+                break
+
+
 def suchen(ordner_liste, liste):
     """{Ziel: Quelle} der gefundenen Dateien, dazu Listen fehlend und andere Fassung. `ordner_liste`: Ordner bzw.
     Laufwerke (eine eingelegte CD liefert ihre Datendateien wie ein Ordner)"""
@@ -267,6 +298,7 @@ def suchen(ordner_liste, liste):
                 gefunden[e["ziel"]] = Quelle(pfad)
                 abbilder[nummer] = pfad
                 break
+    _abbilder_nach_spuren(nach_groesse, liste, gefunden, abbilder)
     offene = {1: None, 2: None}
     for e in liste:
         ziel = e["ziel"]
