@@ -127,6 +127,10 @@ func _fit() -> void:
 	position = position.clamp(Vector2.ZERO, (screen - size).max(Vector2.ZERO)).round()
 
 
+func _ready() -> void:
+	ModalShield.guard(self)
+
+
 func _input(event: InputEvent) -> void:
 	if not visible or InputManager.under_menu(self):
 		return

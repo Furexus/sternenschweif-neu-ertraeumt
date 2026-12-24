@@ -17,6 +17,7 @@ var _frames: Dictionary[int, ReferenceRect] = {}
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	%Close.pressed.connect(cancelled.emit)
 	%Requirements.pressed.connect(requirements_requested.emit)
 	%Scroll.gui_input.connect(_on_scroll_input)

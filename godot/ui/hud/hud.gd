@@ -72,6 +72,7 @@ func _ready() -> void:
 	%PackDonkey.gui_input.connect(_on_donkey_input)
 	for portrait in _portrait_nodes():
 		portrait.gui_input.connect(_on_portrait_input.bind(portrait))
+		portrait.add_to_group(ModalShield.PASS_GROUP)
 		if portrait.name != "PortraitGuest":
 			portrait.set_drag_forwarding(_portrait_drag.bind(portrait), _portrait_can_drop.bind(portrait),
 				_portrait_drop.bind(portrait))

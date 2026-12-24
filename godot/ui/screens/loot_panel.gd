@@ -6,6 +6,8 @@ extends Control
 ## Charakterbildschirm (`CharacterScreen.open_for_loot`); hier stehen Anzeige, Einträge und die beiden Knöpfe.
 
 signal take_all_pressed
+## Aus- oder eingefahren (`extended`)
+signal extended_changed
 signal take_hero_pressed
 ## „Auf den Packesel“ (A127)
 signal take_donkey_pressed
@@ -71,6 +73,7 @@ func show_donkey(new_donkey: PackDonkey) -> void:
 
 func set_extended(on: bool, animate := true) -> void:
 	extended = on
+	extended_changed.emit()
 	_tab.texture_normal = ARROW_LEFT if on else ARROW_RIGHT
 	if donkey != null:
 		_tab.tooltip_text = I18n.t("Packesel einklappen") if on else I18n.t("Packesel ausklappen (Lebensenergie %d/%d)") % [donkey.life, PackDonkey.MAX_LIFE]
@@ -143,23 +146,41 @@ func contains(point: Vector2) -> bool:
 	return visible and extended and _paper.get_global_rect().has_point(point)
 
 
+## Verdeckt das Fach an diesem Punkt, was dahinter liegt? Auch beim Aus- und Einfahren und immer auf dem Pfeil am Rand
+func covers(point: Vector2) -> bool:
+	return is_visible_in_tree() and get_global_rect().has_point(point) \
+		and (_paper.get_global_rect().has_point(point) or on_tab(point))
+
+
+## Liegt `point` auf dem Pfeil zum Aus- und Einfahren?
+func on_tab(point: Vector2) -> bool:
+	return is_visible_in_tree() and _tab.get_global_rect().has_point(point)
+
+
+## Der sichtbare Teil eines Platzes (die Liste ist zu rollen)
+func _shown_rect(slot: Panel) -> Rect2:
+	return slot.get_global_rect().intersection((_grid.get_parent() as Control).get_global_rect()) if slot.is_visible_in_tree() else Rect2()
+
+
 ## Eintrag unter `point`, -1 ohne (auch auf einem leeren Platz)
 func entry_at(point: Vector2) -> int:
 	if not contains(point):
 		return -1
 	for i in mini(entries.size(), _slots.size()):
-		if _slots[i].is_visible_in_tree() and _slots[i].get_global_rect().has_point(point):
+		if _shown_rect(_slots[i]).has_point(point):
 			return i
 	return -1
 
 
-## Bedienfelder für Umrandung und Gegenstandsleiste des Charakterbildschirms
+## Bedienfelder für Umrandung und Gegenstandsleiste des Charakterbildschirms, auch die leeren Plätze; `rect` = der sichtbare Teil
 func targets() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if not visible or not extended:
 		return result
-	for i in mini(entries.size(), _slots.size()):
-		result.append({"control": _slots[i], "key": "loot:%d" % i})
+	for i in _slots.size():
+		var rect := _shown_rect(_slots[i])
+		if rect.has_area():
+			result.append({"control": _slots[i], "key": "loot:%d" % i, "rect": rect})
 	return result
 
 

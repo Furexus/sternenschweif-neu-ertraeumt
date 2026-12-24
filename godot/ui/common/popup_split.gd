@@ -24,6 +24,7 @@ var _describe := Callable()
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	%Slider.value_changed.connect(func(value: float) -> void: _set_taken(int(value)))
 	%Left.text_submitted.connect(func(_text: String) -> void: _confirm())
 	%Right.text_submitted.connect(func(_text: String) -> void: _confirm())

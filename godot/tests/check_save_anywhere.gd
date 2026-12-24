@@ -94,14 +94,16 @@ class DialogWaitUi extends EventUi:
 	var shown: PackedStringArray = []
 	var waiting := false
 
-	func show_text(_title: String, text: String, _image: Dictionary, options: Array, _cancelable: bool) -> int:
+	func show_text(_title: String, text: String, _image: Dictionary, options: Array, cancelable: bool) -> int:
 		shown.append(text if options.is_empty() else "MENU:%d" % options.size())
 		InputManager.push_context(InputManager.Context.POPUP)
 		waiting = true
 		var choice: int = await released
 		waiting = false
 		InputManager.pop_context(InputManager.Context.POPUP)
-		return -1 if options.is_empty() else (options.size() - 1 if choice < 0 else choice)
+		if options.is_empty() or choice < 0 and cancelable:
+			return -1
+		return options.size() - 1 if choice < 0 else choice
 
 
 ## Gespräch LOW49 aus dem Ereignis lowangen.LW8-8 (Knoten `dialog`): verschachtelte Läufer

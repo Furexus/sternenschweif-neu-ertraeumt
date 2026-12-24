@@ -1214,7 +1214,7 @@ func _input(event: InputEvent) -> void:
 		_update_hover(event.position)
 	# Rechtsklick irgendwo auf der Erschaffung (vor den Steuerelementen, die ihn sonst schlucken): Kontextmenü
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT \
-			and not _overlay_open() and visible:
+			and not _overlay_open() and visible and not InputManager.covered(event.position):
 		get_viewport().set_input_as_handled()
 		_context_menu(event.position)
 	# Ein Klick neben das Namensfeld beendet die Eingabe
@@ -1234,7 +1234,9 @@ func _target_at(point: Vector2) -> Dictionary:
 	var candidates: Array[Dictionary] = []
 	if %SubPage.visible:
 		candidates.append_array(%SubPage.targets())
-	candidates.append_array(_targets)
+	# Unter der Unterseite liegt nichts Bedienbares
+	if not %SubPage.visible or not (%SubPage as Control).get_global_rect().has_point(point):
+		candidates.append_array(_targets)
 	for target in candidates:
 		var control: Control = target.control
 		if control.is_visible_in_tree() and control.modulate.a > 0.0 and control.get_global_rect().has_point(point):
@@ -1243,7 +1245,7 @@ func _target_at(point: Vector2) -> Dictionary:
 
 
 func _update_hover(point: Vector2) -> void:
-	var target := _target_at(point) if not _overlay_open() else {}
+	var target := _target_at(point) if not _overlay_open() and not InputManager.covered(point) else {}
 	var key: String = target.get("key", "")
 	if key != _hover_key:
 		_hover_key = key

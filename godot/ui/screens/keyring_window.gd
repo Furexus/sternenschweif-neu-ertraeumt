@@ -24,7 +24,8 @@ var _anchor := Rect2()
 func _init() -> void:
 	top_level = true
 	visible = false
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Knöpfe und Tooltips darunter reagieren nicht (die Klicks wertet `CharacterScreen` vorher aus)
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	var style := StyleBoxFlat.new()
 	style.bg_color = BACKGROUND
 	style.border_color = BORDER

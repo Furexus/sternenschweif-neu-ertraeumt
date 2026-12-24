@@ -449,6 +449,25 @@ func close_windows() -> void:
 	InputManager.clear_layers()
 
 
+## Solange das Spielmenü offen ist, sind die Fenster darunter (Ereignis, Gespräch, Liste …) nicht zu sehen: Sie lägen sonst
+## über dem Menü und fingen seine Klicks (F106)
+var _hidden_windows: Array[Node] = []
+
+
+func hide_windows() -> void:
+	for child in get_children():
+		if child != _fade and (child is CanvasItem or child is CanvasLayer) and child.get(&"visible"):
+			child.set(&"visible", false)
+			_hidden_windows.append(child)
+
+
+func show_windows() -> void:
+	for child: Variant in _hidden_windows:
+		if is_instance_valid(child) and not (child as Node).is_queued_for_deletion():
+			(child as Node).set(&"visible", true)
+	_hidden_windows.clear()
+
+
 ## Kontextmenüs und reine Hinweise (`DISMISSABLE`) ohne Wahl schließen, z. B. wenn der Spieler ins Inventar wechselt
 ## (Playtest PT9: das Menü der Zeitanzeige blieb sonst über dem Inventar stehen)
 func dismiss_menus() -> void:

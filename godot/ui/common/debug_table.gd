@@ -18,6 +18,7 @@ var _rows: Array[TreeItem] = []
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	%Tree.item_selected.connect(func() -> void: chosen.emit(%Tree.get_selected().get_metadata(0)))
 	_filter.placeholder_text = "Filter ..."
 	_filter.clear_button_enabled = true

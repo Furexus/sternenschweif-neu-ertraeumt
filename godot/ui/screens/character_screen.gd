@@ -456,6 +456,9 @@ func _ready() -> void:
 		_loot_give(_loot_heroes if not _loot_heroes.is_empty() else GameState.active_heroes()))
 	_loot.take_hero_pressed.connect(func() -> void: _loot_give([_hero]))
 	_loot.take_donkey_pressed.connect(_loot_to_donkey)
+	_loot.extended_changed.connect(func() -> void:
+		_clear_hover()
+		_carry_view_changed())
 	%AttributesButton.pressed.connect(show_page.bind(&"attributes"))
 	%SkillsButton.pressed.connect(show_page.bind(&"skills"))
 	%SpellsButton.pressed.connect(show_page.bind(&"spells"))
@@ -593,19 +596,31 @@ func _on_inventory_changed(hero: Hero) -> void:
 
 ## Bedienfeld unter `point` (Bildschirmkoordinaten), {} wenn keins; unsichtbare und ausgeblendete Felder zählen nicht
 func _target_at(point: Vector2) -> Dictionary:
-	var page := _current_page()
 	var candidates: Array[Dictionary] = []
-	candidates.append_array(_keyring_window.targets())
-	if page != null:
-		candidates.append_array(page.targets())
-	if _loot != null:
-		candidates.append_array(_loot.targets())
-	candidates.append_array(_targets)
+	# Nur das Oberste an diesem Punkt zählt: Schlüsselbund, dann das Fach (Beute, Packesel), dann der Bildschirm
+	if _keyring_window.is_open() and _keyring_window.contains(point):
+		candidates = _keyring_window.targets()
+	elif _loot.covers(point):
+		candidates = _loot.targets()
+	else:
+		var page := _current_page()
+		if page != null:
+			candidates.append_array(page.targets())
+		candidates.append_array(_targets)
 	for target in candidates:
 		var control: Control = target.control
-		if control.is_visible_in_tree() and control.modulate.a > 0.0 and control.get_global_rect().has_point(point):
+		if _body_locked() and _body_view.is_ancestor_of(control):
+			continue
+		var rect: Rect2 = target.get("rect", control.get_global_rect())
+		if control.is_visible_in_tree() and control.modulate.a > 0.0 and rect.has_point(point):
 			return target
 	return {}
+
+
+## Ist das Fach (Beute, Packesel) ausgefahren, liegt es vor der Körperansicht: Ihre Plätze, Auge und Mund ruhen dann ganz,
+## auch wo sie am Rand noch hervorschauen (F105)
+func _body_locked() -> bool:
+	return _loot.visible and _loot.extended
 
 
 ## Maus bewegt: Umrandung, Tooltip und die Leiste mit dem gewählten Gegenstand nachziehen
@@ -619,7 +634,7 @@ func _update_hover(point: Vector2) -> void:
 			_hover_frame.clear()
 			_tooltip.hide_text()
 		else:
-			_hover_frame.frame(_hover_control.get_global_rect())
+			_hover_frame.frame(target.get("rect", _hover_control.get_global_rect()))
 	if not key.is_empty():
 		# Mit einem Gegenstand in der Hand keine Tooltips (sie würden das Ablegen verdecken)
 		if _carry_item != null:
@@ -1157,7 +1172,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if not visible or _question_open or menu_open:
 		return
-	if event is InputEventMouse and InputManager.pointer_blocked():
+	if event is InputEventMouse and not InputManager.pointer_free(event.position):
+		_clear_hover()
 		return
 	if _keyring_window.is_open() and _keyring_input(event):
 		get_viewport().set_input_as_handled()
@@ -1186,8 +1202,10 @@ func _input(event: InputEvent) -> void:
 		# Die Pfeile bekommen den Klick selbst (Heldenwechsel mit dem Gegenstand in der Hand)
 		if _carry_item != null and _over_arrow(event.position):
 			return
-		if _loot.visible and _loot_click(event):
-			get_viewport().set_input_as_handled()
+		# Was auf dem Fach geschieht, bleibt dort: Pfeil, Knöpfe und Rollbalken bekommen den Klick selbst
+		if _loot.covers(event.position):
+			if not _loot.on_tab(event.position) and _loot_click(event):
+				get_viewport().set_input_as_handled()
 			return
 		var hit := _slot_at_point(event.position)
 		if event.pressed and event.shift_pressed and not in_fight and not hit.is_empty():
@@ -1279,7 +1297,9 @@ func _shown_at(control: Control, point: Vector2) -> bool:
 ## Slot (Art + Name) unter dem gegebenen Bildschirmpunkt, oder ein leeres
 ## Dictionary, wenn keiner getroffen ist.
 func _slot_at_point(point: Vector2) -> Dictionary:
-	for kind in ["backpack", "body"]:
+	if _loot.covers(point) or _keyring_window.is_open() and _keyring_window.contains(point):
+		return {}
+	for kind in ["backpack"] if _body_locked() else ["backpack", "body"]:
 		for slot_name in _slot_icons(kind):
 			if _shown_at(_panel_for(kind, slot_name), point):
 				return {"kind": kind, "slot": slot_name}
@@ -1611,8 +1631,8 @@ func _notice(text: String) -> void:
 ## dem Hungerbalken wie auf dem Mund (PT60). Liefert, ob `point` eine dieser Flaechen traf. Danach liegt der Gegenstand
 ## wieder an seinem Platz.
 func _drop_on_zone(point: Vector2) -> bool:
-	var eye := _shown_at(_eye_zone, point)
-	var mouth := _shown_at(_mouth_zone, point)
+	var eye := not _body_locked() and _shown_at(_eye_zone, point)
+	var mouth := not _body_locked() and _shown_at(_mouth_zone, point)
 	var food := _carry_item as Food
 	if food != null and not in_fight:
 		var bar: Control = %ThirstBar if food.satiates == Food.Satiation.THIRST else %HungerBar
@@ -1763,14 +1783,14 @@ func _carry_view_changed() -> void:
 	_slot_mark_panels.clear()
 	if _hero == null:
 		return
-	if _carry_item != null:
+	if _carry_item != null and not _body_locked():
 		var style := _allowed_style if _hero.can_use_item(_carry_item) else _forbidden_style
 		for slot_name: String in equip_slots(_carry_item):
 			var panel := _panel_for("body", slot_name)
 			panel.add_theme_stylebox_override("panel", style)
 			_slot_mark_panels.append(panel)
 	if _carry_is_key():
-		for kind in ["backpack", "body"]:
+		for kind in ["backpack"] if _body_locked() else ["backpack", "body"]:
 			for slot_name: String in _slot_icons(kind):
 				var ring := _hero.item_at(slot_name)
 				if ring != null and ring.item_index == ItemCollectionsDSA2.KEYRING:

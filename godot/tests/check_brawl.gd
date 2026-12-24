@@ -36,6 +36,7 @@ func _ready() -> void:
 	GameState.fill_demo_group()
 	_check_crews()
 	_check_chances()
+	await _check_thrown_out()
 	await _check_fight()
 	await _check_poor_surrender()
 	await _check_whole_way()
@@ -104,6 +105,27 @@ func _check_chances() -> void:
 			"DSA2-Schalter: nie")
 	Settings.rules.no_tavern_brawls = false
 	TavernBrawl.random_in_tests = false
+
+
+## Streit gesucht und nur hinausgeworfen: heute kein Einlass mehr, morgen wieder (F104)
+func _check_thrown_out() -> void:
+	print("Hinausgeworfen")
+	var tavern := Database.building("tavern", 1) as TavernData
+	for other in GameState.active_heroes():
+		other.unconscious = true   # niemand kann sich prügeln: Streit suchen endet immer vor der Tür
+	var service := TavernService.new(tavern)
+	service.visit.over = false
+	_expect(not TavernBrawl.banned_today(tavern), "vorher darf die Gruppe hinein")
+	await service._provoke()
+	_expect(service.visit.over and TavernBrawl.banned_today(tavern), "Besuch vorbei, heute kein Einlass")
+	_answers.said.clear()
+	World.clock.advance(maxi(0, 18 - World.clock.hour()) * 3600)
+	var again := TavernService.new(tavern)
+	_expect(not await again.may_enter() and I18n.t(TavernBrawl.TEXT_THROWN_OUT_TODAY) in _answers.said, "der Wirt schickt sie fort: %s" % [_answers.said])
+	World.clock.advance(Clock.DAY_SECONDS)
+	_expect(not TavernBrawl.banned_today(tavern), "am nächsten Tag wieder willkommen")
+	for other in GameState.active_heroes():
+		other.unconscious = false
 
 
 func _open(price: int, count := 5) -> FightScreen:

@@ -66,6 +66,7 @@ func _ready() -> void:
 	_rules_help.closed.connect(_rules_help_closed)
 	_equipment.closed.connect(_equipment_closed)
 	%Resume.pressed.connect(close)
+	ModalShield.guard($Root)
 	%Confirm.pressed.connect(_confirm)
 	%Delete.pressed.connect(_delete)
 	%Back.pressed.connect(_show_main)
@@ -84,6 +85,7 @@ func open() -> void:
 		return
 	visible = true
 	InputManager.menu_layer = -1 if title_mode else Ui.get_child_count()
+	Ui.hide_windows()
 	Music.push(MusicTrack.by_id(DISK_MENU_MUSIC))
 	_music_generation = Music.generation
 	InputManager.push_context(InputManager.Context.POPUP)
@@ -123,6 +125,7 @@ func close() -> void:
 			button.visible = false
 	visible = false
 	InputManager.menu_layer = -1
+	Ui.show_windows()
 	# Nach dem Laden liegt die Menümusik nicht mehr auf dem Stapel (der geladene Modus hat seine eigene)
 	if Music.generation == _music_generation:
 		Music.pop()

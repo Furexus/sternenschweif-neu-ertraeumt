@@ -110,6 +110,21 @@ func pointer_blocked() -> bool:
 	return is_open(Context.POPUP) or not _popup_buttons.is_empty()
 
 
+## Bedienflächen, die ohne eigenes Fenster über den Bildschirmen liegen (Debug-Konsole): Was darunter liegt, reagiert dort nicht
+const COVERS := &"covers_screen"
+
+
+## Darf ein Bildschirm, der die Maus in `_input` selbst auswertet, an diesem Punkt reagieren?
+func pointer_free(point: Vector2) -> bool:
+	return not pointer_blocked() and not covered(point)
+
+
+## Liegt an diesem Punkt eine Fläche der Gruppe `COVERS` über den Bildschirmen?
+func covered(point: Vector2) -> bool:
+	return get_tree().get_nodes_in_group(COVERS).any(func(node: Node) -> bool:
+		return node is Control and node.is_visible_in_tree() and (node as Control).get_global_rect().has_point(point))
+
+
 ## Liegt dieses Fenster von `Ui` unter dem offenen Spielmenü (`menu_layer`)?
 func under_menu(window: Node) -> bool:
 	return menu_layer >= 0 and window.get_parent() == Ui and window.get_index() < menu_layer

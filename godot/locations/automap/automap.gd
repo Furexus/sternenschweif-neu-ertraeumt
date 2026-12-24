@@ -397,6 +397,9 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				popup.chosen.emit(-1)
 		return
+	# ein Fenster darüber (Spiel beenden?, Pause, Konsole) bekommt seine Klicks selbst
+	if event is InputEventMouse and not _panning and not InputManager.pointer_free(event.position):
+		return
 	if event is InputEventMouseButton:
 		_handle_mouse_button(event)
 	elif event is InputEventMouseMotion and _panning:
@@ -444,13 +447,14 @@ func _options() -> void:
 ## gehen weiter an das Spiel
 func _integrated_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
+	# nur, wenn nichts darüber liegt: Inventar und Fenster überdecken die kleine Karte
+	if click == null or not InputManager.pointer_free(click.position) or InputManager.is_open(InputManager.Context.CHARACTER_SCREEN):
+		return
 	var frame: Control = _view.get_parent()
-	if click == null or not frame.is_visible_in_tree() or not frame.get_global_rect().has_point(click.position):
+	if not frame.is_visible_in_tree() or not frame.get_global_rect().has_point(click.position):
 		return
 	get_viewport().set_input_as_handled()
 	if not click.pressed or _asking or click.button_index not in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
-		return
-	if Ui.open_windows > 0:
 		return
 	_asking = true
 	var stop := await Ui.confirm(I18n.t(TEXT_END_INTEGRATED_QUESTION))

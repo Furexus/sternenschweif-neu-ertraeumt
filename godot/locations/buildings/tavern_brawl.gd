@@ -16,6 +16,8 @@ const BOARD := 164
 const PLACEHOLDER := 107
 const MOST_FOES := 8
 const TIMER_BAN := "tavern_brawl_%d"
+## … und ebenso, wenn die Helden Streit gesucht haben und nur hinausgeworfen wurden (F104)
+const TIMER_THROWN_OUT := "tavern_thrown_out_%d"
 const TIMER_QUIET := &"tavern_brawl_quiet"
 const LEVEL_PRICE_FROM := 4
 const LEVEL_PRICE_PERCENT := 15
@@ -117,6 +119,7 @@ const TEXT_SURRENDERED := "Die Fäuste sinken. Ihr zahlt %s, und plötzlich sind
 const TEXT_FLED := "Ihr greift im Laufen nach Euren Waffen und seid draußen, bevor jemand die Tür zuhalten kann. Hinter Euch lacht der ganze Schankraum."
 const TEXT_AP := "Jeder Held erhält %d AP."
 const TEXT_BANNED_TODAY := "Der Wirt steht mit verschränkten Armen in der Tür. „Heute nicht mehr. Kommt morgen wieder, wenn meine Schemel geleimt sind.“"
+const TEXT_THROWN_OUT_TODAY := "Der Wirt erkennt Euch sofort und schüttelt den Kopf. „Ihr wolltet Streit, nun habt Ihr frische Luft. Kommt morgen wieder, und bringt bessere Laune mit.“"
 const NUMBERS: PackedStringArray = ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht"]  # TR
 
 
@@ -125,7 +128,23 @@ static func is_active() -> bool:
 
 
 static func banned_today(tavern: TavernData) -> bool:
-	return is_active() and World.timers.is_running(StringName(TIMER_BAN % tavern.index))
+	return not ban_text(tavern).is_empty()
+
+
+## Was der Wirt an der Tür sagt, wenn die Gruppe heute nicht mehr hinein darf; leer = sie darf
+static func ban_text(tavern: TavernData) -> String:
+	if not is_active():
+		return ""
+	if World.timers.is_running(StringName(TIMER_BAN % tavern.index)):
+		return I18n.t(TEXT_BANNED_TODAY)
+	if World.timers.is_running(StringName(TIMER_THROWN_OUT % tavern.index)):
+		return I18n.t(TEXT_THROWN_OUT_TODAY)
+	return ""
+
+
+## Streit gesucht und hinausgeworfen: bis zum nächsten Tag kein Einlass
+static func ban_thrown_out(tavern: TavernData) -> void:
+	World.timers.start_timer(StringName(TIMER_THROWN_OUT % tavern.index), Clock.ticks(Clock.DAY_SECONDS))
 
 
 ## Bricht nach einer Handlung einfach so eine Rauferei aus?

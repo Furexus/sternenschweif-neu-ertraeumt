@@ -139,7 +139,7 @@ func may_enter() -> bool:
 		await Ui.message(_text(closed))
 		return false
 	if TavernBrawl.banned_today(visit.tavern):
-		await Ui.message(I18n.t(TavernBrawl.TEXT_BANNED_TODAY))
+		await Ui.message(TavernBrawl.ban_text(visit.tavern))
 		return false
 	var refusal := rules.refusal_text(visit.tavern, GameState.active())
 	if refusal >= 0:
@@ -440,6 +440,7 @@ func _provoke() -> void:
 		return
 	await Ui.message(I18n.t((TavernBrawl.CAUSES[TavernBrawl.Cause.PROVOKED] as Array).pick_random()).format({"hero": hero.character_name}))
 	await Ui.message(TavernBrawl.thrown_out_text(hero))
+	TavernBrawl.ban_thrown_out(visit.tavern)
 	visit.over = true
 
 

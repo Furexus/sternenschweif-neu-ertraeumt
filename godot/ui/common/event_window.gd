@@ -48,6 +48,7 @@ var _waiting := false
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	_picture_frame.color = Color.BLACK
 	_picture_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

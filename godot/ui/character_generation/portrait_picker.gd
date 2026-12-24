@@ -43,6 +43,7 @@ var _full_bottom := 0.0
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	_full_bottom = offset_bottom
 	for item: String in CLASS_FILTERS:
 		%ClassFilter.add_item(I18n.t(item))

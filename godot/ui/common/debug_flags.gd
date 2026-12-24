@@ -27,6 +27,7 @@ var _world: WorldState
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	_tree.columns = COLUMNS.size()
 	_tree.column_titles_visible = true
 	for i in COLUMNS.size():

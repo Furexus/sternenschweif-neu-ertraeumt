@@ -11,6 +11,7 @@ var _maximum := 99
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	%Input.text_submitted.connect(_on_submitted)
 	%Input.text_changed.connect(_on_changed)
 

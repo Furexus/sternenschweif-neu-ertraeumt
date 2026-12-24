@@ -7,6 +7,7 @@ signal answered(yes: bool)
 
 
 func _ready() -> void:
+	ModalShield.guard(self)
 	%Yes.pressed.connect(answered.emit.bind(true))
 	%No.pressed.connect(answered.emit.bind(false))
 
