@@ -8,7 +8,7 @@
 
 [**⬇ Herunterladen**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases) · [Installation](ANLEITUNG.md) · [Einstieg für DSA-Veteranen](VETERANEN.md) ([English](VETERANEN.en.md)) · [Fehler melden](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇬🇧 English](README.en.md)
 
-Version 0.9.1.5 (Beta) · Windows · Deutsch und Englisch
+Version 0.9.1.6 (Beta) · Windows · Deutsch und Englisch
 
 </div>
 
@@ -87,7 +87,7 @@ Wetter, Kampf, Magie, Talente, Reise und mehr (Spoiler sind eingeklappt).
 - **Modern oder Original – du entscheidest:** 127 Regelschalter stellen einzelne Spielmechaniken um. Wer Sternenschweif
   möglichst wie 1994 spielen will, stellt alle auf „DSA2“.
 
-## Stand: Version 0.9.1.5 (Beta)
+## Stand: Version 0.9.1.6 (Beta)
 
 Ein Bot spielt die Hauptgeschichte von Anfang bis Ende durch, ein Mensch hat das noch nicht vollständig getan. Mit
 Fehlern ist also zu rechnen. **Bitte melde sie unter [Issues](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues)**, aber hänge nie Originaldateien oder `nlt.pck` an.
