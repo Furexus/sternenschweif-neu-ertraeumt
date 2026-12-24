@@ -39,7 +39,7 @@ gekauftes Zertifikat. Klicke auf **Weitere Informationen** und dann auf **Trotzd
 
 1. Klicke auf **Ordner hinzufügen …** und wähle den Ordner deines Sternenschweif aus Schritt 1.
 2. Nur mit alten CDs: CD einlegen, **CD-Laufwerk hinzufügen …** anklicken, danach dasselbe mit der zweiten CD.
-3. Klicke auf **Einrichten** und warte etwa 10 bis 20 Minuten (je nach Rechner). Das Fenster muss offen bleiben.
+3. Klicke auf **Einrichten** und warte etwa 5 bis 15 Minuten (je nach Rechner). Das Fenster muss offen bleiben.
 4. Danach startet das Spiel neu – fertig!
 
 ## Wenn etwas nicht klappt
@@ -73,7 +73,7 @@ The port contains no graphics, music or texts of the original and will not start
 4. **Start** `Sternenschweif.exe`. If Windows shows “Windows protected your PC”, click **More info**, then
    **Run anyway**.
 5. **Set up the original data** (first start only): add the folder of your original game (or the CD drive, one CD after
-   the other), start the setup and wait about 10 to 20 minutes. The game then restarts.
+   the other), start the setup and wait about 5 to 15 minutes. The game then restarts.
 
 If files are missing, add the top-level folder of the original game. If the setup fails, open its log and report the
 text under **Issues**. **Never attach original game files or `nlt.pck`**; they must not be redistributed.
