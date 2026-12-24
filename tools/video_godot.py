@@ -10,6 +10,7 @@ Die FLI-Dateien landen dabei in extracted/video/. Braucht ffmpeg mit libtheora i
 import argparse
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -34,10 +35,9 @@ def main():
     a = ap.parse_args()
     ROH.mkdir(parents=True, exist_ok=True)
     ZIEL.mkdir(parents=True, exist_ok=True)
-    fertig = 0
-    for name, blob in eintraege():
-        if name in UNBENUTZT or not blob or (a.nur and name not in a.nur):
-            continue
+
+    def umwandeln(eintrag):
+        name, blob = eintrag
         fli = ROH / f"{name}.FLI"
         fli.write_bytes(blob)
         ogv = ZIEL / f"{name}.ogv"
@@ -50,8 +50,12 @@ def main():
                   "-fflags", "+bitexact", "-flags:v", "+bitexact", str(ogv)]
         subprocess.run(befehl, check=True)
         print(f"{name}: {len(blob)} Byte -> {ogv.relative_to(REPO)}")
-        fertig += 1
-    print(f"{fertig} Videos")
+
+    videos = [(name, blob) for name, blob in eintraege()
+              if name not in UNBENUTZT and blob and (not a.nur or name in a.nur)]
+    with ThreadPoolExecutor(quellen.gleichzeitig()) as gruppe:
+        list(gruppe.map(umwandeln, videos))
+    print(f"{len(videos)} Videos")
     return 0
 
 

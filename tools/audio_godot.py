@@ -40,6 +40,7 @@ import struct
 import subprocess
 import sys
 import wave
+from concurrent.futures import ThreadPoolExecutor
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
@@ -262,12 +263,18 @@ def export_music(eintraege):
         # z. B. die englische Fassung (spielt nur MIDI) oder Daten ohne CD-Abbilder: keine CD-Musik
         print("keine CD-Abbilder (%s) - keine CD-Musik" % ", ".join(os.path.relpath(CUES[cd], REPO) for cd in fehlen))
         return
-    for cd, nr in spuren:
+
+    def umwandeln(spur):
+        cd, nr = spur
         datei = os.path.join(ziel, "cd%d_track%02d.mp3" % (cd, nr))
         if os.path.exists(datei):
-            continue
+            return
         subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-f", "s16le", "-ar", "44100", "-ac", "2", "-i", "pipe:",
                         "-b:a", MP3_BITRATE, datei], input=spur_pcm(cd, nr), check=True)
+
+    # ein ffmpeg je Spur nutzt nur einen Kern: mehrere gleichzeitig
+    with ThreadPoolExecutor(quellen.gleichzeitig()) as gruppe:
+        list(gruppe.map(umwandeln, spuren))
     print("%d CD-Spuren -> %s" % (len(spuren), os.path.relpath(ziel, REPO)))
 
 

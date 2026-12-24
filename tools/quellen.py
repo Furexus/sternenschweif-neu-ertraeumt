@@ -27,6 +27,12 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
+
+def gleichzeitig():
+    """Wie viele Prozesse die Pipeline gleichzeitig laufen lässt: ein Kern bleibt frei, höchstens sechs"""
+    return max(1, min(6, (os.cpu_count() or 2) - 1))
+
+
 ## Sprache -> Programmdatei, Titel und Text 1 aus GLOBLTXT.LTX (Gegenprobe)
 FASSUNGEN = {
     "de": {"exe": "SCHWEIF.EXE", "titel": "Das Schwarze Auge: Sternenschweif", "globltxt_1": "Anfänger"},

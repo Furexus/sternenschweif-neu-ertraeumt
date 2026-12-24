@@ -21,7 +21,6 @@ Abhaengigkeit: Pillow  (pip install pillow)
 import argparse
 import json
 import os
-import math
 import struct
 import sys
 
@@ -561,70 +560,6 @@ def parse_bob(blob):
 
 
 BOB_TICK_MS = 14        # Annahme: Standzeiten in 1/70 s (VGA-Bildwechsel)
-BOB_MAX_EINHEITEN = 3600   # laengste abgetastete Dauer (~50 s)
-
-
-def bob_vollbild(bob, max_frames=300):
-    """Hauptbild mit allen laufenden Teilanimationen zu einer Bildfolge
-    zusammenrechnen -> ([(w,h,px), ...], Dauer je Bild in ms).
-
-    Die Sequenzen laufen mit eigenen Standzeiten; abgetastet wird auf
-    ihrem groessten gemeinsamen Teiler, damit kein Bildwechsel verloren
-    geht und gleichzeitig keine unnoetigen Frames entstehen. Die
-    Gesamtlaenge ist das kleinste gemeinsame Vielfache der Zyklen, gedeckelt
-    - bei mehreren Sequenzen mit teilerfremden Dauern wird das sonst
-    riesig (CAMP3.BOB: 78300 Einheiten).
-
-    Frueher lief das auf einem festen Raster von 50 Einheiten. Sequenzen,
-    deren ganzer Zyklus kuerzer war, ergaben dabei ueberhaupt nur ein Bild -
-    BSTR_FIR.BOB (Zyklus 25) bekam so gar kein vollbild.gif.
-    """
-    w, h, grund = bob["haupt"]
-    aktive = [s for s in bob["sequenzen"] if s["bilder"] and s["schritte"]]
-    if not aktive:
-        return [(w, h, grund)], BOB_TICK_MS
-    dauern = [sum(max(1, d) for _, d in s["schritte"]) for s in aktive]
-    schrittweite = 0
-    for s in aktive:
-        for _, d in s["schritte"]:
-            schrittweite = math.gcd(schrittweite, max(1, d))
-    schrittweite = max(1, schrittweite)
-    gesamt = 1
-    for d in dauern:
-        gesamt = gesamt * d // math.gcd(gesamt, d)
-    gesamt = min(gesamt, BOB_MAX_EINHEITEN)
-    anzahl = max(1, min(max_frames, gesamt // schrittweite))
-    frames = []
-    for i in range(anzahl):
-        t = i * schrittweite
-        bild = bytearray(grund)
-        for s, zyklus in zip(aktive, dauern):
-            rest = t % zyklus
-            nummer = s["schritte"][-1][0]
-            for bn, d in s["schritte"]:
-                if rest < max(1, d):
-                    nummer = bn
-                    break
-                rest -= max(1, d)
-            # Bildnummern sind 1-basiert; in einigen Dateien steht im
-            # oberen Byte zusaetzlich etwas (CAMP2.BOB: 257, 258 bei nur
-            # drei Bildern), daher maskieren.
-            idx = min(max(0, (nummer & 0xFF) - 1), len(s["bilder"]) - 1)
-            quelle = s["bilder"][idx]
-            for zy in range(s["h"]):
-                zz = s["y"] + zy
-                if not (0 <= zz < h):
-                    continue
-                for zx in range(s["w"]):
-                    # Kein Maskenindex: eine Teilanimation ueberschreibt ihr
-                    # Rechteck vollstaendig. Gegen den Spiel-Screenshot
-                    # geprueft - mit Index 0 als durchsichtig behandelt
-                    # fehlen Pixel (z. B. MOUT 96,6 % statt 100 %).
-                    xx = s["x"] + zx
-                    if 0 <= xx < w:
-                        bild[zz * w + xx] = quelle[zy * s["w"] + zx]
-        frames.append((w, h, bytes(bild)))
-    return frames, schrittweite * BOB_TICK_MS
 
 
 # --- ACE -------------------------------------------------------------------
@@ -961,51 +896,6 @@ def image_to_indices(im, cols):
     return bytes(res)
 
 
-def save_gif(path, frames, cols, ms=100, transparent0=True):
-    """Alle Frames teilen sich eine Palette (dasselbe 'cols').
-
-    transparent0: Index 0 als Maskenfarbe eintragen. Richtig fuer
-    freistehende Objekte (ACE-Sprites), FALSCH fuer BOB: dort ist Index 0
-    eine gewoehnliche Farbe - in CAMP3.BOB schwarz und fast die halbe
-    Bildflaeche. Gegen den Spiel-Screenshot geprueft: "Index 0 ist echte
-    Farbe" trifft in allen vier Sequenzen 100 % der Pixel, als Maske
-    behandelt gehen Pixel verloren.
-
-    WICHTIG: optimize=False ist hier kein Kosmetikschalter, sondern noetig
-    fuer korrekte Farben. Pillow's GIF-Encoder komprimiert die Palette
-    standardmaessig auf die im jeweils ersten Frame tatsaechlich benutzten
-    Farben und verschiebt dabei alle Indizes - "transparency=0" traf danach
-    im Zweifel eine voellig andere (echte) Farbe als Index 0, sichtbar z. B.
-    als faelschlich durchsichtige Pixel in BOB-Animationen. Mit
-    optimize=False bleibt die uebergebene Palette (und damit Index 0)
-    unangetastet.
-    """
-    ims = [to_image(w, h, px, cols) for w, h, px in frames]
-    if not ims:
-        return
-    zusatz = {"transparency": 0} if transparent0 else {}
-    ims[0].save(path, save_all=True, append_images=ims[1:],
-                duration=ms, loop=0, disposal=2, optimize=False, **zusatz)
-
-
-def contact_sheet(frames, cols, path, maxcols=16, scale=1):
-    """cols: eine Palette fuer alle Bilder oder eine Liste von Paletten je Bild"""
-    if not frames:
-        return
-    mw = max(f[0] for f in frames)
-    mh = max(f[1] for f in frames)
-    ncols = min(maxcols, len(frames))
-    rows = (len(frames) + ncols - 1) // ncols
-    sh = Image.new("RGB", (ncols * mw, rows * mh), (18, 18, 22))
-    je_bild = bool(cols) and isinstance(cols[0], list)
-    for i, (w, h, px) in enumerate(frames):
-        sh.paste(to_image(w, h, px, cols[i] if je_bild else cols).convert("RGB"),
-                 ((i % ncols) * mw, (i // ncols) * mh))
-    if scale > 1:
-        sh = sh.resize((sh.width * scale, sh.height * scale), Image.NEAREST)
-    sh.save(path)
-
-
 # ===========================================================================
 # unpack
 # ===========================================================================
@@ -1043,13 +933,11 @@ def rel_path(name, seen=None):
     return p
 
 
-def unpack_bob_bilder(blob, outdir, rel, scene, gif_ms, quiet=False):
+def unpack_bob_bilder(blob, outdir, rel, scene, quiet=False):
     """BOB-Animation als Bilder ablegen -> Zusatzfelder fuers Manifest.
 
     Legt neben die Rohdatei einen Ordner mit Hauptbild, je Teilanimation
-    Einzelbildern samt anim.gif/sheet.png und - als eigentlichem Zweck der
-    Datei - vollbild.gif, in dem alle Teilanimationen zusammen ueber dem
-    Hauptbild laufen. Gibt {} zurueck, wenn der Aufbau nicht erkannt wird
+    Einzelbildern. Gibt {} zurueck, wenn der Aufbau nicht erkannt wird
     (das neuere "BOB"-Format, siehe parse_bob()).
     """
     try:
@@ -1081,38 +969,18 @@ def unpack_bob_bilder(blob, outdir, rel, scene, gif_ms, quiet=False):
         os.makedirs(sd, exist_ok=True)
         frames = [(s["w"], s["h"], b) for b in s["bilder"]]
         for i, (fw, fh, fpx) in enumerate(frames):
-            # kein transparent0: BOB kennt keine Maskenfarbe (siehe
-            # save_gif und bob_vollbild)
+            # kein transparent0: BOB kennt keine Maskenfarbe (siehe oben)
             save_png(os.path.join(sd, "%03d.png" % i), fw, fh, fpx, cols)
-        if len(frames) > 1:
-            # Abspielliste der Sequenz statt fester Framedauer: sie nennt
-            # Bildnummer und Standzeit, Bilder koennen sich wiederholen
-            # (Augen: offen-offen-zu-offen).
-            folge, dauern = [], []
-            for nummer, standzeit in s["schritte"]:
-                i = min(max(0, (nummer & 0xFF) - 1), len(frames) - 1)
-                folge.append(frames[i])
-                dauern.append(max(1, standzeit) * BOB_TICK_MS)
-            if not folge:
-                folge, dauern = frames, gif_ms
-            save_gif(os.path.join(sd, "anim.gif"), folge, cols, dauern,
-                     transparent0=False)
-        contact_sheet(frames, cols, os.path.join(sd, "sheet.png"))
         aus["bob_sequenzen"].append(
             {"name": s["name"], "x": s["x"], "y": s["y"],
              "w": s["w"], "h": s["h"], "bilder": len(frames),
              "schritte": s["schritte"]})
-    voll, ms = bob_vollbild(info)
-    if len(voll) > 1:
-        save_gif(os.path.join(d, "vollbild.gif"), voll, cols, ms,
-                 transparent0=False)
-    contact_sheet(voll, cols, os.path.join(d, "vollbild_sheet.png"), maxcols=6)
     with open(os.path.join(d, "palette.json"), "w") as f:
         json.dump(_pal_json(info["palette"]), f, indent=1)
     return aus
 
 
-def unpack_entry(name, blob, outdir, rel, scene, gif_ms, quiet=False):
+def unpack_entry(name, blob, outdir, rel, scene, quiet=False):
     """-> Manifest-Eintrag. 'rel' ist der Pfad unterhalb von outdir."""
     fmt = sniff(name, blob)
     e = {"name": name, "format": fmt}
@@ -1146,7 +1014,7 @@ def unpack_entry(name, blob, outdir, rel, scene, gif_ms, quiet=False):
         # Zurueckpacken - deshalb bleibt der Roundtrip byte-identisch, auch
         # wenn hier etwas fehlinterpretiert wuerde.
         if name.upper().endswith(".BOB"):
-            bilder = unpack_bob_bilder(blob, outdir, rel, scene, gif_ms, quiet)
+            bilder = unpack_bob_bilder(blob, outdir, rel, scene, quiet)
             if bilder:
                 e.update(bilder)
         return e
@@ -1171,7 +1039,6 @@ def unpack_entry(name, blob, outdir, rel, scene, gif_ms, quiet=False):
             gent = {"dir": gd, "id": g["id"], "W": g["W"], "H": g["H"],
                     "dx": g["dx"], "dy": g["dy"], "unk": g["unk"],
                     "frames": []}
-            frames = []
             for fi, fr in enumerate(g["frames"]):
                 fn = "%s/%03d.png" % (gd, fi)
                 save_png(os.path.join(d, fn), fr["w"], fr["h"], fr["px"],
@@ -1182,13 +1049,6 @@ def unpack_entry(name, blob, outdir, rel, scene, gif_ms, quiet=False):
                 if fr.get("kurz"):
                     fe["kurz"] = fr["kurz"]
                 gent["frames"].append(fe)
-                fpx = fr["px"]
-                if magenta:   # Vorschau-GIF kennt nur eine Maskenfarbe (0)
-                    fpx = bytes(0 if v in magenta else v for v in fpx)
-                frames.append((fr["w"], fr["h"], fpx))
-            if len(frames) > 1:
-                save_gif(os.path.join(d, gd, "anim.gif"), frames, cols, gif_ms)
-            contact_sheet(frames, cols, os.path.join(d, gd, "sheet.png"))
             e["groups"].append(gent)
         e["palette"] = "palette.json"
         with open(os.path.join(d, "palette.json"), "w") as f:
@@ -1232,22 +1092,19 @@ def unpack_entry(name, blob, outdir, rel, scene, gif_ms, quiet=False):
         return e
 
     # Mehrere Bilder (z. B. NVF-Sheet): weiterhin ein Ordner mit
-    # nummerierten Frames und Kontaktbogen.
+    # nummerierten Frames.
     os.makedirs(d, exist_ok=True)
     e["dir"] = rel
     e["frames"] = []
-    sheet_cols = []
     for i, (w, h, px) in enumerate(frames):
         fn = "%03d.png" % i
         fcols, spender = spender_cols(name, i, (w, h, px), cols)
-        sheet_cols.append(list(fcols))
         save_png(os.path.join(d, fn), w, h, px, fcols,
                  transparent0=name.upper() not in OHNE_MASKE)
         fe = {"file": fn, "w": w, "h": h}
         if spender:
             fe["palette_spender"] = spender
         e["frames"].append(fe)
-    contact_sheet(frames, sheet_cols, os.path.join(d, "sheet.png"))
     with open(os.path.join(d, "palette.json"), "w") as f:
         json.dump(_pal_json(info["palette"]), f, indent=1)
     e["palette"] = "palette.json"
@@ -1273,7 +1130,7 @@ def cmd_unpack(a):
         outdir = os.path.join(a.out, "einzeldateien")
         os.makedirs(outdir, exist_ok=True)
         bn = os.path.basename(a.src)
-        ent = unpack_entry(bn, blob, outdir, rel_path(bn), scene, a.gif_ms)
+        ent = unpack_entry(bn, blob, outdir, rel_path(bn), scene)
         man = {"tool": VERSION, "container": None,
                "source": os.path.basename(a.src), "entries": [ent]}
         with open(os.path.join(outdir, "manifest.json"), "w") as f:
@@ -1298,7 +1155,7 @@ def cmd_unpack(a):
             continue
         rel = rel_path(name, seen)
         try:
-            ent = unpack_entry(name, blob, outdir, rel, scene, a.gif_ms)
+            ent = unpack_entry(name, blob, outdir, rel, scene)
         except Exception as ex:
             p = os.path.join(outdir, rel)
             if os.path.isdir(p):
@@ -1666,12 +1523,10 @@ def main():
     p.add_argument("-v", "--verbose", action="store_true")
     p.set_defaults(f=cmd_info)
 
-    p = sub.add_parser("unpack", help="alles nach PNG/GIF exportieren")
+    p = sub.add_parser("unpack", help="alles nach PNG exportieren")
     p.add_argument("src")
     p.add_argument("-o", "--out", default="out")
     p.add_argument("--palette", help="Szenenpalette: Datei ODER Name eines Eintrags im Container, z. B. TOWNPAL.AIF")
-    p.add_argument("--gif-ms", type=int, default=100,
-                   help="Frame-Dauer der GIFs in ms (Standard 100)")
     p.set_defaults(f=cmd_unpack)
 
     p = sub.add_parser("pack", help="Verzeichnis zurueck in den Container")

@@ -13,6 +13,9 @@ importierte Bilder).
     python tools/godot_export.py --nur items,ui     # nur bestimmte Schritte
     python tools/godot_export.py --kartenszenen-neu # auch vorhandene Kartenszenen neu schreiben
 
+Unabhängige Schritte laufen gleichzeitig (`VORAUSSETZUNGEN`, höchstens `quellen.gleichzeitig()`); mit
+--nacheinander wie früher einzeln.
+
 Trennlinie (G18.7, CODE_DURCHSICHT K3): Was im Repository liegt, bleibt (Git ist die Wahrheit) - die
 Kartenszenen in godot/locations/maps/ schreibt die Pipeline nur mit --kartenszenen-neu neu, sonst
 ergänzt sie sie. Alles Erzeugte außerhalb des Repositorys (godot/assets/nlt/, die Weltkarte, die
@@ -31,10 +34,11 @@ import os
 import subprocess
 import sys
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from quellen import EXE, GAMES, RAW_DAT, RAW_FN, REPO, STAR_DAT, datei  # noqa: E402
+from quellen import EXE, GAMES, RAW_DAT, RAW_FN, REPO, STAR_DAT, datei, gleichzeitig  # noqa: E402
 
 GODOT = os.environ.get(
     "GODOT", r"D:\Code\Godot\Godot_v4.4-rc1_win64.exe\Godot_v4.4-rc1_win64_console.exe")
@@ -177,6 +181,71 @@ def schritte(kartenszenen_neu=False):
     ]
 
 
+## Schritt -> Schritte, die vorher fertig sein müssen (nur diese dürfen sich überlappen). Ein Schritt ohne Eintrag wartet
+## auf alle davor; wer einen einträgt, prüft, welche Dateien der Schritt liest und ob ein anderer dieselben schreibt
+VORAUSSETZUNGEN = {
+    "entpacken": [], "entpacken_raw": [], "videos": [],
+    "karten": ["entpacken", "entpacken_raw"],
+    "texturen_gross": ["karten"],
+    "kampf_dynamisch": ["karten"],
+    "referenz": ["entpacken", "items"],
+    "kartenszenen": ["karten", "automap", "items", "referenz"],
+    # ergänzen dieselben Kartenszenen: nacheinander
+    "truhen": ["kartenszenen"], "feldobjekte": ["truhen"], "lager": ["feldobjekte"],
+    "zwischensequenzen": ["entpacken", "gebaeude"],
+    # unabhängig vom Bau der Kampfszenen, der nach dem ersten Import läuft
+    "kampfszenen": ["import"], "erschaffung": ["import"], "spielende": ["import"], "bilder_sprachen": ["spielende"],
+    "helden": ["kampfszenen"], "npcs": ["helden"],
+}
+VORAUSSETZUNGEN |= {n: ["entpacken"] for n in (
+    "automap", "icons", "koerperansicht", "zeitanzeige", "kompass", "mauszeiger", "audio", "paletten", "items", "ui",
+    "gespraech", "tagebuch", "gebaeude", "ereignisbilder", "ace", "texte", "gespraeche", "zauber", "kampf",
+    "reiseleiste", "reise")}
+
+
+def ausfuehren(schritt):
+    """Einen Schritt ausführen -> (Schritt, Ergebnis, Dauer in Sekunden)"""
+    befehl = schritt[2]
+    start = time.time()
+    try:
+        ergebnis = subprocess.run(befehl, cwd=REPO, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except OSError as f:   # Programm fehlt oder ist gesperrt (z. B. Virenschutz)
+        ergebnis = subprocess.CompletedProcess(befehl, 1, "", "%s lässt sich nicht starten: %s" % (befehl[0], f))
+    return schritt, ergebnis, round(time.time() - start, 1)
+
+
+def abarbeiten(gewaehlt, anzahl):
+    """Die Schritte ausführen, bis zu `anzahl` gleichzeitig: ein Schritt startet, sobald alle seine Voraussetzungen
+    fertig sind (ohne Eintrag in `VORAUSSETZUNGEN`: alle davor). Nach einem Fehler startet nichts mehr, laufende
+    Schritte enden noch; dessen Ausgabe steht zuletzt. Liefert das Protokoll je Schritt"""
+    namen = [s[0] for s in gewaehlt]
+    wartet = {n: (set(VORAUSSETZUNGEN[n]) if n in VORAUSSETZUNGEN else set(namen[:i])) & set(namen)
+              for i, n in enumerate(namen)}
+    offen, laufend, fertig, protokoll, fehler = list(gewaehlt), set(), set(), [], []
+    with ThreadPoolExecutor(anzahl) as gruppe:
+        while laufend or (offen and not fehler):
+            if not fehler:
+                for s in [s for s in offen if wartet[s[0]] <= fertig][:anzahl - len(laufend)]:
+                    offen.remove(s)
+                    print("== %s: %s" % s[:2], flush=True)
+                    laufend.add(gruppe.submit(ausfuehren, s))
+            beendet, laufend = wait(laufend, return_when=FIRST_COMPLETED)
+            for f in beendet:
+                (name, _text, _befehl), ergebnis, dauer = f.result()
+                ok = ergebnis.returncode == 0
+                protokoll.append({"schritt": name, "ok": ok, "sekunden": dauer})
+                print("   %s: %s (%.1f s)" % (name, "ok" if ok else "FEHLER, Exitcode %d" % ergebnis.returncode, dauer),
+                      flush=True)
+                if ok:
+                    fertig.add(name)
+                else:
+                    fehler.append((name, ergebnis))
+    for name, ergebnis in fehler:
+        print("Ausgabe von %s:" % name)
+        print("\n".join((ergebnis.stdout + ergebnis.stderr).splitlines()[-20:]))
+    return protokoll
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):   # Umlaute in der Windows-Konsole
         sys.stdout.reconfigure(encoding="utf-8")
@@ -186,6 +255,7 @@ def main():
     ap.add_argument("--nur", help="nur diese Schritte, durch Komma getrennt")
     ap.add_argument("--kartenszenen-neu", action="store_true",
                     help="auch vorhandene Kartenszenen neu schreiben (überschreibt Handarbeit)")
+    ap.add_argument("--nacheinander", action="store_true", help="immer nur ein Schritt zugleich")
     a = ap.parse_args()
     if a.kartenszenen_neu and not a.liste and input(
             "WARNUNG: --kartenszenen-neu überschreibt alle Kartenszenen in godot/locations/maps/ (eigene Änderungen "
@@ -209,22 +279,7 @@ def main():
             sys.exit("Unbekannte Schritte %s (siehe --liste)" % unbekannt)
         gewaehlt = [s for s in alle if s[0] in nur]
 
-    protokoll = []
-    for name, text, befehl in gewaehlt:
-        print("== %s: %s" % (name, text), flush=True)
-        start = time.time()
-        try:
-            ergebnis = subprocess.run(befehl, cwd=REPO, capture_output=True, text=True,
-                                      encoding="utf-8", errors="replace")
-        except OSError as f:   # Programm fehlt oder ist gesperrt (z. B. Virenschutz)
-            ergebnis = subprocess.CompletedProcess(befehl, 1, "", "%s lässt sich nicht starten: %s" % (befehl[0], f))
-        dauer = round(time.time() - start, 1)
-        ok = ergebnis.returncode == 0
-        protokoll.append({"schritt": name, "ok": ok, "sekunden": dauer})
-        print("   %s (%.1f s)" % ("ok" if ok else "FEHLER, Exitcode %d" % ergebnis.returncode, dauer))
-        if not ok:
-            print("\n".join((ergebnis.stdout + ergebnis.stderr).splitlines()[-20:]))
-            break
+    protokoll = abarbeiten(gewaehlt, 1 if a.nacheinander else gleichzeitig())
 
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO,
