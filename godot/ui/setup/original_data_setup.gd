@@ -309,7 +309,9 @@ func _start() -> void:
 			OS.set_restart_on_exit(true)
 			get_tree().quit()
 		elif code == 2:
-			_line(I18n.t("Es fehlen Dateien (siehe oben). Füge weitere Ordner oder die andere CD hinzu.")))
+			_line(I18n.t("Es fehlen Dateien (siehe oben). Füge weitere Ordner oder die andere CD hinzu."))
+		else:
+			_line(I18n.t("Die Einrichtung ist fehlgeschlagen. Hänge deiner Fehlermeldung bitte diese Datei an:") + " " + _log_path))
 
 
 ## Hilfsprogramm starten und seine Zeilen zeigen (es schreibt sie in eine Protokolldatei, die der Bildschirm alle

@@ -54,12 +54,28 @@ VERWEIS = re.compile(r'\[ext_resource[^\]]*?uid="(uid://[a-z0-9]+)"[^\]]*?path="
 KOPF_UID = re.compile(r'^(\[gd_(?:resource|scene)[^\]]*?)( uid="uid://[a-z0-9]*")?(\])', re.M)
 
 
+## Erzeugte Ordner unter godot/ (stehen in .gitignore)
+ERZEUGT = ("assets/nlt/", "combat/fights/dsa/", ".godot/")
+
+
+def verfolgte_dateien():
+    """Verfolgte .tscn/.tres unter godot/ (relativ dazu). Beim Spieler gibt es kein Repository und meist auch kein Git:
+    dann alle vorhandenen ohne die erzeugten Ordner (die Projektkopie enthält sonst nur Verfolgtes)"""
+    try:
+        r = subprocess.run(["git", "ls-files", "-z", "--", "*.tscn", "*.tres"], cwd=GODOT_DIR, capture_output=True)
+        dateien = [d for d in r.stdout.decode("utf-8").split("\0") if d] if r.returncode == 0 else []
+    except OSError:   # Git nicht installiert
+        dateien = []
+    if dateien:
+        return dateien
+    alle = (p.relative_to(GODOT_DIR).as_posix() for e in ("*.tscn", "*.tres") for p in GODOT_DIR.rglob(e))
+    return sorted(d for d in alle if not d.startswith(ERZEUGT))
+
+
 def verfolgte_verweise():
     """{res-Pfad: UID} aus allen verfolgten .tscn/.tres unter godot/ (ohne erzeugte Ordner)"""
-    dateien = subprocess.run(["git", "ls-files", "-z", "--", "*.tscn", "*.tres"], cwd=GODOT_DIR,
-                             capture_output=True).stdout.decode("utf-8").split("\0")
     out = {}
-    for rel in filter(None, dateien):
+    for rel in verfolgte_dateien():
         text = (GODOT_DIR / rel).read_text(encoding="utf-8", errors="replace")
         for uid, pfad in VERWEIS.findall(text):
             if out.get(pfad, uid) != uid:

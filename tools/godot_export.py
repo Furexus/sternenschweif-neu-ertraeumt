@@ -213,8 +213,11 @@ def main():
     for name, text, befehl in gewaehlt:
         print("== %s: %s" % (name, text), flush=True)
         start = time.time()
-        ergebnis = subprocess.run(befehl, cwd=REPO, capture_output=True, text=True,
-                                  encoding="utf-8", errors="replace")
+        try:
+            ergebnis = subprocess.run(befehl, cwd=REPO, capture_output=True, text=True,
+                                      encoding="utf-8", errors="replace")
+        except OSError as f:   # Programm fehlt oder ist gesperrt (z. B. Virenschutz)
+            ergebnis = subprocess.CompletedProcess(befehl, 1, "", "%s lässt sich nicht starten: %s" % (befehl[0], f))
         dauer = round(time.time() - start, 1)
         ok = ergebnis.returncode == 0
         protokoll.append({"schritt": name, "ok": ok, "sekunden": dauer})
@@ -223,8 +226,11 @@ def main():
             print("\n".join((ergebnis.stdout + ergebnis.stderr).splitlines()[-20:]))
             break
 
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO,
-                            capture_output=True, text=True).stdout.strip()
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO,
+                                capture_output=True, text=True).stdout.strip()
+    except OSError:   # beim Spieler ist Git meist nicht installiert
+        commit = ""
     ziel = REPO / NLT / "export_manifest.json"
     ziel.parent.mkdir(parents=True, exist_ok=True)
     manifest = manifest_ergaenzen(ziel, protokoll, commit)

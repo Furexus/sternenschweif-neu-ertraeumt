@@ -31,12 +31,16 @@ import argparse
 import hashlib
 import json
 import os
+import platform
+import re
 import runpy
 import shutil
 import struct
 import subprocess
 import sys
 import tempfile
+import traceback
+import zipfile
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
@@ -446,8 +450,35 @@ def helden_ergebnis(arbeit):
         melde("LOG", "Helden erzeugt, %s: %d (%s)" % (endung, len(namen), ", ".join(namen)))
 
 
+def umgebung_melde(a):
+    """Angaben zum Rechner für Fehlermeldungen (nur ins Protokoll beim Spieler, nichts wird verschickt)"""
+    version = "?"
+    try:
+        with zipfile.ZipFile(BASIS / "projekt.zip") as z:
+            m = re.search(r'config/version="([^"]+)"', z.read("godot/project.godot").decode("utf-8"))
+            version = m.group(1) if m else "?"
+    except (OSError, KeyError, zipfile.BadZipFile):
+        pass
+    melde("LOG", "Version %s, %s, Python %s" % (version, platform.platform(), platform.python_version()))
+    for name, ordner in (("Arbeitsordner", Path(a.arbeit) if a.arbeit else Path(tempfile.gettempdir())),
+                         ("Benutzerordner", benutzerordner())):
+        while not ordner.exists() and ordner != ordner.parent:
+            ordner = ordner.parent
+        melde("LOG", "%s: %s, %.1f GB frei" % (name, ordner, shutil.disk_usage(ordner).free / 1e9))
+    melde("LOG", "Godot: %s" % (a.godot or "Standard"))
+    programme = [(n, shutil.which(n)) for n in ("git", "ffmpeg", "python")]
+    if (BASIS / "ffmpeg" / "ffmpeg.exe").exists():
+        programme[1] = ("ffmpeg", "mitgeliefert")
+    melde("LOG", "Programme: " + ", ".join("%s %s" % (n, p or "nicht installiert") for n, p in programme))
+
+
 def einrichten(a):
     gesamt = 5
+    if AUSGELIEFERT:
+        try:
+            umgebung_melde(a)
+        except Exception as f:   # nur Zusatzangaben, die Einrichtung läuft ohne sie weiter
+            melde("LOG", "Angaben zum Rechner: %s" % f)
     schritt(1, gesamt, "Originaldaten suchen und prüfen")
     listen = {s: json.loads(pfad.read_text(encoding="utf-8"))["dateien"]
               for s, pfad in LISTEN.items() if pfad.exists() and a.sprache in (None, s)}
@@ -513,6 +544,8 @@ def einrichten(a):
             if "Dateien," in zeile:
                 melde("LOG", zeile.strip())
         if r.returncode != 0 or not ziel.exists():
+            for zeile in [z for z in (r.stdout + r.stderr).splitlines() if z.strip()][-20:]:
+                melde("LOG", zeile.strip())
             melde("FEHLER", "nlt.pck: Exitcode %d" % r.returncode)
             return 1
         schritt(5, gesamt, "Aufräumen")
@@ -571,7 +604,13 @@ def main():
         return rippen(a.rippen, Path(a.ziel or "."), melde)
     if not a.ordner:
         ap.error("Ordner fehlt")
-    return einrichten(a)
+    try:
+        return einrichten(a)
+    except Exception as f:   # auch unerwartete Fehler gehören ins Protokoll, das der Spieler schicken kann
+        for zeile in traceback.format_exc().splitlines():
+            melde("LOG", zeile)
+        melde("FEHLER", "%s: %s" % (type(f).__name__, f))
+        return 1
 
 
 if __name__ == "__main__":
