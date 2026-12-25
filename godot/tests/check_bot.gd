@@ -6,8 +6,13 @@ extends Node
 ##     Godot --headless --path godot res://tests/CheckBot.tscn                         # alles
 ##     … -- --walkthrough=02                     # nur Kapitel 02 (ab seinem Kontrollpunkt)
 ##     … -- --walkthrough=01,02,03               # mehrere Kapitel der Reihe nach
+##     … -- --walkthrough=26 --from=26_westtuer --segment   # nur das Stück ab diesem Kontrollpunkt bis zum nächsten
+##     … -- --seed=5                             # andere Würfel ab dem Kontrollpunkt (findet, was nur manchmal schiefgeht)
 ##     … -- --monkey=7:500:GASHOK                # nur Zufallslauf: Seed 7, 500 Schritte, in Gashok
+##     … -- --random                             # Zufallsereignisse und Auslöser „ganze Karte“ wie im Spiel (sonst aus)
 ##     … -- --rules=on|off                       # alle Regelvarianten an (DSA2) bzw. aus
+##
+## Schneller: `python tools/bot.py` spielt alle Stücke gleichzeitig oder nur die, die eine Änderung berührt.
 ##
 ## Im Testläufer eigene Gruppe, nicht im Standardlauf (`RunTests -- --only=CheckBot`).
 
@@ -21,6 +26,11 @@ const MONKEY_DEFAULT := [1, 300, "KVIRASIM"]
 
 var _errors := 0
 var _protocol: PackedStringArray = []
+var _from := ""
+var _one_segment := false
+var _seed := -1
+## Was der Lauf berührt hat (für die Auswahl in `tools/bot.py`): Modi, Karten, Ereignisse
+var _touched := {}
 
 
 func _ready() -> void:
@@ -29,9 +39,18 @@ func _ready() -> void:
 	await _frames(10)
 	var only_walk := ""
 	var monkey: Array = []
+	SceneRouter.mode_changed.connect(_note_mode)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--walkthrough="):
 			only_walk = arg.trim_prefix("--walkthrough=")
+		elif arg.begins_with("--from="):
+			_from = arg.trim_prefix("--from=")
+		elif arg == "--segment":
+			_one_segment = true
+		elif arg == "--random":
+			LocationEvents.random_enabled = true
+		elif arg.begins_with("--seed="):
+			_seed = int(arg.trim_prefix("--seed="))
 		elif arg.begins_with("--rules="):
 			# alle Regelvarianten an (= DSA2) bzw. aus (= Regelwerk/Ergänzung), Nutzerwunsch 20.11.2026
 			var all_on := arg.trim_prefix("--rules=") == "on"
@@ -50,15 +69,24 @@ func _ready() -> void:
 		await _monkey(monkey if not monkey.is_empty() else MONKEY_DEFAULT)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(LOG.get_base_dir()))
 	FileAccess.open(LOG, FileAccess.WRITE).store_string("\n".join(_protocol) + "\n")
+	FileAccess.open(LOG.get_base_dir().path_join("bot_touched.json"), FileAccess.WRITE).store_string(JSON.stringify(_touched.keys()))
 	print("Protokoll: %s" % ProjectSettings.globalize_path(LOG))
 	print("Fehler: %d" % _errors)
 	get_tree().quit(1 if _errors > 0 else 0)
 
 
+func _note_mode(mode: StringName, _node: Node) -> void:
+	_touched["modus:" + mode] = true
+	if GameState.active() != null:
+		_touched["karte:" + GameState.active().map] = true
+
+
 func _walkthrough(path: String) -> void:
 	var bot := WalkthroughBot.new(get_tree())
-	var ok := await bot.run_file(path)
+	bot.seed_value = _seed
+	var ok := await bot.run_file(path, _from, _one_segment)
 	bot.finish()
+	_touched.merge(bot.ui.touched)
 	_protocol.append_array(bot.protocol)
 	_expect(ok, "Drehbuch %s%s" % [path.get_file(), "" if ok else ": " + "; ".join(bot.errors.slice(0, 5))])
 
@@ -67,9 +95,10 @@ func _monkey(settings: Array) -> void:
 	GameState.new_game()
 	World.clock.reset()
 	GameState.fill_demo_group()
+	# vor der Karte: ihr Ankunftsereignis soll schon auf den Bot treffen
+	var bot := WalkthroughBot.new(get_tree())
 	var info := MapLoader.info(settings[2])
 	SceneRouter.change_mode(&"exploration", {"map": settings[2], "field": info.start_field, "facing": info.start_facing})
-	var bot := WalkthroughBot.new(get_tree())
 	await bot._idle()
 	var ok := await bot.monkey(int(settings[0]), int(settings[1]))
 	bot.finish()

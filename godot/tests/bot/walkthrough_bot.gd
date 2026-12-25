@@ -96,6 +96,9 @@ const STEP_TIMEOUT := 20.0
 ## Reise: Dauer eines Spieltags (ms) und höchste Reisezeit (Sekunden, Echtzeit)
 const TRAVEL_DAY_MS := 60
 const TRAVEL_TIMEOUT := 1500.0
+## Kreuzungen mit dem Orklager vor Lowangen (P7, P9) und ein Ausgang der Sümpfe des Vergessens
+const ORC_CAMP: Array[int] = [7, 9]
+const SWAMP_EXIT := 44
 ## Höchstens so lange darf ein Kampf dauern (Sekunden, Echtzeit; Computerkampf mit Zeitraffer)
 const FIGHT_TIMEOUT := 300.0
 ## Höchstens so viele weitere Nächte rastet eine erschöpfte Gruppe im selben Lager
@@ -122,6 +125,8 @@ var audit := StateAudit.new()
 var errors: PackedStringArray = []
 ## `expect` ohne Protokoll und ohne Fehler (Abbruchbedingung von `wiederhole`)
 var _quiet := false
+## Andere Würfel ab dem Start (−1 = wie im Kontrollpunkt)
+var seed_value := -1
 ## Laufprotokoll: je Schritt Ort, Uhr, Zahl der neuen Fenster-/Probenzeilen
 var protocol: PackedStringArray = []
 ## Befehle der Debug-Konsole für `testhilfe` (erst beim ersten Gebrauch angelegt)
@@ -184,17 +189,24 @@ func finish() -> void:
 
 # --- Drehbuch ------------------------------------------------------------------------------------------------------
 
-func run_file(path: String) -> bool:
+## `from`: Kontrollpunkt innerhalb des Kapitels, ab dem gespielt wird (leer = Kapitelanfang); `one_segment`: nur bis zum nächsten
+## Kontrollpunkt. Was vor dem Einstieg stehend galt (`immer`, `testhilfe`, `netz`, noch offene Antworten), gilt auch dann.
+func run_file(path: String, from := "", one_segment := false) -> bool:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not data is Dictionary:
 		errors.append("%s: kein Drehbuch" % path)
 		return false
 	_log("== %s" % data.get("titel", path.get_file()))
-	if not await _start(String(data.get("start", "neues_spiel"))):
+	if not await _start(from if not from.is_empty() else String(data.get("start", "neues_spiel"))):
 		return false
-	ui.standing.clear()
+	ui.standing = BotUi.HABITS.duplicate()
 	ui.net_pending = false
 	var index := 0
+	var skipped := 0
+	if not from.is_empty():
+		skipped = await _catch_up(data.get("schritte", []), from)
+		if skipped == 0:
+			return _fail("Kontrollpunkt %s gehört nicht zu diesem Kapitel" % from)
 	var dead := _dead_heroes()
 	var own_before := _own_heroes()
 	var group_before := _active_names()
@@ -203,6 +215,8 @@ func run_file(path: String) -> bool:
 		_log("       schon tot: %s" % ", ".join(dead))
 	for step: Dictionary in data.get("schritte", []):
 		index += 1
+		if index <= skipped:
+			continue
 		var before := ui.lines.size()
 		ui.new_step()
 		var ok := await _step(step)
@@ -230,7 +244,27 @@ func run_file(path: String) -> bool:
 		if not ok:
 			errors.append("Schritt %d %s fehlgeschlagen" % [index, JSON.stringify(step)])
 			return false
+		if one_segment and step.has("kontrollpunkt"):
+			break
 	return errors.is_empty()
+
+
+## Einstieg mitten im Kapitel: stehende Schritte vor dem Kontrollpunkt `from` nachholen; liefert, wie viele Schritte entfallen
+func _catch_up(steps: Array, from: String) -> int:
+	var waiting: Array = []
+	for i in steps.size():
+		var step: Dictionary = steps[i]
+		if step.has("kontrollpunkt"):
+			if str(step.kontrollpunkt) == from:
+				ui.answers.append_array(waiting)
+				return i + 1
+		elif step.has("immer") or step.has("netz") or step.has("testhilfe") and String(step.testhilfe).begins_with("win"):
+			await _step(step)
+		elif step.has("antworten"):
+			waiting = step.antworten.duplicate()
+		elif not step.has("erwarte") and not step.has("zeige_gepaeck"):
+			waiting.clear()   # der Schritt nach den Antworten hat sie verbraucht
+	return 0
 
 
 func _active_names() -> Array:
@@ -265,7 +299,7 @@ func _start(start: String) -> bool:
 	if start == "neues_spiel":
 		GameState.new_game()
 		World.clock.reset()
-		GameState.rules.dice.set_seed(1)
+		GameState.rules.dice.set_seed(1 if seed_value < 0 else seed_value)
 		GameState.fill_demo_group()
 		audit.restart_clock()
 		return true
@@ -275,6 +309,8 @@ func _start(start: String) -> bool:
 		return false
 	SaveSerializer.apply(JSON.parse_string(FileAccess.get_file_as_string(path)))
 	SaveSerializer.enter_world()
+	if seed_value >= 0:
+		GameState.rules.dice.set_seed(seed_value)
 	audit.restart_clock()
 	await _idle()
 	return true
@@ -1251,6 +1287,7 @@ func travel_to(target: String) -> bool:
 	var world_map: WorldMap = load(TravelMode.WORLD_MAP).instantiate()
 	var place: TravelPlace = null
 	var home_junction := -1
+	var home_exits := PackedInt32Array()
 	var names := PackedStringArray()
 	for candidate in world_map.places():
 		names.append(candidate.display_name)
@@ -1261,6 +1298,7 @@ func travel_to(target: String) -> bool:
 			place = candidate
 		if GameState.active().map.to_upper() in maps and home_junction < 0:
 			home_junction = candidate.junctions[0]
+			home_exits = candidate.junctions
 	var targets: PackedInt32Array = place.junctions if place != null else PackedInt32Array()
 	# Lowangen: die Burgruine (103) führt nur mit dem Schlüssel durch den Geheimgang hinein, sonst die Tore (7, 9)
 	if targets.size() > 1 and TravelPlaces.TUNNEL_JUNCTION in targets:
@@ -1272,6 +1310,15 @@ func travel_to(target: String) -> bool:
 	for id in targets:
 		if world_map.junction(id) != null and not world_map.junction(id).arrival_map.is_empty():
 			arrival = world_map.junction(id).arrival_map.to_upper()
+	# Mehrere Ausgänge (Sumpf): den mit dem kürzesten Weg, der nicht durch das Orklager vor Lowangen führt
+	if home_exits.size() > 1 and home_exits.has(SWAMP_EXIT) and not targets.is_empty():
+		var shortest := 0
+		for exit_id in home_exits:
+			var way := world_map.graph().shortest_path(exit_id, targets, func(route: TravelRoute) -> bool:
+				return route.landscape != TravelRoute.Landscape.SWAMP and not route.from_junction in ORC_CAMP and not route.to_junction in ORC_CAMP)
+			if not way.is_empty() and (shortest == 0 or way.size() < shortest):
+				shortest = way.size()
+				home_junction = exit_id
 	# Name merken: mit der Weltkarte werden auch ihre Orte freigegeben
 	var place_name := place.display_name if place != null else ("Kreuzung " + target if not targets.is_empty() else "")
 	world_map.free()
@@ -1321,6 +1368,8 @@ func travel_to(target: String) -> bool:
 	var slept_in: CampMode = null
 	var rest_nights := 0
 	var stalled := 0.0
+	var camp_place := ""
+	var camps_here := 0
 	while waited < TRAVEL_TIMEOUT:
 		await tree.create_timer(0.25).timeout
 		waited += 0.25
@@ -1371,11 +1420,24 @@ func travel_to(target: String) -> bool:
 			if camp != slept_in:
 				slept_in = camp
 				rest_nights = 0
+				# Jeden Abend an derselben Stelle: ein Ereignis schickt die Gruppe immer wieder zurück (falsche Antwort)
+				var at_camp := GameState.active().travel
+				var stop := "%s %s %s" % [at_camp.junction, at_camp.section, at_camp.progress] if at_camp != null else ""
+				camps_here = camps_here + 1 if stop == camp_place else 0
+				camp_place = stop
+				if camps_here >= 4:
+					Settings.travel_day_ms = day_ms
+					return _fail("Reise nach %s: %d Abende an derselben Stelle; zuletzt: %s" % [place_name, camps_here + 1,
+						" | ".join(ui.lines.slice(-4))])
 				_camp_night.call_deferred(camp)
 			elif rest_nights < MAX_REST_NIGHTS:
 				rest_nights += 1
 				_log("       Lager: Gruppe erschöpft, weiter rasten (%d)" % rest_nights)
 				_camp_night.call_deferred(camp)
+			else:   # früher wartete der Bot hier bis zum Zeitlimit
+				Settings.travel_day_ms = day_ms
+				return _fail("Reise nach %s: Gruppe nach %d Rastnächten noch erschöpft (%s)" % [place_name, rest_nights,
+					_party_text()])
 		var travel := SceneRouter.current as TravelMode
 		if travel == null or travel.controller.walking or travel.controller.is_held():
 			continue
@@ -1578,7 +1640,11 @@ func _drink_one(heroes: Array[Hero], hero: Hero, index: int) -> bool:
 		for slot: String in owner.backpack.keys():
 			var item := owner.item_at(slot)
 			if item != null and item.item_index == index:
-				GameState.rules.items.consume(hero, slot, owner)
+				var before := [item, owner.count_at(slot)]
+				var answer: String = GameState.rules.items.consume(hero, slot, owner)
+				if before == [owner.item_at(slot), owner.count_at(slot)]:   # nichts getrunken: sonst Endlosschleife
+					_log("       %s kann %s nicht trinken: %s" % [hero.character_name, item.item_name, answer])
+					return false
 				_log("       %s trinkt %s" % [hero.character_name, item.item_name])
 				return true
 	return false

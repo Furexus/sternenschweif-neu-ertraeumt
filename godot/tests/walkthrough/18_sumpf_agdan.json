@@ -1,11 +1,11 @@
 {
  "titel": "Kapitel 18: Tjalf zurück nach Neulowangen, mit Durin und Yazinda in den Sumpf, Agdan",
  "quelle": "Dracon (Star Trail, Swamp of Forgetfulness); DUNGEONS.md 6 (SU-7, SU-8, SU-10, SU-13), KAMPF.md 15.3",
- "hinweis": "Tjalf kommt durch den Tunnel der Ordensburg aus Lowangen und vereint sich in Neulowangen mit Durin und Yazinda. Unterwegs (Kreuzung 41, P41) fordern Schwarzmagier den Salamanderstein: Tjalf gibt ihn heraus – er liegt danach in den Blutzinnen (BZ2-5). Vorher kauft er in Lowangen vier starke Heiltränke. Im Sumpf kostet jedes Wasserfeld (SU-15) den schlechtesten Schwimmer 1W20 LE, sobald irgendein Held der Gruppe die Schwimmen-Probe vermasselt: Deshalb schwimmt Tjalf (bester Schwimmer, meiste LE) allein – zum Zaubererturm auf der Insel (3 Wasserfelder), zum Rantzenfeld (1) und weiter in die Bucht der Sumpfrantze (3) – und trinkt nach jeder Querung einen Heiltrank; Durin und Yazinda warten am Ufer. Rasten hilft im Sumpf nicht (kein Feuer, Wache allein). Schlangenbiss (Gift) und Durins Krankheit heilt die Notfall-Testhilfe, Kräuter und Heiler gibt es hier nicht. Tjalf braucht freie Rucksackplätze für die Beute des Turms, sonst geht sie mit dem abbrennenden Turm verloren.",
+ "hinweis": "Tjalf kommt durch den Tunnel der Ordensburg aus Lowangen und vereint sich in Neulowangen mit Durin und Yazinda. Unterwegs (Kreuzung 41, P41) fordern Schwarzmagier den Salamanderstein: Tjalf gibt ihn heraus – er liegt danach in den Blutzinnen (BZ2-5). Vorher kauft er in Lowangen sechs starke Heiltränke (zwei davon tragen Yazinda und Durin, sonst ist er zu schwer beladen für die Beute des Turms). Im Sumpf kostet jedes Wasserfeld (SU-15) den schlechtesten Schwimmer 1W20 LE, sobald irgendein Held der Gruppe die Schwimmen-Probe vermasselt: Deshalb schwimmt Tjalf (bester Schwimmer, meiste LE) allein – zum Zaubererturm auf der Insel (3 Wasserfelder), zum Rantzenfeld (1) und weiter in die Bucht der Sumpfrantze (3) – und trinkt nach jeder Querung einen Heiltrank; Durin und Yazinda warten am Ufer. Rasten hilft im Sumpf nicht (kein Feuer, Wache allein). Schlangenbiss (Gift) und Durins Krankheit heilt die Notfall-Testhilfe, Kräuter und Heiler gibt es hier nicht. Tjalf braucht freie Rucksackplätze für die Beute des Turms, sonst geht sie mit dem abbrennenden Turm verloren.",
  "start": "17_ordensburg",
  "schritte": [
   {"testhilfe": "win auto on"},
-  {"einkauf": [[146, 4]]},
+  {"einkauf": [[146, 6]]},
   {"antworten": ["Hier habt Ihr den alten Stein", "weiterreisen"]},
   {"reise": 23},
   {"erwarte": {"merker": "game_salamander_stone_with_black_mages", "wert": 1}},
@@ -28,7 +28,7 @@
   {"notheilung": true},
   {"satt": true},
   {"wiederhole": [{"gehe": [41, 2]}], "bis": {"feld": [41, 2]}, "max": 4},
-  {"gib": [146, "Tjalf"]},
+  {"gib": [146, "Tjalf"]}, {"gib": [146, "Yazinda"]}, {"gib": [146, "Durin"]},
   {"teile": ["Durin", "Yazinda", "Arva Von Harben"]},
   {"wiederhole": [{"klopfe": [41, 7]}], "bis": {"gegenstand": 336}, "max": 6},
   {"erwarte": {"gegenstand": 337}},

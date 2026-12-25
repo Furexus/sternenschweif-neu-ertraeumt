@@ -14,6 +14,8 @@ var rng := RandomNumberGenerator.new()
 var lines: PackedStringArray = []
 ## Kämpfe dieses Laufs: [Nummer, Ergebnis]
 var fights: Array = []
+## Ereignisse, die ein Fenster gezeigt haben (Auswahl der Abschnitte in `tools/bot.py`)
+var touched := {}
 
 
 ## Zeilen auch sofort ausgeben (Fehlersuche: wo ein Lauf hängt)
@@ -26,6 +28,9 @@ var _repeats := 0
 ## Zwischentext wiederholt: „Wollt Ihr“ – Erzklumpen – „Wollt Ihr“ …); je Ort und Drehbuchschritt, damit die gleiche
 ## Frage auf mehreren Feldern (Geröll) nicht mitzählt
 var _menu_counts := {}
+## Wie oft derselbe Fenstertext in diesem Drehbuchschritt kam; ab `LOOP_LIMIT` hilft nur noch die letzte Antwort
+var _window_counts := {}
+const LOOP_LIMIT := 12
 ## Der Bot geht gerade nur vorbei (Weg zu einem anderen Ziel): ein Menü ohne vorgegebene Antwort bricht er ab, wenn es
 ## das zulässt (Magistrat, Brett, Erzhaufen am Weg)
 var passing_by := false
@@ -33,6 +38,8 @@ var cancelable_now := false
 ## Stehende Antworten (Drehbuchschritt `immer`, bis Kapitelende): Fenstertext enthält den Schlüssel → die Antwort mit
 ## diesem Wortlaut, nur wenn das Fenster kommt (Brückenzoll zahlen, an der Opferschale vorbei)
 var standing := {}
+## Wie ein vorsichtiger Spieler, in jedem Kapitel: nicht nach dem Schuh graben (Schlange, Lotusgift), keine Spendenrunde
+const HABITS := {"an dieser Stelle graben": "weiterziehen", "für Ihren Beistand danken": "Nein"}
 ## Drehbuchschritt `netz`: im nächsten Kampf der Kampfart 3 (Sumpfrantze) wirft der Held am Zug das Netz auf den ersten
 ## Gegner, danach Computerkampf bzw. Sofortsieg wie sonst
 var net_pending := false
@@ -44,12 +51,16 @@ var net_watching := false
 ## Ein neuer Drehbuchschritt beginnt
 func new_step() -> void:
 	_menu_counts.clear()
+	_window_counts.clear()
 
 
 func _note(kind: String, text: String) -> void:
 	lines.append("%s: %s" % [kind, NltTexts.plain(text).replace("\n", " ").left(400)])
 	if echo:
 		print("    · " + lines[-1])
+	for runner: EventRunner in EventRunner._active:
+		if runner.flow != null:
+			touched["ereignis:" + runner.flow.id] = true
 
 
 func _pick(count: int, enabled: Callable = func(_i: int) -> bool: return true) -> int:
@@ -87,6 +98,13 @@ func show_text(title: String, text: String, _image: Dictionary, options: Array, 
 		var party := GameState.active()
 		key += "|%s %s" % [party.map, party.field]
 		_menu_counts[key] = _menu_counts.get(key, 0) + 1
+	# Dasselbe Menü immer wieder, obwohl benannte Antworten auf ein anderes Fenster warten (Opferstelle: „Will noch einer …“)
+	var place := "%s|%s %s" % [text, GameState.active().map, GameState.active().field]
+	_window_counts[place] = _window_counts.get(place, 0) + 1
+	if options.size() > 1 and _window_counts[place] > LOOP_LIMIT:
+		_note("Abbruch", "Schleife, letzte Antwort")
+		_window_counts.erase(place)
+		return -1 if cancelable else options.size() - 1
 	if answers.is_empty() and cancelable and options.size() > 1 \
 			and (_repeats >= REPEAT_LIMIT or _menu_counts[key] > REPEAT_LIMIT):
 		_note("Abbruch", "Fenster wiederholt sich")
@@ -111,7 +129,9 @@ func show_text(title: String, text: String, _image: Dictionary, options: Array, 
 func _standing(window: String, options: Array) -> int:
 	var plain := NltTexts.plain(window)
 	for key: String in standing:
-		if not plain.containsn(key):
+		# der Schlüssel darf auch in einer Antwort stehen
+		if not plain.containsn(key) and not options.any(func(option: Variant) -> bool:
+				return NltTexts.plain(str(option.get("text", "") if option is Dictionary else option)).containsn(key)):
 			continue
 		for i in options.size():
 			var option: Variant = options[i]
@@ -139,6 +159,11 @@ func _named(options: Array, menu: bool) -> int:
 			if NltTexts.plain(texts[i]).containsn(wanted):
 				answers.pop_front()
 				return i
+	# Auswahl in einem Ereignis (kein Gespräch): der Name gehört einem späteren Fenster (Schlangen am Weg vor Artherion)
+	if menu and not (not EventRunner._active.is_empty() and EventRunner._active.back() is DialogRunner):
+		_note("Abbruch" if cancelable_now else "Antwort", "%s wartet auf ein anderes Fenster (zur Wahl: %s)" % [wanted,
+			", ".join(texts)])
+		return -1 if cancelable_now else 0
 	if menu:
 		answers.pop_front()
 		_note("Fehlt", "Antwort %s (zur Wahl: %s)" % [wanted, ", ".join(texts)])
