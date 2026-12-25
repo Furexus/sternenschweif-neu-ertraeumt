@@ -257,7 +257,9 @@ func _party_effect(runner: EventRunner, id: String, node: Dictionary, stat: Stri
 			runner.values[id] = absi(after - party.money_heller)
 			party.money_heller = after
 		"minutes", "hours":
-			var seconds := EventFormula.delta(runner, node.get("amount", 0)) * (60 if stat == "minutes" else Clock.HOUR_SECONDS)
+			var units := EventFormula.delta(runner, node.get("amount", 0))
+			runner.values[id] = maxi(units, 0)
+			var seconds := units * (60 if stat == "minutes" else Clock.HOUR_SECONDS)
 			if seconds > 0:
 				World.clock.advance(seconds)
 		"god_favor":

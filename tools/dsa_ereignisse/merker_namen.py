@@ -794,6 +794,7 @@ ZEITGEBER = {"lowangen_well_healing_timer"}
 # Hilfszähler (nur während eines Ereignisses, nicht im Spielstand): alter Name → neuer Name
 TMP = {
     "tmp_aktion": "tmp_temple_action", "tmp_arbeit": "tmp_digging_work",
+    "tmp_wartezeit": "tmp_ferry_hours", "tmp_abfahrt": "tmp_ferry_departure",
     "tmp_buettel": "tmp_bailiff_count", "tmp_ebene": "tmp_mine_level",
     "tmp_gabe": "tmp_gift_amount",
     "tmp_geheilt": "tmp_healed_count", "tmp_gepflegt": "tmp_bed_in_use", "tmp_knoten": "tmp_dialog_node",

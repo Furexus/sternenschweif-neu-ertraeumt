@@ -5,6 +5,23 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.2.3] – 2026-12-25
+
+### Behoben
+
+- **Nachtlager auf Reisen:** An verschütteten Wegen, am Fähranleger und in Dragans Unterkünften schläft die Gruppe bis 8 Uhr morgens, nicht mehr
+  einfach acht Stunden.
+- **Fähre:** Der Fährmann nennt die richtige Wartezeit statt „0 Stunden“. Kommt vor 18 Uhr kein volles Boot zusammen, vergeht beim Fragen keine Zeit.
+- **Blutzinnen:** Eine entschärfte Türfalle verletzt niemanden mehr.
+- **Startgeld:** Wer die Helden der Startgruppe einzeln lädt, bekommt je Held nur dessen Anteil. Alle sechs zusammen haben 131 Dukaten statt 786.
+- **Zauber gegen Skelette, Tiere und magische Wesen**, denen sie nichts anhaben: Es kostet nur noch die halben AE, bei Tieren gar keine.
+- **Zauber im Kampf:** „Verwandlung beenden“ kostet, was es soll, und misslingt bei zu wenig AE. Eigenschaften lassen sich nicht mehr mehrfach steigern.
+  Der Böse Blick gibt dem Verhexten zwei Attacken je Runde. Duplicatus zum dritten Mal und ein zweiter Feuerbann kosten nichts.
+- **Balsam und Armatrutz** gehen auch mit wenigen AE. Misslungene Beschwörungen und Radau ohne Hexenbesen kosten AE wie im Original.
+- **Zauber der Gegner:** Ring und Feuerbann schützen zusammen besser vor dem Ignifaxius. Balsam, Eisenrost und „Verwandlung beenden“ kosten die Gegner
+  so viel wie im Original.
+- **Esc** schließt das Inventar auch, wenn das Spielmenü auf einer anderen Taste liegt.
+
 ## [0.9.2.2] – 2026-12-25
 
 ### Neu

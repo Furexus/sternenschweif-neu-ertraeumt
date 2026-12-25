@@ -41,6 +41,8 @@ const PERSISTENT: PackedStringArray = ["state", "attempts"]
 		queue_redraw()
 ## Falle 0 des Originals: Ein misslungener Versuch verletzt die Gruppe (`DoorLock`)
 @export var trapped := false
+## Merker des Weltzustands: gesetzt, sobald die Falle anderswo entschärft ist (leer = lässt sich nicht entschärfen)
+@export var trap_disarmed_flag: StringName = &""
 ## Kachel (Quelle 0, Atlaskoordinate), die beim Öffnen eingesetzt wird; (−1, −1) = keine
 @export var open_tile := Vector2i(-1, -1)
 

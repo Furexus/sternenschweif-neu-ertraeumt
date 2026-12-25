@@ -1335,6 +1335,21 @@ func _check_talent_events() -> void:
 	await run.call("stadt_gashok", "gashok.G1", [], [], 1)
 	_expect(life.call() < before + 15, "G1 im Original: der Bolzen trifft immer")
 	ferry = await run.call(SECTIONS, "reise.A242", [1], [], 1, "185")
+	# Fähre (F153, F154): Warten nur, wenn das Boot vor 18 Uhr voll ist, mit der Zahl der Stunden; sonst Nachtlager bis 8 Uhr
+	var clock := World.clock
+	for case: Array in [[10, [0, 1], 14, "4"], [15, [0, 1, 0], 8, ""], [20, [0, 1, 0], 8, ""], [15, [0, 1, 1], 15, ""]]:
+		GameState.active().money_heller = 100000
+		clock.advance(((case[0] * 3600 - clock.time_seconds) + Clock.DAY_SECONDS) % Clock.DAY_SECONDS)
+		world.set_flag(&"reise_a242_own_boat", 0)
+		ferry = await run.call(SECTIONS, "reise.A242", case[1], [], 4, "185")
+		_expect(clock.hour() == case[2], "A242 ab %d Uhr: %d statt %d Uhr" % [case[0], clock.hour(), case[2]])
+		if case[3] != "":
+			_expect(shows.call(ferry, "%s Stunden" % case[3]), "A242: Wartezeit im Text (%s)" % [ferry.texts])
+	# Verschütteter Weg (F153): ab 19 Uhr Lager bis 8 Uhr
+	world.set_flag(&"reise_a99_rockfall_trap_passed", 1)
+	clock.advance(((18 * 3600 - clock.time_seconds) + Clock.DAY_SECONDS) % Clock.DAY_SECONDS)
+	rocks = await run.call(SECTIONS, "reise.A99", [1, 0, 1], [], 20, "98")
+	_expect(clock.hour() == 8, "A99: nach dem Nachtlager ist es 8 Uhr (%d, %s)" % [clock.hour(), rocks.texts])
 	rules.no_extra_probes = saved
 	GameState.new_game()
 	GameState.fill_demo_group()

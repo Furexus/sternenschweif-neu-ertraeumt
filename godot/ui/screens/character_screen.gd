@@ -1221,6 +1221,12 @@ func _input(event: InputEvent) -> void:
 		_carry_cancel()
 		get_viewport().set_input_as_handled()
 		return
+	# Esc schließt immer, auch wenn das Spielmenü auf einer anderen Taste liegt (F164); sonst meldet es der `InputManager`
+	if event.is_action_pressed(&"ui_cancel") and not event.is_action(&"game_menu") \
+			and InputManager.context() == InputManager.Context.CHARACTER_SCREEN:
+		get_viewport().set_input_as_handled()
+		_on_action(&"game_menu", InputManager.Context.CHARACTER_SCREEN)
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed \
 			and _carry_item == null:
 		# Rechtsklick irgendwo im Bildschirm: Menü, auf einem Gegenstand für genau diesen Slot

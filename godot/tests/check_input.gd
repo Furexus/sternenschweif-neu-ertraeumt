@@ -60,6 +60,15 @@ func _ready() -> void:
 	await _press(KEY_ESCAPE)
 	_expect(not screen.visible and not menu.visible and InputManager.is_active(InputManager.Context.EXPLORATION),
 			"Escape schließt das Inventar, ohne das Spielmenü zu öffnen")
+	# F164: liegt das Spielmenü auf einer anderen Taste, schließt Escape das Inventar trotzdem
+	var menu_keys := InputMap.action_get_events(&"game_menu")
+	InputMap.action_erase_events(&"game_menu")
+	screen.open_for(GameState.active().members[0])
+	await _press(KEY_ESCAPE)
+	_expect(not screen.visible and InputManager.is_active(InputManager.Context.EXPLORATION),
+			"Escape schließt das Inventar auch ohne Spielmenü auf Escape")
+	for key in menu_keys:
+		InputMap.action_add_event(&"game_menu", key)
 	await _press(KEY_M)
 	await _press(KEY_ESCAPE)
 	_expect(not automap.visible and not menu.visible and InputManager.is_active(InputManager.Context.EXPLORATION),

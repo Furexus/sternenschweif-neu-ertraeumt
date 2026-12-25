@@ -237,8 +237,11 @@ static func _choose_caster(heroes: Array[Hero]) -> Hero:
 	return casters[index] if index >= 0 else null
 
 
-## Misslungener Versuch: Falle (verletzt jeden Helden der Gruppe) oder Fehlschlagtext
+## Misslungener Versuch: Falle (verletzt jeden Helden der Gruppe; entschärft geschieht nichts, F155) oder Fehlschlagtext
 static func _fail(door: Door, text: int, hero: Hero, heroes: Array[Hero]) -> void:
+	if door.trapped and not door.trap_disarmed_flag.is_empty() and GameState.world.flag(door.trap_disarmed_flag) != 0:
+		await _say(TEXT_NOT_OPENED, [])
+		return
 	if door.trapped:
 		await _say(TEXT_TRAP, [])
 		var messages: Array[String] = []

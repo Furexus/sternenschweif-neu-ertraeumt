@@ -5,6 +5,24 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.2.3] – 2026-12-25
+
+### Fixed
+
+- **Camping on the road:** At blocked paths, at the ferry landing and in Dragan's lodgings the party now sleeps until 8 in the morning instead of a flat
+  eight hours.
+- **Ferry:** The ferryman gives the right waiting time instead of "0 hours". If the boat won't fill up before 6 p.m., asking no longer costs any time.
+- **Blood Peaks:** A disarmed door trap no longer hurts anyone.
+- **Starting money:** Loading the heroes of the starting party one by one now gives each of them only their share. All six together have 131 ducats
+  instead of 786.
+- **Spells against skeletons, animals and magical beings** that are immune to them now cost only half the AE, and none at all for animals.
+- **Spells in combat:** Ending a transformation costs what it should and fails without enough AE. Attributes can no longer be raised several times over.
+  The Evil Eye gives its victim two attacks per round. A third Duplicatus and a second fire ward cost nothing.
+- **Balsam and Armatrutz** also work with only a few AE. Failed summonings and Radau without a witch's broom cost AE as in the original.
+- **Enemy spells:** A ring and a fire ward together protect better against Ignifaxius. Balsam, Eisenrost and ending a transformation cost enemies as
+  much as in the original.
+- **Esc** closes the inventory even if the game menu is on another key.
+
 ## [0.9.2.2] – 2026-12-25
 
 ### Added

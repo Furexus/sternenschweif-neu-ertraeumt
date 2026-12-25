@@ -27,6 +27,7 @@ var errors := 0
 
 
 ## Prüfgruppen in fester Reihenfolge; jede kommt mit dem Zustand aus, den der Kampf beim Start hat
+const SKELETON := 6
 const GROUPS: Array[StringName] = [&"move", &"melee", &"ranged", &"fumbles", &"spells", &"damage",
 		&"flight", &"victory", &"rules", &"ai", &"ai_heroes", &"ai_kinds", &"ai_improved",
 		&"calculate", &"eclipse", &"menu", &"items", &"popups", &"use", &"equipment", &"hud", &"caught_out", &"tactics"]
@@ -87,6 +88,7 @@ func _ready() -> void:
 		await _check_control_spells(screen)
 		await _check_support_spells(screen)
 		await _check_summons_and_monster_spells(screen)
+		await _check_spell_costs(screen)
 	if &"damage" in groups:
 		await _check_hero_damage(screen)
 		_check_late_arrival(screen)
@@ -880,8 +882,8 @@ func _check_summons_and_monster_spells(screen: FightScreen) -> void:
 	# Elementare: verbündeter Feuergeist
 	GameState.rules.dice.forced.assign([1, 1, 1])
 	await magic.cast(caster, magic.spells[24], null, free_fields[0])
-	# Heptagon: beide Proben gelingen (Zuschläge W2 vorgegeben) → verbündeter Zant
-	GameState.rules.dice.forced.assign([1, 1, 1, 1, 1, 1, 1, 1])
+	# Heptagon: beide Proben gelingen → verbündeter Zant
+	GameState.rules.dice.forced.assign([1, 1, 1, 1, 1, 1])
 	await magic.cast(caster, magic.spells[21], null, free_fields[5])
 	var allies := screen._enemies_on_board().filter(func(e: FightEnemy) -> bool: return e.has_status(&"ally"))
 	if allies.size() != allies_before + 2:
@@ -920,7 +922,7 @@ func _check_summons_and_monster_spells(screen: FightScreen) -> void:
 	for no_creature in [true, false]:
 		Settings.rules.archdemon_no_creature = no_creature
 		var before := screen._enemies_on_board().size()
-		GameState.rules.dice.forced.assign([1, 20, 20, 20, 6])
+		GameState.rules.dice.forced.assign([20, 20, 20, 6])
 		await magic.cast(caster, magic.spells[21], null, free_fields[6])
 		var demons := screen._enemies_on_board().filter(func(e: FightEnemy) -> bool:
 			return e.display_name() == I18n.t(Archdemon.NAME))
@@ -970,6 +972,145 @@ func _check_summons_and_monster_spells(screen: FightScreen) -> void:
 	hero_slot.hero.set_slot(neck, worn)
 	GameState.rules.dice.forced.clear()
 	caster.hero.spells = known
+
+
+## Kosten und Ablehnung wie im Original (F157–F163): immune Ziele, Böser Blick, Steigern, Duplicatus, Feuerbann, Verwandlung
+## beenden, Radau, Beschwörungen, Balsam, Armatrutz und Monstersprüche. Direkt an den Wirkungen, ohne Würfelfenster
+func _check_spell_costs(screen: FightScreen) -> void:
+	var caster := screen.active_slot
+	var magic: CombatMagicDSA2 = screen.magic
+	var hero := caster.hero
+	var forced: Array = GameState.rules.dice.forced
+	var foe := screen.spawn_enemy(46, Vector2i(14, 12), false)
+	foe.level()   # Magier
+	hero.max_astral = 300
+	var context := func(number: int, target: FightFigure, monster := false) -> Dictionary:
+		return {"caster": foe if monster else caster, "spell": magic.monster_spells[number] if monster else magic.spells[number],
+			"target": target, "field": target.cell if target != null else caster.cell, "auto": false}
+	var expect := func(name: String, result: int, wanted: int, failed_cost := 0) -> void:
+		if result != wanted or magic.context_failed_cost != failed_cost:
+			_fail("%s: %d (%d AE) statt %d (%d AE)" % [name, result, magic.context_failed_cost, wanted, failed_cost])
+		magic.context_failed_cost = 0
+		forced.clear()
+
+	# F157: Skelette lassen den Spruch misslingen, Tiere lehnt er ab, magische Wesen beim Horriphobus
+	var skeleton := screen.spawn_enemy(SKELETON, Vector2i(14, 10), false)
+	if magic._is_skeleton(skeleton):
+		for number: int in [6, 7, 8, 10, 12, 16, 17]:
+			expect.call("Skelett, Spruch %d" % number, await magic._handlers[number].call(context.call(number, skeleton)), magic.FAILED)
+	else:
+		_fail("Gegner %d gilt nicht als Skelett" % SKELETON)
+	var kind: bool = foe.enemy.is_animal
+	foe.enemy = foe.enemy.duplicate()
+	foe.enemy.is_animal = true
+	for number: int in [7, 9]:
+		expect.call("Tier, Spruch %d" % number, magic._handlers[number].call(context.call(number, foe)), magic.ABORTED)
+	foe.enemy.is_animal = kind
+
+	# F158: der Böse Blick legt die Attacken auf 2 fest, auch beim zweiten Mal
+	foe.enemy.attacks_per_round = 1
+	var known := hero.spells.duplicate()
+	hero.spells[magic.spells[8].spell_name] = 30
+	hero.astral_energy = 100
+	for again in 2:
+		forced.assign([1, 1, 1])
+		expect.call("Böser Blick", await magic._evil_eye(context.call(8, foe)), magic.SUCCESS)
+		if foe.round_phases() != 2:
+			_fail("Böser Blick: %d Attacken" % foe.round_phases())
+	foe.statuses.clear()
+	foe.modifiers.clear()
+
+	# F159, F160: steigern stapelt nicht; Duplicatus zweimal, Feuerbann einmal
+	var other: FightHeroSlot = screen._hero_slots().filter(func(slot: FightHeroSlot) -> bool: return slot != caster)[0]
+	other.hero.attribute_mods.erase("GE")
+	for again in 2:
+		expect.call("GE steigern", magic._raise(context.call(66, other), "GE"), magic.SUCCESS)
+	if other.modifier(&"GE") != 2:
+		_fail("GE steigern stapelt: +%d" % other.modifier(&"GE"))
+	other.modifiers.clear()
+	other.statuses.clear()
+	for wanted: int in [magic.SUCCESS, magic.SUCCESS, magic.ABORTED]:
+		expect.call("Duplicatus", magic._duplicatus(context.call(46, other)), wanted)
+	other.statuses.clear()
+	caster.remove_status(&"fire_ward")
+	for wanted: int in [magic.SUCCESS, magic.ABORTED]:
+		expect.call("Feuerbann", magic._fire_ward(context.call(64, caster)), wanted)
+	caster.remove_status(&"fire_ward")
+
+	# F161: Verwandlung beenden – W10·5 AE; reichen sie nicht, sind alle fort und der Held bleibt Stein
+	other.add_status(&"petrified")
+	hero.astral_energy = 20
+	forced.assign([5])
+	expect.call("Verwandlung beenden mit 20 AE", magic._end_transformation(context.call(5, other)), magic.FAILED, 20)
+	if not other.has_status(&"petrified"):
+		_fail("Verwandlung beenden wirkt trotz zu weniger AE")
+	forced.assign([4])
+	expect.call("Verwandlung beenden", magic._end_transformation(context.call(5, other)), 20)
+	expect.call("nichts zu beenden", magic._end_transformation(context.call(5, other)), magic.ABORTED)
+
+	# F162: Radau ohne Besen, Beschwörung mit zu wenig AE, Balsam und Armatrutz mit wenigen AE
+	var broom := {}
+	for slot: String in hero.backpack.keys():
+		if hero.backpack[slot] != null and hero.backpack[slot].item_index == CombatMagicDSA2.WITCH_BROOM:
+			broom[slot] = hero.backpack[slot]
+			hero.backpack.erase(slot)
+	expect.call("Radau ohne Besen", await magic._racket(context.call(55, foe)), magic.FAILED)
+	hero.backpack.merge(broom)
+	hero.astral_energy = 12
+	for number: int in [18, 21, 24]:
+		expect.call("Spruch %d mit 12 AE" % number, await magic._handlers[number].call(context.call(number, null)), magic.FAILED, 13)
+	hero.spells[magic.spells[33].spell_name] = 30
+	hero.spells[magic.spells[62].spell_name] = 30
+	hero.astral_energy = 4
+	hero.life = hero.max_life - 10
+	forced.assign([1, 1, 1])
+	await _cast_amount(screen, caster, magic.spells[33], caster, caster.cell, 1)
+	if hero.life != hero.max_life - 6 or hero.astral_energy != 0:
+		_fail("Balsam mit 4 AE: LE −%d, %d AE" % [hero.max_life - hero.life, hero.astral_energy])
+	caster.remove_modifiers(CombatMagicDSA2.ARMATRUTZ)
+	hero.astral_energy = 5
+	forced.assign([1, 1, 1])
+	await _cast_amount(screen, caster, magic.spells[62], null, caster.cell, 3)
+	if caster.modifier(&"rs") < 3 or hero.astral_energy != 0:
+		_fail("Armatrutz 3 mit 5 AE: RS +%d, %d AE" % [caster.modifier(&"rs"), hero.astral_energy])
+	caster.remove_modifiers(CombatMagicDSA2.ARMATRUTZ)
+
+	# F163: Monstersprüche – zwei Halbierungen vor der Deckelung, Eisenrost ohne Waffe, Verwandlung beenden, Balsam
+	foe.astral_energy = 10
+	hero.life = hero.max_life
+	caster.gardianum = 0
+	caster.add_status(&"fire_ward")
+	forced.assign([])
+	var fire: Dictionary = context.call(10, caster, true)
+	for i in maxi(1, foe.level()):
+		forced.append(6)
+	var cost: int = await magic._monster_ignifaxius(fire)
+	var full := 6 * maxi(1, foe.level())
+	if cost != clampi(full >> (2 if magic._has_item(caster, CombatMagicDSA2.PROTECTION_RINGS) else 1), 1, 10):
+		_fail("Monster-Ignifaxius gegen Feuerbann: %d von %d" % [cost, full])
+	magic.context_failed_cost = 0
+	forced.clear()
+	caster.remove_status(&"fire_ward")
+	var weapon: Variant = other.hero.body.get(FightHeroSlot.RIGHT_HAND)
+	other.hero.body.erase(FightHeroSlot.RIGHT_HAND)
+	expect.call("Monster-Eisenrost ohne Waffe", magic._iron_rust(context.call(8, other, true)), 2)
+	if weapon != null:
+		other.hero.body[FightHeroSlot.RIGHT_HAND] = weapon
+	expect.call("Monster: nichts zu beenden", magic._monster_end_transformation(context.call(1, skeleton, true)), 2)
+	skeleton.add_status(&"petrified")
+	forced.assign([3])
+	expect.call("Monster: zu wenig AE", magic._monster_end_transformation(context.call(1, skeleton, true)), 10)
+	forced.assign([2])
+	expect.call("Monster: Verwandlung beenden", magic._monster_end_transformation(context.call(1, skeleton, true)), 10)
+	if skeleton.has_status(&"petrified"):
+		_fail("Monster: Verwandlung nicht beendet")
+	expect.call("Monster-Balsam auf Unverletzte", magic._monster_balsam(context.call(6, skeleton, true)), magic.ABORTED)
+	skeleton.life = skeleton.max_life - 8
+	expect.call("Monster-Balsam", magic._monster_balsam(context.call(6, skeleton, true)), 7)
+	if skeleton.life != skeleton.max_life - 1:
+		_fail("Monster-Balsam heilt nicht 7 LE")
+	hero.spells = known
+	hero.astral_energy = 300
 
 
 ## Regelvarianten (RuleOptions, ABWEICHUNGEN_DSA2.md): Voreinstellungen, AT-Grundwert (A3),

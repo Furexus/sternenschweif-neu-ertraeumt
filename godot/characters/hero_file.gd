@@ -87,7 +87,19 @@ static func load_file(path: String) -> Hero:
 	if not FileAccess.file_exists(path):
 		return null
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return decode(data) if data is Dictionary else null
+	var hero := decode(data) if data is Dictionary else null
+	if hero != null and path.begins_with(PREMADE_DIR):
+		_share_purse(hero, path.get_file().get_basename())
+	return hero
+
+
+## Die Helden der Startgruppe tragen in ihren Dateien jeder die ganze Startkasse; einzeln geladen bringt jeder nur seinen
+## Anteil mit (F156, wie im Tempel: `GameState.fill_temple_pool`)
+static func _share_purse(hero: Hero, stem: String) -> void:
+	var files := GameContent.active().start_hero_files()
+	if stem in files:
+		@warning_ignore("integer_division")
+		hero.money_heller /= files.size()
 
 
 static func delete(file_name: String) -> Error:

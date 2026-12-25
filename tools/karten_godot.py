@@ -92,6 +92,8 @@ MARKTSTAENDE = {"KVIRASIM": (1, 1, [(12, 7), (14, 7), (13, 9)]),
 ITEM_SKRIPT = "res://items/item.gd"
 KACHEL = 16              # Kantenlaenge einer Automap-Kachel in Pixeln
 ATLAS_SPALTEN = 16       # Frame-Index -> Atlaskoordinate (idx % 16, idx // 16), wie nltmap.py
+# Fallen der Türen, die ein Ereignis entschärfen kann: (Karte, Falle) -> Merker
+FALLEN_MERKER = {("BLUT3", 0): "blut3_door_trap_0_disarmed"}
 LAYOUT_SKRIPT = "res://locations/map_layout.gd"
 PFEILE_TILESET = "res://assets/eigen/automap/pfeile_tileset.tres"
 
@@ -308,6 +310,8 @@ def tuer_knoten(karte, tueren, saetze, item_pfade):
             zeilen.append("state = %d" % satz["zustand"])
         if satz.get("falle", 255) != 255:
             zeilen.append("trapped = true")
+            if (karte["name"], satz["falle"]) in FALLEN_MERKER:
+                zeilen.append('trap_disarmed_flag = &"%s"' % FALLEN_MERKER[(karte["name"], satz["falle"])])
         knoten.append((zeilen, schluessel))
     return knoten
 

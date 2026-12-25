@@ -160,6 +160,16 @@ func _check_rules() -> void:
 	opened = await _try(door, party, [0])
 	_expect(not opened and _shown(19) and mage.life < life_before, "Falle: DOOR 19, jeder Held verletzt")
 
+	# F155: in den Blutzinnen entschärft der Mechanismus die Falle der Tür
+	door = _door(12)
+	door.trapped = true
+	door.trap_disarmed_flag = &"blut3_door_trap_0_disarmed"
+	world.set_flag(door.trap_disarmed_flag, 1)
+	life_before = mage.life
+	opened = await _try(door, party, [0])
+	_expect(not opened and _shown(21) and not _shown(19) and mage.life == life_before, "entschärfte Falle: DOOR 21, niemand verletzt")
+	world.set_flag(door.trap_disarmed_flag, 0)
+
 	door = _door(0)
 	door.trigger_only = true
 	opened = await _try(door, party, [0])

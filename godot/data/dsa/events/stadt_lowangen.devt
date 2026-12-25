@@ -5952,14 +5952,14 @@
   {
    "id": "lowangen.LW19-22",
    "title": "LW19-22 · Unterkunft über Dragan (Sondergebäude 22)",
-   "notes": "`lowangen_booked_lodging` = gebuchte Unterkunft (0 keine, 0x3f bei 22, 0x40 bei 23, 0x41 bei 24). Tageswürfe: `lowangen_lodging_22_free_today` (60 % frei bei 22), `lowangen_lodging_24_free_today` (50 % bei 24). Übernachtung: 8 Std., Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §8",
+   "notes": "`lowangen_booked_lodging` = gebuchte Unterkunft (0 keine, 0x3f bei 22, 0x40 bei 23, 0x41 bei 24). Tageswürfe: `lowangen_lodging_22_free_today` (60 % frei bei 22), `lowangen_lodging_24_free_today` (50 % bei 24). Übernachtung bis 8 Uhr, Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §8",
    "next_ids": {
     "if": 4,
     "text": 7,
     "mc": 2,
+    "effect": 3,
     "rest": 1,
-    "counter": 2,
-    "effect": 2
+    "counter": 2
    },
    "nodes": {
     "start": {
@@ -6025,13 +6025,23 @@
       }
      ],
      "next": {
-      "o1": "rest_1"
+      "o1": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "rest_1"
      }
     },
     "rest_1": {
      "type": "rest",
      "mode": "sleep",
-     "hours": 8,
+     "hours": 0,
      "quality": 0,
      "next": {
       "out": "counter_1"
@@ -6085,7 +6095,7 @@
       "true": "text_4"
      }
     },
-    "effect_1": {
+    "effect_2": {
      "type": "effect",
      "target": "party",
      "ref": null,
@@ -6102,7 +6112,7 @@
       }
      ],
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     },
     "text_4": {
@@ -6147,7 +6157,7 @@
       }
      ],
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     },
     "if_4": {
@@ -6178,7 +6188,7 @@
       }
      ],
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     },
     "text_7": {
@@ -6190,10 +6200,10 @@
       }
      ],
      "next": {
-      "out": "effect_2"
+      "out": "effect_3"
      }
     },
-    "effect_2": {
+    "effect_3": {
      "type": "effect",
      "target": "party",
      "ref": null,
@@ -6209,7 +6219,7 @@
      "op": "set",
      "value": 63,
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     }
    }
@@ -6217,11 +6227,12 @@
   {
    "id": "lowangen.LW19-23",
    "title": "LW19-23 · Unterkunft über Dragan (Sondergebäude 23)",
-   "notes": "`lowangen_booked_lodging` = gebuchte Unterkunft (0 keine, 0x3f bei 22, 0x40 bei 23, 0x41 bei 24). Tageswürfe: `lowangen_lodging_22_free_today` (60 % frei bei 22), `lowangen_lodging_24_free_today` (50 % bei 24). Übernachtung: 8 Std., Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §8",
+   "notes": "`lowangen_booked_lodging` = gebuchte Unterkunft (0 keine, 0x3f bei 22, 0x40 bei 23, 0x41 bei 24). Tageswürfe: `lowangen_lodging_22_free_today` (60 % frei bei 22), `lowangen_lodging_24_free_today` (50 % bei 24). Übernachtung bis 8 Uhr, Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §8",
    "next_ids": {
     "if": 3,
     "text": 3,
     "mc": 1,
+    "effect": 1,
     "rest": 1,
     "counter": 1,
     "dialog": 1
@@ -6290,13 +6301,23 @@
       }
      ],
      "next": {
-      "o1": "rest_1"
+      "o1": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "rest_1"
      }
     },
     "rest_1": {
      "type": "rest",
      "mode": "sleep",
-     "hours": 8,
+     "hours": 0,
      "quality": 0,
      "next": {
       "out": "counter_1"
@@ -6371,14 +6392,14 @@
   {
    "id": "lowangen.LW19-24",
    "title": "LW19-24 · Unterkunft über Dragan (Sondergebäude 24)",
-   "notes": "`lowangen_booked_lodging` = gebuchte Unterkunft (0 keine, 0x3f bei 22, 0x40 bei 23, 0x41 bei 24). Tageswürfe: `lowangen_lodging_22_free_today` (60 % frei bei 22), `lowangen_lodging_24_free_today` (50 % bei 24). Übernachtung: 8 Std., Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §8",
+   "notes": "`lowangen_booked_lodging` = gebuchte Unterkunft (0 keine, 0x3f bei 22, 0x40 bei 23, 0x41 bei 24). Tageswürfe: `lowangen_lodging_22_free_today` (60 % frei bei 22), `lowangen_lodging_24_free_today` (50 % bei 24). Übernachtung bis 8 Uhr, Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §8",
    "next_ids": {
     "if": 3,
     "text": 7,
     "mc": 2,
+    "effect": 2,
     "rest": 1,
-    "counter": 2,
-    "effect": 1
+    "counter": 2
    },
    "nodes": {
     "start": {
@@ -6444,13 +6465,23 @@
       }
      ],
      "next": {
-      "o1": "rest_1"
+      "o1": "effect_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "rest_1"
      }
     },
     "rest_1": {
      "type": "rest",
      "mode": "sleep",
-     "hours": 8,
+     "hours": 0,
      "quality": 0,
      "next": {
       "out": "counter_1"
@@ -6489,7 +6520,7 @@
      ],
      "next": {}
     },
-    "effect_1": {
+    "effect_2": {
      "type": "effect",
      "target": "party",
      "ref": null,
@@ -6561,7 +6592,7 @@
       }
      ],
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     },
     "text_5": {
@@ -6573,7 +6604,7 @@
       }
      ],
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     },
     "if_3": {
@@ -6613,7 +6644,7 @@
      "op": "set",
      "value": 65,
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     },
     "text_7": {
@@ -6625,7 +6656,7 @@
       }
      ],
      "next": {
-      "out": "effect_1"
+      "out": "effect_2"
      }
     }
    }

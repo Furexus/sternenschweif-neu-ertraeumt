@@ -3550,7 +3550,7 @@
     "turn_back": 10,
     "effect": 25,
     "mc": 7,
-    "counter": 6,
+    "counter": 8,
     "dialog": 1,
     "select_hero": 3,
     "hidden_check": 9,
@@ -3899,7 +3899,7 @@
      ],
      "next": {
       "o1": "turn_back_4",
-      "o2": "effect_2",
+      "o2": "counter_1",
       "o3": "effect_8"
      }
     },
@@ -3946,7 +3946,7 @@
      ],
      "next": {
       "o1": "turn_back_5",
-      "o2": "effect_2"
+      "o2": "counter_1"
      }
     },
     "text_8": {
@@ -3973,12 +3973,20 @@
      "type": "turn_back",
      "next": {}
     },
-    "effect_2": {
-     "type": "effect",
-     "target": "party",
-     "ref": null,
-     "stat": "hours",
-     "amount": "+(1W6+4)/2",
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_ferry_hours",
+     "op": "set",
+     "value": "(1W6+4)/2",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_ferry_departure",
+     "op": "set",
+     "value": "now_minutes % 1440 + 60*tmp_ferry_hours",
      "next": {
       "out": "if_10"
      }
@@ -3988,9 +3996,10 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "clock",
-       "from": "00:00",
-       "to": "18:00"
+       "kind": "counter",
+       "counter": "tmp_ferry_departure",
+       "op": "<",
+       "value": 1080
       }
      ],
      "next": {
@@ -4007,11 +4016,21 @@
       }
      ],
      "next": {
-      "out": "effect_3"
+      "out": "effect_2"
      },
      "text_args": [
-      "{value:effect_2}"
+      "{calc:tmp_ferry_hours}"
      ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+tmp_ferry_hours",
+     "next": {
+      "out": "effect_3"
+     }
     },
     "effect_3": {
      "type": "effect",
@@ -4144,8 +4163,8 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
      "next": {
       "out": "effect_7"
      }
@@ -4326,7 +4345,7 @@
      ],
      "next": {
       "o2": "turn_back_7",
-      "o1": "counter_1",
+      "o1": "counter_3",
       "o3": "if_15"
      }
     },
@@ -4334,7 +4353,7 @@
      "type": "turn_back",
      "next": {}
     },
-    "counter_1": {
+    "counter_3": {
      "type": "counter",
      "counter": "tmp_waiting",
      "op": "set",
@@ -4350,10 +4369,10 @@
      "stat": "hours",
      "amount": "+1",
      "next": {
-      "out": "counter_2"
+      "out": "counter_4"
      }
     },
-    "counter_2": {
+    "counter_4": {
      "type": "counter",
      "counter": "tmp_waiting",
      "op": "add",
@@ -4465,7 +4484,7 @@
      ],
      "next": {
       "false": "text_19",
-      "true": "counter_3"
+      "true": "counter_5"
      }
     },
     "text_19": {
@@ -4494,7 +4513,7 @@
       "out": "text_20"
      }
     },
-    "counter_3": {
+    "counter_5": {
      "type": "counter",
      "counter": "reise_a10_event_state",
      "op": "set",
@@ -4786,7 +4805,7 @@
       }
      ],
      "next": {
-      "out": "counter_4"
+      "out": "counter_6"
      },
      "text_args": [
       "{text:SECTION.LTX#45|{hero:hidden_check_1}|{hero:select_hero_2}}",
@@ -4822,7 +4841,7 @@
       "out": "effect_17"
      }
     },
-    "counter_4": {
+    "counter_6": {
      "type": "counter",
      "counter": "reise_a10_event_state",
      "op": "set",
@@ -4985,7 +5004,7 @@
       }
      ],
      "next": {
-      "out": "counter_5"
+      "out": "counter_7"
      },
      "text_args": [
       "{text:SECTION.LTX#45|{hero:hidden_check_1}|{hero:select_hero_3}}",
@@ -5021,7 +5040,7 @@
       "out": "effect_21"
      }
     },
-    "counter_5": {
+    "counter_7": {
      "type": "counter",
      "counter": "reise_a10_event_state",
      "op": "set",
@@ -5156,7 +5175,7 @@
       }
      ],
      "next": {
-      "out": "counter_6"
+      "out": "counter_8"
      },
      "text_args": [
       "{text:SECTION.LTX#45|{hero:hidden_check_1}|{hero:select_hero_3}}",
@@ -5192,7 +5211,7 @@
       "out": "effect_25"
      }
     },
-    "counter_6": {
+    "counter_8": {
      "type": "counter",
      "counter": "reise_a10_event_state",
      "op": "set",
@@ -33260,7 +33279,7 @@
    "notes": "Später: `reise_a99_rockfall_trap_passed` := Ergebnis von G-Felssturz; ist der Weg frei (0), Byte 8 := 0.\nDoku: docs/regeln/REISE_EREIGNISSE.md §2",
    "next_ids": {
     "if": 12,
-    "effect": 12,
+    "effect": 14,
     "text": 16,
     "mc": 6,
     "turn_back": 5,
@@ -34010,7 +34029,7 @@
       {
        "kind": "clock",
        "from": "19:00",
-       "to": "06:00"
+       "to": "00:00"
       }
      ],
      "next": {
@@ -34073,8 +34092,28 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hunger",
+     "amount": "-90",
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "-90",
      "next": {
       "out": "text_15"
      }
@@ -48178,7 +48217,7 @@
     "text": 19,
     "counter": 15,
     "comment": 4,
-    "effect": 13,
+    "effect": 15,
     "set_flag": 4,
     "media": 1,
     "random": 1,
@@ -49031,7 +49070,7 @@
       {
        "kind": "clock",
        "from": "19:00",
-       "to": "06:00"
+       "to": "00:00"
       }
      ],
      "next": {
@@ -49094,8 +49133,28 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hunger",
+     "amount": "-90",
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "-90",
      "next": {
       "out": "text_14"
      }
@@ -49372,10 +49431,10 @@
      "type": "text",
      "text": "Mitten auf dem Eis verliert {hero:each_hero_1} den Halt. {hero:each_hero_1:Er} rutscht den Hang hinab, bis {hero:each_hero_1:ihn} ein Felsbrocken unsanft bremst. Mit Schrammen und Prellungen klettert {hero:each_hero_1:er} zu Euch zurück.",
      "next": {
-      "out": "effect_13"
+      "out": "effect_15"
      }
     },
-    "effect_13": {
+    "effect_15": {
      "type": "effect",
      "target": "ref",
      "ref": "each_hero_1",
@@ -49400,7 +49459,7 @@
     "text": 19,
     "counter": 15,
     "comment": 4,
-    "effect": 13,
+    "effect": 15,
     "set_flag": 4,
     "media": 1,
     "random": 1,
@@ -50253,7 +50312,7 @@
       {
        "kind": "clock",
        "from": "19:00",
-       "to": "06:00"
+       "to": "00:00"
       }
      ],
      "next": {
@@ -50316,8 +50375,28 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hunger",
+     "amount": "-90",
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "-90",
      "next": {
       "out": "text_14"
      }
@@ -50594,10 +50673,10 @@
      "type": "text",
      "text": "Mitten auf dem Eis verliert {hero:each_hero_1} den Halt. {hero:each_hero_1:Er} rutscht den Hang hinab, bis {hero:each_hero_1:ihn} ein Felsbrocken unsanft bremst. Mit Schrammen und Prellungen klettert {hero:each_hero_1:er} zu Euch zurück.",
      "next": {
-      "out": "effect_13"
+      "out": "effect_15"
      }
     },
-    "effect_13": {
+    "effect_15": {
      "type": "effect",
      "target": "ref",
      "ref": "each_hero_1",
@@ -50622,7 +50701,7 @@
     "text": 19,
     "counter": 15,
     "comment": 4,
-    "effect": 13,
+    "effect": 15,
     "set_flag": 4,
     "media": 1,
     "random": 1,
@@ -51475,7 +51554,7 @@
       {
        "kind": "clock",
        "from": "19:00",
-       "to": "06:00"
+       "to": "00:00"
       }
      ],
      "next": {
@@ -51538,8 +51617,28 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hunger",
+     "amount": "-90",
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "-90",
      "next": {
       "out": "text_14"
      }
@@ -51816,10 +51915,10 @@
      "type": "text",
      "text": "Mitten auf dem Eis verliert {hero:each_hero_1} den Halt. {hero:each_hero_1:Er} rutscht den Hang hinab, bis {hero:each_hero_1:ihn} ein Felsbrocken unsanft bremst. Mit Schrammen und Prellungen klettert {hero:each_hero_1:er} zu Euch zurück.",
      "next": {
-      "out": "effect_13"
+      "out": "effect_15"
      }
     },
-    "effect_13": {
+    "effect_15": {
      "type": "effect",
      "target": "ref",
      "ref": "each_hero_1",
@@ -51844,7 +51943,7 @@
     "text": 19,
     "counter": 15,
     "comment": 4,
-    "effect": 13,
+    "effect": 15,
     "set_flag": 4,
     "media": 1,
     "random": 1,
@@ -52697,7 +52796,7 @@
       {
        "kind": "clock",
        "from": "19:00",
-       "to": "06:00"
+       "to": "00:00"
       }
      ],
      "next": {
@@ -52760,8 +52859,28 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
+     "next": {
+      "out": "effect_13"
+     }
+    },
+    "effect_13": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hunger",
+     "amount": "-90",
+     "next": {
+      "out": "effect_14"
+     }
+    },
+    "effect_14": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "thirst",
+     "amount": "-90",
      "next": {
       "out": "text_14"
      }
@@ -53038,10 +53157,10 @@
      "type": "text",
      "text": "Mitten auf dem Eis verliert {hero:each_hero_1} den Halt. {hero:each_hero_1:Er} rutscht den Hang hinab, bis {hero:each_hero_1:ihn} ein Felsbrocken unsanft bremst. Mit Schrammen und Prellungen klettert {hero:each_hero_1:er} zu Euch zurück.",
      "next": {
-      "out": "effect_13"
+      "out": "effect_15"
      }
     },
-    "effect_13": {
+    "effect_15": {
      "type": "effect",
      "target": "ref",
      "ref": "each_hero_1",
@@ -82067,9 +82186,9 @@
     "text": 20,
     "mc": 5,
     "turn_back": 6,
+    "counter": 3,
     "select_hero": 2,
     "hidden_check": 1,
-    "counter": 1,
     "set_flag": 1,
     "random": 1
    },
@@ -82398,7 +82517,7 @@
      ],
      "next": {
       "o1": "turn_back_3",
-      "o2": "effect_2",
+      "o2": "counter_1",
       "o3": "effect_8",
       "o4": "select_hero_1"
      }
@@ -82467,7 +82586,7 @@
      ],
      "next": {
       "o1": "turn_back_4",
-      "o2": "effect_2",
+      "o2": "counter_1",
       "o3": "select_hero_1"
      }
     },
@@ -82495,12 +82614,20 @@
      "type": "turn_back",
      "next": {}
     },
-    "effect_2": {
-     "type": "effect",
-     "target": "party",
-     "ref": null,
-     "stat": "hours",
-     "amount": "+(1W6+4)/2",
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_ferry_hours",
+     "op": "set",
+     "value": "(1W6+4)/2",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_ferry_departure",
+     "op": "set",
+     "value": "now_minutes % 1440 + 60*tmp_ferry_hours",
      "next": {
       "out": "if_9"
      }
@@ -82510,9 +82637,10 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "clock",
-       "from": "00:00",
-       "to": "18:00"
+       "kind": "counter",
+       "counter": "tmp_ferry_departure",
+       "op": "<",
+       "value": 1080
       }
      ],
      "next": {
@@ -82529,11 +82657,21 @@
       }
      ],
      "next": {
-      "out": "effect_3"
+      "out": "effect_2"
      },
      "text_args": [
-      "{value:effect_2}"
+      "{calc:tmp_ferry_hours}"
      ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+tmp_ferry_hours",
+     "next": {
+      "out": "effect_3"
+     }
     },
     "effect_3": {
      "type": "effect",
@@ -82666,8 +82804,8 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
      "next": {
       "out": "effect_7"
      }
@@ -82813,10 +82951,10 @@
      "type": "text",
      "text": "{hero:select_hero_1} greift nach dem Ruder, stößt ab – und dreht sich mit dem Kahn dreimal im Kreis, bis der Fährmann ihn mit dem Bootshaken zurückholt. „So ersauft Ihr mir auf halber Strecke“, schnauzt er. „Finger weg von meinem Boot! Also, wie wollt Ihr hinüber?“",
      "next": {
-      "out": "counter_1"
+      "out": "counter_3"
      }
     },
-    "counter_1": {
+    "counter_3": {
      "type": "counter",
      "counter": "tmp_ferry_tried",
      "op": "set",
@@ -82984,9 +83122,9 @@
     "text": 20,
     "mc": 5,
     "turn_back": 6,
+    "counter": 3,
     "select_hero": 2,
     "hidden_check": 1,
-    "counter": 1,
     "set_flag": 1,
     "random": 1
    },
@@ -83315,7 +83453,7 @@
      ],
      "next": {
       "o1": "turn_back_3",
-      "o2": "effect_2",
+      "o2": "counter_1",
       "o3": "effect_8",
       "o4": "select_hero_1"
      }
@@ -83384,7 +83522,7 @@
      ],
      "next": {
       "o1": "turn_back_4",
-      "o2": "effect_2",
+      "o2": "counter_1",
       "o3": "select_hero_1"
      }
     },
@@ -83412,12 +83550,20 @@
      "type": "turn_back",
      "next": {}
     },
-    "effect_2": {
-     "type": "effect",
-     "target": "party",
-     "ref": null,
-     "stat": "hours",
-     "amount": "+(1W6+4)/2",
+    "counter_1": {
+     "type": "counter",
+     "counter": "tmp_ferry_hours",
+     "op": "set",
+     "value": "(1W6+4)/2",
+     "next": {
+      "out": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "tmp_ferry_departure",
+     "op": "set",
+     "value": "now_minutes % 1440 + 60*tmp_ferry_hours",
      "next": {
       "out": "if_9"
      }
@@ -83427,9 +83573,10 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "clock",
-       "from": "00:00",
-       "to": "18:00"
+       "kind": "counter",
+       "counter": "tmp_ferry_departure",
+       "op": "<",
+       "value": 1080
       }
      ],
      "next": {
@@ -83446,11 +83593,21 @@
       }
      ],
      "next": {
-      "out": "effect_3"
+      "out": "effect_2"
      },
      "text_args": [
-      "{value:effect_2}"
+      "{calc:tmp_ferry_hours}"
      ]
+    },
+    "effect_2": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+tmp_ferry_hours",
+     "next": {
+      "out": "effect_3"
+     }
     },
     "effect_3": {
      "type": "effect",
@@ -83583,8 +83740,8 @@
      "type": "effect",
      "target": "party",
      "ref": null,
-     "stat": "hours",
-     "amount": "+8",
+     "stat": "minutes",
+     "amount": "+(1920 - now_minutes % 1440) % 1440",
      "next": {
       "out": "effect_7"
      }
@@ -83730,10 +83887,10 @@
      "type": "text",
      "text": "{hero:select_hero_1} greift nach dem Ruder, stößt ab – und dreht sich mit dem Kahn dreimal im Kreis, bis der Fährmann ihn mit dem Bootshaken zurückholt. „So ersauft Ihr mir auf halber Strecke“, schnauzt er. „Finger weg von meinem Boot! Also, wie wollt Ihr hinüber?“",
      "next": {
-      "out": "counter_1"
+      "out": "counter_3"
      }
     },
-    "counter_1": {
+    "counter_3": {
      "type": "counter",
      "counter": "tmp_ferry_tried",
      "op": "set",

@@ -1852,7 +1852,7 @@ def unterkuenfte(d):
     for nr, feld, code in ((22, (21, 44), 0x3F), (23, (22, 26), 0x40), (24, (12, 23), 0x41)):
         e = d.ereignis(f"LW19-{nr}", f"Unterkunft über Dragan (Sondergebäude {nr})", wo=f"Blick auf {feld}",
                        notiz="`lowangen_booked_lodging` = gebuchte Unterkunft (0 keine, 0x3f bei 22, 0x40 bei 23, 0x41 bei 24). Tageswürfe: `lowangen_lodging_22_free_today` (60 % frei bei 22), `lowangen_lodging_24_free_today` (50 % bei 24). "
-                             "Übernachtung: 8 Std., Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.")
+                             "Übernachtung bis 8 Uhr, Schlaf Qualität 0 (Knoten Rasten), eine Nacht je Buchung.")
         st = e.start()
         gebucht = e.wenn(C.zaehler("lowangen_booked_lodging", "==", code))
         st >> gebucht
@@ -1860,7 +1860,7 @@ def unterkuenfte(d):
         m78 = e.mc("LW79", "LW80")
         gebucht.true >> t78
         t78 >> m78
-        m78.o1 >> e.schlafen(8, 0) >> e.zaehler("lowangen_booked_lodging", 0, op="set")
+        m78.o1 >> e.minuten(G.BIS_ACHT_UHR) >> e.schlafen(0, 0) >> e.zaehler("lowangen_booked_lodging", 0, op="set")
         frei = e.wenn(C.zaehler("lowangen_booked_lodging", "==", 0))
         gebucht.false >> frei
         frei.false >> e.text("LW70")

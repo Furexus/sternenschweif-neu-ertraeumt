@@ -49,6 +49,7 @@ const ZANT := 80
 const FIRE_SPIRIT := 82
 const ZOMBIE := 16
 const SUMMON_MIN_AE := 13
+const ELEMENTAL_COST := 18
 ## Die Gegnertabelle fasst 20 Blätter; ist sie voll, ist die Beschwörung
 ## verboten (KAMPF.md 14.4: der „Ort 0x14“ war diese Zahl, kein Ort)
 const MAX_ENEMY_SLOTS := 20
@@ -65,6 +66,24 @@ const SPELLS_ECLIPTIFACTUS := 88
 const ECLIPSE_COST := 5
 const ECLIPSE_ROUND_COST := 2
 const SPELLS_ARCHDEMON := 254
+## „… bereits zweifach verdoppelt“, „Ohne Hexenbesen …“, schon ein Feuerbann, Gefangener des Drachen, schon gesteigert,
+## kein Verwandlungszauber
+const SPELLS_ALREADY_DOUBLED := 214
+const SPELLS_NO_BROOM := 217
+const SPELLS_ALREADY_FIRE_WARD := 220
+const SPELLS_DRAGON_PRISONER := 264
+const SPELLS_ALREADY_RAISED := 113
+const GLOBL_ATTRIBUTE_NAMES := 308
+const SPELLS_NO_TRANSFORMATION := 5
+const SPELLS_NOT_PETRIFIED := 4
+## Der Böse Blick legt die Attacken je Runde auf 2 fest; Quelle der Werteänderung
+const EVIL_EYE_ATTACKS := 2
+const EVIL_EYE := &"evil_eye"
+## Kosten von „Verwandlung beenden“: W10 mal 5; Monster zahlen 2 AE, wenn es nichts zu lösen gibt
+const TRANSFORMATION_FACTOR := 5
+const MONSTER_NOTHING_COST := 2
+## Balsam kostet mindestens 7 AE
+const BALSAM_MIN := 7
 ## Schutz gegen Monsterzauber: Kristallkugel (Bannbaladin, Böser Blick, Horriphobus), Asthenilring
 ## und grüner Ring (Fulminictus, Ignifaxius halbiert)
 const CRYSTAL_BALL := 264
@@ -362,8 +381,7 @@ func _fire_at_barrel(context: Dictionary) -> int:
 	var spell: Spell = context.spell
 	if not spell.monster:
 		if not await _own_probe(context):
-			@warning_ignore("integer_division")
-			return mini(BURN_COST / 2, context.caster.astral())
+			return _fails(BURN_COST >> 1)
 		Audio.play_fx(Fx.spell(IGNIFAXIUS))
 	screen._close_windows()
 	await screen.terrain.fire_at(context.field)
@@ -439,6 +457,12 @@ func probe(context: Dictionary, modifier := 0) -> bool:
 var context_failed_cost := 0
 
 
+## Misslungen für `cost` AE (mindestens 1); der Magierstab senkt sie nicht
+func _fails(cost: int) -> int:
+	context_failed_cost = maxi(1, cost)
+	return FAILED
+
+
 func _pay(caster: FightFigure, spell: Spell, result: int) -> void:
 	if training:
 		context_failed_cost = 0
@@ -476,18 +500,20 @@ func cast_item(caster: FightFigure, number: int, target: FightFigure) -> bool:
 # --- Schaden ---------------------------------------------------------------------------------
 
 ## Zauberschaden: kein RS-Abzug, auf die LE des Ziels gedeckelt; zeigt
-## Würfel und Summe im linken Fenster und liefert den angerichteten Schaden. `fire`: Feuerschaden,
-## den Feuerbann halbiert.
+## Würfel und Summe im linken Fenster und liefert den angerichteten Schaden. `fire`: Feuerschaden, den Feuerbann nach der
+## Deckelung `cap` halbiert; `protections`: so oft halbiert, noch vor der Deckelung (Monstersprüche). `context.rolled` =
+## Schaden vor Gardianum und LE des Ziels.
 func _spell_damage(context: Dictionary, count: int, bonus: int, cap: int, factor := 1, fire := false,
-		halved := false) -> int:
+		protections := 0) -> int:
 	var target: FightFigure = context.target
 	var rolls: Array[int] = []
 	for i in count:
 		rolls.append(dice.roll(6))
 	var window := await view.show_damage_roll(context.caster, rolls, bonus)
-	var total := mini(CombatDSA2.sum_damage(rolls, bonus, 0, 1, 0) * factor, cap)
-	if (fire and target.has_status(&"fire_ward")) or halved:
+	var total := mini((CombatDSA2.sum_damage(rolls, bonus, 0, 1, 0) * factor) >> protections, cap)
+	if fire and target.has_status(&"fire_ward"):
 		total /= 2
+	context.rolled = total
 	var rest := _absorb_by_gardianum(target, total)
 	context.absorbed = total - rest
 	total = mini(rest, _life(target))
@@ -580,8 +606,8 @@ func _spells_notice(index: int, figure: FightFigure = null) -> void:
 	screen._notice(text)
 
 
-## Ziel ausnehmen: Skelette, Tiere bzw. magische Wesen. Liefert true (mit Meldung), wenn der
-## Spruch am Ziel abprallt; die AE sind dann trotzdem verbraucht (Vermutung: wie misslungen).
+## Ziel ausnehmen: Skelette, Tiere bzw. magische Wesen. Liefert true (mit Meldung), wenn der Spruch am Ziel abprallt:
+## bei Skeletten und magischen Wesen gilt er als misslungen (halbe Kosten), Tiere lehnt er ab (keine AE).
 func _immune(target: FightFigure, skeletons := true, animals := false, magical := false) -> bool:
 	if skeletons and _is_skeleton(target):
 		_spells_notice(SPELLS_SKELETON)
@@ -616,20 +642,30 @@ func _destroy_illusion(context: Dictionary) -> int:
 	return maxi(5, 2 * (target.level() - context.caster.level()))
 
 
-## 5 Verwandlung beenden: löst eine Versteinerung (Kosten W10·5)
+## 5 Verwandlung beenden: löst eine Versteinerung (Kosten W10·5). Reichen die AE nicht oder hält Arkandor den Helden
+## gefangen (Endkampf), misslingt der Spruch mit allen AE
 func _end_transformation(context: Dictionary) -> int:
+	var caster: FightFigure = context.caster
 	var target: FightFigure = context.target
 	if not target.has_status(&"petrified"):
+		_spells_notice(SPELLS_NO_TRANSFORMATION, target)
 		return ABORTED
+	if screen.battlefield.special == FightScene.Special.DRAGON:
+		_spells_notice(SPELLS_DRAGON_PRISONER, target)
+		return _fails(caster.astral())
+	var cost := dice.roll(10) * TRANSFORMATION_FACTOR
+	if caster.astral() < cost and not training:
+		return _fails(caster.astral())
 	target.remove_status(&"petrified")
 	target.update_figure()
-	return dice.roll(10) * 5
+	_spells_notice(SPELLS_NOT_PETRIFIED, target)
+	return cost
 
 
 ## 6 Bann und Fessel: gebannt (läuft nicht, AT/PA −2); nicht Skelette
 func _bind(context: Dictionary) -> int:
 	if _immune(context.target):
-		return SUCCESS
+		return FAILED
 	_control(context.target, &"banned")
 	return SUCCESS
 
@@ -640,40 +676,51 @@ func _bannbaladin(context: Dictionary) -> int:
 	if screen.fight_kind == FightScene.Kind.SKELETON_PEACE and _is_skeleton(context.target):
 		screen.skeleton_peace = true
 		return SUCCESS
-	if not _immune(context.target, true, true):
-		context.target.remove_status(&"provoked")
-		_control(context.target, &"pacified")
+	if _immune(context.target, false, true):
+		return ABORTED
+	if _immune(context.target):
+		return FAILED
+	context.target.remove_status(&"provoked")
+	_control(context.target, &"pacified")
 	return SUCCESS
 
 
 ## 8 Böser Blick: eigene Probe mit MR; verhext (kämpft für die Helden, endet beim ersten Schaden
-## durch die Helden); nicht Skelette
+## durch die Helden) und von da an mit zwei Attacken je Runde; nicht Skelette (dann ohne Probe misslungen)
 func _evil_eye(context: Dictionary) -> int:
+	var target: FightFigure = context.target
+	if _immune(target):
+		await view.show_cast(context, false)
+		return FAILED
 	if not await probe(context):
 		await view.show_cast(context, false)
 		return FAILED
 	await view.show_cast(context, true)
-	if not _immune(context.target):
-		context.target.remove_status(&"provoked")
-		_control(context.target, &"bewitched")
+	target.remove_status(&"provoked")
+	_control(target, &"bewitched")
+	if target is FightEnemy:
+		target.remove_modifiers(EVIL_EYE)
+		target.add_modifier(&"attacks", EVIL_EYE_ATTACKS - (target as FightEnemy).round_phases(), -1, EVIL_EYE)
 	return SUCCESS
 
 
 ## 9 Große Gier: das Ziel flieht; nicht Tiere
 func _great_greed(context: Dictionary) -> int:
-	if not _immune(context.target, false, true):
-		_control(context.target, &"fleeing")
-		context.target.add_status(&"greedy")   # nur für das Zeichen über dem Kopf
+	if _immune(context.target, false, true):
+		return ABORTED
+	_control(context.target, &"fleeing")
+	context.target.add_status(&"greedy")   # nur für das Zeichen über dem Kopf
 	return SUCCESS
 
 
 ## 10 Große Verwirrung: AT und PA −4 (A118 DSA2: −2) dauerhaft; nicht Skelette
 func _great_confusion(context: Dictionary) -> int:
-	if not _immune(context.target):
-		_control(context.target)
-		var malus := -2 if Settings.rules.confusion_minus_two else -4
-		context.target.add_modifier(&"at", malus, -1, StatusVisuals.CONFUSION)
-		context.target.add_modifier(&"pa", malus, -1, StatusVisuals.CONFUSION)
+	if _immune(context.target):
+		return FAILED
+	_control(context.target)
+	var malus := -2 if Settings.rules.confusion_minus_two else -4
+	context.target.add_modifier(&"at", malus, -1, StatusVisuals.CONFUSION)
+	context.target.add_modifier(&"pa", malus, -1, StatusVisuals.CONFUSION)
 	return SUCCESS
 
 
@@ -699,25 +746,28 @@ func _master_of_beasts(context: Dictionary) -> int:
 
 ## 12 Horriphobus: das Ziel flieht (Verhexung endet); nicht Skelette, nicht magische Wesen
 func _horriphobus(context: Dictionary) -> int:
-	if not _immune(context.target, true, false, true):
-		context.target.remove_status(&"bewitched")
-		_control(context.target, &"fleeing")
-		context.target.remove_status(&"bewitched")   # auch in DSA2: die Angst bricht den Bösen Blick
+	if _immune(context.target, true, false, true):
+		return FAILED
+	context.target.remove_status(&"bewitched")
+	_control(context.target, &"fleeing")
+	context.target.remove_status(&"bewitched")   # auch in DSA2: die Angst bricht den Bösen Blick
 	return SUCCESS
 
 
 ## 16 Somnigravis: schläft (PA 0, handelt nicht; Helden wachen bei Schaden auf); nicht Skelette
 func _somnigravis(context: Dictionary) -> int:
-	if not _immune(context.target):
-		_control(context.target, &"asleep")
-		context.target.update_figure()
+	if _immune(context.target):
+		return FAILED
+	_control(context.target, &"asleep")
+	context.target.update_figure()
 	return SUCCESS
 
 
 ## 17 Zwingtanz: tanzt (AT und PA −5); nicht Skelette
 func _zwingtanz(context: Dictionary) -> int:
-	if not _immune(context.target):
-		_control(context.target, &"dancing")
+	if _immune(context.target):
+		return FAILED
+	_control(context.target, &"dancing")
 	return SUCCESS
 
 
@@ -727,7 +777,7 @@ func _properties(context: Dictionary) -> int:
 	if target is FightEnemy:
 		var e := target as FightEnemy
 		var damage_dice: DiceRoll = e.enemy.damage_1
-		var attacks := e.enemy.attacks_per_round
+		var attacks := e.round_phases()
 		screen._notice(NltTexts.text("SPELLS", SPELLS_PROPERTIES) % [e.display_name(), e.level(), e.attack_value(),
 				e.parry_value(), e.armour_value(), e.magic_resistance(), attacks,
 				NltTexts.text("SPELLS", SPELLS_PLURAL) if attacks > 1 else "", damage_dice.count + damage_dice.modifier,
@@ -840,9 +890,9 @@ func _fulminictus(context: Dictionary) -> int:
 	_mirror(context)
 	var caster: FightFigure = context.caster
 	var damage := await _spell_damage(context, 3, caster.level(), caster.astral(), 1, false,
-			context.spell.monster and _has_item(context.target, PROTECTION_RINGS))
-	# vom Gardianum abgefangener Schaden kostet den Zaubernden trotzdem
-	var cost: int = damage + context.get("absorbed", 0)
+			1 if context.spell.monster and _has_item(context.target, PROTECTION_RINGS) else 0)
+	# vom Gardianum abgefangener Schaden kostet den Zaubernden trotzdem; Monster zahlen den vollen Wurf
+	var cost: int = context.rolled if context.spell.monster else damage + context.get("absorbed", 0)
 	return cost if cost > 0 else FAILED_FREE
 
 
@@ -870,8 +920,7 @@ func _ignifaxius(context: Dictionary) -> int:
 			return ABORTED
 	if not await probe(context):
 		await view.show_cast(context, false)
-		@warning_ignore("integer_division")
-		return maxi(1, n / 2)
+		return _fails(n >> 1)
 	await view.show_cast(context, true)
 	var mummy := _is_mummy(target)
 	var damage := await _spell_damage(context, n, 0, caster.astral() * (2 if mummy else 1), 2 if mummy else 1,
@@ -929,7 +978,7 @@ func _plumbumbarum(context: Dictionary) -> int:
 	return SUCCESS
 
 
-## 51 Eisenrost: Held – Waffe in der rechten Hand zerbricht (nicht −99); Gegner – nur Bewaffnete
+## 51 Eisenrost: Held – Waffe in der rechten Hand zerbricht (nicht −99; der Monsterspruch kostet ohne Waffe 2 AE); Gegner – nur Bewaffnete
 ## (Vermutung: keine Tiere), dann Waffe zerbrochen: Schaden halbiert (11.5)
 func _iron_rust(context: Dictionary) -> int:
 	var target: FightFigure = context.target
@@ -941,6 +990,8 @@ func _iron_rust(context: Dictionary) -> int:
 			_spells_notice(SPELLS_NOT_ON_SELF)
 			return ABORTED
 		var held := slot.hero.body.get(FightHeroSlot.RIGHT_HAND) as Weapon
+		if held == null and context.spell.monster:
+			return MONSTER_NOTHING_COST
 		if held == null or held.break_counter == -99:
 			return FAILED
 		if held.broken:
@@ -979,7 +1030,7 @@ func _crows(context: Dictionary) -> int:
 	return SUCCESS
 
 
-## 55 Radau: nur mit Hexenbesen (Gegenstand 140) im Gepäck, dann wie Krähenruf
+## 55 Radau: nur mit Hexenbesen (Gegenstand 140) im Gepäck, dann wie Krähenruf; ohne misslingt er (halbe Kosten)
 func _racket(context: Dictionary) -> int:
 	var caster: FightFigure = context.caster
 	if caster is FightHeroSlot:
@@ -988,7 +1039,8 @@ func _racket(context: Dictionary) -> int:
 		for item in hero.backpack.values() + hero.body.values():
 			has_broom = has_broom or (item != null and item.item_index == WITCH_BROOM)
 		if not has_broom:
-			return ABORTED
+			_spells_notice(SPELLS_NO_BROOM)
+			return FAILED
 	return await _crows(context)
 
 
@@ -1029,8 +1081,7 @@ func _gardianum(context: Dictionary) -> int:
 	if amount < 0:
 		return ABORTED
 	if not await _own_probe(context):
-		@warning_ignore("integer_division")
-		return maxi(1, amount / 2)
+		return _fails(amount >> 1)
 	if Settings.rules.gardianum != RuleOptions.Gardianum.ORIGINAL:
 		caster.gardianum = amount + caster.level()
 		caster.gardianum_rounds = ROUNDS_50
@@ -1053,25 +1104,29 @@ func _axxeleratus(context: Dictionary) -> int:
 
 
 ## 33 Balsam: LE wählen (Kosten = LE, mindestens 7, höchstens die fehlende LE; die KI heilt die halbe
-## fehlende LE); eigene Probe; nicht Tote
+## fehlende LE); eigene Probe; nicht Tote. Mit weniger als 7 AE heilt er so viele LE, wie der Zaubernde AE hat, und kostet alle
 func _balsam(context: Dictionary) -> int:
 	var caster: FightFigure = context.caster
 	var target: FightFigure = context.target
 	var missing := missing_life(target)
 	if missing <= 0 or not target.is_alive():
 		return ABORTED
-	var most := mini(missing, caster.astral()) if caster.astral() >= 7 else 0
+	var most := mini(missing, caster.astral())
+	var weak := caster.astral() < BALSAM_MIN and not training
 	@warning_ignore("integer_division")
-	var amount := await _choose_amount(context, most, most,
-			func(v: int) -> String: return I18n.t(TEXT_HEAL) % [v, maxi(7, v)], maxi(1, missing / 2))
+	var amount := await _choose_amount(context, most, most, func(v: int) -> String:
+		return I18n.t(TEXT_HEAL) % ([most, caster.astral()] if weak else [v, maxi(BALSAM_MIN, v)]), maxi(1, missing / 2))
 	if amount < 0:
 		return ABORTED
+	var cost := maxi(BALSAM_MIN, amount)
+	if caster.astral() < cost and not training:
+		cost = caster.astral()
+		amount = cost
 	if not await _own_probe(context):
-		@warning_ignore("integer_division")
-		return maxi(7, amount) / 2
+		return _fails(cost >> 1)
 	target.heal(amount)
 	screen._refresh_active_hero()
-	return maxi(7, amount)
+	return cost
 
 
 ## 34 Hexenspeichel: 2 AE je LE; nicht auf sich selbst (SPELLS 20); eigene Probe
@@ -1092,7 +1147,7 @@ func _witch_saliva(context: Dictionary) -> int:
 	if amount < 0:
 		return ABORTED
 	if not await _own_probe(context):
-		return amount
+		return _fails(amount)
 	target.heal(amount)
 	screen._refresh_active_hero()
 	return 2 * amount
@@ -1180,9 +1235,13 @@ func _chamaeleoni(context: Dictionary) -> int:
 	return SUCCESS
 
 
-## 46 Duplicatus: Gegner-AT gegen das Ziel halbiert (zweimal gesprochen gedrittelt); endet bei Schaden
+## 46 Duplicatus: Gegner-AT gegen das Ziel halbiert (zweimal gesprochen gedrittelt); endet bei Schaden. Ein drittes Mal
+## geht nicht (keine AE)
 func _duplicatus(context: Dictionary) -> int:
 	var target: FightFigure = context.target
+	if target.has_status(&"duplicatus2"):
+		_spells_notice(SPELLS_ALREADY_DOUBLED, target)
+		return ABORTED
 	target.add_status(&"duplicatus2" if target.has_status(&"duplicatus") else &"duplicatus")
 	return SUCCESS
 
@@ -1248,8 +1307,7 @@ func _ecliptifactus(context: Dictionary) -> int:
 	if rounds < 0:
 		return ABORTED
 	if not await _own_probe(context):
-		@warning_ignore("integer_division")
-		return (2 * rounds + 5) / 2
+		return _fails((2 * rounds + 5) >> 1)
 	caster.eclipse_left = rounds + 1
 	caster.add_status(&"ecliptifactus")
 	# „%s Schatten wird lebendig und unterstützt %s %d Kampfrunden lang.“ Die Satzteile (Genitiv
@@ -1278,8 +1336,7 @@ func _ecliptifactus_shadow(context: Dictionary) -> int:
 	if rounds < 1:
 		return ABORTED
 	if not await _own_probe(context):
-		@warning_ignore("integer_division")
-		return shadow_cost(rounds) / 2
+		return _fails(shadow_cost(rounds) >> 1)
 	caster.add_status(&"concentrating")
 	caster.concentration_hits = 0
 	caster.shadow_rounds = rounds
@@ -1327,20 +1384,20 @@ func _arcano(context: Dictionary) -> int:
 	return SUCCESS
 
 
-## 62 Armatrutz: n wählbar bis √AE, höchstens 9; Kosten n²; eigene Probe (misslungen n²/2); RS +n
-## für 50 Runden. Wiederholt gezaubert addieren sich die Boni (A69 DSA2); modern ersetzt der neue den alten
+## 62 Armatrutz: n wählbar bis √AE (aufgerundet, die Kosten sind dann alle AE), höchstens 9; Kosten n²; eigene Probe
+## (misslungen n²/2); RS +n für 50 Runden. Wiederholt gezaubert addieren sich die Boni (A69 DSA2); modern ersetzt der neue den alten
 func _armatrutz(context: Dictionary) -> int:
 	var caster: FightFigure = context.caster
 	if context.get("item", false):
 		_add_armatrutz(caster, ITEM_ARMOUR, ROUNDS_50)
 		return SUCCESS
-	var top := mini(9, floori(sqrt(caster.astral())))
-	var n := await _choose_amount(context, top, _half(top), func(v: int) -> String: return I18n.t(TEXT_ARMOUR) % [v, v * v])
+	var top := mini(9, ceili(sqrt(caster.astral())))
+	var n := await _choose_amount(context, top, _half(top),
+			func(v: int) -> String: return I18n.t(TEXT_ARMOUR) % [v, mini(v * v, caster.astral())])
 	if n < 0:
 		return ABORTED
 	if not await _own_probe(context):
-		@warning_ignore("integer_division")
-		return maxi(1, n * n / 2)
+		return _fails((n * n) >> 1)
 	_add_armatrutz(caster, n, ROUNDS_50)
 	return n * n
 
@@ -1352,16 +1409,30 @@ func _add_armatrutz(caster: FightFigure, value: int, rounds := -1) -> void:
 	caster.add_modifier(&"rs", value, rounds, ARMATRUTZ)
 
 
-## 63, 65–70 Eigenschaft steigern: +2 (zwei Stunden = bis Kampfende); nicht auf sich selbst
+## 63, 65–70 Eigenschaft steigern: +2 (zwei Stunden = bis Kampfende); nicht auf sich selbst. Wirkt er schon, geschieht
+## nichts, die AE sind trotzdem fort
 func _raise(context: Dictionary, attribute_key: String) -> int:
 	if context.target == context.caster:
 		return ABORTED
-	context.target.add_modifier(StringName(attribute_key), 2)
+	var target: FightFigure = context.target
+	var hero := (target as FightHeroSlot).hero if target is FightHeroSlot else null
+	var source := StringName("raise_" + attribute_key)
+	if target.modifiers.any(func(m: Dictionary) -> bool: return m.get("source", &"") == source) \
+			or hero != null and hero.attribute_mods.get(attribute_key, 0) > 0:
+		screen._notice(NltTexts.text("SPELLS", SPELLS_ALREADY_RAISED) % [target.display_name(),
+				NltTexts.text("GLOBLTXT", GLOBL_ATTRIBUTE_NAMES + Character.ATTRIBUTES.find(attribute_key))
+					.replace("^", NltTexts.NO_BREAK_SPACE)])
+		return SUCCESS
+	target.add_modifier(StringName(attribute_key), 2, -1, source)
 	return SUCCESS
 
 
-## 64 Feuerbann: Feuerschaden (Ignifaxius, Feuergeist) halbiert
+## 64 Feuerbann: Feuerschaden (Ignifaxius, Feuergeist) halbiert; wirkt er schon, geht er nicht noch einmal (keine AE)
 func _fire_ward(context: Dictionary) -> int:
+	if context.caster.statuses.has(&"fire_ward") or context.caster is FightHeroSlot \
+			and (context.caster as FightHeroSlot).hero.has_spell_state(TimedEffect.Kind.FIRE_WARD):
+		_spells_notice(SPELLS_ALREADY_FIRE_WARD, context.caster)
+		return ABORTED
 	context.caster.add_status(&"fire_ward")
 	return SUCCESS
 
@@ -1381,20 +1452,22 @@ func _darkness(context: Dictionary) -> int:
 
 # --- Beschwörungen (KAMPF.md 14.4) -----------------------------------------------------------
 
-## 18 Furor Blut (`heptagon = false`), 21 Heptagon (`true`): Probe 1 mit Zuschlag W2 + 4; gelingt sie,
-## Probe 2 mit W2 − 2. Beide gelungen: verbündeter Heshthot (33 AE) bzw. Zant (37 AE); zu wenig AE:
+## 18 Furor Blut (`heptagon = false`), 21 Heptagon (`true`): Probe 1 mit Zuschlag W2 + 4 (Heptagon 6); gelingt sie,
+## Probe 2 mit demselben W2 − 2 (Heptagon 0); der W2 bestimmt auch, welcher Heshthot kommt. Mit weniger als 13 AE oder bei
+## voller Gegnertabelle misslingt der Spruch für 13 AE. Beide gelungen: verbündeter Heshthot (33 AE) bzw. Zant (37 AE); zu wenig AE:
 ## misslungen für 13 AE. Probe 2 misslungen: 13 AE, bei W6 ≥ 4 ein feindliches Wesen. Probe 1
 ## misslungen: Furor Blut – bei W6 ≥ 5 ein feindlicher Zant (13 AE), sonst 7 AE; Heptagon – W6 1–3
 ## nichts (13 AE), 4–5 feindlicher Zant, 6 Erzdämon (26 AE, Heptagon-ZfW −5, max. AE −W(2..40)).
 func _summon_demon(context: Dictionary, heptagon: bool) -> int:
 	var caster: FightFigure = context.caster
 	if caster.astral() < SUMMON_MIN_AE or _enemy_slots_full():
-		return ABORTED
-	if await probe(context, dice.roll(2) + 4):
-		var second := await probe(context, dice.roll(2) - 2)
+		return await _summoning_fails(context)
+	var kind := 2 if heptagon else dice.roll(2)
+	if await probe(context, kind + 4):
+		var second := await probe(context, kind - 2)
 		await view.show_cast(context, true)
 		var full := 37 if heptagon else 33
-		var monster := ZANT if heptagon else HESHTHOT[dice.roll(2) - 1]
+		var monster := ZANT if heptagon else HESHTHOT[kind - 1]
 		if second and caster.astral() >= full:
 			await _summon(context, monster, true)
 			return full
@@ -1416,6 +1489,15 @@ func _summon_demon(context: Dictionary, heptagon: bool) -> int:
 		context_failed_cost = SUMMON_MIN_AE
 		return FAILED
 	context_failed_cost = SUMMON_MIN_AE if heptagon else 7
+	return FAILED
+
+
+## Eine Beschwörung misslingt, ehe sie beginnt oder mit der Probe: 13 AE (bzw. alle)
+func _summoning_fails(context: Dictionary) -> int:
+	await view.show_cast(context, false)
+	if context.caster.astral() < SUMMON_MIN_AE:
+		_spells_notice(SPELLS_TOO_LITTLE_AE)
+	context_failed_cost = SUMMON_MIN_AE
 	return FAILED
 
 
@@ -1462,21 +1544,19 @@ func _summon_archdemon(context: Dictionary) -> FightEnemy:
 	return summoned
 
 
-## 24 Elementare: 18 AE; unter 13 AE nicht möglich; verbündeter Feuergeist; zu wenig AE (unter 18)
+## 24 Elementare: 18 AE, misslungen 13; verbündeter Feuergeist; zu wenig AE (unter 18)
 ## lässt ihn wieder verschwinden (SPELLS 253)
 func _elementals(context: Dictionary) -> int:
 	var caster: FightFigure = context.caster
-	if caster.astral() < SUMMON_MIN_AE or _enemy_slots_full():
-		return ABORTED
-	if not await probe(context):
-		await view.show_cast(context, false)
-		return FAILED
+	if caster.astral() < SUMMON_MIN_AE or _enemy_slots_full() or not await probe(context):
+		return await _summoning_fails(context)
 	await view.show_cast(context, true)
-	if caster.astral() < 18:
+	if caster.astral() < ELEMENTAL_COST:
 		_spells_notice(SPELLS_ELEMENTAL_TOO_WEAK, caster)
-		return SUMMON_MIN_AE
+		context_failed_cost = SUMMON_MIN_AE
+		return FAILED
 	await _summon(context, FIRE_SPIRIT, true)
-	return SUCCESS
+	return ELEMENTAL_COST
 
 
 ## 23 Skelettarius: nur auf einen toten Gegner; an seiner Stelle kämpft ein Zombie für die Helden
@@ -1512,13 +1592,21 @@ func _has_item(figure: FightFigure, indices: Array[int]) -> bool:
 	return indices.any(func(index: int) -> bool: return hero.has_effect_of(index))
 
 
-## 1 Verwandlung beenden: Versteinerung bzw. Fliegenpilz eines Verbündeten lösen
+## 1 Verwandlung beenden: Versteinerung bzw. Fliegenpilz eines Verbündeten lösen; Kosten W10·5, bei zu wenig AE ohne
+## Wirkung alle; gibt es nichts zu lösen, 2 AE
 func _monster_end_transformation(context: Dictionary) -> int:
+	var caster: FightFigure = context.caster
 	var target: FightFigure = context.target
-	target.remove_status(&"petrified")
-	target.remove_status(&"fly_agaric")
-	target.update_figure()
-	return SUCCESS
+	var cost := MONSTER_NOTHING_COST
+	for status: StringName in [&"petrified", &"fly_agaric"]:
+		if not target.has_status(status):
+			continue
+		cost = dice.roll(10) * TRANSFORMATION_FACTOR
+		if caster.astral() < cost:
+			return caster.astral()
+		target.remove_status(status)
+		target.update_figure()
+	return cost
 
 
 ## 2 Bannbaladin (besänftigt), 3 Böser Blick (verhext, kämpft gegen die Gruppe), 4 Horriphobus
@@ -1539,15 +1627,20 @@ func _monster_axxeleratus(context: Dictionary) -> int:
 	return SUCCESS
 
 
-## 6 Balsam: heilt die halbe fehlende LE, mindestens 7 AE
+## 6 Balsam: heilt die halbe fehlende LE, mindestens 7 und höchstens so viele, wie AE da sind; Kosten = Heilung. Fehlt
+## nichts, geht der Spruch nicht (keine AE)
 func _monster_balsam(context: Dictionary) -> int:
 	@warning_ignore("integer_division")
 	var amount := missing_life(context.target) / 2
+	if amount <= 0:
+		return ABORTED
+	amount = mini(maxi(BALSAM_MIN, amount), context.caster.astral())
 	context.target.heal(amount)
-	return maxi(7, amount)
+	return amount
 
 
-## 10 Ignifaxius: Stufe·W6; Ringe und Feuerbann halbieren; Folgen wie Spruch 53
+## 10 Ignifaxius: Stufe·W6; Ringe und Feuerbann halbieren jeder für sich; der Zaubernde zahlt den ganzen Wurf (höchstens
+## seine AE); Folgen wie Spruch 53
 func _monster_ignifaxius(context: Dictionary) -> int:
 	if context.target == null:
 		return await _fire_at_barrel(context)
@@ -1555,10 +1648,12 @@ func _monster_ignifaxius(context: Dictionary) -> int:
 	var caster: FightFigure = context.caster
 	var target: FightFigure = context.target
 	var n := maxi(1, caster.level())
-	var damage := await _spell_damage(context, n, 0, caster.astral(), 1, true, _has_item(target, PROTECTION_RINGS)
-			or _has_promised_item(target, FIRE_AMULET))
+	var protections := 1 if _has_item(target, PROTECTION_RINGS) or _has_promised_item(target, FIRE_AMULET) else 0
+	if target.has_status(&"fire_ward"):
+		protections += 1
+	var damage := await _spell_damage(context, n, 0, caster.astral(), 1, false, protections)
 	_ignifaxius_after(context, damage, n)
-	return maxi(1, damage + int(context.absorbed))
+	return maxi(1, context.rolled)
 
 
 ## 11 Plumbumbarum: AT −3 (gegen Helden für eine Stunde = bis Kampfende)

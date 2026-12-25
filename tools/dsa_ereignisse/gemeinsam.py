@@ -620,14 +620,19 @@ def raus(*knoten):
     return [k.port("out") for k in knoten]
 
 
-def nachtlager(e):
-    """Nachtlager: jeder lebende Held Hunger und Durst −90, Zeit bis zum Morgen (+8 Stunden)."""
+# Minuten bis zum nächsten Morgen um 8 Uhr (F153); um Punkt 8 Uhr 0
+BIS_ACHT_UHR = "(1920 - now_minutes % 1440) % 1440"
+
+
+def nachtlager(e, zweimal=False):
+    """Nachtlager: jeder lebende Held Hunger und Durst −90, dann ist es 8 Uhr morgens. zweimal: Hunger und Durst am
+    Morgen noch einmal −90 (verschütteter Weg)."""
     t = e.text("A133")
-    h = e.wirkung("hunger", -90)
-    d = e.wirkung("thirst", -90)
-    z = e.stunden(8)
-    e.kette(t, h, d, z)
-    return t, z
+    knoten = [t, e.wirkung("hunger", -90), e.wirkung("thirst", -90), e.minuten(BIS_ACHT_UHR)]
+    if zweimal:
+        knoten += [e.wirkung("hunger", -90), e.wirkung("thirst", -90)]
+    e.kette(*knoten)
+    return t, knoten[-1]
 
 
 # A97 (Z-11): Spurlos (3 Tage) – Verfolger finden die Gruppe nicht; je verhindertem Kampf 10 AP für jeden Helden
@@ -797,15 +802,18 @@ def faehre(e, p, q, intro_codes, boot=None):
     m_sofort.o1 >> e.umkehren()
     m_warten.o1 >> e.umkehren()
     # Warten
-    wz = e.wirkung("hours", "+(1W6+4)/2")
-    m_sofort.o2 >> wz
-    m_warten.o2 >> wz
-    vor18 = e.wenn(C.uhr("00:00", "18:00"))
-    wz >> vor18
-    wt = e.text("A46", args=[f"{{value:{wz.id}}}"])
+    # erst rechnen, dann warten: kommt vor 18 Uhr kein volles Boot zusammen, vergeht noch keine Zeit (F153)
+    wartezeit = e.zaehler("tmp_wartezeit", "(1W6+4)/2", op="set")
+    m_sofort.o2 >> wartezeit
+    m_warten.o2 >> wartezeit
+    abfahrt = e.zaehler("tmp_abfahrt", "now_minutes % 1440 + 60*tmp_wartezeit", op="set")
+    vor18 = e.wenn(C.zaehler("tmp_abfahrt", "<", 18 * 60))
+    wartezeit >> abfahrt >> vor18
+    wt = e.text("A46", args=["{calc:tmp_wartezeit}"])
     vor18.true >> wt
+    wz = e.wirkung("hours", "+tmp_wartezeit")
     zahl_w = e.geld(f"-{p * 10}*party_size")
-    wt >> zahl_w
+    wt >> wz >> zahl_w
     spaet = e.text("A47")
     vor18.false >> spaet
     sm = e.mc("A48", "A49", ("A50", C.geld(">=", f"{q * 10}*party_size")), ("A50", C.geld("<", f"{q * 10}*party_size")))
@@ -1305,15 +1313,15 @@ def felssturz(e):
     frage, fm = e.janein("E45")
     r >> frage
     fm.o2 >> e.umkehren()
-    # je Stunde graben, ab 19 Uhr Nachtlager, jeden Tag fragen
+    # je Stunde graben, ab 19 Uhr Nachtlager bis 8 Uhr (nach Mitternacht wird gegraben, F153), jeden Tag fragen
     fertig = e.wenn(C.zaehler("tmp_arbeit", "<=", 0))
     fm.o1 >> fertig
-    abend = e.wenn(C.uhr("19:00", "06:00"))
+    abend = e.wenn(C.uhr("19:00", "00:00"))
     fertig.false >> abend
     std = e.stunden(1)
     weniger = e.zaehler("tmp_arbeit", -1)
     abend.false >> std >> weniger >> fertig
-    nl_t, nl_ende = nachtlager(e)
+    nl_t, nl_ende = nachtlager(e, zweimal=True)
     abend.true >> nl_t
     weiter_t, weiter_m = e.janein("E49")
     nl_ende >> weiter_t

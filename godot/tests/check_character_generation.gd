@@ -199,6 +199,10 @@ func _check_files() -> void:
 	_expect(durin != null and durin.character_name.to_upper() == "DURIN" and durin.hero_class == Hero.HeroClass.DWARF
 		and durin.portrait_source == PortraitCatalog.nlt_source(64) and durin.portrait != null
 		and not durin.backpack.is_empty(), "Durin geladen: Klasse, Portrait 64, Gepäck")
+	var purse := 0
+	for file in GameContent.active().start_hero_files():
+		purse += HeroFile.load_file(HeroFile.PREMADE_DIR + file + ".d2c").money_heller
+	_expect(purse > 13000 and purse <= 13100, "Startgruppe aus Heldendateien: zusammen eine Startkasse (%d Heller)" % purse)
 	_expect(HeroFile.save(durin, "durin.d2c") == ERR_INVALID_PARAMETER, "vorgefertigte Namen lassen sich nicht überschreiben")
 	# halbfertig, mit eigenem Portrait
 	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
