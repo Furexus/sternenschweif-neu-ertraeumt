@@ -5,6 +5,27 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.13] – 2026-12-25
+
+Klügere Gegner am Wasser, ein lebendigerer Packesel und Helden, die auch einmal die Nerven verlieren.
+
+### Neu
+
+- **Panik bei schweren Wunden:** Ein Held mit kaum noch Lebensenergie muss eine Probe auf Selbstbeherrschung bestehen. Misslingt sie, flieht er
+  und lässt sich nicht mehr steuern, bis ihn jemand heilt. Abschaltbar unter Regeln → Kampf → Helden.
+- **Den Packesel versorgen:** „Wunden heilen“, Balsam und Hexenspeichel wirken auch auf ihn. Heiltränke bekommt er per Rechtsklick auf den Trank:
+  „Dem Esel verabreichen“.
+- **Lebensenergie des Packesels** als Balken neben seinem Symbol, im Kampf unter dem Portrait.
+- **Computerkampf:** Wer dem Tod nahe ist und Transversalis beherrscht, rettet sich damit, wenn Zaubern erlaubt ist.
+
+### Geändert
+
+- **Wasser im Kampf:** Gegner und Helden im Computerkampf gehen um Wasser herum, wenn der Umweg nicht zu lang ist. Tiere gehen nie hinein.
+- **Packesel im Kampf:** Schwer beladen ist er langsamer. Er trottet umher, wenn keine Gefahr droht, und geht oft durch, wenn er verletzt wird.
+  „Sanftmut“ und „Herr der Tiere“ beruhigen ihn.
+- Gegner beachten den Packesel kaum noch, außer sie stehen direkt neben ihm. Verletzt sie ein Held, lassen sie von ihm ab.
+- Stirbt der Packesel, dürft Ihr seine Last auch nach einer Flucht verteilen.
+
 ## [0.9.1.12] – 2026-12-25
 
 Noch eine Runde Vergleich mit dem Original. **Niederlagen und Fluchten sind jetzt gefährlicher.**

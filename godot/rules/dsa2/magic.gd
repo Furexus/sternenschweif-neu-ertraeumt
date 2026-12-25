@@ -449,7 +449,7 @@ func cast_menu(hero: Hero, ui: Object = null) -> void:
 			await say(_globl(GLOBL_NOT_SENSIBLE))
 			return
 		Spell.Target.OWN_SIDE, Spell.Target.ANY:
-			target = await _choose_target(hero)
+			target = await _choose_target(hero, DonkeyCare.donkey_of(hero) if spell.number in DonkeyCare.SPELLS else null)
 			if target == null:
 				return
 			if target.dead and spell.number not in DEAD_TARGET_SPELLS:
@@ -459,6 +459,7 @@ func cast_menu(hero: Hero, ui: Object = null) -> void:
 		await say(_globl(GLOBL_FIGHT_ONLY))
 		return
 	await cast(hero, spell, target, ui)
+	DonkeyCare.take_over(target)
 
 
 ## Außerhalb des Kampfs wirkbar? A97 modern (Z-22): auch Chamaeleoni und Dunkelheit
@@ -1506,11 +1507,13 @@ func _choose_spell(hero: Hero) -> Spell:
 
 
 ## Ziel aus der Gruppe (GLOBL 349); null = Abbruch
-func _choose_target(hero: Hero) -> Hero:
+func _choose_target(hero: Hero, donkey: PackDonkey = null) -> Hero:
 	var candidates: Array[Hero] = []
 	for other in GameState.group_of(hero):
 		if other != null:
 			candidates.append(other)
+	if donkey != null:
+		candidates.append(DonkeyCare.patient(donkey))
 	var names: Array = candidates.map(func(other: Hero) -> String: return other.character_name)
 	var index: int = await windows().choose(_globl(GLOBL_ON_WHOM), names)
 	return candidates[index] if index >= 0 else null

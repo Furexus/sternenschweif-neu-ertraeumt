@@ -330,7 +330,9 @@ func check_target(caster: FightFigure, spell: Spell, target: FightFigure, field:
 			if target == null or target.is_hero() == caster.is_hero():
 				return FightScreen.FIGHT_INVALID_TARGET
 		Spell.Target.OWN_SIDE:
-			if target == null or target.is_hero() != caster.is_hero():
+			if FightDonkey.is_donkey(target) and spell.number in DonkeyCare.SPELLS and not spell.monster:
+				pass
+			elif target == null or target.is_hero() != caster.is_hero():
 				return FightScreen.FIGHT_INVALID_TARGET
 		Spell.Target.ANY:
 			if target == null:
@@ -376,6 +378,7 @@ func cast(caster: FightFigure, spell: Spell, target: FightFigure, field: Vector2
 	var context := {"caster": caster, "spell": spell, "target": target, "field": field, "auto": auto}
 	var handler: Callable = (_monster_handlers if spell.monster else _handlers)[spell.number]
 	var result: int
+	var hunting := FightDonkey.watch(screen, caster)
 	# der Held nennt den Zaubernamen (CD-Fassung); der Zauber wartet nicht, bis das Wort verklungen ist
 	if caster is FightHeroSlot and not spell.monster:
 		Audio.say_spell(spell.number, (caster as FightHeroSlot).hero.uses_female_forms())
@@ -394,6 +397,7 @@ func cast(caster: FightFigure, spell: Spell, target: FightFigure, field: Vector2
 		await view.show_cast(context, false)
 		result = FAILED
 	_pay(caster, spell, result)
+	FightDonkey.distract(hunting)
 	screen._close_windows()
 
 
@@ -660,15 +664,19 @@ func _great_confusion(context: Dictionary) -> int:
 
 ## 11 Herr der Tiere, 15 Sanftmut: nur Tiere, sonst Abbruch („… ist leider kein Tier.“);
 ## Kosten = AP-Belohnung des Tiers, bei zu wenig AE misslungen mit allen AE;
-## besänftigt
+## besänftigt. Der eigene Packesel bleibt danach ruhig (`FightDonkey.soothe`)
 func _master_of_beasts(context: Dictionary) -> int:
 	var target: FightFigure = context.target
 	if not _is_animal(target):
 		_spells_notice(SPELLS_NO_ANIMAL, target)
 		return ABORTED
-	var cost: int = (target as FightEnemy).enemy.ap_reward
+	var donkey := FightDonkey.is_donkey(target)
+	var cost: int = FightDonkey.SOOTHE_COST if donkey else (target as FightEnemy).enemy.ap_reward
 	if context.caster.astral() < cost:
 		return context.caster.astral()
+	if donkey:
+		FightDonkey.soothe(screen, target as FightEnemy)
+		return cost
 	target.remove_status(&"provoked")
 	_control(target, &"pacified")
 	return maxi(cost, 1)

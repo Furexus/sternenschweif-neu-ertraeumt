@@ -58,7 +58,7 @@ static func capture(screen: FightScreen) -> Dictionary:
 		var entry := _figure(slot)
 		entry.merge({"slot": slot.slot, "hero": GameState.all_heroes().find(slot.hero), "auto_fight": slot.auto_fight,
 			"auto_magic": slot.auto_magic, "attack_mode": slot.attack_mode, "eclipse_left": slot.eclipse_left,
-			"concentration_hits": slot.concentration_hits, "shadow_rounds": slot.shadow_rounds, "last_action": int(slot.last_action),
+			"concentration_hits": slot.concentration_hits, "shadow_rounds": slot.shadow_rounds, "panic_life": slot.panic_life, "last_action": int(slot.last_action),
 			"last_spell": slot.last_spell.number if slot.last_spell != null else -1,
 			"shadow": enemies.find(slot.shadow) if slot.shadow != null else -1})
 		data.heroes.append(entry)
@@ -161,6 +161,7 @@ static func apply(screen: FightScreen, data: Dictionary) -> void:
 		slot.eclipse_left = int(entry.get("eclipse_left", 0))
 		slot.concentration_hits = int(entry.get("concentration_hits", 0))
 		slot.shadow_rounds = int(entry.get("shadow_rounds", 0))
+		slot.panic_life = int(entry.get("panic_life", -1))
 		slot.last_action = int(entry.get("last_action", 0)) as FightHeroSlot.Action
 		var spell := int(entry.get("last_spell", -1))
 		slot.last_spell = Database.spell_by_number(spell) if spell >= 0 else null

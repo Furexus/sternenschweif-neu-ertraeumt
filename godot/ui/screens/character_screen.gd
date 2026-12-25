@@ -161,6 +161,9 @@ const TEXT_BACK_TO_GAME := "Zurück zum Spiel"  # TR
 ## Schlüsselbund (Nutzerwunsch 21.12.2026): Schlüssel per Rechtsklick anhängen, Fenster mit den Schlüsseln am Bund
 const MENU_KEY_ATTACH := 11
 const MENU_KEY_TAKE := 12
+## Heiltrank für den Packesel (Nutzerwunsch 25.12.2026, `DonkeyCare`)
+const MENU_DONKEY := 13
+const TEXT_GIVE_DONKEY := "Dem Esel verabreichen"  # TR
 const TEXT_KEY_ATTACH := "Dem Schlüsselbund hinzufügen"  # TR
 const TEXT_KEY_TAKE := "Schlüssel entnehmen"  # TR
 const TEXT_KEYRING_EMPTY := "Am Schlüsselbund hängt kein Schlüssel."  # TR
@@ -1987,6 +1990,9 @@ func menu_entries(slot: Dictionary) -> Array[Dictionary]:
 		add.call(MENU_LOOK, I18n.t(TEXT_LOOK))
 	add.call(MENU_USE, NltTexts.text("CMASK", CMASK_USE), in_fight or slot.is_empty(), I18n.t(TEXT_USE_IN_FIGHT) if in_fight else "")
 	add.call(MENU_EAT, I18n.t(TEXT_EAT), in_fight or slot.is_empty())
+	var potion: Item = _hero.item_at(slot.slot) if not slot.is_empty() and _hero != null else null
+	if potion != null and potion.item_index in DonkeyCare.POTIONS and not in_fight and DonkeyCare.donkey_of(_hero) != null:
+		add.call(MENU_DONKEY, I18n.t(TEXT_GIVE_DONKEY))
 	add.call(MENU_DISCARD, NltTexts.text("CMASK", CMASK_DISCARD), slot.is_empty())
 	if not slot.is_empty() and _hero != null and _hero.count_at(slot.slot) > 1 and not in_fight:
 		add.call(MENU_SPLIT, I18n.t(TEXT_SPLIT))
@@ -2068,6 +2074,8 @@ func _on_context_menu_id_pressed(id: int) -> void:
 		_attach_from_slot(str(_context_slot.slot))
 	elif id == MENU_KEY_TAKE and not _context_slot.is_empty() and not in_fight:
 		_open_keyring(_context_slot)
+	elif id == MENU_DONKEY and not _context_slot.is_empty() and not in_fight:
+		_give_donkey(_context_slot)
 	elif id == MENU_DISEASE:
 		_show_disease(true)
 	elif id == MENU_POISON:
@@ -2297,6 +2305,18 @@ func _use_item(slot: Dictionary, eat_index := false) -> void:
 	await GameState.rules.items.use(_hero, slot.slot)
 	_question_open = false
 	_refresh()
+
+
+## Dem Packesel einen Heiltrank verabreichen
+func _give_donkey(slot: Dictionary) -> void:
+	_context_slot = {}
+	var donkey := DonkeyCare.donkey_of(_hero)
+	if donkey == null:
+		return
+	var text := DonkeyCare.give_potion(_hero, slot.slot, donkey)
+	_refresh()
+	if not text.is_empty():
+		await _notice(text)
 
 
 ## Gegenstand (ganzer Stapel) wegwerfen; im Kampf kostet das 1 BP, das Inventar bleibt offen

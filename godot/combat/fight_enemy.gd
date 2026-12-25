@@ -157,6 +157,8 @@ func round_phases() -> int:
 
 ## BP aus dem Gegnerblatt, Monster-Axxeleratus verdoppelt sie (KAMPF.md 14.5)
 func round_bp() -> int:
+	if FightDonkey.is_donkey(self):
+		return FightDonkey.movement()
 	return mini(enemy.movement_points, MAX_BP) * (2 if has_status(&"axxeleratus") else 1)
 
 
@@ -244,6 +246,8 @@ func take_damage(amount: int) -> void:
 	life -= amount
 	if life > 0 and amount > 0:
 		Audio.play_fx(Fx.enemy_hit(enemy))
+		if FightDonkey.is_donkey(self):
+			FightDonkey.hurt(self)
 	if life <= 0:
 		await perform("die" if Brawl.running == null else "fall", 8.0)  # NO_TRANSLATE (Animation)
 		# Ein Schatten hinterlässt keine Leiche; sein Held zahlt den Preis

@@ -8,45 +8,66 @@ extends RefCounted
 ##
 ## Begehbar sind die übergebenen Felder ohne die Felder anderer Figuren. Die Suche geht einmal
 ## vom Startfeld über das ganze Brett; `path_to` liest danach nur noch ab.
+##
+## Mit `water` und `plunge` zählt der Schritt vom Land ins Wasser so viel wie `plunge` Felder Umweg: Der Weg führt nur dann
+## hindurch, wenn es trocken deutlich länger dauert (oder gar nicht geht). Ohne beides ist es die reine Breitensuche.
 
 const STEPS := FightFigure.STEPS
 
 var _from: Vector2i
-## Feld → Abstand vom Start
+## Feld → Abstand vom Start (mit den Zuschlägen fürs Wasser)
 var _distance := {}
+var _water := {}
+var _plunge := 0
 ## Vector3i(x, y, Richtung des letzten Schritts) → wenigste Richtungswechsel bis dorthin
 var _turns := {}
 
 
-func _init(walkable: Array[Vector2i], occupied: Array[Vector2i], from: Vector2i) -> void:
+func _init(walkable: Array[Vector2i], occupied: Array[Vector2i], from: Vector2i, water: Array[Vector2i] = [], plunge := 0) -> void:
 	_from = from
+	_plunge = plunge
+	for field in water:
+		_water[field] = true
 	var free := {}
 	for field in walkable:
 		free[field] = true
 	for field in occupied:
 		free.erase(field)
-	# Breitensuche: Abstände und die Reihenfolge, in der die Felder erreicht werden
+	# Breitensuche: Abstände und die Reihenfolge, in der die Felder erreicht werden. `waves[n]`: Felder mit Abstand n
 	_distance[from] = 0
-	var order: Array[Vector2i] = [from]
-	var i := 0
-	while i < order.size():
-		var field := order[i]
-		i += 1
-		for step in STEPS:
-			var next: Vector2i = field + step
-			if free.has(next) and not _distance.has(next):
-				_distance[next] = _distance[field] + 1
-				order.append(next)
+	var order: Array[Vector2i] = []
+	var waves := {0: [from]}
+	var done := {}
+	var distance := 0
+	while not waves.is_empty():
+		for field: Vector2i in waves.get(distance, []):
+			if done.has(field):
+				continue
+			done[field] = true
+			order.append(field)
+			for step in STEPS:
+				var next: Vector2i = field + step
+				var reached := distance + _cost(field, next)
+				if free.has(next) and reached < _distance.get(next, 1 << 30):
+					_distance[next] = reached
+					waves.get_or_add(reached, []).append(next)
+		waves.erase(distance)
+		distance += 1
 	# Richtungswechsel entlang der kürzesten Wege, in Reihenfolge der Breitensuche
 	for field in order.slice(1):
 		for dir in STEPS.size():
 			var before: Vector2i = field - STEPS[dir]
-			if _distance.get(before, -1) != _distance[field] - 1:
+			if not _distance.has(before) or _distance[before] + _cost(before, field) != _distance[field]:
 				continue
 			var turns := 0 if before == from else _fewest_turns(before, dir)
 			var key := Vector3i(field.x, field.y, dir)
 			if turns < _turns.get(key, 1 << 30):
 				_turns[key] = turns
+
+
+## Ein Schritt kostet 1, vom Land ins Wasser dazu den Zuschlag
+func _cost(from: Vector2i, to: Vector2i) -> int:
+	return 1 + (_plunge if _water.has(to) and not _water.has(from) else 0)
 
 
 ## Weg zu `to` ohne das Startfeld; leer, wenn `to` nicht erreichbar ist
@@ -81,7 +102,7 @@ func path_out_to(outside: Vector2i) -> Array[Vector2i]:
 	return path
 
 
-## Schritte vom Start bis `field`, −1 = nicht erreichbar
+## Schritte vom Start bis `field` (mit den Zuschlägen fürs Wasser), −1 = nicht erreichbar
 func distance_to(field: Vector2i) -> int:
 	return _distance.get(field, -1)
 

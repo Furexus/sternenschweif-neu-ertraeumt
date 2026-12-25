@@ -8,6 +8,8 @@
 [ext_resource type="FontFile" uid="uid://dl3b0enje3xdr" path="res://assets/nlt/ui/fonts/font_nvf.fnt" id="6_font"]
 
 [ext_resource type="Texture2D" path="res://assets/eigen/ui/hud/pack_donkey.png" id="7_donkey"]
+[ext_resource type="Script" path="res://ui/common/life_bar.gd" id="8_bar"]
+[ext_resource type="Gradient" path="res://ui/common/life_colors.tres" id="9_colors"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -36,14 +38,30 @@ theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 8
 vertical_alignment = 1
 
-[node name="PackDonkey" type="TextureRect" parent="."]
-unique_name_in_owner = true
-visible = false
-texture_filter = 1
-offset_left = 478.0
+[node name="Donkey" type="HBoxContainer" parent="."]
+offset_left = 472.0
 offset_top = 274.0
 offset_right = 494.0
 offset_bottom = 289.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="DonkeyLife" type="Range" parent="Donkey"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+value = 1.0
+script = ExtResource("8_bar")
+colors = ExtResource("9_colors")
+
+[node name="PackDonkey" type="TextureRect" parent="Donkey"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+layout_mode = 2
 mouse_default_cursor_shape = 2
 texture = ExtResource("7_donkey")
 

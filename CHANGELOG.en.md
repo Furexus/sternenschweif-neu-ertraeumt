@@ -5,6 +5,27 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.13] – 2026-12-25
+
+Smarter enemies around water, a livelier pack donkey, and heroes who sometimes lose their nerve.
+
+### Added
+
+- **Panic when badly wounded:** A hero with hardly any life points left must pass a Self Control test. If it fails, the hero flees and cannot be
+  controlled until someone heals them. Can be turned off under Rules → Combat → Heroes.
+- **Caring for the pack donkey:** Treating wounds, Balm of Roond and Witch Spit work on it too. To give it a healing potion, right-click the potion:
+  “Give to the donkey”.
+- **The pack donkey's life points** are shown as a bar next to its icon, and below the portrait in combat.
+- **Computer fight:** A hero close to death who knows Transversalis uses it to escape, if casting spells is allowed.
+
+### Changed
+
+- **Water in combat:** Enemies, and heroes in a computer fight, walk around water unless the detour is too long. Animals never enter it.
+- **The pack donkey in combat:** It is slower when heavily loaded. It ambles about when there is no danger and often bolts when it is hurt.
+  The spells Meekness and Master/Animals calm it.
+- Enemies hardly notice the pack donkey any more unless they stand right next to it. Once a hero hurts them, they leave it alone.
+- If the pack donkey dies, you can share out its load even after fleeing.
+
 ## [0.9.1.12] – 2026-12-25
 
 Another round of comparison with the original. **Defeats and escapes are more dangerous now.**

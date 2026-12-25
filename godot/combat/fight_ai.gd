@@ -42,6 +42,15 @@ const NPC_COWARD := 8
 const NPC_CAUTIOUS := 6
 const NPC_CAUTIOUS_LIFE := 21
 const LONGBOW := 19
+## Durchs Wasser statt außen herum: Ein Bad ist so viel wert wie dieser Umweg in Feldern – weniger, wenn das Ziel nah ist oder
+## die Figur flieht, viel mehr, wenn ein misslungenes Schwimmen (1W6 SP) sie umbringen könnte
+const SWIM_DETOUR := 10
+const SWIM_DETOUR_NEAR := 4
+const SWIM_NEAR := 3
+const SWIM_DETOUR_WEAK := 60
+const SWIM_LIFE := 6
+## Transversalis, um sich zu retten: Ohne erlaubte Flucht lohnt er sich nur, wenn er so viele Felder Abstand mehr bringt
+const ESCAPE_GAIN := 4
 const MONSTER_CLASSES := "res://assets/nlt/spells/monster_classes.json"
 
 var screen: FightScreen
@@ -75,6 +84,7 @@ func take_turn(figure: FightFigure) -> void:
 		if FightDonkey.is_donkey(figure):
 			await FightDonkey.take_turn(self, figure)
 			return
+		FightDonkey.tempt(self, figure as FightEnemy)
 		await _enemy_turn(figure)
 	else:
 		await _hero_turn(figure)
@@ -240,6 +250,8 @@ func _hero_turn(slot: FightHeroSlot) -> void:
 	if slot.bp == 1:
 		slot.bp = 0
 	var may_cast := true
+	if await _escape_by_magic(slot):
+		return
 	while slot.bp > 0 and slot.is_capable() and not _finished():
 		if slot.has_status(&"fleeing"):
 			if slot.has_status(&"banned"):
@@ -365,6 +377,41 @@ func _hero_spell(slot: FightHeroSlot) -> bool:
 	if spells.is_empty():
 		return false
 	return await _choose_and_cast(slot, spells, _hero_filter, _hero_valid)
+
+
+## Letzte Rettung (mit A97, Nutzerwunsch 25.12.2026): Wer kaum noch lebt, zaubern darf und Transversalis beherrscht,
+## verschwindet damit vom Brett – oder, wenn man aus diesem Kampf nicht fliehen kann, so weit weg wie möglich
+func _escape_by_magic(slot: FightHeroSlot) -> bool:
+	var spell: Spell = screen.magic.spells[CombatMagicDSA2.TRANSVERSALIS]
+	if not slot.auto_magic or not slot.is_capable() or slot.has_status(&"bewitched") or not FightPanic.is_desperate(slot.hero) \
+			or not screen.magic.usable_in_fight(spell) or slot.spell_value(spell) <= -5 or slot.bp < screen.magic.cast_bp() \
+			or not screen.magic.affordable(slot, spell):
+		return false
+	var foes: Array[Vector2i] = []
+	for foe in _candidates(slot, Filter.ENEMIES):
+		if foe.is_capable():
+			foes.append_array(foe.occupied_fields())
+	if foes.is_empty():
+		return false
+	var best := Vector2i(-1, -1)
+	var found := false
+	var most := FightDonkey._nearest(slot.cell, foes) + ESCAPE_GAIN
+	var board := screen.battlefield.board_fields()
+	for field in screen.battlefield.walkable_fields():
+		if screen.can_flee:
+			for step in FightFigure.STEPS:
+				if not found and not field + step in board:
+					best = field + step
+					found = true
+		elif FightDonkey._nearest(field, foes) >= most and not screen.battlefield.is_deep_water(field) and screen._figure_at(field) == null:
+			most = FightDonkey._nearest(field, foes)
+			best = field
+			found = true
+	if not found:
+		return false
+	slot.bp = maxi(0, slot.bp - screen.magic.cast_bp())
+	await screen.magic.cast(slot, spell, null, best, true)
+	return true
 
 
 ## Steht ein Geist auf dem Brett (A121, Nachtalp), versucht ein Zauberkundiger zuerst, ihn zu bannen
@@ -575,10 +622,18 @@ static func _own_filter(figure: FightFigure) -> int:
 ## 1 handlungsfähige Helden und Gegner auf Heldenseite, 3 handlungsfähige Helden, 4 versteinerte
 ## Helden, 5 alle anderen (A114: ein aufgebrachtes Wesen). Ein aufgebrachtes Wesen ist auch für die Gegner ein Ziel. Im
 ## Zweikampf (Kampfart 5) greifen Gegner nur den ersten Helden an.
+##
+## Der Packesel ist kein Ziel wie die Helden: Nur ein Gegner, der es auf ihn abgesehen hat, greift ihn an, und dann nur ihn
+## (`FightDonkey.tempt`).
 func _candidates(figure: FightFigure, filter: int) -> Array[FightFigure]:
 	var out: Array[FightFigure] = []
+	if filter in [Filter.HERO_SIDE, Filter.EVERYONE] and figure.has_status(FightDonkey.HUNTS):
+		var donkey := FightDonkey.find(screen)
+		if FightDonkey.is_prey(donkey):
+			out.append(donkey)
+			return out
 	for other in screen.battlefield.figures_on_board():
-		if other.fled:
+		if other.fled or FightDonkey.is_donkey(other):
 			continue
 		var ok := false
 		match filter:
@@ -681,7 +736,11 @@ func _approach(figure: FightFigure) -> void:
 		fields = _by_threat(fields, candidates)
 	if figure.is_wide():
 		fields = _anchors_beside(candidates, figure.span())
-	if await _walk_to(figure, fields) <= 0 or figure.bp < FightScreen.ATTACK_BP:
+	var walked := await _walk_to(figure, fields)
+	if walked < 0 and FightDonkey.blocks(self, figure):   # der Esel steht im Weg: dann eben er
+		figure.add_status(FightDonkey.HUNTS)
+		return
+	if walked <= 0 or figure.bp < FightScreen.ATTACK_BP:
 		figure.bp = 0
 
 
@@ -752,13 +811,13 @@ func _step_back(figure: FightFigure, target: FightFigure) -> bool:
 
 
 ## Zum nächsten erreichbaren der `candidates` laufen, so weit die BP reichen. Liefert die Zahl der
-## Schritte, −1 wenn keines erreichbar ist.
+## Schritte, −1 wenn keines erreichbar ist. Wasser: Menschen und Menschenähnliche wägen den Umweg gegen das Schwimmen ab
+## (`SWIM_DETOUR`), Tiere gehen nie hinein, sondern höchstens ans Ufer.
 func _walk_to(figure: FightFigure, candidates: Array[Vector2i]) -> int:
-	var finder := _pathfinder(figure)
+	var finder := _crossing(figure, _swim_detour(figure, candidates))
 	var target := finder.nearest(candidates)
-	if target.x < 0:   # trocken geht es nicht: durchs Wasser
-		finder = _pathfinder(figure, true)
-		target = finder.nearest(candidates)
+	if target.x < 0 and not FightTerrain.crosses_water(figure) and _pathfinder(figure, true).nearest(candidates).x >= 0:
+		target = _bank(figure, finder, candidates)
 	if target.x < 0:
 		return -1
 	var path := finder.path_to(target).slice(0, figure.bp)
@@ -774,12 +833,13 @@ func _walk_to(figure: FightFigure, candidates: Array[Vector2i]) -> int:
 ## Flucht über den nächsten Brettrand (Wegsuche Modus 3 bzw. 7); reichen die BP, verlässt die Figur
 ## das Brett, sonst läuft sie so weit sie kommt. Danach ist die Phase vorbei.
 func _flee(figure: FightFigure, swim := false) -> void:
-	var finder := _pathfinder(figure, swim)
+	var finder := _pathfinder(figure, true) if swim else _crossing(figure, SWIM_DETOUR_NEAR)
 	var board := {}
 	for field in screen.battlefield.board_fields():
 		board[field] = true
 	var exits := _free_anchors(figure, false) if figure.is_wide() else {}
 	var best_path: Array[Vector2i] = []
+	var best_cost := 1 << 30
 	for field in screen.battlefield.walkable_fields():
 		if finder.distance_to(field) < 0:
 			continue
@@ -792,8 +852,10 @@ func _flee(figure: FightFigure, swim := false) -> void:
 			elif board.has(outside):
 				continue
 			var path := finder.path_out_to(outside)
-			if not path.is_empty() and (best_path.is_empty() or path.size() < best_path.size()):
+			var cost := finder.distance_to(path[-2]) if path.size() > 1 else 0
+			if not path.is_empty() and cost < best_cost:
 				best_path = path
+				best_cost = cost
 	if best_path.is_empty() and not swim and not screen.terrain.wet_fields(figure).is_empty():
 		await _flee(figure, true)
 		return
@@ -803,6 +865,7 @@ func _flee(figure: FightFigure, swim := false) -> void:
 		# wieder. Im Original bleibt er bis Kampfende fliehend; ist er der letzte Handlungsfähige, endet der Kampf nie.
 		if figure is FightHeroSlot:
 			figure.remove_status(&"fleeing")
+			figure.remove_status(FightPanic.PANICKED)
 		return
 	var steps := best_path.slice(0, figure.bp)
 	await screen.terrain.walk(figure, steps)
@@ -849,6 +912,45 @@ func _pathfinder(figure: FightFigure, swim := false) -> FightPathfinder:
 	if not swim:
 		occupied.append_array(screen.terrain.wet_fields(figure))
 	return FightPathfinder.new(screen.battlefield.walkable_fields(), occupied, figure.cell)
+
+
+## Wegsuche, die durchs Wasser führt, wenn es trocken mehr als `detour` Felder länger dauert; Tiere bleiben an Land
+func _crossing(figure: FightFigure, detour: int) -> FightPathfinder:
+	var water := screen.terrain.wet_fields(figure)
+	if water.is_empty() or figure.is_wide() or not FightTerrain.crosses_water(figure):
+		return _pathfinder(figure)
+	var occupied: Array[Vector2i] = []
+	for other in screen.battlefield.figures_on_board():
+		if other != figure:
+			occupied.append_array(other.occupied_fields())
+	if screen.battlefield.is_deep_water(figure.cell):   # steht schon darin
+		water.append(figure.cell)
+	return FightPathfinder.new(screen.battlefield.walkable_fields(), occupied, figure.cell, water, detour)
+
+
+## Wie viele Felder Umweg der Figur das Schwimmen wert ist
+func _swim_detour(figure: FightFigure, candidates: Array[Vector2i]) -> int:
+	if _life(figure) <= SWIM_LIFE:
+		return SWIM_DETOUR_WEAK
+	var near := candidates.any(func(field: Vector2i) -> bool: return _distance(figure.cell, field) <= SWIM_NEAR)
+	return SWIM_DETOUR_NEAR if near else SWIM_DETOUR
+
+
+## Das trocken erreichbare Feld, das den Zielen am nächsten liegt (ein Wolf streift am Ufer entlang)
+func _bank(figure: FightFigure, finder: FightPathfinder, candidates: Array[Vector2i]) -> Vector2i:
+	var gap := func(field: Vector2i) -> int:
+		return candidates.reduce(func(least: int, to: Vector2i) -> int: return mini(least, _distance(field, to)), 1 << 30)
+	var best := figure.cell
+	var best_gap: int = gap.call(best)
+	for field in screen.battlefield.walkable_fields():
+		var steps := finder.distance_to(field)
+		if steps <= 0:
+			continue
+		var here: int = gap.call(field)
+		if here < best_gap or here == best_gap and best != figure.cell and steps < finder.distance_to(best):
+			best = field
+			best_gap = here
+	return best
 
 
 ## Sichtsperren ohne die Felder der Figur selbst (sie schießt bzw. zaubert von dort)

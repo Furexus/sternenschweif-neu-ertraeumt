@@ -28,6 +28,8 @@ const TEXT_NO_SLOT := "Die Packtaschen sind voll."
 const TEXT_TOO_HEAVY := "Der Esel stemmt die Hufe in den Boden und legt die Ohren an. Mehr als %d Unzen trägt er nicht."
 
 @export var life := MAX_LIFE
+## Bis dahin hilft „Wunden heilen“ nicht noch einmal (`World.clock.now`, `DonkeyCare`)
+@export var treated_until := 0
 ## Einträge wie Inventarplätze (`LootPanel`): ein stapelbarer Gegenstand mit Anzahl, ein nicht stapelbarer je Stück mit seinen
 ## Anwendungen
 @export var entries: Array[ItemStack] = []

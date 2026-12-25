@@ -499,6 +499,9 @@ const CHOICES := {  # TR
 ## A127 (Nutzerwunsch 22.12.2026): Es gibt keine Packesel. Modern: beim Krämer auf dem Marktplatz zu kaufen; er trägt 32 Gegenstände
 ## und 4.000 Unzen und steht im Kampf mit auf dem Brett (`PackDonkey`, `FightDonkey`), dazu das Stichwort „Esel“ (`OwnTopics`).
 @export var no_pack_donkey := false
+## A131 (Nutzerwunsch 25.12.2026): Schwer verletzte Helden kämpfen weiter, solange sie stehen. Modern: Probe auf Selbstbeherrschung;
+## misslingt sie, fliehen sie und gehorchen nicht mehr (`FightPanic`).
+@export var no_panic := false
 ## A95 (Forum B-31, Nutzerentscheidung 14.12.2026): Die Verfolger des Salamandersteins greifen höchstens fünfmal an; ab
 ## dem zweiten Kampf bringen schon bekannte Gegnerarten nur ein Zehntel ihrer AP. Modern: Sie greifen an, solange die
 ## reisende Gruppe den Stein trägt, und bekannte Arten bringen in diesen Kämpfen ein Viertel.
@@ -581,6 +584,7 @@ const CATEGORIES: Array = [  # TR
 			&"charmed_attack_without_consequence", &"control_spells_stack",
 			&"confusion_minus_two", &"skelettarius_fifteen_ae"]],
 		["Heilkunde", [&"healing_arts_original"]],
+		["Helden", [&"no_panic"]],
 		["Gegner", [&"original_ai", &"fled_enemies_no_ap"]],
 		["Kampffeld", [&"no_new_decorations", &"no_fight_water", &"fight_weather", &"ice_never_breaks", &"no_fight_pickup",
 			&"no_fight_extension", &"fight_border"]],
@@ -746,6 +750,7 @@ const LABELS := {  # TR
 	&"ice_never_breaks": "Wasser als Eis im Winterkampf",
 	&"no_tavern_brawls": "Tavernenraufereien",
 	&"no_pack_donkey": "Packesel",
+	&"no_panic": "Panik bei schweren Wunden",
 	&"no_fight_pickup": "Gegenstände während des Kampfes einsammelbar",
 	&"no_broom_flight": "Flug auf dem Hexenbesen",
 	&"pursuers_five_fights": "Verfolger des Salamandersteins",
@@ -880,6 +885,9 @@ const SIDES := {  # TR
 	&"no_tavern_brawls": [
 		"In den Tavernen bleibt es friedlich. Wer beim Falschspielen auffällt, fliegt hinaus.",
 		"In jeder Taverne kann eine Rauferei ausbrechen: ganz selten ohne Anlass, eher nach einem verpatzten Auftritt und oft nach entdecktem Falschspiel. Ihr könnt auch selbst Streit suchen. Gekämpft wird nur mit den Händen und ohne Kampfzauber, niemand stirbt, und wer genug hat, kann sich gegen Geld ergeben."],
+	&"no_panic": [
+		"Die Helden kämpfen, bis sie umfallen.",
+		"Hat ein Held kaum noch Lebensenergie (ein Viertel, höchstens 10), muss er eine Probe auf Selbstbeherrschung bestehen. Misslingt sie, flieht er vom Kampffeld und lässt sich nicht mehr steuern, bis ihn jemand heilt. Das gilt auch im Computerkampf, aber nicht für Begleiter, in Zweikämpfen, Raufereien und Kämpfen, aus denen man nicht fliehen kann."],
 	&"no_pack_donkey": [
 		"Es gibt keine Packesel.",
 		"Bei den Krämern auf dem Marktplatz gibt es Packesel zu kaufen (30 Dukaten). Ein Esel trägt 32 Gegenstände und bis zu 4.000 Unzen; beladen wird er im Inventar über das Fach neben dem Rucksack. Was die Helden unterwegs brauchen (Essen, Seile, Werkzeug), müssen sie selbst bei sich haben. Im Kampf ist er dabei, wehrt sich aber nicht: Die Helden müssen ihn beschützen."],
@@ -1261,6 +1269,7 @@ const IDS := {
 	&"no_fight_pickup": "A125",
 	&"no_tavern_brawls": "A126",
 	&"no_pack_donkey": "A127",
+	&"no_panic": "A131",
 	&"no_broom_flight": "A94",
 	&"pursuers_five_fights": "A95",
 	&"fled_enemies_no_ap": "A96",

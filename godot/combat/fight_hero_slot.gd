@@ -48,6 +48,8 @@ var shadow: FightEnemy
 var concentration_hits := 0
 ## Kampfrunden, für die der Schatten bestellt ist
 var shadow_rounds := 0
+## LE bei der letzten Probe auf Selbstbeherrschung (`FightPanic`), −1 = noch keine
+var panic_life := -1
 
 
 ## Waffe in der rechten Hand, wenn sie eine heile Nahkampfwaffe ist (Kategorie 0–3); sonst

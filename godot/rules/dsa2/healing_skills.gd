@@ -79,8 +79,12 @@ const GLOBL_PLURAL_E := 341       # „Schadenspunkt|e“
 ## Heiltalent `skill_name` anwenden: Patient waehlen, dann behandeln. `handicap` ist die
 ## zusaetzliche Erschwernis (vom Charakterbildschirm 0, vom Tollwutanfall +10).
 static func use(healer: Hero, skill_name: String, handicap := 0) -> void:
-	var patient := await choose_patient(healer)
+	var donkey := DonkeyCare.donkey_of(healer) if skill_name == WOUNDS else null
+	var patient := await choose_patient(healer, donkey)
 	if patient == null:
+		return
+	if patient.has_meta(DonkeyCare.MARK):
+		await DonkeyCare.heal_wounds(healer, donkey)
 		return
 	match skill_name:
 		POISON:
@@ -91,12 +95,14 @@ static func use(healer: Hero, skill_name: String, handicap := 0) -> void:
 			await heal_wounds(healer, patient, handicap)
 
 
-## „Wem soll geholfen werden?“ - die Gruppe des Heilers ohne ihn selbst; null = Abbruch
-static func choose_patient(healer: Hero) -> Hero:
+## „Wem soll geholfen werden?“ - die Gruppe des Heilers ohne ihn selbst, dazu `donkey` (als Stellvertreter); null = Abbruch
+static func choose_patient(healer: Hero, donkey: PackDonkey = null) -> Hero:
 	var candidates: Array[Hero] = []
 	for hero in GameState.group_of(healer):
 		if hero != null and hero != healer:
 			candidates.append(hero)
+	if donkey != null:
+		candidates.append(DonkeyCare.patient(donkey))
 	if candidates.is_empty():
 		return null
 	var names: Array = candidates.map(func(hero: Hero) -> String: return hero.character_name)

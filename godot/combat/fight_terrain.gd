@@ -73,6 +73,12 @@ static func must_swim(figure: FightFigure) -> bool:
 	return not enemy.enemy.ethereal and not figure_name in AT_HOME
 
 
+## Geht die Figur für den Computer auch durchs Wasser, wenn sich der Umweg nicht lohnt? Tiere nie: Sie laufen außen herum
+## oder warten am Ufer (Nutzerwunsch 25.12.2026)
+static func crosses_water(figure: FightFigure) -> bool:
+	return not (figure is FightEnemy and (figure as FightEnemy).enemy != null and (figure as FightEnemy).enemy.is_animal)
+
+
 ## Den Weg laufen; am Wasser hält die Figur für die Schwimmprobe. Liefert die Zahl der Schritte (`stranded`: sie kommt
 ## nicht weiter)
 func walk(figure: FightFigure, path: Array[Vector2i]) -> int:

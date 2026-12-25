@@ -1,5 +1,6 @@
 [gd_scene load_steps=22 format=3 uid="uid://nn4qa5dqy1pq"]
 
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/hud/pack_donkey.png" id="9_donkey"]
 [ext_resource type="Script" uid="uid://bfglsvbo3wj1b" path="res://combat/fight_screen.gd" id="1_screen"]
 [ext_resource type="Theme" uid="uid://xjtdhrpabfh1" path="res://ui/themes/popup_theme.tres" id="2_theme"]
 [ext_resource type="Script" uid="uid://drk3cxqmenqms" path="res://ui/common/life_bar.gd" id="3_bar"]
@@ -246,6 +247,29 @@ max_value = 1.0
 value = 1.0
 script = ExtResource("3_bar")
 fill_color = Color(1, 0, 0, 1)
+
+[node name="DonkeyRow" type="HBoxContainer" parent="Hud/TopMargin/TopRow/ActorPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="DonkeyIcon" type="TextureRect" parent="Hud/TopMargin/TopRow/ActorPanel/DonkeyRow"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_donkey")
+
+[node name="DonkeyLife" type="Range" parent="Hud/TopMargin/TopRow/ActorPanel/DonkeyRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+value = 1.0
+script = ExtResource("3_bar")
+colors = ExtResource("3_lifecolors")
 
 [node name="Spacer" type="Control" parent="Hud/TopMargin/TopRow"]
 layout_mode = 2

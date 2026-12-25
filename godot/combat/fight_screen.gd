@@ -432,6 +432,7 @@ var _notice_tween: Tween
 ## Größe des Menüfensters wie im Original; längere Übersetzungen machen es breiter (G17.7, `_fit_menu`)
 @onready var _menu_size: Vector2 = %MenuSlot.custom_minimum_size
 @onready var _move_option: PopupOption = %ActionMenu/Margin/Lines/Move
+@onready var _donkey_life: LifeBar = %DonkeyLife
 @onready var _attack_option: PopupOption = %ActionMenu/Margin/Lines/Attack
 ## Kampfprotokoll: Höhe der Lücke zwischen zwei Einträgen (Schriftgröße der Leerzeile) und Zeilen je Pfeilklick
 const LOG_GAP := 3
@@ -627,10 +628,19 @@ func _process(delta: float) -> void:
 		_cover.update(battlefield, delta)
 		_fade.update(battlefield, delta)
 		terrain.update()
+	_update_donkey()
 	for window: DiceWindow in [%FirstDice, %SecondDice]:
 		var block := _dice_block(window)
 		if block.visible != window.visible:
 			block.visible = window.visible
+
+
+## Packesel (A127): Symbol mit LE-Balken unter dem Portrait, solange er mitkämpft
+func _update_donkey() -> void:
+	var donkey := FightDonkey.find(self) if battlefield != null else null
+	%DonkeyRow.visible = FightDonkey.is_prey(donkey)
+	if %DonkeyRow.visible:
+		_donkey_life.show_value(donkey.life, donkey.max_life)
 
 
 func _dice_block(window: DiceWindow) -> Control:
@@ -1220,7 +1230,7 @@ func _stalled() -> bool:
 	for group in ["%Enemies", "%Heroes"]:
 		for node in battlefield.get_node(group).get_children():
 			var figure := node as FightFigure
-			if not figure.visible or not figure.is_alive():
+			if not figure.visible or not figure.is_alive() or FightDonkey.is_donkey(figure):
 				continue
 			picture.append_array([figure, figure.cell, figure.astral(), figure.appear_round, figure.is_capable(), FightAI._life(figure)])
 	var unchanged := picture == _last_picture and pending_waves() == 0
@@ -1266,6 +1276,7 @@ func _hero_phase(slot: FightHeroSlot) -> bool:
 	# Ecliptifactus nach Regelwerk: die Konzentration ist vorbei, der Schatten erhebt sich
 	if slot.has_status(&"concentrating"):
 		await _complete_shadow(slot)
+	await FightPanic.check(self, slot)
 	if not slot.is_controllable():
 		if slot.is_capable() and (slot.has_status(&"fleeing") or slot.bp > 2):
 			active_slot = slot
@@ -1749,7 +1760,7 @@ func _finish(result: Result) -> void:
 	if battlefield != null:
 		donkey_goods = await FightDonkey.finish(self, result)
 	if not donkey_goods.is_empty() and not Ui._scripted():
-		await _hand_out(donkey_goods)
+		await _hand_out(donkey_goods, result)
 	# Der Feuerdämon regelt Beute und AP selbst (Ereignis SU-8); der Drache verteilt sie wie jeder Kampf
 	if result == Result.VICTORY and brawl == null and battlefield != null and battlefield.special != FightScene.Special.FIRE_DEMON:
 		await _victory_rewards()
@@ -1921,10 +1932,11 @@ func _distribute_loot(stacks: Array[ItemStack], heroes: Array[Hero]) -> Array[It
 
 
 ## Die Last eines toten Packesels: Einträge wie sie sind (Anwendungen, Zustand) im Inventar verteilen
-func _hand_out(entries: Array[ItemStack]) -> void:
+func _hand_out(entries: Array[ItemStack], result: Result) -> void:
 	var heroes: Array[Hero] = []
 	for slot in _hero_slots():
-		if slot.is_alive() and not slot.fled:
+		# auch wer geflohen ist; nach einer Flucht aber nicht, wer zurückblieb
+		if slot.is_alive() and (slot.fled or result == Result.VICTORY):
 			heroes.append(slot.hero)
 	if heroes.is_empty():
 		return
@@ -2518,7 +2530,9 @@ func _gui_input(event: InputEvent) -> void:
 ## derselben Folge wie vorher; den Schaden wendet erst die Anzeige an (Ton, Sterbeanimation).
 func melee(attacker: FightFigure, defender: FightFigure, target_field: Vector2i) -> void:
 	var turns := provokes(attacker, defender)
+	var hunting := FightDonkey.watch(self, attacker)
 	await _play_melee(attacker, defender, target_field)
+	FightDonkey.distract(hunting)
 	if turns:
 		await provoke(defender)
 	if attacker is FightEnemy and attacker.is_alive() and not attacker.fled and (attacker as FightEnemy).is_sated():
@@ -2795,7 +2809,9 @@ func _refresh_active_hero() -> void:
 ## zurück).
 func ranged_attack(slot: FightHeroSlot, enemy: FightEnemy, target_field: Vector2i) -> void:
 	var turns := provokes(slot, enemy)
+	var hunting := FightDonkey.watch(self, slot)
 	await _play_ranged_attack(slot, enemy, target_field)
+	FightDonkey.distract(hunting)
 	if turns:
 		await provoke(enemy)
 

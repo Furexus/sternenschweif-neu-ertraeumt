@@ -1,8 +1,8 @@
 extends Node
 ## Prüfung des Packesels (A127, `PackDonkey`, `DonkeyTrade`, `FightDonkey`, `OwnTopics`): Plätze, Last, Wichtiges bleibt bei den
 ## Helden, Spielstand, Gruppen teilen und vereinen, Kauf und Rückgabe nur beim Krämer auf dem Markt, Fach im Inventar, Symbol in der
-## grauen Leiste, Verhalten im Kampf, Tod mit und ohne Sieg, Stichwort „Esel“, Schalter. Bilder screens/donkey_*.png (echtes Rendering)
-##   Godot_console --path godot res://tests/CheckPackDonkey.tscn [-- --rules | --panel | --fight]
+## grauen Leiste, Pflege (Wunden heilen, Balsam, Hexenspeichel, Heiltrank), Verhalten im Kampf, Tod mit und ohne Sieg, Stichwort „Esel“, Schalter. Bilder screens/donkey_*.png (echtes Rendering)
+##   Godot_console --path godot res://tests/CheckPackDonkey.tscn [-- --rules | --panel | --fight | --moods]
 
 const SCREENS := "res://../screens/"
 const NEEDS_RENDERING := true
@@ -25,6 +25,9 @@ class Answers extends Dialogs:
 		said.append(text)
 		return answer
 
+	func number(_question: String, _minimum: int, _maximum: int) -> int:
+		return 8
+
 
 func _ready() -> void:
 	Settings.persist = false
@@ -32,7 +35,7 @@ func _ready() -> void:
 	seed(7)
 	Ui.dialogs = _answers
 	var args := OS.get_cmdline_user_args()
-	var all := not ("--rules" in args or "--panel" in args or "--fight" in args)
+	var all := not ("--rules" in args or "--panel" in args or "--fight" in args or "--moods" in args)
 	_fresh()
 	if all or "--rules" in args:
 		_check_load()
@@ -40,10 +43,15 @@ func _ready() -> void:
 		_check_groups()
 		await _check_trade()
 		_check_topics()
+		await _check_care()
 	if all or "--panel" in args:
 		await _check_panel()
 	if all or "--fight" in args:
 		await _check_fight()
+	if all or "--moods" in args:
+		await _check_moods()
+		await _check_panic()
+		await _check_escape()
 	print("Fehler: %d" % errors)
 	get_tree().quit(int(errors > 0))
 
@@ -198,6 +206,12 @@ func _check_panel() -> void:
 	await get_tree().create_timer(0.8).timeout
 	var hud := main.find_child("Hud", true, false) as Hud
 	_expect(hud != null and (hud.get_node("%PackDonkey") as Control).visible, "Esel in der grauen Leiste")
+	donkey.life = 12
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var bar: LifeBar = hud.get_node("%DonkeyLife")
+	_expect(bar.visible and is_equal_approx(bar.value / bar.max_value, 12.0 / PackDonkey.MAX_LIFE) and bar.size.y == (hud.get_node("%PackDonkey") as Control).size.y,
+			"LE-Balken so hoch wie das Symbol: %s, %s" % [bar.size, bar.value / bar.max_value])
 	await _picture("hud")
 	donkey.add(Database.item(ARROW), 30)
 	donkey.add(Database.item(SWORD), 1)
@@ -244,6 +258,219 @@ func _open(number: int, restore := {}) -> FightScreen:
 			break
 		await get_tree().process_frame
 	return screen
+
+
+## Wunden heilen, Balsam, Hexenspeichel, Heiltrank
+func _check_care() -> void:
+	print("Pflege")
+	var donkey := _fresh()
+	var healer := GameState.active_heroes()[0]
+	healer.skills[HealingSkills.WOUNDS] = 15
+	donkey.life = 10
+	GameState.rules.dice.forced = [1, 1, 1, 1, 1, 1, 3] as Array[int]
+	await DonkeyCare.heal_wounds(healer, donkey)
+	GameState.rules.dice.forced.clear()
+	_expect(donkey.life > 20 and donkey.treated_until > World.clock.now(), "Wunden geheilt: %s" % _answers.said[-1])
+	var life := donkey.life
+	await DonkeyCare.heal_wounds(healer, donkey)
+	_expect(donkey.life == life and _answers.said[-1] == DonkeyCare.TEXT_TOO_SOON, "erst morgen wieder")
+	var slot: String = Hero.BACKPACK_SLOTS[0]
+	healer.set_slot(slot, Database.item(145), 1)
+	donkey.life = 10
+	var text := DonkeyCare.give_potion(healer, slot, donkey)
+	var left := healer.item_at(slot)
+	_expect(donkey.life == 20 and (left == null or left.item_index != 145), "Heiltrank: %d LE – %s" % [donkey.life, text])
+	donkey.life = PackDonkey.MAX_LIFE
+	healer.set_slot(slot, Database.item(145), 1)
+	DonkeyCare.give_potion(healer, slot, donkey)
+	_expect(healer.item_at(slot).item_index == 145, "gesund: der Trank bleibt")
+	for hero in GameState.active_heroes():
+		if hero.is_spellcaster():
+			healer = hero
+	for number in DonkeyCare.SPELLS:
+		donkey.life = 10
+		healer.max_astral = 40
+		healer.astral_energy = 40
+		var spell := Database.spell_by_number(number)
+		healer.spells[spell.spell_name] = 18
+		var stand_in := DonkeyCare.patient(donkey)
+		GameState.rules.dice.forced = [1, 1, 1] as Array[int]
+		await GameState.rules.magic.cast(healer, spell, stand_in, _answers)
+		GameState.rules.dice.forced.clear()
+		DonkeyCare.take_over(stand_in)
+		_expect(donkey.life == 18, "%s: %d LE – %s" % [spell.spell_name, donkey.life, _answers.said[-1]])
+
+
+## Verhalten des Esels und Absichten der Gegner
+func _check_moods() -> void:
+	print("Esel im Kampf: Tempo, Durchgehen, Besänftigen, Aggro")
+	var donkey := _fresh()
+	_expect(FightDonkey.movement() == FightDonkey.MOVEMENT, "unbeladen %d BP" % FightDonkey.movement())
+	while donkey.add(Database.item(SWORD), 1) > 0:
+		pass
+	_expect(FightDonkey.movement() < FightDonkey.MOVEMENT and FightDonkey.movement() >= FightDonkey.MOVEMENT - FightDonkey.LOAD_COST,
+			"beladen %d BP" % FightDonkey.movement())
+	donkey.entries.clear()
+	donkey.add(Database.item(SWORD), 2)
+	var screen := await _open(77)
+	var dice := GameState.rules.dice
+	var figure := FightDonkey.find(screen)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_expect((screen.get_node("%DonkeyRow") as Control).visible, "eigene LE-Anzeige im Kampf")
+	await _picture("life")
+	var foe: FightEnemy = screen.battlefield.get_node("%Enemies").get_children().filter(func(enemy: FightEnemy) -> bool:
+		return enemy != figure and enemy.visible)[0]
+	_expect(not figure in screen.ai._candidates(foe, FightAI.Filter.HERO_SIDE), "Gegner beachten ihn nicht")
+	var hits := 0
+	for i in 300:
+		FightDonkey.tempt(screen.ai, foe)
+		hits += int(foe.has_status(FightDonkey.HUNTS))
+		foe.remove_status(FightDonkey.HUNTS)
+	_expect(hits < 30, "weit weg: %d von 300" % hits)
+	var reach := FightPathfinder.new(screen.battlefield.walkable_fields(), figure.occupied_fields(), foe.cell)
+	for step in FightFigure.STEPS:
+		if reach.distance_to(figure.cell + step) > 0:
+			foe.cell = figure.cell + step
+	hits = 0
+	for i in 300:
+		FightDonkey.tempt(screen.ai, foe)
+		hits += int(foe.has_status(FightDonkey.HUNTS))
+		foe.remove_status(FightDonkey.HUNTS)
+	_expect(hits > 80 and hits < 160, "direkt daneben: %d von 300" % hits)
+	foe.add_status(FightDonkey.HUNTS)
+	_expect(screen.ai._candidates(foe, FightAI.Filter.HERO_SIDE) == ([figure] as Array[FightFigure]), "wer ihn jagt, greift nur ihn an")
+	var saved := FightSave.capture(screen)
+	_expect(JSON.stringify(saved).contains("hunts_donkey"), "steht im gespeicherten Kampf")
+	var hero := screen._hero_slots()[0]
+	var watched := FightDonkey.watch(screen, hero)
+	FightDonkey.distract(watched)
+	_expect(foe.has_status(FightDonkey.HUNTS), "ein Fehlschlag lenkt ihn nicht ab")
+	foe.life -= 1
+	FightDonkey.distract(watched)
+	_expect(not foe.has_status(FightDonkey.HUNTS), "ein Treffer schon")
+	dice.forced = [FightDonkey.BOLTS] as Array[int]
+	FightDonkey.hurt(figure)
+	_expect(figure.has_status(FightDonkey.STARTLED), "verletzt: er geht durch")
+	FightDonkey.soothe(screen, figure)
+	FightDonkey.hurt(figure)
+	_expect(not figure.has_status(FightDonkey.STARTLED) and figure.has_status(FightDonkey.SOOTHED), "besänftigt: er bleibt")
+	figure.remove_status(FightDonkey.SOOTHED)
+	figure.add_status(FightDonkey.STARTLED)
+	foe.cell = screen.battlefield.walkable_fields()[-1]
+	for i in 30:
+		if figure.fled or not figure.visible:
+			break
+		figure.bp = figure.round_bp()
+		await screen.ai.take_turn(figure)
+	_expect(figure.fled and figure.is_alive(), "er läuft vom Brett")
+	await FightDonkey.finish(screen, FightScreen.Result.VICTORY)
+	_expect(GameState.active().donkey == donkey, "und ist nach dem Kampf wieder da")
+	screen.queue_free()
+	await get_tree().process_frame
+	print("Wasser")
+	var land: Array[Vector2i] = []
+	for x in 7:
+		for y in 7:
+			land.append(Vector2i(x, y))
+	var pond: Array[Vector2i] = []
+	for y in 6:
+		pond.append(Vector2i(3, y))
+	var wet := func(detour: int) -> bool:
+		var finder := FightPathfinder.new(land, [] as Array[Vector2i], Vector2i(2, 0), pond, detour)
+		return finder.path_to(Vector2i(4, 0)).any(func(field: Vector2i) -> bool: return field in pond)
+	_expect(wet.call(FightAI.SWIM_DETOUR) and wet.call(FightAI.SWIM_DETOUR_NEAR) and not wet.call(FightAI.SWIM_DETOUR_WEAK),
+			"12 Felder Umweg: schwimmen, außer mit wenig LE")
+	var dry := FightPathfinder.new(land, [] as Array[Vector2i], Vector2i(2, 4), pond, FightAI.SWIM_DETOUR).path_to(Vector2i(4, 4))
+	_expect(dry.size() == 6 and not dry.any(func(field: Vector2i) -> bool: return field in pond), "4 Felder Umweg: außen herum (%d Schritte)" % dry.size())
+
+
+## Panik (A131)
+func _check_panic() -> void:
+	print("Panik")
+	_fresh()
+	var screen := await _open(77)
+	var slot: FightHeroSlot = screen._hero_slots().filter(func(each: FightHeroSlot) -> bool: return each.is_controllable())[0]
+	slot.hero.life = 5
+	slot.hero.skills[FightPanic.SELF_CONTROL] = -20
+	Settings.rules.no_panic = true
+	await FightPanic.check(screen, slot)
+	_expect(slot.is_controllable() and slot.panic_life == -1, "DSA2: keine Probe")
+	Settings.rules.no_panic = false
+	GameState.rules.dice.forced = [20, 20, 20] as Array[int]
+	await FightPanic.check(screen, slot)
+	_expect(slot.has_status(&"fleeing") and slot.has_status(FightPanic.PANICKED) and not slot.is_controllable(), "Probe misslungen: er flieht")
+	slot.auto_fight = true
+	slot.auto_fight = false
+	_expect(not slot.is_controllable(), "auch nach dem Computerkampf nicht steuerbar")
+	await _picture("panic")
+	slot.hero.life = slot.hero.max_life
+	await FightPanic.check(screen, slot)
+	_expect(slot.is_controllable() and not slot.has_status(FightPanic.PANICKED), "geheilt: er fasst Mut")
+	slot.hero.life = 5
+	GameState.rules.dice.forced = [1, 1, 1] as Array[int]
+	await FightPanic.check(screen, slot)
+	var again := slot.panic_life
+	GameState.rules.dice.forced = [20, 20, 20] as Array[int]
+	await FightPanic.check(screen, slot)
+	_expect(slot.is_controllable() and again == 5, "bestanden: bei gleicher LE keine zweite Probe")
+	GameState.rules.dice.forced.clear()
+	screen.queue_free()
+	await get_tree().process_frame
+
+
+## Computerkampf: Transversalis als letzte Rettung; Balsam auf den Esel; Tiere bleiben am Ufer
+func _check_escape() -> void:
+	print("Transversalis, Balsam im Kampf")
+	for may_flee: bool in [true, false]:
+		_fresh()
+		var screen := await _open(77)
+		screen.can_flee = may_flee
+		var slot: FightHeroSlot = screen._hero_slots().filter(func(each: FightHeroSlot) -> bool: return each.hero.is_spellcaster())[0]
+		var spell := Database.spell_by_number(CombatMagicDSA2.TRANSVERSALIS)
+		slot.hero.spells[spell.spell_name] = 15
+		slot.hero.max_astral = 40
+		slot.hero.astral_energy = 40
+		slot.auto_magic = true
+		slot.auto_fight = true
+		slot.bp = 8
+		_expect(not await screen.ai._escape_by_magic(slot), "gesund: kein Transversalis")
+		slot.hero.life = 5
+		var foes: Array[Vector2i] = []
+		for enemy in screen._enemies_on_board():
+			if not enemy.fights_for_heroes():
+				foes.append(enemy.cell)
+		slot.auto_magic = false
+		_expect(not await screen.ai._escape_by_magic(slot), "ohne erlaubte Zauber auch nicht")
+		slot.auto_magic = true
+		if not may_flee:   # die Gegner rücken heran
+			for enemy in screen._enemies_on_board():
+				if not enemy.fights_for_heroes():
+					var free := screen.battlefield.walkable_fields().filter(func(field: Vector2i) -> bool: return screen._figure_at(field) == null)
+					free.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return FightAI._distance(a, slot.cell) < FightAI._distance(b, slot.cell))
+					enemy.cell = free[0]
+			foes.clear()
+			for enemy in screen._enemies_on_board():
+				if not enemy.fights_for_heroes():
+					foes.append(enemy.cell)
+		var gap := FightDonkey._nearest(slot.cell, foes)
+		GameState.rules.dice.forced = [1, 1, 1] as Array[int]
+		var cast := await screen.ai._escape_by_magic(slot)
+		GameState.rules.dice.forced.clear()
+		if may_flee:
+			_expect(cast and slot.fled and slot.is_alive(), "vom Brett verschwunden (%s, AE %d, %s)" % [cast, slot.hero.astral_energy, screen.get_node("%Log").get_parsed_text().right(200)])
+		else:
+			_expect(cast and not slot.fled and FightDonkey._nearest(slot.cell, foes) > gap, "keine Flucht möglich: %d statt %d Felder Abstand" % [FightDonkey._nearest(slot.cell, foes), gap])
+			var figure := FightDonkey.find(screen)
+			var balsam: Spell = screen.magic.spells[33]
+			_expect(screen.magic.check_target(slot, balsam, figure, figure.cell) != FightScreen.FIGHT_INVALID_TARGET, "Balsam geht auch auf den Esel")
+			var beast: FightEnemy = null
+			for enemy in screen._enemies_on_board():
+				if not enemy.fights_for_heroes():
+					beast = enemy
+			_expect(FightTerrain.crosses_water(beast) and not FightTerrain.crosses_water(figure), "Menschen gehen ins Wasser, Tiere nicht")
+		screen.queue_free()
+		await get_tree().process_frame
 
 
 func _check_fight() -> void:

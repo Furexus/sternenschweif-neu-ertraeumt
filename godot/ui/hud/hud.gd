@@ -151,7 +151,11 @@ func _fill_portraits() -> void:
 ## Abgleich je Bild ist billiger als ein Signal an jeder davon.
 func _process(delta: float) -> void:
 	_update_place_name()
-	%PackDonkey.visible = PackDonkey.of() != null
+	var donkey := PackDonkey.of()
+	%PackDonkey.visible = donkey != null
+	%DonkeyLife.visible = donkey != null
+	if donkey != null:
+		(%DonkeyLife as LifeBar).show_value(donkey.life, PackDonkey.MAX_LIFE)
 	var sick: Hero = null
 	for portrait in _portrait_nodes():
 		var hero: Hero = _portraits.get(portrait)
