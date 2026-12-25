@@ -10622,6 +10622,7 @@
     "mc": 1,
     "effect": 9,
     "each_hero": 2,
+    "media": 2,
     "set_flag": 2,
     "map_change": 2,
     "select_hero": 1
@@ -10761,7 +10762,7 @@
      ],
      "next": {
       "false": "if_4",
-      "true": "text_4"
+      "true": "media_1"
      }
     },
     "if_4": {
@@ -10799,6 +10800,16 @@
       "after": "text_6"
      },
      "lacks_status": "spider_ward"
+    },
+    "media_1": {
+     "type": "media",
+     "kind": "animation",
+     "file": "SPIDER.BOB",
+     "index": 0,
+     "next": {
+      "out": "text_4"
+     },
+     "seconds": 2
     },
     "text_4": {
      "type": "text",
@@ -10886,7 +10897,7 @@
      "classes": [],
      "ref": null,
      "next": {
-      "out": "text_8"
+      "out": "media_2"
      }
     },
     "if_5": {
@@ -10936,6 +10947,16 @@
      "next": {
       "out": "select_hero_1"
      }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "animation",
+     "file": "SPIDER.BOB",
+     "index": 0,
+     "next": {
+      "out": "text_8"
+     },
+     "seconds": 2
     },
     "text_8": {
      "type": "text",

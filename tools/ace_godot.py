@@ -11,7 +11,7 @@ GOLEM01–04, Mann in Schwarz F3MAGIC; `docs/formate/NLT_FORMATE.md` 5). Byte 7 
 (Vermutung: Bildtakt, nicht ausgewertet).
 
 Dazu Standbilder, die mit einer Animation zusammen erscheinen (HINTERGRUENDE): FI_CBACK.NVF, der Hintergrund mit Rahmen
-unter FI_CALC beim „Kampf berechnen“ (Datei 0x8A, mittig), als
+unter FI_CALC (und dem Schlussbild FI_DEAD1/2) beim „Kampf berechnen“ (Datei 0x8A, mittig), als
 <ANIMATION>/<NAME>.png mit durchsichtigem Index 0.
 
     python tools/ace_godot.py            # alle
@@ -32,7 +32,7 @@ ZIEL = os.path.join(WURZEL, "godot", "assets", "nlt", "ace")
 EXTRAKT = os.path.join(WURZEL, "extracted", "STAR", "ACE")
 NAMEN = ["GOD", "GODDESS", "FST50", "FST52", "FST67", "FST78A", "FST78B", "FST78E", "FST94A", "FST114A", "FST159",
          "FST178A", "FST178B", "FST182", "FRP189", "GOLEM01", "GOLEM02", "GOLEM03", "GOLEM04", "F3MAGIC",
-         "FI_CALC"]
+         "FI_CALC", "FI_DEAD1", "FI_DEAD2", "ENTZAUB"]
 # Anlege-Animationen des Charakterbildschirms (docs/formate/CHARACTER_SCREEN.md): je Teil männlich M_
 # und weiblich F_, der Gürtel für beide
 NAMEN += [g + t for t in ("ARMPAD", "BANGLE", "BOOTS", "CHAIN", "FRONTL", "HELMET", "LEGPAD", "RING") for g in ("M_", "F_")]

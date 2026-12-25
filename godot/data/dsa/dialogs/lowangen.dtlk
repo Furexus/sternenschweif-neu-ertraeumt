@@ -34978,7 +34978,7 @@
    "title": "LOW47CD · Stadtmagister",
    "notes": "Dialogbaum LOW47CD.TLK, Partner 0 (Ablauf: Kopf von gespraeche_baeume.py). Zwei Zweige mit 10 × bzw. 20 × Helden AP setzen `lowangen_magistrate_small_bonus_given`/`lowangen_magistrate_large_bonus_given` voraus, die nur in diesen Zweigen selbst gesetzt werden – im Original tot (F30). Erreichbar gemacht mit Schalter A36: die erste Spende jeder Größe bringt einmal 10 × bzw. 20 × Helden AP.\nDoku: docs/regeln/GESPRAECHE.md",
    "next_ids": {
-    "text": 9,
+    "text": 8,
     "mc": 2,
     "remove_item": 2,
     "counter": 4,
@@ -35163,7 +35163,7 @@
      ],
      "next": {
       "false": "if_2",
-      "true": "text_9"
+      "true": "text_8"
      }
     },
     "if_2": {
@@ -35290,7 +35290,7 @@
      ],
      "next": {
       "false": "if_6",
-      "true": "text_9"
+      "true": "text_8"
      }
     },
     "if_6": {
@@ -35607,20 +35607,6 @@
       "out": "if_13"
      }
     },
-    "text_8": {
-     "type": "text",
-     "text_ref": [
-      {
-       "file": "LOW47CD.TLK",
-       "index": 16
-      },
-      {
-       "file": "LOW47CD.TLK",
-       "index": 17
-      }
-     ],
-     "next": {}
-    },
     "media_1": {
      "type": "media",
      "kind": "video",
@@ -35628,20 +35614,36 @@
      "next": {
       "out": "media_2"
      },
-     "speech": [
-      43,
-      44
+     "cues": [
+      {
+       "at": 0.86,
+       "speech": 43,
+       "text_ref": [
+        {
+         "file": "LOW47CD.TLK",
+         "index": 16
+        }
+       ]
+      },
+      {
+       "at": 8.29,
+       "speech": 44,
+       "text_ref": [
+        {
+         "file": "LOW47CD.TLK",
+         "index": 17
+        }
+       ]
+      }
      ]
     },
     "media_2": {
      "type": "media",
      "kind": "video",
      "file": "EHRENB_2",
-     "next": {
-      "out": "text_8"
-     }
+     "next": {}
     },
-    "text_9": {
+    "text_8": {
      "type": "text",
      "text_ref": [
       {

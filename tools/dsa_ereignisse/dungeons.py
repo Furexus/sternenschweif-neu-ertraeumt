@@ -290,7 +290,10 @@ def phextempel():
     st = e.start()
     w = e.wenn(C.flag("phextempel_statue_scene_seen", False))
     st >> w
-    t = e.text("PT5", "PT6", "PT7", stimme=("SPEECHCD", 1028 - 1000))
+    # Drei Sätze nacheinander, erst der letzte mit Sprache
+    erste = e.text("PT5")
+    t = e.text("PT7", stimme=("SPEECHCD", 1028 - 1000))
+    e.kette(erste, e.text("PT6"), t)
     # A97 (Z-14): Hensger mit Respondami befragen – er hat die Gruppe nicht verraten, es war eine Prüfung
     m = e.mc("PT8", "PT9", "PT10", *G.wahrheit_optionen(resp_merker="phextempel_hensger_respondami", ziel="Hensger"))
     hensger = e.text(eigen=HENSGER_WARTET)
@@ -299,7 +302,8 @@ def phextempel():
     immer = e.setze("tiefhusen_hensger_trigger_disabled")
     immer >> e.setze("phextempel_statue_scene_seen")
     # Zu Beginn der Szene startet die Musik 0x0e (SEQUENCE); sie läuft bis zum nächsten Kartenwechsel
-    w.true >> e.musik(0x0E) >> t
+    # Bildfüllend mit den drei Geweihten (PHEXFIN.BOB), die Texte darunter
+    w.true >> e.musik(0x0E) >> e.grosses_bild("PHEXFIN.BOB") >> erste
     t >> m
     kampf = e.zaehler("game_next_fight_mode", 4, op="set")
     k = e.kampf(165, param=1)
@@ -4578,13 +4582,14 @@ def blut2():
     b_held = "{hero:%s}" % bk.id
     b_schlecht >> e.text(eigen=NEST["misslungen"].format(held=b_held)) >> t
     vergiftet = e.jeder(ohne_zustand="spider_ward")
-    e.kette(b_gut >> e.text(eigen=NEST["gelungen"].format(held=b_held)), e.setze("blut2_spider_nest_destroyed"), e.karte(1, 38, "tile", "0x3"),
+    # Die Königin (SPIDER.BOB) steht im Fenster der 3D-Ansicht, bis das Ereignis endet
+    e.kette(b_gut >> e.gebaeudebild("SPIDER.BOB", 2) >> e.text(eigen=NEST["gelungen"].format(held=b_held)), e.setze("blut2_spider_nest_destroyed"), e.karte(1, 38, "tile", "0x3"),
             e.le(-25, grenze=10), vergiftet)
     e.kette(vergiftet.each >> e.text(eigen=NEST["gift"].format(held=vergiftet.held)), e.zustand("arax_poison", ziel="ref", ref=vergiftet))
     vergiftet.after >> e.text(eigen=NEST["ende"]) >> e.ap(50) >> e.ap(20, ziel="ref", ref=bk)
     h = e.held("first")
     keiner = e.wenn(C.zustand("spider_ward", "any", hat=False))
-    e.kette(m.o1 >> e.text("BLB92"), e.setze("blut2_spider_nest_destroyed"), e.karte(1, 38, "tile", "0x3"), h, e.text("BLB93", args=[h.held]), keiner)
+    e.kette(m.o1 >> e.text("BLB92"), e.setze("blut2_spider_nest_destroyed"), e.karte(1, 38, "tile", "0x3"), h, e.gebaeudebild("SPIDER.BOB", 2), e.text("BLB93", args=[h.held]), keiner)
     keiner.true >> e.text("BLB94") >> e.le("=0")
     alle = e.wenn(C.zustand("spider_ward", "all"))
     keiner.false >> alle

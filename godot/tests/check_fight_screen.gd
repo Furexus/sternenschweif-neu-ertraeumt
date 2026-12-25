@@ -1297,6 +1297,14 @@ func _check_calculate(screen: FightScreen) -> void:
 			screen.round_number])
 	if result.is_empty() and screen.mode != FightScreen.Mode.FINISHED:
 		_fail("Kampf berechnen: kein Ende nach 90 s")
+	# Schlussbild FI_DEAD1/2 auf demselben Hintergrund, im normalen Tempo
+	if screen._calc_end == null or screen._calc_end._frames.is_empty() or Engine.time_scale != 1.0:
+		_fail("Kampf berechnen: kein Schlussbild")
+	await get_tree().create_timer(1.5).timeout
+	await _save("fight_computed_end.png")
+	var end_wait := get_tree().create_timer(10.0, true, false, true)
+	while screen.calculating and end_wait.time_left > 0.0:
+		await get_tree().process_frame
 	if screen.calculating or Engine.time_scale != 1.0 or screen._calc_layer != null:
 		_fail("Kampf berechnen: Zeitraffer/Überlagerung bleibt nach dem Ende")
 

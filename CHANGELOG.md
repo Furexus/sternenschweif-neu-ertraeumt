@@ -5,6 +5,22 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.15] – 2026-12-25
+
+Bilder des Originals, die bisher gefehlt haben.
+
+### Neu
+
+- **Phextempel:** Die Szene vor der Statue zeigt die drei Phexgeweihten bildfüllend, Texte und Antworten stehen darunter.
+- **Blutzinnen:** Die Höhlenspinnenkönigin ist zu sehen.
+- **Kerker von Lowangen:** Landet die Gruppe in der Zelle, erscheint deren Bild.
+- **Destructibo:** Wird ein Gegenstand zerstört, läuft die Animation mit Pentagramm und Kerzen.
+- **Kampf berechnen:** Am Ende zeigt ein Schlussbild Sieg oder Niederlage.
+
+### Geändert
+
+- **Ehrung in Lowangen:** Der Magistrat spricht seine beiden Sätze wie im Original während des Films, der Text steht unter dem Bild.
+
 ## [0.9.1.13] – 2026-12-25
 
 Klügere Gegner am Wasser, ein lebendigerer Packesel und Helden, die auch einmal die Nerven verlieren.

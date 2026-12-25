@@ -125,6 +125,8 @@ func _ready() -> void:
 	_connect_toggle(%HdPortraits, "hd_portraits")
 	_connect_toggle(%HdTextures, "hd_textures")
 	_connect_toggle(%PaletteLimit, "palette_limit")
+	_connect_toggle(%ExtendedAnimations, "extended_animations")
+	(%ExtendedAnimations as Control).get_parent().visible = BobPlayer.has_extensions()
 	_connect_toggle(%NativeAnimationSize, "native_animation_size")
 	_connect_toggle(%EquipAnimations, "equip_animations")
 	_connect_toggle(%CheckDice, "check_dice")
@@ -171,7 +173,7 @@ func _ready() -> void:
 			"audio/sound_levels", "audio/sounds_off"],
 		1: ["display/fullscreen", "display/resolution", "display/all_resolutions", "display/resizable_window",
 			"display/hd_portraits", "display/hd_textures", "display/sky_style", "display/dungeon_light", "display/fire_style", "display/spell_style", "display/palette_limit",
-			"display/native_animation_size", "display/equip_animations"],
+			"display/extended_animations", "display/native_animation_size", "display/equip_animations"],
 		2: ["game/language", "game/text_speed", "game/fight_speed", "game/auto_fight_speed", "game/tooltips", "game/icon_tooltips", "game/auto_update",
 			"game/shop_style", "game/dice_seed_mode", "game/dice_seed"],
 		3: ["display/check_dice", "display/check_dice_sound", "display/hidden_checks_open"],
@@ -351,7 +353,7 @@ func _fill() -> void:
 	for pair in [[%Subtitles, "subtitles"], [%Footsteps, "footsteps"], [%Fullscreen, "fullscreen"], [%Tooltips, "tooltips"], [%IconTooltips, "icon_tooltips"], [%AutoUpdate, "auto_update"],
 				[%AllResolutions, "all_resolutions"], [%ResizableWindow, "resizable_window"],
 			[%HdPortraits, "hd_portraits"], [%HdTextures, "hd_textures"], [%PaletteLimit, "palette_limit"], [%CheckDice, "check_dice"],
-			[%NativeAnimationSize, "native_animation_size"], [%EquipAnimations, "equip_animations"],
+			[%ExtendedAnimations, "extended_animations"], [%NativeAnimationSize, "native_animation_size"], [%EquipAnimations, "equip_animations"],
 			[%CheckDiceSound, "check_dice_sound"], [%HiddenChecksOpen, "hidden_checks_open"]]:
 		(pair[0] as CheckButton).set_pressed_no_signal(Settings.get(pair[1]))
 	for pair in [[%SkyStyle, "sky_style"], [%DungeonLight, "dungeon_light"], [%FireStyle, "fire_style"], [%SpellStyle, "spell_style"], [%TextSpeed, "text_speed"], [%ShopStyle, "shop_style"], [%FightSpeed, "fight_speed"],

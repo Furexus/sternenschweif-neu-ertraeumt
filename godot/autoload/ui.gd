@@ -426,6 +426,26 @@ func diary() -> void:
 	screen.queue_free()
 
 
+## Szene eines Ereignisses mit großem Bild öffnen (`EventScene`); null, wenn es die Animation nicht gibt
+func open_event_scene(bob_file: String) -> EventScene:
+	if skip_presentations:
+		return null
+	await flush_checks()
+	var scene := EventScene.new()
+	add_child(scene)
+	_window_opened()
+	if await scene.open(bob_file):
+		return scene
+	close_event_scene(scene)
+	return null
+
+
+func close_event_scene(scene: EventScene) -> void:
+	_window_closed()
+	Audio.stop_speech()
+	scene.queue_free()
+
+
 ## Gesprächsfenster öffnen (`DialogRunner`, G6.6); es bleibt offen, bis `close_dialog_talk` es schließt
 func open_dialog_talk() -> DialogTalk:
 	await flush_checks()
@@ -443,7 +463,7 @@ func close_windows() -> void:
 	for child in get_children():
 		if child is DialogTalk:
 			close_dialog_talk(child)
-		elif child is EventWindow or child is PopupList or child is DiceWindow:
+		elif child is EventWindow or child is EventScene or child is PopupList or child is DiceWindow:
 			child.queue_free()
 	open_windows = 0
 	InputManager.clear_layers()
@@ -631,7 +651,9 @@ func flag_list(search := "") -> void:
 ## abgebrochen wurde (z. B. das ganze Intro überspringen). Fehlt das Video, zeigt es stattdessen das Standbild der
 ## Diskettenfassung, falls es eins gibt (`VIDEO_STILLS`, z. B. OUTRO01 → OUTRO1.AIF), mit dem Untertitel als Text
 ## (dort immer, wie im Original), bis zum Klick bzw. nach der Textdarstellung.
-func video(path: String, speech: Array = [], subtitle := "") -> bool:
+## `cues`: Sätze zu festen Zeiten ({"at": Sekunden, "speech": Probe oder −1, "text"}); ihr Text steht unabhängig von der
+## Option im Bild, und das letzte Bild bleibt stehen, bis der letzte Satz verklungen bzw. gelesen ist.
+func video(path: String, speech: Array = [], subtitle := "", cues: Array = []) -> bool:
 	if skip_presentations:
 		return false
 	if not ResourceLoader.exists(path):
@@ -662,6 +684,13 @@ func video(path: String, speech: Array = [], subtitle := "") -> bool:
 	screen.add_child(frame)
 	if not subtitle.is_empty() and Settings.subtitles:
 		screen.add_child(_subtitle_label(subtitle))
+	# Unter dem Bild: die Videos haben oben und unten schwarze Balken
+	var cue_label := _subtitle_label("")
+	cue_label.position.y = SCREEN.y - CUE_HEIGHT
+	cue_label.size.y = CUE_HEIGHT
+	cue_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cue_label.add_theme_color_override(&"font_color", EventScene.TEXT_COLOR)
+	screen.add_child(cue_label)
 	add_child(screen)
 	_window_opened()
 	screen.grab_focus()
@@ -676,7 +705,17 @@ func video(path: String, speech: Array = [], subtitle := "") -> bool:
 	player.play()
 	var voices := speech.duplicate()
 	var voice: AudioStreamPlayer = null
-	while player.is_playing() and not stop[0]:
+	var waiting_cues := cues.duplicate()
+	var reading := 0.0
+	while (player.is_playing() or reading > 0.0 or not waiting_cues.is_empty()) and not stop[0]:
+		reading -= get_process_delta_time()
+		if not waiting_cues.is_empty() and (player.stream_position >= waiting_cues[0].at or not player.is_playing()):
+			var cue: Dictionary = waiting_cues.pop_front()
+			cue_label.text = str(cue.text).replace("\r", " ").replace("\n", " ")
+			var length := Audio.speech_length(int(cue.speech), true)
+			reading = length if length > 0.0 else str(cue.text).length() * CUE_SECONDS_PER_CHAR
+			if length > 0.0 and not Settings.muted:
+				voice = Audio.play_speech(int(cue.speech), true)
 		if (voice == null or not voice.playing) and not voices.is_empty() and not Settings.muted:
 			voice = Audio.play_speech(int(voices.pop_front()), true)
 		await get_tree().process_frame
@@ -727,6 +766,12 @@ func _still(texture: Texture2D, text: String) -> bool:
 	_window_closed()
 	screen.queue_free()
 	return stop[1]
+
+
+## Schwarzer Balken unter dem Bild eines Videos (28 von 200 Zeilen)
+const CUE_HEIGHT := 50.0
+## Lesezeit eines Satzes zum Video ohne Sprachprobe
+const CUE_SECONDS_PER_CHAR := 0.06
 
 
 func _subtitle_label(text: String) -> Label:
@@ -808,6 +853,57 @@ func cutscene(sequence: String, variant := 0) -> void:
 	await player.play(sequence, variant)
 	_window_closed()
 	player.queue_free()
+
+
+## `seconds` lang nichts tun, damit ein Bild stehen bleibt; Klick, Enter oder Esc beendet es
+func hold(seconds: float) -> void:
+	if skip_presentations:
+		return
+	var screen := Control.new()
+	screen.size = SCREEN
+	screen.focus_mode = Control.FOCUS_ALL
+	add_child(screen)
+	_window_opened()
+	screen.grab_focus()
+	var stop := [false]
+	screen.gui_input.connect(func(event: InputEvent) -> void:
+		screen.accept_event()
+		stop[0] = stop[0] or skip_of(event) in [Skip.NEXT, Skip.CANCEL])
+	var left := seconds
+	while left > 0.0 and not stop[0]:
+		await get_tree().process_frame
+		left -= get_process_delta_time()
+	_window_closed()
+	screen.queue_free()
+
+
+## Vergrößerung einer Animation mitten im Bild
+const ACE_SCALE := 2.0
+
+
+## Die ACE-Animation `animation` einmal mitten über dem Bildschirm abspielen (Destructibo: ENTZAUB); ein Klick oder eine
+## Taste beendet sie. In Prüfszenen ohne Zeit (`EquipAnimation.instant`)
+func ace(animation: String) -> void:
+	if skip_presentations or EquipAnimation.instant:
+		return
+	var screen := Control.new()
+	screen.size = SCREEN
+	screen.focus_mode = Control.FOCUS_ALL
+	var player := AcePlayer.new()
+	screen.add_child(player)
+	add_child(screen)
+	if player.load_only(animation):
+		_window_opened()
+		screen.grab_focus()
+		player.scale = Vector2.ONE * Settings.animation_scale(ACE_SCALE)
+		player.position = ((SCREEN - player.size * player.scale) / 2).round()
+		screen.gui_input.connect(func(event: InputEvent) -> void:
+			if skip_of(event) != Skip.NONE:
+				screen.accept_event()
+				player.stop())
+		await player.play_loaded()
+		_window_closed()
+	screen.queue_free()
 
 
 ## Bildschirm in `seconds` nach Schwarz ausblenden (`to_black`) bzw. wieder einblenden; das Schwarz bleibt bis zum

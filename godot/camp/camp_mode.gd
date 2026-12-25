@@ -223,10 +223,7 @@ func _ready() -> void:
 			return Ambience.travel_kind(true)
 		var map := GameState.active().map
 		return Ambience.location_kind(map, int(MapLoader.info(map).get("place", SkyState.Place.DUNGEON)) as SkyState.Place))
-	_bob.play(_background())
-	var factor := Settings.animation_scale(BOB_SCALE)
-	_bob.scale = Vector2(factor, factor)
-	_bob.position = ((_view.size - _bob.size * factor) / 2).round()
+	_bob.show_in(_view.size, _background(), BOB_SCALE)
 	_view.gui_input.connect(_on_view_input)
 	if _hud != null:
 		_hud.icon_pressed.connect(_on_icon)
@@ -1019,7 +1016,7 @@ func _finish_night() -> void:
 	GameState.world.set_flag(SLEEP_FLAG, 0)
 	guards = [null, null, null]
 	_supply_tries = 0
-	_bob.play(_background())
+	_bob.show_in(_view.size, _background(), BOB_SCALE)
 	if not messages.is_empty():
 		await ui.message("\n".join(messages))
 	if kind != Kind.WILD:

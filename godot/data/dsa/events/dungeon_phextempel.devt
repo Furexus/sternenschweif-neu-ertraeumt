@@ -1209,11 +1209,11 @@
    "notes": "Zwischensequenz mit Sprachausgabe. Kampf: `game_next_fight_mode` := 4, Kampf 165; danach unabhängig vom Ausgang `tiefhusen_hensger_hostile` := 1 (Hensger feindlich → TH12). ③: Götterstimmung aller Götter −20, Phex zusätzlich −15. Immer: `tiefhusen_hensger_trigger_disabled` := 1, `phextempel_statue_scene_seen` := 1.\nDoku: docs/regeln/DUNGEONS.md §5",
    "next_ids": {
     "if": 4,
-    "text": 22,
+    "text": 24,
     "mc": 2,
     "effect": 4,
     "set_flag": 6,
-    "media": 1,
+    "media": 2,
     "counter": 1,
     "combat": 1
    },
@@ -1246,11 +1246,15 @@
       {
        "file": "PHEXTEMP.LTX",
        "index": 5
-      },
-      {
-       "file": "PHEXTEMP.LTX",
-       "index": 6
-      },
+      }
+     ],
+     "next": {
+      "out": "text_3"
+     }
+    },
+    "text_2": {
+     "type": "text",
+     "text_ref": [
       {
        "file": "PHEXTEMP.LTX",
        "index": 7
@@ -1262,6 +1266,18 @@
      "voice": {
       "file": "SPEECHCD",
       "index": 28
+     }
+    },
+    "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "PHEXTEMP.LTX",
+       "index": 6
+      }
+     ],
+     "next": {
+      "out": "text_2"
      }
     },
     "mc_1": {
@@ -1332,11 +1348,11 @@
      "next": {
       "o4": "if_2",
       "o1": "counter_1",
-      "o2": "text_8",
-      "o3": "text_22"
+      "o2": "text_10",
+      "o3": "text_24"
      }
     },
-    "text_2": {
+    "text_4": {
      "type": "text",
      "text": "Hensger sieht Euch abwartend an.",
      "next": {
@@ -1358,15 +1374,15 @@
       }
      ],
      "next": {
-      "false": "text_3",
+      "false": "text_5",
       "true": "effect_1"
      }
     },
-    "text_3": {
+    "text_5": {
      "type": "text",
      "text": "Für Respondami braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht.",
      "next": {
-      "out": "text_2"
+      "out": "text_4"
      }
     },
     "effect_1": {
@@ -1398,25 +1414,25 @@
       }
      ],
      "next": {
-      "true": "text_4",
+      "true": "text_6",
       "false": "if_4"
      }
     },
-    "text_4": {
+    "text_6": {
      "type": "text",
      "text": "{hero:effect_1} spricht die Formel und fixiert Hensger mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen.",
      "next": {
-      "out": "text_5"
+      "out": "text_7"
      }
     },
-    "text_5": {
+    "text_7": {
      "type": "text",
      "text": "„Hast du uns verraten?“\n\n„Nein.“ Hensger hebt die Augenbrauen. „Ich habe Euch nur hergeführt.“",
      "next": {
-      "out": "text_6"
+      "out": "text_8"
      }
     },
-    "text_6": {
+    "text_8": {
      "type": "text",
      "text": "„Ist das alles hier eine Prüfung?“\n\n„Ja.“ Ein feines Lächeln. „Allerdings nicht für Euch.“",
      "next": {
@@ -1438,7 +1454,7 @@
      "stat": "ap",
      "amount": "+15",
      "next": {
-      "out": "text_2"
+      "out": "text_4"
      }
     },
     "if_4": {
@@ -1455,15 +1471,15 @@
       }
      ],
      "next": {
-      "true": "text_7",
-      "false": "text_2"
+      "true": "text_9",
+      "false": "text_4"
      }
     },
-    "text_7": {
+    "text_9": {
      "type": "text",
      "text": "{hero:effect_1} spricht die Formel, doch Hensger hält dem Blick stand. Der Zauber ist verpufft.",
      "next": {
-      "out": "text_2"
+      "out": "text_4"
      }
     },
     "set_flag_2": {
@@ -1485,6 +1501,16 @@
      "kind": "music",
      "file": "MUSIC",
      "index": 14,
+     "next": {
+      "out": "media_2"
+     }
+    },
+    "media_2": {
+     "type": "media",
+     "kind": "animation",
+     "file": "PHEXFIN.BOB",
+     "index": 0,
+     "scene": true,
      "next": {
       "out": "text_1"
      }
@@ -1533,7 +1559,7 @@
       "out": "set_flag_2"
      }
     },
-    "text_8": {
+    "text_10": {
      "type": "text",
      "text_ref": [
       {
@@ -1542,14 +1568,14 @@
       }
      ],
      "next": {
-      "out": "text_9"
+      "out": "text_11"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 29
      }
     },
-    "text_9": {
+    "text_11": {
      "type": "text",
      "text_ref": [
       {
@@ -1558,14 +1584,14 @@
       }
      ],
      "next": {
-      "out": "text_10"
+      "out": "text_12"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 30
      }
     },
-    "text_10": {
+    "text_12": {
      "type": "text",
      "text_ref": [
       {
@@ -1574,14 +1600,14 @@
       }
      ],
      "next": {
-      "out": "text_11"
+      "out": "text_13"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 31
      }
     },
-    "text_11": {
+    "text_13": {
      "type": "text",
      "text_ref": [
       {
@@ -1590,14 +1616,14 @@
       }
      ],
      "next": {
-      "out": "text_12"
+      "out": "text_14"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 32
      }
     },
-    "text_12": {
+    "text_14": {
      "type": "text",
      "text_ref": [
       {
@@ -1606,14 +1632,14 @@
       }
      ],
      "next": {
-      "out": "text_13"
+      "out": "text_15"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 33
      }
     },
-    "text_13": {
+    "text_15": {
      "type": "text",
      "text_ref": [
       {
@@ -1622,14 +1648,14 @@
       }
      ],
      "next": {
-      "out": "text_14"
+      "out": "text_16"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 34
      }
     },
-    "text_14": {
+    "text_16": {
      "type": "text",
      "text_ref": [
       {
@@ -1638,14 +1664,14 @@
       }
      ],
      "next": {
-      "out": "text_15"
+      "out": "text_17"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 35
      }
     },
-    "text_15": {
+    "text_17": {
      "type": "text",
      "text_ref": [
       {
@@ -1654,14 +1680,14 @@
       }
      ],
      "next": {
-      "out": "text_16"
+      "out": "text_18"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 36
      }
     },
-    "text_16": {
+    "text_18": {
      "type": "text",
      "text_ref": [
       {
@@ -1670,14 +1696,14 @@
       }
      ],
      "next": {
-      "out": "text_17"
+      "out": "text_19"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 37
      }
     },
-    "text_17": {
+    "text_19": {
      "type": "text",
      "text_ref": [
       {
@@ -1686,14 +1712,14 @@
       }
      ],
      "next": {
-      "out": "text_18"
+      "out": "text_20"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 38
      }
     },
-    "text_18": {
+    "text_20": {
      "type": "text",
      "text_ref": [
       {
@@ -1702,14 +1728,14 @@
       }
      ],
      "next": {
-      "out": "text_19"
+      "out": "text_21"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 39
      }
     },
-    "text_19": {
+    "text_21": {
      "type": "text",
      "text_ref": [
       {
@@ -1718,14 +1744,14 @@
       }
      ],
      "next": {
-      "out": "text_20"
+      "out": "text_22"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 40
      }
     },
-    "text_20": {
+    "text_22": {
      "type": "text",
      "text_ref": [
       {
@@ -1734,14 +1760,14 @@
       }
      ],
      "next": {
-      "out": "text_21"
+      "out": "text_23"
      },
      "voice": {
       "file": "SPEECHCD",
       "index": 41
      }
     },
-    "text_21": {
+    "text_23": {
      "type": "text",
      "text_ref": [
       {
@@ -1788,7 +1814,7 @@
       "o2": "counter_1"
      }
     },
-    "text_22": {
+    "text_24": {
      "type": "text",
      "text_ref": [
       {
@@ -1819,7 +1845,7 @@
      "amount": "-15",
      "god": 9,
      "next": {
-      "out": "text_8"
+      "out": "text_10"
      }
     }
    }

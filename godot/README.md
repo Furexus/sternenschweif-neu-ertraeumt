@@ -28,7 +28,7 @@ Bildfolge, `ModelAnimation`), Spielerbewegung, Ortszustand für den Spielstand (
 | `combat/decor/` | eigene Dekoration der Kampffelder (A122): `FightDecor`, Verteilung, Boden (`FightGround`), Ausblenden (`DecorFade`), TileSet, Themen je Kampf |
 | `combat/fights/dsa/` | die 171 Kämpfe des Originals als Szenen; **erzeugt** von `tools/build_fight_assets.gd`, nicht im Repo |
 | `ui/common/` | gemeinsame Fenster: Ereignisfenster mit Bild (`EventWindow`), Popup-Liste, Ja/Nein-Frage, Zahleneingabe, Stapel teilen/Regler (`PopupSplit`), Lebensbalken, Seitenwechsel mit Gleiten (`SlideTransition`), Debug-Konsole mit Spielbefehlen (`DebugCommands`) und GIF-Aufnahme mit F11 (`GifRecorder`) und Auswahltabelle (`DebugTable`) |
-| `ui/cutscene/` | Zwischensequenzen der Ereignisse mit eigenem Szenensystem (`CutscenePlayer`: Kvirasim, Gashok, Traum, Schwarzmagier; `Ui.cutscene`) |
+| `ui/cutscene/` | Zwischensequenzen der Ereignisse mit eigenem Szenensystem (`CutscenePlayer`: Kvirasim, Gashok, Traum, Schwarzmagier; `Ui.cutscene`), bildfüllende Szene eines Ereignisses mit Texten und Antworten unter dem Bild (`EventScene`, `Ui.open_event_scene`: Phextempel) |
 | `ui/dialog/` | Gesprächsfenster (`DialogTalk`, G6.6): Portrait, Frage, Antwort, Stichwörter, Tagebuch-Symbol; den Ablauf steuert `events/DialogRunner` |
 | `locale/` | Übersetzungen der eigenen Texte (G17): Vorlage `messages.pot`, je Sprache `<code>.po` (gettext, `tools/lokalisierung.py`, `docs/LOKALISIERUNG.md`) |
 | `ui/title/` | Titelablauf beim Start (`TitleSequence`, G9.2): Titelbild, Hinweise, Studio; danach das Hauptmenü (`GameMenu.open_title`) |

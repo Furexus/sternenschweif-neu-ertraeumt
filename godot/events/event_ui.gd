@@ -8,12 +8,29 @@ const TEXT_HIDDEN_CHECK := "Verdeckte Probe"
 
 ## Der nächste Kampf nur mit diesem Helden (Engine `solo_fighter`, Waldschrat und Baron; die übrigen stehen abseits)
 var solo: Hero = null
+## Offene Szene mit großem Bild (`open_scene`): Texte und Antworten erscheinen darin statt in Fenstern
+var _scene: EventScene = null
 
 
 ## Text mit Titel, Bild (Textknoten mit `image`) und Antworten [{"text", "disabled", "tooltip"}];
 ## liefert den Index der Antwort, −1 ohne Antworten bzw. bei Abbruch
 func show_text(title: String, text: String, image: Dictionary, options: Array, cancelable: bool) -> int:
+	if is_instance_valid(_scene):
+		return await _scene.show_text(text, options, cancelable, image.has("voice"))
 	return await Ui.event_window(title, text, image, options, cancelable)
+
+
+## Die Animation `bob_file` bildfüllend zeigen (`EventScene`), bis `close_scene` oder zum nächsten Kampf; in Prüfläufen
+## ohne Hauptszene nichts
+func open_scene(bob_file: String) -> void:
+	if SceneRouter.slot != null:
+		_scene = await Ui.open_event_scene(bob_file)
+
+
+func close_scene() -> void:
+	if is_instance_valid(_scene):
+		Ui.close_event_scene(_scene)
+	_scene = null
 
 
 ## Zahl von `minimum` bis `maximum`; `Ui.CANCELLED` bei Abbruch
@@ -81,6 +98,7 @@ func show_failed(lines: PackedStringArray, corner: String) -> void:
 func fight(fight_number: int, enemy_limit := 0, extra := {}) -> String:
 	if SceneRouter.slot == null:
 		return ""
+	close_scene()
 	# Dynamischer Kampf (171): die Szene entsteht aus der Dungeonkarte um die Gruppe (DynamicFight)
 	if fight_number == DynamicFight.NUMBER:
 		var scene := DynamicFight.scene_here(extra.get("groups", []))

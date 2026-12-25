@@ -22,6 +22,10 @@ extends Node
 ## Prüfszenen (`res://tests/…`) lassen Zufallsereignisse und „jeder Feldwechsel“ aus, damit sie gleich
 ## ablaufen (`random_enabled`; eine Prüfung schaltet es für sich ein).
 
+## Bild des Kerkers und wie lange es steht
+const CELL_IMAGE := "res://assets/nlt/events/CELL.AIF/000.png"
+const CELL_SECONDS := 3.0
+
 ## Zufallsereignisse und Auslöser „ganze Karte“ (aus in den Prüfszenen)
 static var random_enabled := not Array(OS.get_cmdline_args()).any(
 	func(arg: String) -> bool: return arg.begins_with("res://tests/"))
@@ -226,12 +230,21 @@ func _run(trigger: EventTrigger, field: Vector2i) -> void:
 	await _check_group()
 
 
+## Der Kerker im Fenster der 3D-Ansicht (CELL.AIF), wie im Original vor dem Wechsel der Gruppe
+func _show_cell() -> void:
+	var screen := EventLocation.building_screen()
+	if screen != null and ResourceLoader.exists(CELL_IMAGE) and not Ui.skip_presentations:
+		await screen.show_still(load(CELL_IMAGE), CELL_SECONDS)
+
+
 ## Kann die aktive Gruppe nach einem Ereignis nichts mehr tun, eine andere aber schon: umschalten
 ## (`GroupChoices`); nach dem Kerker übernimmt die erste freie Gruppe (`CityGuard`)
 func _check_group() -> void:
 	if not is_inside_tree():
 		return
 	# Nach dem Kerker (`CityGuard`): die erste Gruppe mit einem freien Helden, sonst warten bis zur Freilassung
+	if GameState.world.jail_switch_pending:
+		await _show_cell()
 	var free := CityGuard.after_event()
 	if free >= 0:
 		# Dieselbe Gruppe kam frei und steht schon vor dem Kerker

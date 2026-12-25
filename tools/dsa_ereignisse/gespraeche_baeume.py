@@ -413,9 +413,14 @@ def magistrat_urkunde(b, z):
     ap = e.wirkung("ap", "+100*party_size", split=True)
     cd = e.wenn(C.engine("cd_version"))
     e.kette(ap, e.item(319), e.zaehler(URKUNDE, 1, op="set"), b.tagebuch(13), cd)
-    t = b.text(16, 17)
-    cd.true >> e.video("EHRENB_1", sprache=(43, 44)) >> e.video("EHRENB_2") >> t   # Videos HDOC1/2
-    return ap, ausgaenge(cd.false, t)
+    # Wie im Original spricht der Magistrat während des ersten Videos: T16 ab Bild 6, T17 ab Bild 58 (7 Bilder je Sekunde),
+    # der Text steht unter dem Bild
+    rede = e.video("EHRENB_1")
+    rede.d["cues"] = [{"at": round(bild / 7, 2), "speech": probe, "text_ref": [{"file": b.tlk, "index": t}]}
+                      for bild, probe, t in ((6, 43, 16), (58, 44, 17))]
+    urkunde = e.video("EHRENB_2")
+    cd.true >> rede >> urkunde
+    return ap, ausgaenge(cd.false, urkunde)
 
 
 def magistrat_ap(normal, bonus, merker, geld=0):

@@ -5,6 +5,22 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.15] – 2026-12-25
+
+Pictures from the original that had been missing so far.
+
+### Added
+
+- **Temple of Phex:** The scene in front of the statue shows the three priests of Phex full screen, with texts and answers below.
+- **Blood Peaks:** The queen of the cave spiders can be seen.
+- **Lowangen dungeon cell:** When the party ends up in the cell, its picture appears.
+- **Destructibo:** Destroying an item plays the animation with the pentagram and candles.
+- **Calculated fights:** A closing picture shows victory or defeat.
+
+### Changed
+
+- **Honours in Lowangen:** As in the original, the magistrate speaks both lines during the film, with the text below the picture.
+
 ## [0.9.1.13] – 2026-12-25
 
 Smarter enemies around water, a livelier pack donkey, and heroes who sometimes lose their nerve.

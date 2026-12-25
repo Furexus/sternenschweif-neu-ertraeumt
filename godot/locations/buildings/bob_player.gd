@@ -12,8 +12,16 @@ extends Control
 ## Damit das erste Betreten eines Gebäudes nicht ruckelt, lädt die Erkundung beim Betreten einer
 ## Karte die Animationen aller Gebäude vor (`prepare`, im Hintergrund); geladene Animationen bleiben
 ## im Zwischenspeicher.
+##
+## **Erweiterte Bildfläche** (`Settings.extended_animations`, Nutzerwunsch 25.12.2026): zu jeder Animation liegt unter
+## `assets/eigen/bob/` ein eigenes Bild, das die Szene ringsum weiterzeichnet, mit einem durchsichtigen Loch für das
+## Original (`tools/bob_erweitern.py`; `extensions.json`: Name → Bilddatei und Lage des Lochs). `show_in` zeigt es in
+## echter Pixelgröße über die ganze Fläche; ausgeschaltet wird das Original wie bisher vergrößert. Die Bilder sind noch in
+## Arbeit und fehlen im Repo und in der Auslieferung (`has_extensions`): dann gilt „ausgeschaltet“, und die Option ist nicht da.
 
 const DIR := "res://assets/nlt/bob/%s/"
+const EXTENSION_DIR := "res://assets/eigen/bob/"
+const EXTENSION_LIST := EXTENSION_DIR + "extensions.json"
 
 ## Name der laufenden Animation ("" = keine)
 var bob_name := ""
@@ -24,6 +32,8 @@ var _time := 0.0
 var _parts: Array[Dictionary] = []
 ## Geladene Animationen: Name → {"data": bob.json, "textures": Dateiname → Texture2D}
 static var _cache: Dictionary[String, Dictionary] = {}
+## Inhalt von `extensions.json`: Name → {"image", "x", "y"}
+static var _extensions := {}
 
 
 func _init() -> void:
@@ -52,6 +62,41 @@ static func prepare(names: Array[String], tree: SceneTree, progress := Callable(
 			progress.call(1.0 - float(pending.size()) / total)
 		if not pending.is_empty():
 			await tree.process_frame
+
+
+## Gibt es die weitergezeichneten Bilder in dieser Fassung?
+static func has_extensions() -> bool:
+	return FileAccess.file_exists(EXTENSION_LIST)
+
+
+## Weitergezeichnetes Bild zu `bob_file`: {"texture": Texture2D, "at": Lage des Originals darin}; leer, wenn es keins gibt
+## oder der Schalter aus ist
+static func extension(bob_file: String) -> Dictionary:
+	if not Settings.extended_animations or not has_extensions():
+		return {}
+	if _extensions.is_empty():
+		_extensions = JSON.parse_string(FileAccess.get_file_as_string(EXTENSION_LIST))
+	var entry: Dictionary = _extensions.get(bob_file, {})
+	if entry.is_empty():
+		return {}
+	return {"texture": load(EXTENSION_DIR + str(entry.image)), "at": Vector2(entry.x, entry.y)}
+
+
+## Die Animation abspielen und mittig in eine Fläche der Größe `area` setzen: mit erweiterter Bildfläche in echter
+## Pixelgröße, sonst um `filled` vergrößert (`Settings.animation_scale`)
+func show_in(area: Vector2, bob_file: String, filled: float) -> bool:
+	if not play(bob_file):
+		return false
+	var around := extension(bob_file)
+	if around.is_empty():
+		scale = Vector2.ONE * Settings.animation_scale(filled)
+		position = ((area - size * scale) / 2).round()
+		return true
+	var texture: Texture2D = around.texture
+	_add_rect(texture, -around.at, texture.get_size())
+	scale = Vector2.ONE
+	position = ((area - texture.get_size()) / 2).round() + around.at
+	return true
 
 
 static func is_prepared(bob_file: String) -> bool:
@@ -89,8 +134,9 @@ func play(bob_file: String, script := 0) -> bool:
 			textures[file] = load(DIR % bob_file + file)
 	bob_name = bob_file
 	_tick = data.get("tick_ms", 14) / 1000.0
-	size = Vector2(data.w, data.h)
-	custom_minimum_size = size
+	# erst die Mindestgröße: sonst bliebe ein kleineres Bild nach PHEXFIN (320 × 200) auf dessen Größe
+	custom_minimum_size = Vector2(data.w, data.h)
+	size = custom_minimum_size
 	_add_rect(textures["base.png"], Vector2.ZERO, size)
 	for part: Dictionary in data.parts:
 		var atlas := AtlasTexture.new()

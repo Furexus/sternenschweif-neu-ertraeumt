@@ -17,7 +17,7 @@ const KEYS_SECTION := "keys"
 const GAME_SECTION := "game"
 ## Schlüssel je Abschnitt (Name der Variablen = Schlüssel in der Datei)
 const DISPLAY_KEYS: PackedStringArray = ["hd_portraits", "hd_textures", "sky_style", "dungeon_light", "fire_style", "spell_style", "palette_limit", "footsteps", "check_dice",
-	"check_dice_sound", "hidden_checks_open", "fullscreen", "native_animation_size",
+	"check_dice_sound", "hidden_checks_open", "fullscreen", "extended_animations", "native_animation_size",
 	"equip_animations", "resolution", "all_resolutions", "resizable_window", "window_mode_chosen"]
 const AUDIO_KEYS: PackedStringArray = ["music_volume", "sfx_volume", "ambience_volume", "voice_volume", "music_on", "sfx_on",
 	"ambience_on", "voice_on", "subtitles", "sound_levels", "sounds_off", "sound_presets"]
@@ -80,6 +80,9 @@ enum SpellStyle {
 var spell_style := SpellStyle.MODERN
 ## Palettenbegrenzer: die 3D-Ansicht zeigt nur Farben der Szenenpalette des Orts (G3.5d)
 var palette_limit := true
+## Bilder der BOB-Animationen (Gebäude, Lager) ringsum weitergezeichnet (`BobPlayer.extension`): Pixel 1:1
+## im ganzen Fenster statt vergrößert (Nutzerwunsch 25.12.2026; Voreinstellung DSA aus)
+var extended_animations := true
 ## Animationen und Videos (Intro, Zwischensequenzen, Gebäude- und Lageranimationen) in ihrer echten Pixelgröße, mittig,
 ## statt auf die Fläche vergrößert (Nutzerwunsch 21.11.2026; Vorgabe aus). `animation_scale` liefert den Faktor.
 var native_animation_size := false

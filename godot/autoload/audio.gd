@@ -108,6 +108,23 @@ func play_speech(index: int, cd := false) -> AudioStreamPlayer:
 	return _voice
 
 
+## Länge einer Sprachprobe in Sekunden, 0 = gibt es nicht
+func speech_length(index: int, cd := false) -> float:
+	if not preload_speech_names():
+		return 0.0
+	var file := "res://assets/nlt/speech/%s.wav" % _speech_names.get("speechcd" if cd else "speech", {}).get(str(index), "")
+	return (load(file) as AudioStream).get_length() if ResourceLoader.exists(file) else 0.0
+
+
+## Läuft gerade eine Sprachprobe?
+func is_speaking() -> bool:
+	return _voice.playing
+
+
+func stop_speech() -> void:
+	_voice.stop()
+
+
 ## Der Zaubername, den ein Held beim Sprechen des Spruchs nennt: Eintrag Spruchnummer + 30 in
 ## SPEECH.DAT (MSP01–85, Mann) bzw. + 115 (FSP01–85, Frau). Kehrt zurück, wenn er verklungen ist; in den Prüfläufen
 ## (stumm) ohne zu warten.

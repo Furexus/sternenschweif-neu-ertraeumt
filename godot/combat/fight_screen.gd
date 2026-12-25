@@ -217,6 +217,8 @@ const TEXT_DIARY_DRAGON := 104
 ## Zeitraffer, solange der Kampf berechnet wird (das Original zeichnet dann gar nicht)
 const CALCULATE_TIME_SCALE := 25.0
 ## Bild beim Berechnen: Hintergrund FI_CBACK (`tools/ace_godot.py`), Lage der Animation darauf, Leiste der Helden
+## Pause nach dem Schlussbild (im Original 50 Bildwechsel)
+const CALCULATE_END_SECONDS := 50.0 / 70.0
 const CALCULATE_BACKGROUND := "res://assets/nlt/ace/FI_CALC/FI_CBACK.png"
 const CALCULATE_ANIMATION_OFFSET := Vector2(8, 7)
 const CALCULATE_ROW_GAP := 8
@@ -340,6 +342,9 @@ var skeleton_peace := false
 var _all_flee := false
 ## „Kampf berechnen“ läuft: Zeitraffer, FI_CALC über dem Brett, eigene Zuschläge
 var calculating := false
+## Schlussbild des berechneten Kampfs, solange es läuft
+var _calc_end: AcePlayer = null
+var _calc_end_skipped := false
 ## Blendet große Gegner ab, die eine Figur dahinter verdecken
 var _cover := FightCover.new()
 var _fade := DecorFade.new()
@@ -1505,6 +1510,25 @@ func _update_calculation_bars() -> void:
 		(entry.astral as LifeBar).visible = hero.max_astral > 0
 
 
+## Schlussbild des berechneten Kampfs wie im Original: FI_DEAD1 nach einem Sieg, sonst FI_DEAD2, einmal auf demselben
+## Hintergrund, danach eine kurze Pause; Klick oder Taste beendet es
+func _show_calculation_end(victory: bool) -> void:
+	Engine.time_scale = 1.0
+	if _calc_layer == null or Ui.skip_presentations:
+		return
+	var back: Control = _calc_layer.get_child(0)
+	for child in back.get_children():
+		child.queue_free()
+	_calc_end = AcePlayer.new()
+	back.add_child(_calc_end)
+	if _calc_end.load_only("FI_DEAD1" if victory else "FI_DEAD2"):
+		_calc_end.position = ((back.size - _calc_end.size) / 2).round()
+		await _calc_end.play_loaded()
+		if is_instance_valid(_calc_end) and not _calc_end_skipped and is_inside_tree():
+			await get_tree().create_timer(CALCULATE_END_SECONDS).timeout
+	_calc_end = null
+
+
 func _end_calculation() -> void:
 	if not calculating:
 		return
@@ -1522,6 +1546,11 @@ func _end_calculation() -> void:
 ## Taste). Das Berechnen endet sofort (Bild weg, kein Zeitraffer, keine Zuschläge
 ## mehr); die Helden kommen in ihrer nächsten Phase zurück in die Hand des Spielers.
 func _unhandled_input(event: InputEvent) -> void:
+	if _calc_end != null:
+		if event.is_pressed() and (event is InputEventKey or event is InputEventMouseButton):
+			_calc_end_skipped = true
+			_calc_end.stop()
+		return
 	if not calculating and not _hero_slots().any(func(slot: FightHeroSlot) -> bool: return slot.auto_fight):
 		return
 	var key := event is InputEventKey and event.is_pressed() and not event.is_echo()
@@ -1726,6 +1755,8 @@ func _finish(result: Result) -> void:
 	mode = Mode.FINISHED
 	driven_off = result == Result.VICTORY and _all_driven_off()
 	outcome = _outcome()
+	if calculating:
+		await _show_calculation_end(result == Result.VICTORY)
 	_end_calculation()
 	# wie im Original: die Kampfart gilt nur für einen Kampf
 	if GameState.world.flag(FIGHT_MODE_FLAG) != 0:

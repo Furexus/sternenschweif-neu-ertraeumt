@@ -43,6 +43,8 @@ const TRANSVERSALIS_COST := 20
 const ICE_WELL_DUNGEON := 1
 const ICE_WELL_AREA := Rect2i(0, 12, 6, 5)
 const ICE_WELL_FIELDS: Array[Vector2i] = [Vector2i(3, 13), Vector2i(4, 13), Vector2i(2, 14), Vector2i(2, 15)]
+## Animation des Destructibo: Pentagramm mit Kerzen
+const DESTROY_ANIMATION := "ENTZAUB"
 ## Destructibo zerstört alles außer Persönlichem und den Waffen des Artherion
 const INDESTRUCTIBLE: Array[int] = [255, 256]
 ## Untersuchen lassen: der Analüs gelingt mit so vielen Punkten
@@ -708,6 +710,7 @@ func _destructibo(context: Dictionary) -> int:
 	if is_unholy(item):
 		return await _destroy_unholy(context, slot, item)
 	hero.set_slot(slot, null)
+	await windows().animation(DESTROY_ANIMATION)
 	context.text = _capitalized(spells_text(TEXT_DESTROYED) % [item.with_article(Item.Case.NOMINATIVE,
 		true, plural), spells_text(TEXT_PLURAL) if plural else ""])
 	return dice.about(I18n.t("%s: Kosten des Zaubers in AE") % hero.character_name).between(5, 50)
@@ -731,6 +734,7 @@ func _destroy_unholy(context: Dictionary, slot: String, item: Item) -> int:
 	var god: int = gods[maxi(choice, 0)]
 	var name := item.with_article(Item.Case.NOMINATIVE, true)
 	hero.set_slot(slot, null)
+	await windows().animation(DESTROY_ANIMATION)
 	hero.adventure_points += UNHOLY_AP
 	GameState.world.change_favour(god, UNHOLY_FAVOUR)
 	context.text = TranslationServer.translate(I18n.t(TEXT_UNHOLY_DESTROYED)) % [hero.character_name, name,

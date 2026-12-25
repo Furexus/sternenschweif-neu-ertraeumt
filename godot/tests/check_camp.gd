@@ -560,6 +560,7 @@ func _check_exhausted_morning() -> void:
 	Ui.dialogs = ui
 	var mode := CampMode.new()
 	mode._bob = BobPlayer.new()
+	mode._view = Control.new()
 	GameState.active().building = CampMode.CAMP_BUILDING
 	World.timers.start_timer(TempleDSA2.NIGHT_PROTECTION, Clock.ticks(Clock.DAY_SECONDS))
 	await mode.sleep()
@@ -567,6 +568,7 @@ func _check_exhausted_morning() -> void:
 	_expect("erschöpft: CAMP 112, im Lager geblieben", [ui.texts[-1], GameState.active().building],
 		[NltTexts.text("CAMP", 112), CampMode.CAMP_BUILDING])
 	mode._bob.free()
+	mode._view.free()
 	mode.free()
 	Ui.dialogs = Dialogs.new()
 	GameState.active().building = 0
@@ -614,6 +616,7 @@ func _check_guard_asleep() -> void:
 	# Vorfall (W100 = 1), in Schicht 1 (W3 = 1), Wache besteht die KK-Probe nicht (W20 = 20), kein Kampf (W100 = 100)
 	GameState.rules.dice.forced.assign([1, 1, 20, 100])
 	mode._bob = BobPlayer.new()
+	mode._view = Control.new()
 	await mode.sleep()
 	GameState.rules.dice.forced.clear()
 	var guard_asleep := NltTexts.format(NltTexts.text("CAMP", 44), [heroes[0].character_name])
@@ -623,6 +626,7 @@ func _check_guard_asleep() -> void:
 		[ui.texts.has(guard_asleep), sniffing, clock.hour(), healed, GameState.world.camp_pending_night],
 		[true, true, 8, true, {}])
 	mode._bob.free()
+	mode._view.free()
 	mode.free()
 	Ui.dialogs = Dialogs.new()
 
@@ -650,6 +654,7 @@ func _check_wake_up() -> void:
 	Ui.dialogs = ui
 	var mode := CampMode.new()
 	mode._bob = BobPlayer.new()
+	mode._view = Control.new()
 	mode.guards = [heroes[0], null, null]
 	heroes[0].guard_shifts = 1
 	_expect("campnight wake", CampMode.debug_command("wake"), "Lagernächte: " + CampMode.DEBUG_NIGHTS["wake"])
@@ -668,6 +673,7 @@ func _check_wake_up() -> void:
 		["--- Vor dem Schlafen ---" in log_text, "--- Beim Verlassen ---" in log_text, "geweckt (campnight wake)" in log_text,
 		"Chance 69 %" in log_text, "Würfe: W100 = " in log_text, CampLog.is_active()], [true, true, true, true, true, false])
 	mode._bob.free()
+	mode._view.free()
 	mode.free()
 	Ui.dialogs = Dialogs.new()
 	GameState.active().building = 0

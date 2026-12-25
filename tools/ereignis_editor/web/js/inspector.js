@@ -1373,9 +1373,14 @@ function nodeForm(n, id, ctx) {
         if (n.kind === 'animation') {
           f.append(row($t('Gruppe'), intInput(n, 'index', { min: 0 })),
             hint(V.mode === 'dsa' ? $t('.ACE: läuft im nächsten Textfenster im Kreis (Gruppe der Datei, meist 0; Export python tools/ace_godot.py). .BOB: steht als Gebäudebild über der 3D-Ansicht, bis das Ereignis endet.') : $t('Animation im nächsten Textfenster.')));
+          if (/\.BOB$/i.test(n.file || '')) {
+            f.append(boolInput(n, 'scene', $t('bildfüllend: Texte und Antworten stehen unter dem Bild')));
+            if (!n.scene) f.append(row($t('Sekunden frei'), intInput(n, 'seconds', { min: 0, allowEmpty: true })));
+          }
         }
         if (n.kind === 'video') {
           f.append(row($t('Sprache'), stringListInput(n, 'speech', $t('Sprachproben (SPEECHCD), nacheinander, z. B. 1045, 1049'), { numbers: true })));
+          if (n.cues?.length) f.append(hint($t('Sätze zu festen Zeiten: {0}', n.cues.map(c => c.at + ' s').join(', '))));
           f.append(row($t('Untertitel'), textInput(n, 'subtitle', { placeholder: $t('eigener Text (optional)') })),
             hint($t('Klick oder Taste bricht das Video ab. Die Videos erzeugt python tools/video_godot.py nach godot/assets/nlt/video/.')));
         }

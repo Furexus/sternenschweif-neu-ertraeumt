@@ -573,6 +573,20 @@ unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Wände, Böden und Häuser der 3D-Ansicht in doppelter Größe mit zusätzlichen Einzelheiten, statt der Originaltexturen."
 
+[node name="ExtendedAnimationsRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/DisplayPage"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ExtendedAnimationsLabel" type="Label" parent="Margin/Lines/Body/Pages/DisplayPage/ExtendedAnimationsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Erweiterte Bildfläche in BOB-Animationen"
+
+[node name="ExtendedAnimations" type="CheckButton" parent="Margin/Lines/Body/Pages/DisplayPage/ExtendedAnimationsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Die Bilder in Gebäuden und im Lager ringsum weitergezeichnet und in ihrer echten Pixelgröße, statt sie zu vergrößern."
+
 [node name="NativeAnimationSizeRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/DisplayPage"]
 layout_mode = 2
 theme_override_constants/separation = 6

@@ -179,7 +179,7 @@ static func _set_tile(map: MapLoader, state: LocationState, field: Vector2i, til
 ## Bild (erscheint im nächsten Textfenster), Geräusch (Nummer in FX.DAT), Sprachprobe der CD-Fassung
 ## (SPEECH.DAT bzw. SPEECHCD.DAT), Musikstück; Animation: `.ACE` läuft im nächsten Textfenster im Kreis (wie
 ## im Original, `index` = Gruppe), `.BOB` steht als Gebäudebild über der 3D-Ansicht
-## bis zum Ende des Ereignisses (wie die Abfuhr an der Haustür); `cutscene`: Zwischensequenz mit eigenem Szenensystem
+## bis zum Ende des Ereignisses (wie die Abfuhr an der Haustür), mit `scene` bildfüllend mit den Texten darunter (`EventScene`); `cutscene`: Zwischensequenz mit eigenem Szenensystem
 ## (`CutscenePlayer`: Kvirasim, Gashok, Traum, Schwarzmagier); `view_spin`: die 3D-Ansicht dreht sich (Wirbel)
 func _media(runner: EventRunner, _id: String, node: Dictionary) -> String:
 	match node.get("kind", ""):
@@ -187,13 +187,19 @@ func _media(runner: EventRunner, _id: String, node: Dictionary) -> String:
 			runner.pending_image = {"image": {"file": node.get("file", ""), "index": node.get("index", 0)}}
 		"animation":
 			var file := str(node.get("file", "")).to_upper()
-			if file.ends_with(".BOB"):
+			if file.ends_with(".BOB") and node.get("scene", false):
+				await runner.ui.open_scene(file.get_basename())
+				runner.on_finish.append(runner.ui.close_scene)
+			elif file.ends_with(".BOB"):
 				var screen := EventLocation.building_screen()
 				if screen == null:
 					runner.note("Animation %s: kein Gebäudebildschirm" % file)
 				else:
 					screen.show_picture(file.get_basename())
 					runner.on_finish.append(screen.restore_picture)
+					# `seconds`: so lange steht das Bild frei, bevor der nächste Text darüber kommt
+					if node.get("seconds") and SceneRouter.slot != null:
+						await Ui.hold(float(node.seconds))
 			elif file.ends_with(".ACE"):
 				runner.pending_image = {"image": {"file": file, "index": node.get("index", 0)}}
 			else:
@@ -218,8 +224,17 @@ func _media(runner: EventRunner, _id: String, node: Dictionary) -> String:
 			# FLI-Video der CD-Fassung (tools/video_godot.py), dazu Sprachproben und Untertitel
 			var subtitle := runner.text_of(node, "subtitle_ref", "subtitle", "subtitle_args") if node.has("subtitle_ref") \
 				or node.has("subtitle") else ""
-			if SceneRouter.slot != null:
-				await Ui.video(VIDEO_DIR + str(node.get("file", "")).get_basename() + ".ogv", node.get("speech", []), subtitle)
+			# `cues`: Sätze zu festen Zeiten des Videos ({"at": Sekunden, "speech", "text_ref"/"text"}), immer mit Text
+			var cues: Array = node.get("cues", []).map(func(cue: Dictionary) -> Dictionary:
+				return {"at": float(cue.get("at", 0.0)), "speech": int(cue.get("speech", -1)), "text": runner.text_of(cue)})
+			var video := VIDEO_DIR + str(node.get("file", "")).get_basename() + ".ogv"
+			if SceneRouter.slot == null:
+				pass
+			elif not cues.is_empty() and not ResourceLoader.exists(video):
+				for cue: Dictionary in cues:
+					await runner.ui.show_text("", cue.text, {}, [], false)
+			else:
+				await Ui.video(video, node.get("speech", []), subtitle, cues)
 		"cutscene":
 			# Zwischensequenz mit eigenem Szenensystem (CutscenePlayer, tools/zwischensequenzen_godot.py): `file` = Sequenz,
 			# `index` = Variante

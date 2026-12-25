@@ -105,7 +105,9 @@ const SOUND_LEAVE := "explore_building_leave"
 
 func _ready() -> void:
 	visible = false
-	resized.connect(_center)
+	resized.connect(func() -> void:
+		if not _bob.bob_name.is_empty():
+			_show_bob(_bob.bob_name))
 	_shop.finished.connect(_on_shop_finished)
 
 
@@ -171,9 +173,7 @@ func enter(building_type: BuildingEntrance.Type, building: BuildingData, number 
 	restored = restore != null
 	type = building_type
 	data = building
-	_bob.play(bob_name())
-	_bob.scale = Vector2.ONE * _scale()
-	_center()
+	_show_bob(bob_name())
 	visible = true
 	Music.push(MusicTrack.by_id(BUILDING_MUSIC.get(building_type, 0)))
 	Ambience.set_kind(self, Ambience.building_kind(building_type, building))
@@ -288,13 +288,33 @@ func play_ace(animation: String) -> void:
 	player.queue_free()
 
 
+const STILL_FADE_SECONDS := 0.5
+
+
 ## Nur das Bild eines Gebäudes zeigen, ohne es zu betreten (Abfuhr, Unglück): Die Animation `bob` läuft,
 ## solange die Meldung steht (`show_picture`); `hide_picture` nimmt sie wieder weg.
 func show_picture(bob: String) -> void:
-	_bob.play(bob)
-	_bob.scale = Vector2.ONE * _scale()
-	_center()
+	_show_bob(bob)
 	visible = true
+
+
+## Ein Standbild im Fenster zeigen (Kerker), `seconds` lang oder bis zum Klick
+func show_still(texture: Texture2D, seconds: float) -> void:
+	var still := TextureRect.new()
+	still.texture = texture
+	still.size = texture.get_size()
+	still.scale = Vector2.ONE * _scale()
+	still.position = ((size - still.size * still.scale) / 2).round()
+	still.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	still.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bob.stop()
+	add_child(still)
+	visible = true
+	still.modulate.a = 0.0
+	still.create_tween().tween_property(still, ^"modulate:a", 1.0, STILL_FADE_SECONDS)
+	await Ui.hold(seconds)
+	still.queue_free()
+	restore_picture()
 
 
 func hide_picture() -> void:
@@ -310,7 +330,7 @@ func restore_picture() -> void:
 	if _service == null:
 		hide_picture()
 	elif _bob.bob_name != bob_name():
-		_bob.play(bob_name())
+		_show_bob(bob_name())
 
 
 ## Verschwindet der Bildschirm mit offenem Gebäude (Moduswechsel, Laden eines Spielstands), gibt er Eingabekontext,
@@ -564,12 +584,11 @@ func _shop_open(shop: ShopData) -> bool:
 	return true
 
 
-## Animation mittig im Fenster
+## Die Animation `bob` mittig im Fenster, mit erweiterter Bildfläche oder vergrößert (`BobPlayer.show_in`)
+func _show_bob(bob: String) -> void:
+	_bob.show_in(size, bob, bob_scale)
+
+
 ## Vergrößerung der Animationen (`bob_scale`, in Originalgröße 1: `Settings.native_animation_size`)
 func _scale() -> float:
 	return Settings.animation_scale(bob_scale)
-
-
-func _center() -> void:
-	if _bob != null:
-		_bob.position = ((size - _bob.size * _bob.scale) / 2).round()

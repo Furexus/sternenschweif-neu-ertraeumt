@@ -26,6 +26,11 @@ func number(question: String, minimum: int, maximum: int) -> int:
 	return await Ui.number(question, minimum, maximum)
 
 
+## Eine ACE-Animation einmal mitten im Bild (`Ui.ace`)
+func animation(ace: String) -> void:
+	await Ui.ace(ace)
+
+
 ## Ein Dokument als Bild
 func document(image: Texture2D) -> void:
 	await Ui.document(image)

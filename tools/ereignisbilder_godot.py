@@ -29,6 +29,7 @@ EDITOR_DATEIEN = ["godot/data/dsa/events/*.devt", "godot/data/dsa/dialogs/*.dtlk
 ## Bilddateien der Ereignisfenster, auch wenn (noch) kein Knoten sie nennt: Auswahl im Editor
 BILDDATEIEN = ["F_STREET.NVF", "FEATS64.NVF", "FEATR64.NVF", "FEAT80.NVF", "DIALOG.NVF", "HEADS.NVF",
                "CHEADS.NVF", "MONPICS.NVF", "BINGEACT.NVF",
+               "CELL.AIF",   # Kerker von Lowangen (LocationEvents)
                "RIDDLE.NVF"]   # Aufdeckspiel PT23 (Godot-Szene locations/minigames/MemoryGame.tscn): 0 Brett, 1 Rückseite, 2–14 Motive
 
 

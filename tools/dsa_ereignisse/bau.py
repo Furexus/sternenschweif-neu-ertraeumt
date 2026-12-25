@@ -809,6 +809,17 @@ class Ereignis:
             k.d["subtitle_ref"] = self.ref(untertitel)
         return k
 
+    def grosses_bild(self, datei):
+        """BOB-Animation bildfüllend, die Texte und Antworten darunter, bis das Ereignis endet oder ein Kampf beginnt"""
+        return self._neu("media", kind="animation", file=datei, index=0, scene=True)
+
+    def gebaeudebild(self, datei, sekunden=0):
+        """BOB-Animation über der 3D-Ansicht, bis das Ereignis endet; `sekunden`: so lange vor dem nächsten Text frei zu sehen"""
+        k = self._neu("media", kind="animation", file=datei, index=0)
+        if sekunden:
+            k.d["seconds"] = sekunden
+        return k
+
     def ausblenden(self, sekunden=0.6):
         return self._neu("media", kind="fade_out", seconds=sekunden)
 

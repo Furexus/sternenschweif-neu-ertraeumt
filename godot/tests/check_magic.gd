@@ -23,6 +23,9 @@ class Windows:
 	var numbers: Array[int] = []
 	var last_maximum := 0
 
+	func animation(_ace: String) -> void:
+		pass
+
 	func message(text: String) -> void:
 		texts.append(text)
 
