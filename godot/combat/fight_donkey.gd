@@ -5,7 +5,7 @@ extends RefCounted
 ## seine Last nach dem Kampf im Beutemenü. Er zählt weder für Sieg noch für Niederlage.
 ##
 ## Seit dem 25.12.2026 (Nutzerwunsch): Seine BP hängen von der Last ab. Droht keine Gefahr, steht er herum oder trottet ein paar
-## Schritte. Wird er verletzt, geht er meist durch (`BOLTS`) und läuft vom Brett – nach dem Kampf ist er wieder da; „Sanftmut“ und
+## Schritte. Wird er verletzt, geht er meist durch (`BOLTS`) und läuft vom Brett – nach dem Kampf suchen ihn die Helden (`FightDonkeyFlight`); „Sanftmut“ und
 ## „Herr der Tiere“ halten ihn für den Rest des Kampfs ruhig (`SOOTHED`). Gegner beachten ihn kaum: Sie nehmen ihn nur mit
 ## `TEMPT_*` % je Phase aufs Korn (`HUNTS`), am ehesten, wenn sie neben ihm stehen, und lassen von ihm ab, sobald ein Held sie
 ## verletzt.
@@ -256,6 +256,8 @@ static func finish(screen: FightScreen, result: FightScreen.Result) -> Array[Ite
 		return none
 	if figure.is_alive():
 		party.donkey.life = figure.life
+		if figure.fled and result != FightScreen.Result.DEFEAT:
+			await FightDonkeyFlight.run(screen, party)
 		return none
 	var goods := party.donkey.entries
 	party.donkey = null

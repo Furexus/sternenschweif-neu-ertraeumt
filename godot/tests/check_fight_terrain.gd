@@ -146,15 +146,19 @@ func _check_water() -> void:
 	slot.hero.skills["Schwimmen"] = -60
 	_expect(await terrain.walk(slot, way) == 1 and slot.cell == lane[1] and terrain.stranded and slot.hero.life < life \
 		and slot.hero.life >= life - 6, "Nichtschwimmer bleibt stecken (%s, LE %d → %d)" % [slot.cell, life, slot.hero.life])
-	await get_tree().process_frame
-	_expect(slot.get_node_or_null("Waterline") != null and (slot.get_node("Waterline") as Node2D).visible, "steht im Wasser")
+	await get_tree().create_timer(0.5).timeout
+	_expect(FightWaterline.depth(slot) >= 10.0 and slot.offset.y > (slot.sprite_frames as IsoFigure).origin.y, "steckt bis zum Bauch im Wasser (%d Pixel)" % FightWaterline.depth(slot))
+	var second := screen._enemies_on_board()[0]
+	var second_cell := second.cell
+	second.cell = lane[3]
+	await get_tree().create_timer(0.5).timeout
 	await _save("water")
+	second.cell = second_cell
 	# wer schon drin ist, würfelt nicht noch einmal
 	life = slot.hero.life
 	_expect(await terrain.walk(slot, lane.slice(2)) == 3 and slot.hero.life == life, "weiter im Wasser ohne neue Probe")
-	await get_tree().process_frame
-	await get_tree().process_frame
-	_expect(not (slot.get_node("Waterline") as Node2D).visible, "wieder an Land")
+	await get_tree().create_timer(0.5).timeout
+	_expect(FightWaterline.depth(slot) == 0.0 and slot.offset == (slot.sprite_frames as IsoFigure).origin, "wieder an Land")
 	# Gegner: Zufall, etwa 60 %
 	var enemy := screen._enemies_on_board()[0]
 	var through := 0

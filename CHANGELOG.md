@@ -39,8 +39,12 @@ Gegner und Computerkampf verhalten sich glaubwürdiger, der Packesel wird lebend
 - **Türen, Eis und Pulverfässer:** Alle von der KI gesteuerten Figuren machen einen Bogen um Eis und Pulverfässer. Türen öffnen sie, wenn der Weg
   sonst viel länger wäre (Tiere, Untote und große Wesen nicht). Zauberkundige Helden zünden Pulverfässer, neben denen nur Gegner stehen.
 - **Wasser im Kampf:** Gegner und Helden im Computerkampf gehen um Wasser herum, wenn der Umweg nicht zu lang ist. Tiere gehen nie hinein.
+  Wer im Wasser steht, versinkt darin bis zum Bauch.
+- **Beute und Packtaschen im Inventar:** Die Schriftrolle ist etwas breiter und hat keine dunklen Reste mehr am Rand.
 - **Packesel im Kampf:** Schwer beladen ist er langsamer. Er trottet umher, wenn keine Gefahr droht, und geht oft durch, wenn er verletzt wird.
   „Sanftmut“ und „Herr der Tiere“ beruhigen ihn.
+- **Durchgegangener Packesel:** Nach dem Kampf sucht Ihr ihn. Meist findet Ihr ihn wieder, selten bleibt er samt seiner Last verschwunden. Was dabei
+  geschieht, erzählen über hundert kleine Texte je nach Landschaft und Wetter.
 - Gegner beachten den Packesel kaum noch, außer sie stehen direkt neben ihm. Verletzt sie ein Held, lassen sie von ihm ab.
 - Stirbt der Packesel, dürft Ihr seine Last auch nach einer Flucht verteilen.
 - **Ehrung in Lowangen:** Der Magistrat spricht seine beiden Sätze wie im Original während des Films, der Text steht unter dem Bild.

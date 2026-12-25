@@ -156,6 +156,14 @@ func _image() -> Texture2D:
 	return frames.get_frame_texture(figure.animation, mini(figure.frame, frames.get_frame_count(figure.animation) - 1))
 
 
+## Trugbild neben der Figur; im Wasser nur, was darüber ragt
+func _draw_twin(image: Texture2D, shift: Vector2) -> void:
+	var size := image.get_size()
+	if FightWaterline.depth(figure) > 0.0:
+		size.y = clampf(FightWaterline.SURFACE - figure.offset.y, 0.0, size.y)
+	_back.draw_texture_rect_region(image, Rect2(figure.offset + shift, size), Rect2(Vector2.ZERO, size), Color(0.75, 0.85, 1.0, 0.6))
+
+
 func _draw_back() -> void:
 	if not figure.is_alive():
 		return
@@ -165,9 +173,9 @@ func _draw_back() -> void:
 				Color(1.0, 0.85, 0.35, 0.4 * (1.0 - ghost.age / TRAIL_SECONDS)))
 	var image := _image()
 	if image != null and (_active.has(&"duplicatus") or _active.has(&"duplicatus2")):
-		_back.draw_texture(image, figure.offset + twin_offset(_time), Color(0.75, 0.85, 1.0, 0.6))
+		_draw_twin(image, twin_offset(_time))
 		if _active.has(&"duplicatus2"):
-			_back.draw_texture(image, figure.offset + twin_offset(_time + TWIN_SECONDS * 1.5), Color(0.75, 0.85, 1.0, 0.6))
+			_draw_twin(image, twin_offset(_time + TWIN_SECONDS * 1.5))
 	if _active.has(&"banned"):
 		_draw_chains(_back, true)
 	# wabernder Schatten nur beim Ecliptifactus aus DSA2; nach Regelwerk kämpft eine schwarze Figur mit
@@ -295,4 +303,4 @@ func _stance() -> Rect2:
 		var margin := (image as AtlasTexture).margin.position if image is AtlasTexture else Vector2.ZERO
 		_stances[image] = Rect2(margin + Vector2(feet.position.x, used.end.y - 9), Vector2(feet.size.x, 9))
 	var stance: Rect2 = _stances[image]
-	return Rect2(stance.position + figure.offset, stance.size)
+	return Rect2(stance.position + figure.offset - Vector2(0, FightWaterline.depth(figure)), stance.size)

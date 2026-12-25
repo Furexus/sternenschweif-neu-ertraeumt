@@ -364,8 +364,23 @@ func _check_moods() -> void:
 		figure.bp = figure.round_bp()
 		await screen.ai.take_turn(figure)
 	_expect(figure.fled and figure.is_alive(), "er läuft vom Brett")
+	dice.forced = [FightDonkeyFlight.LOST + 1] as Array[int]
+	_answers.said.clear()
 	await FightDonkey.finish(screen, FightScreen.Result.VICTORY)
-	_expect(GameState.active().donkey == donkey, "und ist nach dem Kampf wieder da")
+	_expect(GameState.active().donkey == donkey and _answers.said.size() == 1, "danach findet Ihr ihn wieder: %s" % "".join(_answers.said))
+	donkey.add(Database.item(ARROW), 3)
+	dice.forced = [FightDonkeyFlight.LOST] as Array[int]
+	_answers.said.clear()
+	await FightDonkey.finish(screen, FightScreen.Result.VICTORY)
+	_expect(GameState.active().donkey == null and "".join(_answers.said).contains(Database.item(ARROW).item_name), "oder nie mehr: %s" % "".join(_answers.said))
+	GameState.active().donkey = donkey
+	var missing := 0
+	for outcome: String in ["found", "lost"]:
+		for where: String in FightDonkeyFlight.TERRAINS.values() + ["town"]:
+			for weather: String in ["clear", "clouds", "rain", "snow"]:
+				missing += int(FightDonkeyFlight.text(outcome, where, weather).is_empty())
+		missing += int(FightDonkeyFlight.text(outcome, FightDonkeyFlight.DUNGEON, FightDonkeyFlight.ANY_WEATHER).is_empty())
+	_expect(missing == 0, "Texte für jede Landschaft und jedes Wetter")
 	screen.queue_free()
 	await get_tree().process_frame
 	print("Wasser")

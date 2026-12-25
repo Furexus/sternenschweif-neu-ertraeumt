@@ -12,6 +12,8 @@ uniform float scales : hint_range(0.0, 1.0) = 0.0;
 uniform float flames : hint_range(0.0, 1.0) = 0.0;
 // Geist (Nachtalp): halb durchsichtig, wabernd, nach unten ausfransend
 uniform float ghost : hint_range(0.0, 1.0) = 0.0;
+// Im Wasser (`FightWaterline`): Was tiefer liegt als diese Zeile, ist nicht zu sehen
+uniform float waterline = 1000.0;
 group_uniforms moment;
 uniform vec4 flash_color : source_color = vec4(1.0);
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
@@ -80,7 +82,7 @@ void fragment() {
 	color = mix(color, mix(vec3(0.35, 0.65, 1.0), vec3(0.95, 1.0, 1.0), lick), flames * step(0.45, lick) * (0.12 + rim * 0.75));
 
 	// Versteinern von den Füßen nach oben, mit heller Kante
-	float is_stone = step(height, stone);
+	float is_stone = step(height, stone) * step(0.0, stone);
 	color = mix(color, vec3(0.62, 0.62, 0.6) * (0.35 + grey * 1.1), is_stone);
 	color = mix(color, vec3(0.95), step(0.0, stone) * step(abs(height - stone), 1.0) * 0.8);
 
@@ -91,5 +93,5 @@ void fragment() {
 	color = mix(color, flash_color.rgb, flash * flash_color.a);
 
 	float seen = step(height, reveal) * step(dissolve, hash(vec2(floor(p.x / 2.0), p.y)) * 0.98 + 0.01);
-	COLOR = vec4(color, base.a * opacity * seen * veil);
+	COLOR = vec4(color, base.a * opacity * seen * veil * step(p.y, waterline - 0.5));
 }

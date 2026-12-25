@@ -1,0 +1,271 @@
+{
+ "_hinweis": "Eigene Texte: Der Packesel ist im Kampf durchgegangen (combat/fight_donkey_flight.gd). \"found\" = er wird wiedergefunden, \"lost\" = er bleibt verschwunden und mit ihm seine Last. Darunter Landschaft (steppe Steppe, forest Wald, river Flussaue, swamp Sumpf, mountains Gebirge, water auf dem Wasser, town Ort, dungeon unter Tage) und Wetter (clear klar, clouds bewölkt, rain Regen, snow Schnee, any egal). Je Liste wird einer gewürfelt; es dürfen auch mehr als zwei sein. Nach Änderungen die Übersetzung nachziehen: python tools/lokalisierung.py pot, po en, dann godot/locale/en.po.",
+ "found": {
+  "steppe": {
+   "clear": [
+    "Der Himmel ist weit und das Land ist flach. Der graue Punkt, der dort hinten am Horizont Gras zupft, kann nur Euer Esel sein. Er lässt sich einfangen, als wäre nichts gewesen.",
+    "Ihr folgt der Spur aus niedergetretenem Gras durch die Sonne. Am Ende steht Euer Esel, bis zum Bauch in Disteln, und kaut. Er hatte offenbar keine Eile, zurückzukommen."
+   ],
+   "clouds": [
+    "Unter dem grauen Himmel sieht jeder Stein aus wie ein Esel. Der siebte Stein, den Ihr anlockt, wackelt mit den Ohren.",
+    "Der Wind trägt ein heiseres Iah über die Ebene. Ihr geht ihm nach und findet Euren Esel in einer Mulde, wo er sich vor dem Wind und wohl auch vor Euch versteckt hat."
+   ],
+   "rain": [
+    "Es regnet, und auf der ganzen Ebene gibt es genau einen Busch. Darunter steht Euer Esel und sieht Euch an, als wäre das Wetter Eure Schuld.",
+    "Der Regen hat die Hufspuren mit Wasser gefüllt. Ihr folgt der Kette kleiner Pfützen, bis an ihrem Ende ein tropfnasser Esel steht. Er schüttelt sich erst, als Ihr nah genug seid."
+   ],
+   "snow": [
+    "Im Schnee ist die Spur Eures Esels nicht zu übersehen: erst schnurgerade, dann in immer engeren Bögen. Nun steht er in der Mitte und weiß selbst nicht mehr, wohin er wollte.",
+    "Weiße Ebene, weißer Himmel, und dazwischen zwei lange Ohren mit Schneehäubchen. Euer Esel kommt Euch sogar entgegen. Allein war es ihm wohl zu kalt."
+   ]
+  },
+  "forest": {
+   "clear": [
+    "Sonnenflecken tanzen über den Waldboden, und in einem davon liegt Euer Esel und döst. Die Packtaschen hängen schief, aber es fehlt nichts.",
+    "Ihr müsst nur den abgerissenen Zweigen folgen. Euer Esel ist mit den Packtaschen zwischen zwei Buchen stecken geblieben und tut so, als wollte er genau dort stehen."
+   ],
+   "clouds": [
+    "Unter den Bäumen ist es so düster, dass Ihr Euren Esel eher hört als seht. Er schubbert sich an einer Eiche, und die Eiche ächzt.",
+    "Ein Eichelhäher schimpft ohne Unterlass. Als Ihr nachseht, worüber, steht Euer Esel unter seinem Baum und frisst in aller Ruhe die Eicheln."
+   ],
+   "rain": [
+    "Der Regen trommelt auf das Blätterdach. Unter der dicksten Tanne weit und breit ist es trocken, und genau dort steht Euer Esel. Für Euch rückt er kein Stück zur Seite.",
+    "Zwischen den nassen Stämmen riecht es nach Moos, Pilzen und ganz deutlich nach nassem Esel. Ihr geht der Nase nach und habt ihn bald am Strick."
+   ],
+   "snow": [
+    "Von einem Ast rutscht Schnee, und darunter schnaubt es empört. Euer Esel sieht aus wie gepudert und lässt sich nur zu gern wieder an den Strick nehmen.",
+    "Hasenspur, Fuchsspur, Eselsspur. Die letzte führt im Kreis um eine verschneite Fichte und endet bei Eurem Esel, der seinen eigenen Hufabdrücken nachläuft."
+   ]
+  },
+  "river": {
+   "clear": [
+    "Euer Esel steht bis zu den Knien im seichten Wasser, trinkt und betrachtet dabei sein Spiegelbild. Er scheint recht zufrieden mit dem, was er sieht.",
+    "Am Ufer wächst das Gras am saftigsten. Das weiß auch Euer Esel. Ihr findet ihn mit vollem Maul und einer Butterblume hinter dem Ohr."
+   ],
+   "clouds": [
+    "Grau ist der Fluss, grau der Himmel und grau der Esel. Hätte er nicht laut geniest, wärt Ihr glatt an ihm vorbeigelaufen.",
+    "Eine Schar Gänse zetert am Ufer. Mitten unter ihnen steht Euer Esel und sieht sehr erleichtert aus, als Ihr ihn dort herausholt."
+   ],
+   "rain": [
+    "Der Regen lässt den Fluss anschwellen, und das war Eurem Esel nicht geheuer. Er wartet am Ufer, genau dort, wo er hätte hinüberschwimmen müssen.",
+    "Unter einer alten Weide tropft es nur halb so schlimm wie überall sonst. Euer Esel hat das vor Euch herausgefunden und gibt seinen Platz ungern wieder her."
+   ],
+   "snow": [
+    "Am Ufer hat sich eine dünne Eisschicht gebildet. Euer Esel klopft mit dem Huf darauf, hört es knacken und erschrickt. Dann klopft er noch einmal. So findet Ihr ihn.",
+    "Der Schnee dämpft jedes Geräusch, nur der Fluss gluckst leise. Euer Esel steht am Wasser und hat Eiszapfen im Bart. Er folgt Euch, ohne zu murren."
+   ]
+  },
+  "swamp": {
+   "clear": [
+    "Selbst bei Sonnenschein ist der Sumpf kein schöner Ort. Euer Esel ist zur gleichen Ansicht gelangt: Er steht auf dem einzigen trockenen Fleck und rührt sich nicht.",
+    "Eine Wolke aus Mücken schwirrt über dem Schilf. Darunter schlägt ein Schwanz hin und her. Euer Esel war noch nie so froh, Euch zu sehen."
+   ],
+   "clouds": [
+    "Im trüben Licht seht Ihr zwei lange Ohren aus dem Schilf ragen. Sie drehen sich zu Euch, dann folgt der übrige Esel, schwarz vom Schlamm bis zum Bauch.",
+    "Es gluckst, es blubbert, es schmatzt. Nur das letzte Geräusch macht Euer Esel: Er hat zwischen den Tümpeln ein Büschel süßes Gras entdeckt."
+   ],
+   "rain": [
+    "Es regnet in den Sumpf, als wäre er noch nicht nass genug. Euer Esel steckt bis zu den Knien im Morast. Mit vereinten Kräften und viel Geschrei zieht Ihr ihn heraus.",
+    "Zwischen Regen und Froschkonzert erkennt Ihr ein klägliches Iah. Euer Esel steht auf einem Erdhügel, um den das Wasser steigt, und lässt sich widerstandslos holen."
+   ],
+   "snow": [
+    "Der Schnee verdeckt die Sumpflöcher, aber Euer Esel hat einen sicheren Pfad gefunden. Ihr müsst nur in seine Hufspuren treten, dann seid Ihr bei ihm.",
+    "Aus dem gefrorenen Schilf steigt eine kleine Atemwolke auf, dann noch eine. Dahinter steht Euer Esel und versucht, einen Rohrkolben zu fressen."
+   ]
+  },
+  "mountains": {
+   "clear": [
+    "Hoch über Euch, auf einem Felsvorsprung in der Sonne, steht Euer Esel und genießt die Aussicht. Wie er dort hinaufgekommen ist, bleibt sein Geheimnis. Herunter kommt er von allein.",
+    "Das Iah Eures Esels hallt von jeder Felswand wider. Ihr sucht in vier Richtungen, ehe Ihr die richtige findet. Er wartet hinter dem nächsten Felsen."
+   ],
+   "clouds": [
+    "Wolken hängen zwischen den Felsen, und Ihr tastet Euch voran. Plötzlich stößt Euch eine warme, feuchte Nase in den Rücken. Euer Esel hat Euch gefunden.",
+    "Steine kollern den Hang herab. Ihr greift schon zu den Waffen, da trottet Euer Esel um die Ecke, ein Büschel Bergkraut im Maul."
+   ],
+   "rain": [
+    "Der Regen rinnt in Bächen von den Felsen. Unter einem Überhang ist es trocken, und dort steht Euer Esel neben einer Bergziege. Die beiden scheinen sich gut zu verstehen.",
+    "Auf den nassen Steinen wagt Euer Esel keinen Schritt mehr. Ihr findet ihn mitten auf dem Steig, die Beine breit wie ein Melkschemel, und führt ihn Huf für Huf zurück."
+   ],
+   "snow": [
+    "Der Schnee liegt knietief, und Euer Esel ist nicht weit gekommen. Er steckt in einer Wehe, aus der nur Kopf und Packtaschen schauen, und lässt sich ausgraben.",
+    "Eine Hufspur führt auf den Grat hinauf und gleich wieder herunter. Der Wind dort oben war Eurem Esel wohl zu eisig. Er steht im Schutz der Felsen und zittert."
+   ]
+  },
+  "water": {
+   "clear": [
+    "Weit kann ein Esel hier nicht laufen. Ihr findet ihn hinter ein paar Kisten in der Sonne, wo er versucht, ein Tau zu fressen.",
+    "Es platscht, dann rudert etwas Graues mit langen Ohren durch die glitzernden Wellen. Mit einem Seil zieht Ihr Euren Esel wieder heraus. Er schüttelt sich über Euch allen aus."
+   ],
+   "clouds": [
+    "Graues Wasser, grauer Himmel, und hinter der Ladung ein grauer Rücken. Euer Esel hat sich so klein gemacht, wie es ein Esel eben kann.",
+    "Euer Esel starrt auf das trübe Wasser und das Wasser starrt zurück. Weiter ist er nicht geflohen. Er lehnt sich an Euch, sobald Ihr bei ihm seid."
+   ],
+   "rain": [
+    "Unter einer Plane zeichnen sich zwei lange Ohren ab. Der Kampf ist vorbei, der Regen nicht. Euer Esel lässt sich lange bitten, ehe er herauskommt.",
+    "Auf den nassen Planken ist Euer Esel ausgerutscht und hat sich hingesetzt. So sitzt er noch immer im Regen, würdevoll wie ein Ratsherr, bis Ihr ihm aufhelft."
+   ],
+   "snow": [
+    "Schnee fällt auf das dunkle Wasser und auf Euren Esel. Er steht ganz still zwischen den Kisten, und auf seinem Rücken liegt schon eine weiße Decke.",
+    "Euer Esel hat sich hinter die Ladung gedrängt, wo der eisige Wind nicht hinkommt. Ihr würdet gern bei ihm bleiben. Dann nehmt Ihr ihn doch am Strick."
+   ]
+  },
+  "town": {
+   "clear": [
+    "Zwei Straßen weiter ist ein Gedränge. In der Mitte steht Euer Esel und lässt sich von einer Schar Kinder mit Möhren füttern. Er trennt sich nur schwer von ihnen.",
+    "»Gehört der Euch?« Eine Frau zeigt auf Euren Esel, der ihre Wäsche von der Leine zupft. Ihr entschuldigt Euch, und sie nimmt ihm den Strumpf wieder ab."
+   ],
+   "clouds": [
+    "Unter dem grauen Himmel hat keiner Zeit für einen grauen Esel. Er steht unbeachtet neben den Zugtieren eines Fuhrmanns und frisst aus fremder Krippe.",
+    "Ein Gassenjunge hält Euren Esel am Strick. »Ist mir nachgelaufen«, sagt er. »Wirklich!« Der Esel sieht unschuldig aus, der Junge nicht. Aber es fehlt nichts."
+   ],
+   "rain": [
+    "Der Regen hat die Gassen leer gefegt. Nur unter einem Torbogen steht noch jemand: Euer Esel, trocken bis auf die Hufe und sichtlich stolz darauf.",
+    "Aus einem Stall klingt lautes Fluchen, dann ein lauteres Iah. Euer Esel hat dort Schutz vor dem Regen gesucht, und der Stallknecht schiebt ihn Euch nur zu gern hinaus."
+   ],
+   "snow": [
+    "In den verschneiten Gassen sind viele unterwegs, aber nur einer auf Hufen und in Schlangenlinien. Die Spur endet vor einer Backstube, wo Euer Esel die warme Luft genießt.",
+    "Ein Schneeball trifft Euren Esel, und er schreit so laut, dass Ihr ihn drei Gassen weit hört. Die Kinder laufen davon. Der Esel läuft diesmal zu Euch."
+   ]
+  },
+  "dungeon": {
+   "any": [
+    "Aus der Dunkelheit hallt ein Iah, das jedem Untoten Ehre machen würde. Mit klopfendem Herzen leuchtet Ihr um die Ecke. Zwei Augen, zwei lange Ohren: Es ist nur Euer Esel.",
+    "Weit ist Euer Esel nicht gekommen. Er steht in einer Sackgasse, die Nase an der Wand, und glaubt offenbar, dass Ihr ihn so nicht sehen könnt."
+   ]
+  }
+ },
+ "lost": {
+  "steppe": {
+   "clear": [
+    "Ihr seht meilenweit, und Ihr seht keinen Esel. Bis zum Abend sucht Ihr die Ebene ab. Dann gebt Ihr ihn verloren und hofft, dass er es gut hat, wo immer er ist.",
+    "Eine Staubwolke zieht dem Horizont entgegen und wird kleiner und kleiner. Ihr hättet nie gedacht, dass ein Esel so schnell und so lange laufen kann."
+   ],
+   "clouds": [
+    "Der Wind streicht über das Gras und kämmt jede Spur heraus. Ihr ruft, bis Ihr heiser seid. Antwort gibt nur eine Krähe.",
+    "Unter dem grauen Himmel verschwimmt die Ebene in der Ferne. Irgendwo dort läuft Euer Esel, grau auf grau. Ihr werdet ihn nicht wiedersehen."
+   ],
+   "rain": [
+    "Der Regen hat die Spur schon nach hundert Schritt verwaschen. Ihr sucht weiter, bis Ihr völlig durchnässt seid, und kehrt schließlich ohne Euren Esel um.",
+    "Zwischen den Regenschleiern glaubt Ihr zweimal, ihn zu sehen. Einmal ist es ein Strauch, einmal ein Stein. Dann ist da nur noch Regen."
+   ],
+   "snow": [
+    "Der Schnee fällt in dichten Flocken und deckt die Hufspuren zu, während Ihr ihnen folgt. Dann steht Ihr vor einer glatten, weißen Ebene. Euer Esel ist fort.",
+    "Weit draußen heult ein Wolf, und ein zweiter antwortet. Ihr sucht trotzdem weiter, bis die Kälte Euch zum Umkehren zwingt. Euren Esel findet Ihr nicht."
+   ]
+  },
+  "forest": {
+   "clear": [
+    "Ihr folgt den geknickten Zweigen bis zu einem Bach. Auf der anderen Seite beginnt keine neue Spur. Die Sonne scheint, die Vögel singen, und Euer Esel ist weg.",
+    "An einem Dornbusch hängt ein Büschel graues Fell, mehr nicht. Der Wald hat viele Wege, und Euer Esel hat einen genommen, den Ihr nicht findet."
+   ],
+   "clouds": [
+    "Unter den Bäumen wird es immer finsterer, je tiefer Ihr geht. Ein Knacken, ein Rascheln, dann Stille. Ihr kehrt um, bevor Ihr Euch selbst verlauft.",
+    "Ihr ruft, und der Wald verschluckt jedes Wort. Vielleicht hat Euer Esel Euch gehört. Vielleicht hat er sich auch entschieden, ein Waldesel zu werden."
+   ],
+   "rain": [
+    "Der Regen rauscht in den Blättern und übertönt jeden Laut. Auf dem aufgeweichten Boden steht in jeder Mulde Wasser. Welche davon ein Hufabdruck war, kann niemand mehr sagen.",
+    "Tropfnass kämpft Ihr Euch durchs Unterholz. Einmal hört Ihr weit weg ein Iah, dann nie wieder. Bei diesem Wetter findet Ihr hier keinen Esel mehr."
+   ],
+   "snow": [
+    "Neben den Hufspuren im Schnee laufen bald andere Spuren her, mit Pfoten und Krallen. An einem umgestürzten Baum enden alle. Ihr schaut lieber nicht genauer hin.",
+    "Lautlos fällt der Schnee zwischen den Stämmen und deckt alles zu, auch die letzte Spur Eures Esels. Der Wald steht still und verrät nichts."
+   ]
+  },
+  "river": {
+   "clear": [
+    "Die Hufspuren führen ins Wasser und auf der anderen Seite nicht wieder heraus. Der Fluss glitzert in der Sonne, als wüsste er von nichts.",
+    "Am anderen Ufer seht Ihr ihn noch einmal. Euer Esel schaut herüber, wackelt mit den Ohren und verschwindet hinter den Weiden. Als Ihr endlich drüben seid, ist er fort."
+   ],
+   "clouds": [
+    "Ihr sucht flussauf und flussab. Ein Fischer hat einen Esel gesehen, aber der war braun. Oder grau. Oder es war doch ein Reh. Ihr gebt auf.",
+    "Trübe zieht der Fluss dahin. Zwischen Schilf und Weiden gibt es tausend Verstecke, und Euer Esel hat offenbar das beste gefunden."
+   ],
+   "rain": [
+    "Der Fluss ist über die Ufer getreten, und wo vorhin noch die Spur war, steht jetzt Wasser. Ihr sucht, bis es zu gefährlich wird, und kehrt allein zurück.",
+    "Etwas Graues treibt in der braunen Flut vorbei. Es ist nur ein Baumstamm. Von Eurem Esel findet Ihr im strömenden Regen keine Spur."
+   ],
+   "snow": [
+    "Die Spur führt hinaus auf das dünne Eis am Ufer. Weiter wagt Ihr Euch nicht, und weiter könnt Ihr auch nichts erkennen. Euer Esel bleibt verschwunden.",
+    "Schneetreiben über dem Fluss. Ihr seht kaum das andere Ufer, geschweige denn einen Esel. Nach Stunden gebt Ihr mit klammen Fingern auf."
+   ]
+  },
+  "swamp": {
+   "clear": [
+    "Die Hufspuren führen von Grasinsel zu Grasinsel und enden vor einem Tümpel. Ein paar Blasen steigen auf und zerplatzen in der Sonne. Ihr nehmt die Hüte ab.",
+    "Libellen schwirren, Frösche quaken, und nirgends ein Esel. Ihr stochert mit langen Stöcken im Schilf, bis Euch die Mücken vertreiben."
+   ],
+   "clouds": [
+    "Irrlichter tanzen über dem Moor. Vielleicht ist Euer Esel einem davon nachgelaufen. Ihr seid klug genug, es ihm nicht gleichzutun.",
+    "Der Sumpf liegt grau und still unter den Wolken. Hinter jedem Schilfgürtel wartet der nächste, und jeder sieht aus wie der davor. Euer Esel ist in einem davon. In welchem, erfahrt Ihr nie."
+   ],
+   "rain": [
+    "Der Regen lässt die Tümpel ineinanderfließen, bis kein Weg mehr zu erkennen ist. Ihr ruft noch eine Weile in das Prasseln hinein. Der Sumpf gibt nichts zurück.",
+    "Bis zu den Hüften im Schlamm und bis auf die Haut durchnässt, seht Ihr ein, dass Euer Esel klüger war als Ihr: Er ist nicht mehr hier."
+   ],
+   "snow": [
+    "Der Schnee liegt glatt über dem Moor, bis auf ein einziges dunkles Loch, in das eine Hufspur führt. Ihr wartet lange. Dann geht Ihr weiter.",
+    "Über dem gefrorenen Schilf liegt Totenstille. Kein Schnauben, kein Hufschlag, nur Schnee. Ihr müsst Euren Esel dem Sumpf überlassen."
+   ]
+  },
+  "mountains": {
+   "clear": [
+    "Ihr sucht jeden Steig und jede Schlucht ab. Hoch oben kreist ein Adler, der sicher weiß, wo Euer Esel ist. Aber er sagt es Euch nicht.",
+    "Auf dem nackten Fels bleibt keine Spur zurück. Einmal seht Ihr auf einem fernen Grat einen grauen Punkt. Bis Ihr oben seid, ist er verschwunden."
+   ],
+   "clouds": [
+    "Wolken ziehen durch die Schluchten, und Ihr seht kaum die eigene Hand. Irgendwo poltern Steine, dann ist es still. Ihr müsst die Suche aufgeben.",
+    "Euer Rufen kommt von allen Felswänden zurück, nur Euer Esel kommt nicht. Vielleicht grast er schon bei den wilden Ziegen und hält sich für eine von ihnen."
+   ],
+   "rain": [
+    "Der Regen hat einen Teil des Steigs mit sich gerissen. Die Hufspuren führen bis an die Kante. Ihr schaut lange hinunter und seht nur Geröll und Wasser.",
+    "Sturzbäche donnern die Hänge herab und schneiden Euch den Weg ab. Auf welcher Seite Euer Esel steht, wisst Ihr nicht. Auf Eurer jedenfalls nicht."
+   ],
+   "snow": [
+    "Eine kleine Lawine hat den Pfad verschüttet, und mit ihm jede Spur. Ihr grabt, bis Ihr Eure Hände nicht mehr spürt. Euer Esel ist nicht da.",
+    "Der Schneesturm am Pass nimmt Euch die Sicht. Zwei Schritte vor Euch ist die Welt zu Ende, und Euer Esel ist irgendwo dahinter. Ihr müsst ihn ziehen lassen."
+   ]
+  },
+  "water": {
+   "clear": [
+    "Es platscht laut. Ihr seht noch, wie Euer Esel mit überraschend kräftigen Zügen auf das Ufer zuschwimmt und dort im Gebüsch verschwindet. Den holt Ihr nicht mehr ein.",
+    "Das Wasser glitzert friedlich in der Sonne. Ein einzelner Strick treibt darauf. Von dem Esel, der daran hing, ist nichts mehr zu sehen."
+   ],
+   "clouds": [
+    "Ihr sucht hinter jeder Kiste und unter jeder Plane. Euer Esel ist nicht mehr an Bord, und das graue Wasser verrät nicht, wann er gegangen ist.",
+    "Ein paar Ringe breiten sich auf dem trüben Wasser aus und verlaufen sich. Ihr ruft noch lange, aber es kommt keine Antwort."
+   ],
+   "rain": [
+    "Im prasselnden Regen hat keiner das Platschen gehört. Als Ihr merkt, dass Euer Esel fehlt, ist rundum nur noch aufgewühltes Wasser.",
+    "Regen von oben, Wellen von unten, und dazwischen kein Esel. Ihr haltet Ausschau, bis Euch das Wasser aus den Stiefeln läuft. Vergeblich."
+   ],
+   "snow": [
+    "Die Flocken fallen aufs Wasser und verschwinden, lautlos, eine nach der anderen. So ist wohl auch Euer Esel verschwunden. Niemand hat es bemerkt.",
+    "Hufspuren im Schnee führen bis zum Rand und nicht zurück. Ihr leuchtet auf das schwarze, eisige Wasser hinaus. Dort ist nichts mehr."
+   ]
+  },
+  "town": {
+   "clear": [
+    "Ihr fragt an jeder Ecke. Der Esel lief nach Norden, sagt der eine. Nach Süden, sagt der andere. »Welcher Esel?«, fragt ein dritter und hat es plötzlich eilig.",
+    "Ein so schöner Tag, und so viele Leute unterwegs. Einer davon ist jetzt offenbar stolzer Besitzer eines Esels. Ihr seid es nicht mehr."
+   ],
+   "clouds": [
+    "In einem Hinterhof findet Ihr den durchgeschnittenen Strick. Dieben ist ein herrenloser Esel gerade recht gekommen. Gesehen hat natürlich niemand etwas.",
+    "Ihr klopft an Ställe, Schuppen und Tore. Überall graue Gesichter unter grauem Himmel und überall dasselbe Achselzucken. Euer Esel bleibt verschwunden."
+   ],
+   "rain": [
+    "Bei diesem Regen ist niemand auf der Straße, den Ihr fragen könntet. Die Hufspuren im Schlamm enden an einem offenen Tor, dahinter ist alles grau.",
+    "Ihr lauft durch die nassen Gassen und ruft nach einem Esel, der keinen Namen hat. Irgendwo geht ein Fenster auf, jemand verbittet sich den Lärm, und das Fenster geht wieder zu. Mehr erreicht Ihr nicht."
+   ],
+   "snow": [
+    "Die Hufspuren mischen sich mit Wagenspuren, Stiefeln und Schlittenkufen. Am Markt ist der Schnee ein einziger Matsch, und Ihr steht ratlos mittendrin.",
+    "Die Spur führt durch den Schnee in eine Gasse, und dort gehen plötzlich Stiefelabdrücke neben den Hufen her. Vor einem verschlossenen Hoftor endet beides. Niemand öffnet Euch."
+   ]
+  },
+  "dungeon": {
+   "any": [
+    "Hufschläge hallen durch die Gänge, erst nah, dann fern, dann gar nicht mehr. Ihr lauscht noch lange in die Dunkelheit. Was immer dort unten haust, hat nun einen Esel.",
+    "Ihr leuchtet in jeden Winkel und findet nur einen Hufabdruck im Staub. Er zeigt in einen Gang, aus dem es kalt heraufweht. Von Eurem Esel hört Ihr nichts mehr."
+   ]
+  }
+ }
+}

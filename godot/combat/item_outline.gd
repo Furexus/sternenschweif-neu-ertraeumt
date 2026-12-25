@@ -45,6 +45,7 @@ func _draw() -> void:
 			texture = figure.sprite_frames.get_frame_texture(figure.animation, figure.frame)
 		offset = figure.offset
 		flipped = figure.flip_h
+		(material as ShaderMaterial).set_shader_parameter(&"waterline", FightWaterline.SURFACE if FightWaterline.depth(figure) > 0.0 else 1000.0)
 	if texture == null:
 		return
 	var color := Color.WHITE if highlighted else COLOR_DIM.lerp(COLOR_BRIGHT, 0.5 - 0.5 * cos(_time * TAU / PULSE_SECONDS))

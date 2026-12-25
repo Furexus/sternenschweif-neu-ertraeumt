@@ -345,7 +345,7 @@ func next_round() -> void:
 
 # --- Anzeige --------------------------------------------------------------------------------------------------------------
 
-## Wer im Wasser steht, steckt bis zu den Knien darin (`FightWaterline`)
+## Wer im Wasser steht, steckt bis zum Bauch darin (`FightWaterline`)
 func update() -> void:
 	var ground := screen.battlefield.get_node_or_null("%Ground") as FightGround
 	if ground == null or not ground.has_deep_water():

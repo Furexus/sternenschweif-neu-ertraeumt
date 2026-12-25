@@ -7,7 +7,7 @@ const SHADER := preload("res://combat/magic/figure_hull.gdshader")
 const DEFAULTS := {
 	&"rim_color": Color(0, 0, 0, 0), &"rim_pulse": 0.0, &"tint": Color(0, 0, 0, 0), &"opacity": 1.0, &"scales": 0.0,
 	&"flames": 0.0, &"flash_color": Color.WHITE, &"flash": 0.0, &"stone": -1.0, &"reveal": 1000.0, &"scan": -1.0,
-	&"dissolve": 0.0, &"ghost": 0.0,
+	&"dissolve": 0.0, &"ghost": 0.0, &"waterline": 1000.0,
 }
 
 

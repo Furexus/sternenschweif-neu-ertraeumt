@@ -152,6 +152,13 @@ def _credits(daten):
             yield from zeile.split("|")
 
 
+def _eselsuche(daten):
+    for ausgang in ("found", "lost"):
+        for wetter in daten.get(ausgang, {}).values():
+            for texte in wetter.values():
+                yield from texte
+
+
 def _eigene_themen(daten):
     for thema in daten.get("topics", []):
         yield thema["name"]
@@ -161,7 +168,8 @@ def _eigene_themen(daten):
                 yield from texte
 
 
-JSON_TEXTE = {"data/dsa/dialogs/own_topics.json": _eigene_themen, "data/texts/spell_descriptions.json": _zaubertooltips, "data/credits_port.json": _credits}
+JSON_TEXTE = {"data/texts/pack_donkey_flight.json": _eselsuche,
+              "data/dsa/dialogs/own_topics.json": _eigene_themen, "data/texts/spell_descriptions.json": _zaubertooltips, "data/credits_port.json": _credits}
 
 
 def sammeln():

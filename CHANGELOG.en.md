@@ -38,8 +38,12 @@ Enemies and the computer fight behave more believably, the pack donkey comes to 
 - **Doors, ice and powder kegs:** All figures controlled by the AI steer around ice and powder kegs. They open doors when the way round would be
   much longer (animals, the undead and large creatures do not). Heroes with fire spells ignite kegs that only enemies are standing near.
 - **Water in combat:** Enemies, and heroes in a computer fight, walk around water unless the detour is too long. Animals never enter it.
+  Anyone standing in water is submerged up to the belly.
+- **Loot and saddlebags in the inventory:** The scroll is a little wider and no longer has dark remnants around its edge.
 - **The pack donkey in combat:** It is slower when heavily loaded. It ambles about when there is no danger and often bolts when it is hurt.
   The spells Meekness and Master/Animals calm it.
+- **A bolted pack donkey:** You look for it after the fight. Usually you find it again; now and then it stays missing, load and all. Over a hundred
+  short texts tell what happens, depending on landscape and weather.
 - Enemies hardly notice the pack donkey any more unless they stand right next to it. Once a hero hurts them, they leave it alone.
 - If the pack donkey dies, you can share out its load even after fleeing.
 - **Honours in Lowangen:** As in the original, the magistrate speaks both lines during the film, with the text below the picture.
