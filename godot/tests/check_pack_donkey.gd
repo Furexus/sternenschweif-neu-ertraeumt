@@ -198,6 +198,10 @@ func _check_topics() -> void:
 	Settings.rules.no_pack_donkey = false
 
 
+func _opaque(image: Image, at: Vector2) -> bool:
+	return Rect2i(Vector2i.ZERO, image.get_size()).has_point(Vector2i(at)) and image.get_pixelv(Vector2i(at)).a > 0.0
+
+
 func _check_panel() -> void:
 	print("Inventar und graue Leiste")
 	var donkey := _fresh()
@@ -232,14 +236,15 @@ func _check_panel() -> void:
 			for x in range(int(rect.position.x), int(rect.end.x)):
 				covered += int(panel.covers(Vector2(x, y)))
 		_expect(covered == 0, "%s liegt frei (%d Pixel verdeckt, %s)" % [free, covered, rect])
-	# Die Lederlasche verdeckt, was vom Schwert links neben der Schriftrolle übrig bliebe
+	# Das ausgerollte Ende der oberen Rolle verdeckt, was vom Schwert links neben der Schriftrolle übrig bliebe
 	var sword := screen.get_node("Layout/Sword") as TextureRect
 	var blade := sword.texture.get_image()
-	var strap := (panel.get_node("%Strap") as Control).get_global_rect()
+	var end := panel.get_node("%RollEnd") as Control
+	var cover := (end.get_node("Image") as TextureRect).texture.get_image()
 	var left := 0
 	for y in blade.get_height():
 		for x in int(panel.global_position.x - sword.global_position.x):
-			left += int(blade.get_pixel(x, y).a > 0.0 and not strap.grow(-1).has_point(sword.global_position + Vector2(x, y)))
+			left += int(blade.get_pixel(x, y).a > 0.0 and not _opaque(cover, sword.global_position + Vector2(x, y) - end.global_position))
 	_expect(left == 0, "Schwert links neben der Schriftrolle verdeckt (%d Pixel frei)" % left)
 	var board := (panel.get_node("%LootTab") as TextureButton).texture_normal
 	panel.set_extended(false, false)

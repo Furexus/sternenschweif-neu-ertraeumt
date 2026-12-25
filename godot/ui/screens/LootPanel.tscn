@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/loot_board.png" id="3_arrow"]
 [ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/scroll_rail.png" id="4_rail"]
 [ext_resource type="Script" path="res://ui/screens/scroll_paper.gd" id="5_scroll"]
-[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/scroll_strap.png" id="6_strap"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/scroll_end.png" id="6_end"]
 
 [sub_resource type="StyleBoxEmpty" id="btn_focus"]
 
@@ -187,23 +187,21 @@ offset_bottom = 188.0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_arrow")
 
-[node name="Strap" type="Control" parent="."]
+[node name="RollEnd" type="Control" parent="."]
 unique_name_in_owner = true
 clip_contents = true
 layout_mode = 0
-offset_left = -17.0
-offset_top = 19.0
-offset_right = 7.0
-offset_bottom = 35.0
+offset_left = -27.0
+offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Leather" type="TextureRect" parent="Strap"]
+[node name="Image" type="TextureRect" parent="RollEnd"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -24.0
-offset_bottom = 16.0
+offset_left = -27.0
+offset_bottom = 40.0
 grow_horizontal = 0
 mouse_filter = 2
-texture = ExtResource("6_strap")
+texture = ExtResource("6_end")

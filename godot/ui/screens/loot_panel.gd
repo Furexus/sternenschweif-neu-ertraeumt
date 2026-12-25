@@ -24,10 +24,10 @@ const DONKEY_BOARD_HOVER := preload("res://assets/eigen/ui/character_screen/donk
 ## Lage des Brettchens: eingefahren an der Kante des Rucksacks, ausgefahren auf der Schiene der Schriftrolle
 const TAB_CLOSED := 4.0
 const TAB_OPEN := 146.0
-## Lederlasche: klappt ausgefahren nach links auf den Rucksack und verdeckt dort die Parierstange des Schwerts
-const STRAP_RIGHT := 7.0
-const STRAP_WIDTH := 24.0
-const STRAP_SECONDS := 0.1
+## Zerknittertes Ende der oberen Rolle: rollt sich ausgefahren nach links auf den Rucksack und verdeckt dort die Parierstange
+## des Schwerts
+const ROLL_END_WIDTH := 27.0
+const ROLL_END_SECONDS := 0.1
 
 var entries: Array[ItemStack] = []
 var extended := false
@@ -38,7 +38,7 @@ var donkey: PackDonkey
 @onready var _paper: ScrollPaper = %Paper
 @onready var _grid: GridContainer = %LootGrid
 @onready var _tab: TextureButton = %LootTab
-@onready var _strap: Control = %Strap
+@onready var _roll_end: Control = %RollEnd
 var _slots: Array[Panel] = []
 var _tween: Tween
 
@@ -98,23 +98,23 @@ func set_extended(on: bool, animate := true) -> void:
 		_tween.kill()
 	if animate and is_inside_tree():
 		_tween = create_tween()
-		if not on:   # erst die Lasche lösen, dann einfahren
-			_tween.tween_method(_fold_strap, _strap.size.x, 0.0, STRAP_SECONDS)
+		if not on:   # erst das Ende einrollen, dann einfahren
+			_tween.tween_method(_unroll_end, _roll_end.size.x, 0.0, ROLL_END_SECONDS)
 		_tween.tween_property(_slide, "position:x", target, SLIDE_SECONDS)
 		_tween.parallel().tween_property(_tab, "position:x", tab_x, SLIDE_SECONDS)
 		if on:
-			_tween.tween_method(_fold_strap, 0.0, STRAP_WIDTH, STRAP_SECONDS)
+			_tween.tween_method(_unroll_end, 0.0, ROLL_END_WIDTH, ROLL_END_SECONDS)
 	else:
 		_slide.position.x = target
 		_tab.position.x = tab_x
-		_fold_strap(STRAP_WIDTH if on else 0.0)
+		_unroll_end(ROLL_END_WIDTH if on else 0.0)
 
 
-## Die Lasche ist `width` Pixel weit nach links aufgeklappt (0: eingerollt)
-func _fold_strap(width: float) -> void:
-	_strap.visible = width >= 1.0
-	_strap.size.x = roundf(width)
-	_strap.position.x = STRAP_RIGHT - _strap.size.x
+## Das Ende der oberen Rolle ist `width` Pixel weit nach links ausgerollt
+func _unroll_end(width: float) -> void:
+	_roll_end.visible = width >= 1.0
+	_roll_end.size.x = roundf(width)
+	_roll_end.position.x = -_roll_end.size.x
 
 
 func is_empty() -> bool:
