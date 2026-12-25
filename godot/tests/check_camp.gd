@@ -590,6 +590,15 @@ func _check_time_passing() -> void:
 	await mode._pass_to(target)
 	_expect("zwei Stunden über mehrere Bilder, endet genau am Ziel", [Engine.get_process_frames() - frames > 2,
 		clock.now()], [true, target])
+	# Tempo aus den Optionen: dieselben Stunden dreimal so schnell
+	CampMode.night_ms_per_hour = 300
+	var taken: Array[int] = []
+	for speed: float in [1.0, 3.0]:
+		Settings.sleep_speed = speed
+		var from := Time.get_ticks_msec()
+		await mode._pass_to(clock.now() + 3 * Clock.HOUR_SECONDS)
+		taken.append(Time.get_ticks_msec() - from)
+	_expect("Tempo beim Schlafen: Faktor 3 (%d ms statt %d ms)" % [taken[1], taken[0]], taken[1] < taken[0] * 0.6, true)
 	CampMode.night_ms_per_hour = 0
 	Ui.dialogs = Dialogs.new()
 	mode.queue_free()

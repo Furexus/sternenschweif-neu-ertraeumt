@@ -5,6 +5,21 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.1] – 2026-12-25
+
+### Neu
+
+- **Tempo einstellen:** Unter Optionen → Spiel lässt sich eintippen, wievielmal so schnell die Zeit beim Schlafen und auf der Reise abläuft.
+
+### Geändert
+
+- **Schlafen und Reisen gehen schneller:** beim Schlafen dreimal, auf der Reise zweimal so schnell wie bisher.
+- **Inventar:** Holzknöpfe statt der gelben Pfeile, auch am Beutefach und beim Packesel.
+- **Geräusche** sind 3 dB lauter. Musik und Sprache bleiben, wie sie waren.
+- **Kampffeld:** Bäume und Mauern ragen links und rechts nicht mehr über den Bildrand hinaus.
+- **Neues Spiel:** mehr Abstand zwischen den Fragen.
+- **Portraits** von Melina und Arva von Harben ausgebessert.
+
 ## [0.9.3.0] – 2026-12-25
 
 ### Neu

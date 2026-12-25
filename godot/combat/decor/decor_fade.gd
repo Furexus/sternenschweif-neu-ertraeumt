@@ -13,9 +13,14 @@ const MOST := 24
 const MARGIN := Vector2(9, 8)
 const SAMPLE := 2
 const LAYERS: Array[String] = ["%Objects", "%Masonry", "%Decor"]
+## Ebenen am Boden: nur am Bildrand abgeschnitten
+const FLAT_LAYERS: Array[String] = ["Board/FlatObjects", "Board/FlatDecor"]
+const NO_LIMITS := Vector4(-100000, -100000, 100000, 100000)
 
 var _scene: FightScene
 var _material: ShaderMaterial
+var _flat_material: ShaderMaterial
+var _view := NO_LIMITS
 var _dirty := true
 ## Je Kachel [Fußpunkt y, Lage auf dem Brett, Lage im Atlas, Bildpunkte]
 var _tiles: Array = []
@@ -45,6 +50,11 @@ func update(scene: FightScene, delta: float) -> void:
 			spots.append(Vector4(middle.x, middle.y, (to_canvas * figure.position).y, strength * strength * (3.0 - 2.0 * strength)))
 			radii.append((area.size / 2.0 + MARGIN) * to_canvas.get_scale())
 	_material.set_shader_parameter(&"count", spots.size())
+	var view := view_limits(scene)
+	if view != _view:
+		_view = view
+		for material: ShaderMaterial in [_material, _flat_material]:
+			material.set_shader_parameter(&"view", view)
 	if not spots.is_empty():
 		spots.resize(MOST)
 		radii.resize(MOST)
@@ -59,6 +69,15 @@ func update(scene: FightScene, delta: float) -> void:
 			last_left[figure] = _last[figure]
 		_strength = strength_left
 		_last = last_left
+
+
+## Rand des Kampfbilds auf der Leinwand (links, oben, rechts, unten): Bäume und Mauern enden links und rechts an den 320
+## Bildpunkten des Originals, nach oben und unten dürfen sie hinausragen (Nutzervorgabe 25.12.2026); mit der Umgebung (A130) ohne Grenze
+static func view_limits(scene: FightScene) -> Vector4:
+	if scene.has_node(FightSurroundings.NAME):
+		return NO_LIMITS
+	var area := scene.get_global_transform() * Rect2(Vector2.ZERO, FightGround.SIZE)
+	return Vector4(area.position.x, NO_LIMITS.y, area.end.x, NO_LIMITS.w)
 
 
 ## Liegt ein spürbarer Teil der Figur unter Objekten oder Dekoration, die vor ihr stehen?
@@ -105,6 +124,13 @@ func _attach(scene: FightScene) -> void:
 	_last.clear()
 	_material = ShaderMaterial.new()
 	_material.shader = SHADER
+	_flat_material = ShaderMaterial.new()
+	_flat_material.shader = SHADER
+	_view = NO_LIMITS
+	for layer_name: String in FLAT_LAYERS:
+		var flat := scene.get_node_or_null(layer_name) as TileMapLayer
+		if flat != null and flat.material == null:
+			flat.material = _flat_material
 	for layer_name: String in LAYERS:
 		var layer := scene.get_node_or_null(layer_name) as TileMapLayer
 		if layer == null or layer.tile_set == null:

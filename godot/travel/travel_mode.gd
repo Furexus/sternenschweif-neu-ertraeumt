@@ -670,6 +670,7 @@ func apply_debug() -> void:
 	_labels.show_places_and_events = Settings.travel_labels
 	_labels.show_junctions = Settings.travel_junction_ids
 	controller.ms_per_day = Settings.travel_day_ms if Settings.travel_day_ms > 0 else _scene_day_ms
+	controller.speed_factor = 1.0 if Settings.travel_day_ms > 0 else Settings.travel_speed
 	_refresh_routes()
 
 

@@ -25,7 +25,7 @@ const DISPLAY_KEYS: PackedStringArray = ["hd_portraits", "hd_textures", "sky_sty
 const AUDIO_KEYS: PackedStringArray = ["music_volume", "sfx_volume", "ambience_volume", "voice_volume", "music_on", "sfx_on",
 	"ambience_on", "voice_on", "subtitles", "sound_levels", "sounds_off", "sound_presets"]
 const GAME_KEYS: PackedStringArray = ["language", "text_speed", "fight_speed", "auto_fight_speed", "tooltips", "icon_tooltips",
-	"shop_style", "dice_seed_mode", "dice_seed", "auto_update", "auto_update_asked"]
+	"shop_style", "dice_seed_mode", "dice_seed", "sleep_speed", "travel_speed", "auto_update", "auto_update_asked"]
 ## Quellsprache der eigenen Texte (msgid in `godot/locale/*.po`, G17) und Rückfall der Originaltexte
 const SOURCE_LANGUAGE := "de"
 const DEBUG_KEYS: PackedStringArray = ["gif_fps", "gif_frames", "travel_reveal", "travel_labels", "travel_junction_ids",
@@ -183,6 +183,9 @@ var auto_fight_speed := Speed.TURBO
 enum DiceSeed { CHANGING, WITH_SAVE, FIXED }
 var dice_seed_mode := DiceSeed.CHANGING
 var dice_seed := 1994
+## Wievielmal so schnell wie bis 0.9.3.0 die Zeit beim Schlafen (Lager, Herberge) und auf der Reise abläuft (Rückmeldung eines Testspielers 25.12.2026)
+var sleep_speed := 3.0
+var travel_speed := 2.0
 ## GIF-Aufnahme der Debug-Konsole (F11, `GifRecorder`; Befehl `gif`): Bilder je Sekunde und Länge in Bildern
 var gif_fps := 10
 var gif_frames := 20

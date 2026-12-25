@@ -42,6 +42,8 @@ const THUNDER_WEATHER := 4
 
 ## Anzeigedauer eines Spieltags in Millisekunden (ein Takt = ms_per_day / 144)
 @export var ms_per_day := 24000
+## Tempo aus den Optionen (`Settings.travel_speed`), nicht mit der Debug-Vorgabe `travel speed`
+var speed_factor := 1.0
 
 var world_map: WorldMap
 var party: Party
@@ -342,7 +344,7 @@ func _process(delta: float) -> void:
 
 
 func _tick_ms() -> float:
-	return maxf(float(ms_per_day) / TICKS_PER_DAY, 1.0)
+	return maxf(float(ms_per_day) / TICKS_PER_DAY / speed_factor, 1.0)
 
 
 func _show(messages: Array[String]) -> void:

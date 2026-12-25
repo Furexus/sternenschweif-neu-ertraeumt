@@ -50,6 +50,7 @@ func _ready() -> void:
 		await _shot(names[i])
 	await _check_resolutions(options)
 	await _check_keys(options, menu)
+	_check_speeds(options)
 	await _check_search(options)
 	# Spielmodus jederzeit umstellbar (PT42): zu „Anfänger“ verteilt der Computer das Offene
 	var mode_before := GameState.game_mode
@@ -220,6 +221,19 @@ func _check_keys(options: OptionsMenu, menu: Node) -> void:
 
 ## PT50: Suche über alle Reiter – Treffer mit Reiter und Name, auch über den Hinweis; Klick zeigt den Reiter; leeres
 ## Suchfeld zurück zum vorigen Reiter; nichts gefunden
+## Faktor eintippen, ohne Eingabetaste; mit Komma und über der Grenze
+func _check_speeds(options: OptionsMenu) -> void:
+	for pair: Array in [["%SleepSpeed", "sleep_speed"], ["%TravelSpeed", "travel_speed"]]:
+		var box: SpinBox = options.get_node(pair[0])
+		var before: float = Settings.get(pair[1])
+		_expect(is_equal_approx(box.value, before), "%s zeigt den Wert (%s)" % [pair[1], box.get_line_edit().text])
+		for entry: Array in [["7,5", 7.5], ["4.2", 4.2], ["900", 50.0]]:
+			box.get_line_edit().text = entry[0]
+			box.apply()
+			_expect(is_equal_approx(Settings.get(pair[1]), entry[1]), "%s: „%s“ eingetippt" % [pair[1], entry[0]])
+		box.value = before
+
+
 func _check_search(options: OptionsMenu) -> void:
 	options.show_page(1)
 	var search: LineEdit = options.get_node("%Search")

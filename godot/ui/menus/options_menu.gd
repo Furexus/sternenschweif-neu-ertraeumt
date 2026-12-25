@@ -146,6 +146,10 @@ func _ready() -> void:
 	%SeedValue.value_changed.connect(func(value: float) -> void:
 		if not _filling:
 			Settings.dice_seed = roundi(value))
+	for pair in [[%SleepSpeed, "sleep_speed"], [%TravelSpeed, "travel_speed"]]:
+		(pair[0] as SpinBox).value_changed.connect(func(value: float) -> void:
+			if not _filling:
+				Settings.set(pair[1], value))
 	# Spielmodus jederzeit umstellbar (PT42); zu „Anfänger“ verteilt der Computer gleich alles Offene
 	for item: String in GAME_MODES:
 		%GameMode.add_item(I18n.t(item))
@@ -174,7 +178,7 @@ func _ready() -> void:
 		1: ["display/fullscreen", "display/resolution", "display/all_resolutions", "display/resizable_window",
 			"display/hd_portraits", "display/hd_textures", "display/sky_style", "display/dungeon_light", "display/fire_style", "display/spell_style", "display/palette_limit",
 			"display/extended_animations", "display/native_animation_size", "display/equip_animations"],
-		2: ["game/language", "game/text_speed", "game/fight_speed", "game/auto_fight_speed", "game/tooltips", "game/icon_tooltips", "game/auto_update",
+		2: ["game/language", "game/text_speed", "game/fight_speed", "game/auto_fight_speed", "game/sleep_speed", "game/travel_speed", "game/tooltips", "game/icon_tooltips", "game/auto_update",
 			"game/shop_style", "game/dice_seed_mode", "game/dice_seed"],
 		3: ["display/check_dice", "display/check_dice_sound", "display/hidden_checks_open"],
 		4: Array(Settings.rules.option_names() + RuleOptions.VALUE_NAMES).map(func(n: StringName) -> String:
@@ -223,6 +227,8 @@ func is_dirty() -> bool:
 func back() -> void:
 	if _busy:
 		return
+	for box: SpinBox in [%SeedValue, %SleepSpeed, %TravelSpeed]:
+		box.apply()   # eingetippt, aber noch nicht bestätigt
 	_stop_capture()
 	_stop_preview()
 	if is_dirty():
@@ -360,6 +366,8 @@ func _fill() -> void:
 			[%AutoFightSpeed, "auto_fight_speed"], [%SeedMode, "dice_seed_mode"]]:
 		(pair[0] as OptionButton).select(int(Settings.get(pair[1])))
 	%SeedValue.set_value_no_signal(Settings.dice_seed)
+	%SleepSpeed.set_value_no_signal(Settings.sleep_speed)
+	%TravelSpeed.set_value_no_signal(Settings.travel_speed)
 	%SeedValue.editable = Settings.dice_seed_mode == Settings.DiceSeed.FIXED
 	%Preset.select(Settings.rules.preset())
 	%GameMode.select(GameState.game_mode)

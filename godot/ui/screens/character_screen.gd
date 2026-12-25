@@ -16,7 +16,7 @@ class_name CharacterScreen
 @onready var _energy_bars: EnergyBars = %EnergyBars
 @onready var _arrow_left: TextureButton = %ArrowLeft
 @onready var _arrow_right: TextureButton = %ArrowRight
-## Blinken des kleinen Pfeils am getragenen Gegenstand: Takt, welcher gelbe Pfeil unter der Maus ist, gerade sichtbar
+## Blinken des kleinen Pfeils am getragenen Gegenstand: Takt, welcher Holzpfeil unter der Maus ist, gerade sichtbar
 var _arrow_blink := Timer.new()
 var _hover_arrow := -1
 var _arrow_shown := false
@@ -57,7 +57,7 @@ var _loot_heroes: Array[Hero] = []
 ## hochskalierten Spielgrafik. `_cursor_texture()` skaliert deshalb selbst
 ## mit, per Nearest-Neighbor wie ueberall sonst im Projekt.
 const CURSOR_SCALE := 3
-## Über den gelben Pfeilen (Gegenstand einem anderen Helden geben) blinkt über dem Gegenstand ein kleiner Pfeil
+## Über den Holzpfeilen (Gegenstand einem anderen Helden geben) blinkt über dem Gegenstand ein kleiner Pfeil
 ## (MOUSE.NVF 1 links, 2 rechts; nicht im Original): Bilder, Abstand zum Gegenstand und Blinktakt
 const CARRY_ARROWS := ["res://assets/nlt/ui/mouse/001.png", "res://assets/nlt/ui/mouse/002.png"]
 const CARRY_ARROW_GAP := 1
@@ -1176,7 +1176,7 @@ func _open_journal() -> void:
 ##   zweiter Druck auf einem Slot ihn platziert. Rechtsklick oder Esc
 ##   waehrenddessen bricht ab, statt das Kontextmenu zu oeffnen (siehe `_input()`).
 ##
-## Mit dem Gegenstand in der Hand blaettern die gelben Pfeile zum naechsten Helden: so geht er an
+## Mit dem Gegenstand in der Hand blaettern die Holzpfeile zum naechsten Helden: so geht er an
 ## einen anderen Helden ueber (beider Last und BP rechnet `Hero.set_slot` neu). Auf Koerperplaetzen
 ## gelten die Regeln des Originals (`ItemRules.body_slot_error`: Klasse, Platz, Zweihaender); gleiche stapelbare
 ## Gegenstaende werden zusammengelegt (hoechstens 99). Doppelklick, Shift+Klick oder das Rechtsklick-Menü
@@ -1379,7 +1379,7 @@ func carry_new_item(item: Item, count := 1) -> void:
 
 
 ## Mauszeiger = der getragene Gegenstand, Mittelpunkt als Hotspot; mit `arrow` (0 links, 1 rechts) steht darüber ein
-## kleiner Pfeil. Die gelben Pfeile zeigen dabei den normalen Zeiger (also den Gegenstand) statt der Hand.
+## kleiner Pfeil. Die Holzpfeile zeigen dabei den normalen Zeiger (also den Gegenstand) statt der Hand.
 func _set_carry_cursor(arrow := -1) -> void:
 	for button: TextureButton in [_arrow_left, _arrow_right]:
 		button.mouse_default_cursor_shape = Control.CURSOR_ARROW
@@ -1401,7 +1401,7 @@ func _set_carry_cursor(arrow := -1) -> void:
 	Input.set_custom_mouse_cursor(texture, Input.CURSOR_ARROW, hotspot * CURSOR_SCALE)
 
 
-## Maus über einem gelben Pfeil (0 links, 1 rechts, −1 = weg): beim Tragen blinkt der kleine Pfeil
+## Maus über einem Holzpfeil (0 links, 1 rechts, −1 = weg): beim Tragen blinkt der kleine Pfeil
 func _on_arrow_hover(arrow: int) -> void:
 	_hover_arrow = arrow
 	_arrow_shown = false

@@ -1170,14 +1170,14 @@ static func debug_command(args: String) -> String:
 	return "Lagernächte: %s" % (DEBUG_NIGHTS[debug_night] if not debug_night.is_empty() else "ausgewürfelt (random)")  # NO_TRANSLATE
 
 
-## Die Zeit läuft sichtbar bis `target` (`night_ms_per_hour`; ohne Szenenbaum oder mit 0 springt sie)
+## Die Zeit läuft sichtbar bis `target` (`night_ms_per_hour` geteilt durch `Settings.sleep_speed`; ohne Szenenbaum oder mit 0 springt sie)
 func _pass_to(target: int) -> void:
 	while World.clock.now() < target:
 		if night_ms_per_hour <= 0 or not is_inside_tree():
 			World.clock.advance(target - World.clock.now())
 			return
 		await get_tree().process_frame
-		var step := int(get_process_delta_time() * 1000.0 / night_ms_per_hour * Clock.HOUR_SECONDS)
+		var step := int(get_process_delta_time() * 1000.0 / night_ms_per_hour * Settings.sleep_speed * Clock.HOUR_SECONDS)
 		World.clock.advance(clampi(step, 1, target - World.clock.now()))
 
 

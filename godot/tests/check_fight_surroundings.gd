@@ -47,6 +47,38 @@ func _check_rules() -> void:
 		_expect(rules.preset() == (RuleOptions.Preset.CUSTOM if which == RuleOptions.Preset.DSA2 else which), "Voreinstellung mit Umgebung")
 
 
+## Ohne Umgebung endet das Kampfbild links und rechts an seinem Rand (320 breit): Bäume, Mauern und Dekoration ragen nicht zur
+## Seite hinaus, nach oben schon
+func _check_edge(number: int, screen: FightScreen) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var scene := screen.battlefield
+	var layers := (DecorFade.LAYERS + DecorFade.FLAT_LAYERS).map(func(path: String) -> Node: return scene.get_node_or_null(path)) \
+		.filter(func(node: Node) -> bool: return node != null)
+	(screen.get_node("Background") as CanvasItem).self_modulate = Color(0, 0, 0, 0)
+	var images: Array[Image] = []
+	for step in 3:   # mit Dekoration; ohne; mit, aber ohne Grenze (Gegenprobe)
+		for layer: CanvasItem in layers:
+			layer.visible = step != 1
+			if step == 2:
+				layer.material.set_shader_parameter(&"view", DecorFade.NO_LIMITS)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		images.append(get_viewport().get_texture().get_image())
+	var inside := Rect2i(scene.get_global_transform() * Rect2(Vector2.ZERO, FightGround.SIZE))
+	var beyond := [0, 0]
+	for x in images[0].get_width():
+		for y in images[0].get_height():
+			if x < inside.position.x or x >= inside.end.x:
+				for i in 2:
+					beyond[i] += int(images[i * 2].get_pixel(x, y) != images[1].get_pixel(x, y))
+	_expect(beyond[0] == 0, "Brett %d: nichts ragt zur Seite hinaus (ohne Grenze %d Bildpunkte)" % [number, beyond[1]])
+	print("Brett %d: %d Bildpunkte seitlich abgeschnitten" % [number, beyond[1]])
+	(screen.get_node("Background") as CanvasItem).self_modulate = Color.WHITE
+	for layer: CanvasItem in layers:
+		layer.material.set_shader_parameter(&"view", DecorFade.view_limits(scene))
+
+
 func _check_board(number: int) -> void:
 	Settings.rules.no_fight_extension = true
 	GameState.new_game()
@@ -56,6 +88,7 @@ func _check_board(number: int) -> void:
 	var before := _state(scene)
 	_expect(not scene.has_node(FightSurroundings.NAME), "Brett %d: ohne Schalter keine Umgebung" % number)
 	await _save("%d_off" % number)
+	await _check_edge(number, screen)
 	Settings.rules.no_fight_extension = false
 	var tiles := {}
 	for border: RuleOptions.FightBorder in [RuleOptions.FightBorder.DIMMED, RuleOptions.FightBorder.LINE, RuleOptions.FightBorder.BOTH]:

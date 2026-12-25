@@ -13,7 +13,7 @@ extends Resource
 @export var category := ""
 @export_file("*.wav", "*.ogg", "*.mp3") var path := ""
 ## Lautstärke dieses Klangs in dB (0 = wie die Datei)
-@export_range(-40.0, 12.0, 0.5) var volume_db := 0.0
+@export_range(-40.0, 18.0, 0.5) var volume_db := 0.0
 ## Bus: „SFX“ (Geräusche) bzw. „Ambience“ (Umgebungsgeräusche, eigener Regler im Optionsbildschirm)
 @export var bus := &"SFX"
 

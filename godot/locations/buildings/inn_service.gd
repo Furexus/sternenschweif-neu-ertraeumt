@@ -395,7 +395,7 @@ func _siege_night(rules: InnRules, party: Party) -> void:
 
 
 ## Die Zeit läuft beim Schlafen sichtbar ab (bis Mitternacht, dann bis 8 Uhr): je Bild eine
-## Viertelstunde. Bei einem Tastendruck oder Mausklick fragt INN 73 „Schlafen wirklich unterbrechen?“;
+## Viertelstunde mal `Settings.sleep_speed`. Bei einem Tastendruck oder Mausklick fragt INN 73 „Schlafen wirklich unterbrechen?“;
 ## bei Ja endet das Schlafen ohne Erholung dieser Nacht und aller weiteren (liefert true).
 func _sleep_until(midnight: bool) -> bool:
 	var tree := Ui.get_tree()
@@ -404,7 +404,7 @@ func _sleep_until(midnight: bool) -> bool:
 	while World.clock.hour() >= WAKE_HOUR if midnight else World.clock.hour() < WAKE_HOUR:
 		var rest := Clock.DAY_SECONDS - World.clock.time_seconds if midnight \
 				else WAKE_HOUR * Clock.HOUR_SECONDS - World.clock.time_seconds
-		World.clock.advance(mini(SLEEP_STEP_SECONDS, rest))
+		World.clock.advance(clampi(roundi(SLEEP_STEP_SECONDS * Settings.sleep_speed), 1, rest))
 		await tree.process_frame
 		if Input.is_anything_pressed() and await Ui.confirm(_text(TEXT_INTERRUPT)):
 			return true

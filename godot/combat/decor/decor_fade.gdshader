@@ -9,6 +9,8 @@ uniform vec4 spots[MOST];
 uniform vec2 radii[MOST];
 // Was von der Dekoration vor der Figur noch zu sehen bleibt
 uniform float rest : hint_range(0.0, 1.0) = 0.22;
+// Rand des Kampfbilds (links, oben, rechts, unten; Leinwand): Was darüber hinausragt, ist unsichtbar
+uniform vec4 view = vec4(-100000.0, -100000.0, 100000.0, 100000.0);
 
 varying flat float foot_row;
 varying flat float unit;
@@ -32,6 +34,9 @@ void fragment() {
 			float d = length((at - spots[i].xy) / radii[i]);
 			seen = min(seen, mix(1.0, rest, spots[i].w * (1.0 - smoothstep(0.72, 1.3, d))));
 		}
+	}
+	if (at.x < view.x || at.y < view.y || at.x > view.z || at.y > view.w) {
+		seen = 0.0;
 	}
 	COLOR.a *= seen;
 }

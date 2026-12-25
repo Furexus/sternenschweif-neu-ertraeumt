@@ -552,6 +552,13 @@ func _check_debug() -> void:
 	Settings.travel_day_ms = 0
 	mode.apply_debug()
 	_expect("Zeitraffer aus: Wert der Szene", mode.controller.ms_per_day, 24000)
+	_expect("Tempo aus den Optionen", mode.controller.speed_factor, 2.0)
+	var normal_tick := mode.controller._tick_ms()
+	Settings.travel_speed = 4.0
+	mode.apply_debug()
+	_expect("doppelter Faktor: halbe Zeit je Takt", mode.controller._tick_ms(), normal_tick / 2)
+	Settings.travel_speed = 2.0
+	mode.apply_debug()
 	var route := mode.world_map.route(64)
 	_expect("Versetzen auf die Route", mode.teleport_at(route.point_at(0.4)), true)
 	var here := mode.controller.position()

@@ -22,6 +22,11 @@ const ARROW_IN := preload("res://assets/eigen/ui/character_screen/gui_char_arrow
 
 const DONKEY_OUT := preload("res://assets/eigen/ui/character_screen/donkey_arrow_out.png")
 const DONKEY_IN := preload("res://assets/eigen/ui/character_screen/donkey_arrow_in.png")
+## Dieselben Bilder unter der Maus (tools/holzpfeile_grafik.py)
+const HOVER := {ARROW_OUT: preload("res://assets/eigen/ui/character_screen/gui_char_arrow_left_hover.png"),
+	ARROW_IN: preload("res://assets/eigen/ui/character_screen/gui_char_arrow_right_hover.png"),
+	DONKEY_OUT: preload("res://assets/eigen/ui/character_screen/donkey_arrow_out_hover.png"),
+	DONKEY_IN: preload("res://assets/eigen/ui/character_screen/donkey_arrow_in_hover.png")}
 const TAB_X := 136.0
 
 var entries: Array[ItemStack] = []
@@ -83,6 +88,7 @@ func set_extended(on: bool, animate := true) -> void:
 		_tab.texture_normal = DONKEY_IN if on else DONKEY_OUT
 	else:
 		_tab.texture_normal = ARROW_IN if on else ARROW_OUT
+	_tab.texture_hover = HOVER[_tab.texture_normal]
 	_tab.size = _tab.texture_normal.get_size()
 	_tab.position.x = TAB_X if donkey == null or not on else TAB_X + ARROW_IN.get_width() - _tab.size.x
 	if donkey != null:

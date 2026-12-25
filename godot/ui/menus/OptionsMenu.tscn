@@ -758,6 +758,46 @@ custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 tooltip_text = "Tempo, wenn der Computer für die Gruppe kämpft."
 
+[node name="SleepSpeedRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/GamePage"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SleepSpeedLabel" type="Label" parent="Margin/Lines/Body/Pages/GamePage/SleepSpeedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tempo beim Schlafen"
+
+[node name="SleepSpeed" type="SpinBox" parent="Margin/Lines/Body/Pages/GamePage/SleepSpeedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+tooltip_text = "Wievielmal so schnell die Zeit beim Schlafen im Lager und in der Herberge abläuft. Den Faktor kannst du auch eintippen. Vorgabe: 3."
+min_value = 0.1
+max_value = 50.0
+step = 0.1
+value = 1.0
+prefix = "×"
+
+[node name="TravelSpeedRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/GamePage"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TravelSpeedLabel" type="Label" parent="Margin/Lines/Body/Pages/GamePage/TravelSpeedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tempo auf der Reise"
+
+[node name="TravelSpeed" type="SpinBox" parent="Margin/Lines/Body/Pages/GamePage/TravelSpeedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+tooltip_text = "Wievielmal so schnell die Gruppe über die Weltkarte zieht. Den Faktor kannst du auch eintippen. Vorgabe: 2."
+min_value = 0.1
+max_value = 50.0
+step = 0.1
+value = 1.0
+prefix = "×"
+
 [node name="TooltipsRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/GamePage"]
 layout_mode = 2
 theme_override_constants/separation = 6

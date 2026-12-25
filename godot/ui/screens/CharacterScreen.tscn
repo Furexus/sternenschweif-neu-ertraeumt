@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://b4vcae73wyvpo" path="res://assets/eigen/ui/character_screen/background_tile_update.png" id="3_tile"]
 [ext_resource type="Texture2D" uid="uid://ekosgyx3tnhh" path="res://assets/eigen/ui/character_screen/gui_char_arrow_left.png" id="5_arrowl"]
 [ext_resource type="Texture2D" uid="uid://iecpd0use4vm" path="res://assets/eigen/ui/character_screen/gui_char_arrow_right.png" id="6_arrowr"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/gui_char_arrow_left_hover.png" id="5_arrowl_hover"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/gui_char_arrow_right_hover.png" id="6_arrowr_hover"]
 [ext_resource type="PackedScene" path="res://ui/common/EnergyBars.tscn" id="7_bars"]
 [ext_resource type="FontFile" uid="uid://c3jqybndws3qy" path="res://assets/eigen/fonts/CelticTime_ger.ttf" id="f_celtic"]
 [ext_resource type="FontFile" uid="uid://bj41aw58rpxwi" path="res://assets/eigen/fonts/pixelrund/pixelrund_14.fnt" id="f_pixelrund_14"]
@@ -1758,6 +1760,7 @@ layout_mode = 2
 size_flags_vertical = 4
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("5_arrowl")
+texture_hover = ExtResource("5_arrowl_hover")
 ignore_texture_size = true
 stretch_mode = 4
 flip_h = true
@@ -1779,6 +1782,7 @@ layout_mode = 2
 size_flags_vertical = 4
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_arrowr")
+texture_hover = ExtResource("6_arrowr_hover")
 ignore_texture_size = true
 stretch_mode = 4
 flip_h = true

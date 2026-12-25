@@ -5,6 +5,21 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.1] – 2026-12-25
+
+### New
+
+- **Setting the speed:** Under Options → Game you can type in how many times faster time passes while sleeping and travelling.
+
+### Changed
+
+- **Sleeping and travelling are faster:** sleeping three times, travelling twice as fast as before.
+- **Inventory:** wooden buttons instead of the yellow arrows, also on the loot tray and for the pack donkey.
+- **Sound effects** are 3 dB louder. Music and speech stay as they were.
+- **Battlefield:** trees and walls no longer stick out past the left and right edges of the picture.
+- **New game:** more space between the questions.
+- **Portraits** of Melina and Arva von Harben touched up.
+
 ## [0.9.3.0] – 2026-12-25
 
 ### New
