@@ -1841,7 +1841,11 @@ def dragan(d):
     t71 = e.text("LW71")
     paeckchen.true >> t71
     e.kette(t71, e.wirkung("dialog_anger", "=0", dialog=dragan_aerger), e.zaehler("lowangen_parcel_state", 0xFF, op="set"), e.zaehler("lowangen_dragan_quests_done", 3, op="set"), e.setze("lowangen_dragan_owes_information"), offen)
-    z2.false >> e.wirkung("dialog_anger", "=0", dialog=dragan_aerger) >> offen
+    # Der Ärger verfällt nur bei genau drei erledigten Aufträgen; nach der ersten Frage danach steht der Merker auf 4
+    z3 = e.wenn(C.zaehler("lowangen_dragan_quests_done", "==", 3))
+    z2.false >> z3
+    z3.true >> e.wirkung("dialog_anger", "=0", dialog=dragan_aerger) >> offen
+    z3.false >> offen
 
 
 def unterkuenfte(d):

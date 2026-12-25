@@ -17,8 +17,9 @@ extends EventRunner
 ##   Fenster zur Wahl.
 ## - Springt das Gespräch in ein Ereignis (Knoten `jump`, z. B. Jandor → TH8, Tavernengäste in Gashok → G13), schließt
 ##   das Fenster und das Ereignis läuft danach weiter (mit denselben Zählern).
-## - Wirtsroutinen (Engine `inn_lodging`, `inn_meal`, `tavern_meal`, `tavern_refresh`) beenden das Gespräch: das
-##   Fenster schließt vor der Routine, die dann in der Gebäudeansicht läuft.
+## - Wirtsroutinen (Engine `inn_lodging`, `inn_meal`, `tavern_meal`, `tavern_refresh`) laufen in der Gebäudeansicht: das
+##   Fenster tritt so lange zur Seite, danach geht das Gespräch weiter (F140) – außer der Besuch im Haus ist vorbei.
+## - **Neues Stichwort** bei erschöpfter Geduld: der Ärger sinkt um 1, die Gruppe darf noch einmal fragen (F148).
 ##
 ##     var result := await DialogRunner.start_dialog("kvirasim.KVIR01")
 
@@ -29,7 +30,7 @@ const GETOFF := &"getoff"
 const INTRO := &"intro"
 ## So viele Gespräche merkt sich das Spiel ihren Ärger (10er-Tabelle im Block XDIA)
 const ANGER_MEMORY := 10
-## Engine-Funktionen, die die Routine eines Gebäude-Icons aufrufen und das Gespräch beenden
+## Engine-Funktionen, die die Routine eines Gebäude-Icons aufrufen (das Gesprächsfenster tritt zur Seite)
 const HOST_ROUTINES: PackedStringArray = ["inn_lodging", "inn_meal", "tavern_meal", "tavern_refresh"]
 ## Stichwörter, die in einer Herberge bzw. Taverne keinen Ärger bringen (Unterkunft 4, Essen 5)
 const FREE_TOPICS := {BuildingEntrance.Type.INN: [&"lodge", &"food"], BuildingEntrance.Type.TAVERN: [&"food"]}
@@ -57,7 +58,7 @@ var talk: DialogTalk
 ## Die gestellten Fragen in Reihenfolge (Prüfung, Debug)
 var asked: Array[StringName] = []
 ## Wie das Gespräch endete: „farewell“ (Gesprächsende), „angry“ (Geduld erschöpft), „refused“, „aborted“
-## (Menü/Esc), „ended“ (Knoten `end` bzw. Wirtsroutine), „tree“ (Dialogbaum durchgelaufen)
+## (Menü/Esc), „ended“ (Knoten `end`), „tree“ (Dialogbaum durchgelaufen)
 var ending := ""
 
 var _answer_options := {}
@@ -82,6 +83,7 @@ func _init(editor_file: EditorFile, flow_id: String, hero: Hero = null) -> void:
 		"common_answer": _common_answer, "speaker": _speaker,
 		"answers": _answers, "answer_toggle": _answer_toggle,
 	})
+	_handlers["learn_topic"] = _learn_in_talk.bind(_handlers["learn_topic"])
 
 
 ## Ein Gespräch nach seiner Kennung starten (z. B. „kvirasim.KVIR01“), mit Fenster
@@ -327,13 +329,15 @@ func _topic_loop(next: Dictionary, hub: Dictionary) -> void:
 			# Die Geduld ist erschöpft: statt einer Antwort der Abschied
 			ending = "angry"
 			await _say_farewell(next)
-			await _wait_click()
+			if _something_said():
+				await _wait_click()
 			return
 		if chosen == GETOFF:
 			anger = maxi(anger - 1, 0)
 			ending = "farewell"
 			await _say_farewell(next)
-			await _wait_click()
+			if _something_said():
+				await _wait_click()
 			return
 		_phase = "topic"
 		await _ask(hub, chosen)
@@ -498,11 +502,44 @@ func _choose_topic(hub: Dictionary) -> Variant:
 	return entries[index].id if index >= 0 and index < entries.size() else DialogTalk.ABORT
 
 
-## Wirtsroutinen schließen das Gespräch vorher (zurück zur Gebäudeansicht)
+## Wirtsroutinen laufen in der Gebäudeansicht, das Fenster ist so lange weg; ist der Besuch danach vorbei (Taverne: die
+## Gruppe flog hinaus oder ist gegangen), endet auch das Gespräch
 func _handle(node_id: String, node: Dictionary) -> String:
-	if node.get("type") == "effect" and node.get("stat") == "engine" and str(node.get("name", "")) in HOST_ROUTINES:
-		_close()
-	return await super._handle(node_id, node)
+	if node.get("type") != "effect" or node.get("stat") != "engine" or not str(node.get("name", "")) in HOST_ROUTINES:
+		return await super._handle(node_id, node)
+	var shown := talk != null and is_instance_valid(talk) and talk.visible
+	if shown:
+		talk.visible = false
+	var port: String = await super._handle(node_id, node)
+	if shown and is_instance_valid(talk) and not stale():
+		if _visit_over():
+			_close()
+			ending = "ended"
+		else:
+			talk.visible = true
+	return port
+
+
+## Ist der Besuch in der Taverne vorbei?
+func _visit_over() -> bool:
+	var service: Variant = BuildingScreen.current.service if BuildingScreen.current != null else null
+	return service is TavernService and (service as TavernService).visit.over
+
+
+## Steht im Fenster etwas, das ein Klick bestätigen soll? Manche Personen verabschieden sich nicht (F147)
+func _something_said() -> bool:
+	return talk == null or not is_instance_valid(talk) or not talk.question_text().is_empty() \
+			or not talk.answer_text().is_empty()
+
+
+## Neues Stichwort gelernt: War die Geduld eben erschöpft, sinkt der Ärger um 1 (F148)
+func _learn_in_talk(runner: EventRunner, id: String, node: Dictionary, learn: Callable) -> String:
+	var fresh: bool = node.get("value", true) and not topic_known(StringName(node.get("topic", "")))
+	var port: String = learn.call(runner, id, node)
+	if fresh and tolerance > 0 and anger >= tolerance:
+		anger -= 1
+		extra_values["dialog_anger"] = anger
+	return port
 
 
 func counter(counter_name: String) -> int:

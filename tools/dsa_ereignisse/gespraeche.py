@@ -41,6 +41,8 @@ SCHLUESSEL = {"LIST": "true", "LIST_TRUE": "true", "LIST_FALSE": "false", "NOTMO
 
 # Unterindex der Gebäude – für Rückrufe, die danach unterscheiden (Gesprächsnummer − Basis, ORTE_UND_EREIGNISSE.md)
 UNTERINDEX = {"LOW10.TLK": 5, "LOW13.TLK": 8, "LOW14.TLK": 9, "LOW37.TLK": 8, "LOW38.TLK": 9, "LOW39.TLK": 10, "LOW40.TLK": 11, "LOW41.TLK": 12}
+# Diese Personen verabschieden sich nicht: das Gespräch ist einfach zu Ende (F147)
+OHNE_ABSCHIED = {"FST135.TLK", "FST167.TLK"}
 # Stadtnummer der Gruppe (Rückruf 27: Thema → Stadt) und Ortskennung der Editor-Wortliste
 STADT = {7: "KVIRASIM", 8: "GASHOK", 10: "TIEFHUS", 11: "TJOLMAR"}
 
@@ -187,17 +189,13 @@ class Gespraech:
         w.true >> e.zaehler("lowangen_ailian_known", 1, op="set") >> self.lerne(0x2E) >> self.ailian_stufe()
         return w
 
-    def muehle(self, ende):
-        """Knoten 0x60 (Gashok): Thema 0x31 Artherion; `game_artherion_hint_2` = 0 → `game_artherion_hint_3`, `game_artherion_hint_1` := 1 (Artherions Hütte, T5)."""
+    def muehle(self):
+        """Knoten 0x60 (Gashok): Thema 0x31 Artherion; `game_artherion_hint_2` = 0 → `game_artherion_hint_3`, `game_artherion_hint_1` := 1 (Artherions Hütte, T5).
+        Das Gespräch geht weiter (F141)."""
         e = self.e
         w = e.wenn(C.flag("game_artherion_hint_2", False))
         a = self.kette(self.lerne(0x31), w)
-        if ende:
-            fin = e.ende()
-            w.true >> e.setze("game_artherion_hint_3") >> e.setze("game_artherion_hint_1") >> fin
-            w.false >> fin
-        else:
-            w.true >> e.setze("game_artherion_hint_3") >> e.setze("game_artherion_hint_1")
+        w.true >> e.setze("game_artherion_hint_3") >> e.setze("game_artherion_hint_1")
         return a
 
     def janein(self, *codes):
@@ -222,7 +220,7 @@ class Gespraech:
             return e.zaehler("finster_mine_key_state", akt, op="set")
         if rr == 3 and akt == 4:               # Stadtplan zeigen (Vollbild aus LOWANGEN.AIF, Vermutung)
             _, m = self.janein()
-            m.o1 >> e.bild("LOWANGEN.AIF", 0) >> e.ende()
+            m.o1 >> e.bild("LOWANGEN.AIF", 0)
             return m
         if rr == 7 and akt == 2:
             return k(e.setze("lowangen_ingerimm_priest_blutzinnen_hint"), self.lerne(0x13))
@@ -255,21 +253,21 @@ class Gespraech:
         if rr == 24:
             if akt in (1, 2):
                 return self.inn(akt)
-            if akt == 3 and self.sub == 5:     
-                return k(e.setze("game_ansvell_hint"), self.lerne(0x0D))
-            if akt == 3 and self.sub in (8, 9):
+            if akt == 3 and self.sub == 5:     # Umya Tjolgarn (LOW10) nennt Ailian, LOW13 und LOW14 nennen Ansvell (F139)
                 return self.ailian()
+            if akt == 3 and self.sub in (8, 9):
+                return k(e.setze("game_ansvell_hint"), self.lerne(0x0D))
         if rr in (24, 25) and akt == 96:
-            return self.muehle(ende=True)
+            return self.muehle()
         if rr in (24, 25, 42, 43) and akt == 99:
             return self.ende_aerger()
         if rr == 25 and akt == 1:
-            return k(e.engine("tavern_meal"), e.ende())
+            return e.engine("tavern_meal")
         if rr == 26 and akt == 1:
             return self.wein()
         if rr == 28:
             if akt == 1:
-                return k(e.engine("tavern_meal"), e.ende())
+                return e.engine("tavern_meal")
             return self.bordell(akt + 7)
         if rr == 29:
             if self.sub == 10:                 # Laden 10 (Desdira Falkenbach): jede Aktion
@@ -281,14 +279,12 @@ class Gespraech:
             return k(e.text("XD13"), e.wirkung("hunger", "=0"), e.wirkung("thirst", "=0"))
         if rr == 31 and akt == 1:              # Iwain erzählt: XD14 … XD19; der Merker gilt dem Geschimpfe danach (A0 E13, F95)
             return k(*[e.text(f"XD{i}") for i in range(14, 20)], e.setze("reise_a0_armed_man_talked_to"), self.ende_aerger())
-        if rr == 32 and akt == 1:              # Schäfer und Elfen: nur mit Elf in der Gruppe, dann endet das Gespräch;
+        if rr == 32 and akt == 1:              # Schäfer und Elfen: nur mit Elf in der Gruppe; das Gespräch geht weiter (F141);
             # das Original spielt kein Lied: XD21, Kräutertrunk (146), `reise_a167_shepherd_gave_healing_potion` := 1, dann Warten auf Klick/Taste (das tut der Textknoten)
             w = e.wenn(C.klasse(10, 11, 12))
             t, m = self.janein("XD20")
             w.true >> t
-            fin = e.ende()
-            m.o1 >> self.kette(e.text("XD21"), e.item(146), e.setze("reise_a167_shepherd_gave_healing_potion"), fin)
-            m.o2 >> fin
+            m.o1 >> self.kette(e.text("XD21"), e.item(146), e.setze("reise_a167_shepherd_gave_healing_potion"))
             return w
         if rr in (33, 36, 38) and akt in (1, 2):
             return self.inn(akt)
@@ -309,7 +305,7 @@ class Gespraech:
             w.true >> e.zaehler("lowangen_dragan_tip_raisha", 2)
             return w
         if rr == 42 and akt == 96:
-            return self.muehle(ende=False)
+            return self.muehle()
         if rr == 43 and akt == 98:             # Taverngerücht: `gashok_tavern_rumour_count` zählt über alle drei Gäste; beim 3. Mal das Gerücht (G13),
             return self.geruecht()             # sonst eine Ausweichantwort XD51–XD55 und Gesprächsende mit Ärger
         if rr == 44:
@@ -320,7 +316,7 @@ class Gespraech:
             if akt == 2:
                 return e.setze("game_artherion_hint_2")
             if akt == 96:
-                return self.muehle(ende=False)
+                return self.muehle()
         if rr == 45 and akt == 1:              # Der Säufer (TH8), Gespräch endet
             return k(e.zaehler("dialog_anger", "tolerance+6", op="set"), e.sprung("TH8", datei=("stadt_tiefhusen.devt", "tiefhusen")))
         raise ValueError(f"{self.tlk}: Aktion {akt} im Rückruf {rr} nicht umgesetzt")
@@ -342,35 +338,32 @@ class Gespraech:
         return offen
 
     def inn(self, akt):
-        """Herberge (auch unterwegs): 1 Zimmer, 2 Verpflegung – beide beenden das Gespräch."""
-        return self.kette(self.e.engine("inn_lodging" if akt == 1 else "inn_meal"), self.e.ende())
+        """Herberge (auch unterwegs): 1 Zimmer, 2 Verpflegung; danach geht das Gespräch weiter (F140)."""
+        return self.e.engine("inn_lodging" if akt == 1 else "inn_meal")
 
     def wein(self):
         """ (Lowanger Tavernen während der Belagerung): der ganze Ablauf des Icons „Essen und Trinken“ –
         TV125 Ja/Nein, Hunger/Durst gesenkt ((21 − Tavernengüte) × 30), TV126, Zeit +30 Min., Zeche und Zechen-Probe.
-        Godot: Engine-Funktion tavern_refresh ruft TavernService.siege_wine(); danach endet das Gespräch."""
-        return self.kette(self.e.engine("tavern_refresh"), self.e.ende())
+        Godot: Engine-Funktion tavern_refresh ruft TavernService.siege_wine(); danach geht das Gespräch weiter (F140)."""
+        return self.e.engine("tavern_refresh")
 
     def bordell(self, xd):
         """XD9 (Zimmer) bzw. XD10 (Gesprächsende) mit Ja/Nein; Ja: 5 D (500 H) je marschfähigem Held –
-        zu wenig: XD11, sonst XD12, 8 Std., Bezahlung, Ende des Tavernenbesuchs (Godot: tmp_tavern_leave → TavernService.apply_event); danach GLOBLTXT 377. Gespräch endet."""
+        zu wenig: XD11, sonst XD12, 8 Std., Bezahlung, Ende des Tavernenbesuchs (Godot: tmp_tavern_leave → TavernService.apply_event); danach GLOBLTXT 377.
+        Das Gespräch endet nur nach der bezahlten Nacht (F142)."""
         e = self.e
         t, m = self.janein(f"XD{xd}")
-        fin = e.ende()
         geld = e.wenn(C.geld(">=", "500*party_size"))
         m.o1 >> geld
-        m.o2 >> fin
-        weiter = e.text("GL377")
-        geld.false >> e.text("XD11") >> weiter
-        e.kette(geld.true, e.text("XD12"), e.stunden(8), e.geld("-500*party_size"), e.zaehler("tmp_tavern_leave", 1, op="set"), weiter)
-        weiter >> fin
+        geld.false >> e.text("XD11", "GL377")
+        e.kette(geld.true, e.text("XD12"), e.stunden(8), e.geld("-500*party_size"), e.zaehler("tmp_tavern_leave", 1, op="set"),
+                e.text("GL377"), e.ende())
         return t
 
     def legende(self, knoten):
-        """ (Roglima): XD(Knoten−1), Ja/Nein; Ja: XD3 … XD8, nach jedem Teil Ja/Nein (Nein bricht ab); immer `lowangen_roglima_legend_told` := 1, Gesprächsende."""
+        """ (Roglima): XD(Knoten−1), Ja/Nein; Ja: XD3 … XD8, nach jedem Teil Ja/Nein (Nein bricht ab); immer `lowangen_roglima_legend_told` := 1; das Gespräch geht weiter (F141)."""
         e = self.e
         fin = e.setze("lowangen_roglima_legend_told")
-        fin >> e.ende()
         t, m = self.janein(f"XD{knoten - 1}")
         m.o2 >> fin
         vorher = m.o1
@@ -389,8 +382,8 @@ class Gespraech:
     def dragan(self, akt):
         """Rückruf 39 (Dragan, LW18): K1 Auftrag, K2–K5 Auskünfte, K6 Ailian-Hinweis."""
         e = self.e
-        if akt == 1:                           # Auftrag nach erledigten Aufträgen `lowangen_dragan_quests_done`
-            fin = e.ende()
+        if akt == 1:                           # Auftrag nach erledigten Aufträgen `lowangen_dragan_quests_done`; danach will Dragan vorerst nicht mehr reden (F143)
+            fin = self.ende_aerger()
             stufen = []
             for n, (frage, ja, merker, tagebuch, item) in enumerate((("XD22", "XD26", "lowangen_dragan_quest_vinsalter_accepted", "XD44", None),
                                                                      ("XD23", "XD27", "lowangen_brooch_state", "XD45", None),
@@ -429,9 +422,9 @@ class Gespraech:
 
     def brin(self):
         """ (LOW63, Brin Vaskendantz): `lowangen_lodging_22_free_today` = 0 → XD33; sonst XD29 Ja/Nein → Ja: 50 H je Held – zu wenig: XD31, XD32;
-        sonst XD30, bezahlen, `lowangen_booked_lodging` := 0x3f; Nein: XD32. Rückruf 40 liefert −1: Gespräch endet."""
+        sonst XD30, bezahlen, `lowangen_booked_lodging` := 0x3f; Nein: XD32. Das Gespräch endet mit Ärger (F144)."""
         e = self.e
-        fin = e.ende()
+        fin = self.ende_aerger()
         frei = e.wenn(C.zaehler("lowangen_lodging_22_free_today", "!=", 0))
         frei.false >> e.text("XD33") >> fin
         t, m = self.janein("XD29")
@@ -445,18 +438,20 @@ class Gespraech:
 
     def unterkunft24(self):
         """ (LOW65, Unterkunft (12,23)): XD34 mit ① XD35 ② XD36 ③ XD37; ①/② → XD38; ③ → `lowangen_lodging_24_free_today` ≠ 0: XD40, XD41, `lowangen_booked_lodging` := 0x41,
-        sonst XD39. Rückruf 41 liefert 0: das Gespräch geht weiter."""
+        sonst XD39. Das Gespräch endet mit Ärger (F145)."""
         e = self.e
+        fin = self.ende_aerger()
         t = e.text("XD34")
         m = e.mc("XD35", "XD36", "XD37")
         t >> m
         nein = e.text("XD38")
+        nein >> fin
         m.o1 >> nein
         m.o2 >> nein
         frei = e.wenn(C.zaehler("lowangen_lodging_24_free_today", "!=", 0))
         m.o3 >> frei
-        frei.true >> e.text("XD40", "XD41") >> e.zaehler("lowangen_booked_lodging", 0x41, op="set")
-        frei.false >> e.text("XD39")
+        frei.true >> e.text("XD40", "XD41") >> e.zaehler("lowangen_booked_lodging", 0x41, op="set") >> fin
+        frei.false >> e.text("XD39") >> fin
         return t
 
     # ------------------------------------------------------------ Bedingungen (Rückruf-Modus 0: welche Gruppe gilt)
@@ -606,6 +601,10 @@ class Gespraech:
         if "intro" in nach:
             st.greeting >> self.thema(98, nach["intro"])
         abschied = self.thema(97, nach["getoff"]) if "getoff" in nach else None
+        if self.tlk == "TJOL09.TLK":           # Bordell in Tjolmar: statt des Abschieds das Angebot einer Nacht (F146)
+            abschied = self.bordell(10)
+        elif self.tlk in OHNE_ABSCHIED:
+            abschied = e.ende()
         if abschied is not None:
             st.farewell >> abschied
         if self.skript["toleranz"] == 0 and abschied is not None:

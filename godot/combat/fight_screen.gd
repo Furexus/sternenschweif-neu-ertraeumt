@@ -19,6 +19,10 @@ enum Result { VICTORY, FLED, DEFEAT, UNSEEN }
 
 ## Kampfende; Beute, AP und Folgen regelt das aufrufende Ereignis
 signal finished(result: Result)
+
+## Ergebnis, sobald `finished` gemeldet ist, sonst −1. Endet der Kampf schon beim Aufbau (kein Held kann handeln), kommt das
+## Signal, bevor jemand darauf warten kann
+var final_result := -1
 ## Klick auf die Würfel oder eine Meldung: laufende Würfel-, Text- und Warteanzeigen enden sofort (`SkipWait`)
 signal skip
 
@@ -322,6 +326,8 @@ var fight_kind := FightScene.Kind.NORMAL
 ## Merker der Kampfart, den die Ereignisse vor dem Kampf setzen (`game_next_fight_mode`)
 ## Der letzte Sieg: alle Gegner sind geflohen, keiner ist gefallen (Ausgang `driven_off` des Kampfknotens)
 static var driven_off := false
+## Die geflohenen Helden des letzten Kampfs (`FightAftermath.scatter`)
+static var escaped: Array[Hero] = []
 ## Was der letzte Kampf hinterlassen hat, für das Ereignis danach (A128, `EventWorldNodes.FIGHT_COUNTERS`): `powder_left`,
 ## `powder_burst` (heile Pulverfässer, Explosionen), `ally_fallen`, `ally_provoked` (Verbündete des Ereignisses, der Packesel nicht)
 static var outcome := {}
@@ -1716,8 +1722,12 @@ func _finish(result: Result) -> void:
 	_menu.hide()
 	_clear_path()
 	await _notices_closed()
+	escaped.clear()
 	if result == Result.VICTORY:
 		_return_thrown_items()
+	elif battlefield != null and brawl == null:
+		# Niederlage und Flucht: wer noch auf dem Brett liegt oder schläft, stirbt (KAMPF.md 16.2)
+		_abandon_heroes()
 	# Kampfende: nach jedem Kampf Schlachtfeldfieber mit 4 % für den am stärksten verwundeten Helden
 	if battlefield != null:
 		var fought: Array[Hero] = []
@@ -1754,7 +1764,21 @@ func _finish(result: Result) -> void:
 		if result != Result.VICTORY:
 			GameState.world.dragon_lost = true
 			GameState.leave_npc()
+	final_result = result
 	finished.emit(result)
+
+
+## Niederlage oder Flucht: Wer noch auf dem Brett ist, verliert seine ganze LE; die Geflohenen stehen in `escaped`. Was danach
+## mit der Gruppe geschieht, regelt `FightAftermath`
+func _abandon_heroes() -> void:
+	var messages: Array[String] = []
+	for slot in _hero_slots():
+		if slot.hero.dead:
+			continue
+		if slot.fled:
+			escaped.append(slot.hero)
+		else:
+			GameState.rules.conditions.damage(slot.hero, maxi(slot.hero.life, 1), messages)
 
 
 func _outcome() -> Dictionary:
@@ -2872,13 +2896,13 @@ func _roll_with_bonus(window: DiceWindow, sides: int, count: int, bonus: int, ar
 	return CombatDSA2.sum_damage(rolls, bonus, critical_bonus, factor, armour)
 
 
-## Schon gewürfelte Würfel in `window` zeigen, dann Zuschlag, kritischen Zuschlag, Faktor (Ecliptifactus) und RS
+## Schon gewürfelte Würfel in `window` zeigen, dann Zuschlag, Faktor (Ecliptifactus), kritischen Zuschlag und RS
 func _show_roll_with_bonus(window: DiceWindow, sides: int, rolls: Array[int], bonus: int, armour := 0,
 		critical_bonus := 0, factor := 1) -> void:
 	if not rolls.is_empty():
 		await window.roll(sides, rolls)
-	for step in [[bonus, "%+d", DiceWindow.Style.NORMAL], [critical_bonus, I18n.t(TEXT_CRITICAL_BONUS), DiceWindow.Style.CRITICAL],
-			[factor if factor != 1 else 0, "×%d", DiceWindow.Style.CRITICAL], [-armour, I18n.t(TEXT_ARMOUR_BONUS), DiceWindow.Style.NORMAL]]:
+	for step in [[bonus, "%+d", DiceWindow.Style.NORMAL], [factor if factor != 1 else 0, "×%d", DiceWindow.Style.CRITICAL],
+			[critical_bonus, I18n.t(TEXT_CRITICAL_BONUS), DiceWindow.Style.CRITICAL], [-armour, I18n.t(TEXT_ARMOUR_BONUS), DiceWindow.Style.NORMAL]]:
 		if step[0] != 0:
 			await _pause(damage_step_ms)
 			await window.show_result(step[1] % step[0], step[2])

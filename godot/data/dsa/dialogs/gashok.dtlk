@@ -2622,12 +2622,12 @@
     "common_answer": 8,
     "topics": 1,
     "effect": 2,
-    "end": 7,
     "sequence": 5,
     "if": 1,
     "learn_topic": 1,
     "set_flag": 2,
-    "counter": 4
+    "counter": 4,
+    "end": 4
    },
    "nodes": {
     "start": {
@@ -2780,13 +2780,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -2796,13 +2789,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_3": {
@@ -2974,8 +2960,7 @@
       }
      ],
      "next": {
-      "true": "set_flag_1",
-      "false": "end_3"
+      "true": "set_flag_1"
      }
     },
     "learn_topic_1": {
@@ -2985,11 +2970,6 @@
      "next": {
       "out": "if_1"
      }
-    },
-    "end_3": {
-     "type": "end",
-     "result": "done",
-     "next": {}
     },
     "set_flag_1": {
      "type": "set_flag",
@@ -3003,9 +2983,7 @@
      "type": "set_flag",
      "flag": "game_artherion_hint_1",
      "value": true,
-     "next": {
-      "out": "end_3"
-     }
+     "next": {}
     },
     "text_7": {
      "type": "text",
@@ -3025,10 +3003,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_4"
+      "out": "end_1"
      }
     },
-    "end_4": {
+    "end_1": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3051,10 +3029,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_5"
+      "out": "end_2"
      }
     },
-    "end_5": {
+    "end_2": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3077,10 +3055,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_6"
+      "out": "end_3"
      }
     },
-    "end_6": {
+    "end_3": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3103,10 +3081,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_7"
+      "out": "end_4"
      }
     },
-    "end_7": {
+    "end_4": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3123,11 +3101,11 @@
     "topics": 1,
     "sequence": 8,
     "effect": 2,
-    "end": 7,
     "if": 1,
     "learn_topic": 1,
     "set_flag": 2,
-    "counter": 4
+    "counter": 4,
+    "end": 4
    },
    "nodes": {
     "start": {
@@ -3442,13 +3420,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -3458,13 +3429,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_4": {
@@ -3664,8 +3628,7 @@
       }
      ],
      "next": {
-      "true": "set_flag_1",
-      "false": "end_3"
+      "true": "set_flag_1"
      }
     },
     "learn_topic_1": {
@@ -3675,11 +3638,6 @@
      "next": {
       "out": "if_1"
      }
-    },
-    "end_3": {
-     "type": "end",
-     "result": "done",
-     "next": {}
     },
     "set_flag_1": {
      "type": "set_flag",
@@ -3693,9 +3651,7 @@
      "type": "set_flag",
      "flag": "game_artherion_hint_1",
      "value": true,
-     "next": {
-      "out": "end_3"
-     }
+     "next": {}
     },
     "text_23": {
      "type": "text",
@@ -3715,10 +3671,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_4"
+      "out": "end_1"
      }
     },
-    "end_4": {
+    "end_1": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3741,10 +3697,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_5"
+      "out": "end_2"
      }
     },
-    "end_5": {
+    "end_2": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3767,10 +3723,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_6"
+      "out": "end_3"
      }
     },
-    "end_6": {
+    "end_3": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3793,10 +3749,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_7"
+      "out": "end_4"
      }
     },
-    "end_7": {
+    "end_4": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -3813,11 +3769,11 @@
     "topics": 1,
     "sequence": 8,
     "effect": 1,
-    "end": 6,
     "if": 1,
     "learn_topic": 1,
     "set_flag": 2,
-    "counter": 4
+    "counter": 4,
+    "end": 4
    },
    "nodes": {
     "start": {
@@ -4126,13 +4082,6 @@
      "stat": "engine",
      "name": "tavern_meal",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -4202,8 +4151,7 @@
       }
      ],
      "next": {
-      "true": "set_flag_1",
-      "false": "end_2"
+      "true": "set_flag_1"
      }
     },
     "learn_topic_1": {
@@ -4213,11 +4161,6 @@
      "next": {
       "out": "if_1"
      }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
-     "next": {}
     },
     "set_flag_1": {
      "type": "set_flag",
@@ -4231,9 +4174,7 @@
      "type": "set_flag",
      "flag": "game_artherion_hint_1",
      "value": true,
-     "next": {
-      "out": "end_2"
-     }
+     "next": {}
     },
     "text_8": {
      "type": "text",
@@ -4253,10 +4194,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_3"
+      "out": "end_1"
      }
     },
-    "end_3": {
+    "end_1": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4311,10 +4252,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_4"
+      "out": "end_2"
      }
     },
-    "end_4": {
+    "end_2": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4337,10 +4278,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_5"
+      "out": "end_3"
      }
     },
-    "end_5": {
+    "end_3": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4363,10 +4304,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_6"
+      "out": "end_4"
      }
     },
-    "end_6": {
+    "end_4": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4382,9 +4323,9 @@
     "common_answer": 8,
     "topics": 1,
     "effect": 1,
-    "end": 8,
     "sequence": 3,
     "counter": 6,
+    "end": 6,
     "if": 1,
     "learn_topic": 1,
     "set_flag": 2
@@ -4541,13 +4482,6 @@
      "stat": "engine",
      "name": "tavern_meal",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_2": {
@@ -4656,10 +4590,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_2"
+      "out": "end_1"
      }
     },
-    "end_2": {
+    "end_1": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4699,8 +4633,7 @@
       }
      ],
      "next": {
-      "true": "set_flag_1",
-      "false": "end_3"
+      "true": "set_flag_1"
      }
     },
     "learn_topic_1": {
@@ -4710,11 +4643,6 @@
      "next": {
       "out": "if_1"
      }
-    },
-    "end_3": {
-     "type": "end",
-     "result": "done",
-     "next": {}
     },
     "set_flag_1": {
      "type": "set_flag",
@@ -4728,9 +4656,7 @@
      "type": "set_flag",
      "flag": "game_artherion_hint_1",
      "value": true,
-     "next": {
-      "out": "end_3"
-     }
+     "next": {}
     },
     "text_6": {
      "type": "text",
@@ -4750,10 +4676,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_4"
+      "out": "end_2"
      }
     },
-    "end_4": {
+    "end_2": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4776,10 +4702,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_5"
+      "out": "end_3"
      }
     },
-    "end_5": {
+    "end_3": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4802,10 +4728,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_6"
+      "out": "end_4"
      }
     },
-    "end_6": {
+    "end_4": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4828,10 +4754,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_7"
+      "out": "end_5"
      }
     },
-    "end_7": {
+    "end_5": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4854,10 +4780,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_8"
+      "out": "end_6"
      }
     },
-    "end_8": {
+    "end_6": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -4873,12 +4799,12 @@
     "common_answer": 1,
     "topics": 1,
     "effect": 1,
-    "end": 8,
     "sequence": 2,
     "if": 1,
     "learn_topic": 1,
     "set_flag": 2,
-    "counter": 6
+    "counter": 6,
+    "end": 6
    },
    "nodes": {
     "start": {
@@ -5035,13 +4961,6 @@
      "stat": "engine",
      "name": "tavern_meal",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "text_4": {
@@ -5123,8 +5042,7 @@
       }
      ],
      "next": {
-      "true": "set_flag_1",
-      "false": "end_2"
+      "true": "set_flag_1"
      }
     },
     "learn_topic_1": {
@@ -5134,11 +5052,6 @@
      "next": {
       "out": "if_1"
      }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
-     "next": {}
     },
     "set_flag_1": {
      "type": "set_flag",
@@ -5152,9 +5065,7 @@
      "type": "set_flag",
      "flag": "game_artherion_hint_1",
      "value": true,
-     "next": {
-      "out": "end_2"
-     }
+     "next": {}
     },
     "text_9": {
      "type": "text",
@@ -5174,10 +5085,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_3"
+      "out": "end_1"
      }
     },
-    "end_3": {
+    "end_1": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -5226,10 +5137,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_4"
+      "out": "end_2"
      }
     },
-    "end_4": {
+    "end_2": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -5252,10 +5163,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_5"
+      "out": "end_3"
      }
     },
-    "end_5": {
+    "end_3": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -5278,10 +5189,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_6"
+      "out": "end_4"
      }
     },
-    "end_6": {
+    "end_4": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -5304,10 +5215,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_7"
+      "out": "end_5"
      }
     },
-    "end_7": {
+    "end_5": {
      "type": "end",
      "result": "done",
      "next": {}
@@ -5330,10 +5241,10 @@
      "op": "set",
      "value": "tolerance+6",
      "next": {
-      "out": "end_8"
+      "out": "end_6"
      }
     },
-    "end_8": {
+    "end_6": {
      "type": "end",
      "result": "done",
      "next": {}

@@ -5,6 +5,30 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.12] – 2026-12-25
+
+Noch eine Runde Vergleich mit dem Original. **Niederlagen und Fluchten sind jetzt gefährlicher.**
+
+### Geändert
+
+- **Niederlage und Flucht:** Wer am Ende noch bewusstlos, schlafend oder versteinert auf dem Kampffeld liegt, stirbt. Lebt sonst niemand,
+  ist das Spiel zu Ende.
+- **Flucht aus einem Dungeonkampf:** Die Helden verlieren sich aus den Augen. Jeder steht als eigene Gruppe bis zu acht Schritte entfernt und
+  muss die anderen wiederfinden.
+
+### Behoben
+
+- **Das Spiel blieb stehen,** wenn ein Kampf begann und kein Held handeln konnte.
+- **Gespräche mit Wirten:** Nach Zimmer, Essen oder Wein geht das Gespräch weiter. Dasselbe gilt für die Musik beim Schäfer, die Legende der
+  Roglima und den Stadtplan im Hesinde-Tempel.
+- Lowangen: Die Wirte geben die richtigen Hinweise auf Ailian und Ansvell; sie waren vertauscht. Dragan und zwei Vermieter wollen nach ihrem
+  Angebot erst einmal nicht mehr reden.
+- Lernt die Gruppe ein neues Stichwort, obwohl die Geduld des Gegenübers gerade zu Ende ist, darf sie noch eine Frage stellen.
+- Im Haus gespeichert und geladen: Gavrons Verfolgung und das Nachspiel im Schauhaus beginnen trotzdem, sobald die Gruppe draußen ist.
+- Zwingtanz senkt auch die Parade des Gegners. Beschworene und verhexte Gegner verletzen Wesen nicht, die gegen gewöhnliche Waffen immun sind.
+- Ecliptifactus verdoppelt auch Fernkampfschaden und Waffengift, aber nicht den Zuschlag eines kritischen Treffers. Dazu kleine Korrekturen
+  bei Patzern, zerbrochenen Waffen und Tollwut.
+
 ## [0.9.1.11] – 2026-12-25
 
 Noch einmal gründlich mit dem Original verglichen. Einige Kämpfe und Fallen sind dadurch etwas schwerer, viele Proben etwas leichter.

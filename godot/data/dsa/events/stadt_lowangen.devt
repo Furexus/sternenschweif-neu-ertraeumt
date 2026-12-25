@@ -5422,7 +5422,7 @@
    "next_ids": {
     "dialog": 1,
     "effect": 5,
-    "if": 11,
+    "if": 12,
     "text": 8,
     "counter": 6,
     "diary": 1,
@@ -5852,7 +5852,7 @@
      ],
      "next": {
       "true": "if_11",
-      "false": "effect_5"
+      "false": "if_12"
      }
     },
     "if_11": {
@@ -5918,6 +5918,22 @@
      "value": true,
      "next": {
       "out": "if_2"
+     }
+    },
+    "if_12": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_dragan_quests_done",
+       "op": "==",
+       "value": 3
+      }
+     ],
+     "next": {
+      "true": "effect_5",
+      "false": "if_2"
      }
     },
     "effect_5": {

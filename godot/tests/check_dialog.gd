@@ -37,6 +37,7 @@ func _ready() -> void:
 	_check_table_guests()
 	await _check_tavern()
 	await _check_jump()
+	await _check_continuing()
 	print("Fehler: %d" % _errors)
 	get_tree().quit(1 if _errors > 0 else 0)
 
@@ -395,6 +396,74 @@ func _check_tavern() -> void:
 		await _frames(4)
 	_expect(done[0] and clock.now() - before == 30 * 60, "nach dem Wirtsgespräch 30 Minuten")
 	GameState.world.talk_cooldowns.clear()
+
+
+## Wie das Original nach einer Antwort weitermacht (F139–F148)
+func _check_continuing() -> void:
+	print("Weiterreden, Ende ohne Abschied, neues Stichwort")
+	var world := GameState.world
+	# Essen beim Wirt (LOW15): das Fenster ist danach wieder da, das Gespräch geht weiter
+	var runner := await _begin("lowangen.LOW15")
+	_press_topic(_talk(), &"food")
+	await _frames(6)
+	_expect(_talk() != null and _talk().visible and runner.ending.is_empty(), "Essen beim Wirt: das Gespräch geht weiter")
+	# Neues Stichwort bei erschöpfter Geduld: Ärger −1, ein bekanntes ändert nichts
+	var learn: Callable = runner._handlers["learn_topic"]
+	var new_topic := NltTexts.topic_id(0x2E)
+	world.known_topics.erase(new_topic)
+	runner.anger = runner.tolerance
+	learn.call(runner, "", {"topic": String(new_topic)})
+	var after_new := runner.anger
+	runner.anger = runner.tolerance
+	learn.call(runner, "", {"topic": String(new_topic)})
+	_expect(after_new == runner.tolerance - 1 and runner.anger == runner.tolerance, "neues Stichwort: Ärger −1 (%d)" % after_new)
+	world.known_topics.erase(new_topic)
+	await _abort_talk()
+	# Korima verabschiedet sich nicht: „Gesprächsende“ schließt das Fenster ohne weiteren Klick
+	runner = await _begin("reise.FST135")
+	_press_topic(_talk(), DialogRunner.GETOFF)
+	await _frames(4)
+	_expect(_talk() == null and runner.ending == "farewell", "Korima: Ende ohne Abschied")
+	# Bordell in Tjolmar: statt des Abschieds das Angebot einer Nacht; „Nein“ beendet das Gespräch
+	runner = await _begin("tjolmar.TJOL09")
+	_press_topic(_talk(), DialogRunner.GETOFF)
+	await _frames(4)
+	var options: VBoxContainer = _talk().get_node("%Options") if _talk() != null else null
+	_expect(options != null and options.visible and options.get_child_count() == 2, "Bordell: Abschied mit Angebot (Ja/Nein)")
+	if _talk() != null:
+		_talk()._pick(1, "option")
+	await _frames(4)
+	_expect(_talk() == null and runner.ending == "farewell", "Bordell: „Nein“ beendet das Gespräch")
+	# Hinweise der Wirte in Lowangen: LOW10 Ailian, LOW13 und LOW14 Ansvell
+	_expect(_sets_flag("lowangen.LOW10", "lowangen_ailian_known") and not _sets_flag("lowangen.LOW10", "game_ansvell_hint")
+		and _sets_flag("lowangen.LOW13", "game_ansvell_hint") and _sets_flag("lowangen.LOW14", "game_ansvell_hint"),
+		"Wirte: LOW10 nennt Ailian, LOW13 und LOW14 Ansvell")
+	# Dragan, Pagon Droler, Unterkunft 24: danach keine Lust mehr
+	for id: String in ["lowangen.LOW62", "lowangen.LOW63", "lowangen.LOW65"]:
+		_expect(DialogRunner.find_file(id).flow(id).nodes.values().any(func(node: Dictionary) -> bool:
+			return str(node.get("counter", "")) == "dialog_anger" and str(node.get("value", "")) == "tolerance+6"),
+			"%s endet mit Ärger" % id)
+
+
+func _sets_flag(dialog_id: String, flag: String) -> bool:
+	return DialogRunner.find_file(dialog_id).flow(dialog_id).nodes.values().any(func(node: Dictionary) -> bool:
+		return node.get("type", "") != "if" and JSON.stringify(node).contains("\"%s\"" % flag))
+
+
+func _begin(dialog_id: String) -> DialogRunner:
+	GameState.world.dialog_anger.erase(StringName(dialog_id))
+	var runner := DialogRunner.new(DialogRunner.find_file(dialog_id), dialog_id)
+	_start(runner)
+	await _frames(8)
+	return runner
+
+
+func _abort_talk() -> void:
+	var escape := InputEventAction.new()
+	escape.action = &"ui_cancel"
+	escape.pressed = true
+	Input.parse_input_event(escape)
+	await _frames(4)
 
 
 ## Ein Gespräch springt in ein Ereignis: Jandor (TIEF12B) → der Säufer von Tiefhusen (TH8) im Ereignisfenster

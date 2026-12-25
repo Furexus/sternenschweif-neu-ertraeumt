@@ -470,6 +470,7 @@
    "notes": "Gesprächsskript FST135.TLK, Gesprächsnummer 0x89, ohne Rückruf. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
    "next_ids": {
     "text": 2,
+    "end": 1,
     "common_answer": 5,
     "topics": 1,
     "sequence": 1
@@ -484,7 +485,7 @@
      },
      "tolerance": 5,
      "next": {
-      "farewell": "text_1",
+      "farewell": "end_1",
       "refuse": "common_answer_1",
       "topics": "topics_1"
      },
@@ -502,6 +503,11 @@
        "index": 0
       }
      ],
+     "next": {}
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
      "next": {}
     },
     "common_answer_1": {
@@ -603,12 +609,12 @@
    "notes": "Gesprächsskript FST167.TLK, Gesprächsnummer 0x8a, Rückruf 32. Antworten und Autorenkommentar: GESPRAECHE.md; Wirkungen der Rückrufe: ORTE_UND_EREIGNISSE.md bzw. GESPRAECHE.md.\nDoku: docs/regeln/GESPRAECHE.md",
    "next_ids": {
     "text": 6,
+    "end": 1,
     "common_answer": 5,
     "topics": 1,
     "sequence": 3,
     "if": 1,
     "mc": 1,
-    "end": 1,
     "receive_item": 1,
     "set_flag": 1
    },
@@ -622,7 +628,7 @@
      },
      "tolerance": 6,
      "next": {
-      "farewell": "text_1",
+      "farewell": "end_1",
       "refuse": "common_answer_1",
       "topics": "topics_1"
      },
@@ -640,6 +646,11 @@
        "index": 0
       }
      ],
+     "next": {}
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
      "next": {}
     },
     "common_answer_1": {
@@ -758,14 +769,8 @@
       }
      ],
      "next": {
-      "o1": "text_4",
-      "o2": "end_1"
+      "o1": "text_4"
      }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
-     "next": {}
     },
     "text_4": {
      "type": "text",
@@ -791,9 +796,7 @@
      "type": "set_flag",
      "flag": "reise_a167_shepherd_gave_healing_potion",
      "value": true,
-     "next": {
-      "out": "end_1"
-     }
+     "next": {}
     },
     "common_answer_2": {
      "type": "common_answer",
@@ -2252,7 +2255,6 @@
     "sequence": 7,
     "text": 7,
     "effect": 2,
-    "end": 2,
     "set_flag": 2,
     "learn_topic": 2
    },
@@ -2448,13 +2450,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -2464,13 +2459,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_3": {
@@ -2677,7 +2665,6 @@
     "sequence": 8,
     "text": 12,
     "effect": 2,
-    "end": 2,
     "set_flag": 2,
     "learn_topic": 2
    },
@@ -2875,13 +2862,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -2891,13 +2871,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_2": {
@@ -3792,8 +3765,7 @@
     "topics": 1,
     "sequence": 8,
     "text": 11,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -3994,13 +3966,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -4010,13 +3975,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_3": {
@@ -4746,7 +4704,6 @@
     "set_flag": 3,
     "learn_topic": 3,
     "effect": 2,
-    "end": 2,
     "diary": 1
    },
    "nodes": {
@@ -4978,13 +4935,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -4994,13 +4944,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_3": {
@@ -5295,7 +5238,6 @@
     "sequence": 9,
     "text": 14,
     "effect": 2,
-    "end": 2,
     "set_flag": 1,
     "learn_topic": 1
    },
@@ -5522,13 +5464,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -5538,13 +5473,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_3": {
@@ -6353,8 +6281,7 @@
     "topics": 1,
     "sequence": 10,
     "text": 13,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -6597,13 +6524,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -6613,13 +6533,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_3": {
@@ -6929,8 +6842,7 @@
     "topics": 1,
     "sequence": 9,
     "text": 11,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -7162,13 +7074,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -7178,13 +7083,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_3": {
@@ -7893,8 +7791,7 @@
     "topics": 1,
     "sequence": 9,
     "text": 10,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -8140,13 +8037,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -8156,13 +8046,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_5": {
@@ -8350,8 +8233,7 @@
     "topics": 1,
     "sequence": 4,
     "text": 5,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -8512,13 +8394,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -8528,13 +8403,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_2": {
@@ -9868,7 +9736,6 @@
     "sequence": 11,
     "text": 15,
     "effect": 2,
-    "end": 2,
     "diary": 1,
     "set_flag": 1,
     "learn_topic": 1
@@ -10145,13 +10012,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -10161,13 +10021,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_5": {

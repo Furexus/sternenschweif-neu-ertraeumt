@@ -114,12 +114,25 @@ func _after_fight(screen: FightScreen) -> int:
 		var field: Array = fight_return.get("field", [])
 		if field.size() == 2:
 			back.merge({"field": Vector2i(int(field[0]), int(field[1])), "facing": int(fight_return.get("facing", 0))})
-	var result: FightScreen.Result = await screen.finished
+	var brawl := screen.brawl != null   # jetzt merken: nach dem Ende kann der Bildschirm schon weg sein
+	# Schon beim Aufbau zu Ende (kein Held kann handeln)? Dann kommt kein Signal mehr
+	var result: FightScreen.Result = (screen.final_result if screen.final_result >= 0 else await screen.finished) as FightScreen.Result
 	last_fight_result = result
 	await get_tree().create_timer(FIGHT_RESULT_SECONDS).timeout
 	fight_return = {}
 	fight_saveable = true
+	var beaten := not brawl and result in [FightScreen.Result.DEFEAT, FightScreen.Result.FLED]
+	# Außerhalb eines Ereignisses (Lagergefecht, Überfall unterwegs) schaltet niemand sonst auf eine andere Gruppe um
+	# erst beim Aufruf geladen (Ladezyklus über GameState)
+	var aftermath: Script = load("res://combat/fight_aftermath.gd")
+	if beaten and fight_continuation.is_empty() and not (load("res://events/event_runner.gd") as Script).call("is_any_running") \
+			and await aftermath.call("next_group"):
+		return result
 	change_mode(back_mode, back)
+	if beaten:
+		if result == FightScreen.Result.FLED:
+			await aftermath.call("scatter_with_text", FightScreen.escaped)
+		await aftermath.call("dismiss_lonely_guest")
 	return result
 
 

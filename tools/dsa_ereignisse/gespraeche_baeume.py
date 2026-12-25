@@ -333,12 +333,15 @@ def l_street_luege(b, ausgang):
 
 
 def l_street_kampf158(b, z):
-    """P1 Z8: Kampf 158 – gewonnen → Z9; Flucht (Ergebnis 1) → Z3; sonst (3) Flucht Modus 3."""
+    """P1 Z8: Kampf 158 – gewonnen → Z9; Flucht (Ergebnis 1) → Z3; unterlegen oder unbemerkt (ein einzelner unsichtbarer
+    Held) → leise davon (Flucht Modus 3)."""
     e = b.e
     k = e.kampf(158, anzahl="lowangen_patrol_guard_count")
     b.zu(k.won, 9)
     b.zu(k.fled, 3)
-    k.lost >> e.engine("guard_escape", 3)
+    leise = e.engine("guard_escape", 3)
+    k.lost >> leise
+    k.port("unseen") >> leise
     return k, None
 
 

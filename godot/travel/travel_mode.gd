@@ -616,7 +616,8 @@ func _check_exhausted() -> bool:
 	controller.hold(&"halt")
 	# Kein marschfähiger Held mehr: Spielende (Reisezustand 1)
 	if not controller.party.members.any(func(hero: Hero) -> bool: return hero != null and hero.can_act()):
-		TravelPlaces.game_over()   # den Bildschirm zeigt `GameOver` (G13.2)
+		if not await FightAftermath.next_group():   # eine andere Gruppe kann noch: mit ihr weiter
+			TravelPlaces.game_over()   # den Bildschirm zeigt `GameOver` (G13.2)
 		return true
 	await _say(NltTexts.text("FEATURE", TEXT_EXHAUSTED).replace("|", " "))
 	start_camp()

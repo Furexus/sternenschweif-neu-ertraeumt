@@ -282,10 +282,10 @@ func _reload(index: int) -> void:
 	_compare(before, after, "", index)
 
 
-## Der Spielstand als reine Daten, ohne das, was sich beim Speichern ändern darf
+## Der Spielstand als reine Daten, ohne das, was sich beim Speichern ändern darf (wartende Zeittakte laufen weiter)
 func _comparable() -> Dictionary:
 	var data: Dictionary = JSON.parse_string(JSON.stringify(SaveSerializer.capture(RELOAD_SAVE)))
-	for key: String in ["info", "saved_at", "date", "screenshot", "dice"]:
+	for key: String in ["info", "saved_at", "date", "screenshot", "dice", "clock_waiting"]:
 		data.erase(key)
 	return data
 

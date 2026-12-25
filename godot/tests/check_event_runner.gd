@@ -2752,6 +2752,21 @@ func _check_nodes_2() -> void:
 	var flagged: Array = clock_system.take_queue()
 	GameState.world.set_flag(&"phextempel_poltergeist_state", 0)
 	clock_system.take_queue()
+	# F152: „nur draußen“ wartet im Spielstand mit; ältere Stände ohne Liste holen es aus dem Merker, fremde Reste gehen
+	GameState.world.set_flag(&"lowangen_gavron_pursuit_stage", 1)
+	var waiting: Array = JSON.parse_string(JSON.stringify(clock_system.waiting_data()))
+	clock_system.take_queue()
+	clock_system.restore_waiting(waiting)
+	var restored: Array = clock_system.take_queue()
+	clock_system.restore_waiting(null)
+	var from_flag: Array = clock_system.take_queue()
+	GameState.world.set_flag(&"lowangen_gavron_pursuit_stage", 0)
+	clock_system.restore_waiting(waiting)
+	clock_system.restore_waiting([])
+	var pursuit := func(q: Array) -> bool: return q[1] == "lowangen.LW24-Verfolgung" and q[3]
+	_expect(waiting.size() == 1 and restored.size() == 1 and pursuit.call(restored[0]) and from_flag.size() == 1
+		and pursuit.call(from_flag[0]) and clock_system.take_queue().is_empty(),
+		"Gavrons Verfolgung wartet über Speichern und Laden (%s, %s)" % [waiting, from_flag.size()])
 	EventClockSystem.enabled = false
 	_expect(count_of.call("gemein.Stundentakt") == 3 and count_of.call("binge.BA-3") == 3 * GameState.active_heroes().size()
 		and count_of.call("binge5.B5-7") == 36 and flagged.any(func(q: Array) -> bool: return q[1] == "phextempel.PT16-Bann"),

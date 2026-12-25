@@ -966,7 +966,7 @@ const NIGHTMARE_MONSTER := 215
 const TEXT_FLED_NIGHTMARE := "Ihr rennt in die Nacht hinaus, jeder in eine andere Richtung. Im Morgengrauen findet Ihr Euch am kalten Feuer wieder. Es fehlt nichts, nur ausgeschlafen ist keiner."  # TR
 
 
-## Nach dem Lagergefecht: verloren → Spielende; geflohen → die Gruppe bzw. der einzige
+## Nach dem Lagergefecht: verloren → Spielende (lebt eine andere Gruppe, ist `SceneRouter` schon dorthin gewechselt); geflohen → die Gruppe bzw. der einzige
 ## marschfähige Held flieht in den Wald und kommt zurück, das Gepäck ist durchwühlt (`CampRules.flight_losses`),
 ## eine Stunde vergeht
 func after_fight(result: int) -> void:

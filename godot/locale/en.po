@@ -162,13 +162,13 @@ msgid "Umschalt"
 msgstr "Shift"
 
 #: autoload/ui.gd:49
-#: combat/fight_screen.gd:56
+#: combat/fight_screen.gd:60
 #: combat/dice/DiceWindow.tscn:208
 msgid "geschafft!"
 msgstr "success!"
 
 #: autoload/ui.gd:50
-#: combat/fight_screen.gd:57
+#: combat/fight_screen.gd:61
 msgid "nicht geschafft!"
 msgstr "failed!"
 
@@ -393,12 +393,12 @@ msgid "Der Esel stemmt die Hufe in den Boden und legt die Ohren an. Mehr als %d 
 msgstr "The donkey digs in its hooves and lays back its ears. It will not carry more than %d ounces."
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1920
+#: combat/fight_screen.gd:1944
 msgid "%d Dukat"
 msgstr "%d ducat"
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1920
+#: combat/fight_screen.gd:1944
 msgid "%d Dukaten"
 msgstr "%d ducats"
 
@@ -459,7 +459,7 @@ msgid "Nach einer Stunde stolpert %s immer öfter und merkt nicht einmal, dass d
 msgstr "After an hour %s stumbles more and more often and doesn't even notice that the gloves are gone. The bare fingers are white and numb: frostbite."
 
 #: combat/cold_bath.gd:37
-#: combat/fight_screen.gd:1926
+#: combat/fight_screen.gd:1950
 #: events/event_placeholders.gd:105
 #: rules/dsa2/combat_magic.gd:744
 msgid " und "
@@ -542,6 +542,10 @@ msgstr "Nightmare"
 msgid "Packesel"
 msgstr "Pack donkey"
 
+#: combat/fight_aftermath.gd:12
+msgid "Ihr flieht in alle Richtungen und verliert Euch aus den Augen. Jeder ist jetzt auf sich allein gestellt."
+msgstr "You flee in all directions and lose sight of one another. Everyone is on their own now."
+
 #: combat/fight_deployment.gd:20
 msgid "%s überblickt die Lage: In der ersten Runde haben die Gegner AT −1. Klickt einen Helden an und dann seinen neuen Platz (bis zu %d Felder weit) oder einen anderen Helden zum Tauschen."
 msgstr "%s takes in the situation: the enemies have AT −1 in the first round. Click a hero and then a new place (up to %d squares away) or another hero to swap with."
@@ -622,312 +626,312 @@ msgstr "Do you want to take items from this dead enemy (always %d MP, whether yo
 msgid "%s hat nichts bei sich."
 msgstr "%s is carrying nothing."
 
-#: combat/fight_screen.gd:118
+#: combat/fight_screen.gd:122
 msgid "%s hat keine Pfeile mehr in der linken Hand und kann nicht mehr angreifen. Es gibt aber noch Pfeile im Rucksack. Sollen diese in die Hand genommen werden (%d BP)?"
 msgstr "%s has no more arrows in the left hand and cannot attack. There are still arrows in the backpack, though. Take them into the hand (%d BP)?"
 
-#: combat/fight_screen.gd:119
+#: combat/fight_screen.gd:123
 msgid "%s hat keine Bolzen mehr in der linken Hand und kann nicht mehr angreifen. Es gibt aber noch Bolzen im Rucksack. Sollen diese in die Hand genommen werden (%d BP)?"
 msgstr "%s has no more bolts in the left hand and cannot attack. There are still bolts in the backpack, though. Take them into the hand (%d BP)?"
 
-#: combat/fight_screen.gd:120
+#: combat/fight_screen.gd:124
 msgid "%s hat keine Pfeile mehr in der linken Hand und kann nicht mehr angreifen. Es gibt zwar noch Pfeile im Rucksack, aber %s hat nicht mehr genug BP, um sie in die linke Hand zu nehmen."
 msgstr "%s has no more arrows in the left hand and cannot attack. There are still arrows in the backpack, but %s does not have enough BP left to take them into the left hand."
 
-#: combat/fight_screen.gd:121
+#: combat/fight_screen.gd:125
 msgid "%s hat keine Bolzen mehr in der linken Hand und kann nicht mehr angreifen. Es gibt zwar noch Bolzen im Rucksack, aber %s hat nicht mehr genug BP, um sie in die linke Hand zu nehmen."
 msgstr "%s has no more bolts in the left hand and cannot attack. There are still bolts in the backpack, but %s does not have enough BP left to take them into the left hand."
 
-#: combat/fight_screen.gd:127
+#: combat/fight_screen.gd:131
 msgid "Inventar~(mind. 1 BP)"
 msgstr "Inventory~(min. 1 MP)"
 
-#: combat/fight_screen.gd:130
-msgid "Der Computer steuert deinen Helden oder die ganze Gruppe."
-msgstr "The computer controls your hero or the whole party."
-
-#: combat/fight_screen.gd:131
-msgid "Beendet die Runde. Bis zu deinem nächsten Zug steigt deine Parade um %d."
-msgstr "Ends the round. Until your next turn, your parry rises by %d."
-
-#: combat/fight_screen.gd:132
-msgid "Beendet die Runde. Wie im Original wirkt Sichern wie Abwarten, ohne den Paradebonus von %d (Regelvariante A8)."
-msgstr "Ends the round. As in the original, guarding works like waiting, without the parry bonus of %d (rule variant A8)."
-
-#: combat/fight_screen.gd:133
-msgid "Nahkampf gegen %s wiederholen."
-msgstr "Repeat melee attack against %s."
-
-#: combat/fight_screen.gd:1331
+#: combat/fight_screen.gd:1337
 msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
 msgstr "%s has drunk its fill and dissolves into the darkness."
 
 #: combat/fight_screen.gd:134
+msgid "Der Computer steuert deinen Helden oder die ganze Gruppe."
+msgstr "The computer controls your hero or the whole party."
+
+#: combat/fight_screen.gd:135
+msgid "Beendet die Runde. Bis zu deinem nächsten Zug steigt deine Parade um %d."
+msgstr "Ends the round. Until your next turn, your parry rises by %d."
+
+#: combat/fight_screen.gd:136
+msgid "Beendet die Runde. Wie im Original wirkt Sichern wie Abwarten, ohne den Paradebonus von %d (Regelvariante A8)."
+msgstr "Ends the round. As in the original, guarding works like waiting, without the parry bonus of %d (rule variant A8)."
+
+#: combat/fight_screen.gd:137
+msgid "Nahkampf gegen %s wiederholen."
+msgstr "Repeat melee attack against %s."
+
+#: combat/fight_screen.gd:138
 msgid "Fernkampf auf %s wiederholen."
 msgstr "Repeat ranged attack on %s."
 
-#: combat/fight_screen.gd:135
+#: combat/fight_screen.gd:139
 msgid "Zauber „%s“ auf %s wiederholen."
 msgstr "Repeat spell \"%s\" on %s."
 
-#: combat/fight_screen.gd:136
+#: combat/fight_screen.gd:140
 msgid "Zauber „%s“ wiederholen."
 msgstr "Repeat spell \"%s\"."
 
-#: combat/fight_screen.gd:152
+#: combat/fight_screen.gd:156
 msgid "%s wendet sich nach Eurem Angriff gegen jeden in seiner Nähe – gegen Euch ebenso wie gegen Eure Gegner. Nur ein neuer Zauber kann den Zorn besänftigen."
 msgstr "After your attack, %s turns on everyone nearby – on you as well as on your enemies. Only another spell can soothe this wrath."
 
-#: combat/fight_screen.gd:164
+#: combat/fight_screen.gd:168
 msgid "AE"
 msgstr "AE"
 
-#: combat/fight_screen.gd:164
+#: combat/fight_screen.gd:168
 msgid "Reichweite"
 msgstr "Range"
 
-#: combat/fight_screen.gd:164
+#: combat/fight_screen.gd:168
 #: ui/character_generation/CharacterGeneration.tscn:547
 #: ui/menus/options_menu.gd:61
 #: ui/screens/CharacterScreen.tscn:1672
 msgid "Zauber"
 msgstr "Spells"
 
-#: combat/fight_screen.gd:164
+#: combat/fight_screen.gd:168
 msgid "ZfW"
 msgstr "Value"
 
-#: combat/fight_screen.gd:166
+#: combat/fight_screen.gd:170
 msgid "nah"
 msgstr "near"
 
-#: combat/fight_screen.gd:167
+#: combat/fight_screen.gd:171
 msgid "fern"
 msgstr "far"
 
-#: combat/fight_screen.gd:170
+#: combat/fight_screen.gd:174
 msgid "Dieser Zauber lässt sich im Kampf nicht sprechen."
 msgstr "This spell cannot be cast in combat."
 
-#: combat/fight_screen.gd:171
+#: combat/fight_screen.gd:175
 msgid "Diesen Hexenfluch können nur Hexen sprechen."
 msgstr "Only witches can cast this witch's curse."
 
-#: combat/fight_screen.gd:172
+#: combat/fight_screen.gd:176
 #: rules/dsa2/magic.gd:1451
 msgid "ZfW %d: Sprechen lässt sich ein Zauber erst ab ZfW −5."
 msgstr "Spell value %d: a spell can only be cast from a spell value of −5."
 
-#: combat/fight_screen.gd:173
+#: combat/fight_screen.gd:177
 msgid "Keiner dieser Zauber lässt sich im Kampf sprechen."
 msgstr "None of these spells can be cast in combat."
 
-#: combat/fight_screen.gd:174
+#: combat/fight_screen.gd:178
 msgid "Keinen dieser Zauber beherrscht %s gut genug (ab ZfW −5)."
 msgstr "%s does not know any of these spells well enough (spell value −5 or more)."
 
-#: combat/fight_screen.gd:175
+#: combat/fight_screen.gd:179
 msgid "Die übrigen lassen sich im Kampf nicht sprechen."
 msgstr "The others cannot be cast in combat."
 
-#: combat/fight_screen.gd:177
+#: combat/fight_screen.gd:181
 msgid "Probe: %s (%s), ZfW %d"
 msgstr "Test: %s (%s), spell value %d"
 
-#: combat/fight_screen.gd:178
+#: combat/fight_screen.gd:182
 msgid " gegen MR"
 msgstr " against MR"
 
-#: combat/fight_screen.gd:1848
+#: combat/fight_screen.gd:1872
 msgid "Weitere ..."
 msgstr "More ..."
 
-#: combat/fight_screen.gd:1922
+#: combat/fight_screen.gd:1946
 msgid "%d Silbertaler"
 msgstr "%d silver crowns"
 
-#: combat/fight_screen.gd:1924
+#: combat/fight_screen.gd:1948
 msgid "%d Heller"
 msgstr "%d hellers"
 
-#: combat/fight_screen.gd:195
+#: combat/fight_screen.gd:199
 #: events/event_place_nodes.gd:9
 #: ui/screens/LootPanel.tscn:127
 msgid "Alles nehmen"
 msgstr "Take everything"
 
-#: combat/fight_screen.gd:196
+#: combat/fight_screen.gd:200
 msgid "Einige nehmen / verteilen"
 msgstr "Take some / distribute"
 
-#: combat/fight_screen.gd:197
+#: combat/fight_screen.gd:201
 msgid "Nicht alles findet Platz (Rucksäcke voll oder Höchstlast erreicht): %s. Willst du die Beute im Inventar verteilen?"
 msgstr "Not everything fits (backpacks full or carrying limit reached): %s. Do you want to distribute the loot in the inventory?"
 
-#: combat/fight_screen.gd:31
-msgid "– Runde %d –"
-msgstr "– Round %d –"
-
-#: combat/fight_screen.gd:3258
+#: combat/fight_screen.gd:3282
 #: ui/screens/CharacterScreen.tscn:503
 msgid "BP"
 msgstr "MP"
 
-#: combat/fight_screen.gd:346
+#: combat/fight_screen.gd:35
+msgid "– Runde %d –"
+msgstr "– Round %d –"
+
+#: combat/fight_screen.gd:352
 msgid "Der Kampf tritt auf der Stelle. Eure Helden warten auf Befehle."
 msgstr "The fight is getting nowhere. Your heroes await your orders."
 
-#: combat/fight_screen.gd:35
+#: combat/fight_screen.gd:39
 msgid "– Exposami: Vorsprung der Helden –"
 msgstr "– Exposami: the heroes' head start –"
 
-#: combat/fight_screen.gd:36
+#: combat/fight_screen.gd:40
 msgid "Dank des Exposami seht Ihr die Gegner kommen: Eine Runde lang dürft Ihr schießen und zaubern, ehe sie handeln."
 msgstr "Thanks to the Exposami you see the enemies coming: for one round you may shoot and cast spells before they act."
 
-#: combat/fight_screen.gd:37
+#: combat/fight_screen.gd:41
 msgid "Exposami: noch eine Gegnerwelle unterwegs"
 msgstr "Exposami: one more enemy wave on its way"
 
-#: combat/fight_screen.gd:38
+#: combat/fight_screen.gd:42
 msgid "Exposami: noch %d Gegnerwellen unterwegs"
 msgstr "Exposami: %d more enemy waves on their way"
 
-#: combat/fight_screen.gd:39
+#: combat/fight_screen.gd:43
 msgid "Exposami: keine Gegner mehr unterwegs"
 msgstr "Exposami: no more enemies on their way"
 
-#: combat/fight_screen.gd:40
+#: combat/fight_screen.gd:44
 msgid "Angriff: %s gegen %s"
 msgstr "Attack: %s against %s"
 
-#: combat/fight_screen.gd:41
+#: combat/fight_screen.gd:45
 msgid "%s – %s: %s, %s"
 msgstr "%s – %s: %s, %s"
 
-#: combat/fight_screen.gd:42
+#: combat/fight_screen.gd:46
 msgid "%s erleidet %d Schaden."
 msgstr "%s takes %d damage."
 
-#: combat/fight_screen.gd:43
+#: combat/fight_screen.gd:47
 msgid "Sich ergeben"
 msgstr "Surrender"
 
-#: combat/fight_screen.gd:44
+#: combat/fight_screen.gd:48
 msgid "Wollt Ihr Euch ergeben? Die Meute verlangt %s und lässt Euch dann ziehen."
 msgstr "Do you want to surrender? The mob demands %s and will then let you go."
 
-#: combat/fight_screen.gd:45
+#: combat/fight_screen.gd:49
 msgid "Sie verlangen %s, und so viel habt Ihr nicht. Anschreiben lassen sie nicht: Ihr müsst weiterkämpfen."
 msgstr "They demand %s, and you do not have that much. They do not give credit: you have to fight on."
 
-#: combat/fight_screen.gd:46
+#: combat/fight_screen.gd:50
 msgid "%s ist tot."
 msgstr "%s is dead."
 
-#: combat/fight_screen.gd:47
+#: combat/fight_screen.gd:51
 msgid "%s ist kampfunfähig."
 msgstr "%s is incapacitated."
 
-#: combat/fight_screen.gd:48
+#: combat/fight_screen.gd:52
 msgid "%s hat das Kampffeld verlassen."
 msgstr "%s has left the battlefield."
 
-#: combat/fight_screen.gd:49
+#: combat/fight_screen.gd:53
 msgid "%s wartet ab."
 msgstr "%s waits."
 
-#: combat/fight_screen.gd:50
+#: combat/fight_screen.gd:54
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: combat/fight_screen.gd:53
+#: combat/fight_screen.gd:57
 #: events/event_heroes.gd:249
 msgid "Attacke"
 msgstr "Attack"
 
-#: combat/fight_screen.gd:54
+#: combat/fight_screen.gd:58
 #: events/event_heroes.gd:249
 msgid "Parade"
 msgstr "Parry"
 
-#: combat/fight_screen.gd:55
+#: combat/fight_screen.gd:59
 msgid "Schaden"
 msgstr "Damage"
 
-#: combat/fight_screen.gd:58
+#: combat/fight_screen.gd:62
 msgid "%d Schaden!"
 msgstr "%d damage!"
 
-#: combat/fight_screen.gd:60
+#: combat/fight_screen.gd:64
 msgid "%+d kritisch"
 msgstr "%+d critical"
 
-#: combat/fight_screen.gd:61
+#: combat/fight_screen.gd:65
 msgid "%+d RS"
 msgstr "%+d AR"
 
-#: combat/fight_screen.gd:62
+#: combat/fight_screen.gd:66
 msgid "Schuss"
 msgstr "Shot"
 
-#: combat/fight_screen.gd:63
+#: combat/fight_screen.gd:67
 msgid "Wurf"
 msgstr "Throw"
 
-#: combat/fight_screen.gd:64
+#: combat/fight_screen.gd:68
 msgid "Ausweichen"
 msgstr "Dodge"
 
-#: combat/fight_screen.gd:65
+#: combat/fight_screen.gd:69
 msgid "zu weit!"
 msgstr "too far!"
 
-#: combat/fight_screen.gd:66
+#: combat/fight_screen.gd:70
 msgid "Patzer?"
 msgstr "Fumble?"
 
-#: combat/fight_screen.gd:67
+#: combat/fight_screen.gd:71
 msgid "Patzer-Probe"
 msgstr "Fumble test"
 
-#: combat/fight_screen.gd:68
+#: combat/fight_screen.gd:72
 msgid "Patzer!"
 msgstr "Fumble!"
 
-#: combat/fight_screen.gd:69
+#: combat/fight_screen.gd:73
 msgid "Glück gehabt!"
 msgstr "Lucky!"
 
-#: combat/fight_screen.gd:70
+#: combat/fight_screen.gd:74
 msgid "Kritischer Treffer!"
 msgstr "Critical hit!"
 
-#: combat/fight_screen.gd:71
+#: combat/fight_screen.gd:75
 msgid "Waffe zerbrochen!"
 msgstr "Weapon broken!"
 
-#: combat/fight_screen.gd:72
+#: combat/fight_screen.gd:76
 msgid "Selbstverletzung"
 msgstr "Self-inflicted wound"
 
-#: combat/fight_screen.gd:73
+#: combat/fight_screen.gd:77
 msgid "Gegenschlag"
 msgstr "Counterstrike"
 
-#: combat/fight_screen.gd:74
+#: combat/fight_screen.gd:78
 msgid "Nachschlag"
 msgstr "Follow-up strike"
 
-#: combat/fight_screen.gd:93
+#: combat/fight_screen.gd:97
 msgid "Schatten"
 msgstr "Shadow"
 
-#: combat/fight_screen.gd:94
+#: combat/fight_screen.gd:98
 msgid "%s Schatten erhebt sich!"
 msgstr "%s's shadow rises!"
 
-#: combat/fight_screen.gd:95
+#: combat/fight_screen.gd:99
 msgid "%s verliert die Konzentration – der Zauber ist gestört."
 msgstr "%s loses concentration – the spell is disrupted."
 
@@ -1155,13 +1159,13 @@ msgstr "Development"
 msgid "Quatschkopp Games"
 msgstr "Quatschkopp Games"
 
-#: data/dsa/dialogs/lowangen.dtlk:10458
+#: data/dsa/dialogs/lowangen.dtlk:10304
 msgid "„Er stammt aus Tjolmar, hoch oben im Nordwesten. Wer ihn sucht, sollte wohl dort anfangen.“"
 msgstr "\"He comes from Tjolmar, far up in the northwest. Whoever is looking for him should probably start there.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:2431
-#: data/dsa/dialogs/reise.dtlk:749
-#: data/dsa/dialogs/tjolmar.dtlk:794
+#: data/dsa/dialogs/lowangen.dtlk:2430
+#: data/dsa/dialogs/reise.dtlk:760
+#: data/dsa/dialogs/tjolmar.dtlk:630
 #: data/dsa/events/dungeon_binge2.devt:202
 #: data/dsa/events/dungeon_binge3.devt:2879
 #: data/dsa/events/dungeon_binge4.devt:342
@@ -1188,9 +1192,9 @@ msgstr "\"He comes from Tjolmar, far up in the northwest. Whoever is looking for
 msgid "Ja"
 msgstr "Yes"
 
-#: data/dsa/dialogs/lowangen.dtlk:2437
-#: data/dsa/dialogs/reise.dtlk:755
-#: data/dsa/dialogs/tjolmar.dtlk:800
+#: data/dsa/dialogs/lowangen.dtlk:2436
+#: data/dsa/dialogs/reise.dtlk:766
+#: data/dsa/dialogs/tjolmar.dtlk:636
 #: data/dsa/events/dungeon_binge2.devt:208
 #: data/dsa/events/dungeon_binge3.devt:2885
 #: data/dsa/events/dungeon_binge4.devt:348
@@ -1216,89 +1220,89 @@ msgstr "Yes"
 msgid "Nein"
 msgstr "No"
 
-#: data/dsa/dialogs/lowangen.dtlk:2670
+#: data/dsa/dialogs/lowangen.dtlk:2662
 msgid "„Tjolmar liegt weit im Nordwesten, am oberen Svellt. Solange die Orks vor der Stadt stehen, ist der Weg dorthin freilich ein Wagnis.“"
 msgstr "\"Tjolmar lies far to the northwest, on the upper Svellt. As long as the orcs stand before the city, the road there is a gamble, of course.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:2705
-#: data/dsa/dialogs/tiefhusen.dtlk:1393
+#: data/dsa/dialogs/lowangen.dtlk:2697
+#: data/dsa/dialogs/tiefhusen.dtlk:1378
 msgid "„Könnt Ihr uns den Weg nach Tjolmar genauer beschreiben?“"
 msgstr "“Could you describe the way to Tjolmar to us in more detail?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:2711
-#: data/dsa/dialogs/tiefhusen.dtlk:1399
+#: data/dsa/dialogs/lowangen.dtlk:2703
+#: data/dsa/dialogs/tiefhusen.dtlk:1384
 msgid "„Danke, das genügt.“"
 msgstr "“Thank you, that will do.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:2762
-#: data/dsa/dialogs/tiefhusen.dtlk:1450
+#: data/dsa/dialogs/lowangen.dtlk:2754
+#: data/dsa/dialogs/tiefhusen.dtlk:1435
 msgid "{hero:select_hero_1} lässt sich den Weg Schritt für Schritt beschreiben, fragt nach Furten, Abzweigungen und Landmarken und zeichnet ihn mit einem Stück Kohle sorgfältig in Eure Karte ein."
 msgstr "{hero:select_hero_1} has the way described step by step, asks about fords, forks and landmarks, and carefully draws it into your map with a piece of charcoal."
 
-#: data/dsa/dialogs/lowangen.dtlk:2815
-#: data/dsa/dialogs/tiefhusen.dtlk:1482
-msgid "{hero:select_hero_1} hört aufmerksam zu und nickt immer wieder, doch am Ende schwirren {hero:select_hero_1:ihm} die Namen von Furten, Hügeln und Weilern nur so durch den Kopf. Auf der Karte bleibt der Weg weiß."
-msgstr "{hero:select_hero_1} listens attentively and nods again and again, but in the end the names of fords, hills and hamlets are just buzzing around in {hero:select_hero_1:his} head. The way stays blank on the map."
-
-#: data/dsa/dialogs/lowangen.dtlk:28181
+#: data/dsa/dialogs/lowangen.dtlk:27888
 msgid "„Sucht Ihr aber eine Binge, über die man heute noch etwas weiß, dann geht in den Finsterkamm, nach Südosten. Hinter Neulowangen liegt Hiltorp, dort fragt weiter.“"
 msgstr "\"But if you are looking for a dwarven mine that people still know something about today, go into the Finsterkamm, to the southeast. Beyond Neulowangen lies Hiltorp; ask there.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:34824
+#: data/dsa/dialogs/lowangen.dtlk:2807
+#: data/dsa/dialogs/tiefhusen.dtlk:1467
+msgid "{hero:select_hero_1} hört aufmerksam zu und nickt immer wieder, doch am Ende schwirren {hero:select_hero_1:ihm} die Namen von Furten, Hügeln und Weilern nur so durch den Kopf. Auf der Karte bleibt der Weg weiß."
+msgstr "{hero:select_hero_1} listens attentively and nods again and again, but in the end the names of fords, hills and hamlets are just buzzing around in {hero:select_hero_1:his} head. The way stays blank on the map."
+
+#: data/dsa/dialogs/lowangen.dtlk:34615
 msgid "=„Die Waffen sind für den Händler am Markt bestimmt.“"
 msgstr "=“The weapons are meant for the merchant at the market.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:34858
+#: data/dsa/dialogs/lowangen.dtlk:34649
 msgid "Der Hauptmann hebt die Augenbrauen. „So, so. Und welcher Händler soll das sein?“ Einer nach dem anderen müsst Ihr Rede und Antwort stehen."
 msgstr "The captain raises his eyebrows. “Is that so? And which merchant would that be?” One after another, you must answer for yourselves."
 
-#: data/dsa/dialogs/lowangen.dtlk:34905
+#: data/dsa/dialogs/lowangen.dtlk:34696
 msgid "{hero:each_hero_1} erzählt so überzeugend von einem Krämer am Markt und seinen Lieferschwierigkeiten, dass der Hauptmann nur abwinkt."
 msgstr "{hero:each_hero_1} talks so convincingly about a grocer at the market and his supply troubles that the captain just waves it off."
 
-#: data/dsa/dialogs/lowangen.dtlk:34943
+#: data/dsa/dialogs/lowangen.dtlk:34734
 msgid "{hero:each_hero_1} verhaspelt sich. „Händler, ja? Das kannst du dem Magistrat erzählen.“ Die Gardisten nehmen {hero:each_hero_1} alle Waffen ab."
 msgstr "{hero:each_hero_1} stumbles over the words. “A merchant, is it? Tell that to the magistrate.” The guards take all of {hero:each_hero_1}'s weapons."
 
-#: data/dsa/dialogs/lowangen.dtlk:34966
+#: data/dsa/dialogs/lowangen.dtlk:34757
 msgid "Der Hauptmann nickt seinen Leuten zu, und die Patrouille zieht weiter."
 msgstr "The captain nods to his men, and the patrol moves on."
 
-#: data/dsa/dialogs/lowangen.dtlk:36535
+#: data/dsa/dialogs/lowangen.dtlk:36327
 msgid "»Ihr seid nur zu zweit – also bleibt einer von Euch hier, während der andere aus der Stadt geht, um einen Vermissten zu suchen. Ist er wieder in Lowangen, steht es Euch beiden frei zu gehen.«"
 msgstr "\"There are only two of you - so one of you stays here while the other leaves the city to find a lost friend. Bring the one we seek back to the city, and afterwards you may both leave.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36542
+#: data/dsa/dialogs/lowangen.dtlk:36334
 msgid "»Allein, so so. Nun, Euch kann ich schlecht hierbehalten, wenn Ihr den Gesuchten finden sollt. Hinterlegt fünfzig Dukaten als Pfand, dann zeige ich Euch den Weg aus der Stadt, um einen Vermissten zu suchen. Ist er wieder hier, bekommt Ihr Euer Geld zurück.«"
 msgstr "\"Alone, I see. Well, I can hardly keep you here if you are to find the one we seek. Leave fifty ducats as a pledge, and I will show you the way out of the city to find a lost friend. Bring him back, and you will get your money back.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36786
+#: data/dsa/dialogs/lowangen.dtlk:36578
 msgid "Meister Eolan wartet auf Eure Antwort. Wollt Ihr"
 msgstr "Master Eolan is waiting for your answer. Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:36796
+#: data/dsa/dialogs/lowangen.dtlk:36588
 msgid "seinen Bedingungen zustimmen?"
 msgstr "agree to his terms?"
 
-#: data/dsa/dialogs/lowangen.dtlk:36802
+#: data/dsa/dialogs/lowangen.dtlk:36594
 msgid "Meister Eolan mit Respondami befragen?"
 msgstr "question Master Eolan with Respondami?"
 
-#: data/dsa/dialogs/lowangen.dtlk:36830
+#: data/dsa/dialogs/lowangen.dtlk:36622
 msgid "mit Sensibar die Gefühle von Meister Eolan erkunden?"
 msgstr "explore the feelings of Master Eolan with Sensible?"
 
-#: data/dsa/dialogs/lowangen.dtlk:36884
+#: data/dsa/dialogs/lowangen.dtlk:36676
 #: data/dsa/events/dungeon_phextempel.devt:1367
 #: data/dsa/events/stadt_gashok.devt:1671
 msgid "Für Respondami braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht."
 msgstr "Respondami needs 5 AsP here – no one who knows the spell has that much power left."
 
-#: data/dsa/dialogs/lowangen.dtlk:36924
+#: data/dsa/dialogs/lowangen.dtlk:36716
 msgid "{hero:effect_3} spricht die Formel und fixiert Meister Eolan mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen."
 msgstr "{hero:effect_3} speaks the formula and fixes Master Eolan with a steady gaze. Whoever is asked now cannot lie."
 
-#: data/dsa/dialogs/lowangen.dtlk:36931
+#: data/dsa/dialogs/lowangen.dtlk:36723
 msgid ""
 "„Haltet Ihr Euer Wort und lasst uns ziehen, wenn wir Agdan zurückbringen?“\n"
 "\n"
@@ -1308,7 +1312,7 @@ msgstr ""
 "\n"
 "\"Yes.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36938
+#: data/dsa/dialogs/lowangen.dtlk:36730
 msgid ""
 "„Lebt Agdan noch?“\n"
 "\n"
@@ -1318,243 +1322,243 @@ msgstr ""
 "\n"
 "\"Yes.\" Eolan hesitates. \"At least that is what we believe.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36981
+#: data/dsa/dialogs/lowangen.dtlk:36773
 msgid "{hero:effect_3} spricht die Formel, doch Meister Eolan hält dem Blick stand. Der Zauber ist verpufft."
 msgstr "{hero:effect_3} speaks the formula, but Master Eolan withstands the gaze. The spell has fizzled."
 
-#: data/dsa/dialogs/lowangen.dtlk:37007
+#: data/dsa/dialogs/lowangen.dtlk:36799
 #: data/dsa/events/dungeon_suempfe.devt:1514
 #: data/dsa/events/stadt_gashok.devt:1817
 msgid "Für Sensibar braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht."
 msgstr "Sensible needs 5 AsP here – no one who knows the spell has that much power left."
 
-#: data/dsa/dialogs/lowangen.dtlk:37047
+#: data/dsa/dialogs/lowangen.dtlk:36839
 msgid "{hero:effect_5} spricht die Formel und öffnet sich den Gefühlen von Meister Eolan. Ihr spürt kühle Berechnung – keine Wärme, aber auch kein Arg."
 msgstr "{hero:effect_5} speaks the formula and opens up to the feelings of Master Eolan. You sense cool calculation – no warmth, but no malice either."
 
-#: data/dsa/dialogs/lowangen.dtlk:37077
+#: data/dsa/dialogs/lowangen.dtlk:36869
 msgid "{hero:hidden_check_1} wägt seine Worte gegen das, was Ihr spürt: Eolan rechnet, aber er lügt nicht. Er braucht Agdan dringend, und er wird sein Wort halten."
 msgstr "{hero:hidden_check_1} weighs his words against what you sense: Eolan is calculating, but he is not lying. He needs Agdan urgently, and he will keep his word."
 
-#: data/dsa/dialogs/lowangen.dtlk:37094
+#: data/dsa/dialogs/lowangen.dtlk:36886
 #: data/dsa/events/dungeon_suempfe.devt:1608
 #: data/dsa/events/stadt_gashok.devt:1904
 msgid "Was diese Gefühle bedeuten, könnt Ihr Euch nicht recht zusammenreimen."
 msgstr "You cannot quite make out what these feelings mean."
 
-#: data/dsa/dialogs/lowangen.dtlk:37119
+#: data/dsa/dialogs/lowangen.dtlk:36911
 msgid "{hero:effect_5} spricht die Formel, doch die Gefühle von Meister Eolan bleiben verschlossen."
 msgstr "{hero:effect_5} speaks the formula, but the feelings of Master Eolan remain closed."
 
-#: data/dsa/dialogs/lowangen.dtlk:37201
+#: data/dsa/dialogs/lowangen.dtlk:36993
 msgid "Der Weg aus Lowangen ist frei, doch {away:hostage_1} bleibt dafür als Geisel dort. Außerdem sollen wir in den Svelltsümpfen nach einem Agdan Dragenfeld suchen. Ob er dort noch lebt, weiß niemand."
 msgstr "We can leave Lowangen, but the price is high. We had to leave {away:hostage_1} behind as a hostage. On top of that, we have been charged with rescuing a certain Agdan Dragenfeld from the Svellt Swamps - if he can be found there at all!"
 
-#: data/dsa/dialogs/lowangen.dtlk:37208
+#: data/dsa/dialogs/lowangen.dtlk:37000
 msgid "»Damit ist alles besprochen. Entscheidet, wer von Euch in unserer Obhut bleibt; kehrt der andere mit Agdan zurück, könnt Ihr gemeinsam Lowangen verlassen.«"
 msgstr "\"There is nothing more to say. Choose which of you stays in our care; if the other returns with Agdan, you may leave Lowangen together.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:37245
+#: data/dsa/dialogs/lowangen.dtlk:37037
 msgid "Während sich ein paar Hinzugekommene um {away:hostage_1} kümmern, begleitet Meister Eolan den anderen hinab in den Keller, ein Gewirr aus engen Gängen."
 msgstr "While a few newcomers take care of {away:hostage_1}, Master Eolan accompanies the other one down into the cellar, which consists of a maze of tangled passages."
 
-#: data/dsa/dialogs/lowangen.dtlk:37296
+#: data/dsa/dialogs/lowangen.dtlk:37088
 msgid "Der Weg aus Lowangen ist frei, doch Meister Eolan verlangt dafür ein Pfand. Außerdem sollen wir in den Svelltsümpfen nach einem Agdan Dragenfeld suchen. Ob er dort noch lebt, weiß niemand."
 msgstr "We can leave Lowangen, but we had to leave a pledge with Master Eolan. On top of that, we have been charged with rescuing a certain Agdan Dragenfeld from the Svellt Swamps - if he can be found there at all!"
 
-#: data/dsa/dialogs/lowangen.dtlk:37303
+#: data/dsa/dialogs/lowangen.dtlk:37095
 msgid "Ihr zählt Meister Eolan fünfzig Dukaten in die Hand. Er nickt zufrieden und führt Euch hinab in den Keller, ein Gewirr aus engen Gängen."
 msgstr "You count fifty ducats into Master Eolan's hand. He nods, satisfied, and leads you down into the cellar, which consists of a maze of tangled passages."
 
-#: data/dsa/dialogs/lowangen.dtlk:37310
+#: data/dsa/dialogs/lowangen.dtlk:37102
 msgid "Ihr kratzt alles zusammen, was Ihr bei Euch habt. Meister Eolan runzelt die Stirn, steckt das Geld aber ein: »Es muss wohl genügen.« Dann führt er Euch hinab in den Keller, ein Gewirr aus engen Gängen."
 msgstr "You scrape together everything you have on you. Master Eolan frowns but pockets the money: \"I suppose it will have to do.\" Then he leads you down into the cellar, which consists of a maze of tangled passages."
 
-#: data/dsa/dialogs/lowangen.dtlk:37827
+#: data/dsa/dialogs/lowangen.dtlk:37619
 msgid "Jemand bringt Euren Gefährten herunter. Meister Eolan zögert kurz und winkt dann ab: »Der Schlüssel gehört Euch. Wir haben noch andere.«"
 msgstr "Your companion is fetched from upstairs. Master Eolan seems undecided for a moment, then he says: \"You may keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:37890
+#: data/dsa/dialogs/lowangen.dtlk:37682
 msgid "Meister Eolan hat {away:hostage_1} freigegeben. Jetzt sind wir wieder vollzählig!"
 msgstr "Master Eolan has released {away:hostage_1}. We are finally together again!"
 
-#: data/dsa/dialogs/lowangen.dtlk:37916
+#: data/dsa/dialogs/lowangen.dtlk:37708
 msgid "Meister Eolan hat uns das Pfand zurückgegeben."
 msgstr "Master Eolan has returned our pledge."
 
-#: data/dsa/dialogs/lowangen.dtlk:37989
+#: data/dsa/dialogs/lowangen.dtlk:37781
 msgid "Für Dragenfeld kam jede Hilfe zu spät. Unser Gefährte ist dennoch wieder frei, und der Schlüssel bleibt bei uns."
 msgstr "We could not bring Dragenfeld to Lowangen alive. Our companion is free all the same, and the key stays with us."
 
-#: data/dsa/dialogs/lowangen.dtlk:37996
+#: data/dsa/dialogs/lowangen.dtlk:37788
 msgid "Für Dragenfeld kam jede Hilfe zu spät. Meister Eolan hat uns das Pfand dennoch zurückgegeben, und der Schlüssel bleibt bei uns."
 msgstr "We could not bring Dragenfeld to Lowangen alive. Master Eolan returned our pledge all the same, and the key stays with us."
 
-#: data/dsa/dialogs/lowangen.dtlk:38003
+#: data/dsa/dialogs/lowangen.dtlk:37795
 msgid "Meister Eolan legt Euch Euer Pfand hin, zögert kurz und winkt dann ab: »Der Schlüssel gehört Euch. Wir haben noch andere.«"
 msgstr "Master Eolan hands you back your pledge and seems undecided for a moment, then he says: \"You may keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:38437
+#: data/dsa/dialogs/lowangen.dtlk:38229
 msgid "Euren Gefährten werdet Ihr wohl nicht wiedersehen!"
 msgstr "You will probably never see your companion again!"
 
-#: data/dsa/dialogs/lowangen.dtlk:38479
+#: data/dsa/dialogs/lowangen.dtlk:38271
 msgid "Euer Pfand seht Ihr wohl nie wieder!"
 msgstr "You will probably never see your pledge again!"
 
-#: data/dsa/dialogs/lowangen.dtlk:39878
+#: data/dsa/dialogs/lowangen.dtlk:39670
 msgid "Die Wachen bringen Euren Gefährten, und Ihr fallt Euch in die Arme. »Zur Ruine dürft Ihr von nun an, wann immer Ihr wollt«, erklärt Eolan. »Der Schlüssel gehört Euch, wir haben noch andere.«"
 msgstr "The guards fetch your companion, and you greet each other warmly. \"The way to the ruin shall always be open to you from now on,\" says Eolan, \"just keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:39885
+#: data/dsa/dialogs/lowangen.dtlk:39677
 msgid "Meister Eolan reicht Euch Euer Pfand zurück. »Zur Ruine dürft Ihr von nun an, wann immer Ihr wollt«, erklärt er. »Der Schlüssel gehört Euch, wir haben noch andere.«"
 msgstr "Master Eolan hands you back your pledge. \"The way to the ruin shall always be open to you from now on,\" he says, \"just keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:40075
+#: data/dsa/dialogs/lowangen.dtlk:39867
 msgid "„Ihr habt mich belogen und Eure Gefährten ihrem Schicksal überlassen“, sagt Meister Eolan kalt. „Legt die Waffen nieder, oder meine Männer helfen nach.“ / Wollt Ihr"
 msgstr "\"You lied to me and left your companions to their fate,\" Master Eolan says coldly. \"Lay down your weapons, or my men will help you do it.\" / Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:40085
+#: data/dsa/dialogs/lowangen.dtlk:39877
 msgid "Euch den Weg freikämpfen?"
 msgstr "fight your way out?"
 
-#: data/dsa/dialogs/lowangen.dtlk:40091
+#: data/dsa/dialogs/lowangen.dtlk:39883
 msgid "Euch ergeben?"
 msgstr "surrender?"
 
-#: data/dsa/dialogs/lowangen.dtlk:40097
+#: data/dsa/dialogs/lowangen.dtlk:39889
 msgid "oder ihm Euer Geld und Eure Ausrüstung anbieten, wenn er Euch ziehen lässt?"
 msgstr "or offer him your money and equipment if he lets you go?"
 
-#: data/dsa/dialogs/lowangen.dtlk:40119
+#: data/dsa/dialogs/lowangen.dtlk:39911
 msgid "Die letzten Wachen weichen zurück. Ihr stürmt über den Innenhof zur Tür des Stollens und taucht in der Dunkelheit des Tunnels unter, bevor Verstärkung kommt."
 msgstr "The last guards fall back. You rush across the courtyard to the door of the tunnel and vanish into its darkness before reinforcements arrive."
 
-#: data/dsa/dialogs/lowangen.dtlk:40126
+#: data/dsa/dialogs/lowangen.dtlk:39918
 msgid "Im Getümmel gelingt es Euch, Euch zur Tür des Stollens durchzuschlagen. Hinter Euch hallen Rufe und Schritte, doch in der Dunkelheit des Tunnels verliert man Eure Spur."
 msgstr "In the turmoil you manage to fight your way to the door of the tunnel. Shouts and footsteps echo behind you, but in the darkness of the tunnel they lose your trail."
 
-#: data/dsa/dialogs/lowangen.dtlk:40133
+#: data/dsa/dialogs/lowangen.dtlk:39925
 msgid "Meister Eolan nickt langsam. „Euer Gold und Eure Waffen für Eure Haut – das ist mehr, als Ihr verdient.“ / Die Wachen nehmen Euch alles ab bis auf das, was Ihr am Leib tragt, und stoßen Euch durch den Stollen hinaus vor die Stadt."
 msgstr "Master Eolan nods slowly. \"Your gold and your weapons for your hides – that is more than you deserve.\" / The guards take everything from you except what you wear on your bodies and shove you through the tunnel out of the town."
 
-#: data/dsa/dialogs/lowangen.dtlk:40140
+#: data/dsa/dialogs/lowangen.dtlk:39932
 msgid "Die Wachen binden Euch die Hände auf den Rücken und führen Euch eine enge Wendeltreppe hinab. Der Keller unter der Ordensburg riecht nach Moder und altem Wein. Im Schein einer Fackel seht Ihr feuchte Wände mit schweren Eisenringen, verstaubte Weinregale und eine einzige, mit Eisen beschlagene Tür."
 msgstr "The guards tie your hands behind your backs and lead you down a narrow spiral staircase. The cellar beneath the castle of the Grey Staves smells of mould and old wine. In the light of a torch you see damp walls with heavy iron rings, dusty wine racks and a single iron-bound door."
 
-#: data/dsa/dialogs/lowangen.dtlk:40147
+#: data/dsa/dialogs/lowangen.dtlk:39939
 msgid "Man bindet Eure Fesseln an die Ringe in der Wand, dann fällt die Tür ins Schloss. Ein Riegel wird vorgeschoben, die Schritte entfernen sich, und Ihr bleibt im Dunkeln zurück. Nur unter der Tür dringt ein schwacher Lichtschein herein. / Ihr zerrt an den Stricken …"
 msgstr "Your bonds are tied to the rings in the wall, then the door slams shut. A bolt slides home, the footsteps fade away, and you are left in the dark. Only a faint glimmer of light seeps in beneath the door. / You tug at the ropes ..."
 
-#: data/dsa/dialogs/lowangen.dtlk:40203
+#: data/dsa/dialogs/lowangen.dtlk:39995
 msgid "Stunden vergehen. Endlich gelingt es {hero:each_hero_1}, die Hände Stück für Stück aus den Stricken zu winden. Mit tauben Fingern löst {hero:each_hero_1:er} auch die Fesseln der anderen."
 msgstr "Hours pass. At last {hero:each_hero_1} manages to work {hero:each_hero_1:his} hands out of the ropes bit by bit. With numb fingers {hero:each_hero_1:he} unties the others as well."
 
-#: data/dsa/dialogs/lowangen.dtlk:40233
+#: data/dsa/dialogs/lowangen.dtlk:40025
 msgid "Beim Tasten an den Wänden stoßt Ihr hinter einem morschen Weinregal auf eine zugemauerte Öffnung. Der Mörtel ist bröckelig, und nach einer Weile habt Ihr genug Steine gelockert, um Euch hindurchzuzwängen. Dahinter liegt ein niedriger, feuchter Gang – ein alter Seitenarm des Stollens, durch den Ihr die Stadt schon einmal verlassen habt. Leise schleicht Ihr davon."
 msgstr "Feeling along the walls, you come upon a bricked-up opening behind a rotten wine rack. The mortar is crumbling, and after a while you have loosened enough stones to squeeze through. Beyond lies a low, damp passage – an old side branch of the tunnel through which you once left the town before. Quietly you sneak away."
 
-#: data/dsa/dialogs/lowangen.dtlk:40240
+#: data/dsa/dialogs/lowangen.dtlk:40032
 msgid "Die Stricke sitzen zu fest. Die Nacht vergeht, und am Morgen öffnet sich die Tür. Meister Eolan steht mit zwei Wachen auf der Schwelle. / „Ich habe weder Zeit noch Lust, Euch durchzufüttern“, sagt er. „Euer Gold und Eure Ausrüstung bleiben hier, dafür dürft Ihr gehen. Eine andere Wahl habt Ihr nicht.“"
 msgstr "The ropes are too tight. The night passes, and in the morning the door opens. Master Eolan stands on the threshold with two guards. / \"I have neither the time nor the inclination to feed you,\" he says. \"Your gold and your equipment stay here; in return you may go. You have no other choice.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:40250
+#: data/dsa/dialogs/lowangen.dtlk:40042
 msgid "Ihr nehmt an."
 msgstr "You accept."
 
-#: data/dsa/dialogs/lowangen.dtlk:40261
+#: data/dsa/dialogs/lowangen.dtlk:40053
 msgid "Die Wachen nehmen Euch alles ab bis auf das, was Ihr am Leib tragt, und führen Euch durch den Stollen hinaus vor die Stadt."
 msgstr "The guards take everything from you except what you wear on your bodies and lead you through the tunnel out of the town."
 
-#: data/dsa/dialogs/lowangen.dtlk:40362
+#: data/dsa/dialogs/lowangen.dtlk:40154
 msgid "„Hätte jemand von Euch Zeit für ein Gespräch unter Fachleuten?“"
 msgstr "“Would one of you have time for a conversation among experts?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40395
+#: data/dsa/dialogs/lowangen.dtlk:40187
 msgid "„Unter Fachleuten?“ Meisterin Usdiane zieht eine Augenbraue hoch und verschwindet im Haus. Kurz darauf tritt ein hagerer Magister auf die Schwelle, Tinte an den Fingern, Krümel im Bart und einen Schemel unter dem Arm. Den Schemel behält er für sich. „Hereinbitten darf ich niemanden, seit der letzte Gast als Garderobenständer gegangen ist“, erklärt er. „Aber ich habe drei Fragen. Drei stelle ich jedem Schüler. Wer von Euch möchte sich blamieren?“"
 msgstr "“Among experts?” Mistress Usdiane raises an eyebrow and disappears into the house. Shortly afterwards a gaunt magister steps onto the threshold, ink on his fingers, crumbs in his beard and a stool under his arm. He keeps the stool to himself. “I am not allowed to ask anyone in, not since the last guest left as a coat stand,” he explains. “But I have three questions. I put the same three to every student. Which of you would like to make a fool of themselves?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40465
+#: data/dsa/dialogs/lowangen.dtlk:40257
 msgid "„Nun, {hero:select_hero_1}. Etwas Leichtes. Ein Adept verwandelt einen Stein in Brot, isst es auf und legt sich zufrieden schlafen. Am Morgen ist er tot. Woran ist er gestorben?“"
 msgstr "“Well then, {hero:select_hero_1}. Something easy. An adept turns a stone into bread, eats it and lies down to sleep, content. In the morning he is dead. What did he die of?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40472
+#: data/dsa/dialogs/lowangen.dtlk:40264
 msgid "„Am Morgen“, antwortet {hero:select_hero_1}. „Der Zauber ließ nach, und dann hatte er einen Stein im Bauch.“ Der Magister brummt. Es klingt wie ein Brummen, das man sich verdienen muss."
 msgstr "“Of the morning,” {hero:select_hero_1} replies. “The spell wore off, and then he had a stone in his belly.” The magister grunts. It sounds like a grunt that has to be earned."
 
-#: data/dsa/dialogs/lowangen.dtlk:40488
+#: data/dsa/dialogs/lowangen.dtlk:40280
 msgid "„Am Hunger?“, versucht es {hero:select_hero_1}. Der Magister schreibt etwas auf ein Blatt. Es ist ein kurzes Wort."
 msgstr "“Of hunger?” {hero:select_hero_1} ventures. The magister writes something on a sheet of paper. It is a short word."
 
-#: data/dsa/dialogs/lowangen.dtlk:40518
+#: data/dsa/dialogs/lowangen.dtlk:40310
 msgid "„Zweite Frage. Man macht aus einem Menschen einen Hund, das lernt jeder. Warum macht niemand aus einem Hund einen Menschen?“"
 msgstr "“Second question. One turns a man into a dog, everybody learns that. Why does nobody turn a dog into a man?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40525
+#: data/dsa/dialogs/lowangen.dtlk:40317
 msgid "{hero:select_hero_1} überlegt. „Weil der Mensch sich erinnert, was er war, und danach zurückwill. Der Hund würde sich fragen, warum er so unglücklich ist.“ Der Magister hört auf, Krümel aus dem Bart zu zupfen."
 msgstr "{hero:select_hero_1} thinks it over. “Because the man remembers what he was and wants to go back afterwards. The dog would wonder why he is so unhappy.” The magister stops plucking crumbs from his beard."
 
-#: data/dsa/dialogs/lowangen.dtlk:40541
+#: data/dsa/dialogs/lowangen.dtlk:40333
 msgid "„Weil es verboten ist?“, rät {hero:select_hero_1}. „Verboten ist es auch“, sagt der Magister. „Das war aber nicht die Frage.“"
 msgstr "“Because it is forbidden?” {hero:select_hero_1} guesses. “It is forbidden, too,” says the magister. “But that was not the question.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40571
+#: data/dsa/dialogs/lowangen.dtlk:40363
 msgid "„Letzte Frage. Daran sind schon Bessere gescheitert.“ Der Magister beugt sich vor. „Wer zu lange verwandelt bleibt, vergisst nach und nach, wer er war. Den Namen, das Haus, die Mutter. Was vergisst er zuletzt?“"
 msgstr "“Last question. Better people than you have failed at it.” The magister leans forward. “Whoever stays transformed for too long forgets, bit by bit, who they were. The name, the house, the mother. What do they forget last?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40578
+#: data/dsa/dialogs/lowangen.dtlk:40370
 msgid "Lange bleibt es still. „Dass er etwas vergessen hat“, sagt {hero:select_hero_1} schließlich. Der Magister antwortet nicht. Er steht auf, und dann bietet er {hero:select_hero_1:ihm} den Schemel an."
 msgstr "There is a long silence. “That they have forgotten something,” {hero:select_hero_1} says at last. The magister does not answer. He stands up, and then he offers {hero:select_hero_1:him} the stool."
 
-#: data/dsa/dialogs/lowangen.dtlk:40594
+#: data/dsa/dialogs/lowangen.dtlk:40386
 msgid "„Das Atmen?“, fragt {hero:select_hero_1}. „Dann hätten wir weniger Frösche im Garten“, sagt der Magister und erhebt sich."
 msgstr "“Breathing?” asks {hero:select_hero_1}. “Then we would have fewer frogs in the garden,” says the magister and rises."
 
-#: data/dsa/dialogs/lowangen.dtlk:40657
+#: data/dsa/dialogs/lowangen.dtlk:40449
 msgid "„Drei von dreien.“ Der Magister sagt es leise, als könnte es jemand hören. Er kramt in seinem Ärmel und drückt {hero:select_hero_1} eine kleine Flasche in die Hand, in der es blau schimmert. „Den hatte ich für den Tag zurückgelegt, an dem hier jemand mitdenkt. Ich dachte, ich müsste ihn selbst trinken.“ Dann ruft er ins Haus: „Usdiane! Diese Herrschaften zahlen fürs Untersuchen nur noch die Hälfte! Und holt einen zweiten Schemel!“"
 msgstr "“Three out of three.” The magister says it quietly, as if somebody might hear. He rummages in his sleeve and presses a small bottle into {hero:select_hero_1}'s hand, with something blue shimmering inside. “I had put that aside for the day somebody here would think for themselves. I thought I would have to drink it myself.” Then he calls into the house: “Usdiane! These good people pay only half for examinations from now on! And fetch a second stool!”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40755
+#: data/dsa/dialogs/lowangen.dtlk:40547
 msgid "„Zwei von dreien“, sagt der Magister. „Das ist mehr, als ich heute Morgen von meinen eigenen Leuten gehört habe.“ Er ruft ins Haus: „Usdiane! Diese Herrschaften zahlen fürs Untersuchen nur noch die Hälfte!“ – „Und wovon heizen wir?“, tönt es zurück. „Mit den Aufsätzen der Schüler“, ruft er und schließt die Tür."
 msgstr "“Two out of three,” says the magister. “That is more than I have heard from my own people this morning.” He calls into the house: “Usdiane! These good people pay only half for examinations from now on!” – “And what do we heat with?” comes the reply. “With the students' essays,” he calls and closes the door."
 
-#: data/dsa/dialogs/lowangen.dtlk:40826
+#: data/dsa/dialogs/lowangen.dtlk:40618
 msgid "„Eine von dreien.“ Der Magister nickt knapp. „Ich habe Schüler im vierten Jahr, die wären stolz darauf. Ich wäre es nicht. In einer Woche habe ich wieder Zeit.“"
 msgstr "“One out of three.” The magister nods curtly. “I have students in their fourth year who would be proud of that. I would not be. I will have time again in a week.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40833
+#: data/dsa/dialogs/lowangen.dtlk:40625
 msgid "„Ihr habt das Buch vermutlich gesehen“, sagt der Magister freundlich. „Von außen.“ Er klemmt sich den Schemel unter den Arm. „Lest es, und kommt in einer Woche wieder.“"
 msgstr "“You have presumably seen the book,” the magister says kindly. “From the outside.” He tucks the stool under his arm. “Read it, and come back in a week.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40952
+#: data/dsa/dialogs/lowangen.dtlk:40744
 msgid "Sie lächelt. „Aber Ihr wart doch der Besuch des Magisters. Für Euch also nur fünf Silberstücke.“ Wollt Ihr"
 msgstr "She smiles. “But you were the magister's visitors. For you, then, only five silver pieces.” Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:43296
+#: data/dsa/dialogs/lowangen.dtlk:43088
 msgid "„Von den Blutzinnen aus müsst Ihr Euch nach Norden halten. Tjolmar liegt nordwestlich von hier, noch ein gutes Stück hinter Tiefhusen.“"
 msgstr "\"From the Blood Peaks you must keep to the north. Tjolmar lies northwest of here, a good way beyond Tiefhusen.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:44021
+#: data/dsa/dialogs/lowangen.dtlk:43813
 msgid "Hinter der Tür hört Ihr sie hastig atmen. Wollt Ihr"
 msgstr "Behind the door you hear her breathing hastily. Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:44031
+#: data/dsa/dialogs/lowangen.dtlk:43823
 msgid "es anders versuchen?"
 msgstr "try something else?"
 
-#: data/dsa/dialogs/lowangen.dtlk:44037
+#: data/dsa/dialogs/lowangen.dtlk:43829
 msgid "Vindaria mit Respondami befragen?"
 msgstr "question Vindaria with Respondami?"
 
-#: data/dsa/dialogs/lowangen.dtlk:44065
+#: data/dsa/dialogs/lowangen.dtlk:43857
 msgid "mit Sensibar die Gefühle von Vindaria erkunden?"
 msgstr "explore the feelings of Vindaria with Sensible?"
 
-#: data/dsa/dialogs/lowangen.dtlk:44159
+#: data/dsa/dialogs/lowangen.dtlk:43951
 msgid "{hero:effect_1} spricht die Formel und fixiert Vindaria mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen."
 msgstr "{hero:effect_1} speaks the formula and fixes Vindaria with a steady gaze. Whoever is asked now cannot lie."
 
-#: data/dsa/dialogs/lowangen.dtlk:44166
+#: data/dsa/dialogs/lowangen.dtlk:43958
 msgid ""
 "„Habt Ihr den Salamanderstein?“\n"
 "\n"
@@ -1564,7 +1568,7 @@ msgstr ""
 "\n"
 "A strained voice behind the door: \"… Yes.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:44173
+#: data/dsa/dialogs/lowangen.dtlk:43965
 msgid ""
 "„Ist dieser Stein der echte Salamanderstein?“\n"
 "\n"
@@ -1574,23 +1578,23 @@ msgstr ""
 "\n"
 "Silence. Then, reluctantly: \"No.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:44188
+#: data/dsa/dialogs/lowangen.dtlk:43980
 msgid "Vindaria Egelbronn musste unter dem Respondami zugeben: Der Salamanderstein in ihrem Haus ist nicht der echte. Den echten muss jemand anderes haben."
 msgstr "Under the Respondami, Vindaria Egelbronn had to admit that the Salamander Stone in her house is not the real one. Someone else must have the real one."
 
-#: data/dsa/dialogs/lowangen.dtlk:44223
+#: data/dsa/dialogs/lowangen.dtlk:44015
 msgid "{hero:effect_1} spricht die Formel, doch Vindaria hält dem Blick stand. Der Zauber ist verpufft."
 msgstr "{hero:effect_1} speaks the formula, but Vindaria withstands the gaze. The spell has fizzled."
 
-#: data/dsa/dialogs/lowangen.dtlk:44289
+#: data/dsa/dialogs/lowangen.dtlk:44081
 msgid "{hero:effect_3} spricht die Formel und öffnet sich den Gefühlen von Vindaria. Durch die Tür hindurch spürt Ihr Nervosität, beinahe Panik – und dahinter Hoffnung."
 msgstr "{hero:effect_3} speaks the formula and opens up to the feelings of Vindaria. Even through the door you sense nervousness, almost panic – and behind it, hope."
 
-#: data/dsa/dialogs/lowangen.dtlk:44319
+#: data/dsa/dialogs/lowangen.dtlk:44111
 msgid "{hero:hidden_check_1} kennt solche Leute: Sie hofft, dass Ihr nicht genauer hinseht. Was immer sie Euch anbieten oder überlassen würde – es ist nicht das, wofür sie es ausgibt."
 msgstr "{hero:hidden_check_1} knows people like that: she hopes you will not look too closely. Whatever she might offer you or leave to you – it is not what she claims it is."
 
-#: data/dsa/dialogs/lowangen.dtlk:44361
+#: data/dsa/dialogs/lowangen.dtlk:44153
 msgid "{hero:effect_3} spricht die Formel, doch die Gefühle von Vindaria bleiben verschlossen."
 msgstr "{hero:effect_3} speaks the formula, but the feelings of Vindaria remain closed."
 
@@ -1782,31 +1786,31 @@ msgstr "“Since the orcs have been outside the town, pack animals are scarce. B
 msgid "»Ein Esel? Ich bitte Euch! Vier Ochsen und ein ordentlicher Wagen, das ist ein Fuhrwerk. Aber gut, durch den Wald komme ich damit nicht. Die Krämer auf dem Marktplatz haben Esel, das Stück um die 30 Dukaten.«"
 msgstr "“A donkey? I beg you! Four oxen and a proper wagon, that is a team. Still, I can’t get through the forest with it. The grocers on the marketplace have donkeys, about 30 ducats apiece.”"
 
-#: data/dsa/dialogs/reise.dtlk:10281
+#: data/dsa/dialogs/reise.dtlk:10134
 msgid "„Den Weg findet Ihr leicht: Verlasst Hiltorp nach Westen, gleich hinter dem Dorf zweigt ein Bergtal nach Süden ab. Dem folgt Ihr durch die Schluchten immer weiter südwärts, an zwei Abzweigungen vorbei, bis ein steiler Pfad nach Westen den Berg hinaufführt. Oben liegt Finsterkoppen.“"
 msgstr "\"The way is easy to find: leave Hiltorp to the west; just past the village a mountain valley branches off to the south. Follow it through the gorges, always southwards, past two forks, until a steep path leads west up the mountain. Finsterkoppen lies at the top.\""
 
-#: data/dsa/dialogs/reise.dtlk:10288
+#: data/dsa/dialogs/reise.dtlk:10141
 msgid "Der Weg nach Finsterkoppen (Hubbert in Hiltorp): von Hiltorp nach Westen, gleich hinter dem Dorf das Bergtal nach Süden, an zwei Abzweigungen vorbei immer südwärts, bis ein steiler Pfad nach Westen den Berg hinaufführt."
 msgstr "The way to Finsterkoppen (Hubbert in Hiltorp): west from Hiltorp, the mountain valley south just past the village, past two forks always southwards, until a steep path leads west up the mountain."
 
-#: data/dsa/dialogs/reise.dtlk:3089
+#: data/dsa/dialogs/reise.dtlk:3062
 msgid "„Folgt der Straße nach Osten bis Hiltorp; von dort soll ein Weg nach Süden ins Gebirge führen.“"
 msgstr "\"Follow the road east as far as Hiltorp; from there a path is said to lead south into the mountains.\""
 
-#: data/dsa/dialogs/reise.dtlk:4130
+#: data/dsa/dialogs/reise.dtlk:4088
 msgid "„Von hier aus liegt jedenfalls alles, was im Finsterkamm von Belang ist, im Südwesten.“"
 msgstr "\"From here, at any rate, everything of importance in the Finsterkamm lies to the southwest.\""
 
-#: data/dsa/dialogs/reise.dtlk:5118
+#: data/dsa/dialogs/reise.dtlk:5061
 msgid "„Genauer gesagt: Von Nordhag aus geht es nach Nordwesten in die Berge, bis der Weg in ein Tal nach Norden einbiegt. Dem folgt Ihr, bis linker Hand ein steiler Pfad nach Westen den Berg hinaufführt – dort oben ist Finsterkoppen.“"
 msgstr "\"To be precise: from Nordhag the way leads northwest into the mountains until it turns into a valley heading north. Follow it until a steep path on your left leads west up the mountain - Finsterkoppen is up there.\""
 
-#: data/dsa/dialogs/reise.dtlk:5125
+#: data/dsa/dialogs/reise.dtlk:5068
 msgid "Der Weg nach Finsterkoppen (Zuliana in Nordhag): von Nordhag nach Nordwesten in die Berge, dann im Tal nach Norden, bis linker Hand ein steiler Pfad nach Westen den Berg hinaufführt."
 msgstr "The way to Finsterkoppen (Zuliana in Nordhag): from Nordhag northwest into the mountains, then north through the valley, until a steep path on the left leads west up the mountain."
 
-#: data/dsa/dialogs/reise.dtlk:5738
+#: data/dsa/dialogs/reise.dtlk:5666
 msgid "„Finsterkoppen liegt östlich von hier, jenseits der Berge; man kommt über Nordhag oder über Hiltorp dorthin.“"
 msgstr "\"Finsterkoppen lies east of here, beyond the mountains; you can get there by way of Nordhag or Hiltorp.\""
 
@@ -1874,15 +1878,15 @@ msgstr "You keep the ball and leave."
 msgid "Die Alte erwartet Euch schon vor der Hütte; ihre Augen hängen an der Kristallkugel. „Ihr habt es geschafft, und meine Tiere habt Ihr verschont, wie ich es Euch geraten habe. Gebt mir die Kugel, und ich halte mein Wort.“"
 msgstr "The old woman is already waiting for you in front of the hut; her eyes are fixed on the crystal ball. “You have done it, and you have spared my creatures, as I advised you. Give me the ball, and I shall keep my word.”"
 
-#: data/dsa/dialogs/tiefhusen.dtlk:1358
+#: data/dsa/dialogs/tiefhusen.dtlk:1343
 msgid "„Ein Zwerg dieses Namens hat einmal eine Nacht bei mir verbracht und im Voraus bezahlt – so etwas vergisst ein Wirt nicht. Er wollte nach Tjolmar, ein gutes Stück nördlich von hier, flussaufwärts am Svellt. Seit man den Tjolmarern Verrat nachsagt, zieht kaum noch jemand dorthin.“"
 msgstr "\"A dwarf of that name once spent a night here and paid in advance - an innkeeper does not forget such a thing. He was heading for Tjolmar, a good way north of here, upriver along the Svellt. Since people have been calling the folk of Tjolmar traitors, hardly anyone goes there any more.\""
 
-#: data/dsa/dialogs/tiefhusen.dtlk:1794
+#: data/dsa/dialogs/tiefhusen.dtlk:1771
 msgid "„Ingramosch? Der ist vor einigen Wochen hier durchgekommen, mit dem Staub der Blutzinnen an den Stiefeln. Hat ein Bier getrunken, kaum ein Wort gesagt und ist dann weiter nach Norden, heim nach Tjolmar. Wer ihn so erlebt hat wie ich, glaubt nicht an das Gerede vom Verrat.“"
 msgstr "\"Ingramosch? He came through here a few weeks ago, with the dust of the Blood Peaks on his boots. Drank a beer, hardly said a word, and then went on north, home to Tjolmar. Anyone who met him as I did does not believe the talk of treason.\""
 
-#: data/dsa/dialogs/tiefhusen.dtlk:2549
+#: data/dsa/dialogs/tiefhusen.dtlk:2502
 msgid "„Der Tjolmarer Zwergenprinz? Man munkelt, er sei wieder daheim in Tjolmar, oben im Norden, wo der Svellt aus den Bergen kommt. Bei allem, was man über die Tjolmarer erzählt, würde ich da nicht ohne Not hingehen.“"
 msgstr "\"The dwarf prince of Tjolmar? Rumour has it he is back home in Tjolmar, up in the north where the Svellt comes out of the mountains. With everything people say about the folk of Tjolmar, I would not go there without good reason.\""
 
@@ -4132,7 +4136,7 @@ msgid "angreifen?"
 msgstr "attack?"
 
 #: data/dsa/events/reise_abschnitte.devt:8092
-#: data/dsa/events/stadt_lowangen.devt:7732
+#: data/dsa/events/stadt_lowangen.devt:7748
 msgid "Für Große Verwirrung braucht es hier 8 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht."
 msgstr "Confusion needs 8 AsP here – no one who knows the spell has that much power left."
 
@@ -6823,31 +6827,31 @@ msgstr "The Salamanderstone from Vindaria's house seems strangely lifeless. Is i
 msgid "{hero:each_hero_1} liest bis zum Ende, liest das Ende noch einmal und streicht den letzten Absatz mit einem dicken Strich durch. Der Wirt sieht zu und seufzt. „Einer liest es immer.“"
 msgstr "{hero:each_hero_1} reads to the end, reads the end once more and crosses out the last paragraph with a thick line. The innkeeper watches and sighs. “There is always one who reads it.”"
 
-#: data/dsa/events/stadt_lowangen.devt:7312
+#: data/dsa/events/stadt_lowangen.devt:7328
 msgid "{hero:select_hero_1} weiß, was der jungen Göttin gefällt: Nicht auf die Münze kommt es an, sondern darauf, dass man dabei an etwas denkt, das gerade erst beginnt. Ihr schließt für einen Moment die Augen, und das Rauschen des Wassers unter der Brücke klingt plötzlich wie leises Lachen."
 msgstr "{hero:select_hero_1} knows what pleases the young goddess: it is not the coin that matters, but thinking of something that is only just beginning. You close your eyes for a moment, and the rushing of the water beneath the bridge suddenly sounds like quiet laughter."
 
-#: data/dsa/events/stadt_lowangen.devt:7425
+#: data/dsa/events/stadt_lowangen.devt:7441
 msgid "{hero:select_hero_2} weiß, was der jungen Göttin gefällt: Nicht auf die Münze kommt es an, sondern darauf, dass man dabei an etwas denkt, das gerade erst beginnt. Ihr schließt für einen Moment die Augen, und das Rauschen des Wassers unter der Brücke klingt plötzlich wie leises Lachen."
 msgstr "{hero:select_hero_2} knows what pleases the young goddess: it is not the coin that matters, but thinking of something that is only just beginning. You close your eyes for a moment, and the rushing of the water beneath the bridge suddenly sounds like quiet laughter."
 
-#: data/dsa/events/stadt_lowangen.devt:7538
+#: data/dsa/events/stadt_lowangen.devt:7554
 msgid "{hero:select_hero_3} weiß, was der jungen Göttin gefällt: Nicht auf die Münze kommt es an, sondern darauf, dass man dabei an etwas denkt, das gerade erst beginnt. Ihr schließt für einen Moment die Augen, und das Rauschen des Wassers unter der Brücke klingt plötzlich wie leises Lachen."
 msgstr "{hero:select_hero_3} knows what pleases the young goddess: it is not the coin that matters, but thinking of something that is only just beginning. You close your eyes for a moment, and the rushing of the water beneath the bridge suddenly sounds like quiet laughter."
 
-#: data/dsa/events/stadt_lowangen.devt:7614
+#: data/dsa/events/stadt_lowangen.devt:7630
 msgid "Der Wachhabende erkennt Euch, nimmt Haltung an und winkt Euch durch."
 msgstr "The guard on duty recognises you, stands to attention and waves you through."
 
-#: data/dsa/events/stadt_lowangen.devt:7644
+#: data/dsa/events/stadt_lowangen.devt:7660
 msgid "„Wir stehen im Dienst des Magistrats.“"
 msgstr "“We are in the service of the magistrate.”"
 
-#: data/dsa/events/stadt_lowangen.devt:7664
+#: data/dsa/events/stadt_lowangen.devt:7680
 msgid "den Wachhabenden mit Große Verwirrung grüßen?"
 msgstr "greet the guard on duty with Confusion?"
 
-#: data/dsa/events/stadt_lowangen.devt:7828
+#: data/dsa/events/stadt_lowangen.devt:7844
 msgid ""
 "„Guten Abend“, sagt {hero:effect_1}.\n"
 "„Guten Morgen“, sagt der Wachhabende und stutzt. Er sieht seinen Spieß an, dann die Brücke, dann den Fluss darunter, als hätte ihm den gerade jemand hingelegt. Schließlich hellt sich seine Miene auf. Er greift in die Zollkasse, drückt {hero:effect_1} ein Silberstück in die Hand und salutiert. „Euer Sold, Hauptmann. Ich wünsche eine gute Schicht.“ Bis Mitternacht wird er Euch für seine Ablösung halten. Danach bekommt die Ablösung ein Problem."
@@ -6855,15 +6859,15 @@ msgstr ""
 "“Good evening,” says {hero:effect_1}.\n"
 "“Good morning,” says the guard on duty and hesitates. He looks at his spear, then at the bridge, then at the river below, as if someone had only just put it there. At last his face lights up. He reaches into the toll box, presses a silver piece into {hero:effect_1}'s hand and salutes. “Your pay, captain. I wish you a good shift.” Until midnight he will take you for his relief. After that, his relief is going to have a problem."
 
-#: data/dsa/events/stadt_lowangen.devt:7867
+#: data/dsa/events/stadt_lowangen.devt:7883
 msgid "umdrehen?"
 msgstr "turn back?"
 
-#: data/dsa/events/stadt_lowangen.devt:7873
+#: data/dsa/events/stadt_lowangen.devt:7889
 msgid "oder zahlen?"
 msgstr "or pay?"
 
-#: data/dsa/events/stadt_lowangen.devt:7885
+#: data/dsa/events/stadt_lowangen.devt:7901
 msgid ""
 "„Guten Abend“, sagt {hero:effect_1}, vielleicht etwas zu bedeutungsvoll.\n"
 "Der Wachhabende kneift ein Auge zu. „War das gerade ein Zauber?“, fragt er. „Mein Schwager zaubert. Da kribbelt es auch immer so.“ Er schlägt in einem Heft nach. „Zaubern auf der Brücke: fünf Silberstücke. Zaubern unter der Brücke wäre umsonst.“ Wollt Ihr"
@@ -6871,27 +6875,27 @@ msgstr ""
 "“Good evening,” says {hero:effect_1}, perhaps a little too meaningfully.\n"
 "The guard on duty narrows one eye. “Was that a spell just now?” he asks. “My brother-in-law does magic. It always tingles like that, too.” He looks it up in a notebook. “Casting spells on the bridge: five silver pieces. Casting spells under the bridge would be free.” Do you want to"
 
-#: data/dsa/events/stadt_lowangen.devt:7927
+#: data/dsa/events/stadt_lowangen.devt:7943
 msgid "Ihr zahlt fünf Silberstücke. Der Wachhabende stellt Euch eine Quittung aus und hat „Zauber“ mit h geschrieben."
 msgstr "You pay five silver pieces. The guard on duty writes you a receipt and has spelt “magic” with a k."
 
-#: data/dsa/events/stadt_lowangen.devt:8008
+#: data/dsa/events/stadt_lowangen.devt:8024
 msgid "Wer von Euch soll reden?"
 msgstr "Who of you is going to talk?"
 
-#: data/dsa/events/stadt_lowangen.devt:8069
+#: data/dsa/events/stadt_lowangen.devt:8085
 msgid "{hero:select_hero_1} spricht mit gesenkter Stimme von dringenden Aufträgen des Magistrats, von Vorräten und Verteidigungsplänen. Der Wachhabende wird blass und nimmt Haltung an. „Verzeihung! Für heute habt Ihr freien Weg – hin und zurück.“"
 msgstr "{hero:select_hero_1} speaks in a low voice of urgent orders from the magistrate, of supplies and defence plans. The guard on duty turns pale and stands to attention. “Forgive me! You have free passage for today – there and back.”"
 
-#: data/dsa/events/stadt_lowangen.devt:8105
+#: data/dsa/events/stadt_lowangen.devt:8121
 msgid "„Im Dienst des Magistrats? Und ich bin der Markgraf!“ Der Wachhabende lacht laut. „Für Lügner kostet es das Doppelte: zwei Silberstücke!“ Wollt Ihr"
 msgstr "“In the service of the magistrate? And I am the margrave!” The guard on duty laughs out loud. “For liars it costs double: two silver pieces!” Do you want to"
 
-#: data/dsa/events/stadt_lowangen.devt:8147
+#: data/dsa/events/stadt_lowangen.devt:8163
 msgid "Zähneknirschend zahlt Ihr zwei Silberstücke und dürft passieren."
 msgstr "Gnashing your teeth, you pay two silver pieces and may pass."
 
-#: data/dsa/events/stadt_lowangen.devt:8235
+#: data/dsa/events/stadt_lowangen.devt:8251
 msgid ""
 "Vor der Markthalle sitzt ein älterer Mann an einem Klapptisch und weint beinahe. Auf dem Tisch liegen, säuberlich der Größe nach geordnet, einundvierzig Einzelteile. Das zweiundvierzigste hält er in der Pinzette: ein Rädchen, kaum größer als ein Mohnkorn. Seine Finger sind dafür so geeignet wie Weißwürste.\n"
 "„Sie hat früher gespielt“, sagt er, ohne aufzusehen. „Dann habe ich sie repariert.“ Er heißt Meister Fredo, ist Mechanikus, und fünf Dukaten wären ihm eine ruhigere Hand wert. Wollt Ihr"
@@ -6899,19 +6903,19 @@ msgstr ""
 "In front of the market hall an elderly man sits at a folding table, close to tears. On the table, neatly arranged by size, lie forty-one parts. He holds the forty-second in his tweezers: a tiny wheel, hardly bigger than a poppy seed. His fingers are about as suited to this as sausages.\n"
 "“It used to play,” he says without looking up. “Then I repaired it.” His name is Master Fredo, he is a mechanic, and a steadier hand would be worth five ducats to him. Do you want to"
 
-#: data/dsa/events/stadt_lowangen.devt:8245
+#: data/dsa/events/stadt_lowangen.devt:8261
 msgid "ihm helfen?"
 msgstr "help him?"
 
-#: data/dsa/events/stadt_lowangen.devt:8263
+#: data/dsa/events/stadt_lowangen.devt:8279
 msgid "„Schon gut“, sagt der Mann. „Es war ja auch nur mein Lebenswerk.“"
 msgstr "“Never mind,” says the man. “It was only my life's work.”"
 
-#: data/dsa/events/stadt_lowangen.devt:8289
+#: data/dsa/events/stadt_lowangen.devt:8305
 msgid "Wer von Euch soll das Rädchen einsetzen?"
 msgstr "Which of you shall fit the little wheel?"
 
-#: data/dsa/events/stadt_lowangen.devt:8396
+#: data/dsa/events/stadt_lowangen.devt:8412
 msgid ""
 "{hero:select_hero_1} setzt sich an den Tisch und dehnt die Finger. Es knackt. Meister Fredo schließt die Augen.\n"
 "„Einen Moment“, sagt {hero:select_hero_2} und krempelt die Ärmel hoch. „Diese Hände kann man noch verbessern.“ Soll {hero:select_hero_2} {hero:select_hero_1} mit Fingerfertigkeit steigern helfen?"
@@ -6919,15 +6923,15 @@ msgstr ""
 "{hero:select_hero_1} sits down at the table and stretches {hero:select_hero_1:his} fingers. They crack. Master Fredo closes his eyes.\n"
 "“One moment,” says {hero:select_hero_2} and rolls up {hero:select_hero_2:his} sleeves. “There's room for improvement in those hands.” Shall {hero:select_hero_2} help {hero:select_hero_1} with Increase DX?"
 
-#: data/dsa/events/stadt_lowangen.devt:8412
+#: data/dsa/events/stadt_lowangen.devt:8428
 msgid "Nein, es geht auch so"
 msgstr "No, it'll do as it is"
 
-#: data/dsa/events/stadt_lowangen.devt:8444
+#: data/dsa/events/stadt_lowangen.devt:8460
 msgid "Für Fingerfertigkeit steigern braucht es hier 7 AE – so viel Kraft hat {hero:select_hero_2} nicht mehr."
 msgstr "Increase DX needs 7 AsP here – {hero:select_hero_2} does not have that much power left."
 
-#: data/dsa/events/stadt_lowangen.devt:8502
+#: data/dsa/events/stadt_lowangen.devt:8518
 msgid ""
 "{hero:select_hero_2} murmelt die Formel, und in {hero:select_hero_1}s Finger fährt ein Kribbeln, dann ein Zucken, dann ein ausgewachsener Tanz. Das Rädchen fliegt in hohem Bogen über den Markt. Irgendwo gurrt eine Taube und schluckt.\n"
 "Meister Fredo sieht der Taube nach, die sich auf das Dach der Markthalle setzt und dort leise zu ticken beginnt. „Nun ja“, sagt er. Er kehrt die einundvierzig Teile in eine Schachtel, klappt den Tisch zusammen und zieht mit hängenden Schultern davon."
@@ -6935,7 +6939,7 @@ msgstr ""
 "{hero:select_hero_2} murmurs the formula, and a tingle runs into {hero:select_hero_1}'s fingers, then a twitch, then a full-blown dance. The little wheel flies in a high arc across the market. Somewhere a pigeon coos and swallows.\n"
 "Master Fredo gazes after the pigeon, which settles on the roof of the market hall and begins to tick softly. “Oh well,” he says. He sweeps the forty-one parts into a box, folds up the table and walks off with drooping shoulders."
 
-#: data/dsa/events/stadt_lowangen.devt:8507
+#: data/dsa/events/stadt_lowangen.devt:8523
 msgid ""
 "{hero:select_hero_1} hält den Atem an. Der ganze Tisch hält den Atem an. Dann macht es klick, so leise, dass man es eher ahnt.\n"
 "Die Spieldose räuspert sich und spielt. Es ist ein Lied, das jeder von Euch kennt, und doch jeder ein anderes: das, mit dem man Euch als Kind in den Schlaf gesungen hat. Auf dem Markt wird es still. Ein Büttel setzt den Helm ab. Als der letzte Ton verklungen ist, schnäuzt sich Meister Fredo in sein Poliertuch und zahlt Euch fünf Dukaten. Heute Nacht, das wisst Ihr jetzt schon, werdet Ihr schlafen wie die Kinder."
@@ -6943,7 +6947,7 @@ msgstr ""
 "{hero:select_hero_1} holds {hero:select_hero_1:his} breath. The whole table holds its breath. Then there is a click, so quiet that you sense it rather than hear it.\n"
 "The music box clears its throat and plays. It is a song that every one of you knows, and yet a different one for each: the one they sang you to sleep with when you were a child. The market grows quiet. A bailiff takes off his helmet. When the last note has died away, Master Fredo blows his nose into his polishing cloth and pays you five ducats. Tonight, you know it already, you will sleep like children."
 
-#: data/dsa/events/stadt_lowangen.devt:8514
+#: data/dsa/events/stadt_lowangen.devt:8530
 msgid ""
 "{hero:select_hero_1} hält den Atem an, drückt, und es macht klick. Die Spieldose spielt! Allerdings rückwärts. Es klingt, als würde ein Zwerg eine Treppe hinaufgezogen.\n"
 "Meister Fredo hört höflich bis zum Ende zu, das heißt bis zum Anfang. „Es hat Charakter“, sagt er dann. Bezahlen möchte er dafür nichts, aber er winkt Euch noch lange nach. Hinter Euch beginnt das Lied von vorn. Von hinten."
@@ -7917,19 +7921,19 @@ msgstr "Is meant to protect against storms."
 msgid "Besänftigt einen Gegner, er greift nicht mehr an. Die MR zählt. Nicht gegen Tiere und Skelette."
 msgstr "Calms an enemy so that it no longer attacks. MR counts. Not against animals and skeletons."
 
-#: events/dialog_runner.gd:368
+#: events/dialog_runner.gd:372
 msgid "Wie steht %s zu uns?"
 msgstr "How does %s regard us?"
 
-#: events/dialog_runner.gd:40
-msgid "»Gavron? Der treibt sich abends gern im Orkentod herum, sagt man. Aber von mir habt Ihr das nicht!«"
-msgstr "\"Gavron? They say he likes to hang around the Orc Death in the evenings. But you didn't hear that from me!\""
-
-#: events/dialog_runner.gd:402
+#: events/dialog_runner.gd:406
 msgid "Gerücht über Gavron"
 msgstr "Rumour about Gavron"
 
-#: events/dialog_runner.gd:484
+#: events/dialog_runner.gd:41
+msgid "»Gavron? Der treibt sich abends gern im Orkentod herum, sagt man. Aber von mir habt Ihr das nicht!«"
+msgstr "\"Gavron? They say he likes to hang around the Orc Death in the evenings. But you didn't hear that from me!\""
+
+#: events/dialog_runner.gd:488
 msgid "Gunst von %s"
 msgstr "Favour of %s"
 

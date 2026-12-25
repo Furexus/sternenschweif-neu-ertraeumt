@@ -185,6 +185,12 @@ func _check_dragon() -> void:
 	var lost_enemy := lost.battlefield.get_node("%Enemies").get_child(0) as DragonEnemy
 	lost.dragon = Dragon.new(lost, lost_enemy)
 	await lost._finish(FightScreen.Result.DEFEAT)
+	# Eine Niederlage überlebt niemand (KAMPF.md 16.2); für die nächsten Prüfungen stehen die Helden wieder auf
+	_expect(GameState.active().members.all(func(hero: Hero) -> bool: return hero.dead), "Niederlage gegen den Drachen: alle tot")
+	for hero in GameState.active().members:
+		hero.dead = false
+		hero.unconscious = false
+		hero.life = hero.max_life
 	_expect(world.dragon_lost and GameState.guest == null, "Niederlage: NPC weg, dragon_lost gesetzt")
 	var again := Dragon.new(lost, lost_enemy)
 	again.time_scale = 40.0

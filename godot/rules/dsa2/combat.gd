@@ -102,6 +102,10 @@ func resolve_melee(attacker: FightFigure, defender: FightFigure, context: Contex
 	var parries := hit and defender.is_capable() and not already_parried \
 			and not defender.has_status(&"concentrating") and not attacker.has_status(&"surprise")
 	var parry_roll := dice.roll(20)
+	# Ein schlafender oder versteinerter Gegner pariert nicht (PA 0), patzen kann er trotzdem: 20 → Nachschlag möglich
+	if hit and parry_roll == 20 and defender is FightEnemy and not defender.is_capable() and not already_parried \
+			and not attacker.has_status(&"surprise"):
+		parries = true
 	var parry := defender.parry_value()
 	if defender is FightHeroSlot and (defender as FightHeroSlot).last_action == FightHeroSlot.Action.GUARD:
 		parry += GUARD_PARRY_BONUS
@@ -168,7 +172,9 @@ func _attack_fumble(outcome: Outcome, attacker: FightFigure, defender: FightFigu
 	if result == 2 and attacker is FightHeroSlot and (attacker as FightHeroSlot).break_weapon():
 		outcome.add(Step.new(Kind.WEAPON_BROKEN)).window = Pane.FIRST
 	elif result >= 9 and result <= 11:
-		_self_injury(outcome, attacker, Pane.FIRST, context)
+		# Ein Gegner verletzt sich nicht selbst, wenn der Held gegenüber nicht handeln kann
+		if attacker.is_hero() or defender is FightEnemy or defender.is_capable():
+			_self_injury(outcome, attacker, Pane.FIRST, context)
 	elif result >= 3 and result <= 8 and defender.is_capable():
 		_strike(outcome, defender, attacker, defender.attack_value(), Pane.SECOND, "counter", context)
 
@@ -191,6 +197,8 @@ func _self_injury(outcome: Outcome, figure: FightFigure, window: Pane, context: 
 	step.target = figure
 	step.roll = dice.roll(6)
 	step.total = step.roll
+	if context.calculating and figure is FightEnemy:
+		step.total *= CALCULATE_DAMAGE_FACTOR
 	context.add_damage(figure, step.total)
 
 
@@ -207,14 +215,15 @@ func _strike(outcome: Outcome, striker: FightFigure, target: FightFigure, value:
 	step.value = value
 	step.success = step.roll <= value
 	if step.success and context.alive(target):
-		resolve_damage(outcome, striker, target, false, window, context)
+		resolve_damage(outcome, striker, target, false, window, context, title != "counter")
 
 
-## Schaden eines Treffers (KAMPF.md 11.3, 11.5): W6 der Waffe + Zuschlag, dann −RS bzw. bei einem kritischen Treffer +W10
-## statt RS-Abzug; Ecliptifactus ×2 vor dem RS-Abzug; Sonderwaffen (im Schadenswurf der Figur), Immunität gegen
-## gewöhnliche Waffen, Feuergeist ohne RS-Abzug, Schutz vor Untoten, Waffengift; „Kampf berechnen“ ×2 an Gegnern
+## Schaden eines Treffers (KAMPF.md 11.3, 11.5): W6 der Waffe + Zuschlag + Waffengift, Ecliptifactus ×2, dann −RS bzw. bei
+## einem kritischen Treffer +W10 statt RS-Abzug; Sonderwaffen (im Schadenswurf der Figur), Immunität gegen gewöhnliche
+## Waffen, Feuergeist ohne RS-Abzug, Schutz vor Untoten; „Kampf berechnen“ ×2 an Gegnern. `infects`: der Biss eines Tiers
+## kann Tollwut übertragen (nicht beim Gegenschlag nach dem Patzer eines Helden)
 func resolve_damage(outcome: Outcome, attacker: FightFigure, defender: FightFigure, critical: bool, window: Pane,
-		context: Context) -> Step:
+		context: Context, infects := true) -> Step:
 	var damage := attacker.damage_roll(defender)
 	var step := outcome.add(Step.new(Kind.DAMAGE))
 	step.window = window
@@ -230,14 +239,20 @@ func resolve_damage(outcome: Outcome, attacker: FightFigure, defender: FightFigu
 	step.bonus = damage.bonus
 	for i in damage.dice:
 		step.rolls.append(dice.roll(6))
-	var total := sum_damage(step.rolls, step.bonus, step.critical_bonus, step.factor, step.armour)
-	# Gegner mit zerbrochener Waffe (Eisenrost) richten halben Schaden an (KAMPF.md 11.5)
+	var poison := 0
+	if attacker is FightHeroSlot:
+		poison = weapon_poison(attacker, defender, sum_damage(step.rolls, step.bonus, 0, 1, defender.armour_value()))
+	var total := sum_damage(step.rolls, step.bonus + poison, step.critical_bonus, step.factor, step.armour)
+	var notes: Array[String] = []
+	if attacker is FightEnemy and defender is FightHeroSlot:
+		total = hero_protection(attacker, defender, total, fire_spirit, notes)
+	elif attacker is FightEnemy and immune_against(attacker, defender):
+		total = 0
+	# Gegner mit zerbrochener Waffe (Eisenrost) richten halben Schaden an, nach Kettenhemd und Gürtel (KAMPF.md 11.5)
 	if attacker.has_status(&"weapon_broken"):
 		@warning_ignore("integer_division")
 		total /= 2
 	if attacker is FightEnemy and defender is FightHeroSlot:
-		var notes: Array[String] = []
-		total = hero_protection(attacker, defender, total, fire_spirit, notes)
 		# Lebensraub (A97, Vampir): ein Treffer saugt zusätzlich LE, die den Angreifer heilen
 		var drain_roll := (attacker as FightEnemy).enemy.life_drain
 		if total > 0 and drain_roll != null:
@@ -258,7 +273,6 @@ func resolve_damage(outcome: Outcome, attacker: FightFigure, defender: FightFigu
 			notes.append(I18n.t(TEXT_VENOM) % [(attacker as FightEnemy).display_name(), venom])
 		step.notice = "\n".join(notes)
 	if attacker is FightHeroSlot:
-		total += weapon_poison(attacker, defender, total)
 		(attacker as FightHeroSlot).after_weapon_damage(defender)
 		if (attacker as FightHeroSlot).harmless_against(defender):
 			total = 0
@@ -271,18 +285,25 @@ func resolve_damage(outcome: Outcome, attacker: FightFigure, defender: FightFigu
 	context.add_damage(defender, total)
 	# Ein Tier (MONSTER.DAT 0x25) verletzt einen Helden, der danach noch lebt: Tollwut zu 1 %
 	# (Treffer und Nachschlag nach dem Paradepatzer; G15.2, R32)
-	if total > 0 and attacker is FightEnemy and (attacker as FightEnemy).enemy.is_animal and defender is FightHeroSlot \
+	if infects and total > 0 and attacker is FightEnemy and (attacker as FightEnemy).enemy.is_animal and defender is FightHeroSlot \
 			and (defender as FightHeroSlot).alive_after(context.pending(defender)):
 		GameState.rules.conditions.disease_test((defender as FightHeroSlot).hero, Hero.Disease.RABIES, ANIMAL_RABIES_PERCENT)
 	return step
 
 
-## Würfel + Zuschlag + kritischer Zuschlag, × Faktor (Ecliptifactus), − RS; mindestens 0
+## (Würfel + Zuschlag) × Faktor (Ecliptifactus) + kritischer Zuschlag − RS; mindestens 0
 static func sum_damage(rolls: Array[int], bonus: int, critical_bonus: int, factor: int, armour: int) -> int:
-	var total := bonus + critical_bonus
+	var total := bonus
 	for value in rolls:
 		total += value
-	return maxi(0, total * factor - armour)
+	return maxi(0, total * factor + critical_bonus - armour)
+
+
+## Ein verhexter oder verbündeter Gegner richtet bei einem Wesen, das nur magische Waffen verletzen, nichts aus, außer er
+## ist selbst so ein Wesen (KAMPF.md 11.5). Der Ecliptifactus-Schatten (Regelwerk) ist Magie, für ihn gilt das nicht
+func immune_against(attacker: FightEnemy, target: FightFigure) -> bool:
+	return target is FightEnemy and (target as FightEnemy).enemy.immune_to_mundane_weapons \
+			and not attacker.enemy.immune_to_mundane_weapons and attacker.shadow_of == null
 
 
 ## Schutz eines Helden vor Gegnerschaden (KAMPF.md 11.5): Feuergeist halbiert durch Asthenilring und Feuerbann;
@@ -420,8 +441,9 @@ func resolve_ranged(slot: FightHeroSlot, target: FightFigure, target_field: Vect
 		damage.armour = target.armour_value()
 		for i in weapon.damage_dice_w6:
 			damage.rolls.append(dice.roll(6))
-		var total := sum_damage(damage.rolls, damage.bonus, 0, 1, damage.armour)
-		total += weapon_poison(slot, target, total)
+		damage.factor = 2 if slot.has_status(&"ecliptifactus") else 1
+		var poison := weapon_poison(slot, target, sum_damage(damage.rolls, damage.bonus, 0, 1, damage.armour))
+		var total := sum_damage(damage.rolls, damage.bonus + poison, 0, damage.factor, damage.armour)
 		if slot.harmless_against(target):
 			total = 0
 		if context.calculating:
@@ -458,6 +480,8 @@ func resolve_enemy_ranged(enemy: FightEnemy, target: FightFigure, context: Conte
 		for i in shot.dice:
 			damage.rolls.append(dice.roll(6))
 		damage.total = sum_damage(damage.rolls, damage.bonus, 0, 1, damage.armour)
+		if context.calculating and target is FightEnemy:
+			damage.total *= CALCULATE_DAMAGE_FACTOR
 		context.add_damage(target, damage.total)
 	return outcome
 
@@ -551,7 +575,8 @@ func attack_value(figure: FightFigure) -> int:
 	return maxi(0, value)
 
 
-## PA mit Zuständen: versteinert/Fliegenpilz/schlafend 0, geblendet −6, Dunkelheit −4, gebannt −2
+## PA mit Zuständen: versteinert/Fliegenpilz/schlafend 0, geblendet −6, Dunkelheit −4, gebannt −2, sonst
+## Zwingtanz −5
 func parry_value(figure: FightFigure) -> int:
 	if figure.has_status(&"petrified") or figure.has_status(&"fly_agaric") or figure.has_status(&"asleep"):
 		return 0
@@ -562,6 +587,8 @@ func parry_value(figure: FightFigure) -> int:
 		value -= DARKNESS_PENALTY
 	if figure.has_status(&"banned"):
 		value -= 2
+	elif figure.has_status(&"dancing"):
+		value -= 5
 	return maxi(0, value)
 
 
@@ -579,12 +606,12 @@ func armour_value(figure: FightFigure) -> int:
 
 ## Schadenswurf (KAMPF.md 11.3, 11.5). Held: W6 × Anzahl + Zuschlag + KK über der Schwelle, ohne Waffe W6; Säbel +1
 ## gegen Untote, Silberstreitkolben +4 gegen Skelette, Drachentöter +10 gegen Arkandor, Kukris W(20..99) bzw. gegen
-## Arkandor W(4..25) statt des ganzen Grundschadens. Gegner: Schaden 1, bei vorhandenem Schaden 2 zu 50 % dieser.
+## Arkandor W(4..25) statt des ganzen Grundschadens. Gegner: Schaden 1, bei vorhandenem Schaden 2 zu 49 % dieser (W100 < 50).
 func damage_roll(attacker: FightFigure, target: FightFigure) -> Dictionary:
 	if attacker is FightEnemy:
 		var sheet := (attacker as FightEnemy).enemy
 		var roll := sheet.damage_1
-		if (sheet.damage_2.count > 0 or sheet.damage_2.modifier > 0) and dice.chance(2):
+		if (sheet.damage_2.count > 0 or sheet.damage_2.modifier > 0) and dice.roll(100) < 50:
 			roll = sheet.damage_2
 		return {"dice": roll.count, "bonus": (attacker as FightEnemy).damage_bonus(roll) + attacker.modifier(&"damage")}
 	if not attacker is FightHeroSlot:

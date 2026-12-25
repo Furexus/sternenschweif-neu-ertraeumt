@@ -93,6 +93,7 @@ static func _start_world(automatic: bool, difficulty: Difficulty = null) -> void
 		GameState.rules.dice.new_seed()
 	GameState.game_mode = GameState.GameMode.BEGINNER if automatic else GameState.GameMode.ADVANCED
 	World.clock.reset()
+	World.event_clock.restore_waiting([])   # was im vorigen Spiel noch wartete, gehört nicht hierher
 
 
 ## Karte, Feld und Blick des Spielbeginns und das Feld des Tempels, in

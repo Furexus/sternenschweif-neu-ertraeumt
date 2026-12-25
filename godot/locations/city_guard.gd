@@ -63,7 +63,7 @@ static func escape(mode: int, with_text := true, say := Callable()) -> int:
 	elif mode == 2:
 		value = 5
 	if mode == 3:
-		_hide(GameState.active_group)
+		hide_group(GameState.active_group)
 	elif value <= 2:
 		# Jeder verfügbare Held außer dem ersten geht allein (vom letzten an); jede Gruppe sucht sich ein Versteck
 		var heroes := party.members.duplicate()
@@ -75,7 +75,7 @@ static func escape(mode: int, with_text := true, say := Callable()) -> int:
 			if hero.group >= 1 and not (hero.group - 1) in groups:
 				groups.append(hero.group - 1)
 		for index in groups:
-			_hide(index)
+			hide_group(index)
 		if with_text:
 			await say.call(_text(TEXT_ALL_ESCAPED))
 	elif value <= 5:
@@ -95,7 +95,7 @@ static func escape(mode: int, with_text := true, say := Callable()) -> int:
 				if index >= 0:
 					escaped.append(index)
 		for index in escaped:
-			_hide(index)
+			hide_group(index)
 		if with_text:
 			await say.call(_text(TEXT_SOME_ESCAPED))
 		outcome = 1
@@ -123,12 +123,12 @@ static func _disguised_escape(party: Party, say: Callable) -> bool:
 		for hero in hidden:
 			hero.adventure_points += DISGUISE_AP
 	if hidden.size() == party.members.size():
-		_hide(GameState.active_group)
+		hide_group(GameState.active_group)
 		return true
 	for hero in hidden:
 		var index := GameState.split_off([hero])
 		if index >= 0:
-			_hide(index)
+			hide_group(index)
 	return false
 
 
@@ -202,7 +202,7 @@ static func released_text() -> String:
 
 
 ## Gruppe `index` auf ein Versteck in der Nähe
-static func _hide(index: int) -> void:
+static func hide_group(index: int) -> void:
 	var group := GameState.groups[index]
 	var map := EventLocation.map()
 	if map == null:

@@ -691,7 +691,7 @@ func _somnigravis(context: Dictionary) -> int:
 	return SUCCESS
 
 
-## 17 Zwingtanz: tanzt (AT −5); nicht Skelette
+## 17 Zwingtanz: tanzt (AT und PA −5); nicht Skelette
 func _zwingtanz(context: Dictionary) -> int:
 	if not _immune(context.target):
 		_control(context.target, &"dancing")

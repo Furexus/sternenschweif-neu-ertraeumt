@@ -12,6 +12,7 @@ extends RefCounted
 ## | `world` | `WorldState`: Merker (GLOB, RUNV, PLAY, LOCS), Götterstimmung, Gesprächsthemen und Ärger (`XDIA`), Tagebuch (`DIARY.DAT`), erhaltene Gegenstände (`I_ENTRY.DAT`), besiegte Monsterarten (MONS) |
 ## | `clock` | `World.clock`: Uhrzeit und Datum (`TIME`) |
 ## | `dice` | `GameState.rules.dice`: Seed und Zustand des Zufallsgenerators (im Original nicht gespeichert) |
+## | `clock_waiting` | fällige Zeit- und Merkerereignisse, die noch warten (`EventClockSystem.waiting_data`) |
 ##
 ## Ordner: `user://saves` (mit `use_custom_user_dir` unter Windows `%APPDATA%\Sternenschweif\saves`).
 ## Liegt neben dem ausgelieferten Spiel ein Ordner `saves`, wird dort gespeichert (portabel, z. B. vom
@@ -209,6 +210,8 @@ static func capture_world(save_name := "") -> Dictionary:
 		"world": SaveCodec.encode_object(GameState.world),
 		"clock": SaveCodec.encode_object(World.clock, Clock.SAVED),
 		"dice": GameState.rules.dice.to_save(),
+		# Fällige Ereignisse, die noch warten (z. B. „nur draußen“, F152)
+		"clock_waiting": World.event_clock.waiting_data(),
 	}
 
 
@@ -226,6 +229,7 @@ static func apply(data: Dictionary) -> void:
 		hero.update_praios_amulet()
 		hero.update_star_bracelet()
 		hero.update_attribute_jewellery()
+	World.event_clock.restore_waiting(data.get("clock_waiting"))
 	GameState.groups_changed.emit()
 	GameState.active_group_changed.emit(GameState.active_group)
 

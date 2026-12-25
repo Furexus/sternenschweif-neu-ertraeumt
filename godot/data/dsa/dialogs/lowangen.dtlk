@@ -2008,7 +2008,6 @@
     "learn_topic": 3,
     "mc": 2,
     "media": 1,
-    "end": 1,
     "if": 1,
     "comment": 1,
     "select_hero": 1,
@@ -2448,13 +2447,6 @@
      "kind": "image",
      "file": "LOWANGEN.AIF",
      "index": 0,
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_9": {
@@ -6470,8 +6462,7 @@
     "topics": 1,
     "sequence": 15,
     "text": 15,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -6759,13 +6750,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -6775,13 +6759,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_5": {
@@ -7148,8 +7125,8 @@
     "sequence": 9,
     "text": 13,
     "effect": 2,
-    "end": 2,
-    "set_flag": 1,
+    "if": 2,
+    "counter": 2,
     "learn_topic": 1
    },
    "nodes": {
@@ -7424,13 +7401,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -7440,13 +7410,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_5": {
@@ -7578,21 +7541,61 @@
       }
      ],
      "next": {
-      "out": "set_flag_1"
+      "out": "if_1"
      }
     },
-    "set_flag_1": {
-     "type": "set_flag",
-     "flag": "game_ansvell_hint",
-     "value": true,
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_ailian_known",
+       "op": "!=",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "lowangen_ailian_known",
+     "op": "set",
+     "value": 1,
      "next": {
       "out": "learn_topic_1"
      }
     },
     "learn_topic_1": {
      "type": "learn_topic",
-     "topic": "ansvell",
+     "topic": "siebenquell",
      "value": true,
+     "next": {
+      "out": "if_2"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "lowangen_ailian_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "counter_2"
+     }
+    },
+    "counter_2": {
+     "type": "counter",
+     "counter": "lowangen_ailian_state",
+     "op": "set",
+     "value": 1,
      "next": {}
     },
     "common_answer_8": {
@@ -7676,8 +7679,7 @@
     "topics": 1,
     "sequence": 11,
     "text": 11,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -7932,13 +7934,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -7948,13 +7943,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_6": {
@@ -8236,8 +8224,7 @@
     "topics": 1,
     "sequence": 8,
     "text": 8,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -8459,13 +8446,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -8475,13 +8455,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_6": {
@@ -8706,9 +8679,7 @@
     "sequence": 12,
     "text": 12,
     "effect": 2,
-    "end": 2,
-    "if": 2,
-    "counter": 2,
+    "set_flag": 1,
     "learn_topic": 1
    },
    "nodes": {
@@ -8990,13 +8961,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -9006,13 +8970,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_5": {
@@ -9116,61 +9073,21 @@
       }
      ],
      "next": {
-      "out": "if_1"
+      "out": "set_flag_1"
      }
     },
-    "if_1": {
-     "type": "if",
-     "combine": "and",
-     "conditions": [
-      {
-       "kind": "counter",
-       "counter": "lowangen_ailian_known",
-       "op": "!=",
-       "value": 255
-      }
-     ],
-     "next": {
-      "true": "counter_1"
-     }
-    },
-    "counter_1": {
-     "type": "counter",
-     "counter": "lowangen_ailian_known",
-     "op": "set",
-     "value": 1,
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_ansvell_hint",
+     "value": true,
      "next": {
       "out": "learn_topic_1"
      }
     },
     "learn_topic_1": {
      "type": "learn_topic",
-     "topic": "siebenquell",
+     "topic": "ansvell",
      "value": true,
-     "next": {
-      "out": "if_2"
-     }
-    },
-    "if_2": {
-     "type": "if",
-     "combine": "and",
-     "conditions": [
-      {
-       "kind": "counter",
-       "counter": "lowangen_ailian_state",
-       "op": "==",
-       "value": 0
-      }
-     ],
-     "next": {
-      "true": "counter_2"
-     }
-    },
-    "counter_2": {
-     "type": "counter",
-     "counter": "lowangen_ailian_state",
-     "op": "set",
-     "value": 1,
      "next": {}
     },
     "common_answer_10": {
@@ -9351,9 +9268,7 @@
     "sequence": 12,
     "text": 12,
     "effect": 2,
-    "end": 2,
-    "if": 2,
-    "counter": 2,
+    "set_flag": 1,
     "learn_topic": 1
    },
    "nodes": {
@@ -9602,13 +9517,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -9618,13 +9526,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_4": {
@@ -9780,61 +9681,21 @@
       }
      ],
      "next": {
-      "out": "if_1"
+      "out": "set_flag_1"
      }
     },
-    "if_1": {
-     "type": "if",
-     "combine": "and",
-     "conditions": [
-      {
-       "kind": "counter",
-       "counter": "lowangen_ailian_known",
-       "op": "!=",
-       "value": 255
-      }
-     ],
-     "next": {
-      "true": "counter_1"
-     }
-    },
-    "counter_1": {
-     "type": "counter",
-     "counter": "lowangen_ailian_known",
-     "op": "set",
-     "value": 1,
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "game_ansvell_hint",
+     "value": true,
      "next": {
       "out": "learn_topic_1"
      }
     },
     "learn_topic_1": {
      "type": "learn_topic",
-     "topic": "siebenquell",
+     "topic": "ansvell",
      "value": true,
-     "next": {
-      "out": "if_2"
-     }
-    },
-    "if_2": {
-     "type": "if",
-     "combine": "and",
-     "conditions": [
-      {
-       "kind": "counter",
-       "counter": "lowangen_ailian_state",
-       "op": "==",
-       "value": 0
-      }
-     ],
-     "next": {
-      "true": "counter_2"
-     }
-    },
-    "counter_2": {
-     "type": "counter",
-     "counter": "lowangen_ailian_state",
-     "op": "set",
-     "value": 1,
      "next": {}
     },
     "common_answer_10": {
@@ -9983,7 +9844,6 @@
     "sequence": 11,
     "text": 15,
     "effect": 2,
-    "end": 2,
     "learn_topic": 2,
     "if": 2,
     "counter": 2
@@ -10248,13 +10108,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -10264,13 +10117,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_4": {
@@ -10662,7 +10508,6 @@
     "sequence": 11,
     "text": 14,
     "effect": 2,
-    "end": 2,
     "learn_topic": 2
    },
    "nodes": {
@@ -10958,13 +10803,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -10974,13 +10812,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_6": {
@@ -11286,8 +11117,7 @@
     "topics": 1,
     "sequence": 9,
     "text": 9,
-    "effect": 2,
-    "end": 2
+    "effect": 2
    },
    "nodes": {
     "start": {
@@ -11528,13 +11358,6 @@
      "stat": "engine",
      "name": "inn_lodging",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "effect_2": {
@@ -11544,13 +11367,6 @@
      "stat": "engine",
      "name": "inn_meal",
      "args": [],
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_4": {
@@ -11768,8 +11584,7 @@
     "common_answer": 3,
     "topics": 1,
     "sequence": 2,
-    "effect": 1,
-    "end": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -11906,13 +11721,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     }
    }
@@ -11926,8 +11734,7 @@
     "topics": 1,
     "sequence": 13,
     "text": 14,
-    "effect": 1,
-    "end": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -12240,13 +12047,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -12516,8 +12316,7 @@
     "topics": 1,
     "sequence": 13,
     "text": 13,
-    "effect": 1,
-    "end": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -12823,13 +12622,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -13105,8 +12897,7 @@
     "topics": 1,
     "sequence": 10,
     "text": 10,
-    "effect": 1,
-    "end": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -13419,13 +13210,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -13632,8 +13416,7 @@
     "if": 2,
     "counter": 2,
     "learn_topic": 2,
-    "effect": 1,
-    "end": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -14030,13 +13813,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -14342,8 +14118,7 @@
     "topics": 1,
     "sequence": 17,
     "text": 17,
-    "effect": 1,
-    "end": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -14670,13 +14445,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -15075,7 +14843,6 @@
     "sequence": 16,
     "text": 18,
     "effect": 1,
-    "end": 1,
     "learn_topic": 2
    },
    "nodes": {
@@ -15417,13 +15184,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -15833,7 +15593,6 @@
     "text": 19,
     "learn_topic": 4,
     "effect": 1,
-    "end": 1,
     "counter": 2,
     "if": 2,
     "set_flag": 1
@@ -16185,13 +15944,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_7": {
@@ -16651,7 +16403,6 @@
     "sequence": 12,
     "text": 13,
     "effect": 1,
-    "end": 1,
     "learn_topic": 1
    },
    "nodes": {
@@ -16946,13 +16697,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "common_answer_7": {
@@ -17253,8 +16997,7 @@
     "sequence": 16,
     "text": 17,
     "learn_topic": 2,
-    "effect": 1,
-    "end": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -17582,13 +17325,6 @@
      "stat": "engine",
      "name": "tavern_refresh",
      "args": [],
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "sequence_6": {
@@ -18630,7 +18366,6 @@
     "text": 45,
     "if": 6,
     "set_flag": 4,
-    "end": 4,
     "mc": 24,
     "learn_topic": 1
    },
@@ -18901,13 +18636,6 @@
      "type": "set_flag",
      "flag": "lowangen_roglima_legend_told",
      "value": true,
-     "next": {
-      "out": "end_1"
-     }
-    },
-    "end_1": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "text_2": {
@@ -19164,13 +18892,6 @@
      "type": "set_flag",
      "flag": "lowangen_roglima_legend_told",
      "value": true,
-     "next": {
-      "out": "end_2"
-     }
-    },
-    "end_2": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "text_10": {
@@ -19835,13 +19556,6 @@
      "type": "set_flag",
      "flag": "lowangen_roglima_legend_told",
      "value": true,
-     "next": {
-      "out": "end_3"
-     }
-    },
-    "end_3": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "text_30": {
@@ -20142,13 +19856,6 @@
      "type": "set_flag",
      "flag": "lowangen_roglima_legend_told",
      "value": true,
-     "next": {
-      "out": "end_4"
-     }
-    },
-    "end_4": {
-     "type": "end",
-     "result": "done",
      "next": {}
     },
     "text_39": {
@@ -29625,7 +29332,7 @@
    "next_ids": {
     "text": 80,
     "if": 55,
-    "counter": 70,
+    "counter": 76,
     "common_answer": 14,
     "topics": 1,
     "diary": 22,
@@ -29979,6 +29686,15 @@
       "s2": "if_1"
      }
     },
+    "counter_9": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
     "end_1": {
      "type": "end",
      "result": "done",
@@ -30042,10 +29758,10 @@
       }
      ],
      "next": {
-      "out": "counter_9"
+      "out": "counter_10"
      }
     },
-    "counter_9": {
+    "counter_10": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_vinsalter_accepted",
      "op": "set",
@@ -30063,7 +29779,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_9"
      }
     },
     "text_7": {
@@ -30075,7 +29791,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_9"
      }
     },
     "if_6": {
@@ -30136,10 +29852,10 @@
       }
      ],
      "next": {
-      "out": "counter_10"
+      "out": "counter_11"
      }
     },
-    "counter_10": {
+    "counter_11": {
      "type": "counter",
      "counter": "lowangen_brooch_state",
      "op": "set",
@@ -30157,7 +29873,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_9"
      }
     },
     "text_10": {
@@ -30169,7 +29885,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_9"
      }
     },
     "if_7": {
@@ -30230,10 +29946,10 @@
       }
      ],
      "next": {
-      "out": "counter_11"
+      "out": "counter_12"
      }
     },
-    "counter_11": {
+    "counter_12": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_parcel_accepted",
      "op": "set",
@@ -30259,7 +29975,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_9"
      }
     },
     "text_13": {
@@ -30271,7 +29987,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_9"
      }
     },
     "if_8": {
@@ -30286,7 +30002,7 @@
       }
      ],
      "next": {
-      "true": "end_1",
+      "true": "counter_9",
       "false": "text_14"
      }
     },
@@ -30299,7 +30015,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_9"
      }
     },
     "if_9": {
@@ -30314,20 +30030,20 @@
       }
      ],
      "next": {
-      "true": "counter_12",
+      "true": "counter_13",
       "false": "if_4"
      }
     },
-    "counter_12": {
+    "counter_13": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_13"
+      "out": "counter_14"
      }
     },
-    "counter_13": {
+    "counter_14": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -30382,7 +30098,7 @@
       }
      ],
      "next": {
-      "true": "counter_15",
+      "true": "counter_16",
       "false": "diary_5"
      }
     },
@@ -30395,17 +30111,17 @@
       }
      ],
      "next": {
-      "out": "counter_14"
+      "out": "counter_15"
      }
     },
-    "counter_14": {
+    "counter_15": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
      "value": 0,
      "next": {}
     },
-    "counter_15": {
+    "counter_16": {
      "type": "counter",
      "counter": "lowangen_dragan_tip_raisha",
      "op": "add",
@@ -30428,6 +30144,15 @@
      "next": {
       "s1": "if_12",
       "s2": "if_1"
+     }
+    },
+    "counter_17": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_2"
      }
     },
     "end_2": {
@@ -30493,10 +30218,10 @@
       }
      ],
      "next": {
-      "out": "counter_16"
+      "out": "counter_18"
      }
     },
-    "counter_16": {
+    "counter_18": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_vinsalter_accepted",
      "op": "set",
@@ -30514,7 +30239,7 @@
       }
      ],
      "next": {
-      "out": "end_2"
+      "out": "counter_17"
      }
     },
     "text_18": {
@@ -30526,7 +30251,7 @@
       }
      ],
      "next": {
-      "out": "end_2"
+      "out": "counter_17"
      }
     },
     "if_13": {
@@ -30587,10 +30312,10 @@
       }
      ],
      "next": {
-      "out": "counter_17"
+      "out": "counter_19"
      }
     },
-    "counter_17": {
+    "counter_19": {
      "type": "counter",
      "counter": "lowangen_brooch_state",
      "op": "set",
@@ -30608,7 +30333,7 @@
       }
      ],
      "next": {
-      "out": "end_2"
+      "out": "counter_17"
      }
     },
     "text_21": {
@@ -30620,7 +30345,7 @@
       }
      ],
      "next": {
-      "out": "end_2"
+      "out": "counter_17"
      }
     },
     "if_14": {
@@ -30681,10 +30406,10 @@
       }
      ],
      "next": {
-      "out": "counter_18"
+      "out": "counter_20"
      }
     },
-    "counter_18": {
+    "counter_20": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_parcel_accepted",
      "op": "set",
@@ -30710,7 +30435,7 @@
       }
      ],
      "next": {
-      "out": "end_2"
+      "out": "counter_17"
      }
     },
     "text_24": {
@@ -30722,7 +30447,7 @@
       }
      ],
      "next": {
-      "out": "end_2"
+      "out": "counter_17"
      }
     },
     "if_15": {
@@ -30737,7 +30462,7 @@
       }
      ],
      "next": {
-      "true": "end_2",
+      "true": "counter_17",
       "false": "text_25"
      }
     },
@@ -30750,7 +30475,7 @@
       }
      ],
      "next": {
-      "out": "end_2"
+      "out": "counter_17"
      }
     },
     "if_16": {
@@ -30765,20 +30490,20 @@
       }
      ],
      "next": {
-      "true": "counter_19",
+      "true": "counter_21",
       "false": "if_10"
      }
     },
-    "counter_19": {
+    "counter_21": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_20"
+      "out": "counter_22"
      }
     },
-    "counter_20": {
+    "counter_22": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -30812,10 +30537,10 @@
       }
      ],
      "next": {
-      "out": "counter_21"
+      "out": "counter_23"
      }
     },
-    "counter_21": {
+    "counter_23": {
      "type": "counter",
      "counter": "lowangen_dragan_tip_jandora",
      "op": "set",
@@ -30833,10 +30558,10 @@
       }
      ],
      "next": {
-      "out": "counter_22"
+      "out": "counter_24"
      }
     },
-    "counter_22": {
+    "counter_24": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -30857,6 +30582,15 @@
      "next": {
       "s1": "if_18",
       "s2": "if_1"
+     }
+    },
+    "counter_25": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_3"
      }
     },
     "end_3": {
@@ -30922,10 +30656,10 @@
       }
      ],
      "next": {
-      "out": "counter_23"
+      "out": "counter_26"
      }
     },
-    "counter_23": {
+    "counter_26": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_vinsalter_accepted",
      "op": "set",
@@ -30943,7 +30677,7 @@
       }
      ],
      "next": {
-      "out": "end_3"
+      "out": "counter_25"
      }
     },
     "text_29": {
@@ -30955,7 +30689,7 @@
       }
      ],
      "next": {
-      "out": "end_3"
+      "out": "counter_25"
      }
     },
     "if_19": {
@@ -31016,10 +30750,10 @@
       }
      ],
      "next": {
-      "out": "counter_24"
+      "out": "counter_27"
      }
     },
-    "counter_24": {
+    "counter_27": {
      "type": "counter",
      "counter": "lowangen_brooch_state",
      "op": "set",
@@ -31037,7 +30771,7 @@
       }
      ],
      "next": {
-      "out": "end_3"
+      "out": "counter_25"
      }
     },
     "text_32": {
@@ -31049,7 +30783,7 @@
       }
      ],
      "next": {
-      "out": "end_3"
+      "out": "counter_25"
      }
     },
     "if_20": {
@@ -31110,10 +30844,10 @@
       }
      ],
      "next": {
-      "out": "counter_25"
+      "out": "counter_28"
      }
     },
-    "counter_25": {
+    "counter_28": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_parcel_accepted",
      "op": "set",
@@ -31139,7 +30873,7 @@
       }
      ],
      "next": {
-      "out": "end_3"
+      "out": "counter_25"
      }
     },
     "text_35": {
@@ -31151,7 +30885,7 @@
       }
      ],
      "next": {
-      "out": "end_3"
+      "out": "counter_25"
      }
     },
     "if_21": {
@@ -31166,7 +30900,7 @@
       }
      ],
      "next": {
-      "true": "end_3",
+      "true": "counter_25",
       "false": "text_36"
      }
     },
@@ -31179,7 +30913,7 @@
       }
      ],
      "next": {
-      "out": "end_3"
+      "out": "counter_25"
      }
     },
     "if_22": {
@@ -31194,20 +30928,20 @@
       }
      ],
      "next": {
-      "true": "counter_26",
+      "true": "counter_29",
       "false": "if_17"
      }
     },
-    "counter_26": {
+    "counter_29": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_27"
+      "out": "counter_30"
      }
     },
-    "counter_27": {
+    "counter_30": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -31264,20 +30998,20 @@
       }
      ],
      "next": {
-      "true": "counter_28",
+      "true": "counter_31",
       "false": "sequence_4"
      }
     },
-    "counter_28": {
+    "counter_31": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_29"
+      "out": "counter_32"
      }
     },
-    "counter_29": {
+    "counter_32": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -31311,10 +31045,10 @@
       }
      ],
      "next": {
-      "out": "counter_30"
+      "out": "counter_33"
      }
     },
-    "counter_30": {
+    "counter_33": {
      "type": "counter",
      "counter": "lowangen_dragan_tip_falkert",
      "op": "set",
@@ -31332,10 +31066,10 @@
       }
      ],
      "next": {
-      "out": "counter_31"
+      "out": "counter_34"
      }
     },
-    "counter_31": {
+    "counter_34": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -31356,6 +31090,15 @@
      "next": {
       "s1": "if_25",
       "s2": "common_answer_2"
+     }
+    },
+    "counter_35": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_4"
      }
     },
     "end_4": {
@@ -31421,10 +31164,10 @@
       }
      ],
      "next": {
-      "out": "counter_32"
+      "out": "counter_36"
      }
     },
-    "counter_32": {
+    "counter_36": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_vinsalter_accepted",
      "op": "set",
@@ -31442,7 +31185,7 @@
       }
      ],
      "next": {
-      "out": "end_4"
+      "out": "counter_35"
      }
     },
     "text_42": {
@@ -31454,7 +31197,7 @@
       }
      ],
      "next": {
-      "out": "end_4"
+      "out": "counter_35"
      }
     },
     "if_26": {
@@ -31515,10 +31258,10 @@
       }
      ],
      "next": {
-      "out": "counter_33"
+      "out": "counter_37"
      }
     },
-    "counter_33": {
+    "counter_37": {
      "type": "counter",
      "counter": "lowangen_brooch_state",
      "op": "set",
@@ -31536,7 +31279,7 @@
       }
      ],
      "next": {
-      "out": "end_4"
+      "out": "counter_35"
      }
     },
     "text_45": {
@@ -31548,7 +31291,7 @@
       }
      ],
      "next": {
-      "out": "end_4"
+      "out": "counter_35"
      }
     },
     "if_27": {
@@ -31609,10 +31352,10 @@
       }
      ],
      "next": {
-      "out": "counter_34"
+      "out": "counter_38"
      }
     },
-    "counter_34": {
+    "counter_38": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_parcel_accepted",
      "op": "set",
@@ -31638,7 +31381,7 @@
       }
      ],
      "next": {
-      "out": "end_4"
+      "out": "counter_35"
      }
     },
     "text_48": {
@@ -31650,7 +31393,7 @@
       }
      ],
      "next": {
-      "out": "end_4"
+      "out": "counter_35"
      }
     },
     "if_28": {
@@ -31665,7 +31408,7 @@
       }
      ],
      "next": {
-      "true": "end_4",
+      "true": "counter_35",
       "false": "text_49"
      }
     },
@@ -31678,7 +31421,7 @@
       }
      ],
      "next": {
-      "out": "end_4"
+      "out": "counter_35"
      }
     },
     "common_answer_2": {
@@ -31699,20 +31442,20 @@
       }
      ],
      "next": {
-      "true": "counter_35",
+      "true": "counter_39",
       "false": "if_24"
      }
     },
-    "counter_35": {
+    "counter_39": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_36"
+      "out": "counter_40"
      }
     },
-    "counter_36": {
+    "counter_40": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -31765,20 +31508,20 @@
       }
      ],
      "next": {
-      "true": "counter_37",
+      "true": "counter_41",
       "false": "sequence_6"
      }
     },
-    "counter_37": {
+    "counter_41": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_38"
+      "out": "counter_42"
      }
     },
-    "counter_38": {
+    "counter_42": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -31831,20 +31574,20 @@
       }
      ],
      "next": {
-      "true": "counter_39",
+      "true": "counter_43",
       "false": "sequence_7"
      }
     },
-    "counter_39": {
+    "counter_43": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_40"
+      "out": "counter_44"
      }
     },
-    "counter_40": {
+    "counter_44": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -31897,20 +31640,20 @@
       }
      ],
      "next": {
-      "true": "counter_41",
+      "true": "counter_45",
       "false": "sequence_8"
      }
     },
-    "counter_41": {
+    "counter_45": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_42"
+      "out": "counter_46"
      }
     },
-    "counter_42": {
+    "counter_46": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -31963,20 +31706,20 @@
       }
      ],
      "next": {
-      "true": "counter_43",
+      "true": "counter_47",
       "false": "sequence_9"
      }
     },
-    "counter_43": {
+    "counter_47": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_44"
+      "out": "counter_48"
      }
     },
-    "counter_44": {
+    "counter_48": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -32026,7 +31769,7 @@
       }
      ],
      "next": {
-      "out": "counter_47"
+      "out": "counter_51"
      }
     },
     "if_35": {
@@ -32062,34 +31805,34 @@
       }
      ],
      "next": {
-      "true": "counter_45",
-      "false": "counter_46"
+      "true": "counter_49",
+      "false": "counter_50"
      }
     },
-    "counter_45": {
+    "counter_49": {
      "type": "counter",
      "counter": "lowangen_ailian_state",
      "op": "set",
      "value": 3,
      "next": {}
     },
-    "counter_46": {
+    "counter_50": {
      "type": "counter",
      "counter": "lowangen_ailian_state",
      "op": "set",
      "value": 1,
      "next": {}
     },
-    "counter_47": {
+    "counter_51": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
      "value": 0,
      "next": {
-      "out": "counter_48"
+      "out": "counter_52"
      }
     },
-    "counter_48": {
+    "counter_52": {
      "type": "counter",
      "counter": "lowangen_ailian_known",
      "op": "set",
@@ -32126,6 +31869,15 @@
      "next": {
       "s1": "if_37",
       "s2": "common_answer_8"
+     }
+    },
+    "counter_53": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_5"
      }
     },
     "end_5": {
@@ -32191,10 +31943,10 @@
       }
      ],
      "next": {
-      "out": "counter_49"
+      "out": "counter_54"
      }
     },
-    "counter_49": {
+    "counter_54": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_vinsalter_accepted",
      "op": "set",
@@ -32212,7 +31964,7 @@
       }
      ],
      "next": {
-      "out": "end_5"
+      "out": "counter_53"
      }
     },
     "text_57": {
@@ -32224,7 +31976,7 @@
       }
      ],
      "next": {
-      "out": "end_5"
+      "out": "counter_53"
      }
     },
     "if_38": {
@@ -32285,10 +32037,10 @@
       }
      ],
      "next": {
-      "out": "counter_50"
+      "out": "counter_55"
      }
     },
-    "counter_50": {
+    "counter_55": {
      "type": "counter",
      "counter": "lowangen_brooch_state",
      "op": "set",
@@ -32306,7 +32058,7 @@
       }
      ],
      "next": {
-      "out": "end_5"
+      "out": "counter_53"
      }
     },
     "text_60": {
@@ -32318,7 +32070,7 @@
       }
      ],
      "next": {
-      "out": "end_5"
+      "out": "counter_53"
      }
     },
     "if_39": {
@@ -32379,10 +32131,10 @@
       }
      ],
      "next": {
-      "out": "counter_51"
+      "out": "counter_56"
      }
     },
-    "counter_51": {
+    "counter_56": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_parcel_accepted",
      "op": "set",
@@ -32408,7 +32160,7 @@
       }
      ],
      "next": {
-      "out": "end_5"
+      "out": "counter_53"
      }
     },
     "text_63": {
@@ -32420,7 +32172,7 @@
       }
      ],
      "next": {
-      "out": "end_5"
+      "out": "counter_53"
      }
     },
     "if_40": {
@@ -32435,7 +32187,7 @@
       }
      ],
      "next": {
-      "true": "end_5",
+      "true": "counter_53",
       "false": "text_64"
      }
     },
@@ -32448,7 +32200,7 @@
       }
      ],
      "next": {
-      "out": "end_5"
+      "out": "counter_53"
      }
     },
     "common_answer_8": {
@@ -32469,20 +32221,20 @@
       }
      ],
      "next": {
-      "true": "counter_52",
+      "true": "counter_57",
       "false": "if_34"
      }
     },
-    "counter_52": {
+    "counter_57": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_53"
+      "out": "counter_58"
      }
     },
-    "counter_53": {
+    "counter_58": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -32529,20 +32281,20 @@
       }
      ],
      "next": {
-      "true": "counter_54",
+      "true": "counter_59",
       "false": "sequence_12"
      }
     },
-    "counter_54": {
+    "counter_59": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_55"
+      "out": "counter_60"
      }
     },
-    "counter_55": {
+    "counter_60": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -32595,20 +32347,20 @@
       }
      ],
      "next": {
-      "true": "counter_56",
+      "true": "counter_61",
       "false": "sequence_13"
      }
     },
-    "counter_56": {
+    "counter_61": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_57"
+      "out": "counter_62"
      }
     },
-    "counter_57": {
+    "counter_62": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -32661,20 +32413,20 @@
       }
      ],
      "next": {
-      "true": "counter_58",
+      "true": "counter_63",
       "false": "sequence_14"
      }
     },
-    "counter_58": {
+    "counter_63": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_59"
+      "out": "counter_64"
      }
     },
-    "counter_59": {
+    "counter_64": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -32763,20 +32515,20 @@
       }
      ],
      "next": {
-      "true": "counter_60",
+      "true": "counter_65",
       "false": "if_45"
      }
     },
-    "counter_60": {
+    "counter_65": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_61"
+      "out": "counter_66"
      }
     },
-    "counter_61": {
+    "counter_66": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -32841,7 +32593,7 @@
       }
      ],
      "next": {
-      "out": "counter_64"
+      "out": "counter_69"
      }
     },
     "if_49": {
@@ -32877,34 +32629,34 @@
       }
      ],
      "next": {
-      "true": "counter_62",
-      "false": "counter_63"
+      "true": "counter_67",
+      "false": "counter_68"
      }
     },
-    "counter_62": {
+    "counter_67": {
      "type": "counter",
      "counter": "lowangen_ailian_state",
      "op": "set",
      "value": 3,
      "next": {}
     },
-    "counter_63": {
+    "counter_68": {
      "type": "counter",
      "counter": "lowangen_ailian_state",
      "op": "set",
      "value": 1,
      "next": {}
     },
-    "counter_64": {
+    "counter_69": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
      "value": 0,
      "next": {
-      "out": "counter_65"
+      "out": "counter_70"
      }
     },
-    "counter_65": {
+    "counter_70": {
      "type": "counter",
      "counter": "lowangen_ailian_known",
      "op": "set",
@@ -32941,6 +32693,15 @@
      "next": {
       "s1": "if_51",
       "s2": "common_answer_14"
+     }
+    },
+    "counter_71": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_6"
      }
     },
     "end_6": {
@@ -33006,10 +32767,10 @@
       }
      ],
      "next": {
-      "out": "counter_66"
+      "out": "counter_72"
      }
     },
-    "counter_66": {
+    "counter_72": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_vinsalter_accepted",
      "op": "set",
@@ -33027,7 +32788,7 @@
       }
      ],
      "next": {
-      "out": "end_6"
+      "out": "counter_71"
      }
     },
     "text_73": {
@@ -33039,7 +32800,7 @@
       }
      ],
      "next": {
-      "out": "end_6"
+      "out": "counter_71"
      }
     },
     "if_52": {
@@ -33100,10 +32861,10 @@
       }
      ],
      "next": {
-      "out": "counter_67"
+      "out": "counter_73"
      }
     },
-    "counter_67": {
+    "counter_73": {
      "type": "counter",
      "counter": "lowangen_brooch_state",
      "op": "set",
@@ -33121,7 +32882,7 @@
       }
      ],
      "next": {
-      "out": "end_6"
+      "out": "counter_71"
      }
     },
     "text_76": {
@@ -33133,7 +32894,7 @@
       }
      ],
      "next": {
-      "out": "end_6"
+      "out": "counter_71"
      }
     },
     "if_53": {
@@ -33194,10 +32955,10 @@
       }
      ],
      "next": {
-      "out": "counter_68"
+      "out": "counter_74"
      }
     },
-    "counter_68": {
+    "counter_74": {
      "type": "counter",
      "counter": "lowangen_dragan_quest_parcel_accepted",
      "op": "set",
@@ -33223,7 +32984,7 @@
       }
      ],
      "next": {
-      "out": "end_6"
+      "out": "counter_71"
      }
     },
     "text_79": {
@@ -33235,7 +32996,7 @@
       }
      ],
      "next": {
-      "out": "end_6"
+      "out": "counter_71"
      }
     },
     "if_54": {
@@ -33250,7 +33011,7 @@
       }
      ],
      "next": {
-      "true": "end_6",
+      "true": "counter_71",
       "false": "text_80"
      }
     },
@@ -33263,7 +33024,7 @@
       }
      ],
      "next": {
-      "out": "end_6"
+      "out": "counter_71"
      }
     },
     "common_answer_14": {
@@ -33284,20 +33045,20 @@
       }
      ],
      "next": {
-      "true": "counter_69",
+      "true": "counter_75",
       "false": "if_47"
      }
     },
-    "counter_69": {
+    "counter_75": {
      "type": "counter",
      "counter": "lowangen_dragan_quests_done",
      "op": "set",
      "value": 4,
      "next": {
-      "out": "counter_70"
+      "out": "counter_76"
      }
     },
-    "counter_70": {
+    "counter_76": {
      "type": "counter",
      "counter": "lowangen_dragan_owes_information",
      "op": "set",
@@ -33316,11 +33077,11 @@
     "text": 6,
     "common_answer": 1,
     "topics": 1,
+    "counter": 2,
     "end": 1,
     "if": 2,
     "mc": 1,
-    "effect": 1,
-    "counter": 1
+    "effect": 1
    },
    "nodes": {
     "start": {
@@ -33372,6 +33133,15 @@
       "unknown": "text_1"
      }
     },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
     "end_1": {
      "type": "end",
      "result": "done",
@@ -33402,7 +33172,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_1"
      }
     },
     "text_3": {
@@ -33462,7 +33232,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_1"
      }
     },
     "text_5": {
@@ -33478,7 +33248,7 @@
       }
      ],
      "next": {
-      "out": "end_1"
+      "out": "counter_1"
      }
     },
     "text_6": {
@@ -33500,16 +33270,16 @@
      "stat": "money",
      "amount": "-50*party_size",
      "next": {
-      "out": "counter_1"
+      "out": "counter_2"
      }
     },
-    "counter_1": {
+    "counter_2": {
      "type": "counter",
      "counter": "lowangen_booked_lodging",
      "op": "set",
      "value": 63,
      "next": {
-      "out": "end_1"
+      "out": "counter_1"
      }
     }
    }
@@ -33524,8 +33294,9 @@
     "topics": 1,
     "sequence": 10,
     "if": 3,
-    "mc": 1,
-    "counter": 2
+    "counter": 3,
+    "end": 1,
+    "mc": 1
    },
    "nodes": {
     "start": {
@@ -33796,6 +33567,20 @@
       "false": "text_1"
      }
     },
+    "counter_1": {
+     "type": "counter",
+     "counter": "dialog_anger",
+     "op": "set",
+     "value": "tolerance+6",
+     "next": {
+      "out": "end_1"
+     }
+    },
+    "end_1": {
+     "type": "end",
+     "result": "done",
+     "next": {}
+    },
     "text_7": {
      "type": "text",
      "text_ref": [
@@ -33859,7 +33644,9 @@
        "index": 38
       }
      ],
-     "next": {}
+     "next": {
+      "out": "counter_1"
+     }
     },
     "if_2": {
      "type": "if",
@@ -33890,15 +33677,17 @@
       }
      ],
      "next": {
-      "out": "counter_1"
+      "out": "counter_2"
      }
     },
-    "counter_1": {
+    "counter_2": {
      "type": "counter",
      "counter": "lowangen_booked_lodging",
      "op": "set",
      "value": 65,
-     "next": {}
+     "next": {
+      "out": "counter_1"
+     }
     },
     "text_10": {
      "type": "text",
@@ -33908,7 +33697,9 @@
        "index": 39
       }
      ],
-     "next": {}
+     "next": {
+      "out": "counter_1"
+     }
     },
     "sequence_5": {
      "type": "sequence",
@@ -33950,10 +33741,10 @@
       }
      ],
      "next": {
-      "true": "counter_2"
+      "true": "counter_3"
      }
     },
-    "counter_2": {
+    "counter_3": {
      "type": "counter",
      "counter": "lowangen_dragan_tip_raisha",
      "op": "add",
@@ -35140,6 +34931,7 @@
      "can_flee": true,
      "next": {
       "lost": "effect_4",
+      "unseen": "effect_4",
       "won": "text_12",
       "fled": "counter_3"
      },

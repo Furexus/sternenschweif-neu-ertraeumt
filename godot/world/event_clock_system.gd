@@ -11,7 +11,8 @@ extends Node
 ## - mit `"outside": true` erst, wenn die Gruppe draußen in der Erkundung ist (kein Gebäude; z. B. Gavrons Verfolgung, die das
 ##   Original in jedem Bild der Stadtansicht prüft).
 ## Fällige Ereignisse warten, bis kein Fenster offen ist, und laufen dann nacheinander; sie prüfen Ort und Voraussetzungen
-## selbst (Bedingungen). Die letzte Auslösung je Ereignis steht im Spielstand (`WorldState.clock_events`).
+## selbst (Bedingungen). Die letzte Auslösung je Ereignis steht im Spielstand (`WorldState.clock_events`), ebenso die noch
+## wartenden Ereignisse (`waiting_data`, `restore_waiting`; F152).
 ##
 ## Ereignisdateien werden erst bei Bedarf geladen, den Läufer startet die Ereignisschicht (`EventBus.request`,
 ## `EventServices`, G18.10): ein fester Verweis zöge beim Laden von `World` über die Ereignisse wieder `World` nach
@@ -162,6 +163,49 @@ func take_queue() -> Array:
 	var queued := _queue.duplicate()
 	_queue.clear()
 	return queued
+
+
+## Wartende Ereignisse für den Spielstand: [Kennung, Nummer des Helden in seiner Gruppe oder −1, nur draußen, Anzahl]; gleiche
+## Einträge hintereinander (viele Takte nach einer Rast) als einer mit Anzahl
+func waiting_data() -> Array:
+	var result: Array = []
+	for entry: Array in _queue:
+		var hero: Hero = entry[2]
+		var index := GameState.active().members.find(hero) if hero != null else -1
+		var last: Array = result[-1] if not result.is_empty() else []
+		if not last.is_empty() and last[0] == String(entry[1]) and last[1] == index and last[2] == entry[3]:
+			last[3] += 1
+		else:
+			result.append([String(entry[1]), index, entry[3], 1])
+	return result
+
+
+## Nach dem Laden: Was vorher wartete, gehört zum alten Stand; dafür warten wieder die Ereignisse des geladenen (`data` aus
+## `waiting_data`). Ältere Stände haben keine Liste: dann warten die Merkerauslöser „nur draußen“, deren Bedingung gilt
+## (sie prüfen selbst, ob sie schon gelaufen sind)
+func restore_waiting(data: Variant) -> void:
+	_queue.clear()
+	if not enabled:
+		return
+	_scan()
+	var by_id := {}
+	for event: Array in _events:
+		by_id[String(event[1])] = event
+		var spec: Dictionary = event[2]
+		if data == null and spec.has("flag") and spec.get("outside", false) and _compare(
+				GameState.world.flag(StringName(str(spec.flag))), str(spec.get("op", "==")), int(spec.get("value", 1))):
+			_enqueue(event)
+	if not data is Array:
+		return
+	var members := GameState.active().members
+	for entry: Array in data:
+		if not by_id.has(str(entry[0])):
+			continue
+		var event: Array = by_id[str(entry[0])]
+		var index := int(entry[1])
+		var hero: Hero = members[index] if index >= 0 and index < members.size() else null
+		for i in mini(int(entry[3]), MAX_REPEATS):
+			_queue.append([event[0], event[1], hero, bool(entry[2])])
 
 
 func _scan() -> void:

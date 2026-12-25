@@ -5,6 +5,31 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.12] – 2026-12-25
+
+Another round of comparison with the original. **Defeats and escapes are more dangerous now.**
+
+### Changed
+
+- **Defeat and escape:** Anyone still lying on the battlefield unconscious, asleep or petrified at the end dies. If nobody else is alive, the
+  game is over.
+- **Fleeing from a dungeon fight:** The heroes lose sight of one another. Each stands alone as a separate party up to eight steps away and
+  has to find the others again.
+
+### Fixed
+
+- **The game froze** when a fight started and no hero was able to act.
+- **Talking to innkeepers:** The conversation continues after taking a room, a meal or wine. The same goes for the music at the shepherd's,
+  Roglima's legend and the town map in the temple of Hesinde.
+- Lowangen: The innkeepers give the right hints about Ailian and Ansvell; they were swapped. Dragan and two landlords do not want to talk
+  any more for a while after making their offer.
+- If the party learns a new topic just as the other person runs out of patience, it may ask one more question.
+- Saving indoors and loading: Gavron's pursuit and the aftermath in the show house still begin as soon as the party is outside.
+- The dancing spell (Zwingtanz) also lowers the enemy's parry. Summoned and bewitched enemies do not hurt creatures that are immune to
+  ordinary weapons.
+- Ecliptifactus also doubles ranged damage and weapon poison, but not the bonus of a critical hit. Plus small corrections to fumbles, broken
+  weapons and rabies.
+
 ## [0.9.1.11] – 2026-12-25
 
 Another thorough comparison with the original. Some fights and traps are a little harder as a result, many tests a little easier.
