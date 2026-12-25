@@ -224,6 +224,28 @@ func _check_panel() -> void:
 	var panel: LootPanel = screen.get_node("%LootPanel")
 	_expect(screen.visible and panel.visible and panel.donkey == donkey and panel.extended, "Klick öffnet das Fach")
 	await _picture("panel")
+	# Die Schriftrolle ist oben links weggebrannt: Portrait, Lebensbalken und Heldenpfeil bleiben frei und anklickbar
+	for free: String in ["%Portrait", "%EnergyBars", "%ArrowRight"]:
+		var rect := (screen.get_node(free) as Control).get_global_rect()
+		var covered := 0
+		for y in range(int(rect.position.y), int(rect.end.y)):
+			for x in range(int(rect.position.x), int(rect.end.x)):
+				covered += int(panel.covers(Vector2(x, y)))
+		_expect(covered == 0, "%s liegt frei (%d Pixel verdeckt, %s)" % [free, covered, rect])
+	# Die Lederlasche verdeckt, was vom Schwert links neben der Schriftrolle übrig bliebe
+	var sword := screen.get_node("Layout/Sword") as TextureRect
+	var blade := sword.texture.get_image()
+	var strap := (panel.get_node("%Strap") as Control).get_global_rect()
+	var left := 0
+	for y in blade.get_height():
+		for x in int(panel.global_position.x - sword.global_position.x):
+			left += int(blade.get_pixel(x, y).a > 0.0 and not strap.grow(-1).has_point(sword.global_position + Vector2(x, y)))
+	_expect(left == 0, "Schwert links neben der Schriftrolle verdeckt (%d Pixel frei)" % left)
+	var board := (panel.get_node("%LootTab") as TextureButton).texture_normal
+	panel.set_extended(false, false)
+	_expect((panel.get_node("%LootTab") as TextureButton).texture_normal == board, "Brettchen ein- und ausgeklappt gleich")
+	await _picture("panel_closed")
+	panel.set_extended(true, false)
 	var hero := GameState.active_heroes()[0]
 	var slot := ""
 	for each in Hero.BACKPACK_SLOTS:

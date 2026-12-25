@@ -14,7 +14,7 @@ Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschwei
 ### Geändert
 
 - **Schlafen und Reisen gehen schneller:** beim Schlafen dreimal, auf der Reise zweimal so schnell wie bisher.
-- **Inventar:** Holzknöpfe statt der gelben Pfeile, auch am Beutefach und beim Packesel.
+- **Inventar:** Holzknöpfe statt der gelben Pfeile, auch am Beutefach und beim Packesel. Beide Fächer haben eine neue Schriftrolle mit Holzschiene, das Schwert scheint nicht mehr durch.
 - **Umgebungsgeräusche** (Wetter, Städte, Dungeons, Gebäude) sind 3 dB lauter. Alles andere bleibt, wie es war.
 - **Kampffeld:** Bäume und Mauern ragen links und rechts nicht mehr über den Bildrand hinaus.
 - **Neues Spiel:** mehr Abstand zwischen den Fragen.

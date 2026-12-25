@@ -16,18 +16,18 @@ signal take_donkey_pressed
 const MIN_SLOTS := 12
 const SLIDE_SECONDS := 0.18
 const STACK_FONT := "res://assets/nlt/ui/fonts/font_nvf.fnt"
-## Die Dateien heißen nach der Seite des Portraits, an der sie stehen: „left“ zeigt nach rechts
-const ARROW_OUT := preload("res://assets/eigen/ui/character_screen/gui_char_arrow_left.png")
-const ARROW_IN := preload("res://assets/eigen/ui/character_screen/gui_char_arrow_right.png")
-
-const DONKEY_OUT := preload("res://assets/eigen/ui/character_screen/donkey_arrow_out.png")
-const DONKEY_IN := preload("res://assets/eigen/ui/character_screen/donkey_arrow_in.png")
-## Dieselben Bilder unter der Maus (tools/holzpfeile_grafik.py)
-const HOVER := {ARROW_OUT: preload("res://assets/eigen/ui/character_screen/gui_char_arrow_left_hover.png"),
-	ARROW_IN: preload("res://assets/eigen/ui/character_screen/gui_char_arrow_right_hover.png"),
-	DONKEY_OUT: preload("res://assets/eigen/ui/character_screen/donkey_arrow_out_hover.png"),
-	DONKEY_IN: preload("res://assets/eigen/ui/character_screen/donkey_arrow_in_hover.png")}
-const TAB_X := 136.0
+## Holzbrettchen (tools/holzpfeile_grafik.py): Die Spitze zeigt immer nach außen, ein- und ausgefahren dasselbe Bild
+const LOOT_BOARD := preload("res://assets/eigen/ui/character_screen/loot_board.png")
+const LOOT_BOARD_HOVER := preload("res://assets/eigen/ui/character_screen/loot_board_hover.png")
+const DONKEY_BOARD := preload("res://assets/eigen/ui/character_screen/donkey_board.png")
+const DONKEY_BOARD_HOVER := preload("res://assets/eigen/ui/character_screen/donkey_board_hover.png")
+## Lage des Brettchens: eingefahren an der Kante des Rucksacks, ausgefahren auf der Schiene der Schriftrolle
+const TAB_CLOSED := 4.0
+const TAB_OPEN := 146.0
+## Lederlasche: klappt ausgefahren nach links auf den Rucksack und verdeckt dort die Parierstange des Schwerts
+const STRAP_RIGHT := 7.0
+const STRAP_WIDTH := 24.0
+const STRAP_SECONDS := 0.1
 
 var entries: Array[ItemStack] = []
 var extended := false
@@ -35,9 +35,10 @@ var extended := false
 var donkey: PackDonkey
 
 @onready var _slide: Control = %Slide
-@onready var _paper: Control = %Paper
+@onready var _paper: ScrollPaper = %Paper
 @onready var _grid: GridContainer = %LootGrid
 @onready var _tab: TextureButton = %LootTab
+@onready var _strap: Control = %Strap
 var _slots: Array[Panel] = []
 var _tween: Tween
 
@@ -84,25 +85,36 @@ func show_donkey(new_donkey: PackDonkey) -> void:
 func set_extended(on: bool, animate := true) -> void:
 	extended = on
 	extended_changed.emit()
-	if donkey != null:   # breiterer Pfeil mit dem Esel darin; der rechte Rand bleibt, wo er ist
-		_tab.texture_normal = DONKEY_IN if on else DONKEY_OUT
-	else:
-		_tab.texture_normal = ARROW_IN if on else ARROW_OUT
-	_tab.texture_hover = HOVER[_tab.texture_normal]
+	_tab.texture_normal = LOOT_BOARD if donkey == null else DONKEY_BOARD
+	_tab.texture_hover = LOOT_BOARD_HOVER if donkey == null else DONKEY_BOARD_HOVER
 	_tab.size = _tab.texture_normal.get_size()
-	_tab.position.x = TAB_X if donkey == null or not on else TAB_X + ARROW_IN.get_width() - _tab.size.x
+	var tab_x := TAB_OPEN if on else TAB_CLOSED
 	if donkey != null:
 		_tab.tooltip_text = I18n.t("Packesel einklappen") if on else I18n.t("Packesel ausklappen (Lebensenergie %d/%d)") % [donkey.life, PackDonkey.MAX_LIFE]
 	else:
 		_tab.tooltip_text = I18n.t("Beute einfahren") if on else I18n.t("Beute ausfahren")
-	var target := 0.0 if on else -_paper.size.x
+	var target := 0.0 if on else -_slide.size.x   # mit der Schiene ganz hinter den Rucksack
 	if _tween != null:
 		_tween.kill()
 	if animate and is_inside_tree():
 		_tween = create_tween()
+		if not on:   # erst die Lasche lösen, dann einfahren
+			_tween.tween_method(_fold_strap, _strap.size.x, 0.0, STRAP_SECONDS)
 		_tween.tween_property(_slide, "position:x", target, SLIDE_SECONDS)
+		_tween.parallel().tween_property(_tab, "position:x", tab_x, SLIDE_SECONDS)
+		if on:
+			_tween.tween_method(_fold_strap, 0.0, STRAP_WIDTH, STRAP_SECONDS)
 	else:
 		_slide.position.x = target
+		_tab.position.x = tab_x
+		_fold_strap(STRAP_WIDTH if on else 0.0)
+
+
+## Die Lasche ist `width` Pixel weit nach links aufgeklappt (0: eingerollt)
+func _fold_strap(width: float) -> void:
+	_strap.visible = width >= 1.0
+	_strap.size.x = roundf(width)
+	_strap.position.x = STRAP_RIGHT - _strap.size.x
 
 
 func is_empty() -> bool:
@@ -159,13 +171,17 @@ func _new_slot() -> Panel:
 
 ## Liegt `point` auf dem ausgefahrenen Papier?
 func contains(point: Vector2) -> bool:
-	return visible and extended and _paper.get_global_rect().has_point(point)
+	return visible and extended and _on_paper(point)
+
+
+func _on_paper(point: Vector2) -> bool:
+	return _paper.has_paper(point - _paper.global_position)
 
 
 ## Verdeckt das Fach an diesem Punkt, was dahinter liegt? Auch beim Aus- und Einfahren und immer auf dem Pfeil am Rand
 func covers(point: Vector2) -> bool:
 	return is_visible_in_tree() and get_global_rect().has_point(point) \
-		and (_paper.get_global_rect().has_point(point) or on_tab(point))
+		and (_on_paper(point) or on_tab(point))
 
 
 ## Liegt `point` auf dem Pfeil zum Aus- und Einfahren?
