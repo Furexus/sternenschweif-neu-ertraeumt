@@ -171,6 +171,19 @@ func wet_fields(figure: FightFigure) -> Array[Vector2i]:
 	return out
 
 
+## Eis, auf dem die Figur einbrechen kann (A124)
+func icy_fields(figure: FightFigure) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	if Settings.rules.ice_never_breaks or not must_swim(figure):
+		return out
+	var ground := screen.battlefield.get_node_or_null("%Ground") as FightGround
+	if ground != null and ground.frozen:
+		for field: Vector2i in ground.kinds:
+			if ground.is_ice(field):
+				out.append(field)
+	return out
+
+
 # --- Fässer --------------------------------------------------------------------------------------------------------------
 
 ## Stelle des Fasses auf `field` in `decor_placements`, −1 wenn dort keines steht, das noch brennen kann
@@ -216,6 +229,15 @@ func powder_fields() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	for entry: Dictionary in screen.battlefield.decor_placements:
 		if entry.name in POWDER:
+			out.append(Vector2i(int(entry.x), int(entry.y)))
+	return out
+
+
+## Felder der gerade brennenden Fässer
+func burning_fields() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for entry: Dictionary in screen.battlefield.decor_placements:
+		if (entry.name as String).ends_with(BURNING):
 			out.append(Vector2i(int(entry.x), int(entry.y)))
 	return out
 

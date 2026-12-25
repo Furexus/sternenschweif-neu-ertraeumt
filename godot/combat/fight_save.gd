@@ -57,7 +57,7 @@ static func capture(screen: FightScreen) -> Dictionary:
 			continue
 		var entry := _figure(slot)
 		entry.merge({"slot": slot.slot, "hero": GameState.all_heroes().find(slot.hero), "auto_fight": slot.auto_fight,
-			"auto_magic": slot.auto_magic, "attack_mode": slot.attack_mode, "eclipse_left": slot.eclipse_left,
+			"auto_magic": slot.auto_magic, "auto_remedies": slot.auto_remedies, "attack_mode": slot.attack_mode, "eclipse_left": slot.eclipse_left,
 			"concentration_hits": slot.concentration_hits, "shadow_rounds": slot.shadow_rounds, "panic_life": slot.panic_life, "last_action": int(slot.last_action),
 			"last_spell": slot.last_spell.number if slot.last_spell != null else -1,
 			"shadow": enemies.find(slot.shadow) if slot.shadow != null else -1})
@@ -70,6 +70,7 @@ static func capture(screen: FightScreen) -> Dictionary:
 			"throws_left": enemy.throws_left, "astral_energy": enemy.astral_energy, "max_astral": enemy.max_astral,
 			"magic_res": enemy.magic_res, "attributes": enemy.attributes,
 			"shadow_of": enemy.shadow_of.slot if enemy.shadow_of != null else -1, "shadow_rounds": enemy.shadow_rounds, "drained": enemy.drained,
+			"anger": FightAggro.to_save(enemy, enemies), "shocks": enemy.shocks,
 			"hostile": enemy.hostile, "archdemon": enemy.enemy != null and enemy.enemy.monster_id == Archdemon.MONSTER_ID})
 		data.enemies.append(entry)
 	return data
@@ -157,6 +158,7 @@ static func apply(screen: FightScreen, data: Dictionary) -> void:
 		_apply_figure(slot, entry)
 		slot.auto_fight = bool(entry.get("auto_fight", false))
 		slot.auto_magic = bool(entry.get("auto_magic", false))
+		slot.auto_remedies = bool(entry.get("auto_remedies", false))
 		slot.attack_mode = int(entry.get("attack_mode", 0))
 		slot.eclipse_left = int(entry.get("eclipse_left", 0))
 		slot.concentration_hits = int(entry.get("concentration_hits", 0))
@@ -171,6 +173,8 @@ static func apply(screen: FightScreen, data: Dictionary) -> void:
 	for i in mini(saved_enemies.size(), enemies_node.get_child_count()):
 		var owner_slot := int(saved_enemies[i].get("shadow_of", -1))
 		(enemies_node.get_child(i) as FightEnemy).shadow_of = slots.get(owner_slot)
+		(enemies_node.get_child(i) as FightEnemy).shocks = int(saved_enemies[i].get("shocks", 0))
+		FightAggro.restore(enemies_node.get_child(i) as FightEnemy, saved_enemies[i].get("anger", []), slots, enemies_node.get_children())
 	screen.thrown_items.clear()
 	for entry: Array in data.get("thrown", []):
 		if slots.has(int(entry[0])) and int(entry[1]) >= 0:

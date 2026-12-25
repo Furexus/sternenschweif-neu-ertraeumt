@@ -502,6 +502,9 @@ const CHOICES := {  # TR
 ## A131 (Nutzerwunsch 25.12.2026): Schwer verletzte Helden kämpfen weiter, solange sie stehen. Modern: Probe auf Selbstbeherrschung;
 ## misslingt sie, fliehen sie und gehorchen nicht mehr (`FightPanic`).
 @export var no_panic := false
+## A132 (Nutzerwunsch 25.12.2026): Gegner kämpfen weiter, auch wenn ihr Anführer oder die halbe Gruppe gefallen ist. Modern:
+## Menschenähnliche legen dann eine Mutprobe ab; misslingt sie, fliehen sie (`FightMorale`).
+@export var no_enemy_morale := false
 ## A95 (Forum B-31, Nutzerentscheidung 14.12.2026): Die Verfolger des Salamandersteins greifen höchstens fünfmal an; ab
 ## dem zweiten Kampf bringen schon bekannte Gegnerarten nur ein Zehntel ihrer AP. Modern: Sie greifen an, solange die
 ## reisende Gruppe den Stein trägt, und bekannte Arten bringen in diesen Kämpfen ein Viertel.
@@ -585,7 +588,7 @@ const CATEGORIES: Array = [  # TR
 			&"confusion_minus_two", &"skelettarius_fifteen_ae"]],
 		["Heilkunde", [&"healing_arts_original"]],
 		["Helden", [&"no_panic"]],
-		["Gegner", [&"original_ai", &"fled_enemies_no_ap"]],
+		["Gegner", [&"original_ai", &"no_enemy_morale", &"fled_enemies_no_ap"]],
 		["Kampffeld", [&"no_new_decorations", &"no_fight_water", &"fight_weather", &"ice_never_breaks", &"no_fight_pickup",
 			&"no_fight_extension", &"fight_border"]],
 	]],
@@ -751,6 +754,7 @@ const LABELS := {  # TR
 	&"no_tavern_brawls": "Tavernenraufereien",
 	&"no_pack_donkey": "Packesel",
 	&"no_panic": "Panik bei schweren Wunden",
+	&"no_enemy_morale": "Moral der Gegner",
 	&"no_fight_pickup": "Gegenstände während des Kampfes einsammelbar",
 	&"no_broom_flight": "Flug auf dem Hexenbesen",
 	&"pursuers_five_fights": "Verfolger des Salamandersteins",
@@ -888,6 +892,9 @@ const SIDES := {  # TR
 	&"no_panic": [
 		"Die Helden kämpfen, bis sie umfallen.",
 		"Hat ein Held kaum noch Lebensenergie (ein Viertel, höchstens 10), muss er eine Probe auf Selbstbeherrschung bestehen. Misslingt sie, flieht er vom Kampffeld und lässt sich nicht mehr steuern, bis ihn jemand heilt. Das gilt auch im Computerkampf, aber nicht für Begleiter, in Zweikämpfen, Raufereien und Kämpfen, aus denen man nicht fliehen kann."],
+	&"no_enemy_morale": [
+		"Gegner fliehen nur, wenn sie selbst kaum noch Lebensenergie haben.",
+		"Fällt der Anführer oder die Hälfte der Gruppe, legen menschenähnliche Gegner eine Mutprobe ab. Misslingt sie, fliehen sie. Tiere, Untote, Dämonen und besonders entschlossene Gegner bleiben, ebenso in Zweikämpfen, Raufereien und Gruppen aus weniger als drei Gegnern."],
 	&"no_pack_donkey": [
 		"Es gibt keine Packesel.",
 		"Bei den Krämern auf dem Marktplatz gibt es Packesel zu kaufen (30 Dukaten). Ein Esel trägt 32 Gegenstände und bis zu 4.000 Unzen; beladen wird er im Inventar über das Fach neben dem Rucksack. Was die Helden unterwegs brauchen (Essen, Seile, Werkzeug), müssen sie selbst bei sich haben. Im Kampf ist er dabei, wehrt sich aber nicht: Die Helden müssen ihn beschützen."],
@@ -971,7 +978,7 @@ const SIDES := {  # TR
 		"Der Wurfdolch bekommt dieselben Entfernungszuschläge wie Wurfmesser und Wurfstern (nah +1, weit −1)."],
 	&"original_ai": [
 		"Gegner handeln wie im Original: Sie sprechen nie Zauber auf ihre eigene Seite (z. B. Heilung), und Zauberziele werden erst nach der Wahl geprüft.",
-		"Verbesserte KI: Gegner heilen und stärken auch Verbündete, wählen nur gültige Zauberziele und wählen ihre Ziele überlegter."],
+		"Verbesserte KI: Gegner greifen eher an, wer nah ist oder sie gerade verletzt hat, statt alle auf denselben Magier zu zielen. Tiere, Untote, einfache Kämpfer und Anführer verhalten sich verschieden, und Gegner heilen und stärken auch Verbündete. Im Computerkampf wählen Eure Helden ihre Zauber nach dem Nutzen, nehmen auf Wunsch Heilmittel, sichern und ziehen sich mit schweren Wunden zurück."],
 	&"ecliptifactus_double_damage": [
 		"Es erscheint kein Schatten. Stattdessen zählt einige Runden lang der Waffenschaden des Zaubernden doppelt.",
 		"Wie im Regelwerk erhebt sich der Schatten des Zaubernden und kämpft mit seinen Werten auf der Seite der Helden, so viele Runden, wie Ihr bezahlt."],
@@ -1270,6 +1277,7 @@ const IDS := {
 	&"no_tavern_brawls": "A126",
 	&"no_pack_donkey": "A127",
 	&"no_panic": "A131",
+	&"no_enemy_morale": "A132",
 	&"no_broom_flight": "A94",
 	&"pursuers_five_fights": "A95",
 	&"fled_enemies_no_ap": "A96",

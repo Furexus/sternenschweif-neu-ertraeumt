@@ -225,6 +225,7 @@ const CALCULATE_ROW_GAP := 8
 const CALCULATE_PORTRAIT := Vector2(32, 32)
 const CALCULATE_FRAME_COLOR := Color(0.35, 0.35, 0.35)
 const FIGHT_MAGIC_QUESTION := 47
+const TEXT_REMEDIES_QUESTION := "Dürfen schwer verletzte Helden im Computerkampf Heilmittel benutzen?"
 static var POPUP_LIST: PackedScene:
 	get:
 		return load("res://ui/common/PopupList.tscn")
@@ -365,6 +366,7 @@ var auto_play := false
 ## mit Zaubern
 var auto_play_calculate := true
 var auto_play_magic := false
+var auto_play_remedies := true
 ## Zusätzliche Beute aus dem Ereignis (Kampf 171: z. B. das Kult-Dokument in FINAL3) und Geld
 var extra_loot: Array[int] = []
 ## Gegner austauschen (A97, Vampir Praiodan): die ersten Gegner der Szene werden zu diesen Gegnerarten (MONSTER-Nummern), die
@@ -1057,6 +1059,7 @@ func _start_round(number: int) -> void:
 				(node as FightFigure).tick_round()
 		for node in battlefield.get_node("%Enemies").get_children():
 			var enemy := node as FightEnemy
+			FightAggro.cool_down(enemy)
 			# Kampfart 4: keine Nachzügler
 			if enemy.appear_round <= 0 or fight_kind == FightScene.Kind.ENEMIES_FRIGHTENED:
 				continue
@@ -1225,6 +1228,7 @@ func _next_phase() -> void:
 		elif magic.release_states(figure as FightEnemy) and enemies_act:
 			_menu.hide()
 			_show_actor(figure)
+			await FightMorale.check(self, figure as FightEnemy)
 			await ai.take_turn(figure)
 
 
@@ -1382,6 +1386,7 @@ func _auto_play() -> void:
 	for slot in _hero_slots():
 		slot.auto_fight = true
 		slot.auto_magic = auto_play_magic
+		slot.auto_remedies = auto_play_remedies
 	_menu.hide()
 	active_slot.bp = bp_left
 	if active_slot.bp > 2:
@@ -1401,19 +1406,22 @@ func _start_auto_fight() -> void:
 		_show_menu()
 		return
 	if choice == 2:
-		# Auch beim Berechnen vorher fragen, ob gezaubert werden darf (PT43)
-		var allowed := true
-		if _hero_slots().any(func(slot: FightHeroSlot) -> bool: return slot.hero.is_spellcaster()):
-			allowed = await _ask(FIGHT_MAGIC_QUESTION)
-		await start_calculation(allowed)
+		# Auch beim Berechnen vorher fragen, was die Helden dürfen (PT43)
+		var may := await _ask_permissions(_hero_slots())
+		if may.is_empty():
+			_show_menu()
+			return
+		await start_calculation(may.magic, may.remedies)
 		return
 	var slots: Array[FightHeroSlot] = [active_slot] if choice == 0 else _hero_slots()
-	var magic_allowed := false
-	if slots.any(func(slot: FightHeroSlot) -> bool: return slot.hero.is_spellcaster()):
-		magic_allowed = await _ask(FIGHT_MAGIC_QUESTION)
+	var allowed := await _ask_permissions(slots)
+	if allowed.is_empty():
+		_show_menu()
+		return
 	for slot in slots:
 		slot.auto_fight = true
-		slot.auto_magic = magic_allowed and slot.hero.is_spellcaster()
+		slot.auto_remedies = allowed.remedies
+		slot.auto_magic = allowed.magic and slot.hero.is_spellcaster()
 	_menu.hide()
 	active_slot.bp = bp_left
 	if active_slot.bp > 2:
@@ -1421,16 +1429,35 @@ func _start_auto_fight() -> void:
 	_next_phase()
 
 
+## Was dürfen die Helden im Computerkampf? Ein Fenster mit Kippschaltern für Zauber und Heilmittel, nur soweit jemand zaubern kann bzw.
+## etwas dabei hat; die KI des Originals fragt nur nach Zaubern, mit dessen Text. {magic, remedies}, leer = abgebrochen
+func _ask_permissions(slots: Array[FightHeroSlot]) -> Dictionary:
+	var casters := slots.any(func(slot: FightHeroSlot) -> bool: return slot.hero.is_spellcaster())
+	var remedies := not Settings.rules.original_ai and slots.any(func(slot: FightHeroSlot) -> bool: return FightTactics.has_remedy(slot.hero))
+	if Settings.rules.original_ai or Ui._scripted():
+		return {"magic": casters and await _ask(FIGHT_MAGIC_QUESTION),
+			"remedies": remedies and await _ask_text(I18n.t(TEXT_REMEDIES_QUESTION))}
+	if not casters and not remedies:
+		return {"magic": false, "remedies": false}
+	var popup: PopupAutoFight = load("res://ui/common/PopupAutoFight.tscn").instantiate()
+	_popup_at_menu(popup)
+	_menu.hide()
+	var answer := await popup.ask(casters, remedies)
+	popup.queue_free()
+	return answer
+
+
 ## „Kampf berechnen“ (KAMPF.md 9.4): kein Formelergebnis, sondern der ganze Kampf läuft mit der
 ## Helden-KI zu Ende, ohne Darstellung (im Port Zeitraffer unter der Animation FI_CALC) und ohne Unterbrechung.
 ## Zuschläge siehe `CALCULATE_*`. Zaubern dürfen die Magiekundigen, wenn `magic` (im Port fragt das Menü vorher wie
 ## beim Computerkampf, PT43; Vermutung: im Original keine Frage). Sonderkämpfe kommen nicht ins Menü, im Zweikampf ist
 ## der Computerkampf gesperrt.
-func start_calculation(magic_allowed := true) -> void:
+func start_calculation(magic_allowed := true, remedies_allowed := false) -> void:
 	calculating = true
 	for slot in _hero_slots():
 		slot.auto_fight = true
 		slot.auto_magic = magic_allowed and slot.hero.is_spellcaster()
+		slot.auto_remedies = remedies_allowed
 	_menu.hide()
 	_show_calculation()
 	Engine.time_scale = CALCULATE_TIME_SCALE
@@ -2562,8 +2589,10 @@ func _gui_input(event: InputEvent) -> void:
 func melee(attacker: FightFigure, defender: FightFigure, target_field: Vector2i) -> void:
 	var turns := provokes(attacker, defender)
 	var hunting := FightDonkey.watch(self, attacker)
+	var lives := FightAggro.watch(self, attacker)
 	await _play_melee(attacker, defender, target_field)
 	FightDonkey.distract(hunting)
+	FightAggro.remember(attacker, defender, lives)
 	if turns:
 		await provoke(defender)
 	if attacker is FightEnemy and attacker.is_alive() and not attacker.fled and (attacker as FightEnemy).is_sated():
@@ -2841,8 +2870,10 @@ func _refresh_active_hero() -> void:
 func ranged_attack(slot: FightHeroSlot, enemy: FightEnemy, target_field: Vector2i) -> void:
 	var turns := provokes(slot, enemy)
 	var hunting := FightDonkey.watch(self, slot)
+	var lives := FightAggro.watch(self, slot)
 	await _play_ranged_attack(slot, enemy, target_field)
 	FightDonkey.distract(hunting)
+	FightAggro.remember(slot, enemy, lives)
 	if turns:
 		await provoke(enemy)
 

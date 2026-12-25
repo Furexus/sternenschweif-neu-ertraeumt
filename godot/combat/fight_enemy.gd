@@ -66,6 +66,9 @@ var hostile := false
 ## Durch Lebensraub getrunkene LE (`Enemy.sated_at`) und die in dieser Phase gelaufenen Felder (`Enemy.charge`)
 var drained := 0
 var charge_steps := 0
+## Zorn auf Angreifer (`FightAggro`): Figur → Wert; Anlässe, zu denen er schon eine Mutprobe abgelegt hat (`FightMorale`)
+var anger := {}
+var shocks := 0
 var _prepared := false
 
 

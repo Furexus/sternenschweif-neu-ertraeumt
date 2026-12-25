@@ -62,6 +62,16 @@ static func fields_before(door: Array[Dictionary]) -> Array[Vector2i]:
 	return out
 
 
+## Durchgang der geschlossenen Tür, soweit er auf dem Brett weiterführt
+static func openings(scene: FightScene, door: Array[Dictionary]) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for entry in door:
+		var field := Vector2i(int(entry.x), int(entry.y))
+		if _part(entry) in [1, 2] and scene._leads_on(field):
+			out.append(field)
+	return out
+
+
 static func open(scene: FightScene, door: Array[Dictionary]) -> void:
 	for entry in door:
 		FightDecor.erase(scene, entry)

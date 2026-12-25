@@ -54,6 +54,10 @@ const ESCAPE_GAIN := 4
 const MONSTER_CLASSES := "res://assets/nlt/spells/monster_classes.json"
 
 var screen: FightScreen
+## Nur verbesserte KI: Zielwahl der Gegner, Verhalten und Zauberwahl der Helden im Computerkampf
+var aggro := FightAggro.new()
+var tactics: FightTactics
+var hero_magic: FightHeroMagic
 ## Sprüche je Zauberklasse, Index = Enemy.spell_type
 var _classes: Array = []
 ## Einmal gelesen (Programmstart, `Startup.warm_up`); vorher las jeder Kampfbeginn die Datei
@@ -63,6 +67,8 @@ static var _monster_classes: Array = []
 func _init(fight_screen: FightScreen) -> void:
 	screen = fight_screen
 	_classes = monster_classes()
+	tactics = FightTactics.new(self)
+	hero_magic = FightHeroMagic.new(self)
 
 
 ## Sprüche je Zauberklasse der Gegner (`monster_classes.json`)
@@ -172,6 +178,8 @@ func _ignite_powder(enemy: FightEnemy) -> bool:
 ## dann angrenzt, greift er trotzdem noch im Nahkampf an (wie im Original).
 func _enemy_ranged(enemy: FightEnemy) -> bool:
 	var candidates := _candidates(enemy, _opponent_filter(enemy))
+	if FightAggro.applies(enemy):
+		candidates = FightAggro.bound(enemy, candidates)
 	var target: FightFigure = null
 	if enemy.bp > 2:
 		target = _find_target(enemy, candidates, 0)
@@ -185,6 +193,7 @@ func _enemy_ranged(enemy: FightEnemy) -> bool:
 		if not (_improved() and await _step_back(enemy, target)):
 			return false
 	enemy.bp = maxi(0, enemy.bp - FightScreen.ATTACK_BP)
+	aggro.aim(screen, target)
 	await screen.enemy_ranged_attack(enemy, target)
 	return true
 
@@ -235,6 +244,8 @@ func _monster_valid(spell: Spell, target: FightFigure) -> bool:
 			return screen.magic.missing_life(target) > 5
 		7:
 			return not target.has_status(&"blinded") and not target.has_status(&"fleeing")
+		9, 10:   # Schadenszauber gegen ein Gardianum sind vergeudet
+			return not _improved() or not screen.magic.is_shielded(target)
 		12:
 			return not target.has_status(&"berserk")
 		14:
@@ -246,10 +257,14 @@ func _monster_valid(spell: Spell, target: FightFigure) -> bool:
 
 func _hero_turn(slot: FightHeroSlot) -> void:
 	_npc_rules(slot)
+	if slot.last_action == FightHeroSlot.Action.GUARD:   # Sichern gilt nur bis zur nächsten Phase
+		slot.last_action = FightHeroSlot.Action.WAIT
 	# Mit genau 1 BP tut die KI nichts
 	if slot.bp == 1:
 		slot.bp = 0
 	var may_cast := true
+	if _improved() and not slot.has_status(&"fleeing"):
+		await tactics.drink(slot)
 	if await _escape_by_magic(slot):
 		return
 	while slot.bp > 0 and slot.is_capable() and not _finished():
@@ -260,10 +275,16 @@ func _hero_turn(slot: FightHeroSlot) -> void:
 			await _flee(slot)
 			return
 		if may_cast and slot.auto_magic and slot.hero.is_spellcaster() \
-				and slot.astral() >= HERO_MIN_ASTRAL:
+				and slot.astral() >= (FightHeroMagic.LEAST_ASTRAL if _improved() else HERO_MIN_ASTRAL):
 			if await _hero_spell(slot):
 				return
 			may_cast = false
+			if slot.bp <= 0:
+				return
+		if _improved():
+			if slot.ranged_weapon() == null and await tactics.withdraw(slot):
+				return
+			await tactics.fetch_weapon(slot)
 			if slot.bp <= 0:
 				return
 		if slot.ranged_weapon() == null:
@@ -277,7 +298,9 @@ func _hero_turn(slot: FightHeroSlot) -> void:
 			if slot.has_status(&"banned"):
 				slot.bp = 0
 				return
-			await _approach(slot)
+			var threat: FightFigure = tactics.donkey_threat(slot) if _improved() else null
+			if threat == null or not await _approach_one(slot, threat):
+				await _approach(slot)
 		elif not slot.has_ammo() and not slot.backpack_ammo_slot().is_empty():
 			# Munition im Rucksack: nachladen, sobald die BP reichen (PT51), sonst in der nächsten Runde
 			if slot.bp < FightScreen.RELOAD_BP:
@@ -344,6 +367,8 @@ func _hero_ranged(slot: FightHeroSlot) -> void:
 			return
 		var walked := await _walk_to(slot, _shooting_fields(candidates))
 		if walked < 0 or slot.bp < FightScreen.ATTACK_BP:
+			if walked < 0 and _improved():
+				FightTactics.guard(slot)
 			slot.bp = 0
 			return
 		target = _find_target(slot, candidates, 0)
@@ -365,10 +390,13 @@ func _hero_ranged(slot: FightHeroSlot) -> void:
 		slot.bp = maxi(0, slot.bp - FightScreen.ATTACK_BP)
 
 
-## Heldenspruch der KI: zufällig aus AI_HERO_SPELLS, nur Sprüche mit ZfW > −5
+## Heldenspruch der KI: zufällig aus AI_HERO_SPELLS, nur Sprüche mit ZfW > −5; die verbesserte KI wählt nach Nutzen
+## (`FightHeroMagic`), außer der Held ist verhext
 func _hero_spell(slot: FightHeroSlot) -> bool:
 	if await _banish_ghosts(slot):
 		return true
+	if _improved() and not slot.has_status(&"bewitched"):
+		return await hero_magic.cast(slot)
 	var spells: Array[Spell] = []
 	for number in AI_HERO_SPELLS:
 		var spell: Spell = screen.magic.spells[number]
@@ -539,6 +567,8 @@ func _choose_and_cast(caster: FightFigure, spells: Array[Spell], filter_of: Call
 			var reach := 0 if spell.ranged else 1
 			var candidates := _candidates(caster, filter)
 			if _improved():
+				if FightAggro.applies(caster) and _opposing(filter):
+					candidates = FightAggro.bound(caster as FightEnemy, candidates)
 				candidates = candidates.filter(func(f: FightFigure) -> bool: return valid.call(spell, f))
 			var healing := spell.number in (MONSTER_HEALING if spell.monster else HEALING_SPELLS)
 			var target := _spell_target(caster, candidates, reach, healing)
@@ -566,6 +596,8 @@ func _choose_and_cast(caster: FightFigure, spells: Array[Spell], filter_of: Call
 			if not valid.call(spell, target):
 				retry = true
 				break
+			if FightAggro.applies(caster) and _opposing(filter):
+				aggro.aim(screen, target)
 			await _cast(caster, spell, target)
 			return true
 		if not retry:
@@ -603,6 +635,11 @@ func _cast(caster: FightFigure, spell: Spell, target: FightFigure) -> void:
 
 
 # --- Ziele -------------------------------------------------------------------------------------
+
+## Trifft der Filter eines Gegners die Heldenseite?
+static func _opposing(filter: int) -> bool:
+	return filter in [Filter.HERO_SIDE, Filter.HEROES, Filter.EVERYONE]
+
 
 ## Zielfilter der Gegenseite: Gegner → Heldenseite, Heldenseite → Gegner
 static func _opponent_filter(figure: FightFigure) -> int:
@@ -658,30 +695,37 @@ func _candidates(figure: FightFigure, filter: int) -> Array[FightFigure]:
 
 ## Ziel suchen: unter den Kandidaten in Reichweite (`reach` Felder Manhattan, bei 1
 ## also ohne Diagonalen; 0 = ganzes Brett) mit freier Sichtlinie die höchste Bedrohung; bei
-## Gleichstand das zuerst gefundene Feld
+## Gleichstand das zuerst gefundene Feld. Gegner der verbesserten KI bewerten Helden nach `FightAggro.worth`
 func _find_target(figure: FightFigure, candidates: Array, reach: int) -> FightFigure:
 	var blocked := _blockers(figure)
 	var sorted := candidates.duplicate()
 	sorted.sort_custom(func(a: FightFigure, b: FightFigure) -> bool:
 		return a.cell.x < b.cell.x or (a.cell.x == b.cell.x and a.cell.y < b.cell.y))
 	var best: FightFigure = null
+	var most := -INF
+	var by_worth := FightAggro.applies(figure)
 	for candidate: FightFigure in sorted:
 		if reach > 0 and _gap(figure, candidate) > reach:
 			continue
 		var to := candidate.nearest_field(figure.cell)
 		if not FightScene.line_clear(figure.nearest_field(to), to, blocked):
 			continue
-		if best == null or candidate.threat() > best.threat():
+		var value: float = aggro.worth(screen, figure as FightEnemy, candidate) \
+				if by_worth and (candidate.fights_for_heroes() or figure.fights_everyone()) else float(candidate.threat())
+		if best == null or value > most:
+			most = value
 			best = candidate
 	return best
 
 
 ## Nahkampfziel eines Gegners: die vier Nachbarfelder ab der Blickrichtung, das erste gültige Ziel
-## (13.2); die verbesserte KI nimmt den am schwersten Verwundeten. (−1, −1) wenn keines.
+## (13.2); so auch Untote der verbesserten KI, alle anderen wählen nach `FightAggro.adjacent_target` (verhexte und verbündete
+## Wesen den am schwersten Verwundeten). (−1, −1) wenn keines.
 func _melee_target_field(enemy: FightEnemy) -> Vector2i:
 	var candidates := _candidates(enemy, _opponent_filter(enemy))
-	if _improved():
-		var target := _weakest_adjacent(enemy, candidates)
+	var stubborn := FightAggro.applies(enemy) and FightAggro.kind_of(enemy, screen) == FightAggro.Kind.MINDLESS
+	if _improved() and not stubborn:
+		var target := aggro.adjacent_target(screen, enemy, candidates) if FightAggro.applies(enemy) else _weakest_adjacent(enemy, candidates)
 		return _adjacent_field(enemy, target) if target != null else Vector2i(-1, -1)
 	var own: Array[Vector2i] = enemy.occupied_fields() if enemy.is_wide() else ([enemy.cell] as Array[Vector2i])
 	for k in FightFigure.STEPS.size():
@@ -728,7 +772,8 @@ func _first_able_hero() -> FightHeroSlot:
 
 ## Hinlaufen zum nächsten Feld neben einem Ziel (Wegsuche Modus 0/1 bzw. 5/4). Kein Weg oder stehen
 ## geblieben → keine BP mehr; danach unter 3 BP → keine BP mehr (für einen Angriff reicht es nicht).
-## Die verbesserte KI nimmt bei gleich weiten Feldern das neben dem bedrohlichsten Ziel.
+## Die verbesserte KI nimmt bei gleich weiten Feldern das neben dem bedrohlichsten Ziel; ihre Gegner gehen für ein Ziel, das ihnen
+## mehr wert ist, auch ein paar Felder weiter (`FightAggro.pull`), und Türen werden geöffnet, wenn das den Weg stark verkürzt.
 func _approach(figure: FightFigure) -> void:
 	var candidates := _candidates(figure, _opponent_filter(figure))
 	var fields := _adjacent_fields(candidates)
@@ -736,12 +781,36 @@ func _approach(figure: FightFigure) -> void:
 		fields = _by_threat(fields, candidates)
 	if figure.is_wide():
 		fields = _anchors_beside(candidates, figure.span())
-	var walked := await _walk_to(figure, fields)
+	if _improved() and await tactics.open_door(figure, fields):
+		if figure.bp < FightScreen.ATTACK_BP:
+			figure.bp = 0
+		return
+	var pulls := {}
+	if FightAggro.applies(figure):
+		for other in candidates:
+			var pull := FightAggro.pull(screen, figure as FightEnemy, other)
+			var one: Array[FightFigure] = [other]
+			for field in _anchors_beside(one, figure.span()) if figure.is_wide() else _adjacent_fields(one):
+				pulls[field] = maxf(pulls.get(field, -INF), pull)
+	var walked := await _walk_to(figure, fields, pulls)
 	if walked < 0 and FightDonkey.blocks(self, figure):   # der Esel steht im Weg: dann eben er
 		figure.add_status(FightDonkey.HUNTS)
 		return
+	if walked <= 0 and figure is FightHeroSlot and _improved():
+		await tactics.close_up(figure as FightHeroSlot)
+		FightTactics.guard(figure as FightHeroSlot)
 	if walked <= 0 or figure.bp < FightScreen.ATTACK_BP:
 		figure.bp = 0
+
+
+## Nur auf dieses Ziel zu; false, wenn es nicht zu erreichen ist
+func _approach_one(slot: FightHeroSlot, target: FightFigure) -> bool:
+	var one: Array[FightFigure] = [target]
+	if await _walk_to(slot, _adjacent_fields(one)) <= 0:
+		return false
+	if slot.bp < FightScreen.ATTACK_BP:
+		slot.bp = 0
+	return true
 
 
 ## Felder orthogonal neben den Kandidaten
@@ -812,10 +881,12 @@ func _step_back(figure: FightFigure, target: FightFigure) -> bool:
 
 ## Zum nächsten erreichbaren der `candidates` laufen, so weit die BP reichen. Liefert die Zahl der
 ## Schritte, −1 wenn keines erreichbar ist. Wasser: Menschen und Menschenähnliche wägen den Umweg gegen das Schwimmen ab
-## (`SWIM_DETOUR`), Tiere gehen nie hinein, sondern höchstens ans Ufer.
-func _walk_to(figure: FightFigure, candidates: Array[Vector2i]) -> int:
+## (`SWIM_DETOUR`), Tiere gehen nie hinein, sondern höchstens ans Ufer. `pulls`: Feld → so viele Schritte mehr ist es wert;
+## die verbesserte KI hält außerdem Abstand zu Pulverfässern (`FightTactics.risky_fields`).
+func _walk_to(figure: FightFigure, candidates: Array[Vector2i], pulls := {}) -> int:
 	var finder := _crossing(figure, _swim_detour(figure, candidates))
-	var target := finder.nearest(candidates)
+	var risky := tactics.risky_fields(figure) if _improved() else {}
+	var target := finder.nearest(candidates) if pulls.is_empty() and risky.is_empty() else _best_field(finder, candidates, pulls, risky)
 	if target.x < 0 and not FightTerrain.crosses_water(figure) and _pathfinder(figure, true).nearest(candidates).x >= 0:
 		target = _bank(figure, finder, candidates)
 	if target.x < 0:
@@ -828,6 +899,21 @@ func _walk_to(figure: FightFigure, candidates: Array[Vector2i]) -> int:
 	if figure is FightEnemy:
 		(figure as FightEnemy).charge_steps += walked   # Anlauf für den Ansturm (`Enemy.charge`)
 	return walked
+
+
+## Erreichbares Feld mit dem kürzesten Weg, Vorlieben (`pulls`) und Gefahren (`risky`) eingerechnet
+static func _best_field(finder: FightPathfinder, candidates: Array[Vector2i], pulls: Dictionary, risky: Dictionary) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var least := INF
+	for field in candidates:
+		var steps := finder.distance_to(field)
+		if steps < 0:
+			continue
+		var cost: float = steps - float(pulls.get(field, 0.0)) + float(risky.get(field, 0))
+		if cost < least or cost == least and finder.turns_to(field) < finder.turns_to(best):
+			least = cost
+			best = field
+	return best
 
 
 ## Flucht über den nächsten Brettrand (Wegsuche Modus 3 bzw. 7); reichen die BP, verlässt die Figur
@@ -899,8 +985,8 @@ func _free_anchors(figure: FightFigure, inside := true) -> Dictionary:
 	return out
 
 
-## Wegsuche der Figur; ums Wasser macht sie einen Bogen, wenn sie nicht `swim` soll
-func _pathfinder(figure: FightFigure, swim := false) -> FightPathfinder:
+## Wegsuche der Figur; ums Wasser macht sie einen Bogen, wenn sie nicht `swim` soll. `opened`: Durchgänge, die als offen gelten
+func _pathfinder(figure: FightFigure, swim := false, opened: Array[Vector2i] = []) -> FightPathfinder:
 	if figure.is_wide():
 		var anchors: Array[Vector2i] = []
 		anchors.assign(_free_anchors(figure).keys())
@@ -911,7 +997,12 @@ func _pathfinder(figure: FightFigure, swim := false) -> FightPathfinder:
 			occupied.append_array(other.occupied_fields())
 	if not swim:
 		occupied.append_array(screen.terrain.wet_fields(figure))
-	return FightPathfinder.new(screen.battlefield.walkable_fields(), occupied, figure.cell)
+	return FightPathfinder.new(screen.battlefield.walkable_fields() + opened, occupied, figure.cell, [], 0, _thin_ice(figure))
+
+
+## Eisfelder, um die die verbesserte KI einen kleinen Bogen macht: Jedes zählt wie ein Feld Umweg
+func _thin_ice(figure: FightFigure) -> Array[Vector2i]:
+	return screen.terrain.icy_fields(figure) if _improved() else ([] as Array[Vector2i])
 
 
 ## Wegsuche, die durchs Wasser führt, wenn es trocken mehr als `detour` Felder länger dauert; Tiere bleiben an Land
@@ -925,7 +1016,7 @@ func _crossing(figure: FightFigure, detour: int) -> FightPathfinder:
 			occupied.append_array(other.occupied_fields())
 	if screen.battlefield.is_deep_water(figure.cell):   # steht schon darin
 		water.append(figure.cell)
-	return FightPathfinder.new(screen.battlefield.walkable_fields(), occupied, figure.cell, water, detour)
+	return FightPathfinder.new(screen.battlefield.walkable_fields(), occupied, figure.cell, water, detour, _thin_ice(figure))
 
 
 ## Wie viele Felder Umweg der Figur das Schwimmen wert ist

@@ -5,12 +5,22 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
-## [0.9.1.15] – 2026-12-25
+## [0.9.2.0] – 2026-12-25
 
-Bilder des Originals, die bisher gefehlt haben.
+Gegner und Computerkampf verhalten sich glaubwürdiger, der Packesel wird lebendiger, und fehlende Bilder des Originals sind da.
 
 ### Neu
 
+- **Moral der Gegner:** Fällt der Anführer oder die halbe Gruppe, verlieren menschenähnliche Gegner manchmal den Mut und fliehen. Abschaltbar unter
+  Regeln → Kampf → Gegner.
+- **Heilmittel im Computerkampf:** Schwer verletzte Helden nehmen Heiltränke und Heilkräuter aus ihrem Gepäck. Ein Fenster mit Kippschaltern fragt
+  vor dem Kampf, ob Zauber und Heilmittel erlaubt sind.
+- **Panik bei schweren Wunden:** Ein Held mit kaum noch Lebensenergie muss eine Probe auf Selbstbeherrschung bestehen. Misslingt sie, flieht er
+  und lässt sich nicht mehr steuern, bis ihn jemand heilt. Abschaltbar unter Regeln → Kampf → Helden.
+- **Den Packesel versorgen:** „Wunden heilen“, Balsam und Hexenspeichel wirken auch auf ihn. Heiltränke bekommt er per Rechtsklick auf den Trank:
+  „Dem Esel verabreichen“.
+- **Lebensenergie des Packesels** als Balken neben seinem Symbol, im Kampf unter dem Portrait.
+- **Computerkampf:** Wer dem Tod nahe ist und Transversalis beherrscht, rettet sich damit, wenn Zaubern erlaubt ist.
 - **Phextempel:** Die Szene vor der Statue zeigt die drei Phexgeweihten bildfüllend, Texte und Antworten stehen darunter.
 - **Blutzinnen:** Die Höhlenspinnenkönigin ist zu sehen.
 - **Kerker von Lowangen:** Landet die Gruppe in der Zelle, erscheint deren Bild.
@@ -19,28 +29,21 @@ Bilder des Originals, die bisher gefehlt haben.
 
 ### Geändert
 
-- **Ehrung in Lowangen:** Der Magistrat spricht seine beiden Sätze wie im Original während des Films, der Text steht unter dem Bild.
-
-## [0.9.1.13] – 2026-12-25
-
-Klügere Gegner am Wasser, ein lebendigerer Packesel und Helden, die auch einmal die Nerven verlieren.
-
-### Neu
-
-- **Panik bei schweren Wunden:** Ein Held mit kaum noch Lebensenergie muss eine Probe auf Selbstbeherrschung bestehen. Misslingt sie, flieht er
-  und lässt sich nicht mehr steuern, bis ihn jemand heilt. Abschaltbar unter Regeln → Kampf → Helden.
-- **Den Packesel versorgen:** „Wunden heilen“, Balsam und Hexenspeichel wirken auch auf ihn. Heiltränke bekommt er per Rechtsklick auf den Trank:
-  „Dem Esel verabreichen“.
-- **Lebensenergie des Packesels** als Balken neben seinem Symbol, im Kampf unter dem Portrait.
-- **Computerkampf:** Wer dem Tod nahe ist und Transversalis beherrscht, rettet sich damit, wenn Zaubern erlaubt ist.
-
-### Geändert
-
+- **Computerkampf:** Wer keinen freien Platz neben einem Gegner findet, schließt auf, statt weit weg stehen zu bleiben.
+- **Ziele der Gegner:** Gegner greifen eher an, wer nah ist oder sie gerade verletzt hat, statt alle auf denselben Magier zu zielen. Tiere,
+  Untote, einfache Kämpfer und Anführer verhalten sich verschieden. Gegen ein Gardianum verschwenden Zauberer keine Schadenszauber mehr.
+- **Zauber im Computerkampf:** Eure Helden wählen nach dem Nutzen statt zufällig, kennen mehr Sprüche (etwa Armatrutz, Gardianum, Hexenspeichel
+  und Hagelschlag) und sparen Astralenergie für die Heilung.
+- **Helden im Computerkampf** sichern, wenn sie nicht angreifen können, ziehen sich mit schweren Wunden zurück, heben geworfene Waffen auf und
+  helfen dem Packesel.
+- **Türen, Eis und Pulverfässer:** Alle von der KI gesteuerten Figuren machen einen Bogen um Eis und Pulverfässer. Türen öffnen sie, wenn der Weg
+  sonst viel länger wäre (Tiere, Untote und große Wesen nicht). Zauberkundige Helden zünden Pulverfässer, neben denen nur Gegner stehen.
 - **Wasser im Kampf:** Gegner und Helden im Computerkampf gehen um Wasser herum, wenn der Umweg nicht zu lang ist. Tiere gehen nie hinein.
 - **Packesel im Kampf:** Schwer beladen ist er langsamer. Er trottet umher, wenn keine Gefahr droht, und geht oft durch, wenn er verletzt wird.
   „Sanftmut“ und „Herr der Tiere“ beruhigen ihn.
 - Gegner beachten den Packesel kaum noch, außer sie stehen direkt neben ihm. Verletzt sie ein Held, lassen sie von ihm ab.
 - Stirbt der Packesel, dürft Ihr seine Last auch nach einer Flucht verteilen.
+- **Ehrung in Lowangen:** Der Magistrat spricht seine beiden Sätze wie im Original während des Films, der Text steht unter dem Bild.
 
 ## [0.9.1.12] – 2026-12-25
 

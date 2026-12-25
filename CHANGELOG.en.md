@@ -5,12 +5,22 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
-## [0.9.1.15] – 2026-12-25
+## [0.9.2.0] – 2026-12-25
 
-Pictures from the original that had been missing so far.
+Enemies and the computer fight behave more believably, the pack donkey comes to life, and missing pictures from the original are in place.
 
 ### Added
 
+- **Enemy morale:** When the leader or half of the group falls, humanoid enemies sometimes lose heart and flee. Can be turned off under
+  Rules → Combat → Enemies.
+- **Healing items in a computer fight:** Badly wounded heroes take healing potions and healing herbs from their packs. A window with toggles asks
+  before the fight whether spells and healing items are allowed.
+- **Panic when badly wounded:** A hero with hardly any life points left must pass a Self Control test. If it fails, the hero flees and cannot be
+  controlled until someone heals them. Can be turned off under Rules → Combat → Heroes.
+- **Caring for the pack donkey:** Treating wounds, Balm of Roond and Witch Spit work on it too. To give it a healing potion, right-click the potion:
+  “Give to the donkey”.
+- **The pack donkey's life points** are shown as a bar next to its icon, and below the portrait in combat.
+- **Computer fight:** A hero close to death who knows Transversalis uses it to escape, if casting spells is allowed.
 - **Temple of Phex:** The scene in front of the statue shows the three priests of Phex full screen, with texts and answers below.
 - **Blood Peaks:** The queen of the cave spiders can be seen.
 - **Lowangen dungeon cell:** When the party ends up in the cell, its picture appears.
@@ -19,28 +29,20 @@ Pictures from the original that had been missing so far.
 
 ### Changed
 
-- **Honours in Lowangen:** As in the original, the magistrate speaks both lines during the film, with the text below the picture.
-
-## [0.9.1.13] – 2026-12-25
-
-Smarter enemies around water, a livelier pack donkey, and heroes who sometimes lose their nerve.
-
-### Added
-
-- **Panic when badly wounded:** A hero with hardly any life points left must pass a Self Control test. If it fails, the hero flees and cannot be
-  controlled until someone heals them. Can be turned off under Rules → Combat → Heroes.
-- **Caring for the pack donkey:** Treating wounds, Balm of Roond and Witch Spit work on it too. To give it a healing potion, right-click the potion:
-  “Give to the donkey”.
-- **The pack donkey's life points** are shown as a bar next to its icon, and below the portrait in combat.
-- **Computer fight:** A hero close to death who knows Transversalis uses it to escape, if casting spells is allowed.
-
-### Changed
-
+- **Computer fight:** Heroes who find no free place next to an enemy move up instead of standing far away.
+- **Enemy targets:** Enemies tend to attack whoever is close or has just hurt them, instead of all aiming at the same mage. Animals, the undead,
+  simple fighters and leaders behave differently. Enemy casters no longer waste damage spells on a Gardianum.
+- **Spells in a computer fight:** Your heroes choose by usefulness instead of at random, know more spells (such as Armatrutz, Gardianum, Witch Spit
+  and Hailstorm) and save astral energy for healing.
+- **Heroes in a computer fight** guard when they cannot attack, fall back when badly wounded, pick up thrown weapons and help the pack donkey.
+- **Doors, ice and powder kegs:** All figures controlled by the AI steer around ice and powder kegs. They open doors when the way round would be
+  much longer (animals, the undead and large creatures do not). Heroes with fire spells ignite kegs that only enemies are standing near.
 - **Water in combat:** Enemies, and heroes in a computer fight, walk around water unless the detour is too long. Animals never enter it.
 - **The pack donkey in combat:** It is slower when heavily loaded. It ambles about when there is no danger and often bolts when it is hurt.
   The spells Meekness and Master/Animals calm it.
 - Enemies hardly notice the pack donkey any more unless they stand right next to it. Once a hero hurts them, they leave it alone.
 - If the pack donkey dies, you can share out its load even after fleeing.
+- **Honours in Lowangen:** As in the original, the magistrate speaks both lines during the film, with the text below the picture.
 
 ## [0.9.1.12] – 2026-12-25
 

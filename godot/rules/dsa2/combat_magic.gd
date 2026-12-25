@@ -379,6 +379,7 @@ func cast(caster: FightFigure, spell: Spell, target: FightFigure, field: Vector2
 	var handler: Callable = (_monster_handlers if spell.monster else _handlers)[spell.number]
 	var result: int
 	var hunting := FightDonkey.watch(screen, caster)
+	var lives := FightAggro.watch(screen, caster)
 	# der Held nennt den Zaubernamen (CD-Fassung); der Zauber wartet nicht, bis das Wort verklungen ist
 	if caster is FightHeroSlot and not spell.monster:
 		Audio.say_spell(spell.number, (caster as FightHeroSlot).hero.uses_female_forms())
@@ -398,6 +399,7 @@ func cast(caster: FightFigure, spell: Spell, target: FightFigure, field: Vector2
 		result = FAILED
 	_pay(caster, spell, result)
 	FightDonkey.distract(hunting)
+	FightAggro.remember(caster, null, lives)
 	screen._close_windows()
 
 
@@ -520,6 +522,19 @@ func _absorb_by_gardianum(target: FightFigure, damage: int) -> int:
 		if damage <= 0:
 			break
 	return damage
+
+
+## Fängt gerade ein Gardianum Schadenszauber gegen `target` ab? (wie `_absorb_by_gardianum`)
+func is_shielded(target: FightFigure) -> bool:
+	var mode := Settings.rules.gardianum
+	if mode == RuleOptions.Gardianum.ORIGINAL:
+		return false
+	return screen.battlefield.figures_on_board().any(func(figure: FightFigure) -> bool:
+		if figure.gardianum <= 0:
+			return false
+		if mode == RuleOptions.Gardianum.GLOBAL:
+			return figure.is_hero() == target.is_hero()
+		return target.occupied_fields().any(func(field: Vector2i) -> bool: return MagicDome.covers(figure.cell, field)))
 
 
 func _life(figure: FightFigure) -> int:

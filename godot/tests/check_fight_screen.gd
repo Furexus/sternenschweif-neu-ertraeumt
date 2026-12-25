@@ -1238,7 +1238,9 @@ func _check_calculate(screen: FightScreen) -> void:
 	var ended: Array = []
 	var on_end := func(value: int) -> void: ended.append(value)
 	screen.finished.connect(on_end)
-	# Über das Menü: „Kampf berechnen“ fragt bei Magiekundigen nach Zaubern, Nein verbietet sie allen (PT43)
+	# Über das Menü: „Kampf berechnen“ fragt, was die Helden dürfen; der Schalter „Zaubern“ gilt für alle (PT43)
+	var original_ai := Settings.rules.original_ai
+	Settings.rules.original_ai = false
 	var menu_run := func() -> void: await screen._start_auto_fight()
 	menu_run.call()
 	await get_tree().process_frame
@@ -1248,9 +1250,12 @@ func _check_calculate(screen: FightScreen) -> void:
 	await get_tree().process_frame
 	var asked := false
 	for child in screen.get_children():
-		if child is PopupQuestion and not child.is_queued_for_deletion():
-			asked = true
-			(child as PopupQuestion).answered.emit(false)
+		if child is PopupAutoFight and not child.is_queued_for_deletion():
+			asked = child.get_node("%Magic").visible
+			await _save("fight_permissions.png")
+			child.get_node("%Magic").button_pressed = false
+			(child as PopupAutoFight).answered.emit(true)
+	Settings.rules.original_ai = original_ai
 	await get_tree().process_frame
 	var casters := screen._hero_slots().any(func(slot: FightHeroSlot) -> bool: return slot.hero.is_spellcaster())
 	if asked != casters or not screen.calculating \

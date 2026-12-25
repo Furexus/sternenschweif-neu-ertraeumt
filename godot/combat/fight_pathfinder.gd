@@ -10,7 +10,8 @@ extends RefCounted
 ## vom Startfeld über das ganze Brett; `path_to` liest danach nur noch ab.
 ##
 ## Mit `water` und `plunge` zählt der Schritt vom Land ins Wasser so viel wie `plunge` Felder Umweg: Der Weg führt nur dann
-## hindurch, wenn es trocken deutlich länger dauert (oder gar nicht geht). Ohne beides ist es die reine Breitensuche.
+## hindurch, wenn es trocken deutlich länger dauert (oder gar nicht geht). Felder in `rough` (dünnes Eis) zählen doppelt. Ohne all
+## das ist es die reine Breitensuche.
 
 const STEPS := FightFigure.STEPS
 
@@ -19,12 +20,16 @@ var _from: Vector2i
 var _distance := {}
 var _water := {}
 var _plunge := 0
+var _rough := {}
 ## Vector3i(x, y, Richtung des letzten Schritts) → wenigste Richtungswechsel bis dorthin
 var _turns := {}
 
 
-func _init(walkable: Array[Vector2i], occupied: Array[Vector2i], from: Vector2i, water: Array[Vector2i] = [], plunge := 0) -> void:
+func _init(walkable: Array[Vector2i], occupied: Array[Vector2i], from: Vector2i, water: Array[Vector2i] = [], plunge := 0,
+		rough: Array[Vector2i] = []) -> void:
 	_from = from
+	for field in rough:
+		_rough[field] = true
 	_plunge = plunge
 	for field in water:
 		_water[field] = true
@@ -67,7 +72,7 @@ func _init(walkable: Array[Vector2i], occupied: Array[Vector2i], from: Vector2i,
 
 ## Ein Schritt kostet 1, vom Land ins Wasser dazu den Zuschlag
 func _cost(from: Vector2i, to: Vector2i) -> int:
-	return 1 + (_plunge if _water.has(to) and not _water.has(from) else 0)
+	return 1 + (_plunge if _water.has(to) and not _water.has(from) else 0) + int(_rough.has(to))
 
 
 ## Weg zu `to` ohne das Startfeld; leer, wenn `to` nicht erreichbar ist

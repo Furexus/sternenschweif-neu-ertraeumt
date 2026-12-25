@@ -31,6 +31,8 @@ var hero: Hero:
 ## zu zaubern
 var auto_fight := false
 var auto_magic := false
+## … und bei schweren Wunden Heilmittel zu benutzen (`FightTactics.drink`)
+var auto_remedies := false
 ## Letzte Handlung mit Ziel und Spruch, für „Alte Optionen“ und Sichern; zu Beginn
 ## des Kampfes Abwarten
 enum Action { WAIT, GUARD, MOVE, MELEE, RANGED, SPELL, ITEM }

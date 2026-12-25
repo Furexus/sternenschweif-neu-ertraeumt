@@ -37,7 +37,7 @@ msgid "Charakterbildschirm"
 msgstr "Character screen"
 
 #: autoload/key_bindings.gd:18
-#: rules/rule_options.gd:634
+#: rules/rule_options.gd:637
 msgid "Tagebuch"
 msgstr "Diary"
 
@@ -413,12 +413,12 @@ msgid "Der Esel stemmt die Hufe in den Boden und legt die Ohren an. Mehr als %d 
 msgstr "The donkey digs in its hooves and lays back its ears. It will not carry more than %d ounces."
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1956
+#: combat/fight_screen.gd:2014
 msgid "%d Dukat"
 msgstr "%d ducat"
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1956
+#: combat/fight_screen.gd:2014
 msgid "%d Dukaten"
 msgstr "%d ducats"
 
@@ -479,9 +479,9 @@ msgid "Nach einer Stunde stolpert %s immer öfter und merkt nicht einmal, dass d
 msgstr "After an hour %s stumbles more and more often and doesn't even notice that the gloves are gone. The bare fingers are white and numb: frostbite."
 
 #: combat/cold_bath.gd:37
-#: combat/fight_screen.gd:1962
+#: combat/fight_screen.gd:2020
 #: events/event_placeholders.gd:105
-#: rules/dsa2/combat_magic.gd:752
+#: rules/dsa2/combat_magic.gd:767
 msgid " und "
 msgstr " and "
 
@@ -559,7 +559,7 @@ msgstr "Nightmare"
 
 #: combat/enemies/216_pack_donkey.tres:101
 #: characters/donkey_care.gd:16
-#: rules/rule_options.gd:752
+#: rules/rule_options.gd:755
 msgid "Packesel"
 msgstr "Pack donkey"
 
@@ -655,6 +655,14 @@ msgstr "Do you want to take items from this dead enemy (always %d MP, whether yo
 msgid "%s hat nichts bei sich."
 msgstr "%s is carrying nothing."
 
+#: combat/fight_morale.gd:18
+msgid "%s verliert den Mut und flieht!"
+msgstr "%s loses heart and flees!"
+
+#: combat/fight_morale.gd:19
+msgid "Der Anführer der Gegner ist gefallen!"
+msgstr "The enemies' leader has fallen!"
+
 #: combat/fight_panic.gd:16
 msgid "%s verliert die Nerven und flieht!"
 msgstr "%s panics and flees!"
@@ -687,13 +695,13 @@ msgstr "Inventory~(min. 1 MP)"
 msgid "Der Computer steuert deinen Helden oder die ganze Gruppe."
 msgstr "The computer controls your hero or the whole party."
 
-#: combat/fight_screen.gd:1348
-msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
-msgstr "%s has drunk its fill and dissolves into the darkness."
-
 #: combat/fight_screen.gd:135
 msgid "Beendet die Runde. Bis zu deinem nächsten Zug steigt deine Parade um %d."
 msgstr "Ends the round. Until your next turn, your parry rises by %d."
+
+#: combat/fight_screen.gd:1357
+msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
+msgstr "%s has drunk its fill and dissolves into the darkness."
 
 #: combat/fight_screen.gd:136
 msgid "Beendet die Runde. Wie im Original wirkt Sichern wie Abwarten, ohne den Paradebonus von %d (Regelvariante A8)."
@@ -755,7 +763,7 @@ msgid "Diesen Hexenfluch können nur Hexen sprechen."
 msgstr "Only witches can cast this witch's curse."
 
 #: combat/fight_screen.gd:176
-#: rules/dsa2/magic.gd:1452
+#: rules/dsa2/magic.gd:1456
 msgid "ZfW %d: Sprechen lässt sich ein Zauber erst ab ZfW −5."
 msgstr "Spell value %d: a spell can only be cast from a spell value of −5."
 
@@ -779,17 +787,9 @@ msgstr "Test: %s (%s), spell value %d"
 msgid " gegen MR"
 msgstr " against MR"
 
-#: combat/fight_screen.gd:1883
+#: combat/fight_screen.gd:1941
 msgid "Weitere ..."
 msgstr "More ..."
-
-#: combat/fight_screen.gd:1958
-msgid "%d Silbertaler"
-msgstr "%d silver crowns"
-
-#: combat/fight_screen.gd:1960
-msgid "%d Heller"
-msgstr "%d hellers"
 
 #: combat/fight_screen.gd:199
 #: events/event_place_nodes.gd:9
@@ -805,7 +805,19 @@ msgstr "Take some / distribute"
 msgid "Nicht alles findet Platz (Rucksäcke voll oder Höchstlast erreicht): %s. Willst du die Beute im Inventar verteilen?"
 msgstr "Not everything fits (backpacks full or carrying limit reached): %s. Do you want to distribute the loot in the inventory?"
 
-#: combat/fight_screen.gd:3298
+#: combat/fight_screen.gd:2016
+msgid "%d Silbertaler"
+msgstr "%d silver crowns"
+
+#: combat/fight_screen.gd:2018
+msgid "%d Heller"
+msgstr "%d hellers"
+
+#: combat/fight_screen.gd:228
+msgid "Dürfen schwer verletzte Helden im Computerkampf Heilmittel benutzen?"
+msgstr "May badly wounded heroes use healing items in the computer fight?"
+
+#: combat/fight_screen.gd:3360
 #: ui/screens/CharacterScreen.tscn:503
 msgid "BP"
 msgstr "MP"
@@ -814,7 +826,7 @@ msgstr "MP"
 msgid "– Runde %d –"
 msgstr "– Round %d –"
 
-#: combat/fight_screen.gd:352
+#: combat/fight_screen.gd:358
 msgid "Der Kampf tritt auf der Stelle. Eure Helden warten auf Befehle."
 msgstr "The fight is getting nowhere. Your heroes await your orders."
 
@@ -1305,41 +1317,41 @@ msgstr "{hero:each_hero_1} stumbles over the words. “A merchant, is it? Tell t
 msgid "Der Hauptmann nickt seinen Leuten zu, und die Patrouille zieht weiter."
 msgstr "The captain nods to his men, and the patrol moves on."
 
-#: data/dsa/dialogs/lowangen.dtlk:36327
+#: data/dsa/dialogs/lowangen.dtlk:36329
 msgid "»Ihr seid nur zu zweit – also bleibt einer von Euch hier, während der andere aus der Stadt geht, um einen Vermissten zu suchen. Ist er wieder in Lowangen, steht es Euch beiden frei zu gehen.«"
 msgstr "\"There are only two of you - so one of you stays here while the other leaves the city to find a lost friend. Bring the one we seek back to the city, and afterwards you may both leave.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36334
+#: data/dsa/dialogs/lowangen.dtlk:36336
 msgid "»Allein, so so. Nun, Euch kann ich schlecht hierbehalten, wenn Ihr den Gesuchten finden sollt. Hinterlegt fünfzig Dukaten als Pfand, dann zeige ich Euch den Weg aus der Stadt, um einen Vermissten zu suchen. Ist er wieder hier, bekommt Ihr Euer Geld zurück.«"
 msgstr "\"Alone, I see. Well, I can hardly keep you here if you are to find the one we seek. Leave fifty ducats as a pledge, and I will show you the way out of the city to find a lost friend. Bring him back, and you will get your money back.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36578
+#: data/dsa/dialogs/lowangen.dtlk:36580
 msgid "Meister Eolan wartet auf Eure Antwort. Wollt Ihr"
 msgstr "Master Eolan is waiting for your answer. Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:36588
+#: data/dsa/dialogs/lowangen.dtlk:36590
 msgid "seinen Bedingungen zustimmen?"
 msgstr "agree to his terms?"
 
-#: data/dsa/dialogs/lowangen.dtlk:36594
+#: data/dsa/dialogs/lowangen.dtlk:36596
 msgid "Meister Eolan mit Respondami befragen?"
 msgstr "question Master Eolan with Respondami?"
 
-#: data/dsa/dialogs/lowangen.dtlk:36622
+#: data/dsa/dialogs/lowangen.dtlk:36624
 msgid "mit Sensibar die Gefühle von Meister Eolan erkunden?"
 msgstr "explore the feelings of Master Eolan with Sensible?"
 
-#: data/dsa/dialogs/lowangen.dtlk:36676
-#: data/dsa/events/dungeon_phextempel.devt:1367
+#: data/dsa/dialogs/lowangen.dtlk:36678
+#: data/dsa/events/dungeon_phextempel.devt:1383
 #: data/dsa/events/stadt_gashok.devt:1671
 msgid "Für Respondami braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht."
 msgstr "Respondami needs 5 AsP here – no one who knows the spell has that much power left."
 
-#: data/dsa/dialogs/lowangen.dtlk:36716
+#: data/dsa/dialogs/lowangen.dtlk:36718
 msgid "{hero:effect_3} spricht die Formel und fixiert Meister Eolan mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen."
 msgstr "{hero:effect_3} speaks the formula and fixes Master Eolan with a steady gaze. Whoever is asked now cannot lie."
 
-#: data/dsa/dialogs/lowangen.dtlk:36723
+#: data/dsa/dialogs/lowangen.dtlk:36725
 msgid ""
 "„Haltet Ihr Euer Wort und lasst uns ziehen, wenn wir Agdan zurückbringen?“\n"
 "\n"
@@ -1349,7 +1361,7 @@ msgstr ""
 "\n"
 "\"Yes.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36730
+#: data/dsa/dialogs/lowangen.dtlk:36732
 msgid ""
 "„Lebt Agdan noch?“\n"
 "\n"
@@ -1359,243 +1371,243 @@ msgstr ""
 "\n"
 "\"Yes.\" Eolan hesitates. \"At least that is what we believe.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:36773
+#: data/dsa/dialogs/lowangen.dtlk:36775
 msgid "{hero:effect_3} spricht die Formel, doch Meister Eolan hält dem Blick stand. Der Zauber ist verpufft."
 msgstr "{hero:effect_3} speaks the formula, but Master Eolan withstands the gaze. The spell has fizzled."
 
-#: data/dsa/dialogs/lowangen.dtlk:36799
+#: data/dsa/dialogs/lowangen.dtlk:36801
 #: data/dsa/events/dungeon_suempfe.devt:1514
 #: data/dsa/events/stadt_gashok.devt:1817
 msgid "Für Sensibar braucht es hier 5 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht."
 msgstr "Sensible needs 5 AsP here – no one who knows the spell has that much power left."
 
-#: data/dsa/dialogs/lowangen.dtlk:36839
+#: data/dsa/dialogs/lowangen.dtlk:36841
 msgid "{hero:effect_5} spricht die Formel und öffnet sich den Gefühlen von Meister Eolan. Ihr spürt kühle Berechnung – keine Wärme, aber auch kein Arg."
 msgstr "{hero:effect_5} speaks the formula and opens up to the feelings of Master Eolan. You sense cool calculation – no warmth, but no malice either."
 
-#: data/dsa/dialogs/lowangen.dtlk:36869
+#: data/dsa/dialogs/lowangen.dtlk:36871
 msgid "{hero:hidden_check_1} wägt seine Worte gegen das, was Ihr spürt: Eolan rechnet, aber er lügt nicht. Er braucht Agdan dringend, und er wird sein Wort halten."
 msgstr "{hero:hidden_check_1} weighs his words against what you sense: Eolan is calculating, but he is not lying. He needs Agdan urgently, and he will keep his word."
 
-#: data/dsa/dialogs/lowangen.dtlk:36886
+#: data/dsa/dialogs/lowangen.dtlk:36888
 #: data/dsa/events/dungeon_suempfe.devt:1608
 #: data/dsa/events/stadt_gashok.devt:1904
 msgid "Was diese Gefühle bedeuten, könnt Ihr Euch nicht recht zusammenreimen."
 msgstr "You cannot quite make out what these feelings mean."
 
-#: data/dsa/dialogs/lowangen.dtlk:36911
+#: data/dsa/dialogs/lowangen.dtlk:36913
 msgid "{hero:effect_5} spricht die Formel, doch die Gefühle von Meister Eolan bleiben verschlossen."
 msgstr "{hero:effect_5} speaks the formula, but the feelings of Master Eolan remain closed."
 
-#: data/dsa/dialogs/lowangen.dtlk:36993
+#: data/dsa/dialogs/lowangen.dtlk:36995
 msgid "Der Weg aus Lowangen ist frei, doch {away:hostage_1} bleibt dafür als Geisel dort. Außerdem sollen wir in den Svelltsümpfen nach einem Agdan Dragenfeld suchen. Ob er dort noch lebt, weiß niemand."
 msgstr "We can leave Lowangen, but the price is high. We had to leave {away:hostage_1} behind as a hostage. On top of that, we have been charged with rescuing a certain Agdan Dragenfeld from the Svellt Swamps - if he can be found there at all!"
 
-#: data/dsa/dialogs/lowangen.dtlk:37000
+#: data/dsa/dialogs/lowangen.dtlk:37002
 msgid "»Damit ist alles besprochen. Entscheidet, wer von Euch in unserer Obhut bleibt; kehrt der andere mit Agdan zurück, könnt Ihr gemeinsam Lowangen verlassen.«"
 msgstr "\"There is nothing more to say. Choose which of you stays in our care; if the other returns with Agdan, you may leave Lowangen together.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:37037
+#: data/dsa/dialogs/lowangen.dtlk:37039
 msgid "Während sich ein paar Hinzugekommene um {away:hostage_1} kümmern, begleitet Meister Eolan den anderen hinab in den Keller, ein Gewirr aus engen Gängen."
 msgstr "While a few newcomers take care of {away:hostage_1}, Master Eolan accompanies the other one down into the cellar, which consists of a maze of tangled passages."
 
-#: data/dsa/dialogs/lowangen.dtlk:37088
+#: data/dsa/dialogs/lowangen.dtlk:37090
 msgid "Der Weg aus Lowangen ist frei, doch Meister Eolan verlangt dafür ein Pfand. Außerdem sollen wir in den Svelltsümpfen nach einem Agdan Dragenfeld suchen. Ob er dort noch lebt, weiß niemand."
 msgstr "We can leave Lowangen, but we had to leave a pledge with Master Eolan. On top of that, we have been charged with rescuing a certain Agdan Dragenfeld from the Svellt Swamps - if he can be found there at all!"
 
-#: data/dsa/dialogs/lowangen.dtlk:37095
+#: data/dsa/dialogs/lowangen.dtlk:37097
 msgid "Ihr zählt Meister Eolan fünfzig Dukaten in die Hand. Er nickt zufrieden und führt Euch hinab in den Keller, ein Gewirr aus engen Gängen."
 msgstr "You count fifty ducats into Master Eolan's hand. He nods, satisfied, and leads you down into the cellar, which consists of a maze of tangled passages."
 
-#: data/dsa/dialogs/lowangen.dtlk:37102
+#: data/dsa/dialogs/lowangen.dtlk:37104
 msgid "Ihr kratzt alles zusammen, was Ihr bei Euch habt. Meister Eolan runzelt die Stirn, steckt das Geld aber ein: »Es muss wohl genügen.« Dann führt er Euch hinab in den Keller, ein Gewirr aus engen Gängen."
 msgstr "You scrape together everything you have on you. Master Eolan frowns but pockets the money: \"I suppose it will have to do.\" Then he leads you down into the cellar, which consists of a maze of tangled passages."
 
-#: data/dsa/dialogs/lowangen.dtlk:37619
+#: data/dsa/dialogs/lowangen.dtlk:37621
 msgid "Jemand bringt Euren Gefährten herunter. Meister Eolan zögert kurz und winkt dann ab: »Der Schlüssel gehört Euch. Wir haben noch andere.«"
 msgstr "Your companion is fetched from upstairs. Master Eolan seems undecided for a moment, then he says: \"You may keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:37682
+#: data/dsa/dialogs/lowangen.dtlk:37684
 msgid "Meister Eolan hat {away:hostage_1} freigegeben. Jetzt sind wir wieder vollzählig!"
 msgstr "Master Eolan has released {away:hostage_1}. We are finally together again!"
 
-#: data/dsa/dialogs/lowangen.dtlk:37708
+#: data/dsa/dialogs/lowangen.dtlk:37710
 msgid "Meister Eolan hat uns das Pfand zurückgegeben."
 msgstr "Master Eolan has returned our pledge."
 
-#: data/dsa/dialogs/lowangen.dtlk:37781
+#: data/dsa/dialogs/lowangen.dtlk:37783
 msgid "Für Dragenfeld kam jede Hilfe zu spät. Unser Gefährte ist dennoch wieder frei, und der Schlüssel bleibt bei uns."
 msgstr "We could not bring Dragenfeld to Lowangen alive. Our companion is free all the same, and the key stays with us."
 
-#: data/dsa/dialogs/lowangen.dtlk:37788
+#: data/dsa/dialogs/lowangen.dtlk:37790
 msgid "Für Dragenfeld kam jede Hilfe zu spät. Meister Eolan hat uns das Pfand dennoch zurückgegeben, und der Schlüssel bleibt bei uns."
 msgstr "We could not bring Dragenfeld to Lowangen alive. Master Eolan returned our pledge all the same, and the key stays with us."
 
-#: data/dsa/dialogs/lowangen.dtlk:37795
+#: data/dsa/dialogs/lowangen.dtlk:37797
 msgid "Meister Eolan legt Euch Euer Pfand hin, zögert kurz und winkt dann ab: »Der Schlüssel gehört Euch. Wir haben noch andere.«"
 msgstr "Master Eolan hands you back your pledge and seems undecided for a moment, then he says: \"You may keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:38229
+#: data/dsa/dialogs/lowangen.dtlk:38231
 msgid "Euren Gefährten werdet Ihr wohl nicht wiedersehen!"
 msgstr "You will probably never see your companion again!"
 
-#: data/dsa/dialogs/lowangen.dtlk:38271
+#: data/dsa/dialogs/lowangen.dtlk:38273
 msgid "Euer Pfand seht Ihr wohl nie wieder!"
 msgstr "You will probably never see your pledge again!"
 
-#: data/dsa/dialogs/lowangen.dtlk:39670
+#: data/dsa/dialogs/lowangen.dtlk:39672
 msgid "Die Wachen bringen Euren Gefährten, und Ihr fallt Euch in die Arme. »Zur Ruine dürft Ihr von nun an, wann immer Ihr wollt«, erklärt Eolan. »Der Schlüssel gehört Euch, wir haben noch andere.«"
 msgstr "The guards fetch your companion, and you greet each other warmly. \"The way to the ruin shall always be open to you from now on,\" says Eolan, \"just keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:39677
+#: data/dsa/dialogs/lowangen.dtlk:39679
 msgid "Meister Eolan reicht Euch Euer Pfand zurück. »Zur Ruine dürft Ihr von nun an, wann immer Ihr wollt«, erklärt er. »Der Schlüssel gehört Euch, wir haben noch andere.«"
 msgstr "Master Eolan hands you back your pledge. \"The way to the ruin shall always be open to you from now on,\" he says, \"just keep the key, there are several of them.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:39867
+#: data/dsa/dialogs/lowangen.dtlk:39869
 msgid "„Ihr habt mich belogen und Eure Gefährten ihrem Schicksal überlassen“, sagt Meister Eolan kalt. „Legt die Waffen nieder, oder meine Männer helfen nach.“ / Wollt Ihr"
 msgstr "\"You lied to me and left your companions to their fate,\" Master Eolan says coldly. \"Lay down your weapons, or my men will help you do it.\" / Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:39877
+#: data/dsa/dialogs/lowangen.dtlk:39879
 msgid "Euch den Weg freikämpfen?"
 msgstr "fight your way out?"
 
-#: data/dsa/dialogs/lowangen.dtlk:39883
+#: data/dsa/dialogs/lowangen.dtlk:39885
 msgid "Euch ergeben?"
 msgstr "surrender?"
 
-#: data/dsa/dialogs/lowangen.dtlk:39889
+#: data/dsa/dialogs/lowangen.dtlk:39891
 msgid "oder ihm Euer Geld und Eure Ausrüstung anbieten, wenn er Euch ziehen lässt?"
 msgstr "or offer him your money and equipment if he lets you go?"
 
-#: data/dsa/dialogs/lowangen.dtlk:39911
+#: data/dsa/dialogs/lowangen.dtlk:39913
 msgid "Die letzten Wachen weichen zurück. Ihr stürmt über den Innenhof zur Tür des Stollens und taucht in der Dunkelheit des Tunnels unter, bevor Verstärkung kommt."
 msgstr "The last guards fall back. You rush across the courtyard to the door of the tunnel and vanish into its darkness before reinforcements arrive."
 
-#: data/dsa/dialogs/lowangen.dtlk:39918
+#: data/dsa/dialogs/lowangen.dtlk:39920
 msgid "Im Getümmel gelingt es Euch, Euch zur Tür des Stollens durchzuschlagen. Hinter Euch hallen Rufe und Schritte, doch in der Dunkelheit des Tunnels verliert man Eure Spur."
 msgstr "In the turmoil you manage to fight your way to the door of the tunnel. Shouts and footsteps echo behind you, but in the darkness of the tunnel they lose your trail."
 
-#: data/dsa/dialogs/lowangen.dtlk:39925
+#: data/dsa/dialogs/lowangen.dtlk:39927
 msgid "Meister Eolan nickt langsam. „Euer Gold und Eure Waffen für Eure Haut – das ist mehr, als Ihr verdient.“ / Die Wachen nehmen Euch alles ab bis auf das, was Ihr am Leib tragt, und stoßen Euch durch den Stollen hinaus vor die Stadt."
 msgstr "Master Eolan nods slowly. \"Your gold and your weapons for your hides – that is more than you deserve.\" / The guards take everything from you except what you wear on your bodies and shove you through the tunnel out of the town."
 
-#: data/dsa/dialogs/lowangen.dtlk:39932
+#: data/dsa/dialogs/lowangen.dtlk:39934
 msgid "Die Wachen binden Euch die Hände auf den Rücken und führen Euch eine enge Wendeltreppe hinab. Der Keller unter der Ordensburg riecht nach Moder und altem Wein. Im Schein einer Fackel seht Ihr feuchte Wände mit schweren Eisenringen, verstaubte Weinregale und eine einzige, mit Eisen beschlagene Tür."
 msgstr "The guards tie your hands behind your backs and lead you down a narrow spiral staircase. The cellar beneath the castle of the Grey Staves smells of mould and old wine. In the light of a torch you see damp walls with heavy iron rings, dusty wine racks and a single iron-bound door."
 
-#: data/dsa/dialogs/lowangen.dtlk:39939
+#: data/dsa/dialogs/lowangen.dtlk:39941
 msgid "Man bindet Eure Fesseln an die Ringe in der Wand, dann fällt die Tür ins Schloss. Ein Riegel wird vorgeschoben, die Schritte entfernen sich, und Ihr bleibt im Dunkeln zurück. Nur unter der Tür dringt ein schwacher Lichtschein herein. / Ihr zerrt an den Stricken …"
 msgstr "Your bonds are tied to the rings in the wall, then the door slams shut. A bolt slides home, the footsteps fade away, and you are left in the dark. Only a faint glimmer of light seeps in beneath the door. / You tug at the ropes ..."
 
-#: data/dsa/dialogs/lowangen.dtlk:39995
+#: data/dsa/dialogs/lowangen.dtlk:39997
 msgid "Stunden vergehen. Endlich gelingt es {hero:each_hero_1}, die Hände Stück für Stück aus den Stricken zu winden. Mit tauben Fingern löst {hero:each_hero_1:er} auch die Fesseln der anderen."
 msgstr "Hours pass. At last {hero:each_hero_1} manages to work {hero:each_hero_1:his} hands out of the ropes bit by bit. With numb fingers {hero:each_hero_1:he} unties the others as well."
 
-#: data/dsa/dialogs/lowangen.dtlk:40025
+#: data/dsa/dialogs/lowangen.dtlk:40027
 msgid "Beim Tasten an den Wänden stoßt Ihr hinter einem morschen Weinregal auf eine zugemauerte Öffnung. Der Mörtel ist bröckelig, und nach einer Weile habt Ihr genug Steine gelockert, um Euch hindurchzuzwängen. Dahinter liegt ein niedriger, feuchter Gang – ein alter Seitenarm des Stollens, durch den Ihr die Stadt schon einmal verlassen habt. Leise schleicht Ihr davon."
 msgstr "Feeling along the walls, you come upon a bricked-up opening behind a rotten wine rack. The mortar is crumbling, and after a while you have loosened enough stones to squeeze through. Beyond lies a low, damp passage – an old side branch of the tunnel through which you once left the town before. Quietly you sneak away."
 
-#: data/dsa/dialogs/lowangen.dtlk:40032
+#: data/dsa/dialogs/lowangen.dtlk:40034
 msgid "Die Stricke sitzen zu fest. Die Nacht vergeht, und am Morgen öffnet sich die Tür. Meister Eolan steht mit zwei Wachen auf der Schwelle. / „Ich habe weder Zeit noch Lust, Euch durchzufüttern“, sagt er. „Euer Gold und Eure Ausrüstung bleiben hier, dafür dürft Ihr gehen. Eine andere Wahl habt Ihr nicht.“"
 msgstr "The ropes are too tight. The night passes, and in the morning the door opens. Master Eolan stands on the threshold with two guards. / \"I have neither the time nor the inclination to feed you,\" he says. \"Your gold and your equipment stay here; in return you may go. You have no other choice.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:40042
+#: data/dsa/dialogs/lowangen.dtlk:40044
 msgid "Ihr nehmt an."
 msgstr "You accept."
 
-#: data/dsa/dialogs/lowangen.dtlk:40053
+#: data/dsa/dialogs/lowangen.dtlk:40055
 msgid "Die Wachen nehmen Euch alles ab bis auf das, was Ihr am Leib tragt, und führen Euch durch den Stollen hinaus vor die Stadt."
 msgstr "The guards take everything from you except what you wear on your bodies and lead you through the tunnel out of the town."
 
-#: data/dsa/dialogs/lowangen.dtlk:40154
+#: data/dsa/dialogs/lowangen.dtlk:40156
 msgid "„Hätte jemand von Euch Zeit für ein Gespräch unter Fachleuten?“"
 msgstr "“Would one of you have time for a conversation among experts?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40187
+#: data/dsa/dialogs/lowangen.dtlk:40189
 msgid "„Unter Fachleuten?“ Meisterin Usdiane zieht eine Augenbraue hoch und verschwindet im Haus. Kurz darauf tritt ein hagerer Magister auf die Schwelle, Tinte an den Fingern, Krümel im Bart und einen Schemel unter dem Arm. Den Schemel behält er für sich. „Hereinbitten darf ich niemanden, seit der letzte Gast als Garderobenständer gegangen ist“, erklärt er. „Aber ich habe drei Fragen. Drei stelle ich jedem Schüler. Wer von Euch möchte sich blamieren?“"
 msgstr "“Among experts?” Mistress Usdiane raises an eyebrow and disappears into the house. Shortly afterwards a gaunt magister steps onto the threshold, ink on his fingers, crumbs in his beard and a stool under his arm. He keeps the stool to himself. “I am not allowed to ask anyone in, not since the last guest left as a coat stand,” he explains. “But I have three questions. I put the same three to every student. Which of you would like to make a fool of themselves?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40257
+#: data/dsa/dialogs/lowangen.dtlk:40259
 msgid "„Nun, {hero:select_hero_1}. Etwas Leichtes. Ein Adept verwandelt einen Stein in Brot, isst es auf und legt sich zufrieden schlafen. Am Morgen ist er tot. Woran ist er gestorben?“"
 msgstr "“Well then, {hero:select_hero_1}. Something easy. An adept turns a stone into bread, eats it and lies down to sleep, content. In the morning he is dead. What did he die of?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40264
+#: data/dsa/dialogs/lowangen.dtlk:40266
 msgid "„Am Morgen“, antwortet {hero:select_hero_1}. „Der Zauber ließ nach, und dann hatte er einen Stein im Bauch.“ Der Magister brummt. Es klingt wie ein Brummen, das man sich verdienen muss."
 msgstr "“Of the morning,” {hero:select_hero_1} replies. “The spell wore off, and then he had a stone in his belly.” The magister grunts. It sounds like a grunt that has to be earned."
 
-#: data/dsa/dialogs/lowangen.dtlk:40280
+#: data/dsa/dialogs/lowangen.dtlk:40282
 msgid "„Am Hunger?“, versucht es {hero:select_hero_1}. Der Magister schreibt etwas auf ein Blatt. Es ist ein kurzes Wort."
 msgstr "“Of hunger?” {hero:select_hero_1} ventures. The magister writes something on a sheet of paper. It is a short word."
 
-#: data/dsa/dialogs/lowangen.dtlk:40310
+#: data/dsa/dialogs/lowangen.dtlk:40312
 msgid "„Zweite Frage. Man macht aus einem Menschen einen Hund, das lernt jeder. Warum macht niemand aus einem Hund einen Menschen?“"
 msgstr "“Second question. One turns a man into a dog, everybody learns that. Why does nobody turn a dog into a man?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40317
+#: data/dsa/dialogs/lowangen.dtlk:40319
 msgid "{hero:select_hero_1} überlegt. „Weil der Mensch sich erinnert, was er war, und danach zurückwill. Der Hund würde sich fragen, warum er so unglücklich ist.“ Der Magister hört auf, Krümel aus dem Bart zu zupfen."
 msgstr "{hero:select_hero_1} thinks it over. “Because the man remembers what he was and wants to go back afterwards. The dog would wonder why he is so unhappy.” The magister stops plucking crumbs from his beard."
 
-#: data/dsa/dialogs/lowangen.dtlk:40333
+#: data/dsa/dialogs/lowangen.dtlk:40335
 msgid "„Weil es verboten ist?“, rät {hero:select_hero_1}. „Verboten ist es auch“, sagt der Magister. „Das war aber nicht die Frage.“"
 msgstr "“Because it is forbidden?” {hero:select_hero_1} guesses. “It is forbidden, too,” says the magister. “But that was not the question.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40363
+#: data/dsa/dialogs/lowangen.dtlk:40365
 msgid "„Letzte Frage. Daran sind schon Bessere gescheitert.“ Der Magister beugt sich vor. „Wer zu lange verwandelt bleibt, vergisst nach und nach, wer er war. Den Namen, das Haus, die Mutter. Was vergisst er zuletzt?“"
 msgstr "“Last question. Better people than you have failed at it.” The magister leans forward. “Whoever stays transformed for too long forgets, bit by bit, who they were. The name, the house, the mother. What do they forget last?”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40370
+#: data/dsa/dialogs/lowangen.dtlk:40372
 msgid "Lange bleibt es still. „Dass er etwas vergessen hat“, sagt {hero:select_hero_1} schließlich. Der Magister antwortet nicht. Er steht auf, und dann bietet er {hero:select_hero_1:ihm} den Schemel an."
 msgstr "There is a long silence. “That they have forgotten something,” {hero:select_hero_1} says at last. The magister does not answer. He stands up, and then he offers {hero:select_hero_1:him} the stool."
 
-#: data/dsa/dialogs/lowangen.dtlk:40386
+#: data/dsa/dialogs/lowangen.dtlk:40388
 msgid "„Das Atmen?“, fragt {hero:select_hero_1}. „Dann hätten wir weniger Frösche im Garten“, sagt der Magister und erhebt sich."
 msgstr "“Breathing?” asks {hero:select_hero_1}. “Then we would have fewer frogs in the garden,” says the magister and rises."
 
-#: data/dsa/dialogs/lowangen.dtlk:40449
+#: data/dsa/dialogs/lowangen.dtlk:40451
 msgid "„Drei von dreien.“ Der Magister sagt es leise, als könnte es jemand hören. Er kramt in seinem Ärmel und drückt {hero:select_hero_1} eine kleine Flasche in die Hand, in der es blau schimmert. „Den hatte ich für den Tag zurückgelegt, an dem hier jemand mitdenkt. Ich dachte, ich müsste ihn selbst trinken.“ Dann ruft er ins Haus: „Usdiane! Diese Herrschaften zahlen fürs Untersuchen nur noch die Hälfte! Und holt einen zweiten Schemel!“"
 msgstr "“Three out of three.” The magister says it quietly, as if somebody might hear. He rummages in his sleeve and presses a small bottle into {hero:select_hero_1}'s hand, with something blue shimmering inside. “I had put that aside for the day somebody here would think for themselves. I thought I would have to drink it myself.” Then he calls into the house: “Usdiane! These good people pay only half for examinations from now on! And fetch a second stool!”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40547
+#: data/dsa/dialogs/lowangen.dtlk:40549
 msgid "„Zwei von dreien“, sagt der Magister. „Das ist mehr, als ich heute Morgen von meinen eigenen Leuten gehört habe.“ Er ruft ins Haus: „Usdiane! Diese Herrschaften zahlen fürs Untersuchen nur noch die Hälfte!“ – „Und wovon heizen wir?“, tönt es zurück. „Mit den Aufsätzen der Schüler“, ruft er und schließt die Tür."
 msgstr "“Two out of three,” says the magister. “That is more than I have heard from my own people this morning.” He calls into the house: “Usdiane! These good people pay only half for examinations from now on!” – “And what do we heat with?” comes the reply. “With the students' essays,” he calls and closes the door."
 
-#: data/dsa/dialogs/lowangen.dtlk:40618
+#: data/dsa/dialogs/lowangen.dtlk:40620
 msgid "„Eine von dreien.“ Der Magister nickt knapp. „Ich habe Schüler im vierten Jahr, die wären stolz darauf. Ich wäre es nicht. In einer Woche habe ich wieder Zeit.“"
 msgstr "“One out of three.” The magister nods curtly. “I have students in their fourth year who would be proud of that. I would not be. I will have time again in a week.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40625
+#: data/dsa/dialogs/lowangen.dtlk:40627
 msgid "„Ihr habt das Buch vermutlich gesehen“, sagt der Magister freundlich. „Von außen.“ Er klemmt sich den Schemel unter den Arm. „Lest es, und kommt in einer Woche wieder.“"
 msgstr "“You have presumably seen the book,” the magister says kindly. “From the outside.” He tucks the stool under his arm. “Read it, and come back in a week.”"
 
-#: data/dsa/dialogs/lowangen.dtlk:40744
+#: data/dsa/dialogs/lowangen.dtlk:40746
 msgid "Sie lächelt. „Aber Ihr wart doch der Besuch des Magisters. Für Euch also nur fünf Silberstücke.“ Wollt Ihr"
 msgstr "She smiles. “But you were the magister's visitors. For you, then, only five silver pieces.” Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:43088
+#: data/dsa/dialogs/lowangen.dtlk:43090
 msgid "„Von den Blutzinnen aus müsst Ihr Euch nach Norden halten. Tjolmar liegt nordwestlich von hier, noch ein gutes Stück hinter Tiefhusen.“"
 msgstr "\"From the Blood Peaks you must keep to the north. Tjolmar lies northwest of here, a good way beyond Tiefhusen.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:43813
+#: data/dsa/dialogs/lowangen.dtlk:43815
 msgid "Hinter der Tür hört Ihr sie hastig atmen. Wollt Ihr"
 msgstr "Behind the door you hear her breathing hastily. Do you want to"
 
-#: data/dsa/dialogs/lowangen.dtlk:43823
+#: data/dsa/dialogs/lowangen.dtlk:43825
 msgid "es anders versuchen?"
 msgstr "try something else?"
 
-#: data/dsa/dialogs/lowangen.dtlk:43829
+#: data/dsa/dialogs/lowangen.dtlk:43831
 msgid "Vindaria mit Respondami befragen?"
 msgstr "question Vindaria with Respondami?"
 
-#: data/dsa/dialogs/lowangen.dtlk:43857
+#: data/dsa/dialogs/lowangen.dtlk:43859
 msgid "mit Sensibar die Gefühle von Vindaria erkunden?"
 msgstr "explore the feelings of Vindaria with Sensible?"
 
-#: data/dsa/dialogs/lowangen.dtlk:43951
+#: data/dsa/dialogs/lowangen.dtlk:43953
 msgid "{hero:effect_1} spricht die Formel und fixiert Vindaria mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen."
 msgstr "{hero:effect_1} speaks the formula and fixes Vindaria with a steady gaze. Whoever is asked now cannot lie."
 
-#: data/dsa/dialogs/lowangen.dtlk:43958
+#: data/dsa/dialogs/lowangen.dtlk:43960
 msgid ""
 "„Habt Ihr den Salamanderstein?“\n"
 "\n"
@@ -1605,7 +1617,7 @@ msgstr ""
 "\n"
 "A strained voice behind the door: \"… Yes.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:43965
+#: data/dsa/dialogs/lowangen.dtlk:43967
 msgid ""
 "„Ist dieser Stein der echte Salamanderstein?“\n"
 "\n"
@@ -1615,23 +1627,23 @@ msgstr ""
 "\n"
 "Silence. Then, reluctantly: \"No.\""
 
-#: data/dsa/dialogs/lowangen.dtlk:43980
+#: data/dsa/dialogs/lowangen.dtlk:43982
 msgid "Vindaria Egelbronn musste unter dem Respondami zugeben: Der Salamanderstein in ihrem Haus ist nicht der echte. Den echten muss jemand anderes haben."
 msgstr "Under the Respondami, Vindaria Egelbronn had to admit that the Salamander Stone in her house is not the real one. Someone else must have the real one."
 
-#: data/dsa/dialogs/lowangen.dtlk:44015
+#: data/dsa/dialogs/lowangen.dtlk:44017
 msgid "{hero:effect_1} spricht die Formel, doch Vindaria hält dem Blick stand. Der Zauber ist verpufft."
 msgstr "{hero:effect_1} speaks the formula, but Vindaria withstands the gaze. The spell has fizzled."
 
-#: data/dsa/dialogs/lowangen.dtlk:44081
+#: data/dsa/dialogs/lowangen.dtlk:44083
 msgid "{hero:effect_3} spricht die Formel und öffnet sich den Gefühlen von Vindaria. Durch die Tür hindurch spürt Ihr Nervosität, beinahe Panik – und dahinter Hoffnung."
 msgstr "{hero:effect_3} speaks the formula and opens up to the feelings of Vindaria. Even through the door you sense nervousness, almost panic – and behind it, hope."
 
-#: data/dsa/dialogs/lowangen.dtlk:44111
+#: data/dsa/dialogs/lowangen.dtlk:44113
 msgid "{hero:hidden_check_1} kennt solche Leute: Sie hofft, dass Ihr nicht genauer hinseht. Was immer sie Euch anbieten oder überlassen würde – es ist nicht das, wofür sie es ausgibt."
 msgstr "{hero:hidden_check_1} knows people like that: she hopes you will not look too closely. Whatever she might offer you or leave to you – it is not what she claims it is."
 
-#: data/dsa/dialogs/lowangen.dtlk:44153
+#: data/dsa/dialogs/lowangen.dtlk:44155
 msgid "{hero:effect_3} spricht die Formel, doch die Gefühle von Vindaria bleiben verschlossen."
 msgstr "{hero:effect_3} speaks the formula, but the feelings of Vindaria remain closed."
 
@@ -2479,7 +2491,7 @@ msgstr ""
 "“Hey!” someone bellows. “Where are you going?” Boots trample after him, two pairs at first, then six. The noise moves away, grows fainter and ends in a distant splash. In your part of the fortress nobody is looking for anybody any more."
 
 #: data/dsa/events/dungeon_blutzinnen1.devt:9529
-#: data/dsa/events/dungeon_blutzinnen2.devt:14432
+#: data/dsa/events/dungeon_blutzinnen2.devt:14453
 msgid "In den Gängen ist es wieder ruhiger geworden."
 msgstr "The corridors have grown quieter again."
 
@@ -2503,27 +2515,27 @@ msgstr "{hero:effect_1} calls up a gust of wind. Howling, it tears into the web;
 msgid "Mit einem markerschütternden Schrei bricht der Vampir zusammen. Seine bleiche Haut wird grau, zerfällt zu Staub, und ein kalter Hauch weht durch die Luft. Zurück bleiben nur ein rostiges Kettenhemd und ein Häufchen Asche."
 msgstr "With a bloodcurdling scream the vampire collapses. Its pale skin turns grey and crumbles to dust, and a cold breath drifts through the air. All that remains is a rusty chain shirt and a small heap of ashes."
 
-#: data/dsa/events/dungeon_blutzinnen2.devt:10681
+#: data/dsa/events/dungeon_blutzinnen2.devt:10682
 msgid "Das Nest mit Brenne toter Stoff anzünden"
 msgstr "Set fire to the nest with Burn!"
-
-#: data/dsa/events/dungeon_blutzinnen2.devt:10729
-msgid "Für Brenne toter Stoff braucht es hier 10 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht."
-msgstr "Burn! needs 10 AsP here – no one who knows the spell has that much power left."
 
 #: data/dsa/events/dungeon_blutzinnen2.devt:1073
 msgid "Praiodan vom Tann war kein Ritter, sondern ein Vampir! Wir haben ihn entlarvt und vernichtet."
 msgstr "Praiodan vom Tann was no knight, but a vampire! We unmasked and destroyed him."
 
+#: data/dsa/events/dungeon_blutzinnen2.devt:10730
+msgid "Für Brenne toter Stoff braucht es hier 10 AE – so viel Kraft hat niemand mehr, der den Zauber beherrscht."
+msgstr "Burn! needs 10 AsP here – no one who knows the spell has that much power left."
+
 #: data/dsa/events/dungeon_blutzinnen2.devt:1078
 msgid "Ihr flieht, so schnell Ihr könnt. Hinter Euch hallt ein kaltes Lachen – dann ist es still. Den Vampir seht Ihr nicht wieder."
 msgstr "You flee as fast as you can. A cold laugh echoes behind you – then all is quiet. You never see the vampire again."
 
-#: data/dsa/events/dungeon_blutzinnen2.devt:10787
+#: data/dsa/events/dungeon_blutzinnen2.devt:10788
 msgid "{hero:effect_1} schnippt mit den Fingern. Ein Funke segelt durch die Luft, setzt sich auf einen Faden und geht aus. Der Faden zittert. Dann zittern alle Fäden. Hinter dem Gespinst öffnen sich Augen, eines nach dem anderen, und es sind mehr, als man braucht. Noch kommt niemand heraus. Noch könnt Ihr gehen."
 msgstr "{hero:effect_1} snaps {hero:effect_1:his} fingers. A spark sails through the air, settles on a thread and goes out. The thread trembles. Then all the threads tremble. Behind the web eyes open, one after another, far too many for one creature. Nobody is coming out yet. You can still leave."
 
-#: data/dsa/events/dungeon_blutzinnen2.devt:10805
+#: data/dsa/events/dungeon_blutzinnen2.devt:10816
 msgid ""
 "{hero:effect_1} schnippt mit den Fingern. Ein Funke segelt durch die Luft, setzt sich auf einen Faden und denkt kurz nach. Dann brennt alles. Das trockene Gespinst fängt mit einem Fauchen Feuer, die Eier platzen wie Kastanien, und mitten aus den Flammen kommt die Königin, rauchend, auf nur noch sechs Beinen und sehr, sehr wütend.\n"
 "Ihr weicht dem ersten Biss aus, dem zweiten nicht. Aber sie ist langsam geworden, und das Feuer ist schneller als sie. Nach wenigen Augenblicken rollt sie sich zusammen und ist nur noch ein knisterndes Knäuel."
@@ -2531,11 +2543,11 @@ msgstr ""
 "{hero:effect_1} snaps {hero:effect_1:his} fingers. A spark sails through the air, settles on a thread and thinks for a moment. Then everything burns. The dry web catches fire with a hiss, the eggs burst like chestnuts, and out of the middle of the flames comes the queen, smoking, on only six legs now and very, very angry.\n"
 "You dodge the first bite, but not the second. Yet she has grown slow, and the fire is faster than she is. After a few moments she curls up and is nothing but a crackling ball."
 
-#: data/dsa/events/dungeon_blutzinnen2.devt:10842
+#: data/dsa/events/dungeon_blutzinnen2.devt:10853
 msgid "{hero:each_hero_1} hat einen Biss abbekommen, und niemand hat {hero:each_hero_1} vor Spinnengift geschützt. Um die Wunde herum wird es dunkel, dann taub. Das muss behandelt werden, und zwar bald."
 msgstr "{hero:each_hero_1} has been bitten, and nobody protected {hero:each_hero_1:him} against spider venom. The skin around the wound turns dark, then numb. This needs treating, and soon."
 
-#: data/dsa/events/dungeon_blutzinnen2.devt:10857
+#: data/dsa/events/dungeon_blutzinnen2.devt:10868
 msgid "Es riecht nach verbranntem Haar. Von dem Nest ist nur ein schwarzer Fleck an der Wand geblieben. Er hat acht Ecken."
 msgstr "It smells of burnt hair. All that is left of the nest is a black stain on the wall. It has eight corners."
 
@@ -2875,23 +2887,23 @@ msgstr "Four statues, four syllables. {hero:hidden_check_2} mutters them, forwar
 msgid "Strich um Strich zieht {hero:select_hero_1} das Zeichen auf den Boden: zwölf Linien, die sich in einem Punkt treffen, und bei jeder nennt {hero:select_hero_1:er} einen Namen, laut und ohne zu zittern. Praios. Rondra. Efferd. Die Dunkelheit weicht vor den Worten zurück wie ein Hund vor einem Stock. Als der zwölfte Name verklungen ist, atmet der Tempel wieder aus, und es klingt verärgert. Zwölf Stunden lang, für jeden Namen eine, wird dieses Zeichen Euren Geist beschirmen."
 msgstr "Stroke by stroke {hero:select_hero_1} draws the sign on the floor: twelve lines that meet in a single point, and with each one {hero:select_hero_1:he} speaks a name, aloud and without trembling. Praios. Rondra. Efferd. The darkness shrinks back from the words like a dog from a stick. When the twelfth name has faded, the temple breathes out again, and it sounds annoyed. For twelve hours, one for every name, this sign will shield your minds."
 
-#: data/dsa/events/dungeon_phextempel.devt:1305
-msgid "Hensger mit Respondami befragen?"
-msgstr "question Hensger with Respondami?"
-
 #: data/dsa/events/dungeon_phextempel.devt:132
 msgid "Hinter den Vorräten stehen noch einige Fässer mit Pökelfleisch und Zwieback. Doch ein scharfer, bitterer Geruch steigt aus ihnen auf – wer immer sich hier vor Dieben schützen wollte, hat den Inhalt vergiftet."
 msgstr "Behind the supplies stand a few more barrels of salted meat and hardtack. But a sharp, bitter smell rises from them – whoever wanted to protect themselves against thieves here has poisoned the contents."
 
-#: data/dsa/events/dungeon_phextempel.devt:1341
+#: data/dsa/events/dungeon_phextempel.devt:1321
+msgid "Hensger mit Respondami befragen?"
+msgstr "question Hensger with Respondami?"
+
+#: data/dsa/events/dungeon_phextempel.devt:1357
 msgid "Hensger sieht Euch abwartend an."
 msgstr "Hensger looks at you expectantly."
 
-#: data/dsa/events/dungeon_phextempel.devt:1407
+#: data/dsa/events/dungeon_phextempel.devt:1423
 msgid "{hero:effect_1} spricht die Formel und fixiert Hensger mit festem Blick. Wer jetzt gefragt wird, kann nicht lügen."
 msgstr "{hero:effect_1} speaks the formula and fixes Hensger with a steady gaze. Whoever is asked now cannot lie."
 
-#: data/dsa/events/dungeon_phextempel.devt:1414
+#: data/dsa/events/dungeon_phextempel.devt:1430
 msgid ""
 "„Hast du uns verraten?“\n"
 "\n"
@@ -2901,7 +2913,7 @@ msgstr ""
 "\n"
 "\"No.\" Hensger raises his eyebrows. \"I only brought you here.\""
 
-#: data/dsa/events/dungeon_phextempel.devt:1421
+#: data/dsa/events/dungeon_phextempel.devt:1437
 msgid ""
 "„Ist das alles hier eine Prüfung?“\n"
 "\n"
@@ -2911,7 +2923,7 @@ msgstr ""
 "\n"
 "\"Yes.\" A faint smile. \"But not for you.\""
 
-#: data/dsa/events/dungeon_phextempel.devt:1464
+#: data/dsa/events/dungeon_phextempel.devt:1480
 msgid "{hero:effect_1} spricht die Formel, doch Hensger hält dem Blick stand. Der Zauber ist verpufft."
 msgstr "{hero:effect_1} speaks the formula, but Hensger withstands the gaze. The spell has fizzled."
 
@@ -2927,23 +2939,23 @@ msgstr "Leave the barrels alone"
 msgid "{hero:effect_1} legt die Hände auf die Fässer und spricht die Formel. Ein grünlicher Dunst steigt aus dem Holz und verweht – zurück bleibt nur der Duft von Salz und Rauch. Aus den gereinigten Vorräten lassen sich fünf Proviantpakete packen."
 msgstr "{hero:effect_1} lays both hands on the barrels and speaks the formula. A greenish vapour rises from the wood and drifts away – all that remains is the smell of salt and smoke. The cleansed supplies make five rations."
 
-#: data/dsa/events/dungeon_phextempel.devt:4049
+#: data/dsa/events/dungeon_phextempel.devt:4075
 msgid "Dann klappert einer der Brustkörbe. Eine Assel schiebt sich zwischen den Rippen hervor, so groß wie ein Hund und so blass wie die Knochen, in denen sie wohnt. Hinter ihr kommen noch mehr. Gruftasseln fressen, was tot ist. Bei Euch sind sie bereit nachzuhelfen."
 msgstr "Then one of the rib cages rattles. A woodlouse pushes its way out between the ribs, as big as a dog and as pale as the bones it lives in. More follow behind it. Crypt lice eat what is dead. In your case they are prepared to help things along."
 
-#: data/dsa/events/dungeon_phextempel.devt:4064
+#: data/dsa/events/dungeon_phextempel.devt:4090
 msgid "Die letzte Gruftassel rollt sich zusammen, kullert gegen die Wand und bleibt liegen. Auf den Gerippen sitzen jetzt nur noch Spinnweben. Die Toten haben ihre Ruhe wieder."
 msgstr "The last crypt louse rolls itself up, trundles against the wall and stays there. Nothing but cobwebs sits on the skeletons now. The dead have their peace again."
 
-#: data/dsa/events/dungeon_phextempel.devt:4069
+#: data/dsa/events/dungeon_phextempel.devt:4095
 msgid "Ihr lauft davon. Hinter Euch klackern viele kleine Beine über den Stein, dann ist es still. Gruftasseln haben Zeit. Früher oder später kommt jeder zu ihnen."
 msgstr "You run. Behind you many small legs click across the stone, then all is quiet. Crypt lice have time. Sooner or later everybody comes to them."
 
-#: data/dsa/events/dungeon_phextempel.devt:5082
+#: data/dsa/events/dungeon_phextempel.devt:5108
 msgid "Das Kohlebecken ist erkaltet. Nur noch graue Asche liegt darin."
 msgstr "The brazier has gone cold. Only grey ash lies in it."
 
-#: data/dsa/events/dungeon_phextempel.devt:5124
+#: data/dsa/events/dungeon_phextempel.devt:5150
 msgid "Die Glut mit Aeolitus ausblasen"
 msgstr "Blow out the embers with Aeolitus"
 
@@ -2951,19 +2963,19 @@ msgstr "Blow out the embers with Aeolitus"
 msgid "Doch {hero:select_hero_2} lässt die Rolle nicht aus den Augen. Um das Rezept herum zieht sich eine zweite Schrift, so blass, dass man sie für Schmutz halten könnte. „Wo der Listige die Schale offen hält und kein Auge wacht, da lege nieder, was dir lieb ist“, übersetzt {hero:select_hero_2} stockend. „Sprich dabei die Worte des Fuchses, und er zählt dir jede Münze zweifach.“ Darunter ist mit wenigen Strichen ein Gang skizziert, der weit im Osten des Tempels an einem Opferstock endet."
 msgstr "But {hero:select_hero_2} does not take both eyes off the scroll. Around the recipe runs a second script, so faded that it could be mistaken for dirt. “Where the cunning one holds out the bowl and no eye keeps watch, lay down what is dear to you,” {hero:select_hero_2} translates haltingly. “Speak the words of the fox as you do, and he will count every coin twice.” Beneath it, a few strokes sketch a passage that ends at an offering bowl far in the east of the temple."
 
-#: data/dsa/events/dungeon_phextempel.devt:5180
+#: data/dsa/events/dungeon_phextempel.devt:5206
 msgid "Ein Windstoß fährt in das Becken. Funken stieben auf, die Glut erlischt, und graue Asche wirbelt durch den Raum. Als sie sich gelegt hat, schimmert es unter dem Rost: In einer Vertiefung am Boden des Beckens liegt ein Lederbeutel mit Silbermünzen – ein Opfer an Phex, das die Hitze vor gierigen Fingern schützen sollte. {hero:effect_1} findet darin {calc:tmp_silver_coins} Silbertaler."
 msgstr "A gust of wind sweeps into the brazier. Sparks fly, the embers die, and grey ash swirls through the room. When it settles, something glints beneath the grate: in a hollow at the bottom of the brazier lies a leather pouch of silver coins – an offering to Phex, meant to be guarded from greedy fingers by the heat. {hero:effect_1} finds {calc:tmp_silver_coins} silver thalers in it."
-
-#: data/dsa/events/dungeon_phextempel.devt:5307
-msgid "In den Rand der Schale sind kleine Zeichen geritzt: »Wer dem Fuchs mehr als fünfzig Dukaten anvertraut, dem öffnet er seine verborgene Pforte.«"
-msgstr "Small signs are scratched into the rim of the bowl: \"Whoever entrusts more than fifty ducats to the fox, to him he opens his hidden gate.\""
 
 #: data/dsa/events/dungeon_phextempel.devt:532
 msgid "Am Rand der Schriftrolle aus dem Tempel des Phex standen die Worte des Fuchses. Wer sie am Opferstock im Osten des Tempels spricht, dem zählt Phex jede Münze zweifach."
 msgstr "The words of the fox stood in the margin of the scroll from the temple of Phex. Whoever speaks them at the offering bowl in the east of the temple will have every coin counted twice by Phex."
 
-#: data/dsa/events/dungeon_phextempel.devt:5423
+#: data/dsa/events/dungeon_phextempel.devt:5333
+msgid "In den Rand der Schale sind kleine Zeichen geritzt: »Wer dem Fuchs mehr als fünfzig Dukaten anvertraut, dem öffnet er seine verborgene Pforte.«"
+msgstr "Small signs are scratched into the rim of the bowl: \"Whoever entrusts more than fifty ducats to the fox, to him he opens his hidden gate.\""
+
+#: data/dsa/events/dungeon_phextempel.devt:5449
 msgid "Ihr murmelt die Worte aus der Schriftrolle, während die Münzen in die Schale gleiten. Für einen Wimpernschlag scheinen es doppelt so viele zu sein."
 msgstr "You murmur the words from the scroll as the coins slide into the bowl. For the blink of an eye there seem to be twice as many of them."
 
@@ -2971,31 +2983,31 @@ msgstr "You murmur the words from the scroll as the coins slide into the bowl. F
 msgid "Am Rand des Rezepts entdeckt {hero:select_hero_2} noch eine zweite, blasse Schrift. Doch die Zeichen sind so alt und verschlungen, dass sie ihr Geheimnis für sich behalten."
 msgstr "In the margin of the recipe, {hero:select_hero_2} discovers a second, faded script. But the characters are so old and intertwined that they keep their secret to themselves."
 
-#: data/dsa/events/dungeon_phextempel.devt:5470
+#: data/dsa/events/dungeon_phextempel.devt:5496
 msgid "{hero:select_hero_1} weiß, wie man Phex opfert: nicht mit Kniefall und Gebet, sondern beiläufig, mit einem Augenzwinkern, als wäre es ein gutes Geschäft für beide Seiten."
 msgstr "{hero:select_hero_1} knows how to make an offering to Phex: not on bended knee and in prayer, but casually, with a wink, as if it were a good deal for both sides."
 
-#: data/dsa/events/dungeon_phextempel.devt:5809
+#: data/dsa/events/dungeon_phextempel.devt:5835
 msgid "Bevor Ihr auf die Platte seht, sieht {hero:select_hero_2} erst einmal {hero:select_hero_1} an, nachdenklich, wie ein Schmied ein Messer ansieht, das noch schärfer sein könnte. Wollt Ihr"
 msgstr "Before you look at the plate, {hero:select_hero_2} first looks at {hero:select_hero_1}, thoughtfully, the way a smith looks at a knife that could be sharper still. Do you want to"
 
-#: data/dsa/events/dungeon_phextempel.devt:5819
+#: data/dsa/events/dungeon_phextempel.devt:5845
 msgid "mit Klugheit steigern nachhelfen?"
 msgstr "help out with Increase WD?"
 
-#: data/dsa/events/dungeon_phextempel.devt:5825
+#: data/dsa/events/dungeon_phextempel.devt:5851
 msgid "gleich antworten?"
 msgstr "answer right away?"
 
-#: data/dsa/events/dungeon_phextempel.devt:5857
+#: data/dsa/events/dungeon_phextempel.devt:5883
 msgid "Für Klugheit steigern braucht es hier 7 AE – so viel Kraft hat {hero:select_hero_2} nicht mehr."
 msgstr "Increase WD needs 7 AsP here – {hero:select_hero_2} does not have that much power left."
 
-#: data/dsa/events/dungeon_phextempel.devt:5915
+#: data/dsa/events/dungeon_phextempel.devt:5941
 msgid "{hero:select_hero_2} tippt {hero:select_hero_1} mit zwei Fingern an die Stirn. {hero:select_hero_1} liest die Platte und nickt wissend. „Es geht um Käse“, sagt {hero:select_hero_1}. Es geht nicht um Käse."
 msgstr "{hero:select_hero_2} taps {hero:select_hero_1} on the forehead with two fingers. {hero:select_hero_1} reads the plate and nods knowingly. “It's about cheese,” says {hero:select_hero_1}. It is not about cheese."
 
-#: data/dsa/events/dungeon_phextempel.devt:5922
+#: data/dsa/events/dungeon_phextempel.devt:5948
 msgid ""
 "{hero:select_hero_2} tippt {hero:select_hero_1} mit zwei Fingern an die Stirn. {hero:select_hero_1} liest die Platte, runzelt die Stirn, liest sie rückwärts und hebt langsam den Zeigefinger. „Es ist ein Wort mit fünf Buchstaben“, sagt {hero:select_hero_1} triumphierend. „Und es fängt mit N an!“\n"
 "Alle warten.\n"
@@ -3005,7 +3017,7 @@ msgstr ""
 "Everyone waits.\n"
 "“That's all I've got,” says {hero:select_hero_1}."
 
-#: data/dsa/events/dungeon_phextempel.devt:6361
+#: data/dsa/events/dungeon_phextempel.devt:6387
 msgid "Unter Euren Füßen klickt es leise. Ganz in der Nähe rastet etwas mit einem dumpfen Laut ein."
 msgstr "Something clicks softly beneath your feet. Close by, something locks into place with a dull thud."
 
@@ -8608,11 +8620,11 @@ msgstr "Close docked automap"
 msgid "Integrierte Automap beenden?"
 msgstr "Close the docked automap?"
 
-#: locations/buildings/building_screen.gd:536
+#: locations/buildings/building_screen.gd:558
 msgid "»Euch Mörderpack bedienen wir hier nicht! Hinaus, bevor ich die Büttel rufe!«"
 msgstr "\"We don't serve murderers like you here! Out, before I call the bailiffs!\""
 
-#: locations/buildings/building_screen.gd:537
+#: locations/buildings/building_screen.gd:559
 msgid "Ihr legt das Dokument vor, das Eure Unschuld beweist. Nach einem langen Blick darauf brummt Euer Gegenüber eine Entschuldigung: »Nun gut … dann seid Ihr hier wieder willkommen.«"
 msgstr "You present the document that proves your innocence. After a long look at it, the person in front of you mumbles an apology: \"Very well ... then you are welcome here again.\""
 
@@ -9051,15 +9063,15 @@ msgstr "{hero:cast} stretches a hand towards the lever without touching it. As i
 msgid "Plötzlich gibt der Boden unter {hero} nach! Im letzten Augenblick fliegt der Wurfhaken über den Grubenrand und greift. {hero:Er} baumelt am Seil, statt unten aufzuschlagen, und Ihr zieht {hero:ihn} wieder herauf."
 msgstr "Suddenly the floor gives way beneath {hero}! At the last moment the grappling hook flies over the edge of the pit and catches. {hero:Er} dangles from the rope instead of hitting the bottom, and you pull {hero:ihn} back up."
 
-#: locations/location_events.gd:184
+#: locations/location_events.gd:188
 msgid "Teleporter: Ziel"
 msgstr "Teleporter: destination"
 
-#: locations/location_events.gd:190
+#: locations/location_events.gd:194
 msgid "Teleporter: Blickrichtung"
 msgstr "Teleporter: facing"
 
-#: locations/location_events.gd:209
+#: locations/location_events.gd:213
 msgid "Zufallsereignis %s"
 msgstr "Random event %s"
 
@@ -9217,7 +9229,7 @@ msgstr "%s: The venom costs an additional %d LP!"
 msgid "%s stürmt heran: %d Schadenspunkte zusätzlich!"
 msgstr "%s charges: %d additional points of damage!"
 
-#: rules/dsa2/combat_magic.gd:1012
+#: rules/dsa2/combat_magic.gd:1027
 #: ui/screens/character_screen.gd:724
 msgid "%d AE"
 msgstr "%d AE"
@@ -9262,11 +9274,11 @@ msgstr "%s wrests %s %d astral points away."
 msgid "%s hat keine Astralenergie, die sich rauben ließe."
 msgstr "%s has no astral energy that could be stolen."
 
-#: rules/dsa2/combat_magic.gd:1423
+#: rules/dsa2/combat_magic.gd:1438
 msgid "Der Erzdämon braucht Platz. Zermalmt: %s."
 msgstr "The Arch Demon needs room. Crushed: %s."
 
-#: rules/dsa2/combat_magic.gd:1424
+#: rules/dsa2/combat_magic.gd:1439
 msgid "Der Erzdämon findet hier keinen Platz und bleibt, wo er ist."
 msgstr "The Arch Demon finds no room here and stays where it is."
 
@@ -9598,160 +9610,160 @@ msgstr "an Elixir of CH (from brandy, finage, mandrake, belmart, and a four-leaf
 msgid "%s: Schaden durch das Hylailer Feuer"
 msgstr "%s: damage from Hylailian Fire"
 
-#: rules/dsa2/magic.gd:129
+#: rules/dsa2/magic.gd:131
 msgid "%s spricht die Formel, doch nichts flimmert, nichts verblasst. Hier ist alles echt."
 msgstr "%s speaks the formula, but nothing shimmers, nothing fades. Everything here is real."
 
-#: rules/dsa2/magic.gd:1319
+#: rules/dsa2/magic.gd:1323
 msgid "%s schreitet einmal rund um das Lager und murmelt dabei vor sich hin. Am Ende knackt es leise, als schnappten ringsum hundert kleine Riegel zu. Heute Nacht kommt hier niemand herein. (Ihr könnt ruhig schlafen, auch ohne Wache.)"
 msgstr "%s walks once around the camp, muttering all the while. At the end there is a soft click, as if a hundred little bolts were snapping shut all around. Nobody is getting in here tonight. (You can sleep in peace, even without a watch.)"
 
-#: rules/dsa2/magic.gd:1320
+#: rules/dsa2/magic.gd:1324
 msgid "%s murmelt, es knackt vielversprechend, und dann fällt alles, was eben noch verschlossen war, hörbar wieder auf. Darunter ein Rucksack."
 msgstr "%s mutters, there is a promising click, and then everything that was locked a moment ago audibly springs open again. Including a backpack."
 
-#: rules/dsa2/magic.gd:1321
+#: rules/dsa2/magic.gd:1325
 msgid "Das Lager ist schon versiegelt. Noch fester als zu geht nicht."
 msgstr "The camp is already sealed. It can't get any more shut than shut."
 
-#: rules/dsa2/magic.gd:1322
+#: rules/dsa2/magic.gd:1326
 msgid "Hier unten nimmt der Fels den Zauber nicht an. Es fühlt sich an, als hielte jemand von der anderen Seite die Tür offen."
 msgstr "Down here the rock will not accept the spell. It feels as if someone were holding the door open from the other side."
 
-#: rules/dsa2/magic.gd:133
+#: rules/dsa2/magic.gd:135
 msgid "Thurazz senkt den Blick. Stockend erzählt er, dass er seinen Stamm verlassen hat, weil er einen gefangenen Menschenjungen nicht töten wollte. Seither gilt er bei den Seinen als Verräter – und fürchtet jeden Ork mehr als jeden Menschen."
 msgstr "Thurazz lowers his gaze. Haltingly he tells you that he left his tribe because he would not kill a captured human boy. Since then his own kind count him a traitor – and he fears every orc more than any human."
 
-#: rules/dsa2/magic.gd:134
+#: rules/dsa2/magic.gd:136
 msgid "Ingramosch knurrt in seinen Bart: Er hat seiner Sippe geschworen, nicht ohne Ehre heimzukehren. Ohne den Salamanderstein, so glaubt er, ist er für sie gestorben."
 msgstr "Ingramosch growls into his beard: he swore to his clan not to return home without honour. Without the Salamander Stone, he believes, he is dead to them."
 
-#: rules/dsa2/magic.gd:135
+#: rules/dsa2/magic.gd:137
 msgid "Etwas stimmt nicht mit Praiodan. Er weicht dem Licht aus, seine Haut ist kalt, und als Ihr ihn drängt, zischt er nur: „Fragt nicht, was ich bin. Seid froh, dass ich auf Eurer Seite stehe.“ Ihr solltet ihn im Auge behalten."
 msgstr "Something is wrong with Praiodan. He shies away from the light, his skin is cold, and when you press him he only hisses: \"Do not ask what I am. Be glad I am on your side.\" You had better keep an eye on him."
 
-#: rules/dsa2/magic.gd:136
+#: rules/dsa2/magic.gd:138
 msgid "Helen gesteht leise, dass sie nicht weiß, wie lange sie im Eis gefangen war. Sie fürchtet, dass niemand mehr lebt, den sie kannte – und dass sie nirgends mehr hingehört."
 msgstr "Helen quietly confesses that she does not know how long she was trapped in the ice. She fears that no one she knew is still alive – and that she no longer belongs anywhere."
 
-#: rules/dsa2/magic.gd:137
+#: rules/dsa2/magic.gd:139
 msgid "Agdan wird bleich. In den Sümpfen hat er Dinge getan, um zu überleben, die er niemandem erzählen will. Und er hat Angst vor dem, was Meister Eolan von ihm verlangen wird."
 msgstr "Agdan turns pale. In the swamps he did things to survive that he will tell no one about. And he is afraid of what Master Eolan will demand of him."
 
-#: rules/dsa2/magic.gd:138
+#: rules/dsa2/magic.gd:140
 msgid "Antharon trägt einen versiegelten Brief bei sich, den er in Lowangen abgeben soll. Für wen, verrät er nicht – nur, dass er niemandem traut, der ihn danach fragt, Euch eingeschlossen."
 msgstr "Antharon carries a sealed letter that he is to deliver in Lowangen. To whom, he will not say – only that he trusts no one who asks him about it, you included."
 
-#: rules/dsa2/magic.gd:139
+#: rules/dsa2/magic.gd:141
 msgid "Korima grinst schief: Gewiss, wer mehr zahlt, bekäme ihr Schwert. Aber so schlecht seid Ihr gar nicht – sie würde es sich zumindest zweimal überlegen."
 msgstr "Korima grins crookedly: certainly, whoever pays more would get her sword. But you are not so bad after all – she would at least think twice about it."
 
-#: rules/dsa2/magic.gd:140
+#: rules/dsa2/magic.gd:142
 msgid "Der Vinsalter druckst herum und gibt schließlich zu, dass er die Akademie nie abgeschlossen hat: Man warf ihn hinaus, weil er Bücher aus der Bibliothek verkauft hatte."
 msgstr "The Vinsalter hems and haws and finally admits that he never finished the academy: they threw him out for selling books from the library."
 
-#: rules/dsa2/magic.gd:156
+#: rules/dsa2/magic.gd:158
 msgid "%s spricht die Formel, und die Welt füllt sich mit Lebensfunken: Mensch und Tier, Freund und Feind glimmen durch Stein und Dickicht. Einen Tag lang entgeht Euch kein lauerndes Leben."
 msgstr "%s speaks the formula, and the world fills with sparks of life: man and beast, friend and foe glimmer through stone and thicket. For one day no lurking life escapes you."
 
-#: rules/dsa2/magic.gd:157
+#: rules/dsa2/magic.gd:159
 msgid "Seltsam: Die Sumpfrantze in Eurem Gepäck leuchtet im Exposami viel zu hell für ein Tier – es ist das Leben eines Menschen."
 msgstr "Strange: the swamp rat in your luggage shines far too brightly in the Exposami for an animal – it is the life of a human being."
 
-#: rules/dsa2/magic.gd:177
+#: rules/dsa2/magic.gd:179
 msgid "Ein tiefes Grollen geht von %s aus, als antworte der Himmel selbst. Wind, Regen und Schnee weichen der Gruppe aus: Einen Tag lang kümmert Euch das Wetter nicht."
 msgstr "A deep rumble rises from %s, as if the sky itself were answering. Wind, rain and snow give the group a wide berth: for one day the weather will not trouble you."
 
-#: rules/dsa2/magic.gd:182
+#: rules/dsa2/magic.gd:184
 msgid "Wo %s vorbeigegangen ist, glätten sich Gras und Erde, als wäre nie jemand hier gewesen. Drei Tage lang wird kein Verfolger die Spur der Gruppe finden."
 msgstr "Wherever %s has passed, grass and earth smooth out as if no one had ever been here. For three days no pursuer will find the group's trail."
 
-#: rules/dsa2/magic.gd:183
+#: rules/dsa2/magic.gd:185
 msgid "%s spürt die fremde Kraft deutlich (10 AP)."
 msgstr "%s clearly senses the alien power (10 AP)."
 
-#: rules/dsa2/magic.gd:184
+#: rules/dsa2/magic.gd:186
 msgid "Wem soll die Vernichtung geweiht sein?"
 msgstr "To whom shall the destruction be dedicated?"
 
-#: rules/dsa2/magic.gd:185
+#: rules/dsa2/magic.gd:187
 msgid "Unter %ss Händen zerfällt %s zu schwarzem Staub. Ein kalter Hauch fährt durch den Raum, dann ist es still – als hätte die Welt erleichtert aufgeatmet. %s hat dieses Werk der Finsternis %s geweiht."
 msgstr "Under %s's hands %s crumbles to black dust. A cold breath passes through the room, then all is still – as if the world had sighed with relief. %s has dedicated this work of darkness to %s."
 
-#: rules/dsa2/magic.gd:186
+#: rules/dsa2/magic.gd:188
 msgid "Die Statuette widersteht dem Zauber. Ein dunkles Ziehen geht von ihr aus, als wäre sie noch an ein Schloss im Tempel des Namenlosen gebunden – erst wenn es sich geöffnet hat, wird sie zerbrechen."
 msgstr "The statuette resists the spell. A dark pull emanates from it, as if it were still bound to a lock in the Temple of the Nameless One – only once that has opened will it break."
 
-#: rules/dsa2/magic.gd:187
+#: rules/dsa2/magic.gd:189
 msgid "%ss Haut und Kleidung nehmen die Farben der Umgebung an. Wer nicht genau hinsieht, übersieht %s – Schleichen und Verstecken fallen leichter (+5, 10 Minuten)."
 msgstr "%s's skin and clothing take on the colours of the surroundings. Anyone who does not look closely will overlook %s – stealth and hiding become easier (+5, 10 minutes)."
 
-#: rules/dsa2/magic.gd:188
+#: rules/dsa2/magic.gd:190
 msgid "Eine undurchdringliche Finsternis legt sich um die Gruppe. In den dunklen Gängen schleicht es sich so leichter an den Wachen vorbei (Schleichen +3, 5 Minuten)."
 msgstr "An impenetrable darkness settles around the group. In the dark corridors it is easier to sneak past the guards (Stealth +3, 5 minutes)."
 
-#: rules/dsa2/magic.gd:189
+#: rules/dsa2/magic.gd:191
 msgid "Eine undurchdringliche Finsternis legt sich um die Gruppe – und verfliegt bald wieder. Hier gibt es niemanden, vor dem sie Euch verbergen müsste."
 msgstr "An impenetrable darkness settles around the group – and soon fades again. There is no one here it would need to hide you from."
 
-#: rules/dsa2/magic.gd:259
+#: rules/dsa2/magic.gd:261
 msgid "%s zeichnet mit dem Finger eine Rune in die kalte Luft und murmelt die Formel. Ein feines Knistern läuft über die Stiefel der ganzen Gruppe, und für einen Augenblick glitzern Eiskristalle auf dem Leder. Bis morgen um diese Zeit findet jeder Fuß sicheren Halt – auf Schnee wie auf Eis."
 msgstr "%s traces a rune in the cold air with a finger and murmurs the formula. A faint crackling runs over the boots of the whole party, and for a moment ice crystals glitter on the leather. Until this time tomorrow every foot will find a sure hold – on snow as well as on ice."
 
-#: rules/dsa2/magic.gd:385
+#: rules/dsa2/magic.gd:387
 msgid "%s: Meditation"
 msgstr "%s: meditation"
 
-#: rules/dsa2/magic.gd:417
+#: rules/dsa2/magic.gd:419
 msgid "%s: Stabzauber"
 msgstr "%s: staff spell"
 
-#: rules/dsa2/magic.gd:587
+#: rules/dsa2/magic.gd:589
 msgid "Kosten des misslungenen Zaubers in AE"
 msgstr "Astral cost of the failed spell"
 
-#: rules/dsa2/magic.gd:64
+#: rules/dsa2/magic.gd:66
 msgid "Ein Kampfzauber liegt auf der Klinge: Sie schneidet tiefer als jede gewöhnliche und richtet 2 TP mehr an."
 msgstr "A combat spell lies upon the blade: it cuts deeper than any ordinary one and deals 2 more DP."
 
-#: rules/dsa2/magic.gd:65
+#: rules/dsa2/magic.gd:67
 msgid "Alte Zwergenrunen, getränkt mit der Kraft der Esse: Die Axt richtet 1 TP mehr an, und wer sie führt, trifft und pariert besser (AT +1, PA +1)."
 msgstr "Ancient dwarven runes, steeped in the power of the forge: the axe deals 1 more DP, and whoever wields it hits and parries better (AT +1, PA +1)."
 
-#: rules/dsa2/magic.gd:66
+#: rules/dsa2/magic.gd:68
 msgid "Der Armreif hat das Wissen seines Meisters bewahrt: Wer ihn trägt, denkt klarer (KL +1)."
 msgstr "The bracelet has preserved its master's knowledge: whoever wears it thinks more clearly (KL +1)."
 
-#: rules/dsa2/magic.gd:67
+#: rules/dsa2/magic.gd:69
 msgid "Ein Elfenlied ist in die Glieder gewoben: Wer die Kette trägt, bewegt sich leichter und sicherer (GE +1)."
 msgstr "An elven song is woven into the links: whoever wears the chain moves more lightly and surely (GE +1)."
 
-#: rules/dsa2/magic.gd:68
+#: rules/dsa2/magic.gd:70
 msgid "Auf der Münze liegt ein Segen des Phex: Wer sie trägt, hat flinkere Finger (FF +1)."
 msgstr "A blessing of Phex rests on the coin: whoever wears it has nimbler fingers (FF +1)."
 
-#: rules/dsa2/magic.gd:69
+#: rules/dsa2/magic.gd:71
 msgid "Der Kristall lauscht in die Zukunft, nur einen Herzschlag weit: Wer ihn trägt, ahnt Dinge früher als andere (IN +1)."
 msgstr "The crystal listens to the future, only a heartbeat ahead: whoever wears it senses things sooner than others (IN +1)."
 
-#: rules/dsa2/magic.gd:70
-msgid "In dem Stein glüht ein Funke aus Ingerimms Esse: Wer die Kette trägt, wird stärker (KK +1)."
-msgstr "A spark from Ingerimm's forge glows in the stone: whoever wears the chain grows stronger (KK +1)."
-
-#: rules/dsa2/magic.gd:71
-msgid "In dem Ring steckt die Geduld einer Lehrerin: Er erklärt es noch einmal, so oft es nötig ist (KL +1)."
-msgstr "The ring holds the patience of a teacher: it explains things once more, as often as necessary (KL +1)."
-
-#: rules/dsa2/magic.gd:713
-#: rules/dsa2/magic.gd:738
-#: rules/dsa2/magic.gd:1299
-#: rules/dsa2/magic.gd:1309
-#: rules/dsa2/magic.gd:1371
+#: rules/dsa2/magic.gd:716
+#: rules/dsa2/magic.gd:742
+#: rules/dsa2/magic.gd:1303
+#: rules/dsa2/magic.gd:1313
 #: rules/dsa2/magic.gd:1375
+#: rules/dsa2/magic.gd:1379
 msgid "%s: Kosten des Zaubers in AE"
 msgstr "%s: astral cost of the spell"
 
-#: rules/dsa2/magic.gd:763
+#: rules/dsa2/magic.gd:72
+msgid "In dem Stein glüht ein Funke aus Ingerimms Esse: Wer die Kette trägt, wird stärker (KK +1)."
+msgstr "A spark from Ingerimm's forge glows in the stone: whoever wears the chain grows stronger (KK +1)."
+
+#: rules/dsa2/magic.gd:73
+msgid "In dem Ring steckt die Geduld einer Lehrerin: Er erklärt es noch einmal, so oft es nötig ist (KL +1)."
+msgstr "The ring holds the patience of a teacher: it explains things once more, as often as necessary (KL +1)."
+
+#: rules/dsa2/magic.gd:767
 msgid "%s: Kosten des Zaubers in AE, mal 5"
 msgstr "%s: astral cost of the spell, times 5"
 
@@ -9998,868 +10010,872 @@ msgstr "\"%s thinks highly of you. You are always welcome in this house.\""
 msgid "»Selten habe ich jemanden gesehen, dem %s so sehr zugetan ist. Ihr steht in höchster Gunst.«"
 msgstr "\"Rarely have I seen anyone %s holds so dear. You stand in the highest favour.\""
 
-#: rules/rule_options.gd:1000
+#: rules/rule_options.gd:1001
+msgid "Beim eigenen Steigern während der Erschaffung gilt immer der niedrige Wurf (2 bis 12), auch ab Talentwert 11 – so steigen hohe Talente viel leichter."
+msgstr "When increasing skills yourself during character creation, the low roll (2 to 12) always applies, even from skill value 11 on – so high skills rise much more easily."
+
+#: rules/rule_options.gd:1002
+msgid "Ab Talentwert 11 gilt wie sonst überall der hohe Wurf (3 bis 18)."
+msgstr "From skill value 11 on, the high roll (3 to 18) applies, as everywhere else."
+
+#: rules/rule_options.gd:1004
+msgid "Alle legen eine Charisma-Probe ab; beruhigt ist der Kranke, wenn mindestens einer die Probe NICHT schafft."
+msgstr "Everyone makes a Charisma test; the sick hero calms down if at least one of them does NOT pass the test."
+
+#: rules/rule_options.gd:1005
+msgid "Beruhigt ist der Kranke, wenn alle die Probe schaffen."
+msgstr "The sick hero calms down if everyone passes the test."
+
+#: rules/rule_options.gd:1007
 msgid "Neben den Schlüsseln lässt sich auch ein Kurzbogen an den Bund hängen."
 msgstr "Besides keys, a short bow can also be hung on the ring."
 
-#: rules/rule_options.gd:1001
+#: rules/rule_options.gd:1008
 msgid "Nur Schlüssel lassen sich anhängen."
 msgstr "Only keys can be attached."
 
-#: rules/rule_options.gd:1003
+#: rules/rule_options.gd:1010
 msgid "Der Rabatt von 2 Astralpunkten wird zweimal abgezogen: Sprüche werden bis zu 4 Punkte billiger, kleine Sprüche und Meditation kosten nichts."
 msgstr "The discount of 2 Astral Points is deducted twice: spells become up to 4 points cheaper, small spells and meditation cost nothing."
 
-#: rules/rule_options.gd:1004
+#: rules/rule_options.gd:1011
 msgid "Der Rabatt wird einmal abgezogen: 2 Punkte weniger, mindestens 1 Punkt."
 msgstr "The discount is deducted once: 2 points less, at least 1 point."
 
-#: rules/rule_options.gd:1006
+#: rules/rule_options.gd:1013
 msgid "Die Probe prüft dreimal Klugheit statt Klugheit, Klugheit und Charisma."
 msgstr "The test checks Wisdom three times instead of Wisdom, Wisdom and Charisma."
 
-#: rules/rule_options.gd:1007
+#: rules/rule_options.gd:1014
 msgid "Die Probe prüft Klugheit, Klugheit und Charisma."
 msgstr "The test checks Wisdom, Wisdom and Charisma."
 
-#: rules/rule_options.gd:1009
+#: rules/rule_options.gd:1016
 msgid "Man kann mehr Heilpunkte wählen, als die Astralenergie bezahlen kann; sie fällt dann einfach auf 0."
 msgstr "You can choose more healing points than the Astral Points can pay for; they then simply drop to 0."
 
-#: rules/rule_options.gd:1010
+#: rules/rule_options.gd:1017
 msgid "Man kann höchstens so viele Punkte wählen, wie bezahlbar sind (2 Astralpunkte je Punkt)."
 msgstr "You can choose at most as many points as you can pay for (2 Astral Points per point)."
 
-#: rules/rule_options.gd:1012
+#: rules/rule_options.gd:1019
 msgid "Der Laden hört beim ersten Stück auf, das keiner mehr tragen kann, kassiert aber den ganzen Korb."
 msgstr "The shop stops at the first item nobody can carry any more, but charges for the whole basket."
 
-#: rules/rule_options.gd:1013
+#: rules/rule_options.gd:1020
 msgid "Bezahlt wird nur, was die Gruppe tatsächlich bekommen hat."
 msgstr "Only what the party actually received is paid for."
 
-#: rules/rule_options.gd:1015
+#: rules/rule_options.gd:1022
 msgid "Kündigt der Geweihte eine Reparatur an, wird eine heile Waffe magisch; kündigt er eine magische Waffe an, wird eine zerbrochene repariert."
 msgstr "If the priest announces a repair, an intact weapon becomes magical; if he announces a magical weapon, a broken one is repaired."
 
-#: rules/rule_options.gd:1016
+#: rules/rule_options.gd:1023
 msgid "Es geschieht, was der Geweihte ankündigt."
 msgstr "What the priest announces happens."
 
-#: rules/rule_options.gd:1018
+#: rules/rule_options.gd:1025
 msgid "Wer tanzt, legt die Probe auf Musizieren ab."
 msgstr "Whoever dances makes the test on Instrument."
 
-#: rules/rule_options.gd:1019
+#: rules/rule_options.gd:1026
 msgid "Wer tanzt, legt die Probe auf Tanzen ab."
 msgstr "Whoever dances makes the test on Dance."
 
-#: rules/rule_options.gd:1021
+#: rules/rule_options.gd:1028
 msgid "Kassiert wird nur ein Zehntel des genannten Preises."
 msgstr "Only a tenth of the stated price is charged."
 
-#: rules/rule_options.gd:1022
+#: rules/rule_options.gd:1029
 msgid "Kassiert wird der genannte Preis."
 msgstr "The stated price is charged."
 
-#: rules/rule_options.gd:1024
+#: rules/rule_options.gd:1031
 msgid "Nach Mitternacht rechnet das Spiel falsch: Wer um 2 Uhr schlafen geht, schläft rechnerisch 30 statt 6 Stunden und erholt sich entsprechend besser."
 msgstr "After midnight the game miscalculates: whoever goes to bed at 2 o'clock sleeps 30 hours instead of 6 by the reckoning and recovers correspondingly better."
 
-#: rules/rule_options.gd:1025
+#: rules/rule_options.gd:1032
 msgid "Geschlafen und erholt wird bis 8 Uhr."
 msgstr "Sleep and recovery last until 8 o'clock."
 
-#: rules/rule_options.gd:1027
+#: rules/rule_options.gd:1034
 msgid "Der Verwalter nennt die Lagerkosten, abgebucht wird aber nichts."
 msgstr "The warden names the storage fee, but nothing is charged."
 
-#: rules/rule_options.gd:1028
+#: rules/rule_options.gd:1035
 msgid "Die Lagerkosten werden bezahlt."
 msgstr "The storage fee is paid."
 
-#: rules/rule_options.gd:1030
+#: rules/rule_options.gd:1037
 msgid "Je länger die Ware über ein Jahr liegt, desto seltener wird sie verkauft."
 msgstr "The longer goods are stored beyond a year, the less often they are sold off."
 
-#: rules/rule_options.gd:1031
+#: rules/rule_options.gd:1038
 msgid "Je länger die Ware über ein Jahr liegt, desto eher wird sie verkauft."
 msgstr "The longer goods are stored beyond a year, the more likely they are sold off."
 
-#: rules/rule_options.gd:1033
+#: rules/rule_options.gd:1040
 msgid "Voller Betrag: 5 bis 10 Dukaten je Diebstahl oder Falschspiel, bis zu 3 Dukaten je Auftritt, an jedem Ort gleich – sehr viel Geld."
 msgstr "Full amount: 5 to 10 ducats per theft or cheat, up to 3 ducats per performance, the same everywhere – a great deal of money."
 
-#: rules/rule_options.gd:1034
+#: rules/rule_options.gd:1041
 msgid "Nur ein einstellbarer Anteil davon (Vorgabe 25 %)."
 msgstr "Only an adjustable share of it (default 25 %)."
 
-#: rules/rule_options.gd:1036
+#: rules/rule_options.gd:1043
 msgid "Der Eilmarsch macht die Gruppe 30 % schneller. Zu Beginn jedes Wegstücks rechnet das Spiel das Tempo aber ohne ihn; erst ab etwa einem Drittel des Stücks gilt er wieder."
 msgstr "The forced march makes the party 30 % faster. At the start of each stretch of road, however, the game calculates the pace without it; it only applies again from about a third of the stretch."
 
-#: rules/rule_options.gd:1037
+#: rules/rule_options.gd:1044
 msgid "Der Eilmarsch macht die Gruppe auf dem ganzen Wegstück 30 % schneller."
 msgstr "The forced march makes the party 30 % faster over the whole stretch of road."
 
-#: rules/rule_options.gd:1039
+#: rules/rule_options.gd:1046
 msgid "„Abwehrmaßnahmen ergreifen“ öffnet nur die Heldenansicht. Schutz bringt allein eine Fackel, die man dort selbst anzünden muss – das Spiel sagt es nicht."
 msgstr "\"Take defensive measures\" only opens the hero view. Protection comes only from a torch that you have to light there yourself – the game doesn't tell you."
 
-#: rules/rule_options.gd:1040
+#: rules/rule_options.gd:1047
 msgid "Das Spiel fragt, ob eine mitgebrachte Fackel angezündet wird."
 msgstr "The game asks whether to light a torch you carry."
 
-#: rules/rule_options.gd:1042
+#: rules/rule_options.gd:1049
 msgid "Die 14 Würfe kommen einzeln; jeder muss sofort einer noch freien Eigenschaft zugeordnet werden."
 msgstr "The 14 rolls come one at a time; each must immediately be assigned to a still free attribute."
 
-#: rules/rule_options.gd:1043
+#: rules/rule_options.gd:1050
 msgid "Alle Würfe kommen auf einmal; danach lassen sich die Werte frei zwischen den guten bzw. den schlechten Eigenschaften tauschen."
 msgstr "All rolls come at once; afterwards the values can be swapped freely among the positive and among the negative attributes."
 
-#: rules/rule_options.gd:1045
+#: rules/rule_options.gd:1052
 msgid "Ein Held trägt bis zu Körperkraft × 100 Unzen, bevor er langsamer wird."
 msgstr "A hero carries up to Strength × 100 ounces before slowing down."
 
-#: rules/rule_options.gd:1046
+#: rules/rule_options.gd:1053
 msgid "Ein Held trägt bis zu Körperkraft × 50 Unzen, wie im Regelwerk."
 msgstr "A hero carries up to Strength × 50 ounces, as in the rulebook."
 
-#: rules/rule_options.gd:1048
+#: rules/rule_options.gd:1055
 msgid "Der Zaubernde verliert Zauberkraft und Astralenergie; es erscheint kein Wesen."
 msgstr "The caster loses spell power and Astral Points; no creature appears."
 
-#: rules/rule_options.gd:1049
+#: rules/rule_options.gd:1056
 msgid "Zusätzlich erscheint ein feindlicher Erzdämon (sehr stark, nur mit magischen Waffen verletzbar)."
 msgstr "In addition, a hostile archdemon appears (very strong, can only be harmed by magic weapons)."
 
-#: rules/rule_options.gd:1051
+#: rules/rule_options.gd:1058
 msgid "Können zu viele Helden nicht laufen, verdirbt schon der Versuch die nächste Lagernacht: Keiner erholt sich."
 msgstr "If too many heroes cannot march, the mere attempt spoils the next night in camp: nobody recovers."
 
-#: rules/rule_options.gd:1052
+#: rules/rule_options.gd:1059
 msgid "Ein Eilmarsch, der nicht stattfindet, bleibt ohne Folgen."
 msgstr "A forced march that does not take place has no consequences."
 
-#: rules/rule_options.gd:1054
+#: rules/rule_options.gd:1061
 msgid "Ein Versuch gelingt, wenn eine Zufallszahl über dem Wert liegt: bis Wert 10 von 2 bis 12, ab 11 von 3 bis 18, jede Zahl gleich wahrscheinlich. Ein Wert von 9 steigt so in 3 von 11 Fällen (27 %)."
 msgstr "An attempt succeeds if a random number is above the value: up to value 10 from 2 to 12, from 11 on from 3 to 18, each number equally likely. A value of 9 thus rises in 3 out of 11 cases (27 %)."
 
-#: rules/rule_options.gd:1055
+#: rules/rule_options.gd:1062
 msgid "Wie im Regelwerk mit 2W6 bzw. ab Wert 11 mit 3W6: Mittlere Würfe sind häufig, hohe selten. Niedrige Werte steigen leichter, hohe schwerer – ein Wert von 9 nur noch in 6 von 36 Fällen (17 %), ein Wert von 5 in 72 % statt 64 %."
 msgstr "As in the rulebook with 2D6, or 3D6 from value 11 on: middling rolls are common, high ones rare. Low values rise more easily, high ones with more difficulty – a value of 9 only in 6 out of 36 cases (17 %), a value of 5 in 72 % instead of 64 %."
 
-#: rules/rule_options.gd:1057
+#: rules/rule_options.gd:1064
 msgid "Eine gute Eigenschaft steigt nur um 1, wenn dafür zwei schlechte um je 1 steigen; sie sinkt nur zusammen mit zwei schlechten."
 msgstr "A positive attribute only rises by 1 if two negative ones each rise by 1 in exchange; it only falls together with two negative ones."
 
-#: rules/rule_options.gd:1058
+#: rules/rule_options.gd:1065
 msgid "Senkt man eine gute Eigenschaft, gibt das einen frei verteilbaren Punkt für eine andere gute (alle Punkte müssen verteilt sein). Daneben geht weiter: zwei schlechte +1 für eine gute +1."
 msgstr "Lowering a positive attribute gives a freely assignable point for another positive one (all points must be assigned). The old way still works too: two negative +1 for one positive +1."
 
-#: rules/rule_options.gd:1060
+#: rules/rule_options.gd:1067
 msgid "Hat Gavron den Salamanderstein, öffnet Vindaria schon, ohne dass ihr Gavron verfolgt habt – ein Merker aus der Ankunft in Kvirasim schaltet sie frei."
 msgstr "If Gavron has the Salamander Stone, Vindaria opens even if you have not pursued Gavron – a flag from the arrival in Kvirasim unlocks her."
 
-#: rules/rule_options.gd:1061
+#: rules/rule_options.gd:1068
 msgid "Vindaria öffnet erst, nachdem ihr Gavron verfolgt habt."
 msgstr "Vindaria only opens after you have pursued Gavron."
 
-#: rules/rule_options.gd:1063
+#: rules/rule_options.gd:1070
 msgid "An einer Stelle öffnet der Blick auf die eine Geheimwand eine andere; die angesehene bleibt stehen."
 msgstr "In one place, looking at one secret wall opens a different one; the one you look at stays put."
 
-#: rules/rule_options.gd:1064
+#: rules/rule_options.gd:1071
 msgid "Es öffnet sich immer die Wand, die man gerade ansieht."
 msgstr "The wall you are looking at is always the one that opens."
 
-#: rules/rule_options.gd:1066
+#: rules/rule_options.gd:1073
 msgid "In einem Gang mit drei Fallen kann man die erste entdecken, sie löst aber nie aus."
 msgstr "In a corridor with three traps, the first one can be discovered, but it never goes off."
 
-#: rules/rule_options.gd:1067
+#: rules/rule_options.gd:1074
 msgid "Auch die erste der drei Fallen löst einmal aus, wenn man sie nicht entdeckt."
 msgstr "The first of the three traps also goes off once if it is not discovered."
 
-#: rules/rule_options.gd:1069
+#: rules/rule_options.gd:1076
 msgid "Wer beim Schleichen auffällt oder Lärm macht, wird zwar gezählt, aber die Wachen schlagen nie Alarm."
 msgstr "Being noticed while sneaking or making noise is counted, but the guards never raise the alarm."
 
-#: rules/rule_options.gd:1070
+#: rules/rule_options.gd:1077
 msgid "Zu viel Lärm löst Alarm aus: Die Wachen kommen in voller Stärke, Fallen sind scharf. Nach einem Tag Ruhe legt sich der Alarm wieder."
 msgstr "Too much noise raises the alarm: the guards come in full strength, traps are armed. After a quiet day the alarm dies down again."
 
-#: rules/rule_options.gd:1072
+#: rules/rule_options.gd:1079
 msgid "Eine Bodenplatte schaltet etwas um, das nirgends eine Wirkung hat."
 msgstr "A floor plate switches something that has no effect anywhere."
 
-#: rules/rule_options.gd:1073
+#: rules/rule_options.gd:1080
 msgid "Die Bodenplatte entschärft eine Falle in der Nähe, solange diese noch nicht ausgelöst hat."
 msgstr "The floor plate disarms a nearby trap as long as it has not yet gone off."
 
-#: rules/rule_options.gd:1075
+#: rules/rule_options.gd:1082
 msgid "Jede Spende an Waffen oder Nahrung bringt 1 AP je Held, eine größere 2 AP je Held (und 250 Dukaten)."
 msgstr "Every donation of weapons or food brings 1 AP per hero, a larger one 2 AP per hero (and 250 ducats)."
 
-#: rules/rule_options.gd:1076
+#: rules/rule_options.gd:1083
 msgid "Die erste kleinere Spende bringt einmal 10 AP je Held, die erste größere 20 AP je Held (und 250 Dukaten); spätere wie links."
 msgstr "The first smaller donation brings 10 AP per hero once, the first larger one 20 AP per hero (and 250 ducats); later ones as on the left."
 
-#: rules/rule_options.gd:1078
+#: rules/rule_options.gd:1085
 msgid "Bekommt die Gruppe etwas und hat keiner mehr Platz, ist der Rest ohne Meldung verloren – auch wichtige Gegenstände wie Schlüssel."
 msgstr "If the party receives something and nobody has room left, the rest is lost without notice – even important items such as keys."
 
-#: rules/rule_options.gd:1079
+#: rules/rule_options.gd:1086
 msgid "Ein Fenster zeigt, was nicht mehr passt. Man kann im Gepäck Platz schaffen und es dann nehmen oder es bewusst liegen lassen."
 msgstr "A window shows what no longer fits. You can make room in your packs and then take it, or deliberately leave it behind."
 
-#: rules/rule_options.gd:1081
+#: rules/rule_options.gd:1088
 msgid "Steigt ein Kampftalent, geht der Punkt immer auf die Attacke."
 msgstr "When a combat skill rises, the point always goes to attack."
 
-#: rules/rule_options.gd:1082
+#: rules/rule_options.gd:1089
 msgid "Steigt ein Kampftalent, wählt man Attacke oder Parade. Verteilt der Computer, wechselt er ab."
 msgstr "When a combat skill rises, you choose attack or parry. When the computer distributes, it alternates."
 
-#: rules/rule_options.gd:1084
+#: rules/rule_options.gd:1091
 msgid "Begleiter bringen die Magieresistenz aus den Spieldaten mit; bei dreien ist sie falsch berechnet."
 msgstr "Companions bring the magic resistance from the game data; for three of them it is calculated wrongly."
 
-#: rules/rule_options.gd:1085
+#: rules/rule_options.gd:1092
 msgid "Die Magieresistenz der Begleiter wird beim Beitritt wie bei den Helden berechnet."
 msgstr "The companions' magic resistance is calculated like the heroes' when they join."
 
-#: rules/rule_options.gd:1087
+#: rules/rule_options.gd:1094
 msgid "Nur wenn der Drache Gnade gewährt, wird der versteinerte Begleiter wieder frei; stirbt der Drache vorher, bleibt er versteinert."
 msgstr "Only if the dragon grants mercy is the petrified companion freed; if the dragon dies first, the companion remains petrified."
 
-#: rules/rule_options.gd:1088
+#: rules/rule_options.gd:1095
 msgid "Jeder Sieg über den Drachen befreit den versteinerten Begleiter."
 msgstr "Any victory over the dragon frees the petrified companion."
 
-#: rules/rule_options.gd:1090
+#: rules/rule_options.gd:1097
 msgid "Der Schmied repariert Rüstungen und Schilde nur, wenn sie abgenutzt sind; zerbrochene nimmt er nicht an."
 msgstr "The smith only repairs armour and shields that are worn; he does not accept broken ones."
 
-#: rules/rule_options.gd:1091
+#: rules/rule_options.gd:1098
 msgid "Der Schmied repariert auch zerbrochene Rüstungen und Schilde."
 msgstr "The smith also repairs broken armour and shields."
 
-#: rules/rule_options.gd:1093
+#: rules/rule_options.gd:1100
 msgid "Auf einigen Wegen wird die Gruppe im Winter überfallen – nach dem ersten Mal bei jedem weiteren Durchgang."
 msgstr "On some roads the party is ambushed in winter – after the first time, on every further passage."
 
-#: rules/rule_options.gd:1094
+#: rules/rule_options.gd:1101
 msgid "Auf diesen Wegen kommt der Überfall im Winter nur bei jedem vierten Durchgang."
 msgstr "On these roads the winter ambush only comes on every fourth passage."
 
-#: rules/rule_options.gd:1096
+#: rules/rule_options.gd:1103
 msgid "Nirgends muss man über Eis gehen; der Zauber Über Eis wirkt nur wie Schneeschuhe."
 msgstr "Nowhere do you have to walk on ice; the Walk on Ice spell only works like snowshoes."
 
-#: rules/rule_options.gd:1097
+#: rules/rule_options.gd:1104
 msgid "An einigen Orten und auf manchen Wegen im Winter ist der Boden vereist. Wer dort nicht sicher über Eis gehen kann, muss sich mit Akrobatik behelfen."
 msgstr "In some places and on some roads in winter the ground is icy. Anyone who cannot walk safely on ice there has to rely on Acrobatics."
 
-#: rules/rule_options.gd:1099
+#: rules/rule_options.gd:1106
 msgid "Wer sich beim Verschieben eines schweren Beckens die Finger einklemmt, kommt mit dem Schrecken davon."
 msgstr "Whoever pinches their fingers while moving a heavy basin gets off with a fright."
 
-#: rules/rule_options.gd:1100
+#: rules/rule_options.gd:1107
 msgid "Wer sich beim Verschieben eines schweren Beckens die Finger einklemmt, verliert 2 LE."
 msgstr "Whoever pinches their fingers while moving a heavy basin loses 2 LE."
 
-#: rules/rule_options.gd:1102
+#: rules/rule_options.gd:1109
 msgid "Wer in einer Stadt unter freiem Himmel schläft, muss nachts höchstens mit einem Dieb rechnen."
 msgstr "Whoever sleeps in the open in a town has to reckon with a thief at most."
 
-#: rules/rule_options.gd:1103
+#: rules/rule_options.gd:1110
 msgid "Wer in einer Stadt unter freiem Himmel schläft, wird manchmal auch überfallen – von Gesindel, Hunden oder Schlimmerem."
 msgstr "Whoever sleeps in the open in a town is sometimes attacked as well – by riffraff, dogs or worse."
 
-#: rules/rule_options.gd:1105
+#: rules/rule_options.gd:1112
 msgid "Wer sich mit Ruß beschmutzt, wirkt weniger anziehend (CH −2) – abwaschen kann er ihn nur an wenigen Stellen."
 msgstr "Soot makes a hero less attractive (CH -2) – it can only be washed off in a few places."
 
-#: rules/rule_options.gd:1106
+#: rules/rule_options.gd:1113
 msgid "Wer sich mit Ruß beschmutzt, wäscht ihn bei der nächsten Rast ab, wenn Wasser da ist (in der Herberge immer)."
 msgstr "A hero covered in soot washes it off at the next rest if there is water (always at an inn)."
 
-#: rules/rule_options.gd:1108
+#: rules/rule_options.gd:1115
 msgid "Kräuter, die gegen Magie schützen, wirken stärker, je mehr man davon nimmt."
 msgstr "Herbs that protect against magic work more strongly the more of them one takes."
 
-#: rules/rule_options.gd:1109
+#: rules/rule_options.gd:1116
 msgid "Kräuter, die gegen Magie schützen, wirken nur einmal; eine weitere Einnahme verlängert die Wirkung."
 msgstr "Herbs that protect against magic work only once; taking more extends the effect."
 
-#: rules/rule_options.gd:1111
+#: rules/rule_options.gd:1118
 msgid "Eine Auszeichnung für großzügige Spenden lässt sich immer wieder verdienen, wenn man die alte nicht mehr bei sich hat."
 msgstr "A distinction for generous donations can be earned again and again if one no longer carries the old one."
 
-#: rules/rule_options.gd:1112
+#: rules/rule_options.gd:1119
 msgid "Die Auszeichnung für großzügige Spenden gibt es nur einmal."
 msgstr "The distinction for generous donations is only awarded once."
 
-#: rules/rule_options.gd:1114
+#: rules/rule_options.gd:1121
 msgid "Alle Stellen unten wie im Original: Manche Fehler lassen sich nicht wiedergutmachen, und das Spiel kann dann nicht mehr gewonnen werden."
 msgstr "All places below as in the original: some mistakes cannot be undone, and the game can then no longer be won."
 
-#: rules/rule_options.gd:1115
+#: rules/rule_options.gd:1122
 msgid "Alle Stellen unten entschärft: Kein Fehler macht das Spiel unlösbar; Warnungen, Hinweise oder ein zweiter Weg helfen weiter."
 msgstr "All places below defused: no mistake makes the game unwinnable; warnings, hints or a second way help you on."
 
-#: rules/rule_options.gd:1117
+#: rules/rule_options.gd:1124
 msgid "Den Ausgang aus dem Tempel des Phex öffnet erst ein großes Opfer – niemand verrät es."
 msgstr "Only a large offering opens the exit from the Temple of Phex - nobody tells you."
 
-#: rules/rule_options.gd:1118
+#: rules/rule_options.gd:1125
 msgid "Den Ausgang aus dem Tempel des Phex öffnet erst ein großes Opfer; ein Hinweis an der Opferschale deutet es an."
 msgstr "Only a large offering opens the exit from the Temple of Phex; a hint on the offering bowl suggests it."
 
-#: rules/rule_options.gd:1120
+#: rules/rule_options.gd:1127
 msgid "Wer in Tiefhusen einen angesehenen Bürger angreift, wird in der nächsten Herberge gerichtet."
 msgstr "Whoever attacks a respected citizen in Tiefhusen is executed at the next inn."
 
-#: rules/rule_options.gd:1121
+#: rules/rule_options.gd:1128
 msgid "Wer in Tiefhusen einen angesehenen Bürger angreift, wird einmal gewarnt und hinausgeworfen; erst beim nächsten Mal gerichtet."
 msgstr "Whoever attacks a respected citizen in Tiefhusen is warned and thrown out once; only the next time executed."
 
-#: rules/rule_options.gd:1123
+#: rules/rule_options.gd:1130
 msgid "Der Hehler gibt für jeden Auftrag genau eine Auskunft – wer die falschen wählt, findet keinen Weg aus der belagerten Stadt."
 msgstr "The fence gives exactly one piece of information per job - whoever picks the wrong ones finds no way out of the besieged city."
 
-#: rules/rule_options.gd:1124
+#: rules/rule_options.gd:1131
 msgid "Der Hehler verrät nach dem ersten Auftrag immer auch den Weg zum Schmuggler; die übrigen Auskünfte bleiben eine je Auftrag."
 msgstr "After the first job, the fence always reveals the way to the smuggler as well; the other information stays one per job."
 
-#: rules/rule_options.gd:1126
+#: rules/rule_options.gd:1133
 msgid "Wer es sich mit Falkert verdirbt, steht danach für immer vor verschlossener Tür."
 msgstr "Whoever falls out with Falkert finds his door closed forever."
 
-#: rules/rule_options.gd:1127
+#: rules/rule_options.gd:1134
 msgid "Wer es sich mit Falkert verdirbt, muss nur einige Tage warten, bis er wieder öffnet."
 msgstr "Whoever falls out with Falkert only has to wait a few days until he opens again."
 
-#: rules/rule_options.gd:1129
+#: rules/rule_options.gd:1136
 msgid "Der Meister verlangt immer zwei Geiseln – eine kleine Gruppe kommt nicht weiter."
 msgstr "The master always demands two hostages - a small party cannot go on."
 
-#: rules/rule_options.gd:1130
+#: rules/rule_options.gd:1137
 msgid "Der Meister verlangt weniger Geiseln, wenn die Gruppe klein ist; ein einzelner Held hinterlegt Geld."
 msgstr "The master demands fewer hostages if the party is small; a lone hero leaves money as a pledge."
 
-#: rules/rule_options.gd:1132
+#: rules/rule_options.gd:1139
 msgid "Eine wichtige Fälschung ist nicht als solche zu erkennen."
 msgstr "An important forgery cannot be recognised as such."
 
-#: rules/rule_options.gd:1133
+#: rules/rule_options.gd:1140
 msgid "Eine wichtige Fälschung kann ein kundiger Held beim Aufheben erkennen."
 msgstr "A knowledgeable hero can recognise an important forgery when picking it up."
 
-#: rules/rule_options.gd:1135
+#: rules/rule_options.gd:1142
 msgid "Einen gesuchten Mann findet man nur, wenn man zufällig am richtigen Ort ist."
 msgstr "A wanted man can only be found by happening to be in the right place."
 
-#: rules/rule_options.gd:1136
+#: rules/rule_options.gd:1143
 msgid "Einen gesuchten Mann kann man in der Stadt erfragen; manche wissen, wo er abends trinkt."
 msgstr "You can ask around town about a wanted man; some know where he drinks in the evenings."
 
-#: rules/rule_options.gd:1138
+#: rules/rule_options.gd:1145
 msgid "Wer den gesuchten Mann verscheucht, muss einige Tage warten, bis er wiederkommt – die Frist läuft weiter."
 msgstr "Whoever scares off the wanted man has to wait a few days until he returns - the deadline keeps running."
 
-#: rules/rule_options.gd:1139
+#: rules/rule_options.gd:1146
 msgid "Der gesuchte Mann kommt jeden Abend wieder."
 msgstr "The wanted man comes back every evening."
 
-#: rules/rule_options.gd:1141
+#: rules/rule_options.gd:1148
 msgid "Wer zu früh an eine bestimmte Tür klopft, kommt nicht wieder hinein."
 msgstr "Whoever knocks on a certain door too early cannot get in again."
 
-#: rules/rule_options.gd:1142
+#: rules/rule_options.gd:1149
 msgid "Wer zu früh an eine bestimmte Tür klopft, kann später einbrechen."
 msgstr "Whoever knocks on a certain door too early can break in later."
 
-#: rules/rule_options.gd:1144
+#: rules/rule_options.gd:1151
 msgid "Ein kundiger Mann gibt nur wenige Male Auskunft."
 msgstr "A knowledgeable man gives information only a few times."
 
-#: rules/rule_options.gd:1145
+#: rules/rule_options.gd:1152
 msgid "Ein kundiger Mann gibt Auskunft, solange man zahlt."
 msgstr "A knowledgeable man gives information as long as you pay."
 
-#: rules/rule_options.gd:1147
+#: rules/rule_options.gd:1154
 msgid "Wer in Gashok den Falschen tötet, wird gerichtet, wenn er seine Unschuld nicht beweisen kann."
 msgstr "Whoever kills the wrong man in Gashok is executed unless he can prove his innocence."
 
-#: rules/rule_options.gd:1148
+#: rules/rule_options.gd:1155
 msgid "Wer in Gashok den Falschen tötet, wird verprügelt, ausgeraubt und ausgesperrt, bis er seine Unschuld beweist."
 msgstr "Whoever kills the wrong man in Gashok is beaten, robbed and shut out until he proves his innocence."
 
-#: rules/rule_options.gd:1150
+#: rules/rule_options.gd:1157
 msgid "Wer geliehene Ausrüstung verliert, kommt nie wieder heraus."
 msgstr "Whoever loses borrowed equipment never gets out again."
 
-#: rules/rule_options.gd:1151
+#: rules/rule_options.gd:1158
 msgid "Wer geliehene Ausrüstung verliert, kommt trotzdem heraus, wenn er den Rest zurückgibt."
 msgstr "Whoever loses borrowed equipment still gets out by returning the rest."
 
-#: rules/rule_options.gd:1153
+#: rules/rule_options.gd:1160
 msgid "Wer unhöflich zu einem Kobold ist, kann an einem Ort landen, aus dem nur Magie herausführt."
 msgstr "Whoever is rude to a kobold may end up in a place only magic leads out of."
 
-#: rules/rule_options.gd:1154
+#: rules/rule_options.gd:1161
 msgid "Wer unhöflich zu einem Kobold ist, wird verstreut, landet aber nie an einem Ort ohne Ausgang."
 msgstr "Whoever is rude to a kobold is scattered, but never ends up in a place without an exit."
 
-#: rules/rule_options.gd:1156
+#: rules/rule_options.gd:1163
 msgid "Wer ein Dorf beleidigt, mit dem spricht es nie wieder."
 msgstr "Whoever insults a village is never spoken to again."
 
-#: rules/rule_options.gd:1157
+#: rules/rule_options.gd:1164
 msgid "Wer ein Dorf beleidigt, dem verzeiht es, wenn er ihm trotzdem hilft."
 msgstr "Whoever insults a village is forgiven if he helps it anyway."
 
-#: rules/rule_options.gd:579
+#: rules/rule_options.gd:582
 #: ui/character_generation/character_generation.gd:50
 #: ui/menus/options_menu.gd:61
 #: ui/menus/rules_help.gd:69
 msgid "Kampf"
 msgstr "Combat"
 
-#: rules/rule_options.gd:580
+#: rules/rule_options.gd:583
 msgid "Angriff und Abwehr"
 msgstr "Attack and defence"
 
-#: rules/rule_options.gd:581
+#: rules/rule_options.gd:584
 #: ui/menus/class_equipment.gd:10
 msgid "Waffen"
 msgstr "Weapons"
 
-#: rules/rule_options.gd:582
+#: rules/rule_options.gd:585
 msgid "Kampfzauber"
 msgstr "Combat spells"
 
-#: rules/rule_options.gd:586
+#: rules/rule_options.gd:589
 msgid "Heilkunde"
 msgstr "Healing Arts"
 
-#: rules/rule_options.gd:587
-#: rules/rule_options.gd:595
+#: rules/rule_options.gd:590
+#: rules/rule_options.gd:598
 msgid "Helden"
 msgstr "Heroes"
 
-#: rules/rule_options.gd:588
+#: rules/rule_options.gd:591
 #: world/diary.gd:38
 msgid "Gegner"
 msgstr "Enemies"
 
-#: rules/rule_options.gd:589
+#: rules/rule_options.gd:592
 msgid "Kampffeld"
 msgstr "Battlefield"
 
-#: rules/rule_options.gd:592
+#: rules/rule_options.gd:595
 msgid "Proben und Würfel"
 msgstr "Checks and dice"
 
-#: rules/rule_options.gd:593
+#: rules/rule_options.gd:596
 msgid "Erfolg und Misserfolg"
 msgstr "Success and failure"
 
-#: rules/rule_options.gd:596
+#: rules/rule_options.gd:599
 msgid "Erschaffung"
 msgstr "Creation"
 
-#: rules/rule_options.gd:598
+#: rules/rule_options.gd:601
 msgid "Steigern"
 msgstr "Advancement"
 
-#: rules/rule_options.gd:600
+#: rules/rule_options.gd:603
 #: ui/character_generation/CharacterGeneration.tscn:556
 #: ui/character_generation/CreationListPage.tscn:43
 #: ui/screens/CharacterScreen.tscn:1688
 msgid "Talente"
 msgstr "Skills"
 
-#: rules/rule_options.gd:601
+#: rules/rule_options.gd:604
 #: ui/menus/rules_help.gd:63
 msgid "Traglast"
 msgstr "Carrying capacity"
 
-#: rules/rule_options.gd:602
+#: rules/rule_options.gd:605
 msgid "Krankheiten und Zustände"
 msgstr "Diseases and conditions"
 
-#: rules/rule_options.gd:604
+#: rules/rule_options.gd:607
 msgid "Begleiter"
 msgstr "Companions"
 
-#: rules/rule_options.gd:605
+#: rules/rule_options.gd:608
 msgid "Import aus der Schicksalsklinge"
 msgstr "Import from Blade of Destiny"
 
-#: rules/rule_options.gd:607
+#: rules/rule_options.gd:610
 #: ui/menus/rules_help.gd:77
 msgid "Magie"
 msgstr "Magic"
 
-#: rules/rule_options.gd:608
+#: rules/rule_options.gd:611
 msgid "Magierstab"
 msgstr "Magician's staff"
 
-#: rules/rule_options.gd:609
+#: rules/rule_options.gd:612
 msgid "Sprüche und Meditation"
 msgstr "Spells and meditation"
 
-#: rules/rule_options.gd:610
+#: rules/rule_options.gd:613
 #: ui/character_generation/portrait_picker.gd:24
 msgid "Hexen"
 msgstr "Witches"
 
-#: rules/rule_options.gd:611
+#: rules/rule_options.gd:614
 msgid "Mehr Inhalt"
 msgstr "More content"
 
-#: rules/rule_options.gd:612
+#: rules/rule_options.gd:615
 #: ui/character_generation/portrait_picker.gd:25
 msgid "Druiden"
 msgstr "Druids"
 
-#: rules/rule_options.gd:613
+#: rules/rule_options.gd:616
 msgid "Kräuter"
 msgstr "Herbs"
 
-#: rules/rule_options.gd:615
+#: rules/rule_options.gd:618
 msgid "Gegenstände"
 msgstr "Items"
 
-#: rules/rule_options.gd:616
+#: rules/rule_options.gd:619
 msgid "Besondere Gegenstände"
 msgstr "Special items"
 
-#: rules/rule_options.gd:618
+#: rules/rule_options.gd:621
 msgid "Gepäck"
 msgstr "Luggage"
 
-#: rules/rule_options.gd:620
+#: rules/rule_options.gd:623
 msgid "Städte und Gebäude"
 msgstr "Towns and buildings"
 
-#: rules/rule_options.gd:621
+#: rules/rule_options.gd:624
 msgid "Läden"
 msgstr "Shops"
 
-#: rules/rule_options.gd:622
+#: rules/rule_options.gd:625
 msgid "Tempel"
 msgstr "Temples"
 
-#: rules/rule_options.gd:623
+#: rules/rule_options.gd:626
 msgid "Schmieden"
 msgstr "Smithies"
 
-#: rules/rule_options.gd:624
+#: rules/rule_options.gd:627
 msgid "Tavernen"
 msgstr "Taverns"
 
-#: rules/rule_options.gd:625
+#: rules/rule_options.gd:628
 msgid "Weitere Häuser"
 msgstr "Other buildings"
 
-#: rules/rule_options.gd:626
+#: rules/rule_options.gd:629
 msgid "Lagerhäuser"
 msgstr "Warehouses"
 
-#: rules/rule_options.gd:627
+#: rules/rule_options.gd:630
 msgid "Stadtgarde"
 msgstr "City guard"
 
-#: rules/rule_options.gd:629
+#: rules/rule_options.gd:632
 msgid "Reise und Lager"
 msgstr "Travel and camp"
 
-#: rules/rule_options.gd:630
+#: rules/rule_options.gd:633
 msgid "Eilmarsch"
 msgstr "Forced march"
 
-#: rules/rule_options.gd:631
+#: rules/rule_options.gd:634
 #: ui/menus/rules_help.gd:56
 msgid "Lager"
 msgstr "Camp"
 
-#: rules/rule_options.gd:632
+#: rules/rule_options.gd:635
 msgid "Zufallsbegegnungen"
 msgstr "Random encounters"
 
-#: rules/rule_options.gd:635
+#: rules/rule_options.gd:638
 #: world/diary.gd:35
 msgid "Würfelprotokoll"
 msgstr "Dice log"
 
-#: rules/rule_options.gd:644
+#: rules/rule_options.gd:647
 msgid "Attacke-Bonus der Helden im Nahkampf"
 msgstr "Heroes' melee attack bonus"
 
-#: rules/rule_options.gd:645
+#: rules/rule_options.gd:648
 msgid "Zauber Gardianum"
 msgstr "Gardianum spell"
 
-#: rules/rule_options.gd:646
+#: rules/rule_options.gd:649
 msgid "Zauber Blitz"
 msgstr "Spell Lightning"
 
-#: rules/rule_options.gd:647
+#: rules/rule_options.gd:650
 msgid "Angriff auf bezauberte und beschworene Wesen"
 msgstr "Attacking enchanted and summoned creatures"
 
-#: rules/rule_options.gd:648
+#: rules/rule_options.gd:651
 msgid "Mehrere Beherrschungszauber auf einem Ziel"
 msgstr "Several control spells on one target"
 
-#: rules/rule_options.gd:649
+#: rules/rule_options.gd:652
 msgid "Zauber Große Verwirrung"
 msgstr "The spell Confusion"
 
-#: rules/rule_options.gd:650
+#: rules/rule_options.gd:653
 msgid "Zauber Skelettarius"
 msgstr "The spell Skeletarius"
 
-#: rules/rule_options.gd:651
+#: rules/rule_options.gd:654
 msgid "Grundwert der Attacke"
 msgstr "Base attack value"
 
-#: rules/rule_options.gd:652
+#: rules/rule_options.gd:655
 msgid "Zwei Einsen bei Talent- und Zauberproben"
 msgstr "Two ones in skill and spell tests"
 
-#: rules/rule_options.gd:653
+#: rules/rule_options.gd:656
 msgid "Schaden des Wurfdolchs"
 msgstr "Throwing dagger damage"
 
-#: rules/rule_options.gd:654
+#: rules/rule_options.gd:657
 msgid "Kampfverhalten der Gegner"
 msgstr "Opponents' combat behaviour"
 
-#: rules/rule_options.gd:655
+#: rules/rule_options.gd:658
 msgid "Zauber Ecliptifactus"
 msgstr "Ecliptifactus spell"
 
-#: rules/rule_options.gd:656
+#: rules/rule_options.gd:659
 msgid "Kampfbefehl „Sichern“"
 msgstr "Combat command \"Guard\""
 
-#: rules/rule_options.gd:657
+#: rules/rule_options.gd:660
 msgid "Eine Eins bei Eigenschaftsproben"
 msgstr "A one in attribute tests"
 
-#: rules/rule_options.gd:658
+#: rules/rule_options.gd:661
 msgid "Proben, die um genau einen Punkt verfehlt werden"
 msgstr "Tests missed by exactly one point"
 
-#: rules/rule_options.gd:659
+#: rules/rule_options.gd:662
 msgid "Steigern durch den Computer"
 msgstr "Increases by the computer"
 
-#: rules/rule_options.gd:660
+#: rules/rule_options.gd:663
 msgid "Zauberliste neuer Magier, wenn der Computer verteilt"
 msgstr "Spell list of new magicians when the computer distributes"
 
-#: rules/rule_options.gd:661
+#: rules/rule_options.gd:664
 msgid "Talente steigern bei der Erschaffung"
 msgstr "Increasing skills during character creation"
 
-#: rules/rule_options.gd:662
+#: rules/rule_options.gd:665
 msgid "Tollwütigen Helden beruhigen"
 msgstr "Calming a rabid hero"
 
-#: rules/rule_options.gd:663
+#: rules/rule_options.gd:666
 msgid "Schlüsselbund"
 msgstr "Key ring"
 
-#: rules/rule_options.gd:664
+#: rules/rule_options.gd:667
 msgid "Rabatt durch den Magierstab (ab Stufe 4)"
 msgstr "Discount from the magician's staff (from level 4)"
 
-#: rules/rule_options.gd:665
+#: rules/rule_options.gd:668
 msgid "Probe für den zweiten Stabzauber"
 msgstr "Test for the second staff spell"
 
-#: rules/rule_options.gd:666
+#: rules/rule_options.gd:669
 msgid "Zauber Hexenspeichel"
 msgstr "Witch Spit spell"
 
-#: rules/rule_options.gd:667
+#: rules/rule_options.gd:670
 msgid "Einkauf, wenn die Gruppe nicht alles tragen kann"
 msgstr "Shopping when the party cannot carry everything"
 
-#: rules/rule_options.gd:668
+#: rules/rule_options.gd:671
 msgid "Ingerimms Wunder im Tempel"
 msgstr "Ingerimm's miracle in the temple"
 
-#: rules/rule_options.gd:669
+#: rules/rule_options.gd:672
 msgid "Talent Tanzen in der Taverne"
 msgstr "Dance skill in the tavern"
 
-#: rules/rule_options.gd:670
+#: rules/rule_options.gd:673
 msgid "Preis fürs Amüsieren"
 msgstr "Price of amusement"
 
-#: rules/rule_options.gd:671
+#: rules/rule_options.gd:674
 msgid "Übernachten nach Mitternacht"
 msgstr "Staying the night after midnight"
 
-#: rules/rule_options.gd:672
+#: rules/rule_options.gd:675
 msgid "Kosten im Lagerhaus"
 msgstr "Warehouse fees"
 
-#: rules/rule_options.gd:673
+#: rules/rule_options.gd:676
 msgid "Ware länger als ein Jahr im Lagerhaus"
 msgstr "Goods stored in the warehouse for over a year"
 
-#: rules/rule_options.gd:674
+#: rules/rule_options.gd:677
 msgid "Einnahmen aus Taschendiebstahl, Falschspiel und Auftritten"
 msgstr "Income from pickpocketing, cheating and performances"
 
-#: rules/rule_options.gd:675
+#: rules/rule_options.gd:678
 msgid "Eilmarsch auf der Reise"
 msgstr "Forced march while travelling"
 
-#: rules/rule_options.gd:676
+#: rules/rule_options.gd:679
 msgid "Riesenbremsen auf der Reise"
 msgstr "Giant horseflies while travelling"
 
-#: rules/rule_options.gd:677
+#: rules/rule_options.gd:680
 msgid "Würfeln bei der Erschaffung"
 msgstr "Rolling during character creation"
 
-#: rules/rule_options.gd:678
+#: rules/rule_options.gd:681
 msgid "Traglast der Helden"
 msgstr "Heroes' carrying capacity"
 
-#: rules/rule_options.gd:679
+#: rules/rule_options.gd:682
 msgid "Heptagon misslingt mit einer 6"
 msgstr "Heptagon fails with a 6"
 
-#: rules/rule_options.gd:680
+#: rules/rule_options.gd:683
 msgid "Eilmarsch, der nicht möglich ist"
 msgstr "Forced march that is not possible"
 
-#: rules/rule_options.gd:681
+#: rules/rule_options.gd:684
 msgid "Würfel beim Steigern von Talenten und Zaubern"
 msgstr "Dice when increasing skills and spells"
 
-#: rules/rule_options.gd:682
+#: rules/rule_options.gd:685
 msgid "Gute Eigenschaften umverteilen bei der Erschaffung"
 msgstr "Redistributing positive attributes during character creation"
 
-#: rules/rule_options.gd:683
+#: rules/rule_options.gd:686
 msgid "Vindaria Egelbronn in Lowangen"
 msgstr "Vindaria Leechbronn in Lowangen"
 
-#: rules/rule_options.gd:684
+#: rules/rule_options.gd:687
 msgid "Spenden an den Magistrat von Lowangen"
 msgstr "Donations to the Magistrate of Lowangen"
 
-#: rules/rule_options.gd:685
+#: rules/rule_options.gd:688
 msgid "Rückkehr zu Meister Eolan nach einem Verrat"
 msgstr "Returning to Master Eolan after a betrayal"
 
-#: rules/rule_options.gd:686
+#: rules/rule_options.gd:689
 msgid "Zwei Geheimwände nahe beieinander"
 msgstr "Two secret walls close together"
 
-#: rules/rule_options.gd:687
+#: rules/rule_options.gd:690
 msgid "Eine von drei Fallen in einem Gang"
 msgstr "One of three traps in a corridor"
 
-#: rules/rule_options.gd:688
+#: rules/rule_options.gd:691
 msgid "Alarm in einer Festung"
 msgstr "Alarm in a fortress"
 
-#: rules/rule_options.gd:689
+#: rules/rule_options.gd:692
 msgid "Eine Bodenplatte neben einer Falle"
 msgstr "A floor plate next to a trap"
 
-#: rules/rule_options.gd:690
+#: rules/rule_options.gd:693
 msgid "Gefundenes, wenn das Gepäck voll ist"
 msgstr "Finds when the packs are full"
 
-#: rules/rule_options.gd:691
+#: rules/rule_options.gd:694
 msgid "Kampftalent steigern beim Stufenaufstieg"
 msgstr "Increasing a combat skill on level-up"
 
-#: rules/rule_options.gd:692
+#: rules/rule_options.gd:695
 msgid "Zerbrochene Rüstung beim Schmied"
 msgstr "Broken armour at the smith"
 
-#: rules/rule_options.gd:693
+#: rules/rule_options.gd:696
 msgid "Magieresistenz der Begleiter"
 msgstr "Companions' magic resistance"
 
-#: rules/rule_options.gd:694
+#: rules/rule_options.gd:697
 msgid "Der versteinerte Begleiter im Endkampf"
 msgstr "The petrified companion in the final battle"
 
-#: rules/rule_options.gd:695
+#: rules/rule_options.gd:698
 msgid "Überfälle auf winterlichen Wegen"
 msgstr "Ambushes on winter roads"
 
-#: rules/rule_options.gd:696
+#: rules/rule_options.gd:699
 msgid "Vereiste Stellen"
 msgstr "Icy patches"
 
-#: rules/rule_options.gd:697
+#: rules/rule_options.gd:700
 msgid "Schwere Becken verschieben"
 msgstr "Moving heavy basins"
 
-#: rules/rule_options.gd:698
+#: rules/rule_options.gd:701
 msgid "Nächte im Freien in Städten"
 msgstr "Nights in the open in towns"
 
-#: rules/rule_options.gd:699
+#: rules/rule_options.gd:702
 msgid "Ruß im Gesicht"
 msgstr "Soot on the face"
 
-#: rules/rule_options.gd:700
+#: rules/rule_options.gd:703
 msgid "Kräuter gegen Magie"
 msgstr "Herbs against magic"
 
-#: rules/rule_options.gd:701
+#: rules/rule_options.gd:704
 msgid "Eine Urkunde für Spender"
 msgstr "A certificate for donors"
 
-#: rules/rule_options.gd:702
+#: rules/rule_options.gd:705
 msgid "Sackgassen entschärfen (alle unten)"
 msgstr "Defuse dead ends (all below)"
 
-#: rules/rule_options.gd:703
+#: rules/rule_options.gd:706
 msgid "Ausgang aus dem Phex-Tempel"
 msgstr "Exit from the Temple of Phex"
 
-#: rules/rule_options.gd:704
+#: rules/rule_options.gd:707
 msgid "Nach dem Angriff auf Hensger"
 msgstr "After the attack on Hensger"
 
-#: rules/rule_options.gd:705
+#: rules/rule_options.gd:708
 msgid "Dragans Auskunft über Jandora"
 msgstr "Dragan's information about Jandora"
 
-#: rules/rule_options.gd:706
+#: rules/rule_options.gd:709
 msgid "Falkert und Dragans Auskunft"
 msgstr "Falkert and Dragan's information"
-
-#: rules/rule_options.gd:707
-msgid "Geiseln in der Ordensburg"
-msgstr "Hostages in the order's castle"
-
-#: rules/rule_options.gd:708
-msgid "Der falsche Salamanderstein"
-msgstr "The fake Salamanderstone"
-
-#: rules/rule_options.gd:709
-msgid "Wo steckt Gavron?"
-msgstr "Where is Gavron?"
 
 #: rules/rule_options.gd:71
 #: rules/rule_options.gd:76
@@ -10873,44 +10889,44 @@ msgid "Wer Meister Eolan anlügt, ertappt wird und aus der Ordensburg flieht, wi
 msgstr "Whoever lies to Master Eolan, is caught and flees the castle of the Grey Staves is received on the next visit as if nothing had happened – the punishment the game contains for this never occurs."
 
 #: rules/rule_options.gd:710
+msgid "Geiseln in der Ordensburg"
+msgstr "Hostages in the order's castle"
+
+#: rules/rule_options.gd:711
+msgid "Der falsche Salamanderstein"
+msgstr "The fake Salamanderstone"
+
+#: rules/rule_options.gd:712
+msgid "Wo steckt Gavron?"
+msgstr "Where is Gavron?"
+
+#: rules/rule_options.gd:713
 msgid "Gavron in der Taverne"
 msgstr "Gavron in the tavern"
 
-#: rules/rule_options.gd:711
+#: rules/rule_options.gd:714
 msgid "Ailians Tür"
 msgstr "Ailian's door"
 
-#: rules/rule_options.gd:712
+#: rules/rule_options.gd:715
 msgid "Besuche bei Valpor"
 msgstr "Visits to Valpor"
 
-#: rules/rule_options.gd:713
+#: rules/rule_options.gd:716
 msgid "Der Lynchmob in Gashok"
 msgstr "The lynch mob in Gashok"
 
-#: rules/rule_options.gd:714
+#: rules/rule_options.gd:717
 msgid "Das Lederzeug in der Binge"
 msgstr "The leather gear in the mine"
 
-#: rules/rule_options.gd:715
+#: rules/rule_options.gd:718
 msgid "Der Kobold in der Binge"
 msgstr "The kobold in the mine"
 
-#: rules/rule_options.gd:716
+#: rules/rule_options.gd:719
 msgid "Das Echsendorf"
 msgstr "The lizard village"
-
-#: rules/rule_options.gd:717
-msgid "Geld importierter Helden"
-msgstr "Money of imported heroes"
-
-#: rules/rule_options.gd:718
-msgid "Zauber Armatrutz mehrfach"
-msgstr "Magic Armor cast repeatedly"
-
-#: rules/rule_options.gd:719
-msgid "Wachen im Lager"
-msgstr "Guards in camp"
 
 #: rules/rule_options.gd:72
 msgid "DSA2 wie gemeint"
@@ -10921,44 +10937,44 @@ msgid "Kehrt die Gruppe nach dieser Flucht zurück, wird sie umzingelt und einge
 msgstr "If the party returns after this escape, it is surrounded and imprisoned: the game is lost."
 
 #: rules/rule_options.gd:720
+msgid "Geld importierter Helden"
+msgstr "Money of imported heroes"
+
+#: rules/rule_options.gd:721
+msgid "Zauber Armatrutz mehrfach"
+msgstr "Magic Armor cast repeatedly"
+
+#: rules/rule_options.gd:722
+msgid "Wachen im Lager"
+msgstr "Guards in camp"
+
+#: rules/rule_options.gd:723
 msgid "Talent Reiten bei den Steppenrindern"
 msgstr "Riding skill with the steppe cattle"
 
-#: rules/rule_options.gd:721
+#: rules/rule_options.gd:724
 msgid "Leihgabe der Rondra"
 msgstr "Rondra's loan"
 
-#: rules/rule_options.gd:722
+#: rules/rule_options.gd:725
 msgid "Rondra-Geweihte für erfahrene Gruppen"
 msgstr "Rondra priestess for experienced parties"
 
-#: rules/rule_options.gd:723
+#: rules/rule_options.gd:726
 msgid "Bleibende Krankheitsschäden"
 msgstr "Lasting damage from diseases"
 
-#: rules/rule_options.gd:724
+#: rules/rule_options.gd:727
 msgid "Hexe im Sumpf"
 msgstr "Witch in the swamp"
 
-#: rules/rule_options.gd:725
+#: rules/rule_options.gd:728
 msgid "Warnung vor dem Orklager"
 msgstr "Warning before the orc camp"
 
-#: rules/rule_options.gd:726
+#: rules/rule_options.gd:729
 msgid "Mondsichelamulett"
 msgstr "Crescent moon amulet"
-
-#: rules/rule_options.gd:727
-msgid "Amulette und Ringe anlegen"
-msgstr "Wearing amulets and rings"
-
-#: rules/rule_options.gd:728
-msgid "Würfe außerhalb des Kampfs"
-msgstr "Rolls outside combat"
-
-#: rules/rule_options.gd:729
-msgid "Aufwachen nach dem Hungern"
-msgstr "Waking up after starving"
 
 #: rules/rule_options.gd:73
 msgid "Kehrt die Gruppe zurück, wird sie umzingelt: Sie kann kämpfen, sich ergeben (Keller, Fesseln abstreifen, Flucht durch einen alten Gang) oder Geld und Ausrüstung abgeben und gehen. Kein Spielende."
@@ -10975,164 +10991,164 @@ msgid "Modern"
 msgstr "Modern"
 
 #: rules/rule_options.gd:730
+msgid "Amulette und Ringe anlegen"
+msgstr "Wearing amulets and rings"
+
+#: rules/rule_options.gd:731
+msgid "Würfe außerhalb des Kampfs"
+msgstr "Rolls outside combat"
+
+#: rules/rule_options.gd:732
+msgid "Aufwachen nach dem Hungern"
+msgstr "Waking up after starving"
+
+#: rules/rule_options.gd:733
 msgid "Amulettteile im Tempel des Namenlosen"
 msgstr "Amulet pieces in the Temple of the Nameless One"
 
-#: rules/rule_options.gd:731
+#: rules/rule_options.gd:734
 msgid "Wellen der Schwarzmagier"
 msgstr "Waves of the black mages"
 
-#: rules/rule_options.gd:732
+#: rules/rule_options.gd:735
 msgid "Abenteuerpunkte für den Drachen"
 msgstr "Adventure points for the dragon"
 
-#: rules/rule_options.gd:733
+#: rules/rule_options.gd:736
 msgid "Araxgift"
 msgstr "Arax poison"
 
-#: rules/rule_options.gd:734
+#: rules/rule_options.gd:737
 msgid "Gunst der Götter im Tempel erfragen"
 msgstr "Ask about the gods' favour in the temple"
 
-#: rules/rule_options.gd:735
+#: rules/rule_options.gd:738
 msgid "Wirkung erkannter Zaubergegenstände"
 msgstr "Effect of identified magic items"
 
-#: rules/rule_options.gd:736
+#: rules/rule_options.gd:739
 msgid "Hesindes Wunder"
 msgstr "Hesinde's miracles"
 
-#: rules/rule_options.gd:737
+#: rules/rule_options.gd:740
 msgid "Wunden heilen, Klarum Purum, Anti-Krankheitselixier"
 msgstr "Treat Wounds, Klarum Purum, anti-disease elixir"
 
-#: rules/rule_options.gd:738
+#: rules/rule_options.gd:741
 msgid "Druiden und die Natur"
 msgstr "Druids and nature"
 
-#: rules/rule_options.gd:739
+#: rules/rule_options.gd:742
 msgid "Dolch und Sichel der Druiden"
 msgstr "Druids’ dagger and sickle"
 
-#: rules/rule_options.gd:740
+#: rules/rule_options.gd:743
 msgid "Sofortiger Tod in Fallen und Gefahren"
 msgstr "Instant death in traps and hazards"
 
-#: rules/rule_options.gd:741
+#: rules/rule_options.gd:744
 msgid "Feueramulett, rotes Amulett, Speer, Zwergengoldschlüssel"
 msgstr "Fire amulet, red amulet, spear, dwarf gold key"
 
-#: rules/rule_options.gd:742
+#: rules/rule_options.gd:745
 msgid "Verlassenes Haus im Sumpf"
 msgstr "Abandoned house in the swamp"
 
-#: rules/rule_options.gd:743
+#: rules/rule_options.gd:746
 msgid "Kämpfe gegen Bären"
 msgstr "Fights against bears"
 
-#: rules/rule_options.gd:744
+#: rules/rule_options.gd:747
 msgid "Neue Gegner"
 msgstr "New enemies"
 
-#: rules/rule_options.gd:745
+#: rules/rule_options.gd:748
 msgid "Neue Dekorationen"
 msgstr "New Decorations"
 
-#: rules/rule_options.gd:746
+#: rules/rule_options.gd:749
 msgid "Wasser auf Kampffeldern"
 msgstr "Water on Battlefields"
 
-#: rules/rule_options.gd:747
+#: rules/rule_options.gd:750
 msgid "Wettereffekte im Kampf"
 msgstr "Weather effects in combat"
 
-#: rules/rule_options.gd:748
+#: rules/rule_options.gd:751
 msgid "Erweiterte Kampffelder (experimentell)"
 msgstr "Extended battlefields (experimental)"
 
-#: rules/rule_options.gd:749
+#: rules/rule_options.gd:752
 msgid "Rand der erweiterten Kampffelder"
 msgstr "Edge of the extended battlefields"
 
-#: rules/rule_options.gd:750
+#: rules/rule_options.gd:753
 msgid "Wasser als Eis im Winterkampf"
 msgstr "Water as ice in winter combat"
 
-#: rules/rule_options.gd:751
+#: rules/rule_options.gd:754
 msgid "Tavernenraufereien"
 msgstr "Tavern brawls"
 
-#: rules/rule_options.gd:753
+#: rules/rule_options.gd:756
 msgid "Panik bei schweren Wunden"
 msgstr "Panic when badly wounded"
 
-#: rules/rule_options.gd:754
+#: rules/rule_options.gd:757
+msgid "Moral der Gegner"
+msgstr "Enemy morale"
+
+#: rules/rule_options.gd:758
 msgid "Gegenstände während des Kampfes einsammelbar"
 msgstr "Items can be picked up during a fight"
 
-#: rules/rule_options.gd:755
+#: rules/rule_options.gd:759
 msgid "Flug auf dem Hexenbesen"
 msgstr "Flying on the witch’s broom"
-
-#: rules/rule_options.gd:756
-msgid "Verfolger des Salamandersteins"
-msgstr "Pursuers of the salamander stone"
-
-#: rules/rule_options.gd:757
-msgid "Zusätzliche Talent- und Zauberproben (mehr Content)"
-msgstr "Additional skill and spell checks (more content)"
-
-#: rules/rule_options.gd:758
-msgid "Exposami spürt lebende Wesen"
-msgstr "Exposami senses living beings"
-
-#: rules/rule_options.gd:759
-msgid "Hexenfluch Hagelschlag statt Mutabili"
-msgstr "Witch curse Hailstorm instead of Mutabili"
 
 #: rules/rule_options.gd:76
 msgid "Der Zauber kostet Astralenergie, der Schutzschild wird aber nie benutzt – er schützt vor nichts."
 msgstr "The spell costs Astral Points, but the protective shield is never used – it protects against nothing."
 
 #: rules/rule_options.gd:760
+msgid "Verfolger des Salamandersteins"
+msgstr "Pursuers of the salamander stone"
+
+#: rules/rule_options.gd:761
+msgid "Zusätzliche Talent- und Zauberproben (mehr Content)"
+msgstr "Additional skill and spell checks (more content)"
+
+#: rules/rule_options.gd:762
+msgid "Exposami spürt lebende Wesen"
+msgstr "Exposami senses living beings"
+
+#: rules/rule_options.gd:763
+msgid "Hexenfluch Hagelschlag statt Mutabili"
+msgstr "Witch curse Hailstorm instead of Mutabili"
+
+#: rules/rule_options.gd:764
 msgid "Abenteuerpunkte für entkommene Gegner"
 msgstr "Adventure points for escaped enemies"
 
-#: rules/rule_options.gd:761
+#: rules/rule_options.gd:765
 msgid "Hinweise zu Gegenständen"
 msgstr "Hints about items"
 
-#: rules/rule_options.gd:762
+#: rules/rule_options.gd:766
 msgid "Kraftgürtel"
 msgstr "Girdle of Might"
 
-#: rules/rule_options.gd:763
+#: rules/rule_options.gd:767
 msgid "Shurinknollengift"
 msgstr "Shurin bulb poison"
 
-#: rules/rule_options.gd:764
+#: rules/rule_options.gd:768
 msgid "Dumpfschädel und Blaue Keuche"
 msgstr "Numbskull and Blue Cough"
 
-#: rules/rule_options.gd:765
+#: rules/rule_options.gd:769
 msgid "Meditation mit wenig Lebensenergie"
 msgstr "Meditation with little life energy"
-
-#: rules/rule_options.gd:766
-msgid "Zauber Nihilatio Gravitas"
-msgstr "Nihilatio spell"
-
-#: rules/rule_options.gd:767
-msgid "Zauber Spurlos trittlos fährtenlos"
-msgstr "Without a Trace spell"
-
-#: rules/rule_options.gd:768
-msgid "Zauber steigern durch den Computer (Hexe, Druide)"
-msgstr "Spell increases by the computer (witch, druid)"
-
-#: rules/rule_options.gd:769
-msgid "Axt aus dem Zwergengrab in der Binge"
-msgstr "Axe from the dwarf grave in the mine"
 
 #: rules/rule_options.gd:77
 msgid "Der Schild schützt alle Helden, wo sie auch stehen, wie in der Schicksalsklinge: Er fängt magischen Schaden ab (Stärke aus eingesetzter Astralenergie und Stufe), bis er aufgebraucht ist."
@@ -11143,144 +11159,152 @@ msgid "Global"
 msgstr "Global"
 
 #: rules/rule_options.gd:770
+msgid "Zauber Nihilatio Gravitas"
+msgstr "Nihilatio spell"
+
+#: rules/rule_options.gd:771
+msgid "Zauber Spurlos trittlos fährtenlos"
+msgstr "Without a Trace spell"
+
+#: rules/rule_options.gd:772
+msgid "Zauber steigern durch den Computer (Hexe, Druide)"
+msgstr "Spell increases by the computer (witch, druid)"
+
+#: rules/rule_options.gd:773
+msgid "Axt aus dem Zwergengrab in der Binge"
+msgstr "Axe from the dwarf grave in the mine"
+
+#: rules/rule_options.gd:774
 msgid "Schaden durch das Warzennashorn"
 msgstr "Damage from the wart rhino"
 
-#: rules/rule_options.gd:771
+#: rules/rule_options.gd:775
 msgid "Flucht vor der Stadtgarde"
 msgstr "Fleeing the city guard"
 
-#: rules/rule_options.gd:772
+#: rules/rule_options.gd:776
 msgid "Zufallsbegegnungen in der Steppe"
 msgstr "Random encounters in the steppe"
 
-#: rules/rule_options.gd:773
+#: rules/rule_options.gd:777
 msgid "Gegnerzahl im Dungeonlager"
 msgstr "Enemy count in dungeon camps"
 
-#: rules/rule_options.gd:774
+#: rules/rule_options.gd:778
 msgid "Kopfstoß des Drachen"
 msgstr "The dragon's head butt"
-
-#: rules/rule_options.gd:778
-msgid "Nach dem Gift kommt nur etwa alle zehn Stunden ein Punkt Körperkraft bzw. Gewandtheit zurück. Wer die Knolle in der Genesung erneut nimmt, wird nicht wieder vergiftet."
-msgstr "After the poison, a point of strength or agility only returns about every ten hours. Taking the bulb again during recovery does not poison anyone again."
-
-#: rules/rule_options.gd:779
-msgid "In der Genesung kommt jede Stunde ein Punkt zurück. Wer die Knolle erneut nimmt, wird wieder vergiftet; was noch zurückkommen soll, bleibt erhalten."
-msgstr "During recovery a point returns every hour. Taking the bulb again poisons the hero again; points still due to return are kept."
 
 #: rules/rule_options.gd:78
 msgid "Um den Zaubernden entsteht eine sichtbare Kuppel von drei Schritt (6 Felder) Radius, die mit ihm wandert. Sie fängt jeden magischen Schaden ab und schützt alles, was darin steht – auch Gegner. Die Felder darunter leuchten blau."
 msgstr "A visible dome with a radius of three paces (6 squares) forms around the caster and moves along. It absorbs all magical damage and protects everything within – enemies included. The squares beneath glow blue."
 
-#: rules/rule_options.gd:781
+#: rules/rule_options.gd:782
+msgid "Nach dem Gift kommt nur etwa alle zehn Stunden ein Punkt Körperkraft bzw. Gewandtheit zurück. Wer die Knolle in der Genesung erneut nimmt, wird nicht wieder vergiftet."
+msgstr "After the poison, a point of strength or agility only returns about every ten hours. Taking the bulb again during recovery does not poison anyone again."
+
+#: rules/rule_options.gd:783
+msgid "In der Genesung kommt jede Stunde ein Punkt zurück. Wer die Knolle erneut nimmt, wird wieder vergiftet; was noch zurückkommen soll, bleibt erhalten."
+msgstr "During recovery a point returns every hour. Taking the bulb again poisons the hero again; points still due to return are kept."
+
+#: rules/rule_options.gd:785
 msgid "Wer an Blauer Keuche leidet, steckt die Gefährten mit Dumpfschädel an; Dumpfschädel wird zu 4 % je Tag zur Blauen Keuche."
 msgstr "A hero with Blue Cough infects the companions with Numbskull; Numbskull turns into Blue Cough at 4 % per day."
 
-#: rules/rule_options.gd:782
+#: rules/rule_options.gd:786
 msgid "Blaue Keuche steckt mit Blauer Keuche an; Dumpfschädel wird zu 5 % je Tag zur Blauen Keuche."
 msgstr "Blue Cough spreads Blue Cough; Numbskull turns into Blue Cough at 5 % per day."
 
-#: rules/rule_options.gd:784
+#: rules/rule_options.gd:788
 msgid "Wer mit wenig Lebensenergie meditiert, verliert trotzdem LE und gewinnt keine Astralenergie."
 msgstr "Meditating with little life energy still costs LE and gains no astral energy."
 
-#: rules/rule_options.gd:785
+#: rules/rule_options.gd:789
 msgid "Bleibt nichts umzuwandeln, kostet die Meditation keine LE; nur der Einsatz von 1 AE ist weg."
 msgstr "If there is nothing left to convert, meditation costs no LE; only the 1 AE spent is lost."
 
-#: rules/rule_options.gd:787
+#: rules/rule_options.gd:791
 msgid "Der Zauber bietet so viele Schritt an, wie die Stufe oder die AE erlauben – das Größere, auch wenn die AE nicht reichen."
 msgstr "The spell offers as many paces as the level or the AE allow – whichever is greater, even if the AE do not suffice."
 
-#: rules/rule_options.gd:788
+#: rules/rule_options.gd:792
 msgid "Der Zauber bietet höchstens so viele Schritt an, wie Stufe und AE beide erlauben."
 msgstr "The spell offers at most as many paces as both the level and the AE allow."
 
-#: rules/rule_options.gd:790
+#: rules/rule_options.gd:794
 msgid "Spurlos trittlos fährtenlos gelingt immer, ohne Zauberprobe."
 msgstr "Without a Trace always succeeds, without a spell check."
 
-#: rules/rule_options.gd:791
+#: rules/rule_options.gd:795
 msgid "Spurlos trittlos fährtenlos braucht eine Zauberprobe wie jeder andere Spruch; misslingt sie, kostet er die halben AE."
 msgstr "Without a Trace needs a spell check like any other spell; if it fails, it costs half the AE."
 
-#: rules/rule_options.gd:793
+#: rules/rule_options.gd:797
 msgid "Steigert der Computer die Zauber einer Hexe oder eines Druiden, geht er die Listen nur zweimal durch."
 msgstr "When the computer increases the spells of a witch or druid, it goes through the lists only twice."
 
-#: rules/rule_options.gd:794
+#: rules/rule_options.gd:798
 msgid "Er geht sie dreimal durch wie bei den Elfen: eigene Sprüche, feste Liste, noch einmal die eigenen Sprüche."
 msgstr "It goes through them three times, as for elves: own spells, fixed list, own spells again."
 
-#: rules/rule_options.gd:796
+#: rules/rule_options.gd:800
 msgid "Wer die Axt aus einem Zwergengrab nehmen will, frevelt auch dann, wenn niemand Platz für sie hat."
 msgstr "Trying to take the axe from a dwarf grave is a sacrilege even if nobody has room for it."
 
-#: rules/rule_options.gd:797
+#: rules/rule_options.gd:801
 msgid "Der Frevel zählt erst, wenn die Axt im Gepäck ist; passt sie nicht, bleibt sie ohne Folgen liegen."
 msgstr "The sacrilege only counts once the axe is in the luggage; if it does not fit, it stays where it is, without consequences."
 
-#: rules/rule_options.gd:799
+#: rules/rule_options.gd:803
 msgid "Wen das Warzennashorn umrennt, der kann trotz des vorgesehenen Mindestschadens von 5 LE weniger verlieren."
 msgstr "A hero knocked down by the wart rhino can lose less than the intended minimum of 5 LE."
 
-#: rules/rule_options.gd:800
+#: rules/rule_options.gd:804
 msgid "Wer umgerannt wird, verliert immer mindestens 5 LE."
 msgstr "A hero knocked down always loses at least 5 LE."
 
-#: rules/rule_options.gd:802
+#: rules/rule_options.gd:806
 msgid "Wird die Gruppe auf der Flucht vor der Stadtgarde nur teilweise versprengt, entkommt ein Held weniger als ausgewürfelt; bei einer 1 entkommt keiner."
 msgstr "If the party is only partly scattered while fleeing the city guard, one hero fewer than rolled gets away; on a 1, nobody does."
 
-#: rules/rule_options.gd:803
+#: rules/rule_options.gd:807
 msgid "Es entkommen so viele Helden, wie ausgewürfelt wurden; die übrigen kommen in den Kerker."
 msgstr "As many heroes get away as were rolled; the rest go to jail."
 
-#: rules/rule_options.gd:805
+#: rules/rule_options.gd:809
 msgid "In der Steppe fällt jede sechste Zufallsbegegnung aus, und Orks kommen öfter als Räuber, weil sich zwei Würfelbereiche überdecken."
 msgstr "In the steppe every sixth random encounter is lost and orcs appear more often than robbers, because two dice ranges overlap."
-
-#: rules/rule_options.gd:806
-msgid "Jeder Würfelbereich hat seine Begegnung: Räuber bei 1–5, Orks bei 6–15."
-msgstr "Every dice range has its encounter: robbers on 1–5, orcs on 6–15."
-
-#: rules/rule_options.gd:808
-msgid "Beim ersten Gegnertrupp im Dungeonlager werden Mindestzahl und Anzahl mit zwei verschiedenen Würfen bestimmt."
-msgstr "For the first enemy group in a dungeon camp, the minimum and the count are set by two different rolls."
-
-#: rules/rule_options.gd:809
-msgid "Ein Wurf bestimmt beides."
-msgstr "One roll sets both."
 
 #: rules/rule_options.gd:81
 msgid "Auf dem Kampffeld ist immer gutes Wetter: kein Regen, kein Schnee."
 msgstr "The weather on the battlefield is always fine: no rain, no snow."
 
-#: rules/rule_options.gd:811
+#: rules/rule_options.gd:810
+msgid "Jeder Würfelbereich hat seine Begegnung: Räuber bei 1–5, Orks bei 6–15."
+msgstr "Every dice range has its encounter: robbers on 1–5, orcs on 6–15."
+
+#: rules/rule_options.gd:812
+msgid "Beim ersten Gegnertrupp im Dungeonlager werden Mindestzahl und Anzahl mit zwei verschiedenen Würfen bestimmt."
+msgstr "For the first enemy group in a dungeon camp, the minimum and the count are set by two different rolls."
+
+#: rules/rule_options.gd:813
+msgid "Ein Wurf bestimmt beides."
+msgstr "One roll sets both."
+
+#: rules/rule_options.gd:815
 msgid "Zielt der Drache im Endkampf mit dem Kopf auf die beiden Felder vor seinem Hals, trifft er nur das linke; wer rechts davon steht, bleibt heil."
 msgstr "When the dragon in the final battle butts at the two fields in front of its neck, it only hits the left one; whoever stands to the right stays unhurt."
 
-#: rules/rule_options.gd:812
+#: rules/rule_options.gd:816
 msgid "Der Kopfstoß trifft beide Felder."
 msgstr "The head butt hits both fields."
 
-#: rules/rule_options.gd:814
+#: rules/rule_options.gd:818
 msgid "Vor dem Heerlager der Orks vor Lowangen warnt nichts: Wer weitergeht, verliert alles Nichtmagische."
 msgstr "Nothing warns about the orc army camp outside Lowangen: whoever goes on loses everything non-magical."
 
-#: rules/rule_options.gd:815
+#: rules/rule_options.gd:819
 msgid "Bevor die Gruppe auf das Heerlager zugeht, sagt eine Warnung, was die Orks nehmen werden (mit Liste) und was bleibt (Geld, Magisches). Man kann umdrehen und Sachen einlagern."
 msgstr "Before the party approaches the army camp, a warning says what the orcs will take (with a list) and what stays (money, magical items). You can turn back and store things."
-
-#: rules/rule_options.gd:817
-msgid "Magische Amulette und Ringe wirken auch, wenn sie nur im Rucksack liegen."
-msgstr "Magic amulets and rings work even when they are only in the backpack."
-
-#: rules/rule_options.gd:818
-msgid "Magische Amulette und Ringe wirken nur, wenn sie angelegt sind – am Hals bzw. am Finger, nicht in der Hand oder im Rucksack."
-msgstr "Magic amulets and rings only work when worn – around the neck or on the finger, not in the hand or in the backpack."
 
 #: rules/rule_options.gd:82
 msgid "Im Winter liegt auf Kampffeldern in der Landschaft Schnee. Es regnet und schneit aber nicht."
@@ -11290,117 +11314,113 @@ msgstr "In winter, battlefields in the wild are covered with snow. But it neithe
 msgid "Nur Schnee"
 msgstr "Snow only"
 
-#: rules/rule_options.gd:820
+#: rules/rule_options.gd:821
+msgid "Magische Amulette und Ringe wirken auch, wenn sie nur im Rucksack liegen."
+msgstr "Magic amulets and rings work even when they are only in the backpack."
+
+#: rules/rule_options.gd:822
+msgid "Magische Amulette und Ringe wirken nur, wenn sie angelegt sind – am Hals bzw. am Finger, nicht in der Hand oder im Rucksack."
+msgstr "Magic amulets and rings only work when worn – around the neck or on the finger, not in the hand or in the backpack."
+
+#: rules/rule_options.gd:824
 msgid "Was das Spiel außerhalb des Kampfs würfelt, erfahrt Ihr nicht."
 msgstr "You are not told what the game rolls outside combat."
 
-#: rules/rule_options.gd:821
+#: rules/rule_options.gd:825
 msgid "Das Tagebuch führt ein Würfelprotokoll: Dort steht jeder Wurf außerhalb des Kampfs – Proben, Krankheiten, Wetter, Reise und Lager, auch wenn nichts geschehen ist. Vorsicht: Das verrät manches, was das Spiel sonst verschweigt."
 msgstr "The diary keeps a dice log: it lists every roll outside combat – checks, diseases, weather, travel and camp, even when nothing happened. Beware: this reveals things the game otherwise keeps secret."
 
-#: rules/rule_options.gd:823
+#: rules/rule_options.gd:827
 msgid "Das Mondsichelamulett hat keine Wirkung."
 msgstr "The crescent moon amulet has no effect."
 
-#: rules/rule_options.gd:824
+#: rules/rule_options.gd:828
 msgid "Das Mondsichelamulett gibt getragen MR +1; Hexen und Druiden bekommen dazu AE +5."
 msgstr "Worn, the crescent moon amulet gives MR +1; witches and druids also get AE +5."
-
-#: rules/rule_options.gd:826
-msgid "Ein Bewusstloser wacht erst ab 5 LE auf. Hat langes Hungern das LE-Maximum darunter gesenkt, wacht der Held nie mehr auf, bis ein Heiler den Verlust zurückgibt."
-msgstr "An unconscious hero only wakes up at 5 LE. If long starvation has pushed maximum LE below that, the hero never wakes up until a healer restores the loss."
-
-#: rules/rule_options.gd:827
-msgid "Ein Bewusstloser wacht ab der Hälfte seines erreichbaren LE-Maximums auf (höchstens 5 LE), auch wenn Hungern das Maximum gesenkt hat."
-msgstr "An unconscious hero wakes up at half of their reachable maximum LE (at most 5 LE), even if starvation has lowered the maximum."
-
-#: rules/rule_options.gd:829
-msgid "Der Sieg über den Drachen bringt 750 AP, die sich die Gruppe teilt."
-msgstr "Defeating the dragon yields 750 AP, shared by the party."
 
 #: rules/rule_options.gd:83
 msgid "Regen und Schneeflocken fallen auf das Kampffeld, Wolken werfen Schatten auf den Boden, und im Winter liegt draußen Schnee – je nachdem, wie das Wetter gerade ist."
 msgstr "Rain and snowflakes fall on the battlefield, clouds cast shadows on the ground, and in winter there is snow outdoors – depending on the current weather."
 
 #: rules/rule_options.gd:830
+msgid "Ein Bewusstloser wacht erst ab 5 LE auf. Hat langes Hungern das LE-Maximum darunter gesenkt, wacht der Held nie mehr auf, bis ein Heiler den Verlust zurückgibt."
+msgstr "An unconscious hero only wakes up at 5 LE. If long starvation has pushed maximum LE below that, the hero never wakes up until a healer restores the loss."
+
+#: rules/rule_options.gd:831
+msgid "Ein Bewusstloser wacht ab der Hälfte seines erreichbaren LE-Maximums auf (höchstens 5 LE), auch wenn Hungern das Maximum gesenkt hat."
+msgstr "An unconscious hero wakes up at half of their reachable maximum LE (at most 5 LE), even if starvation has lowered the maximum."
+
+#: rules/rule_options.gd:833
+msgid "Der Sieg über den Drachen bringt 750 AP, die sich die Gruppe teilt."
+msgstr "Defeating the dragon yields 750 AP, shared by the party."
+
+#: rules/rule_options.gd:834
 msgid "Der Sieg über den Drachen bringt jedem Helden 600 AP."
 msgstr "Defeating the dragon yields 600 AP for each hero."
 
-#: rules/rule_options.gd:832
+#: rules/rule_options.gd:836
 msgid "Araxgift lähmt den Getroffenen nur (weniger Bewegung, Attacke und Parade), Schaden macht es nicht."
 msgstr "Arax poison only paralyses its victim (less movement, attack and parry); it does no damage."
 
-#: rules/rule_options.gd:833
+#: rules/rule_options.gd:837
 msgid "Araxgift lähmt den Getroffenen und richtet dazu W6 Schaden an."
 msgstr "Arax poison paralyses its victim and also deals D6 damage."
 
-#: rules/rule_options.gd:835
+#: rules/rule_options.gd:839
 msgid "Wie die Götter zur Gruppe stehen, erfährt man nirgends."
 msgstr "There is no way to learn how the gods regard the party."
 
-#: rules/rule_options.gd:836
+#: rules/rule_options.gd:840
 msgid "Im Tempel kann man den Priester nach der Gunst seines Gottes fragen; er beschreibt sie in Worten."
 msgstr "In a temple you can ask the priest about his god's favour; he describes it in words."
 
-#: rules/rule_options.gd:838
+#: rules/rule_options.gd:842
 msgid "Gegenstände zeigen beim Ansehen nur ihre gewöhnliche Beschreibung."
 msgstr "Examining an item shows only its usual description."
 
-#: rules/rule_options.gd:839
+#: rules/rule_options.gd:843
 msgid "Gegenstände, die im Spiel einen Zweck haben, tragen beim Ansehen einen dezenten Hinweis, wozu sie gut sein könnten."
 msgstr "Items that serve a purpose in the game give a subtle hint about what they might be good for when examined."
 
-#: rules/rule_options.gd:841
+#: rules/rule_options.gd:845
 msgid "Auch ein als magisch erkannter Gegenstand zeigt beim Ansehen nur seine Beschreibung."
 msgstr "Even an item identified as magical shows only its description when examined."
 
-#: rules/rule_options.gd:842
+#: rules/rule_options.gd:846
 msgid "Hat ein Analüs einen Zaubergegenstand erkannt, steht beim Ansehen seine Wirkung; vorher nur ein Satz über sein Aussehen."
 msgstr "Once an Analüs has identified a magic item, examining it shows its effect; before that, only a sentence about its appearance."
 
-#: rules/rule_options.gd:844
+#: rules/rule_options.gd:848
 msgid "Zwei der Wunder Hesindes bewirken nichts."
 msgstr "Two of Hesinde's miracles have no effect."
 
-#: rules/rule_options.gd:845
+#: rules/rule_options.gd:849
 msgid "Hesinde schenkt mitunter Erfahrung (jeder Held bis 20 AP, höchstens einmal je Woche) oder einmal im Spiel den Zauberkundigen mehr Astralenergie (AE +W6)."
 msgstr "Hesinde sometimes grants experience (each hero up to 20 AP, at most once a week) or, once per game, more astral energy to the spellcasters (AE +D6)."
 
-#: rules/rule_options.gd:847
+#: rules/rule_options.gd:851
 msgid "Wunden heilen heilt so viele LE, wie der TaW beträgt; Klarum Purum ist gegen jedes Gift gleich leicht; das Anti-Krankheitselixier kostet 10 D."
 msgstr "Treat Wounds heals as many LP as the skill value; Klarum Purum is equally easy against every poison; the anti-disease elixir costs 10 D."
 
-#: rules/rule_options.gd:848
+#: rules/rule_options.gd:852
 msgid "Wunden heilen heilt TaW + W6 LE; Klarum Purum ist um die Stufe des stärksten Gifts erschwert (Bannstaub +15); das Anti-Krankheitselixier kostet 30 D."
 msgstr "Treat Wounds heals skill value + D6 LP; Klarum Purum is penalised by the level of the strongest poison (Bane Dust +15); the anti-disease elixir costs 30 D."
 
-#: rules/rule_options.gd:850
+#: rules/rule_options.gd:854
 msgid "Druiden dürfen weder Dolch noch Sichel führen; wie bei allen Klassen gelten die Waffenverbote des Originals."
 msgstr "Druids may use neither dagger nor sickle; as for every class, the weapon restrictions of the original apply."
 
-#: rules/rule_options.gd:851
+#: rules/rule_options.gd:855
 msgid "Druiden dürfen Dolch und Sichel führen; ihre übrigen Waffenverbote bleiben."
 msgstr "Druids may use dagger and sickle; their other weapon restrictions remain."
 
-#: rules/rule_options.gd:853
+#: rules/rule_options.gd:857
 msgid "Druiden erholen sich wie alle Zauberkundigen; der Vulkanglasdolch ist ein gewöhnlicher Dolch."
 msgstr "Druids recover like all spellcasters; the obsidian dagger is an ordinary dagger."
 
-#: rules/rule_options.gd:854
+#: rules/rule_options.gd:858
 msgid "Ein Druide gewinnt bei einer Nacht im Freien W3 + 1 AE mehr; in seiner Hand ist der Vulkanglasdolch ein magischer Ritualdolch (TP, AT, PA je +1)."
 msgstr "A druid gains D3 + 1 extra AE for a night in the open; in a druid's hand the obsidian dagger is a magical ritual dagger (DP, AT, PA +1 each)."
-
-#: rules/rule_options.gd:856
-msgid "Manche Fallen und Gefahren töten sofort: Sumpflöcher, glühende Platten und Schmiedehitze in der Binge, eine Grube, Spinnennetze, die Bärin, der Zorn der Zwerge."
-msgstr "Some traps and hazards kill instantly: bog holes, glowing plates and forge heat in the mine, a pit, spider webs, the she-bear, the wrath of the dwarves."
-
-#: rules/rule_options.gd:857
-msgid "Diese Gefahren richten schweren Schaden an, ein Held überlebt aber mit mindestens 1 LE (im Sumpf verliert er dabei seine Ausrüstung in den Händen und im Rucksack)."
-msgstr "These hazards deal heavy damage, but a hero survives with at least 1 LP (in the swamp the hero loses everything held in hand and carried in the backpack)."
-
-#: rules/rule_options.gd:859
-msgid "Das verlassene Haus im Sumpf lässt sich beliebig oft betreten; jedes Mal warten zwei Zombies – eine unerschöpfliche Quelle für Abenteuerpunkte."
-msgstr "The abandoned house in the swamp can be entered any number of times; each time two zombies are waiting – an endless source of adventure points."
 
 #: rules/rule_options.gd:86
 msgid "Abgedunkelt"
@@ -11411,32 +11431,32 @@ msgid "Was nicht mehr zum Kampffeld gehört, ist dunkler."
 msgstr "Everything beyond the battlefield is darker."
 
 #: rules/rule_options.gd:860
+msgid "Manche Fallen und Gefahren töten sofort: Sumpflöcher, glühende Platten und Schmiedehitze in der Binge, eine Grube, Spinnennetze, die Bärin, der Zorn der Zwerge."
+msgstr "Some traps and hazards kill instantly: bog holes, glowing plates and forge heat in the mine, a pit, spider webs, the she-bear, the wrath of the dwarves."
+
+#: rules/rule_options.gd:861
+msgid "Diese Gefahren richten schweren Schaden an, ein Held überlebt aber mit mindestens 1 LE (im Sumpf verliert er dabei seine Ausrüstung in den Händen und im Rucksack)."
+msgstr "These hazards deal heavy damage, but a hero survives with at least 1 LP (in the swamp the hero loses everything held in hand and carried in the backpack)."
+
+#: rules/rule_options.gd:863
+msgid "Das verlassene Haus im Sumpf lässt sich beliebig oft betreten; jedes Mal warten zwei Zombies – eine unerschöpfliche Quelle für Abenteuerpunkte."
+msgstr "The abandoned house in the swamp can be entered any number of times; each time two zombies are waiting – an endless source of adventure points."
+
+#: rules/rule_options.gd:864
 msgid "Das Haus lässt sich nur einmal betreten; danach stürzt die morsche Tür ein."
 msgstr "The house can be entered only once; afterwards the rotten door collapses."
 
-#: rules/rule_options.gd:862
+#: rules/rule_options.gd:866
 msgid "Die Verfolger greifen höchstens fünfmal an; nur der erste Kampf bringt viele Abenteuerpunkte."
 msgstr "The pursuers attack at most five times; only the first fight brings many adventure points."
 
-#: rules/rule_options.gd:863
+#: rules/rule_options.gd:867
 msgid "Die Verfolger greifen an, solange Ihr den Stein tragt; jeder weitere Kampf bringt ein Viertel der vollen Abenteuerpunkte."
 msgstr "The pursuers attack for as long as you carry the stone; every further fight brings a quarter of the full adventure points."
 
-#: rules/rule_options.gd:865
+#: rules/rule_options.gd:869
 msgid "Ein Gegner, der aus dem Kampf entkommt, bringt keine Abenteuerpunkte."
 msgstr "An enemy who escapes from the fight brings no adventure points."
-
-#: rules/rule_options.gd:866
-msgid "Ein entkommener Gegner bringt bei einem Sieg drei Viertel seiner Abenteuerpunkte – wer Fliehende ziehen lässt, geht nicht leer aus."
-msgstr "An escaped enemy brings three quarters of its adventure points if you win – whoever lets the fleeing go does not come away empty-handed."
-
-#: rules/rule_options.gd:868
-msgid "Mutabili steht in der Zauberliste, hat aber keine Wirkung."
-msgstr "Mutabili is in the spell list but has no effect."
-
-#: rules/rule_options.gd:869
-msgid "Statt Mutabili beherrschen Hexen den Hexenfluch Hagelschlag: Hagel prasselt im Kampf auf 3 × 3 Felder und trifft jeden dort mit 1W6+4 – auch die eigenen Helden."
-msgstr "Instead of Mutabili, witches command the witch curse Hailstorm: in combat hail pelts 3 × 3 squares and strikes everyone there for 1D6+4 – your own heroes included."
 
 #: rules/rule_options.gd:87
 msgid "Eine rote Linie fasst das Kampffeld ein, die Umgebung bleibt hell."
@@ -11446,29 +11466,33 @@ msgstr "A red line encloses the battlefield, the surroundings stay bright."
 msgid "Rote Linie"
 msgstr "Red line"
 
-#: rules/rule_options.gd:871
+#: rules/rule_options.gd:870
+msgid "Ein entkommener Gegner bringt bei einem Sieg drei Viertel seiner Abenteuerpunkte – wer Fliehende ziehen lässt, geht nicht leer aus."
+msgstr "An escaped enemy brings three quarters of its adventure points if you win – whoever lets the fleeing go does not come away empty-handed."
+
+#: rules/rule_options.gd:872
+msgid "Mutabili steht in der Zauberliste, hat aber keine Wirkung."
+msgstr "Mutabili is in the spell list but has no effect."
+
+#: rules/rule_options.gd:873
+msgid "Statt Mutabili beherrschen Hexen den Hexenfluch Hagelschlag: Hagel prasselt im Kampf auf 3 × 3 Felder und trifft jeden dort mit 1W6+4 – auch die eigenen Helden."
+msgstr "Instead of Mutabili, witches command the witch curse Hailstorm: in combat hail pelts 3 × 3 squares and strikes everyone there for 1D6+4 – your own heroes included."
+
+#: rules/rule_options.gd:875
 msgid "Exposami lässt sich nur im Kampf sprechen und zeigt dort, welche Gegner noch unterwegs sind."
 msgstr "Exposami can only be cast in combat and shows there which enemies are still on their way."
 
-#: rules/rule_options.gd:872
+#: rules/rule_options.gd:876
 msgid "Exposami wirkt für 4 AE einen ganzen Tag: Hinterhalte sind aufgedeckt, jeder Kampf beginnt mit einer Runde für Fernkampf und Zauber, die Kampfanzeige zählt die Gegnerwellen, und in Dungeons spürt Ihr Gefangene."
 msgstr "Exposami lasts a whole day for 4 AsP: ambushes are revealed, every fight begins with a round for ranged attacks and spells, the combat display counts the enemy waves, and in dungeons you sense prisoners."
 
-#: rules/rule_options.gd:874
+#: rules/rule_options.gd:878
 msgid "Viele Talente werden nie geprüft, und manche Zauber haben keine Wirkung oder nützen nur im Kampf."
 msgstr "Many skills are never checked, and some spells have no effect or are only useful in combat."
 
-#: rules/rule_options.gd:875
+#: rules/rule_options.gd:879
 msgid "Zusätzliche Proben und Inhalte für selten genutzte Talente und Zauber: Hexenblick, Solidirid, Aeolitus, Destructibo, Abvenenum, Chamaeleoni und Dunkelheit bekommen Aufgaben, die sich lohnen. Der Transversalis versetzt den Zaubernden auch im Kampf, und „Brenne toter Stoff“ setzt dort Fässer in Brand (nur mit „Neue Dekorationen“). Wurfhaken, Messingspiegel und Trinkhorn sind zu etwas nütze."
 msgstr "Additional checks and content for rarely used skills and spells: Witch's Eye, Solidirid, Aeolitus, Destruction, Abvenenum, Chameleony and Darkness get tasks that pay off. Transversalis also moves the caster in a fight, and “Burn!” sets barrels on fire there (only with “New Decorations”). Grappling hook, brass mirror and drinking horn have their uses."
-
-#: rules/rule_options.gd:877
-msgid "Der Kampf gegen die Bärin und den Borkenbären wird nur erzählt; die Helden verlieren dabei Lebensenergie."
-msgstr "The fight against the she-bear and the bark bear is only told in words; the heroes lose life energy in it."
-
-#: rules/rule_options.gd:878
-msgid "Bärin und Borkenbär stehen als Gegner auf dem Kampfbrett. Schwer verletzt fliehen sie, statt bis zum Tod zu kämpfen."
-msgstr "The she-bear and the bark bear appear as enemies on the combat board. When badly wounded they flee instead of fighting to the death."
 
 #: rules/rule_options.gd:88
 msgid "Beides"
@@ -11478,325 +11502,325 @@ msgstr "Both"
 msgid "Eine rote Linie fasst das Kampffeld ein, und die Umgebung ist dunkler."
 msgstr "A red line encloses the battlefield, and the surroundings are darker."
 
-#: rules/rule_options.gd:880
+#: rules/rule_options.gd:881
+msgid "Der Kampf gegen die Bärin und den Borkenbären wird nur erzählt; die Helden verlieren dabei Lebensenergie."
+msgstr "The fight against the she-bear and the bark bear is only told in words; the heroes lose life energy in it."
+
+#: rules/rule_options.gd:882
+msgid "Bärin und Borkenbär stehen als Gegner auf dem Kampfbrett. Schwer verletzt fliehen sie, statt bis zum Tod zu kämpfen."
+msgstr "The she-bear and the bark bear appear as enemies on the combat board. When badly wounded they flee instead of fighting to the death."
+
+#: rules/rule_options.gd:884
 msgid "Die neuen Gegner kommen nicht vor, weder in Ereignissen noch in Zufallsbegegnungen."
 msgstr "The new enemies do not appear, neither in events nor in random encounters."
 
-#: rules/rule_options.gd:881
+#: rules/rule_options.gd:885
 msgid "Vierzehn neue Gegner mit eigenen Figuren, in eigenen Ereignissen und in einem Viertel der Zufallsbegegnungen: Mammut und Haubenottern in der Steppe, Wildschweine im Wald, Morfus und Achaz-Krieger im Sumpf, Ratten und Riesenamöben in der Zwergenbinge, Gruftasseln im Phextempel und ein Spinnendämon im Tempel des Namenlosen. In den Bergen warten ein Gargyl, ein Tatzelwurm und ein Troll mit einer Mauer, in der Steppe ein Warzennashorn. Nachts sucht manchmal ein Nachtalp das Lager heim; „Geister bannen“ vertreibt ihn auch im Kampf. Wer den Echsen von Ansvell beisteht, bekommt gegen das Untier zwei Krieger an die Seite."
 msgstr "Fourteen new enemies with figures of their own, in events of their own and in a quarter of all random encounters: mammoth and hooded vipers on the steppe, wild boars in the forest, morfus and Achaz warriors in the swamp, rats and giant amoebas in the dwarven mine, crypt lice in the temple of Phex and a spider demon in the temple of the Nameless One. A gargoyle, a tatzelwurm and a troll with a wall await in the mountains, a wart rhino on the steppe. At night a nightmare sometimes haunts the camp; “Banish Spirits” drives it away in combat, too. Those who help the lizards of Ansvell get two warriors at their side against the monster."
 
-#: rules/rule_options.gd:883
+#: rules/rule_options.gd:887
 msgid "Im Winter sind Bäche, Teiche und Sümpfe auf den Kampffeldern zugefroren, und das Eis trägt immer."
 msgstr "In winter, streams, ponds and bogs on the battlefields are frozen over, and the ice always holds."
 
-#: rules/rule_options.gd:884
+#: rules/rule_options.gd:888
 msgid "Das Eis kann brechen: Wer einbricht, muss gut schwimmen oder verliert 2W6 LE. Nach dem Kampf drohen Frostschäden, wenn die Gruppe nicht sofort ein Lager aufschlägt – am besten mit einem Feuer."
 msgstr "The ice can break: anyone who falls in must swim well or lose 2D6 LP. After the fight there is a risk of frostbite unless the party makes camp at once – ideally with a fire."
 
-#: rules/rule_options.gd:886
+#: rules/rule_options.gd:890
 msgid "In den Tavernen bleibt es friedlich. Wer beim Falschspielen auffällt, fliegt hinaus."
 msgstr "The taverns stay peaceful. Anyone caught cheating at games is thrown out."
 
-#: rules/rule_options.gd:887
+#: rules/rule_options.gd:891
 msgid "In jeder Taverne kann eine Rauferei ausbrechen: ganz selten ohne Anlass, eher nach einem verpatzten Auftritt und oft nach entdecktem Falschspiel. Ihr könnt auch selbst Streit suchen. Gekämpft wird nur mit den Händen und ohne Kampfzauber, niemand stirbt, und wer genug hat, kann sich gegen Geld ergeben."
 msgstr "A brawl can break out in any tavern: very rarely without cause, more likely after a botched performance and often after being caught cheating. You can also pick a fight yourselves. Only fists are used and no combat spells, nobody dies, and whoever has had enough can surrender for money."
 
-#: rules/rule_options.gd:889
+#: rules/rule_options.gd:893
 msgid "Die Helden kämpfen, bis sie umfallen."
 msgstr "The heroes fight until they drop."
 
-#: rules/rule_options.gd:890
+#: rules/rule_options.gd:894
 msgid "Hat ein Held kaum noch Lebensenergie (ein Viertel, höchstens 10), muss er eine Probe auf Selbstbeherrschung bestehen. Misslingt sie, flieht er vom Kampffeld und lässt sich nicht mehr steuern, bis ihn jemand heilt. Das gilt auch im Computerkampf, aber nicht für Begleiter, in Zweikämpfen, Raufereien und Kämpfen, aus denen man nicht fliehen kann."
 msgstr "A hero with hardly any life points left (a quarter, at most 10) must pass a Self Control test. If it fails, the hero flees from the battlefield and cannot be controlled until someone heals them. This also applies in computer fights, but not to companions, in duels, brawls and fights you cannot flee from."
 
-#: rules/rule_options.gd:892
+#: rules/rule_options.gd:896
+msgid "Gegner fliehen nur, wenn sie selbst kaum noch Lebensenergie haben."
+msgstr "Opponents flee only when they themselves have hardly any life points left."
+
+#: rules/rule_options.gd:897
+msgid "Fällt der Anführer oder die Hälfte der Gruppe, legen menschenähnliche Gegner eine Mutprobe ab. Misslingt sie, fliehen sie. Tiere, Untote, Dämonen und besonders entschlossene Gegner bleiben, ebenso in Zweikämpfen, Raufereien und Gruppen aus weniger als drei Gegnern."
+msgstr "When the leader or half of the group falls, humanoid opponents take a Courage test. If it fails, they flee. Animals, the undead, demons and particularly determined opponents stay, as do all opponents in duels, brawls and groups of fewer than three."
+
+#: rules/rule_options.gd:899
 msgid "Es gibt keine Packesel."
 msgstr "There are no pack donkeys."
 
-#: rules/rule_options.gd:893
+#: rules/rule_options.gd:900
 msgid "Bei den Krämern auf dem Marktplatz gibt es Packesel zu kaufen (30 Dukaten). Ein Esel trägt 32 Gegenstände und bis zu 4.000 Unzen; beladen wird er im Inventar über das Fach neben dem Rucksack. Was die Helden unterwegs brauchen (Essen, Seile, Werkzeug), müssen sie selbst bei sich haben. Im Kampf ist er dabei, wehrt sich aber nicht: Die Helden müssen ihn beschützen."
 msgstr "Pack donkeys are for sale at the grocers’ stalls on the marketplace (30 ducats). A donkey carries 32 items and up to 4,000 ounces; it is loaded in the inventory, using the panel next to the backpack. What the heroes need on the way (food, ropes, tools) they must carry themselves. It takes part in fights but does not defend itself: the heroes have to protect it."
 
-#: rules/rule_options.gd:895
+#: rules/rule_options.gd:902
 msgid "Beute gibt es erst nach dem Sieg. Auch geworfene Waffen kommen erst dann zurück."
 msgstr "There is loot only after the victory. Thrown weapons, too, come back only then."
 
-#: rules/rule_options.gd:896
+#: rules/rule_options.gd:903
 msgid "Unter „Gegenstände – Gegenstand aufheben“ holt sich ein Held schon im Kampf geworfene Waffen zurück (3 BP) oder durchsucht einen toten Gegner (immer 5 BP). Er muss dafür auf dem Feld oder direkt daneben stehen, und kein Gegner darf darauf stehen. Was liegen bleibt, gibt es nach dem Sieg."
 msgstr "Under “Items – Pick up an item”, a hero can already retrieve thrown weapons during the fight (3 MP) or search a dead enemy (always 5 MP). They must stand on the square or right next to it, and no enemy may be standing on it. Whatever is left behind is yours after the victory."
 
-#: rules/rule_options.gd:898
+#: rules/rule_options.gd:905
 msgid "Die Kampffelder zeigen nur die Bäume, Felsen und Mauern des Originals."
 msgstr "The battlefields show only the trees, rocks and walls of the original."
 
-#: rules/rule_options.gd:899
+#: rules/rule_options.gd:906
 msgid "Abwechslungsreiche Kampffelder: neue Bäume, Felsen, Sträucher und Mauern, dazu passend zum Ort Fässer, Wagen, Zelte, Möbel, Säulen, Kohlebecken und vieles mehr. Mauern gibt es aus Fachwerk, Ziegeln, Bruchstein, Marmor und mehr. Bäche, Teiche und Sümpfe liegen im Weg: Wer hineingeht, muss schwimmen können. Zufallskämpfe sehen jedes Mal anders aus. Ein Durchgang bleibt immer frei."
 msgstr "Varied battlefields: new trees, rocks, shrubs and walls, plus barrels, wagons, tents, furniture, columns, braziers and much more to suit the location. Walls come in half-timber, brick, fieldstone, marble and more. Streams, ponds and bogs lie in the way: whoever steps in had better know how to swim. Random encounters look different every time. A way through always stays open."
 
-#: rules/rule_options.gd:901
+#: rules/rule_options.gd:908
 msgid "Auf den Kampffeldern gibt es keine neuen Bäche, Teiche und Sumpflöcher. Die übrigen neuen Dekorationen bleiben."
 msgstr "The battlefields have no new streams, ponds or bogs. All other new decorations remain."
 
-#: rules/rule_options.gd:902
+#: rules/rule_options.gd:909
 msgid "Bäche, Teiche und Sumpflöcher liegen auf manchen Kampffeldern im Weg: Wer hineingeht, muss schwimmen können. Das gilt nur, wenn auch „Neue Dekorationen“ modern eingestellt ist."
 msgstr "Streams, ponds and bogs lie in the way on some battlefields: whoever steps in had better know how to swim. This only applies if “New Decorations” is also set to modern."
 
-#: rules/rule_options.gd:904
+#: rules/rule_options.gd:911
 msgid "Das Kampffeld liegt wie im Original als Ausschnitt vor dem Sternenhimmel."
 msgstr "As in the original, the battlefield is a cut-out in front of the starry sky."
 
-#: rules/rule_options.gd:905
+#: rules/rule_options.gd:912
 msgid "Die Landschaft geht rings um das Kampffeld weiter und füllt das ganze Bild, mit passenden Häusern, Bäumen, Felsen und Gegenständen. Am Kampf ändert das nichts: Betreten lassen sich nur die Felder von vorher. Experimentell – keine Voreinstellung schaltet das ein."
 msgstr "The landscape continues all around the battlefield and fills the whole picture, with matching houses, trees, rocks and objects. The fight itself stays the same: only the fields from before can be entered. Experimental – no preset turns this on."
 
-#: rules/rule_options.gd:907
+#: rules/rule_options.gd:914
 msgid "Auch eine Hexe muss über Gruben springen, durch Furten waten, über Eis balancieren und klettern wie alle anderen."
 msgstr "A witch, too, has to jump over pits, wade through fords, balance across ice and climb like everyone else."
 
-#: rules/rule_options.gd:908
+#: rules/rule_options.gd:915
 msgid "Trägt eine Hexe ihren Hexenbesen bei sich, fliegt sie über Gruben, Wasser, Eis, Geröll und Kletterstellen hinweg – ohne Probe."
 msgstr "A witch carrying her broom flies over pits, water, ice, rubble and climbing spots – without a check."
 
-#: rules/rule_options.gd:910
+#: rules/rule_options.gd:917
 msgid "Feueramulett, rotes Amulett, Speer und Zwergengoldschlüssel bewirken nichts, obwohl der Analüs anderes sagt."
 msgstr "The fire amulet, red amulet, spear and dwarf gold key have no effect, although the Analyze spell says otherwise."
 
-#: rules/rule_options.gd:911
+#: rules/rule_options.gd:918
 msgid "Sie wirken, wie der Analüs sagt: Das Feueramulett halbiert Ignifaxius, das rote Amulett gibt Feuerbann, der Speer TP +4 gegen Spinnen, der Zwergengoldschlüssel öffnet jede Tür."
 msgstr "They work as the Analyze spell says: the fire amulet halves Ignifaxius, the red amulet grants Fire's Bane, the spear DP +4 against spiders, the dwarf gold key opens every door."
 
-#: rules/rule_options.gd:913
+#: rules/rule_options.gd:920
 msgid "Der Kraftgürtel gibt am Körper dauerhaft KK +5."
 msgstr "The Girdle of Might permanently grants STR +5 while worn."
 
-#: rules/rule_options.gd:914
+#: rules/rule_options.gd:921
 msgid "Der Kraftgürtel muss aktiviert werden (Benutzen) und gibt dann für genau einen Kampf KK +5; das geht fünfmal."
 msgstr "The Girdle of Might must be activated (Use) and then grants STR +5 for exactly one fight; this works five times."
 
-#: rules/rule_options.gd:916
+#: rules/rule_options.gd:923
 msgid "Bei den Schwarzmagiern greifen sofort zehn Gegner an, weitere vier, drei und drei folgen in den Runden 3, 6 und 8."
 msgstr "Against the black mages, ten enemies attack at once; four, three and three more follow in rounds 3, 6 and 8."
 
-#: rules/rule_options.gd:917
+#: rules/rule_options.gd:924
 msgid "Die Schwarzmagier kommen in Wellen von je fünf Gegnern, alle drei Runden eine neue (insgesamt gleich viele)."
 msgstr "The black mages come in waves of five enemies, a new one every three rounds (the same number in total)."
 
-#: rules/rule_options.gd:919
+#: rules/rule_options.gd:926
 msgid "Die Amulettteile im Tempel des Namenlosen verschwinden nach einer Weile wieder aus dem Gepäck, und ihr Wächter steht erneut."
 msgstr "The amulet pieces in the Temple of the Nameless One vanish from the luggage after a while, and their guardian stands again."
 
-#: rules/rule_options.gd:920
+#: rules/rule_options.gd:927
 msgid "Die Amulettteile bleiben im Gepäck, bis das Amulett zusammengesetzt ist."
 msgstr "The amulet pieces stay in the luggage until the amulet is assembled."
 
-#: rules/rule_options.gd:922
+#: rules/rule_options.gd:929
 msgid "Die Hexe im Sumpf greift die Helden an, sobald sie ihr die Kristallkugel bringen, weil sie ihre Tiere getötet haben."
 msgstr "The witch in the swamp attacks the heroes as soon as they bring her the crystal ball, because they have killed her creatures."
 
-#: rules/rule_options.gd:923
+#: rules/rule_options.gd:930
 msgid "Die Hexe warnt beim Auftrag, ihre Sumpfrantzen zu verschonen. Wer keine tötet, kann ihr die Kugel friedlich übergeben: Hinweise, Heilung und 150 AP je Held. Wer eine tötet, wird verraten wie im Original."
 msgstr "When giving the task, the witch warns the heroes to spare her Swamp Rantzies. Whoever kills none can hand her the ball peacefully: hints, healing and 150 AP per hero. Whoever kills one is betrayed as in the original."
 
-#: rules/rule_options.gd:925
+#: rules/rule_options.gd:932
 msgid "Was Blaue Keuche und Frostschäden an Kraft, Gewandtheit und Lebensenergie dauerhaft nehmen, bekommt ein Held nie zurück."
 msgstr "Whatever Blue Cough and frostbite permanently take from a hero's strength, agility and life energy is never regained."
 
-#: rules/rule_options.gd:926
+#: rules/rule_options.gd:933
 msgid "Ein Heiler heilt die bleibenden Schäden von Blauer Keuche und Frostschäden für 100 Dukaten (unter „Krankheit heilen“, wenn der Held gesund ist)."
 msgstr "A healer cures the lasting damage of Blue Cough and frostbite for 100 ducats (under “cure disease”, when the hero is healthy)."
 
-#: rules/rule_options.gd:928
+#: rules/rule_options.gd:935
 msgid "Nur eine unerfahrene Gruppe (im Schnitt unter 101 AP) trifft hinter Kvirasim auf die Rondra-Geweihte im Kampf mit den Orks."
 msgstr "Only an inexperienced party (below 101 AP on average) meets the Rondra priestess fighting the orcs beyond Kvirasim."
 
-#: rules/rule_options.gd:929
+#: rules/rule_options.gd:936
 msgid "Auch eine erfahrene Gruppe trifft die Geweihte und kann ihr helfen; sie bekommt die AP des Kampfs und einen Dank, aber keine Leihgabe der Göttin."
 msgstr "An experienced party meets the priestess too and can help her; it gets the AP of the fight and her thanks, but no loan from the goddess."
 
-#: rules/rule_options.gd:931
+#: rules/rule_options.gd:938
 msgid "Die Leihgabe der Rondra-Geweihten bleibt, wie auch immer die Helden kämpfen."
 msgstr "The Rondra priestess's loan stays, however the heroes fight."
 
-#: rules/rule_options.gd:932
+#: rules/rule_options.gd:939
 msgid "Die Geweihte warnt nach dem Kampf gegen die Orks vor Gift und Hieben gegen Fliehende. Wer das danach tut, verliert bei ihrer zweiten Begegnung die geliehene Erfahrung (300 AP)."
 msgstr "After the fight against the orcs, the priestess warns against poison and blows against fleeing foes. Whoever does so afterwards loses the lent experience (300 AP) at her second appearance."
 
-#: rules/rule_options.gd:934
+#: rules/rule_options.gd:941
 msgid "Das Talent Reiten bringt nichts: Wer eine Herde Steppenrinder zureiten will, sieht nur, wie sie davonläuft."
 msgstr "The Riding skill is useless: whoever tries to break in a herd of steppe cattle only watches it run away."
 
-#: rules/rule_options.gd:935
+#: rules/rule_options.gd:942
 msgid "Bei Steppenrindern kann der beste Reiter ein Tier zureiten, bis es zusammenbricht (Reiten +3): Fleisch für alle ohne Kampf; wer abgeworfen wird, verliert 1W6 LE."
 msgstr "With steppe cattle, the best rider can ride an animal until it collapses (Riding +3): meat for everyone without a fight; whoever is thrown off loses 1D6 LE."
 
-#: rules/rule_options.gd:937
+#: rules/rule_options.gd:944
 msgid "Bei einem Überfall weckt die Wache jeden anderen nur mit Glück (30 %); wer weiterschläft, kommt erst später ins Gefecht."
 msgstr "When the camp is attacked, the guard only wakes each of the others with luck (30 %); whoever sleeps on joins the fight later."
 
-#: rules/rule_options.gd:938
+#: rules/rule_options.gd:945
 msgid "Bei einem Überfall weckt eine Wache, die nicht eingeschlafen ist, alle Helden sofort."
 msgstr "When the camp is attacked, a guard who has not fallen asleep wakes all heroes at once."
 
-#: rules/rule_options.gd:940
+#: rules/rule_options.gd:947
 msgid "Wer Armatrutz mehrmals zaubert, bekommt die Rüstung jedes Mal dazu – zweimal gezaubert, trifft kaum noch ein Gegner."
 msgstr "Casting Magic Armor repeatedly adds the armour each time – cast twice, hardly any enemy can still land a hit."
 
-#: rules/rule_options.gd:941
+#: rules/rule_options.gd:948
 msgid "Ein neuer Armatrutz ersetzt den, der noch wirkt, wie im Regelwerk; die Rüstung wächst nicht weiter."
 msgstr "A new Magic Armor replaces the one still in effect, as in the rulebook; the armour does not keep growing."
 
-#: rules/rule_options.gd:943
+#: rules/rule_options.gd:950
 msgid "Jeder Held bringt höchstens 10 Dukaten mit; die neue Gruppenkasse ist die Summe."
 msgstr "Each hero brings at most 10 ducats; the new party purse is the sum."
 
-#: rules/rule_options.gd:944
+#: rules/rule_options.gd:951
 msgid "Die ganze Gruppenkasse aus der Schicksalsklinge kommt mit."
 msgstr "The whole party purse from Blade of Destiny comes along."
 
-#: rules/rule_options.gd:946
+#: rules/rule_options.gd:953
 msgid "Jeder Held bekommt auf jede Nahkampf-Attacke +4. Gegner bekommen nichts."
 msgstr "Every hero gets +4 on every melee attack. Opponents get nothing."
 
-#: rules/rule_options.gd:947
+#: rules/rule_options.gd:954
 msgid "Kein Zuschlag: Helden greifen mit ihrem normalen Attacke-Wert an, wie im Regelwerk."
 msgstr "No bonus: heroes attack with their normal attack value, as in the rulebook."
 
-#: rules/rule_options.gd:949
+#: rules/rule_options.gd:956
 msgid "Beschworene Wesen und besänftigte Gegner lassen alles mit sich geschehen, auch wenn Ihr sie angreift; verhexte kämpfen danach wieder nur gegen Euch."
 msgstr "Summoned creatures and pacified enemies put up with anything, even when you attack them; bewitched ones afterwards fight only against you again."
 
-#: rules/rule_options.gd:950
+#: rules/rule_options.gd:957
 msgid "Greift Ihr ein beschworenes, verhextes oder besänftigtes Wesen an, wendet es sich gegen alle – Helden wie Gegner –, bis es fällt oder erneut bezaubert wird."
 msgstr "If you attack a summoned, bewitched or pacified creature, it turns on everyone – heroes and enemies alike – until it falls or is enchanted again."
 
-#: rules/rule_options.gd:952
+#: rules/rule_options.gd:959
 msgid "Mehrere Beherrschungszauber wirken nebeneinander, zum Beispiel Bannbaladin und Zwingtanz auf demselben Gegner."
 msgstr "Several control spells work side by side, for example Bannbaladin and Zwingtanz on the same enemy."
 
-#: rules/rule_options.gd:953
+#: rules/rule_options.gd:960
 msgid "Nur der zuletzt gesprochene Beherrschungszauber zählt; er löst jeden früheren auf demselben Ziel ab."
 msgstr "Only the control spell cast last counts; it replaces every earlier one on the same target."
 
-#: rules/rule_options.gd:955
+#: rules/rule_options.gd:962
 msgid "Große Verwirrung senkt Attacke und Parade des Gegners um 2."
 msgstr "Confusion lowers the opponent's attack and parry by 2."
 
-#: rules/rule_options.gd:956
+#: rules/rule_options.gd:963
 msgid "Große Verwirrung senkt Attacke und Parade des Gegners um 4."
 msgstr "Confusion lowers the opponent's attack and parry by 4."
 
-#: rules/rule_options.gd:958
+#: rules/rule_options.gd:965
 msgid "Skelettarius kostet 15 Astralpunkte."
 msgstr "Skeletarius costs 15 astral points."
 
-#: rules/rule_options.gd:959
+#: rules/rule_options.gd:966
 msgid "Skelettarius kostet 7 Astralpunkte, den niedrigsten Wert des Regelwerks (7 bis 15)."
 msgstr "Skeletarius costs 7 astral points, the lowest value in the rule book (7 to 15)."
 
-#: rules/rule_options.gd:961
+#: rules/rule_options.gd:968
 msgid "Blitz gelingt immer, ohne Zauberprobe."
 msgstr "Lightning always succeeds, without a spell check."
 
-#: rules/rule_options.gd:962
+#: rules/rule_options.gd:969
 msgid "Blitz braucht eine Zauberprobe auf Klugheit, Intuition und Gewandtheit wie jeder andere Spruch; misslingt sie, kostet er die halben AE."
 msgstr "Lightning needs a spell check on Wisdom, Intuition and Agility like any other spell; if it fails, it costs half the AE."
 
-#: rules/rule_options.gd:964
+#: rules/rule_options.gd:971
 msgid "Der Attacke-Grundwert wird wie der Parade-Grundwert berechnet: (IN + GE + KK) / 5."
 msgstr "The base attack value is calculated like the base parry value: (IN + AG + ST) / 5."
 
-#: rules/rule_options.gd:965
+#: rules/rule_options.gd:972
 msgid "Attacke-Grundwert wie im Regelwerk: (MU + GE + KK) / 5. Mutige Helden greifen besser an."
 msgstr "Base attack value as in the rulebook: (CR + AG + ST) / 5. Courageous heroes attack better."
 
-#: rules/rule_options.gd:967
+#: rules/rule_options.gd:974
 msgid "Bei Proben mit drei W20 sind zwei Einsen kein sicherer Erfolg; nur zwei Zwanzigen entscheiden (Misserfolg)."
 msgstr "In tests with three D20, two ones are not an automatic success; only two twenties decide (failure)."
 
-#: rules/rule_options.gd:968
+#: rules/rule_options.gd:975
 msgid "Zwei oder drei Einsen gelingen immer, wie im Regelwerk."
 msgstr "Two or three ones always succeed, as in the rulebook."
 
-#: rules/rule_options.gd:970
+#: rules/rule_options.gd:977
 msgid "Der Wurfdolch macht auf jede Entfernung +9 Schaden – vermutlich ein Tippfehler in den Daten."
 msgstr "The throwing dagger does +9 damage at any range – probably a typo in the data."
 
-#: rules/rule_options.gd:971
+#: rules/rule_options.gd:978
 msgid "Der Wurfdolch bekommt dieselben Entfernungszuschläge wie Wurfmesser und Wurfstern (nah +1, weit −1)."
 msgstr "The throwing dagger gets the same range modifiers as the throwing knife and throwing star (near +1, far -1)."
 
-#: rules/rule_options.gd:973
+#: rules/rule_options.gd:980
 msgid "Gegner handeln wie im Original: Sie sprechen nie Zauber auf ihre eigene Seite (z. B. Heilung), und Zauberziele werden erst nach der Wahl geprüft."
 msgstr "Opponents act as in the original: they never cast spells on their own side (e.g. healing), and spell targets are only checked after they are chosen."
 
-#: rules/rule_options.gd:974
-msgid "Verbesserte KI: Gegner heilen und stärken auch Verbündete, wählen nur gültige Zauberziele und wählen ihre Ziele überlegter."
-msgstr "Improved AI: opponents also heal and strengthen their allies, choose only valid spell targets and pick their targets more deliberately."
+#: rules/rule_options.gd:981
+msgid "Verbesserte KI: Gegner greifen eher an, wer nah ist oder sie gerade verletzt hat, statt alle auf denselben Magier zu zielen. Tiere, Untote, einfache Kämpfer und Anführer verhalten sich verschieden, und Gegner heilen und stärken auch Verbündete. Im Computerkampf wählen Eure Helden ihre Zauber nach dem Nutzen, nehmen auf Wunsch Heilmittel, sichern und ziehen sich mit schweren Wunden zurück."
+msgstr "Improved AI: opponents tend to attack whoever is close or has just hurt them, instead of all aiming at the same mage. Animals, the undead, simple fighters and leaders behave differently, and opponents also heal and strengthen their allies. In a computer fight, your heroes choose their spells by how useful they are, use healing items if you allow it, guard, and fall back when badly wounded."
 
-#: rules/rule_options.gd:976
+#: rules/rule_options.gd:983
 msgid "Es erscheint kein Schatten. Stattdessen zählt einige Runden lang der Waffenschaden des Zaubernden doppelt."
 msgstr "No shadow appears. Instead, the caster's weapon damage counts double for a few rounds."
 
-#: rules/rule_options.gd:977
+#: rules/rule_options.gd:984
 msgid "Wie im Regelwerk erhebt sich der Schatten des Zaubernden und kämpft mit seinen Werten auf der Seite der Helden, so viele Runden, wie Ihr bezahlt."
 msgstr "As in the rulebook, the caster's shadow rises and fights with the caster's values on the heroes' side, for as many rounds as you pay for."
 
-#: rules/rule_options.gd:979
+#: rules/rule_options.gd:986
 msgid "„Sichern“ wirkt nicht: Der Held wartet nur ab, ohne Parade-Bonus. Der Bonus ist nur über „Alte Optionen“ zu bekommen."
 msgstr "\"Guard\" has no effect: the hero merely waits, without a parry bonus. The bonus can only be had via \"Old options\"."
 
-#: rules/rule_options.gd:980
+#: rules/rule_options.gd:987
 msgid "„Sichern“ gibt wie gedacht +3 auf die Parade bis zur nächsten Runde."
 msgstr "\"Guard\" gives +3 to parry until the next round, as intended."
 
-#: rules/rule_options.gd:982
+#: rules/rule_options.gd:989
 msgid "Bei Proben auf eine Eigenschaft (ein W20) ist eine Eins kein sicherer Erfolg; nur die Zwanzig entscheidet (Misserfolg)."
 msgstr "In attribute tests (one D20), a one is not an automatic success; only a twenty decides (failure)."
 
-#: rules/rule_options.gd:983
+#: rules/rule_options.gd:990
 msgid "Eine Eins gelingt immer, wie im Regelwerk."
 msgstr "A one always succeeds, as in the rulebook."
 
-#: rules/rule_options.gd:985
+#: rules/rule_options.gd:992
 msgid "Beim Schlossknacken, beim Lesen einer Phiole und an rund 35 Stellen in Ereignissen (Fallgruben, Geheimtüren, Schwimmen, Schleichen …) gilt so eine Probe als gelungen."
 msgstr "When picking locks, when reading a phial and at about 35 places in events (pits, secret doors, swimming, sneaking …) such a test counts as a success."
 
-#: rules/rule_options.gd:986
+#: rules/rule_options.gd:993
 msgid "Sie misslingt dort wie überall sonst."
 msgstr "It fails there as it does everywhere else."
 
-#: rules/rule_options.gd:988
+#: rules/rule_options.gd:995
 msgid "Verteilt der Computer die Steigerungen, wirkt die Grenze „höchstens so oft je Talent und Stufe“ nie; ein Talent kann bis zu sechsmal steigen."
 msgstr "When the computer distributes the increases, the limit \"at most so many times per skill and level\" never applies; a skill can rise up to six times."
 
-#: rules/rule_options.gd:989
+#: rules/rule_options.gd:996
 msgid "Die Grenze gilt wie beim eigenen Steigern, auch bei der Erschaffung."
 msgstr "The limit applies just as when increasing yourself, also during character creation."
 
-#: rules/rule_options.gd:991
+#: rules/rule_options.gd:998
 msgid "Die bevorzugten Zauber kommen ab der vierten Magierschule aus einer falschen Tabelle."
 msgstr "From the fourth academy of magic onwards, the preferred spells come from the wrong table."
 
-#: rules/rule_options.gd:992
+#: rules/rule_options.gd:999
 msgid "Die bevorzugten Zauber passen zur gewählten Magierschule."
 msgstr "The preferred spells match the chosen academy of magic."
-
-#: rules/rule_options.gd:994
-msgid "Beim eigenen Steigern während der Erschaffung gilt immer der niedrige Wurf (2 bis 12), auch ab Talentwert 11 – so steigen hohe Talente viel leichter."
-msgstr "When increasing skills yourself during character creation, the low roll (2 to 12) always applies, even from skill value 11 on – so high skills rise much more easily."
-
-#: rules/rule_options.gd:995
-msgid "Ab Talentwert 11 gilt wie sonst überall der hohe Wurf (3 bis 18)."
-msgstr "From skill value 11 on, the high roll (3 to 18) applies, as everywhere else."
-
-#: rules/rule_options.gd:997
-msgid "Alle legen eine Charisma-Probe ab; beruhigt ist der Kranke, wenn mindestens einer die Probe NICHT schafft."
-msgstr "Everyone makes a Charisma test; the sick hero calms down if at least one of them does NOT pass the test."
-
-#: rules/rule_options.gd:998
-msgid "Beruhigt ist der Kranke, wenn alle die Probe schaffen."
-msgstr "The sick hero calms down if everyone passes the test."
 
 #: rules/rule_presets.gd:22
 msgid "DSA (wie im Original)"
@@ -12691,6 +12715,27 @@ msgstr "Delete your own portrait \"%s\" (with its battered picture)?"
 msgid "Das Bild ließ sich nicht laden."
 msgstr "The picture could not be loaded."
 
+#: ui/common/PopupAutoFight.tscn:40
+msgid "Eure Helden dürfen:"
+msgstr "Your heroes may:"
+
+#: ui/common/PopupAutoFight.tscn:45
+msgid "Zauberkundige setzen ihre Kampfzauber ein."
+msgstr "Spellcasters use their combat spells."
+
+#: ui/common/PopupAutoFight.tscn:49
+#: ui/common/popup_split.gd:16
+msgid "Zaubern"
+msgstr "Cast"
+
+#: ui/common/PopupAutoFight.tscn:54
+msgid "Schwer verletzte Helden nehmen Heiltränke und Heilkräuter aus ihrem Gepäck."
+msgstr "Badly wounded heroes take healing potions and healing herbs from their packs."
+
+#: ui/common/PopupAutoFight.tscn:58
+msgid "Heilmittel benutzen"
+msgstr "Use healing items"
+
 #: ui/common/difficulty_editor.gd:10
 msgid "Leichter"
 msgstr "Easier"
@@ -12814,10 +12859,6 @@ msgstr "Quit the game?"
 #: ui/common/popup_split.gd:15
 msgid "Setzen"
 msgstr "Set"
-
-#: ui/common/popup_split.gd:16
-msgid "Zaubern"
-msgstr "Cast"
 
 #: ui/common/weapon_points.gd:7
 msgid "Übrig"
@@ -13696,11 +13737,11 @@ msgstr "Automatic (system language)"
 msgid "Taste drücken …"
 msgstr "Press a key …"
 
-#: ui/menus/options_menu.gd:471
+#: ui/menus/options_menu.gd:472
 msgid "Ereignisse (Achtung, Spoiler!)"
 msgstr "Events (caution, spoilers!)"
 
-#: ui/menus/options_menu.gd:474
+#: ui/menus/options_menu.gd:475
 msgid "Sackgassen (Achtung, Spoiler!)"
 msgstr "Dead ends (warning, spoilers!)"
 
@@ -13716,7 +13757,7 @@ msgstr "No setting found for “%s”."
 msgid "„%s“ lag bisher auf „%s“ und ist dort entfernt."
 msgstr "“%s” was assigned to “%s” and has been removed there."
 
-#: ui/menus/options_menu.gd:524
+#: ui/menus/options_menu.gd:525
 msgid "Anteil der Einnahmen aus Taschendiebstahl, Falschspiel und Auftritten, wenn der Schalter darüber auf „Modern“ steht."
 msgstr "Share of the income from pickpocketing, cheating at games and performances when the switch above is set to \"Modern\"."
 
@@ -15389,3 +15430,6 @@ msgstr "no"
 #: world/roll_log.gd:97
 msgid "%d-mal %s (%s) – immer nein"
 msgstr "%d times %s (%s) – always no"
+
+#~ msgid "Verbesserte KI: Gegner greifen eher an, wer nah ist oder sie gerade verletzt hat, statt alle auf denselben Magier zu zielen. Tiere, Untote, einfache Kämpfer und Anführer verhalten sich verschieden, und Gegner heilen und stärken auch Verbündete. Im Computerkampf wählen Eure Helden ihre Zauber nach dem Nutzen, trinken auf Wunsch Heiltränke, sichern und ziehen sich mit schweren Wunden zurück."
+#~ msgstr "Improved AI: opponents tend to attack whoever is close or has just hurt them, instead of all aiming at the same mage. Animals, the undead, simple fighters and leaders behave differently, and opponents also heal and strengthen their allies. In a computer fight, your heroes choose their spells by how useful they are, drink healing potions if you allow it, guard, and fall back when badly wounded."

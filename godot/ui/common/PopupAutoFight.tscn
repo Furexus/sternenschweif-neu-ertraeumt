@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/common/popup_auto_fight.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/nlt/ui/popup/popup_frame.png" id="2_frame"]
+[ext_resource type="PackedScene" path="res://ui/common/PopupOption.tscn" id="3_option"]
+
+[node name="PopupAutoFight" type="NinePatchRect"]
+custom_minimum_size = Vector2(180, 60)
+offset_right = 180.0
+offset_bottom = 60.0
+texture = ExtResource("2_frame")
+patch_margin_left = 32
+patch_margin_top = 16
+patch_margin_right = 32
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Lines" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Margin/Lines"]
+layout_mode = 2
+text = "Eure Helden dürfen:"
+
+[node name="Magic" type="CheckButton" parent="Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Zauberkundige setzen ihre Kampfzauber ein."
+focus_mode = 0
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "Zaubern"
+
+[node name="Remedies" type="CheckButton" parent="Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Schwer verletzte Helden nehmen Heiltränke und Heilkräuter aus ihrem Gepäck."
+focus_mode = 0
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "Heilmittel benutzen"
+
+[node name="Start" parent="Margin/Lines" instance=ExtResource("3_option")]
+unique_name_in_owner = true
+layout_mode = 2
+own_text = "Kampf beginnen"
+
+[node name="Cancel" parent="Margin/Lines" instance=ExtResource("3_option")]
+unique_name_in_owner = true
+layout_mode = 2
+own_text = "Abbrechen"
