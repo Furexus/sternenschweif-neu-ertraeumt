@@ -5,6 +5,13 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.4.0] – 2026-12-25
+
+### Neu
+
+- **Zwanzig weitere Kampffiguren für die Helden:** Jede Heldenklasse hat jetzt für Mann und Frau drei Figuren zur Wahl. Neu sind zum Beispiel ein Ritter mit
+  Topfhelm, ein Jäger im Wolfsfell, ein Magier mit Turban und ein Druide mit Widderschädel. Auswählen lassen sie sich in der Charaktererschaffung.
+
 ## [0.9.3.1] – 2026-12-25
 
 ### Neu

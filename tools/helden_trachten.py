@@ -1,6 +1,6 @@
-"""Koerper und Kleidung der zweiten Heldenfiguren (tools/helden_grafik.py): ein Baukasten aus Rumpf, Rock oder Robe, Aermeln,
-Stiefeln, Frisuren, Baerten, Kopfbedeckungen und Umhang. Je Figur steht unten eine Tracht (`TRACHTEN`): was sie traegt und in
-welchen Farben. Der Krieger (m_warrior_2) hat seinen eigenen Koerper in helden_grafik.py.
+"""Koerper und Kleidung der eigenen Heldenfiguren (tools/helden_grafik.py): ein Baukasten aus Rumpf, Rock oder Robe, Aermeln,
+Stiefeln, Frisuren, Baerten, Kopfbedeckungen und Umhang. Je Figur steht unten eine Tracht (`TRACHTEN` fuer die zweiten,
+`TRACHTEN_3` fuer die dritten Figuren): was sie traegt und in welchen Farben. Der Krieger (m_warrior_2) hat seinen eigenen Koerper in helden_grafik.py.
 """
 import math
 
@@ -82,6 +82,14 @@ def frisur(m, k, K, art, mat=HAAR):
         for s in (1, -1):
             m.horn([k(s * 1.9, 0.2, -0.6), k(s * 2.9, 0.8, -3.6), k(s * 2.3, 2.0, -7.6)], 1.0, 0.65, mat)
             m.ell(k(s * 2.35, 1.9, -6.9), (0.75, 0.75, 0.55), GOLD, K)
+    if art == "bob":  # kinnlang
+        for x in (-1.4, 0, 1.4):
+            m.kegel(k(x, -1.5, 0), k(x * 1.2, -1.7, -3.0), 1.2, 1.1, mat)
+        for s in (1, -1):
+            m.kegel(k(s * 1.9, -0.1, 0.8), k(s * 2.2, 0.3, -2.6), 0.85, 0.9, mat)
+    if art == "dutt":
+        m.ell(k(0, -2.9, 1.5), (1.45, 1.3, 1.4), mat, K)
+        m.ell(k(0, -2.1, 1.3), (1.3, 0.7, 1.25), GOLD, K)
     if art == "pferdeschwanz":
         m.horn([k(0, -2.2, 1.6), k(0, -5.0, 1.6), k(0, -4.2, -5.6)], 1.2, 0.6, mat)
 
@@ -149,6 +157,66 @@ def hut(m, k, K, art):
         m.ell(k(0, -0.1, 1.6), (2.5, 2.6, 2.0), STAHL, K)
         ring(m, k, GOLD, 1.1, 2.45, 0.6)
         m.ell(k(0, -0.1, 3.7), (0.7, 0.7, 0.8), GOLD, K)
+    elif art == "topfhelm":  # geschlossener Helm mit Sehschlitz
+        m.kegel(k(0, 0.2, -2.4), k(0, 0.1, 2.3), 2.75, 2.65, STAHL)
+        m.ell(k(0, 0.1, 2.9), (2.45, 2.45, 1.1), STAHL, K)
+        for x in (-2.1, -1.4, -0.7, 0, 0.7, 1.4, 2.1):
+            m.ell(k(x, 2.95 - 0.16 * x * x, 0.4), (0.7, 0.5, 0.62), AUGE, K)
+        for z in (-2.4, -1.4):
+            m.ell(k(0, 3.0, z), (0.5, 0.4, 0.7), AUGE, K)
+        m.horn([k(0, 0, 3.6), k(0, -1.2, 6.2), k(0, -4.2, 5.4)], 0.9, 0.8, FEDER)
+    elif art == "fluegelhelm":
+        m.ell(k(0, -0.1, 1.6), (2.5, 2.6, 2.1), STAHL, K)
+        ring(m, k, GOLD, 1.0, 2.45, 0.55)
+        for s in (1, -1):
+            for i in range(3):
+                m.horn([k(s * 2.4, 0.2 - 0.6 * i, 1.6), k(s * (3.8 + 0.3 * i), -0.6 - 0.7 * i, 3.4 - 0.5 * i), k(s * (3.9 + 0.7 * i), -1.0 - 0.8 * i, 7.4 - 1.6 * i)], 0.75, 0.42, ZWEIT)
+    elif art == "wolf":  # Wolfskopf als Kapuze
+        m.ell(k(0, -0.7, 1.3), (2.9, 2.8, 2.6), HUT, K)
+        m.kegel(k(0, 1.2, 2.7), k(0, 3.8, 1.9), 1.5, 0.9, HUT)
+        m.ell(k(0, 4.4, 1.9), (0.7, 0.6, 0.55), AUGE, K)
+        for s in (1, -1):
+            m.horn([k(s * 1.6, -0.6, 3.0), k(s * 2.1, -0.8, 4.6), k(s * 2.3, -0.8, 5.8)], 1.0, 0.4, HUT)
+            m.ell(k(s * 1.1, 2.5, 3.1), (0.45, 0.45, 0.45), GOLD, K)
+            m.kegel(k(s * 2.2, 0.2, 1.0), k(s * 2.6, 0.2, -3.6), 1.0, 0.9, HUT)
+    elif art == "turban":
+        for i in range(16):
+            a = 2 * math.pi * i / 16
+            m.ell(k(2.35 * math.sin(a), 2.35 * math.cos(a) - 0.2, 1.7 + 0.5 * math.sin(a)), (1.15, 1.15, 1.0), HUT, K)
+            m.ell(k(1.7 * math.sin(a), 1.7 * math.cos(a) - 0.2, 3.0 - 0.4 * math.sin(a)), (1.2, 1.2, 0.95), HUT, K)
+        m.ell(k(0, -0.2, 3.7), (1.5, 1.5, 0.9), HUT, K)
+        m.ell(k(0, 3.2, 2.1), (0.75, 0.5, 0.85), BLUT, K)
+        m.horn([k(0, 2.9, 2.8), k(0, 2.6, 5.0), k(0.4, 1.4, 6.8)], 0.55, 0.6, FEDER)
+    elif art == "barett":
+        m.ell(k(0.9, -0.2, 2.3), (3.3, 3.1, 1.15), HUT, K @ drehung(0, 0, 14))
+        ring(m, k, HUT, 1.4, 2.25, 0.6)
+        m.horn([k(-1.6, 1.0, 2.6), k(-2.6, -1.6, 5.0), k(-1.4, -5.0, 4.6)], 0.8, 0.55, FEDER)
+    elif art == "schaedel":  # Tierschaedel mit Widderhoernern
+        m.ell(k(0, 0.2, 1.9), (2.35, 2.5, 1.7), KNOCHEN, K)
+        m.kegel(k(0, 1.8, 1.8), k(0, 4.0, 0.6), 1.35, 0.8, KNOCHEN)
+        for s in (1, -1):
+            m.ell(k(s * 1.15, 2.2, 2.1), (0.65, 0.6, 0.6), AUGE, K)
+            m.horn([k(s * 1.8, -0.4, 2.8), k(s * 4.4, -1.8, 4.6), k(s * 5.0, -1.4, 1.4)], 1.05, 0.8, KNOCHEN)
+            m.horn([k(s * 5.0, -1.4, 1.4), k(s * 5.2, -0.6, -0.6), k(s * 4.2, 0.9, -0.8)], 0.8, 0.45, KNOCHEN)
+        m.ell(k(0, -1.4, 0.2), (2.6, 2.2, 2.8), HUT, K)
+    elif art == "krempe":  # flacher Hut mit sehr breiter Krempe
+        m.ell(k(0, 0, 1.7), (4.6, 4.6, 0.55), HUT, K)
+        m.kegel(k(0, -0.1, 1.9), k(0, -0.2, 4.0), 2.3, 1.9, HUT)
+        ring(m, k, ZWEIT, 2.4, 2.25, 0.5)
+    elif art == "hoernerhelm":
+        m.ell(k(0, -0.1, 1.5), (2.6, 2.7, 2.1), STAHL, K)
+        ring(m, k, GOLD, 1.0, 2.5, 0.6)
+        for s in (1, -1):
+            m.horn([k(s * 2.2, 0, 2.0), k(s * 4.4, 0.2, 2.6), k(s * 4.8, 0.4, 5.6)], 1.0, 0.45, KNOCHEN)
+    elif art == "zipfel":  # lange Zipfelmuetze mit Schelle
+        m.ell(k(0, -0.2, 1.6), (2.45, 2.5, 1.6), HUT, K)
+        m.horn([k(0, -0.4, 2.2), k(-0.4, -1.4, 5.6), k(-2.6, -2.0, 6.6)], 2.0, 1.3, HUT)
+        m.horn([k(-2.6, -2.0, 6.6), k(-4.8, -2.3, 6.8), k(-5.4, -2.2, 4.2)], 1.3, 0.6, HUT)
+        ring(m, k, ZWEIT, 1.2, 2.4, 0.8)
+        m.ell(k(-5.5, -2.2, 3.4), (0.95, 0.95, 0.95), GOLD, K)
+    elif art == "pelzmuetze":
+        m.ell(k(0, -0.3, 2.0), (2.5, 2.5, 2.2), HUT, K)
+        ring(m, k, ZWEIT, 1.2, 2.45, 1.0)
     elif art == "kopftuch":
         m.ell(k(0, -0.3, 1.5), (2.4, 2.5, 1.8), HUT, K)
         m.horn([k(0, -2.5, 1.0), k(0.7, -4.0, 0.4), k(1.4, -4.4, -2.4)], 0.95, 0.6, HUT)
@@ -203,6 +271,17 @@ def held(p, tr, waffe, waffe_zeichnen):
         for i in range(9):
             q = i / 8
             m.ell(t(-3.0 + 6.0 * q, 2.25 - 1.0 * abs(q - 0.5), 10.6 - 8.0 * q), (0.95, 0.7, 0.95), tr["schaerpe"], R)
+    if "bandelier" in tr:  # Riemen mit Wurfmessern
+        for i in range(9):
+            q = i / 8
+            m.ell(t(3.0 - 6.0 * q, 2.4 - 0.8 * abs(q - 0.5), 10.4 - 7.6 * q), (0.8, 0.6, 0.8), tr["bandelier"], R)
+            if i in (2, 4, 6):
+                m.kegel(t(3.0 - 6.0 * q, 3.1, 11.0 - 7.6 * q), t(3.0 - 6.0 * q, 3.1, 8.6 - 7.6 * q), 0.42, 0.3, KLINGE)
+    if "rauten" in tr:  # Rautenmuster auf der Brust
+        for z in range(4):
+            for x in range(-2, 3):
+                if (x + z) % 2 == 0:
+                    m.ell(t(x * 1.45, 2.35 - 0.16 * x * x, 2.6 + z * 2.1), (0.85, 0.75, 1.05), tr["rauten"], R)
     if "platte" in tr:  # Brustplatte
         m.ell(t(0, 0.4, 7.6), (3.5 * br, 2.6, 3.6), STAHL, R)
         if frau:
@@ -220,6 +299,10 @@ def held(p, tr, waffe, waffe_zeichnen):
         ab = tr.get("schaft", 0.25)  # wo der Stiefel beginnt (1 = nur Schuhe)
         if ab > 0.05:
             m.kegel(knie[s], knie[s] + (fuesse[s] - knie[s]) * min(ab + 0.1, 1), 1.35 * dick, 1.2 * dick, bein)
+        if "pluder" in tr:  # weite Hose, unten gebunden
+            m.ell(huefte[s] + (knie[s] - huefte[s]) * 0.55, (2.5, 2.5, 3.0), bein)
+            m.ell(knie[s] + (fuesse[s] - knie[s]) * 0.25, (2.2, 2.2, 2.7), bein)
+            m.ell(knie[s] + (fuesse[s] - knie[s]) * 0.68, (1.45, 1.45, 0.7), tr["pluder"])
         if tr.get("streifen"):
             for i in range(5):
                 q = 0.12 + i * 0.2
@@ -273,7 +356,9 @@ def held(p, tr, waffe, waffe_zeichnen):
             for j in range(12):
                 h = j / 11
                 ort = oben + v(q * 1.6 * h, -(1.6 + 3 * weht) * h - 0.3 * math.sin(i * 1.9) * h, -u["laenge"] * h * kb)
-                m.ell(v(ort[0], ort[1], max(ort[2], 0.8)), (0.95, 0.8, 1.15), u.get("mat", UMHANG))
+                zottig = u.get("zottig", 0) * (0.5 + 0.5 * math.sin(i * 2.7 + j * 1.9))
+                stoff = u["bunt"] if "bunt" in u and (i * 3 + j) % 4 == 0 else u.get("mat", UMHANG)
+                m.ell(v(ort[0], ort[1] - zottig, max(ort[2], 0.8)), (0.95 + zottig * 0.3, 0.8 + zottig * 0.3, 1.15), stoff)
     if tr.get("koecher"):
         m.kegel(t(2.4, -3.0, 3.6), t(-1.8, -3.3, 11.2), 1.25, 1.4, LEDER)
         for x, y in ((-2.6, -3.6), (-1.7, -4.0), (-2.4, -2.8)):
@@ -291,6 +376,8 @@ def held(p, tr, waffe, waffe_zeichnen):
     m.ell(k(0, 0.3, 0), (1.95 * gr, 2.2 * gr, 2.4 * gr), HAUT, K)
     frisur(m, k, K, tr.get("haar", "kurz"))
     bart(m, k, K, tr.get("bart"))
+    if tr.get("tuch"):  # Tuch vor Mund und Nase
+        m.ell(k(0, 0.8, -1.3), (2.05, 1.95, 1.35), tr["tuch"], K)
     if tr.get("hut"):
         hut(m, k, K, tr["hut"])
     if tr.get("elf"):
@@ -445,6 +532,77 @@ TRACHTEN = {
     "w_jester": dict(frau=True, hemd=HEMD, halb=ROCK, aermel=None, hose=HAUT, schaft=0.5, hut="narrenkappe", haar="pferdeschwanz", rock=dict(mat=HEMD, laenge=0.4, weite=2.2, saum=GOLD, jede=2), guertel=GOLD,
                      schnalle=False, farben={HEMD: "violett", ROCK: "gelb", HUT: "violett", ZWEIT: "gelb", HAAR: "fuchs", STIEFEL: "violett"}),
 }
+# Die dritten Figuren: andere Umrisse als das Original und die zweiten
+TRACHTEN_3 = {
+    # Ritter: geschlossener Topfhelm mit rotem Busch, weisser Waffenrock, schwarzer Umhang
+    "m_warrior": dict(hemd=KETTE, bauch=ROCK, schuerze=ROCK, aermel=(KETTE, STAHL), handschuh=STAHL, schulter=STAHL, hose=KETTE, stiefel=STAHL, schaft=0.05, schaerpe=FEDER,
+                      rock=dict(mat=ROCK, laenge=0.5, saum=FEDER, jede=2, schlitz=True), umhang=dict(laenge=21), hut="topfhelm", haar="glatze", kragen=KETTE,
+                      farben={ROCK: "weiss", UMHANG: "schwarz", FEDER: "rot"}),
+    # Ritterin: ganz in Platte, blondes kurzes Haar, tuerkiser Schurz
+    "w_warrior": dict(frau=True, hemd=STAHL, bauch=KETTE, platte=True, aermel=(STAHL, STAHL), handschuh=STAHL, schulter=STAHL, hose=STAHL, stiefel=STAHL, schaft=0.0, ausschnitt=False, kragen=GOLD,
+                      rock=dict(mat=ROCK, laenge=0.34, saum=GOLD, jede=2), haar="bob", hut="reif", farben={ROCK: "tuerkis", HAAR: "blond"}),
+    # Thorwaler: Glatze und schwarzer Bart, Baerenfell ueber den Schultern, rote Hose
+    "m_thorwaler": dict(hemd=HEMD, aermel=(HAUT, HAUT), armreif=GOLD, hose=HOSE, schaft=0.2, rock=dict(mat=HEMD, laenge=0.3, saum=UMHANG), umhang=dict(laenge=17, zottig=1.3), fell=UMHANG, kette=True,
+                        haar="glatze", bart="lang", farben={HEMD: "oliv", HOSE: "dunkelrot", BART: "schwarz", UMHANG: "braun", STIEFEL: "leder"}),
+    # Thorwalerin: Fluegelhelm, rote Zoepfe, Lederpanzer, weisser Pelz
+    "w_thorwaler": dict(frau=True, hemd=LEDER, aermel=(HAUT, HAUT), handschuh=ZWEIT, hose=HOSE, schaft=0.1, fell=ZWEIT, haar="zoepfe", hut="fluegelhelm", ausschnitt=False, schulter=STAHL,
+                        rock=dict(mat=LEDER, laenge=0.3, saum=STAHL, jede=2), farben={LEDER: "leder", HOSE: "grau", HAAR: "fuchs", STIEFEL: "dunkel"}),
+    # Jaeger: Wolfsfell mit Kopf als Kapuze
+    "m_hunter": dict(hemd=HEMD, aermel=(HEMD, HAUT), handschuh=LEDER, hose=HOSE, schaft=0.2, rock=dict(mat=HEMD, laenge=0.36, schlitz=True), umhang=dict(laenge=16, zottig=1.1), fell=UMHANG, hut="wolf",
+                     haar="lang", bart="voll", kette=False, farben={HEMD: "leder", HOSE: "oliv", UMHANG: "grau", HUT: "grau", HAAR: "dunkel", STIEFEL: "braun"}),
+    # Jaegerin: breiter Hut, rostrote Tunika, kurzer Umhang, dunkler Zopf
+    "w_hunter": dict(frau=True, hemd=HEMD, aermel=(HEMD, HEMD), handschuh=LEDER, hose=HOSE, schaft=0.0, rock=dict(mat=HEMD, laenge=0.34, saum=LEDER, schlitz=True), umhang=dict(laenge=9), haar="zopf", hut="krempe",
+                     ausschnitt=False, bandelier=LEDER, farben={HEMD: "orange", HOSE: "sand", UMHANG: "oliv", HUT: "oliv", ZWEIT: "gelb", HAAR: "dunkel", STIEFEL: "braun"}),
+    # Streuner: vermummt, schwarze Kapuze, Wurfmesser am Riemen
+    "m_rogue": dict(hemd=HEMD, aermel=(HEMD, HEMD), handschuh=LEDER, hose=HOSE, schaft=0.0, rock=dict(mat=HEMD, laenge=0.3, schlitz=True), umhang=dict(laenge=18), hut="kapuze", tuch=ROCK, bandelier=LEDER, guertel=ROCK,
+                    schnalle=False, haar="kurz", farben={HEMD: "grau", HOSE: "schwarz", UMHANG: "schwarz", HUT: "schwarz", ROCK: "dunkelrot", STIEFEL: "dunkel"}),
+    # Streunerin: gruenes Barett mit Feder, gruener Rock, weisse Hose, kurzes schwarzes Haar
+    "w_rogue": dict(frau=True, hemd=ZWEIT, bauch=HEMD, weste=HEMD, aermel=(HEMD, ZWEIT), weite_aermel=0.3, hose=HOSE, schaft=0.0, rock=dict(mat=HEMD, laenge=0.36, weite=1.3, saum=GOLD, jede=2, schlitz=True), haar="bob", hut="barett",
+                    guertel=LEDER, farben={HEMD: "gruen", ZWEIT: "weiss", HOSE: "sand", HUT: "gruen", FEDER: "gelb", HAAR: "schwarz", STIEFEL: "braun"}),
+    # Magier aus dem Sueden: Turban, goldgelbe Robe, schwarzer Bart, Stab
+    "m_mage": dict(hemd=HEMD, aermel=(HEMD, HEMD), weite_aermel=0.7, weste=UMHANG, hose=HEMD, stiefel=LEDER, rock=dict(mat=HEMD, laenge=0.95, weite=0.9, saum=UMHANG), guertel=UMHANG, schnalle=True, hut="turban", haar="kurz",
+                   bart="lang", kragen=HEMD, stab=True, farben={HEMD: "gelb", UMHANG: "dunkelrot", HUT: "weiss", FEDER: "tuerkis", HAAR: "schwarz"}),
+    # Magierin: weisse Robe mit blauem Mantel, hochgestecktes blondes Haar, Stab
+    "w_mage": dict(frau=True, hemd=HEMD, aermel=(HEMD, HEMD), weite_aermel=0.7, hose=HEMD, stiefel=LEDER, rock=dict(mat=HEMD, laenge=0.95, weite=0.95, saum=GOLD), guertel=GOLD, schnalle=False, umhang=dict(laenge=22),
+                   schulter=UMHANG, haar="dutt", stab=True, farben={HEMD: "weiss", UMHANG: "blau", HAAR: "blond"}),
+    # Hexer: breiter schwarzer Hut, Rabenfedern um die Schultern, violette Weste
+    "m_witch": dict(hemd=ZWEIT, bauch=HEMD, weste=HEMD, aermel=(ZWEIT, ZWEIT), weite_aermel=0.3, hose=HOSE, hueften=True, schaft=0.1, umhang=dict(laenge=15, zottig=1.2), fell=UMHANG, hut="krempe", haar="lang", kette=True,
+                    guertel=ROCK, farben={HEMD: "violett", ZWEIT: "dunkelrot", HOSE: "schwarz", UMHANG: "schwarz", HUT: "schwarz", ROCK: "orange", HAAR: "silber", STIEFEL: "dunkel"}),
+    # Kraeuterhexe: orangefarbenes Kopftuch, graues Haar, gruenes Kleid mit heller Schuerze
+    "w_witch": dict(frau=True, hemd=HEMD, aermel=(ZWEIT, ZWEIT), weite_aermel=0.2, hose=HAUT, schaft=0.55, schuerze=ZWEIT, rock=dict(mat=HEMD, laenge=0.78, weite=1.5, saum=ROCK, jede=2), hut="kopftuch", haar="lang", ausschnitt=False,
+                    tasche=LEDER, kette=True, farben={HEMD: "oliv", ZWEIT: "sand", HUT: "orange", ROCK: "orange", HAAR: "grau", STIEFEL: "braun"}),
+    # Druide: Widderschaedel auf dem Kopf, schwarzgraue Robe, Knochenkette
+    "m_druid": dict(hemd=HEMD, aermel=(HEMD, HAUT), armreif=KNOCHEN, hose=HEMD, stiefel=LEDER, rock=dict(mat=HEMD, laenge=0.93, weite=0.95, saum=LAUB, jede=3), schaerpe=KNOCHEN, fell=UMHANG, hut="schaedel", haar="lang", bart="lang",
+                    kragen=HEMD, farben={HEMD: "schwarz", UMHANG: "braun", HUT: "braun", HAAR: "grau"}),
+    # Druidin: Kleid aus Blaettern, Geweih, wildes dunkles Haar
+    "w_druid": dict(frau=True, hemd=LAUB, aermel=(HAUT, HAUT), armreif=LEDER, hose=HAUT, stiefel=HAUT, schaft=1.0, rock=dict(mat=LAUB, laenge=0.5, weite=1.6, saum=HEMD, jede=2), umhang=dict(laenge=16, zottig=0.8, bunt=LAUB), hut="geweih",
+                    haar="lang", guertel=LEDER, schnalle=False, farben={HEMD: "orange", UMHANG: "oliv", HAAR: "dunkel"}),
+    # Elf: schwarzes Haar im Zopf, violette Tunika mit Silber
+    "m_elf": dict(elf=True, hemd=HEMD, aermel=(HEMD, HEMD), handschuh=ZWEIT, hose=HOSE, schaft=0.0, rock=dict(mat=HEMD, laenge=0.5, weite=1.2, saum=ZWEIT, schlitz=True), schulter=ZWEIT, guertel=ZWEIT, haar="pferdeschwanz", hut="reif",
+                  koecher=True, farben={HEMD: "violett", ZWEIT: "silber", HOSE: "schwarz", HAAR: "schwarz", STIEFEL: "grau", FEDER: "weiss"}),
+    # Elfe aus dem Eis: weisser Pelz, hellblaues Kleid, blonder Zopf
+    "w_elf": dict(elf=True, frau=True, hemd=HEMD, aermel=(HEMD, HEMD), handschuh=ZWEIT, hose=HOSE, schaft=0.0, rock=dict(mat=HEMD, laenge=0.42, saum=ZWEIT), fell=ZWEIT, umhang=dict(laenge=14, mat=ZWEIT, zottig=0.7), ausschnitt=False, haar="zopf",
+                  hut="pelzmuetze", farben={HEMD: "hellblau", HOSE: "grau", HAAR: "blond", HUT: "hellblau", STIEFEL: "weiss"}),
+    # Zwerg: Hoernerhelm, schwarzer Bart, rote Ruestung mit Goldguertel
+    "m_dwarf": dict(zwerg=True, hemd=HEMD, platte=True, aermel=(HEMD, HAUT), armreif=GOLD, hose=HOSE, schaft=0.2, rock=dict(mat=HEMD, laenge=0.4, saum=GOLD, jede=2), guertel=GOLD, fell=UMHANG, hut="hoernerhelm", haar="kurz", bart="zwerg",
+                    farben={HEMD: "violett", HOSE: "schwarz", UMHANG: "grau", HAAR: "schwarz", STIEFEL: "dunkel"}),
+    # Zwergin: Platte ueber blauem Kleid, brauner Haarknoten, Fellkragen
+    "w_dwarf": dict(zwerg=True, frau=True, hemd=HEMD, platte=True, aermel=(HEMD, HEMD), handschuh=LEDER, schulter=STAHL, hose=HOSE, schaft=0.1, rock=dict(mat=HEMD, laenge=0.75, weite=1.2, saum=ZWEIT), haar="dutt", ausschnitt=False,
+                    guertel=LEDER, fell=UMHANG, farben={HEMD: "blau", ZWEIT: "gelb", HOSE: "braun", HAAR: "fuchs", UMHANG: "sand", STIEFEL: "braun"}),
+    # Gaukler: Rauten in Schwarz und Weiss, lange Zipfelmuetze
+    "m_jester": dict(hemd=ZWEIT, rauten=HEMD, hose=HEMD, streifen=True, aermel=(HEMD, ZWEIT), schaft=0.9, hut="zipfel", haar="kurz", kragen=ZWEIT, rock=dict(mat=HEMD, laenge=0.26, saum=ROCK, jede=2), guertel=ROCK, schnalle=False,
+                     farben={HEMD: "blau", ZWEIT: "weiss", HUT: "blau", ROCK: "rot", HAAR: "fuchs", STIEFEL: "rot"}),
+    # Taenzerin: weite tuerkise Hose, rotes Wams, langer schwarzer Pferdeschwanz, Goldschmuck
+    "w_jester": dict(frau=True, hemd=HEMD, aermel=(ZWEIT, ZWEIT), weite_aermel=0.55, armreif=GOLD, hose=HOSE, hueften=True, pluder=GOLD, schaft=0.8, rock=dict(mat=ROCK, laenge=0.2, saum=GOLD), guertel=GOLD, haar="pferdeschwanz", hut="reif",
+                     kette=True, farben={HEMD: "rot", ZWEIT: "orange", HOSE: "tuerkis", ROCK: "rot", HAAR: "schwarz", STIEFEL: "gelb"}),
+}
+
+
+def tracht(fig):
+    """Tracht einer Figur nach ihrem Namen, z. B. „m_mage_3“"""
+    return (TRACHTEN_3 if fig.endswith("_3") else TRACHTEN)[fig[:-2]]
+
+
 for _name, _tracht in TRACHTEN.items():
     if "aermel" in _tracht and _tracht["aermel"] is None:
         del _tracht["aermel"]

@@ -5,6 +5,13 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.4.0] – 2026-12-25
+
+### New
+
+- **Twenty more combat figures for the heroes:** Every hero class now has three figures to choose from, for men and for women. New ones include a knight in a
+  great helm, a hunter in a wolf pelt, a mage with a turban and a druid with a ram's skull. Choose them during character creation.
+
 ## [0.9.3.1] – 2026-12-25
 
 ### New

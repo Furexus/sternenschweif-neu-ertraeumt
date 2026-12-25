@@ -710,12 +710,12 @@ func _check_figures(generation: CharacterGeneration, creation: HeroCreation) -> 
 	await _frames(3)
 	var picker: FigurePicker = generation.get_node("%FigurePicker")
 	var shown := picker.figure_names()
-	_expect(picker.visible and shown == FigureCatalog.names(group, hero.gender) and shown.size() == 2,
+	_expect(picker.visible and shown == FigureCatalog.names(group, hero.gender) and shown.size() == 3,
 		"Kampffigur: zwei passende zur Wahl (%s)" % ", ".join(shown))
 	await _shot("figures")
 	picker.get_node("%ShowAll").button_pressed = true
 	await _frames(2)
-	_expect(picker.figure_names().size() == 40, "Kampffigur: alle 40 zur Wahl (%d)" % picker.figure_names().size())
+	_expect(picker.figure_names().size() == 60, "Kampffigur: alle 60 zur Wahl (%d)" % picker.figure_names().size())
 	await _shot("figures_all")
 	picker.pick(FigureCatalog.name_for(group, hero.uses_female_forms(), 1))
 	await _frames(2)
@@ -737,10 +737,10 @@ func _check_figures(generation: CharacterGeneration, creation: HeroCreation) -> 
 	generation._refresh()
 	# Gleiche Animationen wie die Figur des Originals: Namen, Bildzahlen, Bildmarken
 	for figure_name in FigureCatalog.names(0, Hero.Gender.DIVERSE):
-		if not figure_name.ends_with("_2"):
+		if not FigureCatalog.is_own(figure_name):
 			continue
 		var own := FigureCatalog.load_figure(figure_name)
-		var original := FigureCatalog.load_figure(figure_name.trim_suffix("_2"))
+		var original := FigureCatalog.load_figure(FigureCatalog.original_of(figure_name))
 		var same := own.get_animation_names() == original.get_animation_names() and own.markers == original.markers
 		for animation in original.get_animation_names():
 			same = same and own.has_animation(animation) and own.get_frame_count(animation) == original.get_frame_count(animation)

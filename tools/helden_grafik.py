@@ -1,4 +1,4 @@
-"""Zweite Kampffiguren der Heldenklassen: eigene Grafiken, kein Originalmaterial. Je Klasse und Geschlecht eine (m_warrior_2 ...).
+"""Eigene Kampffiguren der Heldenklassen, kein Originalmaterial. Je Klasse und Geschlecht zwei (m_warrior_2, m_warrior_3 ...).
 
     python tools/helden_grafik.py [namen ...] [--gif | --nur-gif | --probe | --bogen a.png]     (danach --import und BuildOwnFigures.tscn)
 
@@ -48,7 +48,7 @@ def gross(fig):
 def stil(fig):
     if fig == "m_warrior_2":
         return Stil(120, 112, 60, 74, KRIEGER, falten=0.85)
-    return Stil(120, 112, 60, 74, ht.materialien(KRIEGER, ht.TRACHTEN[fig.removesuffix("_2")]), falten=0.85)
+    return Stil(120, 112, 60, 74, ht.materialien(KRIEGER, ht.tracht(fig)), falten=0.85)
 
 # Haende und Waffen im Raum der Figur (x links, y vorn, z hoch), Haende ab der Beckenmitte; `waffe`: Art, `klinge`: Richtung
 STAND = dict(wurzel=0.0, becken=(0.0, 0.0, 18.0), neigen=0.0, drehen=0.0, kippen=0.0,
@@ -221,7 +221,7 @@ def person(fig, pose, waffe="", licht=None):
         return krieger(pose, waffe)
     p = dict(STAND)
     p.update(pose)
-    m, haende = ht.held(p, ht.TRACHTEN[fig.removesuffix("_2")], waffe, waffe_zeichnen)
+    m, haende = ht.held(p, ht.tracht(fig), waffe, waffe_zeichnen)
     if licht:
         zauber(m, licht, haende[-1], haende[1])
     return skaliert(m, gross(fig))
@@ -553,7 +553,7 @@ def male(fig, auftrag):
 
 @lru_cache(None)
 def original(fig):
-    vorlage = fig.removesuffix("_2")
+    vorlage = fig[:-2]
     return json.loads((REPO / f"godot/assets/nlt/fight/iso_chars/{vorlage}/{vorlage}.json").read_text(encoding="utf-8"))["animations"]
 
 
@@ -609,10 +609,13 @@ def bogen(figuren, datei):
     W, H, z = 44, 50, 4
     blicke = ("sw", "se", "ne", "nw")
     im = Image.new("RGB", (8 * W * z, len(figuren) * H * z), (84, 70, 48))
+    with ProcessPoolExecutor(max_workers=8) as prozesse:
+        fertig = {(f, b): prozesse.submit(male, f, ("stand", b, 0, 0)) for f in figuren for b in blicke}
+        fertig = {k: e.result() for k, e in fertig.items()}
     for y, fig in enumerate(figuren):
         for x, blick in enumerate(blicke):
             f = original(fig)["stand"][blick]["frames"][0]
-            bild, deckung = male(fig, ("stand", blick, 0, 0))
+            bild, deckung = fertig[fig, blick]
             neu = Image.fromarray(np.dstack([bild, deckung * 255]).astype(np.uint8), "RGBA")
             for spalte, b, ort in ((x, Image.open(REPO / "godot/assets/nlt/fight" / f["file"]).convert("RGBA"), f["top_left"]), (4 + x, neu, (-60, -74))):
                 t = Image.new("RGBA", (W + 120, H + 120), (84, 70, 48, 255))
@@ -622,15 +625,15 @@ def bogen(figuren, datei):
     im.save(datei)
 
 
-def galerie(ziel):
-    """GIF: alle neuen Figuren nebeneinander (oben Maenner, unten Frauen) mit einer Auswahl der Animationen"""
+def galerie(ziel, form):
+    """GIF: alle Figuren einer Form („_2“, „_3“) nebeneinander (oben Maenner, unten Frauen) mit einer Auswahl der Animationen"""
     klassen = [n[2:] for n in ht.TRACHTEN if n.startswith("w_")]
     schrift = ImageFont.truetype(str(REPO / "godot/assets/eigen/fonts/CelticTime_ger.ttf"), 16)
     zw, zh, fuss, mass = 62, 74, 58, 2
     alle = {}
     for y, g in enumerate("mw"):
         for x, k in enumerate(klassen):
-            fig = f"{g}_{k}_2"
+            fig = f"{g}_{k}{form}"
             alle[x % 5, y + 2 * (x // 5)] = json.loads((ordner_von(fig) / f"{fig}.json").read_text(encoding="utf-8"))["animations"]
     filme = []
 
@@ -721,17 +724,17 @@ def vorschau(fig):
 
 
 if __name__ == "__main__":
-    ALLE = [n + "_2" for n in ["m_warrior"] + list(ht.TRACHTEN)]
+    ALLE = [n + "_2" for n in ["m_warrior"] + list(ht.TRACHTEN)] + [n + "_3" for n in ht.TRACHTEN_3]
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("figuren", nargs="*", help="Namen (m_mage_2 ...), sonst alle")
     a.add_argument("--probe", action="store_true", help="nur Kontaktboegen Original/neu nach screens/ (zum Einstellen)")
     a.add_argument("--bogen", help="nur eine Uebersicht aller Figuren im Stehen")
     a.add_argument("--gif", action="store_true", help="zusaetzlich die Vorschau")
     a.add_argument("--nur-gif", action="store_true", help="nur die Vorschau aus den vorhandenen Bildern")
-    a.add_argument("--galerie", action="store_true", help="nur ein GIF mit allen neuen Figuren nebeneinander (screens/helden_galerie.gif)")
+    a.add_argument("--galerie", choices=("_2", "_3"), help="nur ein GIF mit allen Figuren dieser Form nebeneinander (screens/helden_galerie_3.gif)")
     a = a.parse_args()
     if a.galerie:
-        galerie(REPO / "screens/helden_galerie.gif")
+        galerie(REPO / f"screens/helden_galerie{a.galerie}.gif", a.galerie)
     if a.bogen:
         bogen(a.figuren or ALLE, a.bogen)
     for figur in [] if a.bogen or a.galerie else a.figuren or ALLE:

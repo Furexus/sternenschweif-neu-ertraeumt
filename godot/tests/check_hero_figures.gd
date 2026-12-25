@@ -1,5 +1,5 @@
 extends Node
-## Prüfung der zweiten Kampffiguren der Helden (`FigureCatalog`, `tools/helden_grafik.py`) im Kampf: je sechs neue Figuren auf
+## Prüfung der eigenen Kampffiguren der Helden (`FigureCatalog`, `tools/helden_grafik.py`) im Kampf: je sechs neue Figuren auf
 ## einem Brett; stehen auf demselben Fußpunkt wie die Originalfigur, greifen an, zaubern, fallen und bleiben nach einem
 ## Spielstand dieselben. Bilder nach screens/hero_figures_*.png (echtes Rendering).
 
@@ -13,8 +13,11 @@ func _ready() -> void:
 	Settings.persist = false
 	GameState.rules.dice.set_seed(7)
 	Engine.time_scale = 6.0
-	var names := Array(FigureCatalog.names(0, Hero.Gender.DIVERSE)).filter(func(text: String) -> bool: return text.ends_with("_2"))
-	_expect(names.size() == 20, "zwanzig eigene Figuren")
+	var names := Array(FigureCatalog.names(0, Hero.Gender.DIVERSE)).filter(func(text: String) -> bool: return FigureCatalog.is_own(text))
+	for argument in OS.get_cmdline_user_args():   # -- --form=_3: nur diese
+		if argument.begins_with("--form="):
+			names = names.filter(func(text: String) -> bool: return text.ends_with(argument.trim_prefix("--form=")))
+	_expect(names.size() in [20, 40], "zwanzig eigene Figuren je Form (%d)" % names.size())
 	var start := 0
 	while start < names.size():
 		await _check_fight(names.slice(start, start + 6), start / 6)
@@ -46,7 +49,7 @@ func _check_fight(names: Array, number: int) -> void:
 	_expect(slots.size() == heroes.size(), "alle Helden auf dem Brett")
 	for slot in slots:
 		var figure := slot.hero.figure
-		var original := FigureCatalog.load_figure(FigureCatalog.name_of(figure).trim_suffix("_2"))
+		var original := FigureCatalog.load_figure(FigureCatalog.original_of(FigureCatalog.name_of(figure)))
 		_expect(slot.sprite_frames == figure and slot.offset == figure.origin, "%s steht" % FigureCatalog.name_of(figure))
 		var own_foot := _bottom(figure)
 		var foot := _bottom(original)

@@ -1,17 +1,27 @@
 class_name FigureCatalog
 extends RefCounted
-## Kampffiguren der Helden: je Klasse und Geschlecht die Figur des Originals (`assets/nlt/fight/iso_chars/m_mage`) und eine
-## zweite, eigene (`assets/eigen/fight/iso_chars/m_mage_2`, `tools/helden_grafik.py`) mit denselben Animationen. Gewählt wird in der
+## Kampffiguren der Helden: je Klasse und Geschlecht die Figur des Originals (`assets/nlt/fight/iso_chars/m_mage`) und zwei
+## eigene (`assets/eigen/fight/iso_chars/m_mage_2` und `_3`, `tools/helden_grafik.py`) mit denselben Animationen. Gewählt wird in der
 ## Charaktererschaffung (`FigurePicker`); der Held trägt die Figur in `Hero.figure`, ohne Wahl gilt `Hero.class_figure`.
 ## Bildgruppen wie bei den Portraits (`PortraitCatalog.group`): Klasse, die drei Elfen teilen sich eine.
 
 const OWN_PATH := "res://assets/eigen/fight/iso_chars/%s/%s.tres"
 ## Endungen der Figuren je Klasse und Geschlecht
-const VARIANTS: PackedStringArray = ["", "_2"]
+const VARIANTS: PackedStringArray = ["", "_2", "_3"]
+
+
+## Eigene Figur statt der des Originals?
+static func is_own(figure_name: String) -> bool:
+	return figure_name.ends_with(VARIANTS[1]) or figure_name.ends_with(VARIANTS[2])
+
+
+## Name der Originalfigur, zu der eine eigene gehört („m_mage_3“ → „m_mage“)
+static func original_of(figure_name: String) -> String:
+	return figure_name.left(-2) if is_own(figure_name) else figure_name
 
 
 static func path_of(figure_name: String) -> String:
-	var pattern := OWN_PATH if figure_name.ends_with("_2") else Hero.FIGURE_PATH
+	var pattern := OWN_PATH if is_own(figure_name) else Hero.FIGURE_PATH
 	return pattern % [figure_name, figure_name]
 
 
