@@ -47,7 +47,9 @@ def main():
         shutil.rmtree(ZIEL)
     ZIEL.mkdir(parents=True)
     # Projekt ohne Erzeugtes
-    subprocess.run(["git", "archive", "--format=zip", "-o", str(ZIEL / "projekt.zip"), "HEAD"], cwd=REPO, check=True)
+    # fester Zeitstempel: sonst ändert sich mit jedem Commit jeder Eintrag und das Update lädt das halbe ZIP neu
+    subprocess.run(["git", "archive", "--format=zip", "--mtime=2026-01-01 00:00:00 +0000",
+                    "-o", str(ZIEL / "projekt.zip"), "HEAD"], cwd=REPO, check=True)
     for liste in ("originaldaten.json", "originaldaten_en.json"):
         shutil.copyfile(REPO / "tools" / liste, ZIEL / liste)
     # Godot (Konsolenfassung und Hauptprogramm daneben)
