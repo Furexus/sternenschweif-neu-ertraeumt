@@ -8,6 +8,8 @@ läuft in einem eigenen Godot mit eigenem Benutzerordner und alle laufen gleichz
     python tools/bot.py 14 19 26_westtuer   # Kapitel bzw. der Abschnitt ab diesem Kontrollpunkt
     python tools/bot.py --alle --seeds 1 2 3  # dieselben Abschnitte mit anderen Würfeln (findet seltene Fehler)
     python tools/bot.py 26 --zufall         # mit Zufallsereignissen und Auslösern „ganze Karte“ (sonst wie in allen Prüfszenen aus)
+    python tools/bot.py --alle --neu-laden  # nach jedem Schritt speichern und laden (Protokoll „NACH DEM LADEN ANDERS“)
+    python tools/bot.py --alle --regeln off # alle Regelschalter aus (bzw. on = wie das Original)
     python tools/bot.py --umher [BLUT1 …] --seeds 1 2   # Zufallsläufe: die Gruppe irrt auf jeder Karte umher
     python tools/bot.py --fenster --seeds 1 2 3         # Zufallsläufe über die Fenster (Tasten, Knöpfe, Bildpunkte)
     python tools/bot.py --am-stueck         # wie früher alles hintereinander (prüft, ob die Abschnitte zueinander passen)
@@ -213,6 +215,8 @@ def main():
     ap.add_argument("--am-stueck", action="store_true")
     ap.add_argument("--liste", action="store_true")
     ap.add_argument("--zufall", action="store_true", help="Zufallsereignisse und Auslöser „ganze Karte“ wie im Spiel")
+    ap.add_argument("--regeln", choices=["on", "off"], help="alle Regelschalter an (wie das Original) bzw. aus")
+    ap.add_argument("--neu-laden", action="store_true", help="nach jedem Schritt speichern und laden")
     ap.add_argument("--umher", action="store_true", help="statt der Geschichte: je Karte und Seed ein Zufallslauf")
     ap.add_argument("--fenster", action="store_true", help="statt der Geschichte: Zufallsläufe über die Fenster")
     ap.add_argument("--schritte", type=int, default=200)
@@ -227,7 +231,7 @@ def main():
     if a.umher or a.fenster:
         seeds = [1 if s is None else s for s in a.seeds]
         if a.umher:
-            läufe = [("umher-%s-%d" % (k, s), "CheckBot", ["--random", "--monkey=%d:%d:%s" % (s, a.schritte, k)])
+            läufe = [("umher-%s-%d" % (k, s), "CheckBot", ["--random", "--monkey=%d:%d:%s" % (s, a.schritte, k)] + (["--rules=" + a.regeln] if a.regeln else []))
                      for s in seeds for k in (a.namen or karten())]
         else:
             läufe = [("fenster-%s-%d" % (k, s), "CheckWindowMonkey", ["--seed=%d" % s, "--steps=%d" % a.schritte, "--map=" + k])
@@ -249,6 +253,8 @@ def main():
         if a.merken and r["ok"]:
             merk[r["name"]] = {"dauer": r["dauer"], "berührt": r["berührt"]}
     extra = ["--random"] if a.zufall else []
+    extra += ["--rules=" + a.regeln] if a.regeln else []
+    extra += ["--reload"] if a.neu_laden else []
     code = berichte(a.parallel, [lambda x=x, s=s: spiele(x, s, a.merken, extra) for x, s in aufträge], gemerkt)
     if a.merken:
         REFERENZ.mkdir(parents=True, exist_ok=True)

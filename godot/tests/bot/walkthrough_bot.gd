@@ -150,6 +150,12 @@ class CommandSink:
 		pass
 
 
+## `--reload`: nach jedem Schritt speichern und laden; Unterschiede danach (nur gemeldet)
+const RELOAD_SAVE := "bot_reload"
+var reload_each := false
+var reload_differences: PackedStringArray = []
+
+
 func _init(scene_tree: SceneTree) -> void:
 	tree = scene_tree
 	ui.echo = "--bot-echo" in OS.get_cmdline_user_args()
@@ -246,7 +252,53 @@ func run_file(path: String, from := "", one_segment := false) -> bool:
 			return false
 		if one_segment and step.has("kontrollpunkt"):
 			break
+		if reload_each and not step.has("antworten"):
+			await _reload(index)
 	return errors.is_empty()
+
+
+## Nach jedem Schritt speichern und sofort wieder laden, wie ein sehr vorsichtiger Spieler (`--reload`): Der Stand danach muss dem
+## davor gleichen, und das Kapitel muss sich danach genauso weiterspielen lassen
+func _reload(index: int) -> void:
+	var before := _comparable()
+	var where := "%s, Gebäude %s" % [SceneRouter.current_mode, in_building()]
+	if SaveSerializer.save(RELOAD_SAVE) != OK:
+		_log("       neu geladen: gerade nicht speicherbar (%s)" % where)
+		return
+	var dice := GameState.rules.dice.to_save()
+	var error := SaveSerializer.load_game(SaveSerializer.file_for(RELOAD_SAVE))
+	if error != OK:
+		_fail("Schritt %d: Laden scheitert mit Fehler %d (%s)" % [index, error, where])
+		return
+	GameState.rules.dice.from_save(dice)   # dieselben Würfe wie ohne Laden
+	for i in 8:
+		await tree.process_frame
+	await _idle()
+	audit.restart_clock()
+	var now := "%s, Gebäude %s" % [SceneRouter.current_mode, in_building()]
+	if now != where:
+		reload_differences.append("Schritt %d: vor dem Laden %s, danach %s" % [index, where, now])
+	var after := _comparable()
+	_compare(before, after, "", index)
+
+
+## Der Spielstand als reine Daten, ohne das, was sich beim Speichern ändern darf
+func _comparable() -> Dictionary:
+	var data: Dictionary = JSON.parse_string(JSON.stringify(SaveSerializer.capture(RELOAD_SAVE)))
+	for key: String in ["info", "saved_at", "date", "screenshot", "dice"]:
+		data.erase(key)
+	return data
+
+
+func _compare(a: Variant, b: Variant, path: String, index: int) -> void:
+	if a is Dictionary and b is Dictionary:
+		for key: String in a.keys() + b.keys().filter(func(other: String) -> bool: return not a.has(other)):
+			_compare(a.get(key), b.get(key), path + "/" + key, index)
+	elif a is Array and b is Array and a.size() == b.size():
+		for i: int in a.size():
+			_compare(a[i], b[i], "%s[%d]" % [path, i], index)
+	elif str(a) != str(b):
+		reload_differences.append("Schritt %d %s: %s → %s" % [index, path, str(a).left(120), str(b).left(120)])
 
 
 ## Einstieg mitten im Kapitel: stehende Schritte vor dem Kontrollpunkt `from` nachholen; liefert, wie viele Schritte entfallen

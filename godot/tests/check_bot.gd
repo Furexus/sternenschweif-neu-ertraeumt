@@ -10,6 +10,7 @@ extends Node
 ##     … -- --seed=5                             # andere Würfel ab dem Kontrollpunkt (findet, was nur manchmal schiefgeht)
 ##     … -- --monkey=7:500:GASHOK                # nur Zufallslauf: Seed 7, 500 Schritte, in Gashok
 ##     … -- --random                             # Zufallsereignisse und Auslöser „ganze Karte“ wie im Spiel (sonst aus)
+##     … -- --reload                             # nach jedem Schritt speichern und laden (Protokoll „NACH DEM LADEN ANDERS“)
 ##     … -- --rules=on|off                       # alle Regelvarianten an (DSA2) bzw. aus
 ##
 ## Schneller: `python tools/bot.py` spielt alle Stücke gleichzeitig oder nur die, die eine Änderung berührt.
@@ -55,6 +56,8 @@ func _ready() -> void:
 			# alle Regelvarianten an (= DSA2) bzw. aus (= Regelwerk/Ergänzung), Nutzerwunsch 20.11.2026
 			var all_on := arg.trim_prefix("--rules=") == "on"
 			Settings.rules.apply_preset(RuleOptions.Preset.DSA2 if all_on else RuleOptions.Preset.RULEBOOK)
+			# Die Höchstlast (A30) bleibt: Die Kontrollpunkte stammen aus Läufen mit der des Originals, sonst passt nichts mehr ins Gepäck
+			Settings.rules.carrying_dsa2 = true
 			print("Regelvarianten: alle %s" % ("an" if all_on else "aus"))
 		elif arg.begins_with("--monkey="):
 			var parts := arg.trim_prefix("--monkey=").split(":")
@@ -84,10 +87,13 @@ func _note_mode(mode: StringName, _node: Node) -> void:
 func _walkthrough(path: String) -> void:
 	var bot := WalkthroughBot.new(get_tree())
 	bot.seed_value = _seed
+	bot.reload_each = "--reload" in OS.get_cmdline_user_args()
 	var ok := await bot.run_file(path, _from, _one_segment)
 	bot.finish()
 	_touched.merge(bot.ui.touched)
 	_protocol.append_array(bot.protocol)
+	for difference in bot.reload_differences:
+		_protocol.append("NACH DEM LADEN ANDERS: " + difference)
 	_expect(ok, "Drehbuch %s%s" % [path.get_file(), "" if ok else ": " + "; ".join(bot.errors.slice(0, 5))])
 
 
