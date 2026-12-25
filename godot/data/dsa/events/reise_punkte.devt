@@ -14362,10 +14362,11 @@
   {
    "id": "punkt.P197",
    "title": "P197 · Räuber am Svelltufer",
-   "notes": "Danach setzt die Bootsfahrt `punkt_boat_robbed_at_197` := 1 und bricht ab: die Gruppe steht an Kreuzung 48 (als bekannt markiert), Route gelöscht.\nDoku: docs/regeln/REISE_EREIGNISSE.md §3",
+   "notes": "Setzt `punkt_boat_robbed_at_197` := 1; danach bricht die Bootsfahrt ab: die Gruppe steht an Kreuzung 48 (als bekannt markiert), Route gelöscht.\nDoku: docs/regeln/REISE_EREIGNISSE.md §3",
    "next_ids": {
     "if": 1,
     "combat": 1,
+    "set_flag": 1,
     "text": 2,
     "effect": 1
    },
@@ -14389,7 +14390,7 @@
       }
      ],
      "next": {
-      "true": "text_1"
+      "true": "set_flag_1"
      }
     },
     "combat_1": {
@@ -14400,6 +14401,14 @@
       "won": "text_2"
      },
      "fight_param": 1
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "punkt_boat_robbed_at_197",
+     "value": true,
+     "next": {
+      "out": "text_1"
+     }
     },
     "text_1": {
      "type": "text",

@@ -170,8 +170,11 @@ func _play_entry(entry: SoundEntry, pitch: float) -> AudioStreamPlayer:
 
 ## Neue Schaltflaechen bekommen den Menueklang
 func _on_node_added(node: Node) -> void:
+	# Knoten, die umgehängt oder erneut eingefügt werden, sind schon verbunden
 	if node is BaseButton:
-		(node as BaseButton).pressed.connect(_on_button_pressed.bind(node))
+		var button := node as BaseButton
+		if not button.pressed.is_connected(_on_button_pressed.bind(button)):
+			button.pressed.connect(_on_button_pressed.bind(button))
 
 
 func _on_button_pressed(button: BaseButton) -> void:

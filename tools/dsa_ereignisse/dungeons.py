@@ -348,7 +348,7 @@ def phextempel():
         w.true >> tuer(e, nr, kachel, x, y)
         vorige = w
 
-    e = d.ereignis("PT15", "Truhe 8 bei der Statue", wo="Blick auf die Truhe (8,25) (Objektcode 2); (7,25), (8,25), (9,25) lösen außerdem den Kampf aus")
+    e = d.ereignis("PT15", "Truhe 8 bei der Statue", wo="Blick auf die Truhe (8,25) (Objektcode 2); den Kampf löst auch PT15-Statue aus")
     st = e.start()
     w = e.wenn(C.flag("phextempel_priests_at_chest_8_defeated", False))
     st >> w
@@ -357,6 +357,15 @@ def phextempel():
     t8 = truhe(e, 8)
     k.won >> e.setze("phextempel_priests_at_chest_8_defeated") >> t8
     w.false >> t8
+
+    # auch wer an der Truhe vorbeigeht, trifft auf die Priester (ohne die Truhe zu öffnen)
+    e = d.ereignis("PT15-Statue", "Priester an der Statue", wo="Feldwechsel auf (7,25), (8,25) oder (9,25), bis zum Sieg (`phextempel_priests_at_chest_8_defeated`)")
+    st = e.start()
+    w = e.wenn(C.flag("phextempel_priests_at_chest_8_defeated", False))
+    st >> w
+    k = e.kampf171((58, 4), (58, 2, 1), (59, 1, 2, 5))
+    w.true >> k
+    k.won >> e.setze("phextempel_priests_at_chest_8_defeated")
 
     e = d.ereignis("PT16", "Truhe 48: Phexenhelm und Phexenschild", wo="Blick auf die Truhe (26,19), solange `phextempel_poltergeist_state` = 0",
                    notiz="Truhe 48 ist unverschlossen. Fehlt danach eines der Stücke: `phextempel_poltergeist_state` := 1, Poltergeist auf (26,17), Geräusch 0xa0, Zähler `phextempel_poltergeist_timer` := 0. "
@@ -2679,7 +2688,8 @@ def binge6():
     d = Datei("dungeon_binge6", "static", kuerzel=DUNGEON, prefix="binge6", doku=DOKU + " §7 Ebene 6")
     treppe(d, "B6-1", "BINGE6A und BINGE6B: Blick auf die Treppe (0,18) (Objektcode 0x67)", "BINGE5", 10, 18, 1, "Treppe hinauf")
 
-    e = d.ereignis("B6-2", "Ins Becken steigen", wo="BINGE6B (Becken voll): Feldwechsel auf (1,7) oder (1,12), einmal je Annäherung (`binge6_pool_entry_handled`; (1,6) und (1,13) setzen es zurück)",
+    richtungsmerker(d, "B6-2", "binge6_pool_entry_handled", [], [(1, 6), (1, 13)])
+    e = d.ereignis("B6-2", "Ins Becken steigen", wo="BINGE6B (Becken voll): Feldwechsel auf (1,7) oder (1,12), einmal je Annäherung (`binge6_pool_entry_handled`; B6-2-Richtung setzt es auf (1,6) und (1,13) zurück)",
                    notiz="Nicht handlungsfähige Helden (tot, bewusstlos u. a.) bleiben zurück ({unfit_hero} = der eine, Engine unfit_heroes). Zwerge verweigern immer, "
                          "alle anderen legen Schwimmen ±0 ab. Wer zurückbleibt bzw. verweigert, wird – solange noch mehr als ein Held marschiert – als eigene Gruppe am "
                          "Beckenrand abgespalten (Knoten „Gruppe teilen“, nur solange danach noch jemand handeln kann).")

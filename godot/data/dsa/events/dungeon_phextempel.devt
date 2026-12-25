@@ -3219,7 +3219,7 @@
      "next": {
       "out": "if_1"
      },
-     "where": "Blick auf die Truhe (8,25) (Objektcode 2); (7,25), (8,25), (9,25) lösen außerdem den Kampf aus"
+     "where": "Blick auf die Truhe (8,25) (Objektcode 2); den Kampf löst auch PT15-Statue aus"
     },
     "if_1": {
      "type": "if",
@@ -3282,6 +3282,74 @@
      "next": {
       "out": "effect_1"
      }
+    }
+   }
+  },
+  {
+   "id": "phextempel.PT15-Statue",
+   "title": "PT15-Statue · Priester an der Statue",
+   "notes": "Doku: docs/regeln/DUNGEONS.md §5",
+   "next_ids": {
+    "if": 1,
+    "combat": 1,
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "if_1"
+     },
+     "where": "Feldwechsel auf (7,25), (8,25) oder (9,25), bis zum Sieg (`phextempel_priests_at_chest_8_defeated`)"
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "phextempel_priests_at_chest_8_defeated",
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "combat_1"
+     }
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {
+      "won": "set_flag_1"
+     },
+     "groups": [
+      {
+       "monster": 58,
+       "count": 4,
+       "band": 0,
+       "round": 0
+      },
+      {
+       "monster": 58,
+       "count": 2,
+       "band": 1,
+       "round": 0
+      },
+      {
+       "monster": 59,
+       "count": 1,
+       "band": 2,
+       "round": 5
+      }
+     ]
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "phextempel_priests_at_chest_8_defeated",
+     "value": true,
+     "next": {}
     }
    }
   },

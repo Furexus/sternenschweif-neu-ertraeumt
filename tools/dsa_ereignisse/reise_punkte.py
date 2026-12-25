@@ -729,12 +729,12 @@ def datei():
     m.o2 >> eis
 
     e = ev(197, "Räuber am Svelltufer", "Kreuzung 197, Wegpunkt einer Bootsfahrt, solange `punkt_boat_robbed_at_197` = 0",
-           "Danach setzt die Bootsfahrt `punkt_boat_robbed_at_197` := 1 und bricht ab: die Gruppe steht an Kreuzung 48 (als bekannt markiert), Route gelöscht.")
+           "Setzt `punkt_boat_robbed_at_197` := 1; danach bricht die Bootsfahrt ab: die Gruppe steht an Kreuzung 48 (als bekannt markiert), Route gelöscht.")
     st = e.start()
     w = e.wenn(C.flag("punkt_boat_robbed_at_197", False))
     st >> w
     k = e.kampf(94, param=1)
-    w.true >> e.text("E23", "E26", bild=("FEATR64.NVF", 25)) >> k
+    w.true >> e.setze("punkt_boat_robbed_at_197") >> e.text("E23", "E26", bild=("FEATR64.NVF", 25)) >> k
     k.won >> e.text("E27") >> e.engine("boat_end_at", 48)
 
     # ------------------------------------------------------------------ Sonderereignis aus dem Zeitgeber

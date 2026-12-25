@@ -698,6 +698,10 @@ func _heather(hero: Hero, item: Item) -> String:
 	return ""
 
 
+## Wer Agdan erlöst hat, kann Meister Eolan ehrlich berichten, auch wenn Agdan nicht mehr dabei ist
+const HONEST_REPORT_FLAG := &"lowangen_honest_report_possible"
+
+
 ## Die Sumpfrantze wird wieder Agdan: USE 99 und 100, das Drachenvideo DRAGEN.FLI (die Musik
 ## schweigt dabei und läuft danach weiter), Agdan schließt sich an (NPC 5), die Gruppe teilt sich 350 AP
 ## (gleichmäßig auf die lebenden Helden, abgerundet)
@@ -712,6 +716,7 @@ func _dragon_video() -> void:
 	# über die Ereignisschicht (`EventServices`, G18.10): das Regelwerk ruft sie nicht selbst
 	await EventBus.request(&"join_companion", [AGDAN])
 	share_ap(GameState.active().members, AGDAN_AP)
+	GameState.world.set_flag(HONEST_REPORT_FLAG)
 
 
 ## AP verteilen: `amount` gleichmäßig auf die lebenden Helden der Gruppe (abgerundet)

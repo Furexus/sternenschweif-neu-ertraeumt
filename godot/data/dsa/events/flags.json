@@ -1250,6 +1250,11 @@
    ],
    "set_in": [
     {
+     "event": "binge6.B6-2-Richtung",
+     "title": "B6-2-Richtung · Richtungsmerker",
+     "file": "dungeon_binge6.devt"
+    },
+    {
      "event": "binge6.B6-2",
      "title": "B6-2 · Ins Becken steigen",
      "file": "dungeon_binge6.devt"
@@ -16506,12 +16511,22 @@
      "event": "phextempel.PT15",
      "title": "PT15 · Truhe 8 bei der Statue",
      "file": "dungeon_phextempel.devt"
+    },
+    {
+     "event": "phextempel.PT15-Statue",
+     "title": "PT15-Statue · Priester an der Statue",
+     "file": "dungeon_phextempel.devt"
     }
    ],
    "read_in": [
     {
      "event": "phextempel.PT15",
      "title": "PT15 · Truhe 8 bei der Statue",
+     "file": "dungeon_phextempel.devt"
+    },
+    {
+     "event": "phextempel.PT15-Statue",
+     "title": "PT15-Statue · Priester an der Statue",
      "file": "dungeon_phextempel.devt"
     }
    ],
@@ -16866,7 +16881,13 @@
    "areas": [
     "reise/punkte"
    ],
-   "set_in": [],
+   "set_in": [
+    {
+     "event": "punkt.P197",
+     "title": "P197 · Räuber am Svelltufer",
+     "file": "reise_punkte.devt"
+    }
+   ],
    "read_in": [
     {
      "event": "punkt.P196",
@@ -22395,7 +22416,9 @@
      "title": "Gargyl · A121: Der Wasserspeier auf dem Zollturm (Magiekunde)",
      "file": "reise_eigene.devt"
     }
-   ]
+   ],
+   "length": 1,
+   "description": "Port (A121): dem Gargyl auf dem Zollturm begegnet (Gargyl)"
   },
   "reise_hid_from_pursuers_193": {
    "kind": "flag",
@@ -22709,7 +22732,9 @@
      "title": "Bergtroll · A121: Der Troll baut eine Mauer (Körperkraft, Proviant)",
      "file": "reise_eigene.devt"
     }
-   ]
+   ],
+   "length": 1,
+   "description": "Port (A121): die Sache mit dem Troll und seiner Mauer ist erledigt (Bergtroll)"
   },
   "reise_next_orc_patrol_evaded": {
    "kind": "flag",
@@ -23687,7 +23712,9 @@
      "title": "Tatzelwurm · A121: Der Tatzelwurm vor der Höhle (Schleichen)",
      "file": "reise_eigene.devt"
     }
-   ]
+   ],
+   "length": 1,
+   "description": "Port (A121): dem Tatzelwurm vor der Höhle begegnet (Tatzelwurm)"
   },
   "reise_warner_met_pursuit_started": {
    "kind": "flag",

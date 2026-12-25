@@ -57,6 +57,8 @@ func _ready() -> void:
 func _map_triggers(ids: Dictionary) -> Dictionary:
 	var placed := {}
 	var bad: Array[String] = []
+	var too_wide: Array[String] = []
+	var named := RegEx.create_from_string("Feldwechsel auf \\(\\d+,\\d+\\)")
 	var maps := MapLoader.map_names()
 	for map_name in maps:
 		var layout := (load(MapLoader.layout_path(map_name)) as PackedScene).instantiate() as MapLayout
@@ -69,11 +71,20 @@ func _map_triggers(ids: Dictionary) -> Dictionary:
 				and trigger.kinds & EventTrigger.ARRIVE == 0
 			if not ids.has(trigger.event_id) or empty or trigger.kinds == 0:
 				bad.append("%s/%s" % [map_name, trigger.name])
+			# Nennt die Ortsangabe einzelne Felder, darf die Ebene nicht für die ganze Karte gelten (Wachposten der Blutzinnen)
+			if trigger.whole_map and trigger.kinds & EventTrigger.ENTER and named.search(_where(ids, trigger.event_id)) != null:
+				too_wide.append("%s/%s" % [map_name, trigger.name])
 			placed[trigger.event_id] = placed.get(trigger.event_id, []) + [map_name]
 		layout.free()
 	_expect(bad.is_empty(), "Auslöser-Ebenen der %d Karten: Ereignis vorhanden, Art gesetzt, Felder gemalt (fehlerhaft: %s)"
 		% [maps.size(), ", ".join(bad)])
+	_expect(too_wide.is_empty(), "keine Ebene für die ganze Karte, deren Ereignis Felder nennt (%s)" % ", ".join(too_wide))
 	return placed
+
+
+## Ortsangabe am Startknoten eines Ereignisses
+func _where(ids: Dictionary, id: String) -> String:
+	return str((load(ids[id]) as EditorFile).flow(id).start().get("where", "")) if ids.has(id) else ""
 
 
 ## Ereignis-IDs der Marker auf der Weltkarte der Reise

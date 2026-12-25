@@ -140,7 +140,7 @@ static func companion(companion_name: String) -> Hero:
 	return null
 
 
-## Wert eines Helden für best/worst (`by`: `{kind, id}`)
+## Wert eines Helden für best/worst (`by`: `{kind, id}`; Art `check` = sein Wurf bei der verdeckten Probe `id`)
 static func score(runner: EventRunner, hero: Hero, by: Dictionary) -> int:
 	var id: Variant = by.get("id")
 	match by.get("kind", ""):
@@ -154,6 +154,10 @@ static func score(runner: EventRunner, hero: Hero, by: Dictionary) -> int:
 			return hero.spell_value(spell.spell_name) if spell != null else 0
 		"combat":
 			return combat_value(hero, str(id))
+		"check":
+			var check: Dictionary = runner.check_results.get(id, {})
+			var index: int = check.get("rolled", []).find(hero)
+			return int(check.results[index]) if index >= 0 else 0
 		"value":
 			var value: Variant = EventFormula.hero_value(hero, str(id))
 			return value if value != null else 0

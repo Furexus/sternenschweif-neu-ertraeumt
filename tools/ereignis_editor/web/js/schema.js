@@ -579,7 +579,7 @@ export function summaryHtml(node, V, category, file) {
       return $t('jeder verfügbare Held') + (f ? `<br>nur: ${esc(f)}` : '') + (node.exclude_ref ? $t('<br>nicht der aus {0}', esc(node.exclude_ref)) : '');
     }
     case 'select_hero': {
-      const by = (node.mode === 'best' || node.mode === 'worst') ? ` in ${esc(statName(node.by, V))}` : '';
+      const by = (node.mode === 'best' || node.mode === 'worst') ? (node.by_check ? $t(' beim Wurf von {0}', esc(node.by_check)) : ` in ${esc(statName(node.by, V))}`) : '';
       const f = heroFilterText(node, V);
       const tries = (node.tries || []).map((t, i) => `${i + 1}. ${esc(heroFilterText(t, V) || 'beliebig')}`).join('<br>');
       return `${node.mode === 'ref' ? $t('derselbe wie ') + esc(node.ref || '?') : node.mode === 'nth' ? `${node.index ?? '?'}. verfügbarer Held` : SELECT_MODES[node.mode]}${by}` +

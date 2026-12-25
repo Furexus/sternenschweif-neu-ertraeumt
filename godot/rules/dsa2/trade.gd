@@ -41,6 +41,8 @@ const FOOD_DELIVERY := {8: &"lowangen_shop_8_daily_roll", 9: &"lowangen_shop_9_d
 	12: &"lowangen_shop_12_daily_roll"}
 ## Liefertag mit W100 ≤ 20
 const FOOD_DELIVERY_BELOW := 21
+## Unterkünfte über Dragan (Lowangen 22 und 24): Merker und Chance in %, dass heute ein Platz frei ist
+const FREE_LODGINGS := {&"lowangen_lodging_22_free_today": 60, &"lowangen_lodging_24_free_today": 50}
 ## Märkte: Grundschwelle (Kvirasim 5, Gashok 8), höchste Schwelle 20, drei Stände, als
 ## SHOP-Satz 24 ohne Aufschlag; am 16. Rahja 17 Hal (Markttag nach Spielbeginn) Schwelle 3
 const MARKET_BASE := {1: 5, 2: 8}
@@ -267,11 +269,13 @@ func market_stall(market: int, stall: int, kind: ShopData.Kind) -> ShopData:
 	return shop
 
 
-## Tageswechsel (Handelsteil): Verärgerungen vorbei, Liefertage neu, Märkte neu
+## Tageswechsel (Handelsteil): Verärgerungen vorbei, Liefertage, freie Unterkünfte und Märkte neu
 func daily(world: WorldState, clock: Clock) -> void:
 	world.banned_shops.clear()
 	for shop: int in FOOD_DELIVERY:
 		world.set_flag(FOOD_DELIVERY[shop], 1 if dice.about(I18n.t("Lebensmittel geliefert"), FOOD_DELIVERY_BELOW - 1).roll(100) < FOOD_DELIVERY_BELOW else 0)
+	for lodging: StringName in FREE_LODGINGS:
+		world.set_flag(lodging, 1 if dice.about(I18n.t("Platz in der Unterkunft frei"), FREE_LODGINGS[lodging]).roll(100) <= FREE_LODGINGS[lodging] else 0)
 	var first_day := Vector3i(clock.day, clock.month, clock.year) == MARKET_FIRST_DAY
 	for market: int in MARKET_BASE:
 		world.market_thresholds[market] = MARKET_FIRST_THRESHOLD if first_day \

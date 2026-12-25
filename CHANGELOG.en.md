@@ -5,6 +5,21 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.10] – 2026-12-25
+
+### Fixed
+
+- **Blood Peaks:** Guard posts only attack on their own squares, no longer on every step anywhere on the level.
+- **Game menu opened from the town options:** Questions ("Really start a new game?") are on top of the menu again and can be closed with
+  Esc or a right click.
+- Dwarven pit: Entering the pool is checked every time you approach it, not only the first time.
+- Temple of Phex: A fight also starts on the squares in front of the statue, not only when looking at the chest.
+- Lowangen: Two lodgings have a free room on some days; until now they were always full.
+- Lowangen: An honest report to Master Eolan is possible again.
+- Boat trip on the Svellt: The leak and the ambush only happen on the first trip.
+- Tjolmar: In the street event about "Bengram", the heroes with the worst rolls are hit.
+- An arrow key that ends the pause no longer moves the party.
+
 ## [0.9.1.9] – 2026-12-25
 
 ### Added

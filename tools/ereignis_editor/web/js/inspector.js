@@ -1041,7 +1041,10 @@ function nodeForm(n, id, ctx) {
       f.append(row($t('Wer'), selectInput(n, 'mode', Object.entries(SELECT_MODES), { onChange: () => {
         if ((n.mode === 'best' || n.mode === 'worst') && !n.by) n.by = { kind: 'attribute', id: V.lists.attribute[0].id };
       } })));
-      if (n.mode === 'best' || n.mode === 'worst') f.append(row($t('Nach'), statSelect(n, 'by', V, V.R.statKinds, { forCheck: false })));
+      if (n.mode === 'best' || n.mode === 'worst') {
+        if (n.by) f.append(row($t('Nach'), statSelect(n, 'by', V, V.R.statKinds, { forCheck: false })));
+        f.append(row($t('Nach dem Wurf bei'), refSelect(n, 'by_check', 'hero', ev, id)), hint($t('Optional: verdeckte Probe, deren Würfe zählen (statt des Werts).')));
+      }
       if (n.mode === 'ref') f.append(row($t('Held aus'), refSelect(n, 'ref', 'hero', ev, id)));
       if (n.mode === 'nth') f.append(row($t('Nummer'), intInput(n, 'index', { min: 1, max: 7 })), hint($t('1 = erster, 2 = zweiter … verfügbarer Held in Gruppenreihenfolge.')));
       heroFilterEditor(f, n, V, ev, id);

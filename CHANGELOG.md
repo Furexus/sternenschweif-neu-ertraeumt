@@ -5,6 +5,21 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.10] – 2026-12-25
+
+### Behoben
+
+- **Blutzinnen:** Die Wachposten greifen nur noch auf ihren eigenen Feldern an, nicht mehr bei jedem Schritt irgendwo auf der Ebene.
+- **Spielmenü über die Stadt-Optionen:** Rückfragen („Wirklich ein neues Spiel beginnen?“) liegen wieder über dem Menü und lassen sich mit
+  Esc oder Rechtsklick schließen.
+- Zwergenbinge: Der Einstieg ins Wasserbecken wird bei jeder Annäherung geprüft, nicht nur beim ersten Mal.
+- Phex-Tempel: Ein Kampf beginnt auch auf den Feldern vor der Statue, nicht erst beim Blick auf die Truhe.
+- Lowangen: Zwei Unterkünfte haben an manchen Tagen einen Platz frei; bisher waren sie immer belegt.
+- Lowangen: Ein ehrlicher Bericht bei Meister Eolan ist wieder möglich.
+- Bootsfahrt auf dem Svellt: Leck und Überfall kommen nur bei der ersten Fahrt.
+- Tjolmar: Beim Straßenereignis um „Bengram“ trifft es die Helden mit den schlechtesten Würfen.
+- Eine Pfeiltaste, die die Pause beendet, bewegt die Gruppe nicht mehr.
+
 ## [0.9.1.9] – 2026-12-25
 
 ### Neu

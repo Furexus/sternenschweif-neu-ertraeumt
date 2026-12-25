@@ -57,7 +57,7 @@ func _pick(runner: EventRunner, node: Dictionary, matching: Array[Hero]) -> Hero
 			var index := int(node.get("index", 1)) - 1
 			return matching[index] if index >= 0 and index < matching.size() else null
 		"best", "worst":
-			return _extreme(runner, matching, node.get("by", {}), node.mode == "best")
+			return _extreme(runner, matching, {"kind": "check", "id": node.by_check} if node.get("by_check") is String else node.get("by", {}), node.mode == "best")
 		"choose":
 			var chosen := await runner.ui.choose_heroes(I18n.t(TEXT_WHICH_HERO), matching, 1)
 			return chosen[0] if not chosen.is_empty() else null
@@ -103,6 +103,8 @@ func _hidden_check(runner: EventRunner, id: String, node: Dictionary) -> String:
 	var passed: Array[Hero] = []
 	var failed: Array[Hero] = []
 	performers = await _auto_success(runner, id, node, performers, passed)
+	# Ergebnis je Wurf, für „Held bestimmen“ nach dieser Probe (`by_check`)
+	var results: Array[int] = []
 	var auto := passed.duplicate()
 	var notice: bool = node.get("display", "dice") == "failed_notice"
 	var secret: bool = node.get("secret", false)
@@ -111,6 +113,7 @@ func _hidden_check(runner: EventRunner, id: String, node: Dictionary) -> String:
 		pass   # alle ohne Würfeln bestanden (auto_success)
 	elif shown and performers.size() == 1:
 		(passed if await _roll_shown(runner, performers[0], check, node, true, id) else failed).append(performers[0])
+		results.append(int(runner.values[id]))
 	else:
 		# Alle würfeln zugleich: offen alle Würfelfenster nebeneinander, sonst ein Hinweis
 		var rolls: Array = []
@@ -120,6 +123,7 @@ func _hidden_check(runner: EventRunner, id: String, node: Dictionary) -> String:
 			dice.start_recording()
 			var result := EventHeroes.roll(runner, hero, check)
 			runner.values[id] = result
+			results.append(result)
 			var passed_check := GameState.rules.checks.succeeded(result)
 			var values := dice.stop_recording()
 			(passed if passed_check else failed).append(hero)
@@ -145,7 +149,7 @@ func _hidden_check(runner: EventRunner, id: String, node: Dictionary) -> String:
 			var rule: Dictionary = node.get("count", {})
 			var counted := passed.size() if rule.get("what", "success") == "success" else failed.size()
 			success = EventConditions.compare(counted, rule.get("op", ">="), EventFormula.evaluate(runner, rule.get("value", 1)))
-	runner.check_results[id] = {"passed": passed, "failed": failed, "auto": auto}
+	runner.check_results[id] = {"passed": passed, "failed": failed, "auto": auto, "rolled": performers, "results": results}
 	runner.last_check = id
 	runner.heroes[id] = (passed[0] if success and not passed.is_empty() else failed[0] if not failed.is_empty() else passed[0])
 	# Niemand musste würfeln (alle ohne Probe bestanden): eigener Ausgang „auto“, unverbunden „success“

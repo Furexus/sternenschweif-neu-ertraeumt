@@ -7,6 +7,30 @@
  "_quelle": "Erzeugt von tools/dsa_ereignisse (docs/regeln/DUNGEONS.md §7 Ebene 6); Texte nur als Verweis auf die Original-LTX.",
  "events": [
   {
+   "id": "binge6.B6-2-Richtung",
+   "title": "B6-2-Richtung · Richtungsmerker",
+   "notes": "Setzt `binge6_pool_entry_handled` für B6-2:  := 1; (1,6), (1,13) := 0.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 6",
+   "next_ids": {
+    "set_flag": 1
+   },
+   "nodes": {
+    "start": {
+     "type": "start",
+     "repeat": "always",
+     "next": {
+      "out": "set_flag_1"
+     },
+     "where": "Feldwechsel auf (1,6) und (1,13)"
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "binge6_pool_entry_handled",
+     "value": false,
+     "next": {}
+    }
+   }
+  },
+  {
    "id": "binge6.B6-2",
    "title": "B6-2 · Ins Becken steigen",
    "notes": "Nicht handlungsfähige Helden (tot, bewusstlos u. a.) bleiben zurück ({unfit_hero} = der eine, Engine unfit_heroes). Zwerge verweigern immer, alle anderen legen Schwimmen ±0 ab. Wer zurückbleibt bzw. verweigert, wird – solange noch mehr als ein Held marschiert – als eigene Gruppe am Beckenrand abgespalten (Knoten „Gruppe teilen“, nur solange danach noch jemand handeln kann).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 6",
@@ -30,7 +54,7 @@
      "next": {
       "out": "if_1"
      },
-     "where": "BINGE6B (Becken voll): Feldwechsel auf (1,7) oder (1,12), einmal je Annäherung (`binge6_pool_entry_handled`; (1,6) und (1,13) setzen es zurück)"
+     "where": "BINGE6B (Becken voll): Feldwechsel auf (1,7) oder (1,12), einmal je Annäherung (`binge6_pool_entry_handled`; B6-2-Richtung setzt es auf (1,6) und (1,13) zurück)"
     },
     "if_1": {
      "type": "if",

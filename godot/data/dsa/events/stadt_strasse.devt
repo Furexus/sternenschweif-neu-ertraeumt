@@ -5006,12 +5006,12 @@
   {
    "id": "strasse.S18",
    "title": "S18 · „Das ist doch Bengram!“",
-   "notes": "Vereinfachung: im Original nehmen die zwei Helden mit den schlechtesten GE+3-Ergebnissen Schaden; hier die zwei mit der niedrigsten GE. IN-Probe misslungen: Rückzug (Flucht Modus 3). Mut reicht nicht: je W4 + 1 Schaden, dann Flucht Modus 1 (alle entkommen, aufgeteilt).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
+   "notes": "Mut reicht nicht: alle außer „Bengram“ legen GE+3 ab, die zwei schlechtesten Würfe nehmen Schaden. IN-Probe misslungen: Rückzug (Flucht Modus 3). Mut reicht nicht: je W4 + 1 Schaden, dann Flucht Modus 1 (alle entkommen, aufgeteilt).\nDoku: docs/regeln/ORTE_UND_EREIGNISSE.md §3/§4",
    "next_ids": {
     "if": 2,
     "select_hero": 4,
     "text": 4,
-    "hidden_check": 2,
+    "hidden_check": 3,
     "effect": 6
    },
    "nodes": {
@@ -5102,7 +5102,7 @@
      "success_rule": "count",
      "next": {
       "success": "select_hero_2",
-      "fail": "select_hero_3"
+      "fail": "hidden_check_3"
      },
      "count": {
       "what": "success",
@@ -5188,28 +5188,39 @@
       "{hero:select_hero_2:ihn}"
      ]
     },
+    "hidden_check_3": {
+     "type": "hidden_check",
+     "check": {
+      "kind": "attribute",
+      "id": "agility",
+      "modifier": 3
+     },
+     "performer": "all",
+     "select_by": null,
+     "success_rule": "any",
+     "next": {
+      "success": "select_hero_3",
+      "fail": "select_hero_3"
+     },
+     "exclude_ref": "select_hero_1"
+    },
     "select_hero_3": {
      "type": "select_hero",
      "mode": "worst",
-     "by": {
-      "kind": "attribute",
-      "id": "agility"
-     },
+     "by": null,
      "exclude_ref": "select_hero_1",
      "sex": "any",
      "classes": [],
      "ref": null,
      "next": {
       "out": "select_hero_4"
-     }
+     },
+     "by_check": "hidden_check_3"
     },
     "select_hero_4": {
      "type": "select_hero",
      "mode": "worst",
-     "by": {
-      "kind": "attribute",
-      "id": "agility"
-     },
+     "by": null,
      "exclude_ref": [
       "select_hero_3",
       "select_hero_1"
@@ -5220,7 +5231,8 @@
      "next": {
       "out": "text_4",
       "none": "effect_5"
-     }
+     },
+     "by_check": "hidden_check_3"
     },
     "text_4": {
      "type": "text",

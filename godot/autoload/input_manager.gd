@@ -49,8 +49,8 @@ var _stack: Array[Context] = [Context.EXPLORATION]
 var event_lock := 0
 ## Spielmenü (F7/Esc) über offenen Fenstern (29.11.2026): Fenster von `Ui`, die vor dem Menü offen waren (Ereignis, Liste,
 ## Gespräch …), nehmen solange keine Eingabe an – sonst schaltete ein Klick ins Menü auch das Ereignisfenster weiter. Was das
-## Menü selbst öffnet (Rückfrage, Meldung), liegt dahinter in `Ui` und bleibt bedienbar. -1 = kein Menü offen
-var menu_layer := -1
+## Menü selbst öffnet (Rückfrage, Meldung), steht nicht darin und bleibt bedienbar. Leer = kein Menü offen
+var _under_menu: Array[int] = []
 const EVENT_LOCKED: Array[Context] = [Context.EXPLORATION, Context.TRAVEL, Context.CAMP]
 ## Physische Tasten, die gerade gedrueckt sind, und doppelte Druecke toter Tasten (`_input`)
 var _held := {}
@@ -125,14 +125,20 @@ func covered(point: Vector2) -> bool:
 		return node is Control and node.is_visible_in_tree() and (node as Control).get_global_rect().has_point(point))
 
 
-## Liegt dieses Fenster von `Ui` unter dem offenen Spielmenü (`menu_layer`)?
+## Liegt dieses Fenster von `Ui` unter dem offenen Spielmenü?
 func under_menu(window: Node) -> bool:
-	return menu_layer >= 0 and window.get_parent() == Ui and window.get_index() < menu_layer
+	return window.get_instance_id() in _under_menu
+
+
+## Das Spielmenü öffnet sich über diesen Fenstern (leer beim Schließen). Die Fenster selbst merken, nicht ihre Anzahl: eine
+## Liste, die sich gerade schließt (Stadt-Optionen), zählte sonst mit, und die Rückfrage des Menüs galt als verdeckt
+func set_under_menu(windows: Array[Node]) -> void:
+	_under_menu.assign(windows.map(func(window: Node) -> int: return window.get_instance_id()))
 
 
 ## Alles über dem Grundkontext entfernen (Laden eines Spielstands, `Ui.close_windows`)
 func clear_layers() -> void:
-	menu_layer = -1
+	set_under_menu([])
 	_change(func() -> void: _stack.resize(1))
 
 

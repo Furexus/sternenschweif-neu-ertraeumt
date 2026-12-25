@@ -93,7 +93,7 @@ func open() -> void:
 	if visible:
 		return
 	visible = true
-	InputManager.menu_layer = -1 if title_mode else Ui.get_child_count()
+	InputManager.set_under_menu([] as Array[Node] if title_mode else Ui.get_children())
 	Ui.hide_windows()
 	Music.push(MusicTrack.by_id(DISK_MENU_MUSIC))
 	_music_generation = Music.generation
@@ -168,7 +168,7 @@ func close() -> void:
 			button.visible = false
 		%UpdateButton.visible = false
 	visible = false
-	InputManager.menu_layer = -1
+	InputManager.set_under_menu([])
 	Ui.show_windows()
 	# Nach dem Laden liegt die Menümusik nicht mehr auf dem Stapel (der geladene Modus hat seine eigene)
 	if Music.generation == _music_generation:

@@ -186,6 +186,7 @@ AUSNAHMEN = {
     "phextempel.PT7": [{"map": "PHEXTEMP", "kinds": ["enter"], "cells": [[22, 11]], "facings": [3]}],
     "phextempel.PT9": [{"map": "PHEXTEMP", "kinds": ["enter"], "cells": [[21, 28]], "facings": [1, 2, 3]}],
     "phextempel.PT15": [{"map": "PHEXTEMP", "kinds": ["look"], "cells": [[8, 25]]}],
+    "phextempel.PT15-Statue": [{"map": "PHEXTEMP", "kinds": ["enter"], "cells": [[7, 25], [8, 25], [9, 25]]}],
     "phextempel.PT25": [{"map": "PHEXTEMP", "kinds": ["look"], "code": 0x78}],
     "binge4.B4-10-Grube": [{"map": "BINGE4", "kinds": ["look"], "cells": [[11, 14]]}],
     "binge4.B4-13-Gang": [{"map": "BINGE4", "kinds": ["look"], "code": 0x65, "ohne": [[3, 4], [3, 6]]}],
@@ -371,8 +372,9 @@ def einordnen(alle_ereignisse):
                 karten = [k for k in STAEDTE if k != "FINSTER"]
             ergebnis[eid] = {"layers": [{"map": k, "kinds": ["enter"], "water": True} for k in karten]}
             continue
-        if re.search(r"(jede[rms]?|erster) (neue[ns]? )?Feld(wechsel)?|jedem( 8\.)? Feldwechsel|Jedes neue Feld", where,
-                     re.IGNORECASE):
+        # „Feldwechsel auf (29,2) (Prüfung nach jedem Feldwechsel)“ nennt seine Felder: keine Ebene für die ganze Karte
+        if re.search(r"(jede[rms]?|erster) (neue[ns]? )?Feld(wechsel)?|jedem( 8\.)? Feldwechsel|Jedes neue Feld",
+                     where.replace("(Prüfung nach jedem Feldwechsel)", ""), re.IGNORECASE):
             if datei == "stadt_gemein":
                 karten = [k for k in STAEDTE if k != "FINSTER"]
             ergebnis[eid] = {"layers": [{"map": k, "kinds": ["enter"], "whole_map": True} for k in karten]}

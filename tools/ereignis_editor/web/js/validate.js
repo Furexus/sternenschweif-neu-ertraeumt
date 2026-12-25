@@ -317,7 +317,8 @@ export function validateEvent(ev, file, V) {
         break;
       case 'each_hero':
       case 'select_hero':
-        if (n.mode === 'best' || n.mode === 'worst') checkStat(id, n.by, $t('Nach'), { forCheck: false });
+        if ((n.mode === 'best' || n.mode === 'worst') && !n.by_check) checkStat(id, n.by, $t('Nach'), { forCheck: false });
+        if (n.by_check && nodes[n.by_check]?.type !== 'hidden_check') add(id, 'error', $t('{0}: braucht eine Probe als Bezug.', $t('Nach dem Wurf bei')));
         if (n.mode === 'ref') checkRef(id, n.ref, 'hero', $t('Held aus Knoten'));
         if (n.mode === 'nth' && !(n.index >= 1 && n.index <= 7)) add(id, 'error', $t('Nummer des Helden: 1 bis 7.'));
         for (const r of [].concat(n.exclude_ref || [])) checkRef(id, r, 'hero', $t('Nicht derselbe wie'));

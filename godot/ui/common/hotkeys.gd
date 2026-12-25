@@ -144,6 +144,8 @@ func pause() -> void:
 	while not resumed[0]:
 		await tree.process_frame
 	_resume_check = Callable()
+	# erst im nächsten Bild weiter: sonst ginge die Pfeiltaste, die die Pause beendet, noch als Schritt an die Gruppe
+	await tree.process_frame
 	InputManager.pop_context(InputManager.Context.POPUP)
 	layer.queue_free()
 	tree.paused = was_paused

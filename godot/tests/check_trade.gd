@@ -187,6 +187,13 @@ func _check_daily() -> void:
 	World.clock.advance(Clock.DAY_SECONDS)
 	_expect(world.market_thresholds[1] >= 5 and world.market_thresholds[2] >= 8 and world.market_thresholds[2] <= 20,
 			"danach Kvirasim 5–20, Gashok 8–20")
+	var free := {&"lowangen_lodging_22_free_today": 0, &"lowangen_lodging_24_free_today": 0}
+	for day in 400:
+		_trade.daily(world, World.clock)
+		for lodging: StringName in free:
+			free[lodging] += world.flag(lodging)
+	_expect(absi(free[&"lowangen_lodging_22_free_today"] - 240) < 50 and absi(free[&"lowangen_lodging_24_free_today"] - 200) < 50,
+			"Unterkünfte 22 und 24 an etwa 60 %% bzw. 50 %% der Tage frei (%s von 400)" % [free.values()])
 	var stall := _trade.market_stall(1, 0, ShopData.Kind.HERBS)
 	_expect(stall.index == 24 and stall.assortment_threshold == world.market_thresholds[1] and stall.markup_percent == 0,
 			"Marktstand: Satz 24, Tagesschwelle, kein Aufschlag")

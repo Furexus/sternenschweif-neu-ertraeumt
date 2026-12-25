@@ -31,6 +31,8 @@ func _ready() -> void:
 	_screen.close(true)
 	await _automap()
 	await _screens()
+	await _menu_question()
+	await _pause()
 	await _focus()
 	print("Fehler: %d" % errors)
 	get_tree().quit(int(errors > 0))
@@ -317,6 +319,51 @@ func _screens() -> void:
 		over.visible = false
 	creation.queue_free()
 	await _frames(3)
+
+
+## Spielmenü aus den Stadt-Optionen (deren Liste schließt sich gerade erst): die Rückfrage des Menüs liegt darüber und schließt
+## sich mit einem Rechtsklick
+func _menu_question() -> void:
+	print("Rückfrage des Spielmenüs, geöffnet über die Stadt-Optionen")
+	var options := _main.find_children("*", "LocationMenu", true, false)[0] as LocationMenu
+	var menu := _main.get_node("GameMenu") as GameMenu
+	options.open_list()
+	await _frames(5)
+	var list: Node = Ui.get_children().filter(func(node: Node) -> bool: return node is PopupList)[0]
+	(list as PopupList).chosen.emit(LocationMenu.Option.DISK)
+	await _frames(4)
+	_expect(menu.visible, "Menü offen")
+	var ask := func() -> void: await Ui.confirm("Wirklich?")
+	ask.call()
+	await _frames(4)
+	var question: Node = Ui.get_children().filter(func(node: Node) -> bool: return node is PopupQuestion)[0]
+	_expect(_leaks([question]).is_empty(), "nur die Rückfrage reagiert %s" % _list(_leaks([question])))
+	_button(Vector2(2, 2), true, MOUSE_BUTTON_RIGHT)
+	_button(Vector2(2, 2), false, MOUSE_BUTTON_RIGHT)
+	await _frames(4)
+	_expect(not is_instance_valid(question) and menu.visible, "Rechtsklick schließt die Rückfrage, das Menü bleibt")
+	menu.close()
+	await _frames(3)
+
+
+## Eine Pfeiltaste beendet die Pause, geht aber nicht als Schritt an die Gruppe
+func _pause() -> void:
+	print("Pause")
+	var hotkeys := InputManager.get_node("Hotkeys")
+	var player := _main.find_children("*", "Player", true, false)[0] as Player
+	var before := [player.field, player.facing]
+	hotkeys.pause()
+	await _frames(3)
+	for pressed: bool in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_LEFT
+		key.physical_keycode = KEY_LEFT
+		key.pressed = pressed
+		Input.parse_input_event(key)
+		await _frames(6)
+	_expect(not get_tree().paused and InputManager.is_active(InputManager.Context.EXPLORATION), "Pause beendet")
+	await _frames(30)
+	_expect([player.field, player.facing] == before, "die Gruppe hat sich nicht gedreht")
 
 
 func _focus() -> void:

@@ -149,6 +149,7 @@ func _ready() -> void:
 	await _check_gerlanje()
 	await _check_new_finds()
 	await _check_all_events()
+	await _check_bengram()
 	print("Fehler: %d" % _errors)
 	get_tree().quit(1 if _errors > 0 else 0)
 
@@ -2026,6 +2027,44 @@ func _check_street_event() -> void:
 		"Text mit dem Namen des Helden, alle Platzhalter aufgelöst")
 	_expect(ui.images[0] == "res://assets/nlt/events/F_STREET.NVF/018.png", "Bild F_STREET.NVF #18")
 	_expect(_count_item(14) == daggers + 1, "der Dolch ist in der Gruppe")
+
+
+## Zuletzt, denn S18 teilt am Ende die Gruppe. S18: misslingt der Mut, treffen die Prügel die zwei schlechtesten GE-Würfe (nicht die zwei niedrigsten Werte), nie „Bengram“
+func _check_bengram() -> void:
+	print("Straßenereignis S18 (Bengram)")
+	var heroes := GameState.active_heroes()
+	var dwarf := heroes[0]
+	var saved := [dwarf.hero_class, dwarf.gender]
+	dwarf.hero_class = Hero.HeroClass.DWARF
+	dwarf.gender = Hero.Gender.MALE
+	var runner := EventRunner.new(load("res://data/dsa/events/stadt_strasse.devt"), "strasse.S18")
+	var results := {"rolled": heroes.slice(1), "results": range(heroes.size() - 1).map(func(i: int) -> int: return i * 3 - 4), "auto": []}
+	results.results.reverse()
+	runner.check_results["hidden_check_3"] = results
+	var decoded: Dictionary = EventRunner._decode(EventRunner._encode(results))
+	_expect(decoded.rolled == results.rolled and decoded.results == results.results, "Würfe überstehen Speichern und Laden")
+	var by := {"kind": "check", "id": "hidden_check_3"}
+	_expect(EventHeroes.score(runner, heroes[-1], by) == -4 and EventHeroNodes._extreme(runner, heroes.slice(1), by, false) == heroes[-1],
+		"der schlechteste Wurf zählt")
+	GameState.active().map = "TJOLMAR"
+	for hero in heroes:
+		hero.life = 30
+	runner = EventRunner.new(load("res://data/dsa/events/stadt_strasse.devt"), "strasse.S18")
+	runner.ui = ScriptedUi.new()
+	for hero in heroes:
+		GameState.rules.dice.forced.append(20)
+	await runner.run()
+	GameState.rules.dice.forced.clear()
+	var check: Dictionary = runner.check_results.get("hidden_check_3", {})
+	var victims := [runner.heroes.get("select_hero_3"), runner.heroes.get("select_hero_4")]
+	var order: Array = check.get("results", []).duplicate()
+	order.sort()
+	_expect(order.size() == heroes.size() - 1 and not dwarf in victims and not null in victims, "zwei Geschlagene, nicht der Zwerg")
+	if order.size() > 1 and not null in victims:
+		var hit := victims.map(func(hero: Hero) -> int: return check.results[check.rolled.find(hero)])
+		_expect(hit == order.slice(0, 2), "die zwei schlechtesten Würfe %s von %s" % [hit, order])
+	dwarf.hero_class = saved[0]
+	dwarf.gender = saved[1]
 
 
 ## Truhe 33 (Binge 2, Feldobjekt `Chest` aus `tools/truhen_godot.py`): verschlossen, Schlosstyp 6 (Gewalt ab

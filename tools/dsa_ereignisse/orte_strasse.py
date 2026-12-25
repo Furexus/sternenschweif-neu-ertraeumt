@@ -656,7 +656,7 @@ def strasse():
     m.o2 >> e.text("S80", "S81")
 
     e, los = ev("S18", "„Das ist doch Bengram!“", ["TJOLMAR"],
-                notiz="Vereinfachung: im Original nehmen die zwei Helden mit den schlechtesten GE+3-Ergebnissen Schaden; hier die zwei mit der niedrigsten GE. "
+                notiz="Mut reicht nicht: alle außer „Bengram“ legen GE+3 ab, die zwei schlechtesten Würfe nehmen Schaden. "
                       "IN-Probe misslungen: Rückzug (Flucht Modus 3). Mut reicht nicht: je W4 + 1 Schaden, dann Flucht Modus 1 (alle entkommen, aufgeteilt).")
     genug = e.wenn(C.helden(">=", 3))
     los >> genug
@@ -671,11 +671,15 @@ def strasse():
     k >> pin
     pin.fail >> e.text("S71", args=[zwerg.held, zwerg.held]) >> flucht(e, 3)
     pin.success >> e.text("S72", "S73", args=[k.held, k.held, zwerg.held, f"{{hero:{k.id}:ihn}}"])
-    a = e.held("worst", nach=("attribute", "agility"), ohne=zwerg)
+    ge = e.probe("attribute", "agility", mod=3, wer="all", ohne=zwerg)
+    a = e.held("worst", nach_probe=ge, ohne=zwerg)
     # Bugfix-Fassung 206: der zweite Geschlagene ist nie „Bengram“ selbst; gibt es außer ihm nur einen verfügbaren Helden,
     # nimmt der allein Schaden, ohne S70 (das zwei Namen nennt). Im Original nannte der Text dann Unsinnsnamen.
-    b = e.held("worst", nach=("attribute", "agility"), ohne=[a, zwerg])
-    mut.fail >> a >> b
+    b = e.held("worst", nach_probe=ge, ohne=[a, zwerg])
+    mut.fail >> ge
+    ge.success >> a
+    ge.fail >> a
+    a >> b
     e.kette(b, e.text("S70", args=[zwerg.held, a.held, b.held]), e.le("-(1W4+1)", ziel="ref", ref=a), e.le("-(1W4+1)", ziel="ref", ref=b), flucht(e, 1))
     e.kette(b.none >> e.le("-(1W4+1)", ziel="ref", ref=a), flucht(e, 1))
 

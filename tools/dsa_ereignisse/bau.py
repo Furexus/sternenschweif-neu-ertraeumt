@@ -486,12 +486,14 @@ class Ereignis:
         return k
 
     def held(self, modus="first", nach=None, ohne=None, geschlecht="any", typen=(), ref=None, waffe=None, traegt=None, reihe=None, nr=None, nur_npc=False, leer=None, ohne_npc=None,
-             sonst_erster=False, kein_npc=False, mit_zustand=None, ohne_zustand=None, ohne_auto=None):
-        """Held bestimmen ohne Probe: modus best|worst (nach = (art, id)), first, random, choose, ref.
+             sonst_erster=False, kein_npc=False, mit_zustand=None, ohne_zustand=None, ohne_auto=None, nach_probe=None):
+        """Held bestimmen ohne Probe: modus best|worst (nach = (art, id) oder nach_probe = verdeckte Probe, deren Würfe zählen), first, random, choose, ref.
         Ausgänge: out, none (keiner passt)."""
         k = self._neu("select_hero", mode=modus, by={"kind": nach[0], "id": nach[1]} if nach else None,
                       exclude_ref=([o.id for o in ohne] if isinstance(ohne, (list, tuple)) else ohne.id) if ohne is not None else None, sex=geschlecht, classes=list(typen),
                       ref=ref.id if ref is not None else None)
+        if nach_probe is not None:
+            k.d["by_check"] = nach_probe.id
         if waffe:
             k.d["wielding"] = waffe
         if traegt:
