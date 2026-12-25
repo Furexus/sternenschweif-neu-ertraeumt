@@ -3,10 +3,13 @@ extends RefCounted
 ## Farben des Kampfbretts und der Kampfobjekte (P13): Das Original rechnet mit der Szenenpalette des
 ## Ortes und überschreibt nur die Plätze 96–127 mit dem Hintergrund-AIF (docs/formate/KAMPFSZENEN.md 5).
 ## `tools/kampf_godot.py` legt dafür je Szenenpalette und Hintergrund eigene Atlanten ab; hier wird
-## die Textur der (für diesen Kampf kopierten) TileSets getauscht.
+## die Textur der (kopierten) TileSets getauscht.
 
 const ATLAS_DIR := "res://assets/nlt/fight/atlas/"
 const DEFAULT_PALETTE := "TOWNPAL"
+
+## Palette und Hintergrund → {Pfad des TileSets: Kopie}
+static var _copies := {}
 
 
 ## Szenenpalette für einen Kartennamen (`palette` der Ortsszene, `MapLoader.info`); ohne Karte die Stadtpalette,
@@ -18,8 +21,8 @@ static func palette_of(map_name: String) -> String:
 	return palette if not palette.is_empty() else "NATPAL"
 
 
-## Atlas-Texturen im Kampffeld tauschen. Die TileSets sind gemeinsame Ressourcen, daher je Ebene eine
-## Kopie. Ohne passende Atlanten bleibt alles beim Standard.
+## Atlas-Texturen im Kampffeld tauschen. Die TileSets sind gemeinsame Ressourcen, daher je
+## Palette und Hintergrund eine Kopie, die für alle Kämpfe bleibt (`DecorFade.prepared` rechnet sie nur einmal um). Ohne passende Atlanten bleibt alles beim Standard.
 static func apply(battlefield: Node2D, map_name: String) -> void:
 	var background := battlefield.get_node_or_null("Background") as Sprite2D
 	if background == null or background.texture == null:
@@ -29,8 +32,7 @@ static func apply(battlefield: Node2D, map_name: String) -> void:
 	var objects := load(ATLAS_DIR + "objects_%s.png" % key) as Texture2D
 	if board == null or objects == null:
 		return
-	var copies := {}
-	_swap_layers(battlefield, copies, board, objects)
+	_swap_layers(battlefield, _copies.get_or_add(key, {}), board, objects)
 
 
 static func _swap_layers(node: Node, copies: Dictionary, board: Texture2D, objects: Texture2D) -> void:

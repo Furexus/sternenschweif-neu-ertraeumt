@@ -499,6 +499,7 @@ func _ready() -> void:
 	_out_of_reach_tile = battlefield.marker_tile("out_of_reach")
 	_attack_from_tile = battlefield.marker_tile("attack_from")
 	_place_heroes()
+	EnemyFigures.assign_missing(battlefield.get_node("%Enemies").get_children(), battlefield.fight_id)
 	_limit_enemies()
 	_replace_enemies()
 	if brawl != null:
@@ -506,6 +507,7 @@ func _ready() -> void:
 	if _restore.is_empty():
 		_spread_waves()
 		_add_extra_enemies()
+		EnemyFigures.avoid(battlefield.get_node("%Enemies").get_children(), GameState.active_heroes())
 	for node in battlefield.get_node("%Enemies").get_children():
 		var enemy := node as FightEnemy
 		enemy.prepare()
@@ -786,6 +788,7 @@ func _replace_enemies() -> void:
 		if index < replace_enemies.size():
 			node.enemy = Database.enemy(replace_enemies[index])
 			node.appear_round = 0
+			EnemyFigures.dress(node, nodes)
 		else:
 			enemies.remove_child(node)
 			node.queue_free()
@@ -2461,6 +2464,7 @@ func _spawn(data: Enemy, node_name: String, field: Vector2i, ally: bool) -> Figh
 	enemy.name = node_name
 	enemy.cell = field
 	battlefield.get_node("%Enemies").add_child(enemy, true)
+	EnemyFigures.dress(enemy, enemy.get_parent().get_children())
 	enemy.prepare()
 	enemy.cell = _free_field_near(enemy)
 	if ally:

@@ -47,6 +47,8 @@ func _ready() -> void:
 	add_child(game_over)
 	SceneRouter.slot = _mode_slot
 	if get_tree().current_scene == self:
+		if DisplayServer.get_name() != "headless":   # nicht im Bot: dort laufen viele Spiele gleichzeitig
+			add_child((load("res://combat/fight_preloader.gd") as GDScript).new())
 		# Protokoll der vorgefertigten Helden (`helden.txt` im Benutzerordner); in Prüfszenen nicht
 		load("res://characters/hero_report.gd").write()
 	if get_tree().current_scene != self or SKIP_TITLE in OS.get_cmdline_user_args():

@@ -83,6 +83,9 @@ static func build_figure(root: String, figure_name: String) -> void:
 				var tl := Vector2(f.top_left[0], f.top_left[1])
 				lo = lo.min(tl)
 				hi = hi.max(tl + Vector2(f.size[0], f.size[1]))
+	# Sammelbild aller Animationen (eigene Figuren, tools/figuren_bogen.py); ohne `sheet` je Bild eine Datei
+	var sheet: Texture2D = load(root + data.sheet) if data.has("sheet") else null
+	var pictures := {}   # gleiche Bilder an gleicher Stelle nur einmal
 	var figure := IsoFigure.new()
 	figure.remove_animation(&"default")
 	figure.origin = lo
@@ -102,9 +105,16 @@ static func build_figure(root: String, figure_name: String) -> void:
 						figure.markers[animation] = {}
 					figure.markers[animation][frame_index] = int(f.marker)
 				frame_index += 1
+				var key := str(f.get("region"), f.size, f.top_left)
+				if sheet != null and pictures.has(key):
+					figure.add_frame(animation, pictures[key])
+					continue
 				var tex := AtlasTexture.new()
-				tex.atlas = load(root + f.file)
+				tex.atlas = sheet if sheet != null else load(root + f.file)
 				tex.region = Rect2(0, 0, f.size[0], f.size[1])
+				if sheet != null:
+					tex.region.position = Vector2(f.region[0], f.region[1])
+				pictures[key] = tex
 				var tl := Vector2(f.top_left[0], f.top_left[1]) - lo
 				tex.margin = Rect2(tl, hi - lo - tex.region.size)
 				figure.add_frame(animation, tex)

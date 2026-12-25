@@ -505,6 +505,9 @@ const CHOICES := {  # TR
 ## A132 (Nutzerwunsch 25.12.2026): Gegner kämpfen weiter, auch wenn ihr Anführer oder die halbe Gruppe gefallen ist. Modern:
 ## Menschenähnliche legen dann eine Mutprobe ab; misslingt sie, fliehen sie (`FightMorale`).
 @export var no_enemy_morale := false
+## A133 (Nutzerwunsch 25.12.2026): Die Gegner sehen aus wie im Original, viele Arten teilen sich eine Figur. Modern: die eigenen
+## Kampffiguren, wo sie zu den Ereignissen passen (`EnemyFigures`); je Kampf im Inspector der Gegner einstellbar.
+@export var old_enemy_figures := false
 ## A95 (Forum B-31, Nutzerentscheidung 14.12.2026): Die Verfolger des Salamandersteins greifen höchstens fünfmal an; ab
 ## dem zweiten Kampf bringen schon bekannte Gegnerarten nur ein Zehntel ihrer AP. Modern: Sie greifen an, solange die
 ## reisende Gruppe den Stein trägt, und bekannte Arten bringen in diesen Kämpfen ein Viertel.
@@ -588,7 +591,7 @@ const CATEGORIES: Array = [  # TR
 			&"confusion_minus_two", &"skelettarius_fifteen_ae"]],
 		["Heilkunde", [&"healing_arts_original"]],
 		["Helden", [&"no_panic"]],
-		["Gegner", [&"original_ai", &"no_enemy_morale", &"fled_enemies_no_ap"]],
+		["Gegner", [&"original_ai", &"no_enemy_morale", &"fled_enemies_no_ap", &"old_enemy_figures"]],
 		["Kampffeld", [&"no_new_decorations", &"no_fight_water", &"fight_weather", &"ice_never_breaks", &"no_fight_pickup",
 			&"no_fight_extension", &"fight_border"]],
 	]],
@@ -755,6 +758,7 @@ const LABELS := {  # TR
 	&"no_pack_donkey": "Packesel",
 	&"no_panic": "Panik bei schweren Wunden",
 	&"no_enemy_morale": "Moral der Gegner",
+	&"old_enemy_figures": "Neue Figuren in bestehenden Kämpfen",
 	&"no_fight_pickup": "Gegenstände während des Kampfes einsammelbar",
 	&"no_broom_flight": "Flug auf dem Hexenbesen",
 	&"pursuers_five_fights": "Verfolger des Salamandersteins",
@@ -895,6 +899,9 @@ const SIDES := {  # TR
 	&"no_enemy_morale": [
 		"Gegner fliehen nur, wenn sie selbst kaum noch Lebensenergie haben.",
 		"Fällt der Anführer oder die Hälfte der Gruppe, legen menschenähnliche Gegner eine Mutprobe ab. Misslingt sie, fliehen sie. Tiere, Untote, Dämonen und besonders entschlossene Gegner bleiben, ebenso in Zweikämpfen, Raufereien und Gruppen aus weniger als drei Gegnern."],
+	&"old_enemy_figures": [
+		"Die Gegner sehen aus wie im Original. Viele teilen sich dieselbe Figur, zum Beispiel Druiden und Priester.",
+		"Wo es zur Beschreibung passt, tragen menschliche Gegner, Elfen, Zwerge und Wasserspeier neue Figuren. Gruppen aus Räubern, Elfen oder Jägern sehen dadurch abwechslungsreicher aus. An den Werten der Gegner ändert sich nichts."],
 	&"no_pack_donkey": [
 		"Es gibt keine Packesel.",
 		"Bei den Krämern auf dem Marktplatz gibt es Packesel zu kaufen (30 Dukaten). Ein Esel trägt 32 Gegenstände und bis zu 4.000 Unzen; beladen wird er im Inventar über das Fach neben dem Rucksack. Was die Helden unterwegs brauchen (Essen, Seile, Werkzeug), müssen sie selbst bei sich haben. Im Kampf ist er dabei, wehrt sich aber nicht: Die Helden müssen ihn beschützen."],
@@ -1278,6 +1285,7 @@ const IDS := {
 	&"no_pack_donkey": "A127",
 	&"no_panic": "A131",
 	&"no_enemy_morale": "A132",
+	&"old_enemy_figures": "A133",
 	&"no_broom_flight": "A94",
 	&"pursuers_five_fights": "A95",
 	&"fled_enemies_no_ap": "A96",

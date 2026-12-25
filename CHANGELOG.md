@@ -11,6 +11,14 @@ Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschwei
 
 - **Zwanzig weitere Kampffiguren für die Helden:** Jede Heldenklasse hat jetzt für Mann und Frau drei Figuren zur Wahl. Neu sind zum Beispiel ein Ritter mit
   Topfhelm, ein Jäger im Wolfsfell, ein Magier mit Turban und ein Druide mit Widderschädel. Auswählen lassen sie sich in der Charaktererschaffung.
+- **Neue Figuren in bestehenden Kämpfen:** Viele Gegner teilten sich bisher eine Figur. Jetzt tragen sie passende eigene: Die Hexe im Moor ist eine alte Frau,
+  Schwarzmagier tragen dunkle Roben, Druiden sehen nicht mehr aus wie Priester, und Räuber, Elfen, Jäger und Verfolger sind bunt gemischt. Unter Optionen →
+  Regeln → Kampf → Gegner lässt sich das auf den Stand von DSA2 zurückstellen.
+
+### Geändert
+
+- **Kämpfe starten fast ohne Ladepause:** Das Spiel lädt Figuren und Kampfbretter nach dem Start im Hintergrund, und die eigenen Figuren liegen jetzt in je
+  einem Sammelbild statt in Hunderten Einzelbildern.
 
 ## [0.9.3.1] – 2026-12-25
 

@@ -17,6 +17,11 @@ const LAYERS: Array[String] = ["%Objects", "%Masonry", "%Decor"]
 const FLAT_LAYERS: Array[String] = ["Board/FlatObjects", "Board/FlatDecor"]
 const NO_LIMITS := Vector4(-100000, -100000, 100000, 100000)
 
+const SLICE_USEC := 3000
+
+## Kachelsatz → umgerechneter Kachelsatz (`prepared`)
+static var _prepared := {}
+
 var _scene: FightScene
 var _material: ShaderMaterial
 var _flat_material: ShaderMaterial
@@ -135,21 +140,62 @@ func _attach(scene: FightScene) -> void:
 		var layer := scene.get_node_or_null(layer_name) as TileMapLayer
 		if layer == null or layer.tile_set == null:
 			continue
-		var tile_set := layer.tile_set.duplicate(true) as TileSet
-		for i in tile_set.get_source_count():
-			var id := tile_set.get_source_id(i)
-			var source := tile_set.get_source(id) as TileSetAtlasSource
-			# ohne Polsterung: Der Shader rechnet mit den Zeilen des Atlas, wie er in der Datei steht
-			source.use_texture_padding = false
-			source.texture = (layer.tile_set.get_source(id) as TileSetAtlasSource).texture
-			for k in source.get_tiles_count():
-				var coords := source.get_tile_id(k)
-				var region := source.get_tile_texture_region(coords)
-				var tile := source.get_tile_data(coords, 0)
-				tile.modulate = Color((region.position.y + region.size.y / 2.0 + tile.texture_origin.y) / 1024.0, 1, 1)
-		layer.tile_set = tile_set
+		layer.tile_set = prepared(layer.tile_set)
 		layer.material = _material
 		layer.changed.connect(func() -> void: _dirty = true)
+
+
+## Kachelsatz für den Shader: je Kachel ihre Zeile im Atlas als Farbe. Das Umrechnen dauert rund 0,3 s, deshalb nur einmal je
+## Kachelsatz (Kachelsätze ändern sich im Spiel nicht); `FightPreloader` macht es schon vor dem ersten Kampf, dann mit `tree`
+## in kleinen Portionen
+static func prepared(original: TileSet) -> TileSet:
+	if not _prepared.has(original):
+		var tile_set := _copy(original)
+		for i in tile_set.get_source_count():
+			var source := tile_set.get_source(tile_set.get_source_id(i)) as TileSetAtlasSource
+			for k in source.get_tiles_count():
+				_mark(source, k)
+		_keep(original, tile_set)
+	return _prepared[original]
+
+
+static func prepare_slowly(original: TileSet, tree: SceneTree) -> void:
+	if _prepared.has(original):
+		return
+	var tile_set := _copy(original)
+	var start := Time.get_ticks_usec()
+	for i in tile_set.get_source_count():
+		var source := tile_set.get_source(tile_set.get_source_id(i)) as TileSetAtlasSource
+		for k in source.get_tiles_count():
+			_mark(source, k)
+			if Time.get_ticks_usec() - start > SLICE_USEC:
+				await tree.process_frame
+				start = Time.get_ticks_usec()
+	if not _prepared.has(original):   # ein Kampf kann schneller gewesen sein
+		_keep(original, tile_set)
+
+
+static func _copy(original: TileSet) -> TileSet:
+	var tile_set := original.duplicate(true) as TileSet
+	for i in tile_set.get_source_count():
+		var id := tile_set.get_source_id(i)
+		var source := tile_set.get_source(id) as TileSetAtlasSource
+		# ohne Polsterung: Der Shader rechnet mit den Zeilen des Atlas, wie er in der Datei steht
+		source.use_texture_padding = false
+		source.texture = (original.get_source(id) as TileSetAtlasSource).texture
+	return tile_set
+
+
+static func _mark(source: TileSetAtlasSource, index: int) -> void:
+	var coords := source.get_tile_id(index)
+	var region := source.get_tile_texture_region(coords)
+	var tile := source.get_tile_data(coords, 0)
+	tile.modulate = Color((region.position.y + region.size.y / 2.0 + tile.texture_origin.y) / 1024.0, 1, 1)
+
+
+static func _keep(original: TileSet, tile_set: TileSet) -> void:
+	_prepared[original] = tile_set
+	_prepared[tile_set] = tile_set   # schon umgerechnet
 
 
 func _collect() -> void:

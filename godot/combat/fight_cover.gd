@@ -13,6 +13,8 @@ const SAMPLE := 2
 
 ## Bild → BitMap der gezeichneten Pixel
 static var _masks := {}
+## Sammelbild → sein Bild im Speicher (`_image`)
+static var _sheets := {}
 ## Großer Gegner → [Schlüssel der letzten Lage, verdeckt er jemanden]
 var _last := {}
 
@@ -84,13 +86,27 @@ static func area(figure: FightFigure) -> Rect2:
 	return Rect2(figure.position + figure.offset + atlas.margin.position, atlas.region.size)
 
 
+## Bild der Textur; ein Sammelbild (tools/figuren_bogen.py) kommt nur einmal von der Grafikkarte
+static func _image(texture: Texture2D) -> Image:
+	var part := texture as AtlasTexture
+	if part == null or part.atlas == null or part.region.size == part.atlas.get_size():
+		return texture.get_image()
+	if not _sheets.has(part.atlas):
+		var sheet := part.atlas.get_image()
+		if sheet != null and sheet.is_compressed():
+			sheet.decompress()
+		_sheets[part.atlas] = sheet
+	var whole: Image = _sheets[part.atlas]
+	return whole.get_region(Rect2i(part.region)) if whole != null else null
+
+
 static func mask(figure: FightFigure) -> BitMap:
 	var texture := _texture(figure)
 	if texture == null:
 		return null
 	if not _masks.has(texture):
 		var bits: BitMap = null
-		var image := texture.get_image()
+		var image := _image(texture)
 		if image != null and not image.is_empty():
 			if image.is_compressed():
 				image.decompress()

@@ -66,6 +66,7 @@ static func capture(screen: FightScreen) -> Dictionary:
 		var enemy := node as FightEnemy
 		var entry := _figure(enemy)
 		entry.merge({"monster": enemy.enemy.monster_id if enemy.enemy != null else -1, "name": String(enemy.name),
+			"figure": EnemyFigures.name_of(enemy.modern_figure),
 			"life": enemy.life, "max_life": enemy.max_life, "armour": enemy.armour, "missiles_left": enemy.missiles_left,
 			"throws_left": enemy.throws_left, "astral_energy": enemy.astral_energy, "max_astral": enemy.max_astral,
 			"magic_res": enemy.magic_res, "attributes": enemy.attributes,
@@ -132,6 +133,8 @@ static func apply(screen: FightScreen, data: Dictionary) -> void:
 			enemy.name = str(entry.get("name", "Summoned"))
 			enemies_node.add_child(enemy, true)
 			enemy.prepare()
+		if not str(entry.get("figure", "")).is_empty():
+			enemy.modern_figure = EnemyFigures.load_figure(str(entry.figure))
 		_apply_figure(enemy, entry)
 		for key in ["life", "max_life", "armour", "missiles_left", "throws_left", "astral_energy", "max_astral", "magic_res",
 				"shadow_rounds", "drained"]:

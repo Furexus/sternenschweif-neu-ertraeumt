@@ -11,6 +11,14 @@ Ready-made packages are available under [Releases](https://github.com/Furexus/st
 
 - **Twenty more combat figures for the heroes:** Every hero class now has three figures to choose from, for men and for women. New ones include a knight in a
   great helm, a hunter in a wolf pelt, a mage with a turban and a druid with a ram's skull. Choose them during character creation.
+- **New figures in existing fights:** Many enemies used to share one figure. They now have fitting ones of their own: the witch in the swamp is an old woman,
+  black mages wear dark robes, druids no longer look like priests, and robbers, elves, hunters and pursuers come in a varied mix. Under Options → Rules →
+  Combat → Enemies you can switch back to the original DSA2 look.
+
+### Changed
+
+- **Fights start with almost no loading pause:** The game loads figures and battlefields in the background after launch, and our own figures are now stored in
+  one sheet each instead of hundreds of single images.
 
 ## [0.9.3.1] – 2026-12-25
 

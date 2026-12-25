@@ -113,6 +113,7 @@ static func build(fight: Dictionary, enemy_types := {}, board: TileSet = null, f
 		node.enemy = kind
 		_place(node, e)
 		enemies.add_child(node)
+	EnemyFigures.assign(enemies.get_children(), int(fight.nr))
 	var slot_script := load("res://combat/fight_hero_slot.gd")
 	for h: Dictionary in fight.heroes:
 		var node: FightHeroSlot = slot_script.new()

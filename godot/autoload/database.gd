@@ -9,7 +9,7 @@ extends Node
 ## (Gegenstände den größten Teil) und Merkerverzeichnis und Editor-Dateien wie bisher rund 0,5 s; danach sind
 ## alle Abfragen Dictionary-Zugriffe und laden nichts mehr nach. **Gegnerarten und Kampfszenen** stehen nur als
 ## Verzeichnis Nummer → Pfad bereit: jede Gegnerart bringt ihre Kampffigur mit allen Animationen mit (alle 122 zusammen
-## 3,2 s und viel Speicher); geladen werden sie beim Kampfbeginn, der ohnehin ein Moduswechsel ist.
+## 3,2 s und viel Speicher); geladen werden sie nach dem Start im Hintergrund (`FightPreloader`) oder beim Kampfbeginn.
 ##
 ## Nicht hier, weil anders abgebildet:
 ## - Kaempfe und Schlachtfelder sind Szenen (`combat/fights/dsa/`), Gegnerarten `Enemy`-Ressourcen
@@ -251,6 +251,12 @@ func enemy(monster: int) -> Enemy:
 	preload_all()
 	var path: String = _enemy_paths.get(monster, "")
 	return load(path) as Enemy if not path.is_empty() else null
+
+
+## Pfade aller Gegnerarten (für `FightPreloader`)
+func enemy_paths() -> Array:
+	preload_all()
+	return _enemy_paths.values()
 
 
 ## Pfad der Kampfszene `number`, "" wenn es sie nicht gibt

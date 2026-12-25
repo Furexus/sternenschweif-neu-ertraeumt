@@ -6,9 +6,30 @@ extends FightFigure
 
 @export var enemy: Enemy:
 	set(value):
+		if enemy != null and value != null and enemy.monster_id != value.monster_id:
+			dsa2_figure = null   # ausgetauschte Gegnerart: Die Figuren der Szene passen nicht mehr
+			modern_figure = null
 		enemy = value
 		position = foot()
 		update_figure()
+
+@export_group("Kampffigur")
+## Figur mit dem Schalter „Neue Figuren in bestehenden Kämpfen“ auf DSA2 (leer = die der Gegnerart)
+@export var dsa2_figure: IsoFigure:
+	set(value):
+		dsa2_figure = value
+		update_figure()
+## Figur mit demselben Schalter auf Modern (leer = wie DSA2). Änderungen merkt sich beim Speichern der Szene die Tabelle
+## `combat/enemies/modern_figures.json` (`EnemyFigures`), sie überstehen also den nächsten Bau der Kampfszenen.
+@export var modern_figure: IsoFigure:
+	set(value):
+		modern_figure = value
+		update_figure()
+## Zeigt im Editor alle Gegner dieser Szene mit ihrer DSA2-Figur bzw. wieder mit der modernen
+@export_tool_button("Ansicht DSA2/Modern wechseln", "AnimatedSprite2D") var switch_view := _switch_view  # NO_TRANSLATE (Editor)
+
+## Ansicht im Editor
+static var _editor_dsa2 := false
 
 
 ## Lage des Hinterfelds eines Zweifeld-Gegners je Blick (entgegen der Blickrichtung)
@@ -287,4 +308,53 @@ func _rest_animation() -> StringName:
 func _figure() -> IsoFigure:
 	if has_status(&"fly_agaric"):
 		return load(FightMagicView.EFFECTS)
+	if modern_figure != null and not shows_dsa2():
+		return modern_figure
+	if dsa2_figure != null:
+		return dsa2_figure
 	return enemy.figure if enemy != null else null
+
+
+## A133: Figuren wie im Original?
+static func shows_dsa2() -> bool:
+	return _editor_dsa2 if Engine.is_editor_hint() else Settings.rules.old_enemy_figures
+
+
+## Die Heldenfiguren haben je Waffengattung eigene Angriffe, „attack“ ist dort der Faustschlag (beim Magier der Stab)
+const WEAPONS := {"rogue": "dagger", "witch": "blunt", "druid": "blunt"}
+
+
+func attack_animation() -> String:
+	return _with_weapon("attack")
+
+
+func parry_animation() -> String:
+	return _with_weapon("parry")
+
+
+func _with_weapon(base: String) -> String:
+	var figure_name := EnemyFigures.name_of(sprite_frames as IsoFigure)
+	if Brawl.running != null or not FigureCatalog.is_own(figure_name):
+		return base
+	var kind := figure_name.get_slice("_", 1)
+	if kind == "mage":   # Stab, die Magierin nimmt den Dolch
+		return base if figure_name.begins_with("m_") else base + "_dagger"
+	return "%s_%s" % [base, WEAPONS.get(kind, "sword")]
+
+
+func _switch_view() -> void:
+	_editor_dsa2 = not _editor_dsa2
+	for node in get_parent().get_children():
+		if node is FightFigure:
+			(node as FightFigure).update_figure()
+
+
+## Bild und Lage folgen aus der Figur und dem Schalter und gehören deshalb nicht in die Szene
+func _validate_property(property: Dictionary) -> void:
+	if property.name in [&"sprite_frames", &"animation", &"offset"]:
+		property.usage &= ~PROPERTY_USAGE_STORAGE
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_EDITOR_PRE_SAVE and get_index() == 0 and owner != null:
+		EnemyFigures.record(get_parent().get_children(), owner.scene_file_path)

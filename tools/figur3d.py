@@ -323,6 +323,8 @@ def erzeuge(name, auftraege, male, stil, sprite_id, hinweis, portrait, felder=(2
              "_hinweis": hinweis,
              "animations": anims}
     (ZIEL / f"{name}.json").write_text(json.dumps(daten, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    from figuren_bogen import bogen
+    print(bogen(name))
     # Portrait des Kampfmenues (32 x 40)
     if portrait is None:
         print(len(auftraege), "Bilder nach", ZIEL.relative_to(REPO))
