@@ -2441,6 +2441,8 @@ func _refresh() -> void:
 		&"poisoned": _hero.active_poison() != 0}
 	for status in _status_labels:
 		_status_labels[status].visible = states[status]
+	# Ohne Zustand schließt „Größe“ direkt an „Schutzgott“ an (Nutzervorgabe 25.12.2026)
+	_status_grid.visible = states.values().has(true)
 	for icon_name in STATUS_ICONS:
 		# Die Symbole behalten ihren Platz (2 × 2 wie im Mockup), unsichtbar sind sie ganz durchsichtig
 		(get_node("%" + icon_name) as Control).modulate.a = 1.0 if states[STATUS_ICONS[icon_name]] else 0.0

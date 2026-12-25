@@ -129,6 +129,7 @@ func _ready() -> void:
 		% [path, "ok" if save_error == OK else "FEHLER %d" % save_error,
 		   image.get_width(), image.get_height()])
 	var inventory_errors := await _check_inventory(character_screen)
+	inventory_errors = await _check_status_gap(character_screen) or inventory_errors
 	inventory_errors = await _check_hover(character_screen) or inventory_errors
 	inventory_errors = await _check_advancement(character_screen) or inventory_errors
 	inventory_errors = await _check_pages(character_screen) or inventory_errors
@@ -667,6 +668,35 @@ func _check_pages(screen: CharacterScreen) -> bool:
 	spells_ok = spells_ok and transfer_ok
 	screen.show_page(&"attributes")
 	return not (skills_ok and point_ok and spells_ok)
+
+
+## Zeile der Zustände: ohne Zustand folgt „Größe“ im Zeilenabstand auf „Schutzgott“, mit Zustand steht sie dazwischen
+func _check_status_gap(screen: CharacterScreen) -> bool:
+	var hero := screen._hero
+	var petrified := hero.petrified
+	var diseases := hero.diseases
+	var poisons := hero.poisons
+	hero.diseases = hero.diseases.duplicate()
+	hero.poisons = hero.poisons.duplicate()
+	hero.diseases.clear()
+	hero.poisons.clear()
+	screen.visible = true
+	var gaps: Array[float] = []
+	for state: bool in [false, true]:
+		hero.petrified = state
+		screen._refresh()
+		await _frames(3)
+		gaps.append((screen.get_node("%StatHeight") as Control).global_position.y - (screen.get_node("%DeityRow") as Control).global_position.y)
+		await _shot("res://../screens/character_screen_status_%d.png" % int(state))
+	var line := (screen.get_node("%StatWeight") as Control).global_position.y - (screen.get_node("%StatHeight") as Control).global_position.y
+	hero.petrified = petrified
+	hero.diseases = diseases
+	hero.poisons = poisons
+	screen._refresh()
+	screen.visible = false
+	var ok := is_equal_approx(gaps[0], line) and gaps[1] >= gaps[0] + 8.0
+	print("Zustandszeile-Check: %s (Abstände %s, Zeile %s)" % ["ok" if ok else "FEHLER", gaps, line])
+	return not ok
 
 
 func _shot(path: String) -> void:
