@@ -394,6 +394,7 @@ func _check_generation_screen() -> void:
 	picker.pick(sources[0])
 	await _frames(2)
 	_expect(not picker.visible and first.hero.portrait_source == sources[0], "Portrait gewählt")
+	await _check_figures(generation, first)
 	generation.get_node("%NameEdit").text = "Alrik"
 	generation._on_name_changed("Alrik")
 	var name_edit: LineEdit = generation.get_node("%NameEdit")
@@ -697,3 +698,50 @@ func _expect(ok: bool, what: String) -> void:
 	print(("ok     " if ok else "FEHLER ") + what)
 	if not ok:
 		_errors += 1
+
+
+## Kampffigur: Vorschau neben dem Geschlecht, Wahl nach Klasse oder aus allen, Mitwechseln bei Klasse und Geschlecht, Speichern
+func _check_figures(generation: CharacterGeneration, creation: HeroCreation) -> void:
+	var hero := creation.hero
+	var group := PortraitCatalog.group(hero.hero_class)
+	var view: FigureView = generation.get_node("%FigureImage")
+	_expect(hero.figure == null and view.figure == hero.class_figure(), "Kampffigur: Vorschau zeigt die Figur der Klasse")
+	generation._open_figures()
+	await _frames(3)
+	var picker: FigurePicker = generation.get_node("%FigurePicker")
+	var shown := picker.figure_names()
+	_expect(picker.visible and shown == FigureCatalog.names(group, hero.gender) and shown.size() == 2,
+		"Kampffigur: zwei passende zur Wahl (%s)" % ", ".join(shown))
+	await _shot("figures")
+	picker.get_node("%ShowAll").button_pressed = true
+	await _frames(2)
+	_expect(picker.figure_names().size() == 40, "Kampffigur: alle 40 zur Wahl (%d)" % picker.figure_names().size())
+	await _shot("figures_all")
+	picker.pick(FigureCatalog.name_for(group, hero.uses_female_forms(), 1))
+	await _frames(2)
+	_expect(not picker.visible and view.figure == hero.figure and FigureCatalog.name_of(hero.figure).ends_with("_2"), "Kampffigur gewählt")
+	await _shot("figure_chosen")
+	var copy := HeroFile.decode(JSON.parse_string(JSON.stringify(HeroFile.encode(hero))))
+	_expect(copy.figure == hero.figure, "Kampffigur in der Heldendatei")
+	var gender := hero.gender
+	generation._set_gender(Hero.Gender.FEMALE)
+	_expect(FigureCatalog.name_of(hero.figure) == FigureCatalog.name_for(group, true, 1), "Kampffigur wechselt mit dem Geschlecht")
+	generation._set_gender(Hero.Gender.MALE)
+	_expect(FigureCatalog.name_of(hero.figure) == FigureCatalog.name_for(group, false, 1), "… und zurück")
+	var other := FigureCatalog.name_for(1 if group != 1 else 2, true)
+	hero.figure = FigureCatalog.load_figure(other)
+	generation._set_gender(Hero.Gender.FEMALE)
+	_expect(FigureCatalog.name_of(hero.figure) == other, "Figur einer anderen Klasse bleibt")
+	generation._set_gender(gender)
+	hero.figure = FigureCatalog.load_figure(FigureCatalog.name_for(group, hero.uses_female_forms(), 1))
+	generation._refresh()
+	# Gleiche Animationen wie die Figur des Originals: Namen, Bildzahlen, Bildmarken
+	for figure_name in FigureCatalog.names(0, Hero.Gender.DIVERSE):
+		if not figure_name.ends_with("_2"):
+			continue
+		var own := FigureCatalog.load_figure(figure_name)
+		var original := FigureCatalog.load_figure(figure_name.trim_suffix("_2"))
+		var same := own.get_animation_names() == original.get_animation_names() and own.markers == original.markers
+		for animation in original.get_animation_names():
+			same = same and own.has_animation(animation) and own.get_frame_count(animation) == original.get_frame_count(animation)
+		_expect(same, "%s: Animationen wie das Original" % figure_name)

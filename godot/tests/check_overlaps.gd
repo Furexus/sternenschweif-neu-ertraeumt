@@ -311,7 +311,7 @@ func _screens() -> void:
 	add_child(creation)
 	await _frames(10)
 	_expect(_leaks([creation]).is_empty(), "Erschaffung %s" % _list(_leaks([creation])))
-	for title: String in ["PortraitPicker", "ClassPicker", "FileDim"]:
+	for title: String in ["PortraitPicker", "FigurePicker", "ClassPicker", "FileDim"]:
 		var over: Control = creation.get_node("%" + title)
 		over.visible = true
 		await _frames(3)

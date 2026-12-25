@@ -5,6 +5,15 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.0] – 2026-12-25
+
+### New
+
+- **Twenty new combat figures for the heroes:** Every hero class has a second, newly built figure for men and for women, with the same animations as the
+  original one.
+- **Choosing the combat figure:** Character creation shows the combat figure next to the gender. Click it to open the selection: first the figures of the
+  class, or all of them if you like.
+
 ## [0.9.2.3] – 2026-12-25
 
 ### Fixed

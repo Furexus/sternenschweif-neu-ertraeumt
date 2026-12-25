@@ -4,7 +4,7 @@ extends CanvasLayer
 ## im Inventar. Oben links Portrait und Geschlecht, darunter das Ganzkörperbild der Klasse (DUALPICS); oben Name, Klasse,
 ## Stufe; links Sichern/Laden, Größe, Gewicht, Schutzgott, Würfeln; rechts die Eigenschaften. Unten die Heldenleiste mit
 ## sechs Plätzen und den Knöpfen Kampfwerte, Zauber, Talente, Eigenschaften, Charaktergen. verlassen. Die Unterseiten
-## (`CreationListPage`), die Klassenwahl (`ClassPicker`), die Portraitwahl (`PortraitPicker`) und der Dateibrowser
+## (`CreationListPage`), die Klassenwahl (`ClassPicker`), die Portraitwahl (`PortraitPicker`), die Wahl der Kampffigur (`FigurePicker`) und der Dateibrowser
 ## (`HeroFileBrowser`) sind eigene Szenen. Die Regeln stehen in `HeroCreation`/`CreationDSA2`.
 ##
 ## - **Würfeln:** freie Verteilung (A29 aus, Voreinstellung): alle Werte auf einmal, ein Klick auf eine Eigenschaft wählt
@@ -85,6 +85,9 @@ const TEXT_MAIN_MENU := "Zurück zum Hauptmenü? Helden, die nicht gesichert sin
 const TEXT_QUIT := "Wirklich beenden? Was nicht gespeichert ist, geht verloren."
 ## Herkunft eines Helden auf der Leiste (Metadaten der `HeroCreation`): Pfad der geladenen bzw. gesicherten Datei
 const SOURCE_META := &"source_path"
+## Klasse (Bildgruppe) und Form, für die die Kampffigur zuletzt galt (Metadaten der `HeroCreation`)
+const FIGURE_META := &"figure_for"
+const SILHOUETTE := Color(0.22, 0.2, 0.18)
 const TEXT_REMOVED := "%s wurde als „%s“ gesichert."
 const TEXT_SAVED := "Gesichert als „%s“."
 const TEXT_SAVE_FAILED := "Sichern fehlgeschlagen (%s)."
@@ -160,7 +163,12 @@ func _ready() -> void:
 	%PortraitPicker.closed.connect(func() -> void:
 		%PortraitPicker.hide()
 		_refresh())
+	%FigurePicker.changed.connect(_refresh)
+	%FigurePicker.closed.connect(func() -> void:
+		%FigurePicker.hide()
+		_refresh())
 	%PortraitBox.gui_input.connect(_on_click.bind(_open_portraits))
+	%FigureBox.gui_input.connect(_on_click.bind(_open_figures))
 	%ClassBox.gui_input.connect(_on_click.bind(_open_classes))
 	%ClassLabel.gui_input.connect(_on_click.bind(_open_classes))
 	for pair in [[%Male, Hero.Gender.MALE], [%Female, Hero.Gender.FEMALE], [%Diverse, Hero.Gender.DIVERSE]]:
@@ -468,6 +476,7 @@ func _value_label(node_name: String) -> Label:
 func _register_targets() -> void:
 	_targets.clear()
 	_targets.append({"control": %PortraitBox, "key": "portrait"})
+	_targets.append({"control": %FigureBox, "key": "figure"})
 	_targets.append({"control": %Male, "key": "gender:male"})
 	_targets.append({"control": %Female, "key": "gender:female"})
 	_targets.append({"control": %Diverse, "key": "gender:diverse"})
@@ -542,6 +551,7 @@ func _refresh() -> void:
 	%PortraitText.visible = %PortraitImage.texture == null
 	for pair in [[%Male, Hero.Gender.MALE], [%Female, Hero.Gender.FEMALE], [%Diverse, Hero.Gender.DIVERSE]]:
 		(pair[0] as Control).get_node("Selected").visible = hero != null and hero.gender == pair[1]
+	_refresh_figure(hero)
 	# Name, Klasse, Stufe
 	%NameEdit.editable = editable or current() == null
 	if hero == null:
@@ -709,6 +719,33 @@ func _open_portraits() -> void:
 	_clear_hover()
 	%PortraitPicker.show_for(current().hero)
 	%PortraitPicker.show()
+
+
+func _open_figures() -> void:
+	if current() == null:
+		_new_hero_in(_current)
+		_refresh()
+	if not _editable():
+		return
+	_clear_hover()
+	%FigurePicker.show_for(current().hero)
+	%FigurePicker.show()
+
+
+## Vorschau der Kampffigur; hat sich seit dem letzten Mal Klasse oder Geschlecht geändert, wechselt eine passende Figur mit.
+## Ohne Klasse und ohne Wahl ein dunkler Umriss
+func _refresh_figure(hero: Hero) -> void:
+	if hero != null and _editable():
+		var now := [PortraitCatalog.group(hero.hero_class), hero.uses_female_forms()]
+		var before: Array = current().get_meta(FIGURE_META, now)
+		if before != now:
+			FigureCatalog.adapt(hero, before[0], before[1])
+		current().set_meta(FIGURE_META, now)
+	var figure := FigureCatalog.figure_of(hero) if hero != null else null
+	%FigureImage.self_modulate = Color.WHITE if figure != null else SILHOUETTE
+	if figure == null:
+		figure = FigureCatalog.load_figure(FigureCatalog.name_for(Hero.HeroClass.WARRIOR, hero != null and hero.uses_female_forms()))
+	%FigureImage.figure = figure
 
 
 func _open_classes() -> void:
@@ -1137,7 +1174,7 @@ func _ask(text: String) -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel") and not _busy and not %PortraitPicker.visible \
+	if event.is_action_pressed(&"ui_cancel") and not _busy and not %PortraitPicker.visible and not %FigurePicker.visible \
 			and not %ClassPicker.visible and not %FileDim.visible:
 		get_viewport().set_input_as_handled()
 		if _page != &"attributes":
@@ -1227,7 +1264,7 @@ func _input(event: InputEvent) -> void:
 ## `Ui.open_windows` mit – nur Fenster darüber zählen (vorher blieben Rechtsklick und Umrandung im Spiel stumm)
 func _overlay_open() -> bool:
 	var own := 1 if get_parent() == Ui else 0
-	return _busy or %PortraitPicker.visible or %ClassPicker.visible or %FileDim.visible or Ui.open_windows > own
+	return _busy or %PortraitPicker.visible or %FigurePicker.visible or %ClassPicker.visible or %FileDim.visible or Ui.open_windows > own
 
 
 func _target_at(point: Vector2) -> Dictionary:
@@ -1326,6 +1363,8 @@ func tooltip_for(key: String) -> String:
 	match key:
 		"portrait":
 			return I18n.t("Portrait wählen: Bilder der Klasse und des Geschlechts, alle Bilder oder eigene.")
+		"figure":
+			return I18n.t("Kampffigur wählen: Figuren der Klasse und des Geschlechts oder alle.")
 		"class":
 			return I18n.t("Klasse wählen (nur die, die die Werte erlauben).") if creation != null and creation.rolled() \
 				else I18n.t("Würfle zuerst.")

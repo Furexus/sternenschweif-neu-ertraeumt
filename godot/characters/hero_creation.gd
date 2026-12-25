@@ -445,8 +445,8 @@ func trade_for_astral() -> int:
 ## Erschaffung abschließen: Zwischenstand weg, Energie voll, Bewegung nach Last
 func finish() -> void:
 	hero.creation = {}
-	# Kampffigur nach Klasse und Geschlecht (vorher bekam ein neuer Held keine und kämpfte als Platzhalter; P2)
-	hero.figure = hero.class_figure()
+	# Kampffigur: die gewählte (`FigurePicker`), sonst nach Klasse und Geschlecht
+	hero.figure = FigureCatalog.figure_of(hero)
 	hero.life = hero.max_life
 	hero.astral_energy = hero.max_astral
 	hero.update_movement_points()

@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/character_generation/figure_picker.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_screen/background_tile_update.png" id="2_tile"]
+
+[sub_resource type="StyleBoxTexture" id="stone"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_tile")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="FigurePicker" type="PanelContainer"]
+offset_right = 622.0
+offset_bottom = 258.0
+theme_override_styles/panel = SubResource("stone")
+script = ExtResource("1_script")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Lines"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Lines/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 9
+
+[node name="Toolbar" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ShowAll" type="Button" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = "Alle Figuren anzeigen"
+
+[node name="ClassFilter" type="OptionButton" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+
+[node name="GenderFilter" type="OptionButton" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+
+[node name="Space" type="Control" parent="Lines/Toolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Close" type="Button" parent="Lines/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Schließen"

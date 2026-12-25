@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://ui/character_generation/character_generation.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/themes/character_generation_theme.tres" id="2_theme"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://ui/character_generation/ClassPicker.tscn" id="15_class"]
 [ext_resource type="PackedScene" path="res://ui/character_generation/PortraitPicker.tscn" id="16_portrait"]
 [ext_resource type="PackedScene" path="res://ui/character_generation/HeroFileBrowser.tscn" id="17_files"]
+[ext_resource type="PackedScene" path="res://ui/character_generation/FigurePicker.tscn" id="20_figures"]
+[ext_resource type="Script" path="res://ui/character_generation/figure_view.gd" id="21_view"]
 [ext_resource type="Script" path="res://ui/common/hover_frame.gd" id="18_frame"]
 [ext_resource type="Script" path="res://ui/common/hover_tooltip.gd" id="19_tip"]
 
@@ -113,12 +115,12 @@ theme_override_constants/separation = 6
 [node name="PortraitMargin" type="MarginContainer" parent="Root/Layout/Top/LeftColumn"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 18
+theme_override_constants/margin_left = 6
 
 [node name="PortraitRow" type="HBoxContainer" parent="Root/Layout/Top/LeftColumn/PortraitMargin"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 3
 
 [node name="PortraitBox" type="Panel" parent="Root/Layout/Top/LeftColumn/PortraitMargin/PortraitRow"]
 unique_name_in_owner = true
@@ -181,6 +183,25 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 texture = ExtResource("10_diverse")
 stretch_mode = 3
+
+[node name="FigureBox" type="Panel" parent="Root/Layout/Top/LeftColumn/PortraitMargin/PortraitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("black")
+
+[node name="FigureImage" type="Control" parent="Root/Layout/Top/LeftColumn/PortraitMargin/PortraitRow/FigureBox"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("21_view")
 
 [node name="ClassMargin" type="MarginContainer" parent="Root/Layout/Top/LeftColumn"]
 layout_mode = 2
@@ -593,7 +614,20 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 18.0
+offset_left = 6.0
+offset_right = 0.0
+offset_bottom = -102.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FigurePicker" parent="Root" instance=ExtResource("20_figures")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
 offset_right = 0.0
 offset_bottom = -102.0
 grow_horizontal = 2

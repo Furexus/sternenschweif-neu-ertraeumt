@@ -5,6 +5,15 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.0] – 2026-12-25
+
+### Neu
+
+- **Zwanzig neue Kampffiguren für die Helden:** Zu jeder Heldenklasse gibt es für Mann und Frau eine zweite, ganz neu gebaute Figur mit denselben
+  Animationen wie die des Originals.
+- **Kampffigur wählen:** Die Charaktererschaffung zeigt neben dem Geschlecht die Kampffigur. Ein Klick darauf öffnet die Auswahl: zuerst die Figuren der
+  Klasse, auf Wunsch alle.
+
 ## [0.9.2.3] – 2026-12-25
 
 ### Behoben

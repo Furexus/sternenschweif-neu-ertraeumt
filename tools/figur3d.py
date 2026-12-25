@@ -287,9 +287,10 @@ def bilder(angriff, tod, marken_tod, leiche, schuss=0):
     return a
 
 
-def erzeuge(name, auftraege, male, stil, sprite_id, hinweis, portrait, felder=(2, 2)):
+def erzeuge(name, auftraege, male, stil, sprite_id, hinweis, portrait, felder=(2, 2), art="enemy"):
     """Alle Bilder zeichnen (`male`: Auftrag -> Farben, Deckung) und mit <name>.json (Aufbau wie bei den Originalfiguren)
-    ablegen; `portrait`: (Farben, Deckung, x, y) des Stehbilds und die linke obere Ecke des 32 x 40 grossen Ausschnitts"""
+    ablegen; `portrait`: (Farben, Deckung, x, y) des Stehbilds und die linke obere Ecke des 32 x 40 grossen Ausschnitts, None: keins (Helden);
+    `art`: enemy oder hero"""
     ZIEL = ordner_von(name)
     ZIEL.mkdir(parents=True, exist_ok=True)
     W, H, OX, OY = stil.breite, stil.hoehe, stil.ox, stil.oy
@@ -318,11 +319,14 @@ def erzeuge(name, auftraege, male, stil, sprite_id, hinweis, portrait, felder=(2
         if marke:
             eintrag["marker"] = marke
         anims.setdefault(anim, {}).setdefault(blick, {"frames": []})["frames"].append(eintrag)
-    daten = {"ace": "", "kind": "enemy", "sprite_id": sprite_id, "footprint": list(felder),
+    daten = {"ace": "", "kind": art, "sprite_id": sprite_id, "footprint": list(felder),
              "_hinweis": hinweis,
              "animations": anims}
     (ZIEL / f"{name}.json").write_text(json.dumps(daten, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     # Portrait des Kampfmenues (32 x 40)
+    if portrait is None:
+        print(len(auftraege), "Bilder nach", ZIEL.relative_to(REPO))
+        return
     bild, deckung, x, y = portrait
     rgba = np.dstack([bild, deckung.astype(np.uint8) * 255])[y:y + 40, x:x + 32]
     Image.fromarray(rgba, "RGBA").save(ZIEL / "portrait.png")
