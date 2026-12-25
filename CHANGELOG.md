@@ -5,7 +5,7 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
-## [0.9.4.0] – 2026-12-25
+## [0.9.3.2] – 2026-12-25
 
 ### Neu
 
