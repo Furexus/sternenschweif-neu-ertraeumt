@@ -7,12 +7,13 @@ extends Control
 ## `CharacterScreen` (er fragt `targets()` und `tooltip_for()`).
 ##
 ## Die Kampftalente stehen auf einem eigenen ersten Reiter (17.12.2026) mit AT, PA und „Übrig“ (`WeaponPoints`): offene
-## Punkte aus dem Stufenaufstieg legt das Plus neben AT bzw. PA dorthin.
+## Punkte aus dem Stufenaufstieg legt das Plus neben AT bzw. PA dorthin, das Minus nimmt sie zurück, solange der Aufstieg läuft.
 
 enum Kind { SKILLS, SPELLS }
 
 const ROW_HEIGHT := 12
 const PLUS := "res://assets/eigen/ui/character_screen/plus.png"
+const MINUS := "res://assets/eigen/ui/character_screen/minus.png"
 const YELLOW := Color(0.949, 0.851, 0.149)
 ## Interne Namen der Talentgruppen (Schlüssel, z. B. für `CharacterScreen.skill_category_descriptions`); angezeigt wird
 ## `category_title` aus den Originaltexten
@@ -271,10 +272,14 @@ func _combat_row(entry: String) -> HBoxContainer:
 	var melee := entry in Hero.WEAPON_TYPE_NAMES
 	row.add_child(_spacer(12))
 	row.add_child(_caption("AT", melee))
+	row.add_child(_spacer(3))
+	row.add_child(_point_button(entry, true, melee, true))
 	row.add_child(_number("Attack"))
 	row.add_child(_point_button(entry, true, melee))
 	row.add_child(_spacer(4))
 	row.add_child(_caption("PA", melee))
+	row.add_child(_spacer(3))
+	row.add_child(_point_button(entry, false, melee, true))
 	row.add_child(_number("Parry"))
 	row.add_child(_point_button(entry, false, melee))
 	row.add_child(_spacer(10))
@@ -308,24 +313,27 @@ func _number(node_name: String) -> Label:
 	return label
 
 
-## Plus neben AT bzw. PA: legt einen offenen Punkt dorthin (nur sichtbar, solange Punkte offen sind)
-func _point_button(entry: String, to_attack: bool, melee: bool) -> TextureButton:
+## Plus neben AT bzw. PA: legt einen offenen Punkt dorthin (nur sichtbar, solange Punkte offen sind). `take`: Minus, nimmt einen Punkt des
+## laufenden Aufstiegs wieder weg (nur sichtbar, wenn einer dort liegt)
+func _point_button(entry: String, to_attack: bool, melee: bool, take := false) -> TextureButton:
 	var button := TextureButton.new()
-	button.name = "ToAttack" if to_attack else "ToParry"
-	button.texture_normal = load(PLUS)
+	button.name = ("From" if take else "To") + ("Attack" if to_attack else "Parry")
+	button.texture_normal = load(MINUS if take else PLUS)
 	button.custom_minimum_size = Vector2(9, 9)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.stretch_mode = TextureButton.STRETCH_KEEP_CENTERED
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.pressed.connect(func() -> void:
-		if _hero != null and _hero.open_weapon_points.get(entry, 0) > 0 and GameState.rules.creation.shift_weapon_point(
-				_hero, Hero.WEAPON_TYPE_NAMES.find(entry) as Hero.WeaponType, to_attack):
+		var rules := GameState.rules.advancement
+		var weapon_type := Hero.WEAPON_TYPE_NAMES.find(entry) as Hero.WeaponType
+		if _hero != null and (rules.take_weapon_point(_hero, weapon_type, to_attack) if take
+				else rules.place_weapon_point(_hero, weapon_type, to_attack)):
 			refresh()
 			weapon_point_assigned.emit())
 	button.set_meta(&"melee", melee)
 	if melee:
-		_targets.append({"control": button, "key": ("to_attack:" if to_attack else "to_parry:") + entry})
+		_targets.append({"control": button, "key": ("from_" if take else "to_") + ("attack:" if to_attack else "parry:") + entry})
 	return button
 
 
@@ -347,16 +355,23 @@ func refresh() -> void:
 			(control.get_node("Parry") as Label).text = str(_hero.parry_values.get(entry, 0)) if melee else ""
 			WeaponPoints.show_open(control.get_node("Open") as Label, _hero, entry)
 			var open: bool = _hero.open_weapon_points.get(entry, 0) > 0
-			for button_name in ["ToAttack", "ToParry"]:
-				var button := control.get_node(button_name) as TextureButton
-				button.modulate.a = 1.0 if open else 0.0
-				button.disabled = not open
-				button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if open else Control.CURSOR_ARROW
+			var rules := GameState.rules.advancement
+			var weapon_type := Hero.WEAPON_TYPE_NAMES.find(entry) as Hero.WeaponType
+			_show_button(control.get_node("ToAttack"), open)
+			_show_button(control.get_node("ToParry"), open)
+			_show_button(control.get_node("FromAttack"), melee and rules.can_take_weapon_point(_hero, weapon_type, true))
+			_show_button(control.get_node("FromParry"), melee and rules.can_take_weapon_point(_hero, weapon_type, false))
 	var count := attempts()
 	_attempts.text = I18n.t(attempts_text).format({"count": count})
 	_attempts.tooltip_text = I18n.t(attempts_tip).format({"count": count})
 	_attempts.visible = count > 0 and GameState.game_mode == GameState.GameMode.ADVANCED
 	_update_transfer()
+
+
+func _show_button(button: TextureButton, on: bool) -> void:
+	button.modulate.a = 1.0 if on else 0.0
+	button.disabled = not on
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
 
 
 ## „Umwandeln“ nur, solange diese Seite gezeigt wird und umgewandelt werden kann (der Knopf kann in einer fremden

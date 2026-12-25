@@ -39,6 +39,8 @@ var clouds := 0.0:
 var _view := Rect2(Vector2.ZERO, SIZE)
 var _outer := {}
 var _outer_dim := 1.0
+## Die gezeigten Felder des Bretts bei erweitertem Bild (manche Bretter haben Felder jenseits des alten Bildausschnitts, die zur Umgebung zählen)
+var _board := {}
 
 
 func _init() -> void:
@@ -71,7 +73,8 @@ func add(scene: FightScene, entry: Dictionary) -> void:
 
 
 ## Boden außerhalb des Bretts zeichnen (nur Anzeige); mit dem Bereich des Originals wieder nur das Brett
-func set_surroundings(outer: Dictionary, view: Rect2, dim: float) -> void:
+func set_surroundings(outer: Dictionary, view: Rect2, dim: float, board: Dictionary) -> void:
+	_board = board
 	_outer = outer
 	_view = view
 	_outer_dim = dim
@@ -105,6 +108,8 @@ func _show() -> void:
 	for field in fields:
 		board[field] = true
 	var extended := _view.size != SIZE
+	if extended:
+		board = _board
 	var first := -Vector2i.ONE * MARGIN
 	var size := FightScene.BOARD_SIZE + Vector2i.ONE * 2 * MARGIN
 	if extended:

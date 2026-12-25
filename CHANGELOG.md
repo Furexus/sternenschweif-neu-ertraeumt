@@ -5,6 +5,30 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.2.2] – 2026-12-25
+
+### Neu
+
+- **Stufenaufstieg:** Die Meldung bietet „Ja, der Computer steigert automatisch“ an. Danach steht da, was gestiegen ist – ganz ohne Inventar.
+- **„Computer verteilt“** fragt mit Kippschaltern, was der Computer übernehmen soll: Eigenschaften, Talente, Zauber. Was du schon selbst verteilt hast,
+  bleibt und zählt als verbraucht.
+- **AT und PA umlegen:** Ein Minus neben AT und PA nimmt Punkte aus dem laufenden Aufstieg wieder weg, solange er nicht abgeschlossen ist. Ältere
+  Punkte bleiben, wo sie sind.
+- **W, A, S und D** bewegen in der 3D-Ansicht wie die Pfeiltasten. Wer Tasten umgelegt hat, behält seine Belegung.
+- **Packesel im Inventar:** Der Pfeil zu den Packtaschen trägt sein Bild.
+
+### Geändert
+
+- **Erinnerung an offene Steigerungen:** Sie kommt nur noch für den Helden, der beim Schließen des Inventars gezeigt wird.
+- **Computerkampf:** Die Geräusche sind leiser, je schneller, desto mehr, und es klingen nur noch wenige zugleich.
+
+### Behoben
+
+- **Erweiterte Kampffelder:** Regen und Schnee fallen jetzt überall im Bild und gleich dicht. Auf manchen Brettern blieb rechts und unten ein Streifen
+  trocken und zu hell.
+- **Pfeile am Beutefach und am Packesel** zeigten in die falsche Richtung.
+- **Fenster vor dem Computerkampf:** Der Text ragte unten in den Rahmen.
+
 ## [0.9.2.1] – 2026-12-25
 
 ### Behoben

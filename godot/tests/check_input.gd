@@ -135,6 +135,57 @@ func _check_hold_to_walk() -> void:
 	await get_tree().create_timer(2 * (player.move_duration + player.repeat_delay)).timeout
 	_expect(player.field == stop, "losgelassen: stehen geblieben")
 	await _check_input_buffer(player)
+	await _check_letters(player)
+
+
+## W, A, S und D bewegen wie die Pfeile, aber nur in der 3D-Ansicht; Strg+D (Spielmenü) dreht nicht mit
+func _check_letters(player: Player) -> void:
+	var facing := player.facing
+	var turn := func(key: Key) -> int:
+		await _key(key)
+		await get_tree().create_timer(player.turn_duration + 0.15).timeout
+		return player.facing
+	_expect(await turn.call(KEY_D) == posmod(facing + 1, 4) and await turn.call(KEY_A) == facing, "D dreht nach rechts, A zurück nach links")
+	var start := player.field
+	await _key(KEY_S)
+	await get_tree().create_timer(player.move_duration + 0.15).timeout
+	var back := player.field
+	await _key(KEY_W)
+	await get_tree().create_timer(player.move_duration + 0.15).timeout
+	_expect(back != start and player.field == start, "S tritt zurück, W wieder vor")
+	await _press(KEY_QUOTELEFT, KEY_ASCIICIRCUM)
+	var input: LineEdit = DebugConsole.get_node("%Input")
+	input.clear()
+	for letter in "wasd":
+		await _key(OS.find_keycode_from_string(letter.to_upper()), letter)
+	_expect(input.text == "wasd" and player.field == start and player.facing == facing, "in einem Eingabefeld sind es Buchstaben")
+	input.clear()
+	await _press(KEY_QUOTELEFT, KEY_ASCIICIRCUM)
+	var menu: GameMenu = SceneRouter.get_tree().root.find_child("GameMenu", true, false)
+	var control := InputEventKey.new()
+	control.physical_keycode = KEY_CTRL
+	control.keycode = KEY_CTRL
+	control.pressed = true
+	Input.parse_input_event(control)
+	await _key(KEY_D, "", true)
+	control = control.duplicate()
+	control.pressed = false
+	Input.parse_input_event(control)
+	await _frames(2)
+	_expect(menu.visible and player.facing == facing, "Strg+D öffnet das Spielmenü und dreht nicht")
+	await _press(KEY_ESCAPE)
+	# Tasten einer älteren Version: die Buchstaben kommen dazu, außer die Taste ist vergeben
+	var bindings := KeyBindings.new()
+	for action in KeyBindings.actions():
+		bindings.set(action, bindings.default_keys(action))
+	for action in ["move_forward", "move_back", "turn_left", "turn_right"]:
+		bindings.set(action, bindings.default_keys(action).slice(0, 1))
+	bindings.set("automap", PackedStringArray([bindings.default_keys("move_forward")[-1]]))
+	bindings.add_letters()
+	_expect(bindings.keys("move_forward").size() == 1 and bindings.keys("turn_left") == bindings.default_keys("turn_left"),
+		"ältere Belegung: Buchstaben ergänzt, W bleibt bei der Automap")
+	bindings.set("automap", bindings.default_keys("automap"))
+	bindings.set("move_forward", bindings.default_keys("move_forward"))
 
 
 ## Zweiter Tastendruck während der Animation: wird gemerkt und danach ausgeführt
@@ -163,6 +214,19 @@ func _tap(action: StringName) -> void:
 
 
 ## Taste druecken und loslassen (physische Taste, Tastencode und Zeichen wie vom Betriebssystem)
+## Tastendruck wie vom Betriebssystem, der auch in `Input` ankommt (die Bewegung fragt dort nach)
+func _key(physical: Key, character := "", ctrl := false) -> void:
+	for pressed in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = physical
+		event.keycode = physical
+		event.ctrl_pressed = ctrl
+		event.unicode = character.unicode_at(0) if not character.is_empty() else 0
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await _frames(2)
+
+
 func _press(physical: Key, keycode := KEY_NONE, character := "", ctrl := false) -> void:
 	for pressed in [true, false]:
 		var event := InputEventKey.new()

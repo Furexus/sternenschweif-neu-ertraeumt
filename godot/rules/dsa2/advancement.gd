@@ -57,6 +57,8 @@ func begin(hero: Hero, automatic: bool) -> Session:
 ## Eigenschaften und LE/AE bleiben als offene Schritte am Helden (Inventar). Im Anfängermodus verteilt gleich der Computer.
 func advance(hero: Hero) -> int:
 	var gained := 0
+	if level_due(hero):
+		settle_weapon_points(hero)
 	while level_due(hero):
 		begin(hero, false)
 		hero.open_attribute_raises += 1
@@ -83,7 +85,66 @@ func advance(hero: Hero) -> int:
 
 ## Computer: Vorzugslisten für die Eigenschaften, LE/AE halb und halb, Versuche nach BSKILLS
 ## und den Zauberlisten
-func complete_automatically(hero: Hero) -> void:
+func complete_automatically(hero: Hero, attributes := true, skills := true, spells := true) -> void:
+	if attributes:
+		_complete_attributes(hero)
+	if skills and spells:
+		hero.open_transfer = 0
+	var session := session_for(hero, true)
+	if skills:
+		_complete_skills(session)
+	if spells and hero.is_spellcaster():
+		_distribute_spells(session)
+	update_magic_resistance(hero)
+
+
+## Talente und übrige AT/PA-Punkte. Was dabei auf AT und PA kommt, darf der Spieler noch umlegen (nicht bei A43 „DSA2“: dort immer AT)
+func _complete_skills(session: Session) -> void:
+	var hero := session.hero
+	var attack := hero.attack_values.duplicate()
+	var parry := hero.parry_values.duplicate()
+	_distribute_skills(session)
+	GameState.rules.creation.assign_open_weapon_points(hero)
+	if Settings.rules.level_up_always_attack:
+		return
+	for type_name: String in Hero.WEAPON_TYPE_NAMES:
+		_add_movable(hero, type_name, Vector2i(hero.attack_values.get(type_name, 0) - attack.get(type_name, 0),
+			hero.parry_values.get(type_name, 0) - parry.get(type_name, 0)))
+
+
+func _add_movable(hero: Hero, type_name: String, points: Vector2i) -> void:
+	var sum: Vector2i = (hero.movable_weapon_points.get(type_name, Vector2i.ZERO) as Vector2i) + points
+	if sum == Vector2i.ZERO:
+		hero.movable_weapon_points.erase(type_name)
+	else:
+		hero.movable_weapon_points[type_name] = sum
+
+
+func place_weapon_point(hero: Hero, weapon_type: Hero.WeaponType, to_attack: bool) -> bool:
+	var type_name := Hero.WEAPON_TYPE_NAMES[weapon_type]
+	if hero.open_weapon_points.get(type_name, 0) <= 0 or not GameState.rules.creation.shift_weapon_point(hero, weapon_type, to_attack):
+		return false
+	_add_movable(hero, type_name, Vector2i.RIGHT if to_attack else Vector2i.DOWN)
+	return true
+
+
+func can_take_weapon_point(hero: Hero, weapon_type: Hero.WeaponType, from_attack: bool) -> bool:
+	var placed: Vector2i = hero.movable_weapon_points.get(Hero.WEAPON_TYPE_NAMES[weapon_type], Vector2i.ZERO)
+	return (placed.x if from_attack else placed.y) > 0
+
+
+func take_weapon_point(hero: Hero, weapon_type: Hero.WeaponType, from_attack: bool) -> bool:
+	if not can_take_weapon_point(hero, weapon_type, from_attack):
+		return false
+	var type_name := Hero.WEAPON_TYPE_NAMES[weapon_type]
+	var values := hero.attack_values if from_attack else hero.parry_values
+	values[type_name] -= 1
+	hero.open_weapon_points[type_name] = hero.open_weapon_points.get(type_name, 0) + 1
+	_add_movable(hero, type_name, -(Vector2i.RIGHT if from_attack else Vector2i.DOWN))
+	return true
+
+
+func _complete_attributes(hero: Hero) -> void:
 	while hero.open_attribute_raises > 0:
 		var abbr := choose_attribute(hero)
 		if not abbr.is_empty():
@@ -97,9 +158,6 @@ func complete_automatically(hero: Hero) -> void:
 	while hero.open_life_astral > 0:
 		gain_life_astral(hero, roll_life_astral(hero))
 		hero.open_life_astral -= 1
-	hero.open_transfer = 0
-	distribute_increases(session_for(hero, true))
-	update_magic_resistance(hero)
 
 
 func can_attempt(hero: Hero, key: String, is_skill: bool) -> bool:

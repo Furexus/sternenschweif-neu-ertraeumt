@@ -31,6 +31,7 @@ func _ready() -> void:
 	_check_increases()
 	_check_spell_limits()
 	_check_counter_bug()
+	_check_partial()
 	_check_automatic()
 	_check_open_steps()
 	_check_two_levels()
@@ -206,6 +207,44 @@ func _check_weapon_point(hero: Hero) -> void:
 		var expected := Vector2i(2, 0) if always_attack else Vector2i(1, 1)
 		_expect(hero.skills["Schwerter"] == 7 and gains == expected,
 			"%s: zwei Steigerungen → AT +%d, PA +%d" % ["DSA2" if always_attack else "Modern", gains.x, gains.y])
+	Settings.rules.level_up_always_attack = true
+
+
+## Nutzerwunsch 25.12.2026: der Computer verteilt nur das Gewählte; selbst Verteiltes zählt als verbraucht. Umlegbar sind nur Punkte aus
+## dem laufenden Aufstieg, nach dessen Ende keine mehr
+func _check_partial() -> void:
+	print("Computer verteilt nur das Gewählte")
+	GameState.game_mode = GameState.GameMode.ADVANCED
+	Settings.rules.level_up_always_attack = false
+	var hero := _hero("TJALF")
+	hero.adventure_points = _rules.ap_threshold(hero.level + 1)
+	_rules.advance(hero)
+	var attempts := hero.skill_increases
+	_rules.complete_automatically(hero, true, false, false)
+	_expect(hero.open_attribute_raises == 0 and hero.open_life_astral == 0 and hero.skill_increases == attempts and attempts > 0,
+		"nur Eigenschaften, %d Versuche bleiben" % attempts)
+	var weapon := Hero.WeaponType.AXES
+	var type_name := Hero.WEAPON_TYPE_NAMES[weapon]
+	var sum: int = hero.attack_values[type_name] + hero.parry_values[type_name]
+	hero.attack_values[type_name] += 2
+	GameState.rules.creation.open_weapon_point(hero, weapon)
+	GameState.rules.creation.open_weapon_point(hero, weapon)
+	_expect(hero.open_weapon_points.get(type_name, 0) == 2 and not _rules.can_take_weapon_point(hero, weapon, true), "zwei Punkte übrig, nichts Altes umlegbar")
+	_rules.place_weapon_point(hero, weapon, true)
+	_rules.place_weapon_point(hero, weapon, false)
+	_rules.take_weapon_point(hero, weapon, true)
+	_rules.place_weapon_point(hero, weapon, false)
+	_expect(hero.movable_weapon_points.get(type_name) == Vector2i(0, 2) and not _rules.take_weapon_point(hero, weapon, true)
+		and hero.attack_values[type_name] + hero.parry_values[type_name] == sum + 2, "beide Punkte auf die Parade umgelegt")
+	_rules.complete_automatically(hero, false, true, false)
+	_expect(hero.skill_increases == 0 and hero.open_weapon_total() == 0, "danach die Talente")
+	var consistent := true
+	for name: String in Hero.WEAPON_TYPE_NAMES:
+		var placed: Vector2i = hero.movable_weapon_points.get(name, Vector2i.ZERO)
+		consistent = consistent and placed.x >= 0 and placed.y >= 0
+	_expect(consistent, "umlegbare Punkte nie negativ: %s" % hero.movable_weapon_points)
+	_rules.settle_weapon_points(hero)
+	_expect(hero.movable_weapon_points.is_empty(), "nach dem Ende nichts mehr umlegbar")
 	Settings.rules.level_up_always_attack = true
 
 

@@ -14,6 +14,9 @@ const AUDIO_SECTION := "audio"
 const DEBUG_SECTION := "debug"
 ## Tastenbelegung (PT57, `KeyBindings`)
 const KEYS_SECTION := "keys"
+## Stand der Voreinstellung (2: W, A, S, D bewegen auch)
+const KEYS_VERSION := "version"
+const KEYS_VERSION_NOW := 2
 const GAME_SECTION := "game"
 ## Schlüssel je Abschnitt (Name der Variablen = Schlüssel in der Datei)
 const DISPLAY_KEYS: PackedStringArray = ["hd_portraits", "hd_textures", "sky_style", "dungeon_light", "fire_style", "spell_style", "palette_limit", "footsteps", "check_dice",
@@ -248,6 +251,9 @@ func load_settings() -> void:
 	# A2 war bis 0.8.1.14 ein Schalter mit zwei Stellungen; „DSA2“ bleibt erhalten
 	if not file.has_section_key(RULES_SECTION, "gardianum") and file.get_value(RULES_SECTION, "gardianum_without_effect", false):
 		rules.gardianum = RuleOptions.Gardianum.ORIGINAL
+	if persist and int(file.get_value(KEYS_SECTION, KEYS_VERSION, 1)) < KEYS_VERSION_NOW:
+		key_bindings.add_letters()
+		complete = false
 	apply_audio()
 	apply_display()
 	if not complete:
@@ -262,6 +268,7 @@ func save_settings() -> void:
 	for section_keys: Array in _sections():
 		for key: String in section_keys[2]:
 			file.set_value(section_keys[0], key, (section_keys[1] as Object).get(key))
+	file.set_value(KEYS_SECTION, KEYS_VERSION, KEYS_VERSION_NOW)
 	file.save(PATH)
 
 

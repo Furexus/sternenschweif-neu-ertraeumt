@@ -16,8 +16,13 @@ signal take_donkey_pressed
 const MIN_SLOTS := 12
 const SLIDE_SECONDS := 0.18
 const STACK_FONT := "res://assets/nlt/ui/fonts/font_nvf.fnt"
-const ARROW_LEFT := preload("res://assets/eigen/ui/character_screen/gui_char_arrow_left.png")
-const ARROW_RIGHT := preload("res://assets/eigen/ui/character_screen/gui_char_arrow_right.png")
+## Die Dateien heißen nach der Seite des Portraits, an der sie stehen: „left“ zeigt nach rechts
+const ARROW_OUT := preload("res://assets/eigen/ui/character_screen/gui_char_arrow_left.png")
+const ARROW_IN := preload("res://assets/eigen/ui/character_screen/gui_char_arrow_right.png")
+
+const DONKEY_OUT := preload("res://assets/eigen/ui/character_screen/donkey_arrow_out.png")
+const DONKEY_IN := preload("res://assets/eigen/ui/character_screen/donkey_arrow_in.png")
+const TAB_X := 136.0
 
 var entries: Array[ItemStack] = []
 var extended := false
@@ -74,7 +79,12 @@ func show_donkey(new_donkey: PackDonkey) -> void:
 func set_extended(on: bool, animate := true) -> void:
 	extended = on
 	extended_changed.emit()
-	_tab.texture_normal = ARROW_LEFT if on else ARROW_RIGHT
+	if donkey != null:   # breiterer Pfeil mit dem Esel darin; der rechte Rand bleibt, wo er ist
+		_tab.texture_normal = DONKEY_IN if on else DONKEY_OUT
+	else:
+		_tab.texture_normal = ARROW_IN if on else ARROW_OUT
+	_tab.size = _tab.texture_normal.get_size()
+	_tab.position.x = TAB_X if donkey == null or not on else TAB_X + ARROW_IN.get_width() - _tab.size.x
 	if donkey != null:
 		_tab.tooltip_text = I18n.t("Packesel einklappen") if on else I18n.t("Packesel ausklappen (Lebensenergie %d/%d)") % [donkey.life, PackDonkey.MAX_LIFE]
 	else:

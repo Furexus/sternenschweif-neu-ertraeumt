@@ -74,6 +74,15 @@ static func default_keys(action: String) -> PackedStringArray:
 	return result
 
 
+## Tastenbelegung einer älteren Version: W, A, S und D (Voreinstellung seit 0.9.2.2) zu den Bewegungen dazunehmen, wo noch ein Platz und die
+## Taste noch frei ist
+func add_letters() -> void:
+	for action in ["move_forward", "move_back", "turn_left", "turn_right"]:
+		var letter := default_keys(action)[-1]
+		if keys(action).size() < SLOTS and not _values.values().any(func(list: PackedStringArray) -> bool: return letter in list):
+			set(action, keys(action) + PackedStringArray([letter]))
+
+
 func _get(property: StringName) -> Variant:
 	return _values.get(String(property))
 

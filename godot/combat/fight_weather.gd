@@ -14,7 +14,7 @@ const COUNT := {Kind.RAIN: 100, Kind.HEAVY_RAIN: 200, Kind.SNOW: 140}
 ## Wolkenschatten je Wetter (0–1)
 const SHADOW := {Kind.CLEAR: 0.0, Kind.CLOUDS: 1.0, Kind.RAIN: 0.7, Kind.HEAVY_RAIN: 0.9, Kind.SNOW: 0.35}
 ## Höchstens so viele Teilchen mehr, wenn die Umgebung des Bretts mit im Bild ist
-const MAX_MORE := 4.0
+const MAX_MORE := 8.0
 ## So hoch über den Feldern beginnt der Niederschlag (Pixel)
 const HEIGHT := 92.0
 ## Verschneites Feld bei trockenem Wetter: so oft schneit es trotzdem (Prozent)
@@ -89,10 +89,7 @@ func _start(scene: FightScene, weather: Kind) -> void:
 	_count = COUNT.get(kind, 0)
 	if scene.has_node(FightSurroundings.NAME):   # A130: es regnet auch rings um das Brett
 		var inside := maxi(_spots.size(), 1)
-		var board_set := {}
-		for field in scene.board_fields():
-			board_set[field] = true
-		for field in FightSurroundings.outer_fields(surroundings, board_set):
+		for field in FightSurroundings.outer_fields(surroundings, FightSurroundings.board_of(scene)):
 			_spots.append(FightFigure.cell_to_board(field))
 		_count = roundi(_count * minf(float(_spots.size()) / inside, MAX_MORE))
 	var ground := scene.get_node("%Ground") as FightGround

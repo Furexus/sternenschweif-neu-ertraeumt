@@ -2,7 +2,7 @@ extends Node
 ## Prüfung der erweiterten Kampffelder (A130, `FightSurroundings`): umschalten mitten im Kampf, nichts davon ändert Brett, Wege
 ## oder Sicht, das ganze Kampfbild ist gefüllt; feste Kämpfe sehen immer gleich aus, Zufallskämpfe jedes Mal anders, nach dem
 ## Laden steht alles wie gespeichert, ältere Spielstände ohne die Umgebung laden weiter; Voreinstellungen und Sperre des Rands.
-## Bilder nach screens/surroundings_*.png (echtes Rendering); Bretter wählen mit -- --boards=59,157 (`--snow`, `--original`)
+## Bilder nach screens/surroundings_*.png (echtes Rendering); Bretter wählen mit -- --boards=59,157 (`--snow`, `--rain`, `--original`)
 ##   Godot_console --path godot res://tests/CheckFightSurroundings.tscn
 
 const NEEDS_RENDERING := true
@@ -25,6 +25,8 @@ func _ready() -> void:
 	if "--snow" in OS.get_cmdline_user_args():
 		FightWeather.forced_snow = 1
 		FightWeather.forced_kind = FightWeather.Kind.SNOW
+	if "--rain" in OS.get_cmdline_user_args():
+		FightWeather.forced_kind = FightWeather.Kind.HEAVY_RAIN
 	Settings.rules.no_new_decorations = "--original" in OS.get_cmdline_user_args()
 	for number in boards.split(","):
 		await _check_board(int(number))
@@ -67,6 +69,7 @@ func _check_board(number: int) -> void:
 		_expect(tiles.is_empty() or now == tiles, "Brett %d: gleiche Verteilung" % number)
 		tiles = now
 		await _save("%d_%s" % [number, (RuleOptions.FightBorder.find_key(border) as String).to_lower()])
+	_check_weather(number, scene)
 	print("Brett %d: %d Stücke Dekoration außerhalb" % [number, tiles.size()])
 	_expect(not Settings.rules.no_new_decorations and not tiles.is_empty() or Settings.rules.no_new_decorations, "Brett %d: Dekoration" % number)
 	# ganz gefüllt: nirgends mehr Sternenhimmel (Hintergrund kurz magenta)
@@ -100,6 +103,22 @@ func _check_board(number: int) -> void:
 		_expect(_look(screen.battlefield) == again, "fester Kampf %d: immer gleich" % number)
 		_expect(scene_look == again, "fester Kampf %d: wie beim ersten Mal" % number)
 	await _close(screen)
+
+
+## Regen und Schnee fallen im ganzen Bild: In jedem Kästchen des sichtbaren Bereichs liegt ein Feld, auf das etwas fallen kann
+func _check_weather(number: int, scene: FightScene) -> void:
+	var weather: FightWeather = FightWeather.show_on(scene, FightWeather.Kind.HEAVY_RAIN)
+	var area := FightWeather.surroundings
+	var hit := {}
+	for spot in weather._spots:
+		var at := spot + (scene.get_node("%Board") as Node2D).position - area.position
+		hit[Vector2i(at / 40.0)] = true
+	var empty := 0
+	for x in int(area.size.x / 40.0):
+		for y in int(area.size.y / 40.0):
+			empty += int(not hit.has(Vector2i(x, y)))
+	_expect(empty == 0, "Brett %d: Wetter im ganzen Bild (%d Kästchen ohne)" % [number, empty])
+	FightWeather.show_on(scene, FightWeather.forced_kind as FightWeather.Kind)
 
 
 func _open(options: Dictionary) -> FightScreen:

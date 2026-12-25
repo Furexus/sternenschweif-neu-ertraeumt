@@ -306,6 +306,28 @@ func choose(title: String, options: Array, disabled: Array = [], tooltips: Dicti
 	return index
 
 
+## Fenster mit Kippschaltern (`PopupToggles`), mittig; `entries` und Ergebnis wie dort, leer = abgebrochen
+func toggles(title: String, entries: Array, start_text: String) -> Dictionary:
+	if _scripted():
+		var all := {}
+		if await dialogs.confirm(title):
+			for entry: Dictionary in entries:
+				all[entry.key] = true
+		return all
+	await flush_checks()
+	var popup: PopupToggles = load("res://ui/common/PopupToggles.tscn").instantiate()
+	popup.theme = POPUP_THEME
+	add_child(popup)
+	_window_opened()
+	var place := func() -> void: popup.position = ((SCREEN - popup.size) / 2).round()
+	popup.resized.connect(place)
+	place.call()
+	var answer := await popup.ask(title, entries, start_text)
+	_window_closed()
+	popup.queue_free()
+	return answer
+
+
 ## Zahleneingabe von `minimum` bis `maximum`, mittig; liefert die Zahl, `CANCELLED` bei
 ## Rechtsklick/Esc.
 func number(question: String, minimum: int, maximum: int) -> int:

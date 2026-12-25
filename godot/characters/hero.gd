@@ -169,6 +169,10 @@ enum Poison { SHURIN = 1, ARAX, FEAR, SLEEP, GOLD_PASTE, TOADSTOOL, LOTUS, KUKRI
 ## Sie zählen im Kampf nicht, bis sie verteilt sind (`CreationRules.shift_weapon_point`).
 @export var open_weapon_points: Dictionary[String, int] = {}
 
+## Punkte aus dem laufenden Stufenaufstieg, die schon verteilt sind und sich noch umlegen lassen (Nutzerwunsch 25.12.2026): Nahkampftalent →
+## (auf AT, auf PA). Leer, sobald der Aufstieg erledigt und das Inventar geschlossen ist (`AdvancementRules.settle_weapon_points`).
+@export var movable_weapon_points: Dictionary[String, Vector2i] = {}
+
 
 ## Summe der offenen AT/PA-Punkte aller Nahkampftalente
 func open_weapon_total() -> int:

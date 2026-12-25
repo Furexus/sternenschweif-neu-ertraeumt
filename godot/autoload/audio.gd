@@ -16,6 +16,11 @@ const CLICK_QUIET_MSEC := 120
 ## Eine Schaltflaeche mit diesem Meta (true) klickt nicht (z. B. die Probe-Knoepfe des Optionsbildschirms)
 const NO_CLICK := &"no_click_sound"
 const AMBIENCE_POOL := 4
+## Computerkampf: Geräusche leiser, weil sie dort dicht aufeinander folgen – so viel im Tempo des manuellen Kampfs, dazu so viel je Verdopplung
+## des Tempos, und höchstens so viele zugleich
+const COMPUTER_FIGHT_DB := -4.0
+const COMPUTER_FIGHT_DB_PER_SPEED := -2.0
+const COMPUTER_FIGHT_VOICES := 3
 
 var _players : Array[AudioStreamPlayer] = []
 var _ambience_players: Array[AudioStreamPlayer] = []
@@ -32,6 +37,8 @@ var _started := {}
 ## Sprache der CD-Fassung (`tools/audio_godot.py --nur sprache`): ein Sprecher auf dem Bus "Voice"
 var _voice: AudioStreamPlayer
 var _speech_names := {}
+## Zuschlag im Computerkampf (dB), 0 = kein Computerkampf
+var _fight_db := 0.0
 
 func _ready() -> void:
 	self.process_mode=Node.PROCESS_MODE_ALWAYS
@@ -58,12 +65,35 @@ func _ready() -> void:
 		add_child(p2d)
 		_players_2d.append(p2d)
 
+## Läuft ein Computerkampf (mit dem Tempo `speed`, 1 = Mittel)? Dann klingen die Geräusche leiser und nicht alle übereinander
+func set_computer_fight(on: bool, speed := 1.0) -> void:
+	_fight_db = COMPUTER_FIGHT_DB + COMPUTER_FIGHT_DB_PER_SPEED * maxf(log(speed) / log(2.0), 0.0) if on else 0.0
+
+
+## Platz für ein neues Geräusch im Computerkampf: dasselbe Geräusch beginnt neu, statt sich zu verdoppeln, und die ältesten enden
+func _thin_out(stream: AudioStream) -> void:
+	var playing: Array[AudioStreamPlayer] = []
+	for i in POOL_SIZE:   # ältestes zuerst
+		var player := _players[(_index + i) % POOL_SIZE]
+		if not player.playing:
+			continue
+		if player.stream == stream:
+			player.stop()
+		else:
+			playing.append(player)
+	for i in playing.size() - COMPUTER_FIGHT_VOICES + 1:
+		playing[i].stop()
+
+
 func play(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.0, bus := &"SFX") -> AudioStreamPlayer:
 	var player: AudioStreamPlayer
 	if bus == &"Ambience":
 		player = _ambience_players[_ambience_index]
 		_ambience_index = (_ambience_index + 1) % AMBIENCE_POOL
 	else:
+		if _fight_db < 0.0:
+			_thin_out(stream)
+			volume_db += _fight_db
 		player = _players[_index]
 		_index = (_index + 1) % POOL_SIZE
 		_last_start = Time.get_ticks_msec()

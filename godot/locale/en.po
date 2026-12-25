@@ -28,13 +28,13 @@ msgstr "Turn right"
 msgid "Automap"
 msgstr "Automap"
 
-#: autoload/key_bindings.gd:168
-msgid "Ziffernblock %s"
-msgstr "Keypad %s"
-
 #: autoload/key_bindings.gd:17
 msgid "Charakterbildschirm"
 msgstr "Character screen"
+
+#: autoload/key_bindings.gd:177
+msgid "Ziffernblock %s"
+msgstr "Keypad %s"
 
 #: autoload/key_bindings.gd:18
 #: rules/rule_options.gd:637
@@ -413,12 +413,12 @@ msgid "Der Esel stemmt die Hufe in den Boden und legt die Ohren an. Mehr als %d 
 msgstr "The donkey digs in its hooves and lays back its ears. It will not carry more than %d ounces."
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:2014
+#: combat/fight_screen.gd:2031
 msgid "%d Dukat"
 msgstr "%d ducat"
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:2014
+#: combat/fight_screen.gd:2031
 msgid "%d Dukaten"
 msgstr "%d ducats"
 
@@ -479,7 +479,7 @@ msgid "Nach einer Stunde stolpert %s immer öfter und merkt nicht einmal, dass d
 msgstr "After an hour %s stumbles more and more often and doesn't even notice that the gloves are gone. The bare fingers are white and numb: frostbite."
 
 #: combat/cold_bath.gd:37
-#: combat/fight_screen.gd:2020
+#: combat/fight_screen.gd:2037
 #: events/event_placeholders.gd:105
 #: rules/dsa2/combat_magic.gd:767
 msgid " und "
@@ -576,6 +576,7 @@ msgid "%s durchschaut den Gegner: Ihr handelt zuerst, und in der ersten Runde ha
 msgstr "%s sees through the enemy: you act first, and the enemies have AT −1 in the first round. Click a hero and then a new place (up to %d squares away) or another hero to swap with."
 
 #: combat/fight_deployment.gd:22
+#: combat/fight_screen.gd:1458
 msgid "Kampf beginnen"
 msgstr "Begin the fight"
 
@@ -711,7 +712,7 @@ msgstr "The computer controls your hero or the whole party."
 msgid "Beendet die Runde. Bis zu deinem nächsten Zug steigt deine Parade um %d."
 msgstr "Ends the round. Until your next turn, your parry rises by %d."
 
-#: combat/fight_screen.gd:1357
+#: combat/fight_screen.gd:1358
 msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
 msgstr "%s has drunk its fill and dissolves into the darkness."
 
@@ -735,11 +736,33 @@ msgstr "Repeat spell \"%s\" on %s."
 msgid "Zauber „%s“ wiederholen."
 msgstr "Repeat spell \"%s\"."
 
+#: combat/fight_screen.gd:1450
+#: ui/common/popup_split.gd:16
+msgid "Zaubern"
+msgstr "Cast"
+
+#: combat/fight_screen.gd:1451
+msgid "Zauberkundige setzen ihre Kampfzauber ein."
+msgstr "Spellcasters use their combat spells."
+
+#: combat/fight_screen.gd:1453
+msgid "Heilmittel benutzen"
+msgstr "Use healing items"
+
+#: combat/fight_screen.gd:1454
+msgid "Schwer verletzte Helden nehmen Heiltränke und Heilkräuter aus ihrem Gepäck."
+msgstr "Badly wounded heroes take healing potions and healing herbs from their packs."
+
+#: combat/fight_screen.gd:1458
+msgid "Eure Helden dürfen:"
+msgstr "Your heroes may:"
+
 #: combat/fight_screen.gd:156
 msgid "%s wendet sich nach Eurem Angriff gegen jeden in seiner Nähe – gegen Euch ebenso wie gegen Eure Gegner. Nur ein neuer Zauber kann den Zorn besänftigen."
 msgstr "After your attack, %s turns on everyone nearby – on you as well as on your enemies. Only another spell can soothe this wrath."
 
 #: combat/fight_screen.gd:168
+#: world/level_up_system.gd:98
 msgid "AE"
 msgstr "AE"
 
@@ -751,6 +774,7 @@ msgstr "Range"
 #: ui/character_generation/CharacterGeneration.tscn:547
 #: ui/menus/options_menu.gd:61
 #: ui/screens/CharacterScreen.tscn:1672
+#: ui/screens/character_screen.gd:1111
 msgid "Zauber"
 msgstr "Spells"
 
@@ -799,7 +823,7 @@ msgstr "Test: %s (%s), spell value %d"
 msgid " gegen MR"
 msgstr " against MR"
 
-#: combat/fight_screen.gd:1941
+#: combat/fight_screen.gd:1958
 msgid "Weitere ..."
 msgstr "More ..."
 
@@ -817,11 +841,11 @@ msgstr "Take some / distribute"
 msgid "Nicht alles findet Platz (Rucksäcke voll oder Höchstlast erreicht): %s. Willst du die Beute im Inventar verteilen?"
 msgstr "Not everything fits (backpacks full or carrying limit reached): %s. Do you want to distribute the loot in the inventory?"
 
-#: combat/fight_screen.gd:2016
+#: combat/fight_screen.gd:2033
 msgid "%d Silbertaler"
 msgstr "%d silver crowns"
 
-#: combat/fight_screen.gd:2018
+#: combat/fight_screen.gd:2035
 msgid "%d Heller"
 msgstr "%d hellers"
 
@@ -829,7 +853,7 @@ msgstr "%d hellers"
 msgid "Dürfen schwer verletzte Helden im Computerkampf Heilmittel benutzen?"
 msgstr "May badly wounded heroes use healing items in the computer fight?"
 
-#: combat/fight_screen.gd:3360
+#: combat/fight_screen.gd:3378
 #: ui/screens/CharacterScreen.tscn:503
 msgid "BP"
 msgstr "MP"
@@ -9582,19 +9606,19 @@ msgstr "Window"
 msgid "Hunger und Durst: angebrochener Punkt zählt"
 msgstr "Hunger and thirst: fraction of a point counts"
 
-#: rules/dsa2/advancement.gd:147
+#: rules/dsa2/advancement.gd:205
 msgid "schlechte Eigenschaft senken"
 msgstr "lower a negative attribute"
 
-#: rules/dsa2/advancement.gd:161
+#: rules/dsa2/advancement.gd:219
 msgid "%s, Stufenaufstieg: %s"
 msgstr "%s, level up: %s"
 
-#: rules/dsa2/advancement.gd:166
+#: rules/dsa2/advancement.gd:224
 msgid "LE bzw. AE"
 msgstr "LP or AE"
 
-#: rules/dsa2/advancement.gd:196
+#: rules/dsa2/advancement.gd:254
 msgid "AE statt Zaubersteigerungen"
 msgstr "astral energy instead of spell increases"
 
@@ -9706,7 +9730,7 @@ msgid "%s stürmt heran: %d Schadenspunkte zusätzlich!"
 msgstr "%s charges: %d additional points of damage!"
 
 #: rules/dsa2/combat_magic.gd:1027
-#: ui/screens/character_screen.gd:724
+#: ui/screens/character_screen.gd:726
 msgid "%d AE"
 msgstr "%d AE"
 
@@ -10984,6 +11008,7 @@ msgstr "Advancement"
 #: ui/character_generation/CharacterGeneration.tscn:556
 #: ui/character_generation/CreationListPage.tscn:43
 #: ui/screens/CharacterScreen.tscn:1688
+#: ui/screens/character_screen.gd:1108
 msgid "Talente"
 msgstr "Skills"
 
@@ -13191,27 +13216,6 @@ msgstr "Delete your own portrait \"%s\" (with its battered picture)?"
 msgid "Das Bild ließ sich nicht laden."
 msgstr "The picture could not be loaded."
 
-#: ui/common/PopupAutoFight.tscn:40
-msgid "Eure Helden dürfen:"
-msgstr "Your heroes may:"
-
-#: ui/common/PopupAutoFight.tscn:45
-msgid "Zauberkundige setzen ihre Kampfzauber ein."
-msgstr "Spellcasters use their combat spells."
-
-#: ui/common/PopupAutoFight.tscn:49
-#: ui/common/popup_split.gd:16
-msgid "Zaubern"
-msgstr "Cast"
-
-#: ui/common/PopupAutoFight.tscn:54
-msgid "Schwer verletzte Helden nehmen Heiltränke und Heilkräuter aus ihrem Gepäck."
-msgstr "Badly wounded heroes take healing potions and healing herbs from their packs."
-
-#: ui/common/PopupAutoFight.tscn:58
-msgid "Heilmittel benutzen"
-msgstr "Use healing items"
-
 #: ui/common/difficulty_editor.gd:10
 msgid "Leichter"
 msgstr "Easier"
@@ -14343,8 +14347,8 @@ msgid "Du führst eine Gruppe von bis zu sechs Helden durch das Nordland; ein Ga
 msgstr "You lead a party of up to six heroes through the Northlands; a guest can join as a seventh. The portraits are at the bottom, on the right are the icons for everything the party can do right now – hover over them with the mouse and a hint tells you what they stand for."
 
 #: ui/menus/rules_help.gd:14
-msgid "[color=#ffcc73]Bewegen:[/color] Pfeiltasten oder ein Klick in die 3D-Ansicht. Ein Rechtsklick in der Stadt oder im Dungeon öffnet die Möglichkeiten am Ort (Lager, Magie, Gruppe teilen …)."
-msgstr "[color=#ffcc73]Moving:[/color] arrow keys or a click into the 3D view. A right-click in a town or dungeon opens what you can do at that spot (camp, magic, split the party …)."
+msgid "[color=#ffcc73]Bewegen:[/color] Pfeiltasten, W, A, S, D oder ein Klick in die 3D-Ansicht. Ein Rechtsklick in der Stadt oder im Dungeon öffnet die Möglichkeiten am Ort (Lager, Magie, Gruppe teilen …)."
+msgstr "[color=#ffcc73]Moving:[/color] arrow keys, W, A, S, D or a click into the 3D view. A right-click in a town or dungeon opens what you can do at that spot (camp, magic, split the party …)."
 
 #: ui/menus/rules_help.gd:15
 msgid "[color=#ffcc73]Helden:[/color] Ein Doppelklick auf ein Portrait öffnet den Charakterbildschirm mit Inventar, Talenten und Zaubern. Portraits lassen sich mit der Maus auf einen anderen Platz ziehen."
@@ -14859,8 +14863,8 @@ msgid "Ausdauer:"
 msgstr "Endurance:"
 
 #: ui/screens/CharacterScreen.tscn:1645
-msgid "Der Computer verteilt alle offenen Steigerungen dieses Helden."
-msgstr "The computer assigns all open increases of this hero."
+msgid "Der Computer verteilt die offenen Steigerungen dieses Helden. Was, wählst du im nächsten Schritt."
+msgstr "The computer distributes this hero's open raises. You choose which ones in the next step."
 
 #: ui/screens/CharacterScreen.tscn:249
 msgid "Rucksack"
@@ -14899,7 +14903,7 @@ msgid "Die ganze Beute der Reihe nach auf die Gruppe verteilen, soweit Platz und
 msgstr "Distribute all the loot across the party in turn, as far as space and carrying limit allow."
 
 #: ui/screens/LootPanel.tscn:132
-#: ui/screens/loot_panel.gd:50
+#: ui/screens/loot_panel.gd:55
 msgid "Der gezeigte Held nimmt so viel von der Beute, wie Platz und Höchstlast erlauben."
 msgstr "The hero shown takes as much of the loot as space and carrying limit allow."
 
@@ -14916,13 +14920,37 @@ msgid "Auf den Packesel"
 msgstr "Onto the donkey"
 
 #: ui/screens/LootPanel.tscn:93
-#: ui/screens/loot_panel.gd:51
+#: ui/screens/loot_panel.gd:56
 msgid "Beute"
 msgstr "Loot"
 
 #: ui/screens/SkillListPage.tscn:79
 msgid "Versuche: 0"
 msgstr "Attempts: 0"
+
+#: ui/screens/character_screen.gd:1105
+msgid "Eigenschaften und LE"
+msgstr "Attributes and LE"
+
+#: ui/screens/character_screen.gd:1105
+msgid "Eigenschaften und LE/AE"
+msgstr "Attributes and LE/AE"
+
+#: ui/screens/character_screen.gd:1106
+msgid "Gute und schlechte Eigenschaften und die Energie."
+msgstr "Good and bad attributes and the energy."
+
+#: ui/screens/character_screen.gd:1109
+msgid "Alle Steigerungsversuche der Talente und übrige AT/PA-Punkte."
+msgstr "All raise attempts for skills and left-over AT/PA points."
+
+#: ui/screens/character_screen.gd:1111
+msgid "Alle Steigerungsversuche der Zauber."
+msgstr "All raise attempts for spells."
+
+#: ui/screens/character_screen.gd:1116
+msgid "Verteilen"
+msgstr "Distribute"
 
 #: ui/screens/character_screen.gd:121
 msgid "Diese Beute bleibt zurück: %s. Trotzdem gehen?"
@@ -15106,8 +15134,8 @@ msgid "Die Astralenergie steigt um {value} Punkte."
 msgstr "Astral energy rises by {value} points."
 
 #: ui/screens/character_screen.gd:204
-msgid "Soll der Computer alle offenen Steigerungen von {name} verteilen (Eigenschaften, Energie und Steigerungsversuche)?"
-msgstr "Should the computer distribute all pending increases of {name} (attributes, energy and increase attempts)?"
+msgid "Was soll der Computer bei {name} verteilen?"
+msgstr "What should the computer distribute for {name}?"
 
 #: ui/screens/character_screen.gd:206
 msgid ""
@@ -15185,14 +15213,6 @@ msgstr "Head"
 msgid "Oberarme"
 msgstr "Upper arms"
 
-#: ui/screens/character_screen.gd:2358
-msgid "Größe: %d cm"
-msgstr "Height: %d cm"
-
-#: ui/screens/character_screen.gd:2359
-msgid "Gewicht: %d U."
-msgstr "Weight: %d oz."
-
 #: ui/screens/character_screen.gd:236
 msgid "Handgelenk (rechts)"
 msgstr "Wrist (Right)"
@@ -15205,17 +15225,17 @@ msgstr "Hand (Right)"
 msgid "Finger (rechts)"
 msgstr "Finger (Right)"
 
-#: ui/screens/character_screen.gd:2388
-msgid "Ausdauer: %d"
-msgstr "Endurance: %d"
-
-#: ui/screens/character_screen.gd:2389
-msgid "Last: %d/%d"
-msgstr "Load: %d/%d"
-
 #: ui/screens/character_screen.gd:239
 msgid "Beine"
 msgstr "Legs"
+
+#: ui/screens/character_screen.gd:2394
+msgid "Größe: %d cm"
+msgstr "Height: %d cm"
+
+#: ui/screens/character_screen.gd:2395
+msgid "Gewicht: %d U."
+msgstr "Weight: %d oz."
 
 #: ui/screens/character_screen.gd:240
 msgid "Oberschenkel"
@@ -15228,6 +15248,14 @@ msgstr "Neck"
 #: ui/screens/character_screen.gd:242
 msgid "Schulter"
 msgstr "Shoulders"
+
+#: ui/screens/character_screen.gd:2424
+msgid "Ausdauer: %d"
+msgstr "Endurance: %d"
+
+#: ui/screens/character_screen.gd:2425
+msgid "Last: %d/%d"
+msgstr "Load: %d/%d"
 
 #: ui/screens/character_screen.gd:243
 msgid "Rumpf"
@@ -15604,58 +15632,66 @@ msgid "{entry}: einen übrigen Punkt auf die Attacke legen (AT {at} → {next}, 
 msgstr "{entry}: put a remaining point on attack (AT {at} → {next}, {open} left)."
 
 #: ui/screens/character_screen.gd:366
+msgid "{entry}: einen Punkt aus diesem Aufstieg wieder von der Attacke nehmen (AT {at} → {before})."
+msgstr "{entry}: take a point from this level-up back off attack (AT {at} → {before})."
+
+#: ui/screens/character_screen.gd:367
+msgid "{entry}: einen Punkt aus diesem Aufstieg wieder von der Parade nehmen (PA {pa} → {before})."
+msgstr "{entry}: take a point from this level-up back off parry (PA {pa} → {before})."
+
+#: ui/screens/character_screen.gd:368
 msgid "{entry}: einen übrigen Punkt auf die Parade legen (PA {pa} → {next}, noch {open} übrig)."
 msgstr "{entry}: put a remaining point on parry (PA {pa} → {next}, {open} left)."
 
-#: ui/screens/character_screen.gd:367
+#: ui/screens/character_screen.gd:369
 msgid "Umwandeln: Zauber- in Talentsteigerungsversuche tauschen. In diesem Aufstieg geht das noch mit {left} Versuchen (Hexen, Druiden und Magier im Profi-Modus)."
 msgstr "Convert: exchange spell increase attempts for skill increase attempts. In this level increase this is still possible with {left} attempts (witches, druids and magicians in advanced mode)."
 
-#: ui/screens/character_screen.gd:724
+#: ui/screens/character_screen.gd:726
 msgid "nach Wirkung"
 msgstr "depends on effect"
 
-#: ui/screens/character_screen.gd:740
+#: ui/screens/character_screen.gd:747
 msgid "keine Waffe"
 msgstr "no weapon"
 
-#: ui/screens/character_screen.gd:854
+#: ui/screens/character_screen.gd:861
 msgid "ab %d Unzen: %d BP"
 msgstr "from %d oz.: %d MP"
 
-#: ui/screens/loot_panel.gd:102
+#: ui/screens/loot_panel.gd:112
 msgid "Esel %d/%d U."
 msgstr "Donkey %d/%d oz."
 
-#: ui/screens/loot_panel.gd:67
+#: ui/screens/loot_panel.gd:72
 msgid "Der gezeigte Held nimmt dem Esel so viel ab, wie Platz und Höchstlast erlauben."
 msgstr "The hero shown takes as much from the donkey as space and maximum load allow."
 
-#: ui/screens/loot_panel.gd:79
+#: ui/screens/loot_panel.gd:89
 msgid "Packesel ausklappen (Lebensenergie %d/%d)"
 msgstr "Unfold pack donkey (life points %d/%d)"
 
-#: ui/screens/loot_panel.gd:79
+#: ui/screens/loot_panel.gd:89
 msgid "Packesel einklappen"
 msgstr "Fold in pack donkey"
 
-#: ui/screens/loot_panel.gd:81
+#: ui/screens/loot_panel.gd:91
 msgid "Beute ausfahren"
 msgstr "Show loot"
 
-#: ui/screens/loot_panel.gd:81
+#: ui/screens/loot_panel.gd:91
 msgid "Beute einfahren"
 msgstr "Hide loot"
 
-#: ui/screens/skill_list_page.gd:224
+#: ui/screens/skill_list_page.gd:225
 msgid "Seite %d"
 msgstr "Page %d"
 
-#: ui/screens/skill_list_page.gd:46
+#: ui/screens/skill_list_page.gd:47
 msgid "Versuche: {count}"
 msgstr "Attempts: {count}"
 
-#: ui/screens/skill_list_page.gd:48
+#: ui/screens/skill_list_page.gd:49
 msgid "Steigerungsversuche: noch {count}"
 msgstr "Increase attempts left: {count}"
 
@@ -15864,6 +15900,30 @@ msgstr "Flees as soon as fewer than %d LP are left."
 #: world/level_up_system.gd:13
 msgid "Wollt Ihr die Werte von %s gleich steigern?"
 msgstr "Do you want to raise the values of %s right away?"
+
+#: world/level_up_system.gd:14
+msgid "Ja, ich verteile selbst"
+msgstr "Yes, I will distribute them myself"
+
+#: world/level_up_system.gd:15
+msgid "Ja, der Computer steigert automatisch"
+msgstr "Yes, let the computer raise them"
+
+#: world/level_up_system.gd:16
+msgid "Nein, später"
+msgstr "No, later"
+
+#: world/level_up_system.gd:17
+msgid ""
+"Der Computer hat bei %s gesteigert:\n"
+"%s"
+msgstr ""
+"The computer raised %s:\n"
+"%s"
+
+#: world/level_up_system.gd:97
+msgid "LE"
+msgstr "LE"
 
 #: world/roll_log.gd:119
 msgid "gelungen"

@@ -11,6 +11,10 @@ extends Node
 const TEXT_LEVEL := 75
 ## Frage nach dem Aufstieg (eigener Text, PT40)
 const TEXT_RAISE_NOW := "Wollt Ihr die Werte von %s gleich steigern?"
+const TEXT_BY_HAND := "Ja, ich verteile selbst"
+const TEXT_BY_COMPUTER := "Ja, der Computer steigert automatisch"
+const TEXT_LATER := "Nein, später"
+const TEXT_RAISED := "Der Computer hat bei %s gesteigert:\n%s"
 ## Musik des Stufenaufstiegs (STATUS)
 const STATUS_MUSIC := 5
 
@@ -62,7 +66,13 @@ func offer_raise(hero: Hero) -> bool:
 	if Ui._scripted() or SceneRouter.current == null or SceneRouter.current_mode == &"fight" \
 			or not GameState.rules.advancement.has_open_steps(hero):
 		return false
-	if not await Ui.confirm(I18n.t(TEXT_RAISE_NOW) % hero.character_name):
+	var choice := await Ui.choose(I18n.t(TEXT_RAISE_NOW) % hero.character_name,
+		[I18n.t(TEXT_BY_HAND), I18n.t(TEXT_BY_COMPUTER), I18n.t(TEXT_LATER)])
+	if choice == 1:
+		var before := _values(hero)
+		GameState.rules.advancement.complete_automatically(hero)
+		await Ui.message(I18n.t(TEXT_RAISED) % [hero.character_name, _changes(before, _values(hero))])
+	if choice != 0:
 		return false
 	var screen := SceneRouter.current.find_child("CharacterScreen", true, false) as CharacterScreen
 	if screen == null and SceneRouter.current.has_method("show_heroes"):
@@ -75,6 +85,31 @@ func offer_raise(hero: Hero) -> bool:
 	while is_instance_valid(screen) and screen.visible:
 		await get_tree().process_frame
 	return true
+
+
+## Alle Werte, die sich beim Aufstieg ändern: Anzeigename → Wert
+static func _values(hero: Hero) -> Dictionary:
+	var result := {}
+	for abbr in Character.ATTRIBUTES:
+		result[CharacterScreen._attribute_name(abbr)] = hero.base_attribute(abbr)
+	for abbr in Hero.NEGATIVE_ATTRIBUTES:
+		result[CharacterScreen._attribute_name(abbr)] = hero.negative_attributes.get(abbr, 0)
+	result[I18n.t("LE")] = hero.max_life
+	result[I18n.t("AE")] = hero.max_astral
+	for skill_name: String in hero.skills:
+		result[SkillListPage.display_name(skill_name, true)] = hero.skills[skill_name]
+	for spell_name: String in hero.spells:
+		result[SkillListPage.display_name(spell_name, false)] = hero.spells[spell_name]
+	return result
+
+
+static func _changes(before: Dictionary, after: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	for key: String in after:
+		var change: int = after[key] - before.get(key, 0)
+		if change != 0:
+			parts.append("%s %+d" % [key, change])
+	return ", ".join(parts)
 
 
 func _in_play(hero: Hero) -> bool:

@@ -789,13 +789,16 @@ func _check_turn_back_question() -> void:
 		offered[0] = true
 	offer.call()
 	await get_tree().process_frame
-	var question: PopupQuestion = null
+	var question: PopupList = null
 	for child in Ui.get_children():
-		if child is PopupQuestion:
+		if child is PopupList and child.visible and not child.is_queued_for_deletion():
 			question = child
-	var asked := question != null and riser.character_name in (question.get_node("%Question") as RichTextLabel).text
+	var asked := question != null and riser.character_name in question.title_text()
 	if question != null:
-		question.answered.emit(true)
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("res://../screens/level_up_question.png")
+		question.chosen.emit(0)
 	await get_tree().process_frame
 	# Die Frage kehrt erst zurück, wenn das Inventar wieder zu ist (Playtest 20.12.2026)
 	_expect("Aufstieg auf der Reise: Frage, Ja öffnet das Inventar des Helden", [asked, offered, screen.visible,
@@ -804,7 +807,25 @@ func _check_turn_back_question() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_expect("Aufstieg: nach dem Schließen geht es weiter", offered, [true, true])
-	riser.open_attribute_raises -= 1
+	# „Ja, der Computer steigert automatisch“: ohne Inventar, danach die Änderungen
+	riser.open_life_astral += 1
+	riser.skill_increases = 5
+	var by_computer := func() -> void: await level_up.offer_raise(riser)
+	by_computer.call()
+	await get_tree().process_frame
+	var told := ""
+	for step in 2:
+		for child in Ui.get_children():
+			if child is PopupList and child.visible and not child.is_queued_for_deletion():
+				told = (child as PopupList).title_text()
+				if step == 1 and DisplayServer.get_name() != "headless":
+					await RenderingServer.frame_post_draw
+					get_viewport().get_texture().get_image().save_png("res://../screens/level_up_computer.png")
+				(child as PopupList).chosen.emit(1)
+		await get_tree().process_frame
+		await get_tree().process_frame
+	_expect("Aufstieg: der Computer steigert ohne Inventar", [GameState.rules.advancement.has_open_steps(riser), riser.skill_increases,
+		"+1" in told, screen.visible], [false, 0, true, false])
 	# Mehrere Aufsteiger der Reihe nach (Playtest 20.12.2026): Meldung und Frage des zweiten erst, wenn das Inventar des
 	# ersten wieder zu ist
 	var first: Hero = GameState.active_heroes()[0]
@@ -1029,7 +1050,7 @@ func _answer_level_popups() -> Array[String]:
 				found = true
 			elif child is PopupList and child.visible:
 				texts.append((child as PopupList).title_text())
-				(child as PopupList).chosen.emit(-1)
+				(child as PopupList).chosen.emit(0)   # Meldung schließen bzw. „Ja, ich verteile selbst“
 				found = true
 		quiet = 0 if found else quiet + 1
 	return texts

@@ -5,6 +5,30 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.2.2] – 2026-12-25
+
+### Added
+
+- **Level-up:** The message offers "Yes, let the computer raise them". It then tells you what went up, without opening the inventory.
+- **"Computer distributes"** asks with toggles what the computer should take care of: attributes, skills, spells. Whatever you have already distributed
+  yourself stays and counts as spent.
+- **Moving AT and PA:** A minus next to AT and PA takes points from the current level-up back off, as long as it is not finished. Older points stay
+  where they are.
+- **W, A, S and D** move in the 3D view like the arrow keys. If you have changed your keys, they stay as they are.
+- **Pack donkey in the inventory:** The arrow to the saddlebags shows its picture.
+
+### Changed
+
+- **Reminder about open raises:** It now only appears for the hero shown when you close the inventory.
+- **Computer fight:** The sounds are quieter, more so the faster it runs, and only a few play at once.
+
+### Fixed
+
+- **Extended fight boards:** Rain and snow now fall everywhere in the picture and equally dense. On some boards a strip on the right and at the bottom
+  stayed dry and too bright.
+- **Arrows on the loot and pack donkey panels** pointed the wrong way.
+- **Window before the computer fight:** The text ran into the frame at the bottom.
+
 ## [0.9.2.1] – 2026-12-25
 
 ### Fixed

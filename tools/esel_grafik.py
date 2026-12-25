@@ -178,6 +178,21 @@ def symbole():
     klein.alpha_composite(esel, (1, 1))
     (ziel / "hud").mkdir(parents=True, exist_ok=True)
     klein.save(ziel / "hud/pack_donkey.png")
+    pfeile(ziel, klein)
+
+
+def pfeile(ziel, esel):
+    """Pfeile zum Aus- und Einklappen des Eselfachs im Inventar: gelbes Dreieck wie die übrigen Pfeile, nur breiter, mit dem Esel darin"""
+    breite, hoehe = 24, 64
+    raus = Image.new("RGBA", (breite, hoehe))
+    for y in range(hoehe):
+        halb = min(y, hoehe - 1 - y) + 1
+        raus.paste((255, 255, 0, 255), (0, y, round(breite * halb / (hoehe / 2)), y + 1))
+    rein = raus.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    oben = (hoehe - esel.height) // 2
+    for bild, x, name in ((raus, 1, "out"), (rein, breite - esel.width - 1, "in")):
+        bild.alpha_composite(esel, (x, oben))
+        bild.save(ziel / f"character_screen/donkey_arrow_{name}.png")
 
 
 if __name__ == "__main__":

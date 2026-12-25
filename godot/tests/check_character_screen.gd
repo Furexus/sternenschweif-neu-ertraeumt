@@ -472,8 +472,9 @@ func _check_advancement(screen: CharacterScreen) -> bool:
 	auto.pressed.emit()
 	await _frames(2)
 	for child in Ui.get_children():
-		if child is PopupQuestion and not child.is_queued_for_deletion():
-			(child as PopupQuestion).answered.emit(true)
+		if child is PopupToggles and not child.is_queued_for_deletion():
+			await _shot("res://../screens/character_screen_auto.png")
+			(child as PopupToggles).answered.emit(true)
 	await _frames(3)
 	hero.skill_increases = 0
 	hero.spell_increases = 0
@@ -555,7 +556,31 @@ func _check_pages(screen: CharacterScreen) -> bool:
 	var point_ok: bool = open_ok and hero.attack_values["Schwerter"] == attack and hero.parry_values["Schwerter"] == parry + 1 \
 		and hero.open_weapon_total() == 0 and open_label.text == "0" \
 		and open_label.get_theme_color(&"font_color") == WeaponPoints.GREEN and to_parry.modulate.a == 0.0
+	# Das Minus nimmt den Punkt wieder weg, danach lässt er sich auf die Attacke legen; ältere Punkte bleiben
+	var rules := GameState.rules.advancement
+	var from_parry: TextureButton = to_parry.get_parent().get_node("FromParry")
+	var from_attack: TextureButton = to_parry.get_parent().get_node("FromAttack")
+	point_ok = point_ok and from_parry.modulate.a == 1.0 and from_attack.modulate.a == 0.0
+	await _shot("res://../screens/character_screen_combat_minus.png")
+	from_parry.pressed.emit()
+	await _frames(2)
+	point_ok = point_ok and hero.parry_values["Schwerter"] == parry and hero.open_weapon_total() == 1 and from_parry.modulate.a == 0.0
+	(to_parry.get_parent().get_node("ToAttack") as TextureButton).pressed.emit()
+	await _frames(2)
+	point_ok = point_ok and hero.attack_values["Schwerter"] == attack + 1 and from_attack.modulate.a == 1.0 \
+		and not rules.can_take_weapon_point(hero, Hero.WeaponType.SWORDS, false) \
+		and not rules.can_take_weapon_point(hero, Hero.WeaponType.AXES, true)
 	print("AT/PA-Übrig-Check: %s" % ("ok" if point_ok else "FEHLER"))
+	# Erinnerung nur für den gezeigten Helden
+	var other: Hero = GameState.active_heroes()[1]
+	hero.open_attribute_raises += 1
+	screen._show_hero(other)
+	var quiet: bool = await screen._confirm_close()
+	point_ok = point_ok and quiet
+	print("Erinnerung-nur-Gezeigter-Check: %s" % ("ok" if quiet else "FEHLER"))
+	hero.open_attribute_raises -= 1
+	screen._show_hero(hero)
+	screen.show_page(&"skills")
 	hero.skill_increases = 0
 	# Zauber: ein Zauberkundiger der Gruppe
 	var caster: Hero = null

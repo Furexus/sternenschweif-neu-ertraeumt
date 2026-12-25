@@ -1250,11 +1250,13 @@ func _check_calculate(screen: FightScreen) -> void:
 	await get_tree().process_frame
 	var asked := false
 	for child in screen.get_children():
-		if child is PopupAutoFight and not child.is_queued_for_deletion():
-			asked = child.get_node("%Magic").visible
+		if child is PopupToggles and not child.is_queued_for_deletion():
+			var magic := (child as PopupToggles).toggle_of("magic")
+			asked = magic != null
 			await _save("fight_permissions.png")
-			child.get_node("%Magic").button_pressed = false
-			(child as PopupAutoFight).answered.emit(true)
+			if magic != null:
+				magic.button_pressed = false
+			(child as PopupToggles).answered.emit(true)
 	Settings.rules.original_ai = original_ai
 	await get_tree().process_frame
 	var casters := screen._hero_slots().any(func(slot: FightHeroSlot) -> bool: return slot.hero.is_spellcaster())

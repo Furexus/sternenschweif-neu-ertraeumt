@@ -757,6 +757,7 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	Audio.set_computer_fight(false)
 	DebugConsole.unregister("roll")
 	DebugConsole.unregister("force")
 	_end_calculation()
@@ -1422,11 +1423,16 @@ func _start_auto_fight() -> void:
 		slot.auto_fight = true
 		slot.auto_remedies = allowed.remedies
 		slot.auto_magic = allowed.magic and slot.hero.is_spellcaster()
+	_apply_speed()
 	_menu.hide()
 	active_slot.bp = bp_left
 	if active_slot.bp > 2:
 		await ai.take_turn(active_slot)
 	_next_phase()
+
+
+## Die letzte Wahl gilt als Vorschlag für den nächsten Kampf, bis das Spiel endet
+static var _last_permissions := {"magic": true, "remedies": true}
 
 
 ## Was dürfen die Helden im Computerkampf? Ein Fenster mit Kippschaltern für Zauber und Heilmittel, nur soweit jemand zaubern kann bzw.
@@ -1439,12 +1445,22 @@ func _ask_permissions(slots: Array[FightHeroSlot]) -> Dictionary:
 			"remedies": remedies and await _ask_text(I18n.t(TEXT_REMEDIES_QUESTION))}
 	if not casters and not remedies:
 		return {"magic": false, "remedies": false}
-	var popup: PopupAutoFight = load("res://ui/common/PopupAutoFight.tscn").instantiate()
+	var entries: Array = []
+	if casters:
+		entries.append({"key": "magic", "text": I18n.t("Zaubern"), "on": _last_permissions.magic,
+			"tooltip": I18n.t("Zauberkundige setzen ihre Kampfzauber ein.")})
+	if remedies:
+		entries.append({"key": "remedies", "text": I18n.t("Heilmittel benutzen"), "on": _last_permissions.remedies,
+			"tooltip": I18n.t("Schwer verletzte Helden nehmen Heiltränke und Heilkräuter aus ihrem Gepäck.")})
+	var popup: PopupToggles = load("res://ui/common/PopupToggles.tscn").instantiate()
 	_popup_at_menu(popup)
 	_menu.hide()
-	var answer := await popup.ask(casters, remedies)
+	var answer := await popup.ask(I18n.t("Eure Helden dürfen:"), entries, I18n.t("Kampf beginnen"))
 	popup.queue_free()
-	return answer
+	if answer.is_empty():
+		return {}
+	_last_permissions.merge(answer, true)
+	return {"magic": answer.get("magic", false), "remedies": answer.get("remedies", false)}
 
 
 ## „Kampf berechnen“ (KAMPF.md 9.4): kein Formelergebnis, sondern der ganze Kampf läuft mit der
@@ -1458,6 +1474,7 @@ func start_calculation(magic_allowed := true, remedies_allowed := false) -> void
 		slot.auto_fight = true
 		slot.auto_magic = magic_allowed and slot.hero.is_spellcaster()
 		slot.auto_remedies = remedies_allowed
+	_apply_speed()
 	_menu.hide()
 	_show_calculation()
 	Engine.time_scale = CALCULATE_TIME_SCALE
@@ -2766,6 +2783,7 @@ func _apply_speed() -> void:
 	if _speed_base.is_empty():
 		return
 	var factor := Settings.fight_animation_factor(_computer_fight())
+	Audio.set_computer_fight(_computer_fight(), factor)
 	walk_fps = _speed_base.walk_fps * factor
 	action_fps = _speed_base.action_fps * factor
 	turn_frame_duration = _speed_base.turn_frame_duration / factor

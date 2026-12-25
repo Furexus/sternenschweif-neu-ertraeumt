@@ -79,7 +79,7 @@ static func remove(scene: FightScene) -> void:
 	(scene.get_node("Board/FlatObjects") as CanvasItem).show()
 	var ground := scene.get_node_or_null("%Ground") as FightGround
 	if ground != null:
-		ground.set_surroundings({}, Rect2(Vector2.ZERO, FightGround.SIZE), 1.0)
+		ground.set_surroundings({}, Rect2(Vector2.ZERO, FightGround.SIZE), 1.0, {})
 
 
 func _build(scene: FightScene, area: Rect2, themes: PackedStringArray, texture: Texture2D) -> void:
@@ -115,7 +115,7 @@ func _build(scene: FightScene, area: Rect2, themes: PackedStringArray, texture: 
 	else:
 		for entry: Array in _record.ground:
 			kinds[Vector2i(int(entry[0]), int(entry[1]))] = int(entry[2])
-	(scene.get_node("%Ground") as FightGround).set_surroundings(kinds, area, dim)
+	(scene.get_node("%Ground") as FightGround).set_surroundings(kinds, area, dim, board)
 	_add_layers(scene, dim)
 	if fresh:
 		_decorate(scene, board, outside, kinds, themes, background == "landback")
@@ -194,6 +194,14 @@ static func _copy_layers(scene: FightScene, board: Dictionary) -> void:
 		original.get_parent().add_child(copy)
 		original.get_parent().move_child(copy, original.get_index() + 1)
 		original.hide()
+
+
+## Die gezeigten Felder des Bretts, solange es eine Umgebung hat (`shown_board`: ohne die Felder jenseits des alten Bildausschnitts)
+static func board_of(scene: FightScene) -> Dictionary:
+	var board := {}
+	for field: Array in (scene.get_meta(RECORD, {}) as Dictionary).get("board", []):
+		board[Vector2i(int(field[0]), int(field[1]))] = true
+	return board
 
 
 ## Alle Felder im Bereich, die nicht zum Brett gehören

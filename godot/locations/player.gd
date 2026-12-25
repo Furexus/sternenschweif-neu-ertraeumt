@@ -163,7 +163,8 @@ func _process(delta: float) -> void:
 		_repeat = 0
 	var pressed: StringName = &""
 	for key_action: StringName in KEY_ACTIONS:
-		if Input.is_action_just_pressed(key_action):
+		# mit Strg oder Alt nur die genaue Belegung: Strg+D (Spielmenü) dreht nicht
+		if Input.is_action_just_pressed(key_action, Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_ALT)):
 			pressed = KEY_ACTIONS[key_action]
 			break
 	if _animating:

@@ -201,7 +201,7 @@ const TEXT_KEYRING_HINT := "Doppelklick oder Rechtsklick „Schlüssel entnehmen
 @export_multiline var text_life_question := "Soll die Lebensenergie von {name} jetzt steigen? Gewürfelt wird W6 + 1."  # TR
 @export_multiline var text_life_astral_question := "Sollen Lebens- und Astralenergie von {name} jetzt steigen? Gewürfelt wird W6 + 3; die Punkte verteilst du danach."  # TR
 @export_multiline var text_astral_gained := "Die Astralenergie steigt um {value} Punkte."  # TR
-@export_multiline var text_auto_question := "Soll der Computer alle offenen Steigerungen von {name} verteilen (Eigenschaften, Energie und Steigerungsversuche)?"  # TR
+@export_multiline var text_auto_question := "Was soll der Computer bei {name} verteilen?"  # TR
 ## {open}: die Liste unten, je Held eine Zeile
 @export_multiline var text_close_question := "Willst du wirklich den Inventar-Bildschirm schließen? Du hast noch folgendes zu verteilen:\n{open}"  # TR
 @export var text_open_attribute := "Steigerung einer guten Eigenschaft"  # TR
@@ -363,6 +363,8 @@ const TEXT_BACKPACK_SLOT := "Rucksackplatz %d"
 ## Umwandeln; {left} (in diesem Aufstieg noch erlaubt)
 @export_multiline var tip_transfer_skills := "Umwandeln: Talent- in Zaubersteigerungsversuche tauschen. In diesem Aufstieg geht das noch mit {left} Versuchen (Hexen, Druiden und Magier im Profi-Modus)."  # TR
 @export_multiline var tip_weapon_attack := "{entry}: einen übrigen Punkt auf die Attacke legen (AT {at} → {next}, noch {open} übrig)."  # TR
+@export_multiline var tip_weapon_attack_back := "{entry}: einen Punkt aus diesem Aufstieg wieder von der Attacke nehmen (AT {at} → {before})."  # TR
+@export_multiline var tip_weapon_parry_back := "{entry}: einen Punkt aus diesem Aufstieg wieder von der Parade nehmen (PA {pa} → {before})."  # TR
 @export_multiline var tip_weapon_parry := "{entry}: einen übrigen Punkt auf die Parade legen (PA {pa} → {next}, noch {open} übrig)."  # TR
 @export_multiline var tip_transfer_spells := "Umwandeln: Zauber- in Talentsteigerungsversuche tauschen. In diesem Aufstieg geht das noch mit {left} Versuchen (Hexen, Druiden und Magier im Profi-Modus)."  # TR
 
@@ -730,6 +732,11 @@ func _tooltip_for(key: String) -> String:
 				"pa": _hero.parry_values.get(arg, 0), "open": _hero.open_weapon_points.get(arg, 0),
 				"next": (_hero.attack_values.get(arg, 0) if attack else _hero.parry_values.get(arg, 0)) + 1})
 			return _fill(tip_weapon_attack if attack else tip_weapon_parry, values)
+		"from_attack", "from_parry":
+			var attack := kind == "from_attack"
+			values.merge({"entry": SkillListPage.display_name(arg, true), "at": _hero.attack_values.get(arg, 0), "pa": _hero.parry_values.get(arg, 0),
+				"before": (_hero.attack_values.get(arg, 0) if attack else _hero.parry_values.get(arg, 0)) - 1})
+			return _fill(tip_weapon_attack_back if attack else tip_weapon_parry_back, values)
 		"page":
 			return _fill(tip_page, values)
 		"transfer":
@@ -903,7 +910,7 @@ func _click_target(key: String) -> bool:
 	if key.begins_with("attr:") and _mark_shown(key.get_slice(":", 1)):
 		_level_step(key.get_slice(":", 1))
 		return true
-	if (key == "level" or key == "ap") and _level_pending() and GameState.game_mode == GameState.GameMode.ADVANCED:
+	if (key == "level" or key == "ap") and _anything_open() and GameState.game_mode == GameState.GameMode.ADVANCED:
 		_complete_automatically()
 		return true
 	return false
@@ -1054,6 +1061,8 @@ func _spell_description(spell: Spell) -> String:
 ## ---------------------------------------------------------------------
 
 var _page_name := &"attributes"
+## Helden, die seit dem Öffnen zu sehen waren
+var _viewed: Array[Hero] = []
 
 
 ## Seite wechseln; der Knopf der gezeigten Seite ist gesperrt
@@ -1083,11 +1092,33 @@ func _current_page() -> SkillListPage:
 	return null
 
 
-## Klick auf die Stufe bei offenem Aufstieg: der Computer verteilt alles Offene
+## Die letzte Wahl gilt als Vorschlag, bis das Spiel endet
+static var _last_auto := {"attributes": true, "skills": true, "spells": true}
+
+
+## „Computer verteilt“ bzw. Klick auf die Stufe bei offenem Aufstieg: Kippschalter für das, was noch offen ist (Nutzerwunsch 25.12.2026).
+## Selbst Verteiltes bleibt
 func _complete_automatically() -> void:
-	if not await _ask(_fill(text_auto_question, {"name": _hero.character_name.capitalize()})):
+	var hero := _hero
+	var entries: Array = []
+	if hero.open_attribute_raises > 0 or hero.open_negative_lowers > 0 or hero.open_life_astral > 0:
+		entries.append({"key": "attributes", "text": I18n.t("Eigenschaften und LE/AE") if hero.is_spellcaster() else I18n.t("Eigenschaften und LE"),
+			"tooltip": I18n.t("Gute und schlechte Eigenschaften und die Energie."), "on": _last_auto.attributes})
+	if hero.skill_increases > 0 or hero.open_weapon_total() > 0:
+		entries.append({"key": "skills", "text": I18n.t("Talente"),
+			"tooltip": I18n.t("Alle Steigerungsversuche der Talente und übrige AT/PA-Punkte."), "on": _last_auto.skills})
+	if hero.is_spellcaster() and hero.spell_increases > 0:
+		entries.append({"key": "spells", "text": I18n.t("Zauber"), "tooltip": I18n.t("Alle Steigerungsversuche der Zauber."), "on": _last_auto.spells})
+	if entries.is_empty() or _question_open:
 		return
-	GameState.rules.advancement.complete_automatically(_hero)
+	_clear_hover()
+	_question_open = true
+	var choice := await Ui.toggles(_fill(text_auto_question, {"name": hero.character_name.capitalize()}), entries, I18n.t("Verteilen"))
+	_question_open = false
+	if choice.is_empty():
+		return
+	_last_auto.merge(choice, true)
+	GameState.rules.advancement.complete_automatically(hero, choice.get("attributes", false), choice.get("skills", false), choice.get("spells", false))
 	_refresh()
 
 
@@ -1110,17 +1141,17 @@ func _open_steps_text(hero: Hero) -> String:
 	return ", ".join(parts)
 
 
-## Warnung beim Schließen, wenn bei einem Helden der Gruppe noch etwas zu verteilen ist; true = trotzdem schließen
+## Warnung beim Schließen, wenn beim gezeigten Helden noch etwas zu verteilen ist (nicht bei den anderen der Gruppe, Nutzerwunsch
+## 25.12.2026); true = trotzdem schließen
 func _confirm_close() -> bool:
-	if in_fight:
+	if in_fight or not _anything_open():
 		return true
-	var lines: PackedStringArray = []
-	for hero in GameState.active_heroes():
-		if GameState.rules.advancement.has_open_steps(hero) or hero.open_weapon_total() > 0:
-			lines.append("%s: %s" % [hero.character_name.capitalize(), _open_steps_text(hero)])
-	if lines.is_empty():
-		return true
-	return await _ask(_fill(text_close_question, {"open": "\n".join(lines)}))
+	return await _ask(_fill(text_close_question, {"open": "%s: %s" % [_hero.character_name.capitalize(), _open_steps_text(_hero)]}))
+
+
+## Offene Schritte oder übrige AT/PA-Punkte beim gezeigten Helden?
+func _anything_open() -> bool:
+	return _level_pending() or _hero != null and _hero.open_weapon_total() > 0
 
 
 ## Tagebuch aufschlagen; danach geht es im Inventar beim selben Helden weiter
@@ -1887,6 +1918,8 @@ func _show_hero(hero: Hero) -> void:
 	if hero != _hero:
 		_keyring_window.close()
 	_hero = hero
+	if hero not in _viewed:
+		_viewed.append(hero)
 	_refresh()
 
 
@@ -1903,6 +1936,9 @@ func close(force := false) -> void:
 		return
 	_loot.visible = false
 	_loot.donkey = null
+	for hero in _viewed:
+		GameState.rules.advancement.settle_weapon_points(hero)
+	_viewed.clear()
 	# Eigene Rückfragen und Hinweise schließen mit (sonst blieben sie über der 3D-Ansicht stehen, PT10)
 	if _question_open:
 		Ui.dismiss_popups()
@@ -2348,7 +2384,7 @@ func _refresh() -> void:
 	_stat_ap.text = str(_hero.adventure_points)
 	_show_level_arrows(_level_pending())
 	# Eigener Knopf „Computer verteilt“, solange ein Aufstieg offen ist (PT41; Klick auf die Stufe geht weiter)
-	%AutoButton.visible = _level_pending() and not in_fight and GameState.game_mode == GameState.GameMode.ADVANCED
+	%AutoButton.visible = _anything_open() and not in_fight and GameState.game_mode == GameState.GameMode.ADVANCED
 	var money := GameState.money_of(_hero)
 	@warning_ignore("integer_division")
 	(%DucatsValue as Label).text = str(money / 100)

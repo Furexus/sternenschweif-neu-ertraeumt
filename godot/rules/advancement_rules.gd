@@ -57,9 +57,33 @@ func advance(_hero: Hero) -> int:
 	return 0
 
 
-## Alle offenen Schritte durch den Computer (Eigenschaften, LE/AE, Steigerungsversuche)
-func complete_automatically(_hero: Hero) -> void:
+## Offene Schritte durch den Computer: Eigenschaften mit LE/AE, Talentversuche mit übrigen AT/PA-Punkten, Zauberversuche. Was der Spieler schon
+## selbst verteilt hat, bleibt und zählt als verbraucht
+func complete_automatically(_hero: Hero, _attributes := true, _skills := true, _spells := true) -> void:
 	_missing("complete_automatically")
+
+
+## Einen übrigen Punkt des Nahkampftalents auf AT bzw. PA legen; er lässt sich wieder wegnehmen, bis der Aufstieg erledigt ist
+func place_weapon_point(_hero: Hero, _weapon_type: Hero.WeaponType, _to_attack: bool) -> bool:
+	_missing("place_weapon_point")
+	return false
+
+
+## Liegt auf AT bzw. PA ein Punkt aus dem laufenden Aufstieg?
+func can_take_weapon_point(_hero: Hero, _weapon_type: Hero.WeaponType, _from_attack: bool) -> bool:
+	return false
+
+
+## Einen solchen Punkt zurücknehmen: Er ist wieder übrig
+func take_weapon_point(_hero: Hero, _weapon_type: Hero.WeaponType, _from_attack: bool) -> bool:
+	_missing("take_weapon_point")
+	return false
+
+
+## Die verteilten Punkte festschreiben, wenn am Helden nichts mehr offen ist
+func settle_weapon_points(hero: Hero) -> void:
+	if not has_open_steps(hero) and hero.open_weapon_total() == 0:
+		hero.movable_weapon_points.clear()
 
 
 ## Sitzung mit den gespeicherten Zählern des laufenden Aufstiegs (für einzelne Schritte im Inventar)

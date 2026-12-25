@@ -28,6 +28,7 @@ func _ready() -> void:
 	await _check_music()
 	_check_places()
 	_check_fx()
+	await _check_computer_fight()
 	_check_fight_marks()
 	await _check_library()
 	await _check_weather()
@@ -290,6 +291,32 @@ func _check_library() -> void:
 	await get_tree().process_frame
 	_expect(Ambience.current_kind() == "" and Ambience.current_entry() == null and Music.duck_db() == 0.0,
 		"Quelle fort: Stille, Musik wieder normal")
+
+
+## Computerkampf: leiser, höchstens wenige Geräusche zugleich, dasselbe nie doppelt; danach wieder normal
+func _check_computer_fight() -> void:
+	await get_tree().process_frame
+	var streams: Array[AudioStream] = []
+	for i in 8:
+		var tone := AudioStreamWAV.new()
+		tone.data = PackedByteArray()
+		tone.data.resize(44100)
+		streams.append(tone)
+	Audio.set_computer_fight(true, 1.0)
+	var medium := Audio.play(streams[0]).volume_db
+	Audio.set_computer_fight(true, 8.0)
+	var turbo := 0.0
+	for stream in streams + streams:
+		turbo = Audio.play(stream).volume_db
+	Audio.play(streams[7])
+	var playing := Audio._players.filter(func(player: AudioStreamPlayer) -> bool: return player.playing)
+	var same := playing.filter(func(player: AudioStreamPlayer) -> bool: return player.stream == streams[7])
+	_expect(medium == -4.0 and turbo == -10.0 and playing.size() <= Audio.COMPUTER_FIGHT_VOICES and same.size() == 1,
+		"Computerkampf: %.0f dB, Turbo %.0f dB, %d Geräusche zugleich" % [medium, turbo, playing.size()])
+	Audio.set_computer_fight(false)
+	_expect(Audio.play(streams[1]).volume_db == 0.0, "danach wieder normal laut")
+	for player: AudioStreamPlayer in Audio._players:
+		player.stop()
 
 
 func _check_weather() -> void:

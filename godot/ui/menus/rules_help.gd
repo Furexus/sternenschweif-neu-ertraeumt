@@ -11,7 +11,7 @@ const TOPICS := [  # TR
 	[
 		"Erste Schritte",
 		"Du führst eine Gruppe von bis zu sechs Helden durch das Nordland; ein Gast kann sich als siebter anschließen. Unten stehen die Portraits, rechts die Symbole für alles, was die Gruppe gerade tun kann – fährst du mit der Maus darüber, sagt ein Hinweis, wofür sie stehen.",
-		"[color=#ffcc73]Bewegen:[/color] Pfeiltasten oder ein Klick in die 3D-Ansicht. Ein Rechtsklick in der Stadt oder im Dungeon öffnet die Möglichkeiten am Ort (Lager, Magie, Gruppe teilen …).",
+		"[color=#ffcc73]Bewegen:[/color] Pfeiltasten, W, A, S, D oder ein Klick in die 3D-Ansicht. Ein Rechtsklick in der Stadt oder im Dungeon öffnet die Möglichkeiten am Ort (Lager, Magie, Gruppe teilen …).",
 		"[color=#ffcc73]Helden:[/color] Ein Doppelklick auf ein Portrait öffnet den Charakterbildschirm mit Inventar, Talenten und Zaubern. Portraits lassen sich mit der Maus auf einen anderen Platz ziehen.",
 		"[color=#ffcc73]Tasten:[/color] Esc öffnet das Spielmenü (Speichern, Laden, Optionen, Hilfe), F5 speichert schnell, F9 lädt den Schnellspielstand. Alle Tasten lassen sich in den Optionen unter „Tasten“ umlegen.",
 		"[color=#ffcc73]Regelvarianten:[/color] Viele Abläufe lassen sich in den Optionen unter „Regeln“ zwischen dem Original (DSA2) und einer modernen Fassung umschalten. Diese Hilfe beschreibt die Grundzüge; einzelne Zahlen können je nach Einstellung abweichen.",
