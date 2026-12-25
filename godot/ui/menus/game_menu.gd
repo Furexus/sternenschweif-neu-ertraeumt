@@ -28,6 +28,12 @@ var title_mode := false
 ## Solange der Titel läuft, gehen Esc, F5 und F9 nicht
 var locked := false
 
+const TEXT_ASK_UPDATES := "Soll das Spiel beim Start nach neuen Versionen sehen?\n\nEs fragt dazu nur auf der Seite des Projekts bei GitHub nach. Geladen wird erst, wenn du zustimmst, und dann nur das, was sich geändert hat."
+const TEXT_MANUAL_UPDATES := "In Ordnung, das Spiel geht von sich aus nicht ins Internet. Von Hand geht es jederzeit im Hauptmenü mit „Nach Updates suchen“. Einschalten lässt sich die automatische Suche in den Optionen auf der Seite „Spiel“."
+const TEXT_UPDATED := "Version %s ist installiert. Viel Spaß!"
+const TEXT_UPDATE_TO := "Update auf %s"
+
+const MAIN_HEIGHT := 128.0
 const DIM_GAME := Color(0, 0, 0, 0.55)
 const DIM_TITLE := Color(0, 0, 0, 1)
 
@@ -41,6 +47,7 @@ var _locale_at_options := ""
 @onready var _options: OptionsMenu = %Options
 @onready var _equipment: ClassEquipment = %ClassEquipment
 @onready var _rules_help: RulesHelp = %RulesHelp
+@onready var _update: UpdateWindow = %UpdateWindow
 ## `Music.generation` beim Öffnen (Musik des Menüs)
 var _music_generation := -1
 
@@ -66,6 +73,8 @@ func _ready() -> void:
 	_rules_help.closed.connect(_rules_help_closed)
 	_equipment.closed.connect(_equipment_closed)
 	%Resume.pressed.connect(close)
+	%UpdateButton.pressed.connect(_show_update)
+	_update.closed.connect(_update_closed)
 	ModalShield.guard($Root)
 	%Confirm.pressed.connect(_confirm)
 	%Delete.pressed.connect(_delete)
@@ -106,9 +115,43 @@ func open_title() -> void:
 	%Resume.visible = false
 	for button: Control in [%Intro, %Credits, %PortCredits]:
 		button.visible = true
+	%UpdateButton.visible = Updater.possible()
 	open()
 	if not %Continue.disabled:
 		%Continue.grab_focus()
+	if Updater.possible():
+		_offer_updates()
+
+
+## Updates im Hauptmenü: Hinweis nach einem gelungenen, einmal die Frage nach der Automatik, mit ihr die Suche beim Start
+func _offer_updates() -> void:
+	if not Updater.just_updated.is_empty():
+		var installed := Updater.just_updated
+		Updater.just_updated = ""
+		await Ui.message(I18n.t(TEXT_UPDATED) % installed)
+	if not Settings.auto_update_asked:
+		Settings.auto_update = await Ui.confirm(I18n.t(TEXT_ASK_UPDATES))
+		Settings.auto_update_asked = true
+		Settings.save_settings()
+		if not Settings.auto_update:
+			await Ui.message(I18n.t(TEXT_MANUAL_UPDATES))
+	if Settings.auto_update and await _update.search() and title_mode and visible:
+		%UpdateButton.text = I18n.t(TEXT_UPDATE_TO) % _update.version()
+		# nur, solange der Spieler noch im Menü steht und nichts anderes offen hat
+		if _main.visible and Ui.open_windows == 0:
+			_show_update()
+
+
+func _show_update() -> void:
+	_main.hide()
+	_update.open()
+
+
+func _update_closed() -> void:
+	_show_main()
+	if not _update.version().is_empty():
+		%UpdateButton.text = I18n.t(TEXT_UPDATE_TO) % _update.version()
+	%UpdateButton.grab_focus()
 
 
 func close() -> void:
@@ -123,6 +166,7 @@ func close() -> void:
 		%Resume.visible = true
 		for button: Control in [%Intro, %Credits, %PortCredits]:
 			button.visible = false
+		%UpdateButton.visible = false
 	visible = false
 	InputManager.menu_layer = -1
 	Ui.show_windows()
@@ -211,6 +255,8 @@ func _show_main() -> void:
 	_slots.hide()
 	%HelpPanel.hide()
 	_main.show()
+	# so hoch wie die Einträge, die gerade zu sehen sind (Rahmen oben und unten 14 + 10)
+	_main.custom_minimum_size.y = maxf(MAIN_HEIGHT, (%NewGame.get_parent() as Control).get_combined_minimum_size().y + 28)
 	%NewGame.grab_focus()
 
 
@@ -381,7 +427,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if Ui.open_windows > 0:
 			return
 		get_viewport().set_input_as_handled()
-		if _options.visible:
+		if _update.visible:
+			_update.back()
+		elif _options.visible:
 			_options.back()
 		elif _equipment.visible:
 			_equipment.back()

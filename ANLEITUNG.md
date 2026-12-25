@@ -57,8 +57,16 @@ gekauftes Zertifikat. Klicke auf **Weitere Informationen** und dann auf **Trotzd
 **Bitte hänge bei Fehlermeldungen niemals Originaldateien oder die Datei `nlt.pck` an.** Sie enthalten Daten des
 Originalspiels und dürfen nicht weitergegeben werden.
 
-**Spielstände** liegen in `%APPDATA%\Sternenschweif\saves`. **Aktualisieren:** neue ZIP in einen neuen Ordner entpacken;
-die Spielstände bleiben erhalten.
+**Spielstände** liegen in `%APPDATA%\Sternenschweif\saves`. 
+
+## Aktualisieren
+
+Im Hauptmenü auf **Nach Updates suchen** klicken. Das Spiel zeigt, was sich geändert hat, lädt nur die Unterschiede und startet
+neu. Auf Wunsch sieht es beim Start von selbst nach (Optionen, Seite „Spiel“). Ist das aus, stellt das Spiel keine Verbindung ins
+Internet her, solange du nicht auf den Knopf klickst.
+Von einer Version vor 0.9.1.9 oder wenn das nicht klappt: neue ZIP in einen neuen Ordner entpacken. Spielstände, Einstellungen und
+die eingerichteten Originaldaten bleiben in beiden Fällen erhalten, die Einrichtung ist nicht noch einmal nötig.
+Was neu ist, steht in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -81,3 +89,9 @@ The port contains no graphics, music or texts of the original and will not start
 If files are missing, add the top-level folder of the original game. If the setup fails, open its log and report the
 text under **Issues**. **Never attach original game files or `nlt.pck`**; they must not be redistributed.
 Saved games are in `%APPDATA%\Sternenschweif\saves` and survive updates.
+
+**Updating:** click **Check for updates** in the main menu. The game shows what has changed, downloads only the differences and
+restarts. If you like, it checks by itself at start (options, “Game” page). If that is off, the game never connects to the internet
+unless you click the button. From a version before 0.9.1.9, or if this fails, unzip the
+new ZIP to a new folder. Saved games, settings and the original data you have set up are kept either way; you do not have to run the
+setup again. See [CHANGELOG.en.md](CHANGELOG.en.md) for what is new.

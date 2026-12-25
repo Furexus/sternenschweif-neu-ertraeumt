@@ -6,6 +6,9 @@ extends RefCounted
 ## dann unter denselben Pfaden wie in der Entwicklung; der Spielcode ändert sich nicht.
 
 const FILE := "nlt.pck"
+## Stand der erzeugten Daten. Wer ihn erhöht, muss dafür sorgen, dass das Spiel ein älteres Paket erkennt und die Einrichtung
+## wieder anbietet; der Updater weist vorher darauf hin (`Updater.needs_new_data`)
+const DATA_VERSION := 1
 ## Ordner, deren Inhalt das Paket trägt (relativ zu res://)
 const DIRS: PackedStringArray = ["assets/nlt/", "combat/fights/dsa/"]
 ## Ordner, deren Bilder das Spiel auch roh liest (`Image.load_from_file`: Portraitkatalog, Portraitwahl)

@@ -22,7 +22,7 @@ const DISPLAY_KEYS: PackedStringArray = ["hd_portraits", "hd_textures", "sky_sty
 const AUDIO_KEYS: PackedStringArray = ["music_volume", "sfx_volume", "ambience_volume", "voice_volume", "music_on", "sfx_on",
 	"ambience_on", "voice_on", "subtitles", "sound_levels", "sounds_off", "sound_presets"]
 const GAME_KEYS: PackedStringArray = ["language", "text_speed", "fight_speed", "auto_fight_speed", "tooltips", "icon_tooltips",
-	"shop_style", "dice_seed_mode", "dice_seed"]
+	"shop_style", "dice_seed_mode", "dice_seed", "auto_update", "auto_update_asked"]
 ## Quellsprache der eigenen Texte (msgid in `godot/locale/*.po`, G17) und Rückfall der Originaltexte
 const SOURCE_LANGUAGE := "de"
 const DEBUG_KEYS: PackedStringArray = ["gif_fps", "gif_frames", "travel_reveal", "travel_labels", "travel_junction_ids",
@@ -133,6 +133,9 @@ var resizable_window := false
 var tooltips := true
 ## Tooltips der Aktionssymbole rechts in der 3D-Ansicht, im Lager und in Gebäuden (PT59; nicht im Original)
 var icon_tooltips := true
+## Beim Start nach einer neuen Version sehen (`Updater`); beim ersten Hauptmenü fragt das Spiel einmal danach
+var auto_update := false
+var auto_update_asked := false
 
 enum ShopStyle {
 	## Kaufen wie im Original: Raster mit 15 Waren je Seite, Stapel fragen nach der Zahl (`ShopScreen`)

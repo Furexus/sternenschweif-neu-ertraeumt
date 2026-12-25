@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bxsyi173ftmli"]
+[gd_scene load_steps=11 format=3 uid="uid://bxsyi173ftmli"]
 
 [ext_resource type="Script" uid="uid://514t6r7fra1g" path="res://ui/menus/game_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://dldctuogm0hcl" path="res://assets/nlt/ui/popup/popup_frame.png" id="2_frame"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://ui/title/TitleBackground.tscn" id="5_background"]
 [ext_resource type="PackedScene" path="res://ui/menus/ClassEquipment.tscn" id="6_equipment"]
 [ext_resource type="PackedScene" path="res://ui/menus/RulesHelp.tscn" id="7_rules"]
+[ext_resource type="PackedScene" path="res://ui/menus/UpdateWindow.tscn" id="8_update"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tree"]
 
@@ -125,6 +126,13 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Credits des Ports"
+
+[node name="UpdateButton" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Sieht auf GitHub nach einer neuen Version des Spiels."
+text = "Nach Updates suchen"
 
 [node name="QuitGame" type="Button" parent="Root/Center/MainPanel/Margin/Buttons"]
 unique_name_in_owner = true
@@ -290,6 +298,11 @@ visible = false
 layout_mode = 1
 
 [node name="RulesHelp" parent="Root" instance=ExtResource("7_rules")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="UpdateWindow" parent="Root" instance=ExtResource("8_update")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

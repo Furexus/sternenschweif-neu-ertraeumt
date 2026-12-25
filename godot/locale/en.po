@@ -67,13 +67,13 @@ msgid "Pause"
 msgstr "Pause"
 
 #: autoload/key_bindings.gd:25
-#: ui/menus/GameMenu.tscn:121
+#: ui/menus/GameMenu.tscn:122
 msgid "Credits"
 msgstr "Credits"
 
 #: autoload/key_bindings.gd:26
 #: ui/character_generation/character_generation.gd:81
-#: ui/menus/GameMenu.tscn:132
+#: ui/menus/GameMenu.tscn:140
 msgid "Spiel beenden"
 msgstr "Quit Game"
 
@@ -393,12 +393,12 @@ msgid "Der Esel stemmt die Hufe in den Boden und legt die Ohren an. Mehr als %d 
 msgstr "The donkey digs in its hooves and lays back its ears. It will not carry more than %d ounces."
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1918
+#: combat/fight_screen.gd:1920
 msgid "%d Dukat"
 msgstr "%d ducat"
 
 #: combat/brawl.gd:41
-#: combat/fight_screen.gd:1918
+#: combat/fight_screen.gd:1920
 msgid "%d Dukaten"
 msgstr "%d ducats"
 
@@ -459,7 +459,7 @@ msgid "Nach einer Stunde stolpert %s immer öfter und merkt nicht einmal, dass d
 msgstr "After an hour %s stumbles more and more often and doesn't even notice that the gloves are gone. The bare fingers are white and numb: frostbite."
 
 #: combat/cold_bath.gd:37
-#: combat/fight_screen.gd:1924
+#: combat/fight_screen.gd:1926
 #: events/event_placeholders.gd:105
 #: rules/dsa2/combat_magic.gd:744
 msgid " und "
@@ -654,13 +654,13 @@ msgstr "Ends the round. Until your next turn, your parry rises by %d."
 msgid "Beendet die Runde. Wie im Original wirkt Sichern wie Abwarten, ohne den Paradebonus von %d (Regelvariante A8)."
 msgstr "Ends the round. As in the original, guarding works like waiting, without the parry bonus of %d (rule variant A8)."
 
-#: combat/fight_screen.gd:1329
-msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
-msgstr "%s has drunk its fill and dissolves into the darkness."
-
 #: combat/fight_screen.gd:133
 msgid "Nahkampf gegen %s wiederholen."
 msgstr "Repeat melee attack against %s."
+
+#: combat/fight_screen.gd:1331
+msgid "%s hat sich satt getrunken und löst sich in der Dunkelheit auf."
+msgstr "%s has drunk its fill and dissolves into the darkness."
 
 #: combat/fight_screen.gd:134
 msgid "Fernkampf auf %s wiederholen."
@@ -738,15 +738,15 @@ msgstr "Test: %s (%s), spell value %d"
 msgid " gegen MR"
 msgstr " against MR"
 
-#: combat/fight_screen.gd:1846
+#: combat/fight_screen.gd:1848
 msgid "Weitere ..."
 msgstr "More ..."
 
-#: combat/fight_screen.gd:1920
+#: combat/fight_screen.gd:1922
 msgid "%d Silbertaler"
 msgstr "%d silver crowns"
 
-#: combat/fight_screen.gd:1922
+#: combat/fight_screen.gd:1924
 msgid "%d Heller"
 msgstr "%d hellers"
 
@@ -768,7 +768,7 @@ msgstr "Not everything fits (backpacks full or carrying limit reached): %s. Do y
 msgid "– Runde %d –"
 msgstr "– Round %d –"
 
-#: combat/fight_screen.gd:3256
+#: combat/fight_screen.gd:3258
 #: ui/screens/CharacterScreen.tscn:503
 msgid "BP"
 msgstr "MP"
@@ -990,6 +990,34 @@ msgstr "The Gardianum absorbs %d points of damage and collapses."
 #: combat/special/archdemon.gd:12
 msgid "Erzdämon"
 msgstr "Arch Demon"
+
+#: core/updater.gd:38
+msgid "Keine Verbindung zur Update-Seite."
+msgstr "No connection to the update page."
+
+#: core/updater.gd:39
+msgid "Die Update-Seite hat unerwartet geantwortet."
+msgstr "The update page gave an unexpected answer."
+
+#: core/updater.gd:40
+msgid "Dieses Update lässt sich nur von Hand laden."
+msgstr "This update can only be downloaded by hand."
+
+#: core/updater.gd:41
+msgid "In den Ordner des Spiels lässt sich nicht schreiben. Liegt es unter „Programme“, verschiebe den Ordner an einen anderen Ort."
+msgstr "The game folder is not writable. If it is under “Program Files”, move the folder somewhere else."
+
+#: core/updater.gd:42
+msgid "Zu wenig Platz auf dem Laufwerk (nötig: %d MB)."
+msgstr "Not enough space on the drive (needed: %d MB)."
+
+#: core/updater.gd:43
+msgid "Geladene Daten sind beschädigt. Bitte versuche es noch einmal."
+msgstr "The downloaded data is damaged. Please try again."
+
+#: core/updater.gd:44
+msgid "Eine Datei des Spiels ist gesperrt (%s). Es wurde nichts verändert. Bitte versuche es noch einmal."
+msgstr "One of the game's files is locked (%s). Nothing has been changed. Please try again."
 
 #: data/credits_port.json:12
 msgid "Dank"
@@ -11843,16 +11871,19 @@ msgstr "Requirements"
 #: ui/character_generation/HeroFileBrowser.tscn:83
 #: ui/character_generation/PortraitPicker.tscn:175
 #: ui/character_generation/character_generation.gd:54
+#: ui/menus/update_window.gd:18
 msgid "Abbrechen"
 msgstr "Cancel"
 
 #: ui/character_generation/ClassRequirements.tscn:101
 #: ui/credits/PortCredits.tscn:89
 #: ui/menus/ClassEquipment.tscn:108
-#: ui/menus/GameMenu.tscn:195
-#: ui/menus/GameMenu.tscn:280
-#: ui/menus/OptionsMenu.tscn:1001
+#: ui/menus/GameMenu.tscn:203
+#: ui/menus/GameMenu.tscn:288
+#: ui/menus/OptionsMenu.tscn:1015
 #: ui/menus/RulesHelp.tscn:111
+#: ui/menus/UpdateWindow.tscn:113
+#: ui/menus/update_window.gd:20
 #: ui/new_game/Dsa1ImportScreen.tscn:123
 #: ui/new_game/NewGameSetup.tscn:256
 msgid "Zurück"
@@ -11862,7 +11893,7 @@ msgstr "Back"
 #: ui/character_generation/character_generation.gd:80
 #: ui/character_generation/character_generation.gd:83
 #: ui/character_generation/class_requirements.gd:17
-#: ui/menus/GameMenu.tscn:190
+#: ui/menus/GameMenu.tscn:198
 msgid "Voraussetzungen der Klassen"
 msgstr "Class requirements"
 
@@ -11894,7 +11925,7 @@ msgid "Dateiname:"
 msgstr "File name:"
 
 #: ui/character_generation/HeroFileBrowser.tscn:77
-#: ui/menus/GameMenu.tscn:275
+#: ui/menus/GameMenu.tscn:283
 #: ui/menus/OptionsMenu.tscn:471
 #: ui/new_game/NewGameSetup.tscn:158
 msgid "Löschen"
@@ -11902,8 +11933,8 @@ msgstr "Erase"
 
 #: ui/character_generation/HeroFileBrowser.tscn:89
 #: ui/character_generation/hero_file_browser.gd:38
-#: ui/menus/GameMenu.tscn:270
-#: ui/menus/game_menu.gd:141
+#: ui/menus/GameMenu.tscn:278
+#: ui/menus/game_menu.gd:185
 msgid "Laden"
 msgstr "Load"
 
@@ -12283,7 +12314,7 @@ msgstr "Don't save"
 
 #: ui/character_generation/character_generation.gd:77
 #: ui/menus/OptionsMenu.tscn:465
-#: ui/menus/game_menu.gd:141
+#: ui/menus/game_menu.gd:185
 #: ui/new_game/NewGameSetup.tscn:151
 msgid "Speichern"
 msgstr "Save"
@@ -12294,7 +12325,7 @@ msgstr "What would you like to do?"
 
 #: ui/character_generation/character_generation.gd:80
 #: ui/character_generation/character_generation.gd:83
-#: ui/menus/GameMenu.tscn:103
+#: ui/menus/GameMenu.tscn:104
 #: ui/menus/OptionsMenu.tscn:71
 #: ui/screens/character_screen.gd:153
 msgid "Optionen"
@@ -12338,7 +12369,7 @@ msgid "Zurück zum Hauptmenü? Helden, die nicht gesichert sind, gehen verloren.
 msgstr "Return to the main menu? Heroes that have not been saved will be lost."
 
 #: ui/character_generation/character_generation.gd:85
-#: ui/menus/game_menu.gd:318
+#: ui/menus/game_menu.gd:364
 msgid "Wirklich beenden? Was nicht gespeichert ist, geht verloren."
 msgstr "Really quit? Anything not saved will be lost."
 
@@ -12735,7 +12766,7 @@ msgid "Übrig"
 msgstr "Left"
 
 #: ui/credits/PortCredits.tscn:66
-#: ui/menus/GameMenu.tscn:127
+#: ui/menus/GameMenu.tscn:128
 msgid "Credits des Ports"
 msgstr "Credits of the port"
 
@@ -12956,74 +12987,90 @@ msgstr "Back to the menu."
 msgid "Waffen und Rüstungen der Klassen"
 msgstr "Weapons and Armour by Class"
 
-#: ui/menus/GameMenu.tscn:108
+#: ui/menus/GameMenu.tscn:109
 msgid "Regeln und Hinweise zum Spiel."
 msgstr "Rules and hints for the game."
 
-#: ui/menus/GameMenu.tscn:109
-#: ui/menus/GameMenu.tscn:171
+#: ui/menus/GameMenu.tscn:110
+#: ui/menus/GameMenu.tscn:179
 msgid "Hilfe"
 msgstr "Help"
 
-#: ui/menus/GameMenu.tscn:115
+#: ui/menus/GameMenu.tscn:116
 msgid "Intro"
 msgstr "Intro"
 
-#: ui/menus/GameMenu.tscn:137
+#: ui/menus/GameMenu.tscn:134
+msgid "Sieht auf GitHub nach einer neuen Version des Spiels."
+msgstr "Looks for a new version of the game on GitHub."
+
+#: ui/menus/GameMenu.tscn:135
+msgid "Nach Updates suchen"
+msgstr "Check for updates"
+
+#: ui/menus/GameMenu.tscn:145
 #: ui/screens/CharacterScreen.tscn:1720
 #: ui/screens/character_screen.gd:160
 msgid "Zurück zum Spiel"
 msgstr "Return to Game"
 
-#: ui/menus/GameMenu.tscn:177
+#: ui/menus/GameMenu.tscn:185
 msgid "Wie Proben, Kampf, Heilung, Aufstieg, Rast und Reise funktionieren."
 msgstr "How checks, combat, healing, levelling up, rest and travel work."
 
-#: ui/menus/GameMenu.tscn:178
+#: ui/menus/GameMenu.tscn:186
 #: ui/menus/RulesHelp.tscn:63
 msgid "Spielregeln"
 msgstr "Game rules"
 
-#: ui/menus/GameMenu.tscn:183
+#: ui/menus/GameMenu.tscn:191
 msgid "Welche Waffen und Rüstungen jede Heldenklasse führen darf."
 msgstr "Which weapons and armour each hero class may use."
 
-#: ui/menus/GameMenu.tscn:184
+#: ui/menus/GameMenu.tscn:192
 msgid "Waffen und Rüstungen"
 msgstr "Weapons and Armour"
 
-#: ui/menus/GameMenu.tscn:189
+#: ui/menus/GameMenu.tscn:197
 msgid "Welche Eigenschaften jede Heldenklasse mindestens braucht."
 msgstr "Which attributes each hero class needs at least."
 
-#: ui/menus/GameMenu.tscn:253
+#: ui/menus/GameMenu.tscn:261
 msgid "Name:"
 msgstr "Name:"
 
-#: ui/menus/GameMenu.tscn:259
+#: ui/menus/GameMenu.tscn:267
 msgid "Name des Spielstands"
 msgstr "Name of the saved game"
 
-#: ui/menus/GameMenu.tscn:83
+#: ui/menus/GameMenu.tscn:84
 msgid "Fortsetzen"
 msgstr "Continue"
 
-#: ui/menus/GameMenu.tscn:88
+#: ui/menus/GameMenu.tscn:89
 msgid "Neues Spiel"
 msgstr "New Game"
 
-#: ui/menus/GameMenu.tscn:93
-#: ui/menus/GameMenu.tscn:229
-#: ui/menus/game_menu.gd:140
+#: ui/menus/GameMenu.tscn:94
+#: ui/menus/GameMenu.tscn:237
+#: ui/menus/game_menu.gd:184
 msgid "Spiel laden"
 msgstr "Load Game"
 
-#: ui/menus/GameMenu.tscn:98
-#: ui/menus/game_menu.gd:140
+#: ui/menus/GameMenu.tscn:99
+#: ui/menus/game_menu.gd:184
 msgid "Spiel speichern"
 msgstr "Save Game"
 
-#: ui/menus/OptionsMenu.tscn:1000
+#: ui/menus/OptionsMenu.tscn:1007
+msgid "Diese Seite auf die Voreinstellung zurücksetzen."
+msgstr "Reset this page to the defaults."
+
+#: ui/menus/OptionsMenu.tscn:1008
+msgid "Standard"
+msgstr "Defaults"
+
+#: ui/menus/OptionsMenu.tscn:1014
 msgid "Zurück; die Einstellungen werden gespeichert."
 msgstr "Back; the settings are saved."
 
@@ -13166,7 +13213,7 @@ msgid "Zurück zu Ton"
 msgstr "Back to Sound"
 
 #: ui/menus/OptionsMenu.tscn:445
-#: ui/menus/OptionsMenu.tscn:908
+#: ui/menus/OptionsMenu.tscn:922
 msgid "Voreinstellung"
 msgstr "Preset"
 
@@ -13332,70 +13379,78 @@ msgid "Name der Aktion, wenn die Maus über einem Symbol rechts neben der 3D-Ans
 msgstr "Name of the action when the mouse is over an icon to the right of the 3D view (also in camp and in buildings; not in the original)."
 
 #: ui/menus/OptionsMenu.tscn:782
+msgid "Automatisch nach Updates suchen"
+msgstr "Check for updates automatically"
+
+#: ui/menus/OptionsMenu.tscn:787
+msgid "Sieht beim Start auf GitHub nach einer neuen Version und bietet sie an. Geladen wird erst, wenn du zustimmst."
+msgstr "Looks for a new version on GitHub at start and offers it. Nothing is downloaded until you agree."
+
+#: ui/menus/OptionsMenu.tscn:796
 msgid "Händler, Schmied, Lagerhaus"
 msgstr "Merchant, smith, depot"
 
-#: ui/menus/OptionsMenu.tscn:788
+#: ui/menus/OptionsMenu.tscn:802
 msgid "Kaufen, Verkaufen, Reparatur beim Schmied, Einlagern und Abholen im Lagerhaus. DSA2: Raster mit 15 Einträgen je Seite wie im Original. Modern: eine Liste zum Rollen, nach Gruppen, mit Werten, Beschreibung, Anzahl je Eintrag und Summe."
 msgstr "Buying, selling, repairs at the smith, storing and collecting at the depot. DSA2: a grid with 15 entries per page as in the original. Modern: a scrolling list by groups, with values, description, quantity per entry and sum."
 
-#: ui/menus/OptionsMenu.tscn:797
+#: ui/menus/OptionsMenu.tscn:811
 msgid "Zufall der Würfel"
 msgstr "Dice randomness"
 
-#: ui/menus/OptionsMenu.tscn:803
+#: ui/menus/OptionsMenu.tscn:817
 msgid "Seed für „Fest“: jedes neue Spiel beginnt mit diesen Würfen."
 msgstr "Seed for “Fixed”: every new game starts with these rolls."
 
-#: ui/menus/OptionsMenu.tscn:811
+#: ui/menus/OptionsMenu.tscn:825
 msgid "Wechselnd: jedes neue Spiel und jedes Laden würfelt neu. Mit dem Spielstand: nach dem Laden fallen dieselben Würfe wie beim ersten Mal. Fest: jedes neue Spiel beginnt mit dem Seed links, Laden wie „Mit dem Spielstand“."
 msgstr "Changing: every new game and every load rolls anew. With the save: after loading, the same rolls fall as the first time. Fixed: every new game starts with the seed on the left, loading as with “With the save”."
 
-#: ui/menus/OptionsMenu.tscn:823
+#: ui/menus/OptionsMenu.tscn:837
 msgid "Spielmodus"
 msgstr "Game Mode"
 
-#: ui/menus/OptionsMenu.tscn:829
+#: ui/menus/OptionsMenu.tscn:843
 msgid "Anfänger: der Computer verteilt bei jedem Stufenaufstieg alle Steigerungen. Fortgeschritten: der Spieler verteilt sie im Inventar. Lässt sich jederzeit umstellen; beim Wechsel zu „Anfänger“ verteilt der Computer gleich alles Offene."
 msgstr "Beginner: the computer assigns all increases at every level-up. Advanced: the player assigns them in the inventory. Can be changed at any time; switching to “Beginner” lets the computer assign everything open right away."
 
-#: ui/menus/OptionsMenu.tscn:839
+#: ui/menus/OptionsMenu.tscn:853
 msgid "Gilt für dieses Spiel und lässt sich jederzeit ändern. „Mittel“ ist das Original."
 msgstr "Applies to this game and can be changed at any time. “Medium” is the original."
 
-#: ui/menus/OptionsMenu.tscn:860
+#: ui/menus/OptionsMenu.tscn:874
 msgid "Würfel zeigen"
 msgstr "Show dice"
 
-#: ui/menus/OptionsMenu.tscn:865
+#: ui/menus/OptionsMenu.tscn:879
 msgid "Proben in Ereignissen und Gebäuden mit Würfelfenster zeigen."
 msgstr "Show tests in events and buildings with a dice window."
 
-#: ui/menus/OptionsMenu.tscn:874
+#: ui/menus/OptionsMenu.tscn:888
 msgid "Würfelgeräusch"
 msgstr "Dice sound"
 
-#: ui/menus/OptionsMenu.tscn:879
+#: ui/menus/OptionsMenu.tscn:893
 msgid "Beim Würfeln das Würfelgeräusch spielen."
 msgstr "Play the dice sound when rolling."
-
-#: ui/menus/OptionsMenu.tscn:888
-msgid "Verdeckte Proben offen würfeln"
-msgstr "Roll hidden tests openly"
-
-#: ui/menus/OptionsMenu.tscn:893
-msgid "Auch verdeckte Proben sichtbar würfeln (nicht im Original)."
-msgstr "Roll hidden tests visibly too (not in the original)."
 
 #: ui/menus/OptionsMenu.tscn:90
 msgid "Ton"
 msgstr "Sound"
 
-#: ui/menus/OptionsMenu.tscn:914
+#: ui/menus/OptionsMenu.tscn:902
+msgid "Verdeckte Proben offen würfeln"
+msgstr "Roll hidden tests openly"
+
+#: ui/menus/OptionsMenu.tscn:907
+msgid "Auch verdeckte Proben sichtbar würfeln (nicht im Original)."
+msgstr "Roll hidden tests visibly too (not in the original)."
+
+#: ui/menus/OptionsMenu.tscn:928
 msgid "DSA2 wie im Original, nach Regelwerk oder eigene Auswahl."
 msgstr "Like the original, by the rulebook, or your own choice."
 
-#: ui/menus/OptionsMenu.tscn:959
+#: ui/menus/OptionsMenu.tscn:973
 msgid "Klick auf ein Feld, dann die neue Taste drücken (auch mit Strg, Umschalt oder Alt). Rechtsklick löscht die Taste."
 msgstr "Click a field, then press the new key (also with Ctrl, Shift or Alt). Right-click removes the key."
 
@@ -13403,13 +13458,17 @@ msgstr "Click a field, then press the new key (also with Ctrl, Shift or Alt). Ri
 msgid "Bild"
 msgstr "Display"
 
-#: ui/menus/OptionsMenu.tscn:993
-msgid "Diese Seite auf die Voreinstellung zurücksetzen."
-msgstr "Reset this page to the defaults."
+#: ui/menus/UpdateWindow.tscn:103
+msgid "Jetzt aktualisieren"
+msgstr "Update now"
 
-#: ui/menus/OptionsMenu.tscn:994
-msgid "Standard"
-msgstr "Defaults"
+#: ui/menus/UpdateWindow.tscn:108
+msgid "Seite öffnen"
+msgstr "Open page"
+
+#: ui/menus/UpdateWindow.tscn:67
+msgid "Update"
+msgstr "Update"
 
 #: ui/menus/class_equipment.gd:11
 msgid "Rüstungen"
@@ -13427,39 +13486,61 @@ msgstr "forbidden (%d)"
 msgid "keine"
 msgstr "none"
 
-#: ui/menus/game_menu.gd:223
+#: ui/menus/game_menu.gd:269
 msgid " (beschädigt)"
 msgstr " (damaged)"
 
-#: ui/menus/game_menu.gd:265
+#: ui/menus/game_menu.gd:31
+msgid ""
+"Soll das Spiel beim Start nach neuen Versionen sehen?\n"
+"\n"
+"Es fragt dazu nur auf der Seite des Projekts bei GitHub nach. Geladen wird erst, wenn du zustimmst, und dann nur das, was sich geändert hat."
+msgstr ""
+"Should the game check for new versions when it starts?\n"
+"\n"
+"It only asks the project's page on GitHub. Nothing is downloaded until you agree, and then only what has changed."
+
+#: ui/menus/game_menu.gd:311
 msgid "Spielstand „%s“ überschreiben?"
 msgstr "Overwrite saved game \"%s\"?"
 
-#: ui/menus/game_menu.gd:267
+#: ui/menus/game_menu.gd:313
 msgid "Spiel „%s“ ist gesichert."
 msgstr "Game \"%s\" has been saved."
 
-#: ui/menus/game_menu.gd:276
+#: ui/menus/game_menu.gd:32
+msgid "In Ordnung, das Spiel geht von sich aus nicht ins Internet. Von Hand geht es jederzeit im Hauptmenü mit „Nach Updates suchen“. Einschalten lässt sich die automatische Suche in den Optionen auf der Seite „Spiel“."
+msgstr "All right, the game will not go online by itself. You can check by hand at any time with “Check for updates” in the main menu. The automatic check can be switched on in the options on the “Game” page."
+
+#: ui/menus/game_menu.gd:322
 msgid "Der Spielstand „%s“ lässt sich nicht laden."
 msgstr "The saved game \"%s\" cannot be loaded."
 
-#: ui/menus/game_menu.gd:281
+#: ui/menus/game_menu.gd:327
 msgid "Spielstand „%s“ wirklich löschen?"
 msgstr "Really delete saved game \"%s\"?"
 
-#: ui/menus/game_menu.gd:293
+#: ui/menus/game_menu.gd:33
+msgid "Version %s ist installiert. Viel Spaß!"
+msgstr "Version %s is installed. Have fun!"
+
+#: ui/menus/game_menu.gd:339
 msgid "Es gibt keinen Spielstand zum Fortsetzen."
 msgstr "There is no saved game to continue."
 
-#: ui/menus/game_menu.gd:299
+#: ui/menus/game_menu.gd:34
+msgid "Update auf %s"
+msgstr "Update to %s"
+
+#: ui/menus/game_menu.gd:345
 msgid "Wirklich ein neues Spiel beginnen? Was nicht gespeichert ist, geht verloren."
 msgstr "Really start a new game? Anything not saved will be lost."
 
-#: ui/menus/game_menu.gd:326
+#: ui/menus/game_menu.gd:372
 msgid "Speichern fehlgeschlagen (%s)."
 msgstr "Saving failed (%s)."
 
-#: ui/menus/game_menu.gd:370
+#: ui/menus/game_menu.gd:416
 msgid "Schnellgespeichert."
 msgstr "Quicksaved."
 
@@ -13549,11 +13630,11 @@ msgstr "Automatic (system language)"
 msgid "Taste drücken …"
 msgstr "Press a key …"
 
-#: ui/menus/options_menu.gd:469
+#: ui/menus/options_menu.gd:470
 msgid "Ereignisse (Achtung, Spoiler!)"
 msgstr "Events (caution, spoilers!)"
 
-#: ui/menus/options_menu.gd:472
+#: ui/menus/options_menu.gd:473
 msgid "Sackgassen (Achtung, Spoiler!)"
 msgstr "Dead ends (warning, spoilers!)"
 
@@ -13569,7 +13650,7 @@ msgstr "No setting found for “%s”."
 msgid "„%s“ lag bisher auf „%s“ und ist dort entfernt."
 msgstr "“%s” was assigned to “%s” and has been removed there."
 
-#: ui/menus/options_menu.gd:522
+#: ui/menus/options_menu.gd:523
 msgid "Anteil der Einnahmen aus Taschendiebstahl, Falschspiel und Auftritten, wenn der Schalter darüber auf „Modern“ steht."
 msgstr "Share of the income from pickpocketing, cheating at games and performances when the switch above is set to \"Modern\"."
 
@@ -13901,6 +13982,54 @@ msgstr "Besides loot, performances in taverns (music, dancing, acrobatics) bring
 #: ui/menus/rules_help.gd:99
 msgid "Götter und Tempel"
 msgstr "Gods and temples"
+
+#: ui/menus/update_window.gd:10
+msgid "Version %s → %s"
+msgstr "Version %s → %s"
+
+#: ui/menus/update_window.gd:11
+msgid "Zu laden: %.1f MB. Danach startet das Spiel neu. Spielstände, Einstellungen und die eingerichteten Originaldaten bleiben."
+msgstr "To download: %.1f MB. The game then restarts. Saved games, settings and the original data you set up are kept."
+
+#: ui/menus/update_window.gd:12
+msgid "Zu laden: %.1f MB. Danach startet das Spiel neu und liest die Originaldaten einmal neu ein. Spielstände und Einstellungen bleiben."
+msgstr "To download: %.1f MB. The game then restarts and reads the original data once more. Saved games and settings are kept."
+
+#: ui/menus/update_window.gd:13
+msgid "Vergleiche die vorhandenen Dateien …"
+msgstr "Comparing the existing files …"
+
+#: ui/menus/update_window.gd:14
+msgid "Lade %.1f von %.1f MB"
+msgstr "Downloading %.1f of %.1f MB"
+
+#: ui/menus/update_window.gd:15
+msgid "Baue die neuen Dateien zusammen …"
+msgstr "Putting the new files together …"
+
+#: ui/menus/update_window.gd:16
+msgid "Tausche die Dateien, gleich startet das Spiel neu …"
+msgstr "Replacing the files, the game restarts in a moment …"
+
+#: ui/menus/update_window.gd:17
+msgid ""
+"Von Hand geht es auf der Seite des Projekts:\n"
+"%s"
+msgstr ""
+"You can do it by hand on the project's page:\n"
+"%s"
+
+#: ui/menus/update_window.gd:19
+msgid "Später"
+msgstr "Later"
+
+#: ui/menus/update_window.gd:8
+msgid "Suche nach einer neuen Version …"
+msgstr "Looking for a new version …"
+
+#: ui/menus/update_window.gd:9
+msgid "Du hast die neueste Version (%s)."
+msgstr "You have the latest version (%s)."
 
 #: ui/new_game/Dsa1ImportScreen.tscn:108
 msgid "Alte Schicksalsklinge-Portraits übernehmen"
@@ -15190,3 +15319,6 @@ msgstr "no"
 #: world/roll_log.gd:97
 msgid "%d-mal %s (%s) – immer nein"
 msgstr "%d times %s (%s) – always no"
+
+#~ msgid "In Ordnung. Von Hand geht es jederzeit im Hauptmenü mit „Nach Updates suchen“. Einschalten lässt sich die automatische Suche in den Optionen auf der Seite „Spiel“."
+#~ msgstr "All right. You can do it by hand at any time with “Check for updates” in the main menu. The automatic check can be switched on in the options on the “Game” page."

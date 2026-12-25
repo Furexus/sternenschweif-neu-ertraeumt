@@ -772,6 +772,20 @@ unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Name der Aktion, wenn die Maus über einem Symbol rechts neben der 3D-Ansicht steht (auch im Lager und in Gebäuden; nicht im Original)."
 
+[node name="AutoUpdateRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/GamePage"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AutoUpdateLabel" type="Label" parent="Margin/Lines/Body/Pages/GamePage/AutoUpdateRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Automatisch nach Updates suchen"
+
+[node name="AutoUpdate" type="CheckButton" parent="Margin/Lines/Body/Pages/GamePage/AutoUpdateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Sieht beim Start auf GitHub nach einer neuen Version und bietet sie an. Geladen wird erst, wenn du zustimmst."
+
 [node name="ShopStyleRow" type="HBoxContainer" parent="Margin/Lines/Body/Pages/GamePage"]
 layout_mode = 2
 theme_override_constants/separation = 6

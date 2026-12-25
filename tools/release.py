@@ -4,7 +4,9 @@
     python tools/release.py                 # exportieren, Hilfsprogramm bauen, zusammenstellen, prüfen, packen
     python tools/release.py --nur-packen    # build/spiel/ vom letzten Lauf verwenden
 
-Ergebnis: build/release/Sternenschweif-<Version>.zip mit Prüfsumme (.sha256). Der Ordner enthält das Spiel, das
+Ergebnis in build/release/: Sternenschweif-<Version>.zip mit Prüfsumme (.sha256), update.json für die Updatefunktion im Spiel
+(tools/update_paket.py) – diese drei Dateien kommen an das Release – und RELEASE_TEXT.md, der Text dazu aus CHANGELOG.md und
+CHANGELOG.en.md. Der Ordner enthält das Spiel, das
 Hilfsprogramm der Einrichtung, Anleitung und Lizenzen, nie nlt.pck. Geprüft wird: nur bekannte Dateien; jede Datei des
 Spielpakets stammt aus dem Repository; projekt.zip enthält genau die Dateien des letzten Commits; keine Datei gleicht
 einer Originaldatei. Nur mit sauberem Git-Stand. Exitcode 0 = Release ist fertig.
@@ -24,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from auslieferung import ERZEUGT, pck_dateien  # noqa: E402
 from quellen import REPO  # noqa: E402
+import update_paket  # noqa: E402
 from repo_pruefung import AUSGENOMMEN, QUELLEN  # noqa: E402
 
 BAU = REPO / "build" / "spiel"
@@ -57,9 +60,43 @@ def lizenzen(ordner):
                 break
 
 
+def abschnitt(datei, version):
+    """Der Teil des Changelogs für diese Version, ohne seine Überschrift"""
+    text = (REPO / datei).read_text(encoding="utf-8")
+    teil = re.search(r"^## \[%s\][^\n]*\n(.*?)(?=^## \[|\Z)" % re.escape(version), text, re.M | re.S).group(1).strip()
+    return re.sub(r"\n  (?=\S)", " ", teil)   # GitHub bricht Releasetexte an jedem Zeilenende um
+
+
+def release_text(version):
+    """Text für GitHub, Englisch und Deutsch; die Änderungen stehen im Changelog, hier die der neuen Version"""
+    netz = "https://github.com/Furexus/sternenschweif-neu-ertraeumt/blob/main/"
+    return """## English
+
+%s
+
+**Installing:** You need your own copy of Realms of Arkania: Star Trail 1.02 (e.g. from GOG or Steam); this package contains no data of the original game. Download `Sternenschweif-%s.zip`, unzip it and start `Sternenschweif.exe`. Everything else is described in ANLEITUNG.txt (scroll down for English). You can ignore the other files; “Source code” is only for developers.
+
+**Updating:** From 0.9.1.9 on, use “Check for updates” in the main menu. From older versions, download the ZIP once and unzip it to a new folder. Saved games, settings and the original data you have set up are kept; you do not have to run the setup again.
+
+[All changes](%sCHANGELOG.en.md)
+
+---
+
+## Deutsch
+
+%s
+
+**Installieren:** Du brauchst dein eigenes Sternenschweif 1.02 (z. B. von GOG oder Steam); dieses Paket enthält keine Daten des Originals. Lade `Sternenschweif-%s.zip`, entpacke sie und starte `Sternenschweif.exe`. Alles Weitere steht in ANLEITUNG.txt. Die übrigen Dateien brauchst du nicht; „Source code“ ist nur zum Entwickeln.
+
+**Aktualisieren:** Ab 0.9.1.9 im Hauptmenü mit „Nach Updates suchen“. Von älteren Versionen einmal die ZIP laden und in einen neuen Ordner entpacken. Spielstände, Einstellungen und die eingerichteten Originaldaten bleiben; die Einrichtung ist nicht noch einmal nötig.
+
+[Alle Änderungen](%sCHANGELOG.md)
+""" % (abschnitt("CHANGELOG.en.md", version), version, netz, abschnitt("CHANGELOG.md", version), version, netz)
+
+
 def pruefen(ordner):
     fehler = []
-    erlaubt = set(TEILE) | {"ANLEITUNG.txt", "LICENSE.txt", "CREDITS.txt"}
+    erlaubt = set(TEILE) | {"ANLEITUNG.txt", "LICENSE.txt", "CREDITS.txt", "CHANGELOG.txt"}
     fehler += ["unerwartet: " + p.name for p in ordner.iterdir() if p.name not in erlaubt]
     fehler += ["Originaldaten: %s" % p for p in ordner.rglob("nlt.pck*")]
     verfolgt = set(git("-c", "core.quotepath=off", "ls-files").splitlines())
@@ -120,7 +157,7 @@ def main():
     ordner.mkdir(parents=True)
     for teil in TEILE:
         (shutil.copytree if (BAU / teil).is_dir() else shutil.copy2)(BAU / teil, ordner / teil)
-    for name in ("ANLEITUNG.md", "CREDITS.md", "LICENSE"):
+    for name in ("ANLEITUNG.md", "CREDITS.md", "CHANGELOG.md", "LICENSE"):
         shutil.copy2(REPO / name, ordner / (Path(name).stem + ".txt"))
     lizenzen(ordner / "lizenzen")
     fehler = pruefen(ordner)
@@ -130,13 +167,14 @@ def main():
         print("%d Fehler - keine ZIP-Datei" % len(fehler))
         return 1
     archiv = ordner.with_name(ordner.name + ".zip")
-    with zipfile.ZipFile(archiv, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-        for p in sorted(ordner.rglob("*")):
-            if p.is_file():
-                z.write(p, p.relative_to(ZIEL))
+    update_paket.beschreiben(ordner, archiv, version)
+    if update_paket.pruefen(ZIEL):
+        print("update.json passt nicht zum ZIP")
+        return 1
     with open(archiv, "rb") as f:
         summe = hashlib.file_digest(f, "sha256").hexdigest()
     archiv.with_name(archiv.name + ".sha256").write_text("%s  %s\n" % (summe, archiv.name), encoding="utf-8")
+    (ZIEL / "RELEASE_TEXT.md").write_text(release_text(version), encoding="utf-8")
     print("Release: %s (%.0f MB), sauber\nSHA-256: %s" % (archiv, archiv.stat().st_size / 1048576, summe))
     return 0
 

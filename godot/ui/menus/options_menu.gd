@@ -113,6 +113,7 @@ func _ready() -> void:
 	_connect_toggle(%Footsteps, "footsteps")
 	_connect_toggle(%Tooltips, "tooltips")
 	_connect_toggle(%IconTooltips, "icon_tooltips")
+	_connect_toggle(%AutoUpdate, "auto_update")
 	_connect_toggle(%Fullscreen, "fullscreen", _apply_window)
 	_connect_toggle(%AllResolutions, "all_resolutions", _apply_window)
 	_connect_toggle(%ResizableWindow, "resizable_window", _apply_window)
@@ -171,7 +172,7 @@ func _ready() -> void:
 		1: ["display/fullscreen", "display/resolution", "display/all_resolutions", "display/resizable_window",
 			"display/hd_portraits", "display/hd_textures", "display/sky_style", "display/dungeon_light", "display/fire_style", "display/spell_style", "display/palette_limit",
 			"display/native_animation_size", "display/equip_animations"],
-		2: ["game/language", "game/text_speed", "game/fight_speed", "game/auto_fight_speed", "game/tooltips", "game/icon_tooltips",
+		2: ["game/language", "game/text_speed", "game/fight_speed", "game/auto_fight_speed", "game/tooltips", "game/icon_tooltips", "game/auto_update",
 			"game/shop_style", "game/dice_seed_mode", "game/dice_seed"],
 		3: ["display/check_dice", "display/check_dice_sound", "display/hidden_checks_open"],
 		4: Array(Settings.rules.option_names() + RuleOptions.VALUE_NAMES).map(func(n: StringName) -> String:
@@ -347,7 +348,7 @@ func _fill() -> void:
 		slider.set_value_no_signal(Settings.get(channel + "_volume"))
 		_set_channel_enabled(slider, Settings.get(channel + "_on"))
 		(get_node("%" + prefix + "Percent") as Label).text = "%d %%" % roundi(slider.value * 100)
-	for pair in [[%Subtitles, "subtitles"], [%Footsteps, "footsteps"], [%Fullscreen, "fullscreen"], [%Tooltips, "tooltips"], [%IconTooltips, "icon_tooltips"],
+	for pair in [[%Subtitles, "subtitles"], [%Footsteps, "footsteps"], [%Fullscreen, "fullscreen"], [%Tooltips, "tooltips"], [%IconTooltips, "icon_tooltips"], [%AutoUpdate, "auto_update"],
 				[%AllResolutions, "all_resolutions"], [%ResizableWindow, "resizable_window"],
 			[%HdPortraits, "hd_portraits"], [%HdTextures, "hd_textures"], [%PaletteLimit, "palette_limit"], [%CheckDice, "check_dice"],
 			[%NativeAnimationSize, "native_animation_size"], [%EquipAnimations, "equip_animations"],

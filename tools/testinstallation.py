@@ -11,6 +11,7 @@ das Spielpaket, `lizenzen/` und `einrichtung/`.
     python tools/testinstallation.py --erster-start      # dazu die Frage Vollbild/Fenster wieder stellen lassen
     python tools/testinstallation.py --ohne-export       # nur neu kopieren (der letzte Export in build/spiel/)
     python tools/testinstallation.py --einrichtung-testen    # nlt.pck im Benutzerordner beiseitelegen (.bak)
+    python tools/testinstallation.py --update-probe      # aus build/release/, als ältere Version, um das Update auszuprobieren
 
 Das Spiel sucht nlt.pck zuerst im Benutzerordner (%APPDATA%/Sternenschweif/, dort legt die Einrichtung es ab), dann
 neben dem Programm. Liegt eins im Benutzerordner, startet auch eine Installation ohne --daten gleich ins Spiel; das
@@ -42,6 +43,35 @@ def laufen(befehl):
     return subprocess.run(befehl, cwd=REPO).returncode
 
 
+def update_probe(ziel):
+    """Das Spiel aus build/release/ als Version 0.9.1.8: Im Hauptmenü bietet es das Update auf die Version im Release an.
+    Quelle ist dieser Ordner statt GitHub. Damit es etwas zu laden gibt, sind etwa 15 MB einer Datei anders, die nur die
+    Einrichtung braucht; geladen wird gebremst, damit man den Balken sieht."""
+    import json
+    import random
+
+    import update_paket
+    release = REPO / "build" / "release"
+    version = json.loads((release / update_paket.BESCHREIBUNG).read_text(encoding="utf-8"))["version"]
+    alt = "0.9.1.8"
+    if len(alt) != len(version):
+        sys.exit("--update-probe braucht eine Version mit %d Zeichen" % len(alt))
+    if ziel.exists():
+        shutil.rmtree(ziel)
+    shutil.copytree(release / ("Sternenschweif-" + version), ziel)
+    paket = ziel / "Sternenschweif.pck"
+    daten = paket.read_bytes()
+    if daten.count(version.encode()) < 1:
+        sys.exit("Version nicht im Spielpaket gefunden")
+    paket.write_bytes(daten.replace(version.encode(), alt.encode()))
+    with open(ziel / "einrichtung" / "ffmpeg" / "ffmpeg.exe", "r+b") as f:
+        f.seek(20_000_000)
+        f.write(random.Random(1).randbytes(25_000_000))
+    update_paket.liste_schreiben(ziel, alt)
+    (ziel / "update_quelle.txt").write_text(release.as_posix() + "\n", encoding="utf-8")
+    print("Update-Probe: %s (zeigt %s, aktualisiert auf %s aus %s)" % (ziel, alt, version, release))
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -53,6 +83,7 @@ def main():
     ap.add_argument("--erster-start", action="store_true", help="Frage Vollbild/Fenster beim nächsten Start stellen")
     ap.add_argument("--einrichtung-testen", action="store_true",
                     help="nlt.pck im Benutzerordner in nlt.pck.bak umbenennen, damit die Einrichtung erscheint")
+    ap.add_argument("--update-probe", action="store_true", help="als ältere Version aus build/release/, um das Update auszuprobieren")
     a = ap.parse_args()
     ziel = Path(a.ordner)
 
@@ -60,6 +91,9 @@ def main():
     if ziel.exists() and any(ziel.iterdir()) and not (ziel / "Sternenschweif.exe").exists():
         sys.exit("%s ist nicht leer und keine Testinstallation - abgebrochen" % ziel)
 
+    if a.update_probe:
+        update_probe(ziel)
+        return 0
     if not a.ohne_export:
         befehl = [sys.executable, "tools/auslieferung.py"]
         if not (a.daten and (a.neues_paket or not (BUILD / "nlt.pck").exists())):

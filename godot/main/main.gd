@@ -28,6 +28,8 @@ func _ready() -> void:
 	if not Settings.window_mode_chosen and get_tree().current_scene == self and DisplayServer.get_name() != "headless" \
 			and SKIP_TITLE not in OS.get_cmdline_user_args():
 		await _ask_window_mode()
+	if Updater.possible() and get_tree().current_scene == self:
+		Updater.clean_up(get_tree())   # Reste des letzten Updates, im Hintergrund
 	# Ohne Originaldaten (ausgeliefertes Spiel ohne `nlt.pck`, G18.11): nur der Bildschirm „Originaldaten einrichten“
 	if not NltPack.available():
 		add_child((load("res://ui/setup/OriginalDataSetup.tscn") as PackedScene).instantiate())
