@@ -95,6 +95,16 @@ func _check_failures() -> void:
 	_expect(await updater.prepare() and updater.total_bytes > expected and await updater.install(), "beschädigte Datei wird repariert")
 	_check_result("beschädigt")
 	updater.queue_free()
+	# Installation ohne Liste ihrer Dateien (von Hand kopiert): Der Knopf bleibt, geladen wird alles
+	updater = _fresh()
+	DirAccess.remove_absolute(_base.path_join("spiel").path_join(Updater.FILE_LIST))
+	_expect(Updater.possible(), "ohne Dateiliste: Update möglich")
+	_expect(await updater.check("0.0.0.1") and await updater.prepare() and await updater.install(), "ohne Dateiliste: aktualisiert " + updater.error)
+	for path: String in ["gross.bin", "gleich.bin", "leer.txt", "unter/neu.txt"]:
+		_expect(_content(path) == _release(path), "ohne Dateiliste: " + path)
+	_expect(_content("nlt.pck").get_string_from_utf8() == "bleibt" and FileAccess.file_exists(_base.path_join("spiel").path_join(Updater.FILE_LIST)),
+		"ohne Dateiliste: Originaldaten bleiben, Liste angelegt")
+	updater.queue_free()
 	# Abbruch
 	updater = _fresh()
 	await updater.check("0.0.0.1")

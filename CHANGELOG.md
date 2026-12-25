@@ -5,6 +5,13 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.2.1] – 2026-12-25
+
+### Behoben
+
+- **Nach Updates suchen:** Der Knopf steht jetzt immer im Hauptmenü. Bisher fehlte er, wenn im Spielordner die Datei `dateien.json` nicht lag, etwa
+  nach einem Kopieren von Hand. Das Update lädt in diesem Fall alle Dateien ganz.
+
 ## [0.9.2.0] – 2026-12-25
 
 Gegner und Computerkampf verhalten sich glaubwürdiger, der Packesel wird lebendiger, und fehlende Bilder des Originals sind da.

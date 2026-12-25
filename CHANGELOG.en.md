@@ -5,6 +5,13 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.2.1] – 2026-12-25
+
+### Fixed
+
+- **Check for updates:** The button is now always in the main menu. It used to be missing when the file `dateien.json` was not in the game folder,
+  for example after copying by hand. In that case the update downloads all files in full.
+
 ## [0.9.2.0] – 2026-12-25
 
 Enemies and the computer fight behave more believably, the pack donkey comes to life, and missing pictures from the original are in place.

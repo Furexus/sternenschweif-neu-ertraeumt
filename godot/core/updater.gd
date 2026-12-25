@@ -72,9 +72,10 @@ var _missing: Array[Array] = []
 
 # --- Öffentlich ---------------------------------------------------------------------------------------------------------
 
-## Gibt es hier etwas zu aktualisieren? Nur das ausgelieferte Spiel, nicht die Entwicklung
+## Gibt es hier etwas zu aktualisieren? Immer im ausgelieferten Spiel, nur nicht in der Entwicklung (dort wäre `folder` der Ordner von
+## Godot). Fehlt `FILE_LIST`, geht es trotzdem: Dann lädt das Update alle Dateien ganz.
 static func possible() -> bool:
-	return not folder_override.is_empty() or OS.has_feature("template") and FileAccess.file_exists(folder().path_join(FILE_LIST))
+	return not folder_override.is_empty() or OS.has_feature("template")
 
 
 static func folder() -> String:

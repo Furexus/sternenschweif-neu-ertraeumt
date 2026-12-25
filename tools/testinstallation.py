@@ -117,6 +117,10 @@ def main():
             shutil.copy2(quelle, ziel / teil)
         else:
             print("fehlt: build/spiel/%s" % teil)
+    # Liste der Dateien wie im Release: Damit lädt „Nach Updates suchen“ nur, was sich geändert hat
+    import update_paket
+    import version
+    update_paket.liste_schreiben(ziel, version.lesen()[0])
     print("Testinstallation: %s%s" % (ziel, " (mit nlt.pck)" if a.daten else " (ohne Originaldaten)"))
     # Explorer merkt sich Symbole je Pfad: ohne Auffrischen zeigt die ersetzte EXE noch das alte (Godot-)Symbol
     if sys.platform == "win32":
