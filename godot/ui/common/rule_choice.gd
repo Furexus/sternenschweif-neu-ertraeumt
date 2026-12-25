@@ -66,6 +66,12 @@ func set_index(index: int) -> void:
 	_paint()
 
 
+## Gesperrt, solange der Schalter nicht wirkt (`RuleOptions.is_locked`)
+func set_locked(locked: bool) -> void:
+	_choice.disabled = locked
+	modulate = Color(1, 1, 1, 0.45) if locked else Color.WHITE
+
+
 func selected_index() -> int:
 	return _choice.selected
 

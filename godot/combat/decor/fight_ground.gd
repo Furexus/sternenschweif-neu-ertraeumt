@@ -35,6 +35,10 @@ var clouds := 0.0:
 ## Feld → Kind; `fields` = Felder des Bretts
 @export var kinds := {}
 @export var fields: Array[Vector2i] = []
+## Umgebung des Bretts (`FightSurroundings`): gezeichneter Bereich in Bildkoordinaten, Feld → Kind außerhalb, Helligkeit dort
+var _view := Rect2(Vector2.ZERO, SIZE)
+var _outer := {}
+var _outer_dim := 1.0
 
 
 func _init() -> void:
@@ -49,7 +53,7 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, SIZE), Color.WHITE)
+	draw_rect(_view, Color.WHITE)
 
 
 func clear() -> void:
@@ -63,6 +67,14 @@ func add(scene: FightScene, entry: Dictionary) -> void:
 	fields = scene.board_fields()
 	for field: Array in entry.fields:
 		kinds[Vector2i(int(field[0]), int(field[1]))] = NAMES[entry.name]
+	_show()
+
+
+## Boden außerhalb des Bretts zeichnen (nur Anzeige); mit dem Bereich des Originals wieder nur das Brett
+func set_surroundings(outer: Dictionary, view: Rect2, dim: float) -> void:
+	_outer = outer
+	_view = view
+	_outer_dim = dim
 	_show()
 
 
@@ -86,19 +98,28 @@ func has_deep_water() -> bool:
 
 
 func _show() -> void:
-	visible = snow or clouds > 0.0 or not kinds.is_empty()
+	visible = snow or clouds > 0.0 or not kinds.is_empty() or not _outer.is_empty()
 	if not visible:
 		return
 	var board := {}
 	for field in fields:
 		board[field] = true
+	var extended := _view.size != SIZE
+	var first := -Vector2i.ONE * MARGIN
 	var size := FightScene.BOARD_SIZE + Vector2i.ONE * 2 * MARGIN
-	var image := Image.create_empty(size.x, size.y, false, Image.FORMAT_RG8)
+	if extended:
+		var reach := Rect2i(first, size).merge(FightSurroundings._reach(_view))
+		first = reach.position
+		size = reach.size
+	var image := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGB8)
 	for x in size.x:
 		for y in size.y:
-			var field := Vector2i(x, y) - Vector2i.ONE * MARGIN
-			var kind := kind_at(field)
+			var field := Vector2i(x, y) + first
 			var on_board := board.has(field)
+			if extended:
+				image.set_pixel(x, y, Color8(kind_at(field) if on_board else int(_outer.get(field, Kind.NONE)), 255, 0 if on_board else 255))
+				continue
+			var kind := kind_at(field)
 			if kind == Kind.NONE and not on_board:
 				for step in FightFigure.STEPS:   # Fluss und Weg laufen über den Rand hinaus
 					if kinds.has(field + step):
@@ -106,6 +127,9 @@ func _show() -> void:
 			image.set_pixel(x, y, Color8(kind, 255 if on_board else 0, 0))
 	var shade := material as ShaderMaterial
 	shade.set_shader_parameter(&"fields", ImageTexture.create_from_image(image))
+	shade.set_shader_parameter(&"corner", first)
+	shade.set_shader_parameter(&"outer_dim", _outer_dim)
 	shade.set_shader_parameter(&"snow", 1.0 if snow else 0.0)
 	shade.set_shader_parameter(&"frozen", 1.0 if frozen else 0.0)
 	shade.set_shader_parameter(&"clouds", clouds)
+	queue_redraw()

@@ -20,6 +20,7 @@ static func capture(screen: FightScreen) -> Dictionary:
 		"plan": field.get_meta(&"plan", {}),
 		"map": screen.map_name,
 		"decor": field.decor_placements.duplicate(true),
+		"surroundings": field.get_meta(FightSurroundings.RECORD, {}).duplicate(true),
 		"weather": int(screen.weather),
 		"soaked": screen.terrain.soaked.map(func(hero: Hero) -> int: return GameState.all_heroes().find(hero)),
 		"options": {"enemy_limit": screen.enemy_limit, "can_flee": screen.can_flee,

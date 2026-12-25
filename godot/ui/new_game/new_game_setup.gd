@@ -117,7 +117,7 @@ func _rule_switch(option: StringName) -> RuleSwitch:
 		if not _filling:
 			_values[switch.get_meta(&"key")] = dsa2
 			_mark_custom()
-			if option in RuleOptions.DEAD_END_OPTIONS:
+			if option in RuleOptions.DEAD_END_OPTIONS or option in RuleOptions.DEPENDENT.values():
 				_fill())
 	_checks.append(switch)
 	return switch
@@ -156,6 +156,8 @@ func _fill() -> void:
 		switch.set_dsa2(bool(_values.get(switch.get_meta(&"key"), false)))
 	for choice in _choices:
 		choice.set_index(int(_values.get(choice.get_meta(&"key"), 0)))
+		var master: StringName = RuleOptions.DEPENDENT.get(choice.option, &"")
+		choice.set_locked(not master.is_empty() and bool(_values.get(Settings.RULES_SECTION + "/" + master, true)))
 	_dead_ends.set_dsa2(RuleOptions.DEAD_END_OPTIONS.all(func(option: StringName) -> bool:
 		return bool(_values.get(Settings.RULES_SECTION + "/" + option, false))))
 	%Weather.select(int(_values.get(RulePresets.SKY_KEY, Settings.SkyStyle.MODERN)))

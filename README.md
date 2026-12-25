@@ -84,7 +84,7 @@ Wetter, Kampf, Magie, Talente, Reise und mehr (Spoiler sind eingeklappt).
 ### Regeln
 
 - **Zahlreiche Fehler und Exploits behoben**, Klassen ausbalanciert (z. B. Druide und Hexe).
-- **Modern oder Original – du entscheidest:** 127 Regelschalter stellen einzelne Spielmechaniken um. Wer Sternenschweif
+- **Modern oder Original – du entscheidest:** 128 Regelschalter stellen einzelne Spielmechaniken um. Wer Sternenschweif
   möglichst wie 1994 spielen will, stellt alle auf „DSA2“.
 
 ## Stand: Version 0.9.1.9 (Beta)

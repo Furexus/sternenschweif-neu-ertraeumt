@@ -263,6 +263,8 @@ var fight_number := -1
 var _restore := {}
 ## Wetter auf dem Kampffeld (A123)
 var weather := FightWeather.Kind.CLEAR
+## Schalter A130 (Umgebung des Bretts, Rand), wie sie gerade gezeigt sind
+var _surroundings_shown: Array = []
 ## Bilder je Sekunde der Laufanimationen (Original-Takt noch nicht ermittelt)
 @export var walk_fps := 8.0
 ## Sekunden je Zwischenrichtung beim Drehen (z. B. Blick nach Osten zwischen NO und SO)
@@ -475,6 +477,10 @@ func _ready() -> void:
 		int(_restore.get("weather", -1)))
 	FightWeather.show_on(battlefield, weather)
 	FightPalette.apply(battlefield, map_name)
+	battlefield.set_meta(&"dressed", true)
+	if not (_restore.get("surroundings", {}) as Dictionary).is_empty():
+		battlefield.set_meta(FightSurroundings.RECORD, _restore.surroundings)
+	_update_surroundings()
 	_path_tile = battlefield.marker_tile("path")
 	_out_of_reach_tile = battlefield.marker_tile("out_of_reach")
 	_attack_from_tile = battlefield.marker_tile("attack_from")
@@ -570,6 +576,18 @@ func _setup_hud() -> void:
 func _place_board() -> void:
 	var area: Control = %BoardArea
 	%Battlefield.position = Vector2(floorf((area.size.x - VIEW_SIZE.x) / 2), area.size.y - VIEW_SIZE.y) + board_offset
+	_update_surroundings()
+
+
+## Umgebung des Bretts (A130) nach den Schaltern; auch mitten im Kampf umzuschalten (`_process`)
+func _update_surroundings() -> void:
+	if battlefield == null or not battlefield.has_meta(&"dressed"):
+		return
+	_surroundings_shown = [Settings.rules.no_fight_extension, Settings.rules.fight_border]
+	var area := Rect2(-%Battlefield.position, (%BoardArea as Control).size)
+	FightWeather.surroundings = area
+	FightSurroundings.update(battlefield, area, FightDecor.themes_here(battlefield, map_name, _travel_landscape()))
+	FightWeather.show_on(battlefield, weather)
 
 
 func _on_skip_input(event: InputEvent) -> void:
@@ -597,6 +615,8 @@ func _place_dice_block(window: DiceWindow) -> void:
 
 ## Ein Würfelblock steht, solange sein Fenster offen ist (die Abläufe öffnen und schließen nur die Fenster)
 func _process(delta: float) -> void:
+	if not _surroundings_shown.is_empty() and _surroundings_shown != [Settings.rules.no_fight_extension, Settings.rules.fight_border]:
+		_update_surroundings()
 	if not calculating:
 		_cover.update(battlefield, delta)
 		_fade.update(battlefield, delta)

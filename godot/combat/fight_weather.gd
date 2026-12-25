@@ -13,6 +13,8 @@ enum Kind { CLEAR, CLOUDS, RAIN, HEAVY_RAIN, SNOW }
 const COUNT := {Kind.RAIN: 100, Kind.HEAVY_RAIN: 200, Kind.SNOW: 140}
 ## Wolkenschatten je Wetter (0–1)
 const SHADOW := {Kind.CLEAR: 0.0, Kind.CLOUDS: 1.0, Kind.RAIN: 0.7, Kind.HEAVY_RAIN: 0.9, Kind.SNOW: 0.35}
+## Höchstens so viele Teilchen mehr, wenn die Umgebung des Bretts mit im Bild ist
+const MAX_MORE := 4.0
 ## So hoch über den Feldern beginnt der Niederschlag (Pixel)
 const HEIGHT := 92.0
 ## Verschneites Feld bei trockenem Wetter: so oft schneit es trotzdem (Prozent)
@@ -31,6 +33,9 @@ static var forced_snow := -1
 var kind := Kind.CLEAR
 var _spots: PackedVector2Array = []
 var _time := 0.0
+## Zahl der Teilchen; sichtbarer Bereich mit der Umgebung des Bretts (`FightSurroundings`)
+var _count := 0
+static var surroundings := Rect2()
 var _sound: AudioStreamPlayer
 
 
@@ -81,6 +86,15 @@ func _start(scene: FightScene, weather: Kind) -> void:
 		var at := FightFigure.cell_to_board(FightScene.to_field(cell))
 		if view.has_point(at):   # manche Bretter haben Felder jenseits des Bildausschnitts
 			_spots.append(at)
+	_count = COUNT.get(kind, 0)
+	if scene.has_node(FightSurroundings.NAME):   # A130: es regnet auch rings um das Brett
+		var inside := maxi(_spots.size(), 1)
+		var board_set := {}
+		for field in scene.board_fields():
+			board_set[field] = true
+		for field in FightSurroundings.outer_fields(surroundings, board_set):
+			_spots.append(FightFigure.cell_to_board(field))
+		_count = roundi(_count * minf(float(_spots.size()) / inside, MAX_MORE))
 	var ground := scene.get_node("%Ground") as FightGround
 	ground.fields = scene.board_fields()
 	ground.clouds = SHADOW[kind]
@@ -131,7 +145,7 @@ func _spot(i: int, fall: int) -> Vector2:
 
 
 func _draw_rain() -> void:
-	for i in COUNT[kind]:
+	for i in _count:
 		var speed := 1.9 + SpellEffect.pick(i, 4) * 0.6
 		var t := _time * speed + SpellEffect.pick(i, 5) * 7.0
 		var foot := _spot(i, int(t))
@@ -150,7 +164,7 @@ func _draw_rain() -> void:
 
 
 func _draw_snow() -> void:
-	for i in COUNT[kind]:
+	for i in _count:
 		var speed := 0.20 + SpellEffect.pick(i, 4) * 0.12
 		var t := _time * speed + SpellEffect.pick(i, 5) * 7.0
 		var foot := _spot(i, int(t))

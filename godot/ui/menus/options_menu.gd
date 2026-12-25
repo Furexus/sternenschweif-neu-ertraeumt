@@ -373,6 +373,7 @@ func _fill() -> void:
 		var choice := (row.get_child(0) if row is MarginContainer else row) as RuleChoice
 		if choice != null:
 			choice.set_index(int(Settings.rules.get(choice.option)))
+			choice.set_locked(Settings.rules.is_locked(choice.option))
 		var spin := row.get_node_or_null("Percent") as SpinBox
 		if spin != null:
 			spin.set_value_no_signal(Settings.rules.income_percent)

@@ -2,7 +2,9 @@ shader_type canvas_item;
 // Boden des Kampffelds (FightGround): je Feld eine Art (fields.r) und ob es zum Brett gehört (fields.g). Ufer und Wegränder
 // entstehen aus einer weichen Verteilung über die Nachbarfelder, gezeichnet wird in ganzen Bildpunkten und festen Farbstufen.
 
-uniform sampler2D fields : filter_nearest, repeat_disable;
+uniform sampler2D fields : filter_nearest, repeat_disable;   // b = außerhalb des Bretts (FightSurroundings)
+uniform ivec2 corner = ivec2(-1);   // Feld im ersten Bildpunkt von fields
+uniform float outer_dim = 1.0;     // Helligkeit außerhalb des Bretts
 uniform float snow = 0.0;
 uniform float frozen = 0.0;   // Wasser als Eis, Löcher (Art 6) bleiben offen
 uniform float clouds = 0.0;   // Stärke der ziehenden Wolkenschatten
@@ -25,7 +27,7 @@ float noise(vec2 p) {
 
 ivec2 field(ivec2 cell) {
 	ivec2 size = textureSize(fields, 0);
-	vec4 v = texelFetch(fields, clamp(cell + ivec2(1), ivec2(0), size - ivec2(1)), 0);
+	vec4 v = texelFetch(fields, clamp(cell - corner, ivec2(0), size - ivec2(1)), 0);
 	return ivec2(int(v.r * 255.0 + 0.5), int(v.g + 0.5));
 }
 
@@ -178,6 +180,9 @@ void fragment() {
 			}
 		}
 		color.rgb *= mix(0.62, 1.0, smoothstep(0.0, 95.0, px.y));   // hinten dunkler wie der Boden des Originals
+		if (texelFetch(fields, here - corner, 0).b > 0.5) {
+			color.rgb *= outer_dim * mix(0.45, 1.0, smoothstep(-130.0, 0.0, px.y));
+		}
 	}
 	COLOR = color;
 }

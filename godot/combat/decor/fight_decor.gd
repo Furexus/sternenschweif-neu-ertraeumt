@@ -128,7 +128,7 @@ static func _json(path: String) -> Dictionary:
 
 ## Dekoration beim Kampfbeginn: Schalter A122, Zufallskämpfe neu würfeln, gespeicherte Kämpfe wie gespeichert.
 ## `travel_landscape`: Landschaft der Reise (`TravelRoute.LANDSCAPE_IDS`) oder leer; `enabled`: Schalter A122 modern; `place`: feste
-## Plätze eines Ereignisses ([[Name, x, y], …], Kampfknoten `decor_place`), der Rest des Bretts wird darum herum neu verteilt
+## Plätze eines Ereignisses ([[Name, x, y], …], Kampfknoten `decor_place`), der Rest des Bretts wird darum herum verteilt, bei festen Kämpfen immer gleich
 static func setup(scene: FightScene, map_name: String, travel_landscape: String, enabled: bool,
 		saved: Dictionary, place: Array = []) -> void:
 	if not saved.is_empty():
@@ -146,7 +146,9 @@ static func setup(scene: FightScene, map_name: String, travel_landscape: String,
 	var dry := Settings.rules.no_fight_water
 	if scene.shuffle_decor or scene.has_meta(&"plan") or not place.is_empty():
 		clear(scene)
-		apply(scene, plan(scene, themes, randi(), place, snow, dry))
+		# Ereignisse mit festen Plätzen sind feste Kämpfe: jedes Mal dieselbe Verteilung
+		var number := randi() if scene.shuffle_decor or scene.has_meta(&"plan") else hash([scene.fight_id, place])
+		apply(scene, plan(scene, themes, number, place, snow, dry))
 	elif not scene.decor_placements.is_empty() and (snow or dry and has_water(scene.decor_placements)):
 		# feste Bretter: mit Schnee bzw. ohne Wasser (A129) neu verteilt, immer gleich
 		clear(scene)

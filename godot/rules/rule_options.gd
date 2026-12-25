@@ -20,6 +20,8 @@ enum EolanBetrayal { ORIGINAL, GAME_OVER, MODERN }
 enum Gardianum { ORIGINAL, GLOBAL, MODERN }
 ## A123: Wetter auf dem Kampffeld
 enum BoardWeather { ORIGINAL, SNOW_ONLY, MODERN }
+## A130: woran man erkennt, wo das erweiterte Kampffeld endet
+enum FightBorder { DIMMED, LINE, BOTH }
 
 ## Schalter, die bei „Empfohlen“ auf DSA2 bleiben (Spielbalance, keine Fehler)
 const RECOMMENDED_DSA2: Array[StringName] = [&"hero_attack_bonus", &"attack_base_from_parry_formula",
@@ -55,6 +57,11 @@ const DEAD_END_OPTIONS: Array[StringName] = [&"phex_offering_no_hint", &"tiefhus
 	&"leather_lost_locks_stairs", &"kobold_closed_chamber", &"lizards_never_forgive", &"orc_camp_no_warning"]
 ## Schalter, die (noch) niemand im Spiel sieht: nicht in `option_names` (Oberfläche, Voreinstellungen, Einstellungsdatei)
 const HIDDEN_OPTIONS: Array[StringName] = [&"npc_secrets_hidden"]
+## Experimentelle Schalter: Jede Voreinstellung lässt sie auf DSA2, einschalten muss man sie selbst. „Empfohlen“ und „Regelwerk“ gelten
+## auch dann noch, wenn einer davon modern steht
+const EXPERIMENTAL: Array[StringName] = [&"no_fight_extension"]
+## Stufenschalter, die nur mit einem anderen Schalter auf „Modern“ wirken (sonst gesperrt); keine Voreinstellung stellt sie um
+const DEPENDENT := {&"fight_border": &"no_fight_extension"}
 ## Name des Sammelschalters in `LABELS`/`SIDES` (kein Schalter dieses Skripts)
 const DEAD_ENDS := &"dead_ends"
 ## Regelvarianten mit mehr als zwei Stufen (Zahl statt Schalter; Oberfläche `RuleChoice`): je Stufe [kurzer Name,
@@ -75,6 +82,11 @@ const CHOICES := {  # TR
 		["Nur Schnee", "Im Winter liegt auf Kampffeldern in der Landschaft Schnee. Es regnet und schneit aber nicht."],
 		["Modern", "Regen und Schneeflocken fallen auf das Kampffeld, Wolken werfen Schatten auf den Boden, und im Winter liegt draußen Schnee – je nachdem, wie das Wetter gerade ist."],
 	],
+	&"fight_border": [
+		["Abgedunkelt", "Was nicht mehr zum Kampffeld gehört, ist dunkler."],
+		["Rote Linie", "Eine rote Linie fasst das Kampffeld ein, die Umgebung bleibt hell."],
+		["Beides", "Eine rote Linie fasst das Kampffeld ein, und die Umgebung ist dunkler."],
+	],
 }
 
 ## A1: Helden bekommen im Nahkampf +4 auf jede Attacke (KAMPF.md 11.2).
@@ -86,6 +98,11 @@ const CHOICES := {  # TR
 ## A123 (Nutzerwunsch 22.12.2026, drei Stufen): Kein Wetter auf dem Kampffeld. „Nur Schnee“: im Winter verschneite Dekoration
 ## und Schnee am Boden. „Modern“: dazu Regen, Schneefall und Wolkenschatten (`FightWeather`).
 @export var fight_weather := BoardWeather.MODERN
+## A130 (Nutzerwunsch 25.12.2026, experimentell): Das Kampffeld steht als Ausschnitt vor dem Sternenhimmel. Modern: Boden und Dekoration
+## laufen ringsum weiter und füllen das Bild (`FightSurroundings`), begehbar bleibt nur das Brett. Reine Anzeige.
+@export var no_fight_extension := true
+## A130: Rand des erweiterten Kampffelds
+@export var fight_border := FightBorder.DIMMED
 ## A101 (Nutzerwunsch 20.12.2026): Blitz (Heldenspruch 49) gelingt immer, ohne Zauberprobe. Modern: Zauberprobe auf KL/IN/GE
 ## wie jeder andere Spruch; misslingt sie, kostet er die halben AE.
 @export var lightning_no_probe := false
@@ -550,7 +567,7 @@ const CHOICES := {  # TR
 ## Voreinstellung; steht ebenfalls im Abschnitt `rules`)
 @export_range(1, 100) var income_percent := 25
 ## Zahlenwerte neben den Schaltern (gespeichert wie diese)
-const VALUE_NAMES: Array[StringName] = [&"income_percent", &"eolan_betrayal", &"gardianum", &"fight_weather"]
+const VALUE_NAMES: Array[StringName] = [&"income_percent", &"eolan_betrayal", &"gardianum", &"fight_weather", &"fight_border"]
 
 
 ## Themen und Unterthemen der Schalter (Nutzerwunsch 20.11.2026) für den Startbildschirm und das Optionsmenü:
@@ -565,7 +582,8 @@ const CATEGORIES: Array = [  # TR
 			&"confusion_minus_two", &"skelettarius_fifteen_ae"]],
 		["Heilkunde", [&"healing_arts_original"]],
 		["Gegner", [&"original_ai", &"fled_enemies_no_ap"]],
-		["Kampffeld", [&"no_new_decorations", &"no_fight_water", &"fight_weather", &"ice_never_breaks", &"no_fight_pickup"]],
+		["Kampffeld", [&"no_new_decorations", &"no_fight_water", &"fight_weather", &"ice_never_breaks", &"no_fight_pickup",
+			&"no_fight_extension", &"fight_border"]],
 	]],
 	["Proben und Würfel", [
 		["Erfolg und Misserfolg", [&"no_double_one_success", &"no_single_one_success", &"zero_result_success"]],
@@ -723,6 +741,8 @@ const LABELS := {  # TR
 	&"no_new_decorations": "Neue Dekorationen",
 	&"no_fight_water": "Wasser auf Kampffeldern",
 	&"fight_weather": "Wettereffekte im Kampf",
+	&"no_fight_extension": "Erweiterte Kampffelder (experimentell)",
+	&"fight_border": "Rand der erweiterten Kampffelder",
 	&"ice_never_breaks": "Wasser als Eis im Winterkampf",
 	&"no_tavern_brawls": "Tavernenraufereien",
 	&"no_pack_donkey": "Packesel",
@@ -872,6 +892,9 @@ const SIDES := {  # TR
 	&"no_fight_water": [
 		"Auf den Kampffeldern gibt es keine neuen Bäche, Teiche und Sumpflöcher. Die übrigen neuen Dekorationen bleiben.",
 		"Bäche, Teiche und Sumpflöcher liegen auf manchen Kampffeldern im Weg: Wer hineingeht, muss schwimmen können. Das gilt nur, wenn auch „Neue Dekorationen“ modern eingestellt ist."],
+	&"no_fight_extension": [
+		"Das Kampffeld liegt wie im Original als Ausschnitt vor dem Sternenhimmel.",
+		"Die Landschaft geht rings um das Kampffeld weiter und füllt das ganze Bild, mit passenden Häusern, Bäumen, Felsen und Gegenständen. Am Kampf ändert das nichts: Betreten lassen sich nur die Felder von vorher. Experimentell – keine Voreinstellung schaltet das ein."],
 	&"no_broom_flight": [
 		"Auch eine Hexe muss über Gruben springen, durch Furten waten, über Eis balancieren und klettern wie alle anderen.",
 		"Trägt eine Hexe ihren Hexenbesen bei sich, fliegt sie über Gruben, Wasser, Eis, Geröll und Kletterstellen hinweg – ohne Probe."],
@@ -1232,6 +1255,8 @@ const IDS := {
 	&"no_new_decorations": "A122",
 	&"no_fight_water": "A129",
 	&"fight_weather": "A123",
+	&"no_fight_extension": "A130",
+	&"fight_border": "A130",
 	&"ice_never_breaks": "A124",
 	&"no_fight_pickup": "A125",
 	&"no_tavern_brawls": "A126",
@@ -1308,21 +1333,33 @@ func apply_preset(which: Preset) -> void:
 	if which == Preset.CUSTOM:
 		return
 	for name in option_names():
-		set(name, which == Preset.DSA2 or which == Preset.RECOMMENDED and name in RECOMMENDED_DSA2)
-	for name: StringName in CHOICES:
+		set(name, which == Preset.DSA2 or name in EXPERIMENTAL or which == Preset.RECOMMENDED and name in RECOMMENDED_DSA2)
+	for name: StringName in _preset_choices():
 		set(name, 0 if which == Preset.DSA2 else (CHOICES[name] as Array).size() - 1)
+
+
+## Stufenschalter, die zu den Voreinstellungen gehören
+func _preset_choices() -> Array:
+	return CHOICES.keys().filter(func(name: StringName) -> bool: return not DEPENDENT.has(name))
+
+
+## Wirkt der Schalter gerade nicht, weil ein anderer auf „DSA2“ steht (`DEPENDENT`)?
+func is_locked(option: StringName) -> bool:
+	return DEPENDENT.has(option) and bool(get(DEPENDENT[option]))
 
 
 ## Welcher Voreinstellung die Schalter gerade entsprechen
 func preset() -> Preset:
-	var values := option_names().map(func(name: StringName) -> bool: return get(name))
-	var choices_original := CHOICES.keys().all(func(name: StringName) -> bool: return int(get(name)) == 0)
-	var choices_modern := CHOICES.keys().all(func(name: StringName) -> bool:
+	var names := option_names().filter(func(name: StringName) -> bool: return not name in EXPERIMENTAL)
+	var values := names.map(func(name: StringName) -> bool: return get(name))
+	var experiments := EXPERIMENTAL.any(func(name: StringName) -> bool: return not get(name))
+	var choices_original := _preset_choices().all(func(name: StringName) -> bool: return int(get(name)) == 0)
+	var choices_modern := _preset_choices().all(func(name: StringName) -> bool:
 		return int(get(name)) == (CHOICES[name] as Array).size() - 1)
-	if not values.has(false) and choices_original:
+	if not values.has(false) and choices_original and not experiments:
 		return Preset.DSA2
 	if not values.has(true) and choices_modern:
 		return Preset.RULEBOOK
-	if values == option_names().map(func(name: StringName) -> bool: return name in RECOMMENDED_DSA2) and choices_modern:
+	if values == names.map(func(name: StringName) -> bool: return name in RECOMMENDED_DSA2) and choices_modern:
 		return Preset.RECOMMENDED
 	return Preset.CUSTOM
