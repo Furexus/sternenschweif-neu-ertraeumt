@@ -15,7 +15,7 @@ Ready-made packages are available under [Releases](https://github.com/Furexus/st
 
 - **Sleeping and travelling are faster:** sleeping three times, travelling twice as fast as before.
 - **Inventory:** wooden buttons instead of the yellow arrows, also on the loot tray and for the pack donkey.
-- **Sound effects** are 3 dB louder. Music and speech stay as they were.
+- **Ambient sounds** (weather, towns, dungeons, buildings) are 3 dB louder. Everything else stays as it was.
 - **Battlefield:** trees and walls no longer stick out past the left and right edges of the picture.
 - **New game:** more space between the questions.
 - **Portraits** of Melina and Arva von Harben touched up.
