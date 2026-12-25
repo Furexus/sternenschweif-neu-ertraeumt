@@ -25,6 +25,9 @@ extends Node
 ## Zufallsereignisse und Auslöser „ganze Karte“ (aus in den Prüfszenen)
 static var random_enabled := not Array(OS.get_cmdline_args()).any(
 	func(arg: String) -> bool: return arg.begins_with("res://tests/"))
+## Kam das laufende bzw. letzte Ereignis von einem Auslöser „ganze Karte“ (Straßenereignis)? Auch solange der Laden
+## offen ist, den es geöffnet hat
+static var whole_map_event := false
 ## Ereignis-ID → [Datei, Chance in Prozent] (einmal gelesen)
 static var _flows := {}
 
@@ -215,8 +218,11 @@ func _run(trigger: EventTrigger, field: Vector2i) -> void:
 	runner.temp["tmp_x"] = field.x
 	runner.temp["tmp_y"] = field.y
 	busy = true
+	whole_map_event = trigger.whole_map
 	await runner.run()
 	busy = false
+	whole_map_event = whole_map_event and BuildingScreen.current != null and is_instance_valid(BuildingScreen.current) \
+			and BuildingScreen.current.visible
 	await _check_group()
 
 

@@ -1035,6 +1035,7 @@ func walk_to(target: Vector2i) -> bool:
 		if stuck >= 20:
 			break
 		var previous := player.field
+		var walked_map := GameState.active().map
 		for field in path:
 			# unterwegs geht der Bot an Häusern und Brettern vorbei wie ein Spieler (Menüs ohne Vorgabe abbrechen); der
 			# letzte Schritt gilt dem Ziel (Blick auf das Haus, das `klopfe` meint)
@@ -1049,8 +1050,16 @@ func walk_to(target: Vector2i) -> bool:
 			# Ein Ereignis hat die Gruppe versetzt (anderer Ort, anderes Feld, Gebäude): Der Schritt endet hier wie
 			# für einen Spieler, der danach neu entscheidet; das Drehbuch prüft den Ort mit `erwarte`
 			var moved := now == null or not is_instance_valid(map) or GameState.active().map != map.map or in_building()
+			# Laden oder Kampf aus einem Ereignis: Die Karte ist neu geladen, die Gruppe steht aber, wo sie hinwollte
+			if reached and in_building() and LocationEvents.whole_map_event:
+				LocationEvents.whole_map_event = false
+				BuildingScreen.current.leave()   # Laden eines Straßenereignisses (Hehler): weitergehen
+				await _idle()
+			if reached and moved and not in_building() and _map() != null and GameState.active().map == walked_map:
+				break   # mit der neuen Karte weiter planen
 			if moved or (not reached and now.field != previous):
-				_log("       ein Ereignis hat die Gruppe versetzt: %s %s" % [GameState.active().map, GameState.active().field])
+				_log("       ein Ereignis hat die Gruppe versetzt: %s %s (vorher %s, Ziel des Schritts %s)" % [
+					GameState.active().map, GameState.active().field, previous, field])
 				return true
 			if not reached:
 				break   # versperrt: neu planen
@@ -1192,22 +1201,33 @@ func knock(target: Vector2i) -> bool:
 		# Eine Treppe nimmt die Gruppe erst beim Schritt auf sie zu (19.12.2026), nicht schon beim Hinschauen
 		var stairs := _map().objects_at(target).any(func(object: Object) -> bool: return object is Stairs)
 		if _player().facing == direction and not stairs:
-			if ui.lines.size() > seen:
+			# Ein Fenster unterwegs kann auch ein Straßenereignis gewesen sein: Nur wenn am Ziel überhaupt etwas beim
+			# Hinschauen auslöst, ist es erledigt
+			if ui.lines.size() > seen and _look_target(target, direction):
 				return await _settle()   # beim Ankommen schon ausgelöst (Blick auf Truhe, Hebel …)
 			await face((direction + 1) % 4)   # Blickauslöser melden sich nur beim Hinwenden: kurz abwenden
+		var before := ui.lines.size()
 		if not await face(direction):
 			if _moved(from, start_map):
 				return await _settle()   # der Blick hat schon ausgelöst und die Gruppe versetzt
 			return _fail("kann sich nicht nach %s wenden" % target)
 		if _moved(from, start_map):
 			return await _settle()   # Blickauslöser (z. B. die Portalwachen FK1) hat die Gruppe schon versetzt
+		LocationEvents.whole_map_event = false   # ab hier antwortet das Ziel, nicht mehr die Straße
 		_player().command(&"ui_up")
 		if not await _idle():
 			return false
-		if ui.lines.size() > seen or _moved(from, start_map):
+		if ui.lines.size() > before or _moved(from, start_map):
 			return await _settle()
 		_log("       klopfe %s von %s: nichts, nächste Seite" % [target, from])
 	return true
+
+
+## Löst auf `target` schon der Blick etwas aus (Ereignis, Truhe, Feldobjekt)?
+func _look_target(target: Vector2i, direction: int) -> bool:
+	var map := _map()
+	return map != null and (map.chest_at(target) != null or not map.objects_at(target).is_empty()
+		or not map.event_triggers(EventTrigger.LOOK, target, direction).is_empty())
 
 
 ## Steht die Gruppe nicht mehr auf `from` in der Karte `start_map` (Treppe, Ereignis, Gebäude)? Nach einer Treppe kann

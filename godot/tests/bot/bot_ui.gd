@@ -50,6 +50,7 @@ var net_watching := false
 
 ## Ein neuer Drehbuchschritt beginnt
 func new_step() -> void:
+	LocationEvents.whole_map_event = false
 	_menu_counts.clear()
 	_window_counts.clear()
 
@@ -77,7 +78,23 @@ func _pick(count: int, enabled: Callable = func(_i: int) -> bool: return true) -
 
 # --- Ereignisse ----------------------------------------------------------------------------------------------------
 
-func show_text(title: String, text: String, _image: Dictionary, options: Array, cancelable: bool) -> int:
+func show_text(title: String, text: String, image: Dictionary, options: Array, cancelable: bool) -> int:
+	return _keep_answers(_show_text.bind(title, text, image, options, cancelable))
+
+
+## Ein Straßenereignis (Auslöser „ganze Karte“) kommt dem Drehbuch nur in die Quere: Es verbraucht keine der Antworten,
+## die auf das eigentliche Ziel warten
+func _keep_answers(ask: Callable) -> Variant:
+	if not LocationEvents.whole_map_event or answers.is_empty():
+		return ask.call()
+	var kept := answers.duplicate()
+	answers.clear()
+	var result: Variant = ask.call()
+	answers.assign(kept)
+	return result
+
+
+func _show_text(title: String, text: String, _image: Dictionary, options: Array, cancelable: bool) -> int:
 	_note("Fenster", (title + " – " if not title.is_empty() else "") + text)
 	# Ein Menü, das sich wiederholt, bis man abbricht (Relief, Rattenloch …): beim dritten Mal ohne Vorgabe wie ein Spieler
 	# abbrechen statt ewig dieselbe Antwort zu geben
@@ -175,6 +192,10 @@ func _named(options: Array, menu: bool) -> int:
 
 
 func ask_number(text: String, minimum: int, maximum: int) -> int:
+	return _keep_answers(_ask_number.bind(text, minimum, maximum))
+
+
+func _ask_number(text: String, minimum: int, maximum: int) -> int:
 	_note("Zahl", text)
 	if not answers.is_empty() and not answers[0] is String:
 		return clampi(int(answers.pop_front()), minimum, maximum)
