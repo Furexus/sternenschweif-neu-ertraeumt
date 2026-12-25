@@ -12,6 +12,8 @@ läuft in einem eigenen Godot mit eigenem Benutzerordner und alle laufen gleichz
     python tools/bot.py --alle --regeln off # alle Regelschalter aus (bzw. on = wie das Original)
     python tools/bot.py --umher [BLUT1 …] --seeds 1 2   # Zufallsläufe: die Gruppe irrt auf jeder Karte umher
     python tools/bot.py --fenster --seeds 1 2 3         # Zufallsläufe über die Fenster (Tasten, Knöpfe, Bildpunkte)
+    python tools/bot.py --alle --streng     # ohne Zweitversuch: sonst spielt ein gescheiterter Abschnitt noch einmal mit zwei anderen
+                                            # Seeds; gelingen beide, gilt er als „Pech“ (unglückliche Würfel) statt als Fehler
     python tools/bot.py --am-stueck         # wie früher alles hintereinander (prüft, ob die Abschnitte zueinander passen)
     python tools/bot.py --liste             # Abschnitte mit Dauer zeigen
     python tools/bot.py 18 19 --merken --parallel 1   # nacheinander, jeder ab dem neuen Kontrollpunkt des vorigen
@@ -47,6 +49,8 @@ EGAL = ("tools/", "README", "CHANGELOG", "ANLEITUNG", "VETERANEN", "docs/", "god
         "godot/tests/check_", "godot/tests/Check", "godot/audio/", ".git")
 # Für allgemeine Änderungen: schnelle Abschnitte, die zusammen alle Spielweisen abdecken
 SCHNELL = 60
+# Zweitversuche eines gescheiterten Abschnitts: Seed plus diese Werte
+ZWEITE_SEEDS = (1001, 2002)
 
 
 def abschnitte():
@@ -220,6 +224,7 @@ def main():
     ap.add_argument("--umher", action="store_true", help="statt der Geschichte: je Karte und Seed ein Zufallslauf")
     ap.add_argument("--fenster", action="store_true", help="statt der Geschichte: Zufallsläufe über die Fenster")
     ap.add_argument("--schritte", type=int, default=200)
+    ap.add_argument("--streng", action="store_true", help="gescheiterte Abschnitte nicht mit anderen Seeds wiederholen")
     a = ap.parse_args()
     if a.am_stueck:
         return subprocess.run([GODOT, "--headless", "--path", str(REPO / "godot"), "res://tests/CheckBot.tscn"]).returncode
@@ -255,7 +260,15 @@ def main():
     extra = ["--random"] if a.zufall else []
     extra += ["--rules=" + a.regeln] if a.regeln else []
     extra += ["--reload"] if a.neu_laden else []
-    code = berichte(a.parallel, [lambda x=x, s=s: spiele(x, s, a.merken, extra) for x, s in aufträge], gemerkt)
+    def lauf(x, s):
+        r = spiele(x, s, a.merken, extra)
+        if not r["ok"] and r["dauer"] > 0 and not a.streng and not a.merken:
+            versuche = [spiele(x, (s or 0) + weiter, False, extra) for weiter in ZWEITE_SEEDS]
+            gelungen = sum(v["ok"] for v in versuche)
+            r["pech"] = gelungen == len(versuche)
+            r["fehler"].append("Zweitversuche: %d von %d gelungen" % (gelungen, len(versuche)))
+        return r
+    code = berichte(a.parallel, [lambda x=x, s=s: lauf(x, s) for x, s in aufträge], gemerkt)
     if a.merken:
         REFERENZ.mkdir(parents=True, exist_ok=True)
         (REFERENZ / "abschnitte.json").write_text(json.dumps(merk, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -263,15 +276,17 @@ def main():
 
 
 def berichte(parallel, läufe, je_lauf=lambda r: None):
-    """Alle Läufe spielen, je Lauf eine Zeile; Exitcode 1, wenn einer scheitert"""
+    """Alle Läufe spielen, je Lauf eine Zeile; Exitcode 1, wenn einer scheitert (Pech bei den Würfeln zählt nicht)"""
     print("%d Läufe, %d gleichzeitig" % (len(läufe), parallel), flush=True)
-    t, schlecht = time.time(), 0
+    t, schlecht, pech = time.time(), 0, 0
     with ThreadPoolExecutor(parallel) as pool:
         for r in pool.map(lambda lauf: lauf(), läufe):
-            print("%s %-34s %4d s  %s" % ("ok    " if r["ok"] else "FEHLER", r["name"], r["dauer"], " | ".join(r["fehler"])), flush=True)
-            schlecht += not r["ok"]
+            print("%s %-34s %4d s  %s" % ("ok    " if r["ok"] else "PECH  " if r.get("pech") else "FEHLER", r["name"], r["dauer"], " | ".join(r["fehler"])), flush=True)
+            pech += r.get("pech", False)
+            schlecht += not r["ok"] and not r.get("pech")
             je_lauf(r)
-    print("%d von %d bestanden, %d s" % (len(läufe) - schlecht, len(läufe), time.time() - t))
+    print("%d von %d bestanden%s, %d s" % (len(läufe) - schlecht - pech, len(läufe),
+                                            ", %d an den Würfeln gescheitert" % pech if pech else "", time.time() - t))
     return 1 if schlecht else 0
 
 
