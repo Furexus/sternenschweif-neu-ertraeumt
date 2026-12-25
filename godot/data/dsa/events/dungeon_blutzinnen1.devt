@@ -121,7 +121,7 @@
   {
    "id": "blut1.BZ1-3",
    "title": "BZ1-3 · Strohlager",
-   "notes": "Eingesaut: der genannte Held CH −1 für einen Tag, höchstens einmal am Tag für die ganze Gruppe (Zähler blut1_dirtied_today wird von Godot täglich zurückgesetzt).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
+   "notes": "Eingesaut: der genannte Held CH −1 für einen Tag, höchstens einmal am Tag für die ganze Gruppe (24 Stunden, Zeitgeber blut1_dirtied).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
    "next_ids": {
     "select_hero": 2,
     "text": 11,
@@ -130,7 +130,7 @@
     "set_flag": 6,
     "receive_item": 4,
     "mc": 1,
-    "counter": 2
+    "timer": 2
    },
    "nodes": {
     "start": {
@@ -622,21 +622,19 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut1_dirtied_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut1_dirtied",
+       "value": false
       }
      ],
      "next": {
-      "true": "counter_1"
+      "true": "timer_1"
      }
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut1_dirtied_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut1_dirtied",
+     "minutes": "1440",
      "next": {
       "out": "effect_4"
      }
@@ -775,21 +773,19 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut1_dirtied_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut1_dirtied",
+       "value": false
       }
      ],
      "next": {
-      "true": "counter_2"
+      "true": "timer_2"
      }
     },
-    "counter_2": {
-     "type": "counter",
-     "counter": "blut1_dirtied_today",
-     "op": "set",
-     "value": 1,
+    "timer_2": {
+     "type": "timer",
+     "timer": "blut1_dirtied",
+     "minutes": "1440",
      "next": {
       "out": "effect_5"
      }
@@ -2659,14 +2655,14 @@
   {
    "id": "blut1.BZ1-10-23-11",
    "title": "BZ1-10-23-11 · Brunnen und Tränke",
-   "notes": "Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (Zähler blut1_well_healed_today, täglich zurückgesetzt).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
+   "notes": "Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (24 Stunden, Zeitgeber blut1_well).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
    "next_ids": {
     "text": 2,
     "mc": 1,
     "if": 1,
     "effect": 5,
     "media": 1,
-    "counter": 1
+    "timer": 1
    },
    "nodes": {
     "start": {
@@ -2714,10 +2710,9 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut1_well_healed_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut1_well",
+       "value": false
       }
      ],
      "next": {
@@ -2797,15 +2792,14 @@
       "id": "courage"
      },
      "next": {
-      "out": "counter_1"
+      "out": "timer_1"
      },
      "duration_hours": 0.25
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut1_well_healed_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut1_well",
+     "minutes": "1440",
      "next": {}
     }
    }
@@ -2813,14 +2807,14 @@
   {
    "id": "blut1.BZ1-10-27-25",
    "title": "BZ1-10-27-25 · Brunnen und Tränke",
-   "notes": "Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (Zähler blut1_well_healed_today, täglich zurückgesetzt).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
+   "notes": "Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (24 Stunden, Zeitgeber blut1_well).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
    "next_ids": {
     "text": 2,
     "mc": 1,
     "if": 1,
     "effect": 5,
     "media": 1,
-    "counter": 1
+    "timer": 1
    },
    "nodes": {
     "start": {
@@ -2868,10 +2862,9 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut1_well_healed_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut1_well",
+       "value": false
       }
      ],
      "next": {
@@ -2951,15 +2944,14 @@
       "id": "courage"
      },
      "next": {
-      "out": "counter_1"
+      "out": "timer_1"
      },
      "duration_hours": 0.25
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut1_well_healed_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut1_well",
+     "minutes": "1440",
      "next": {}
     }
    }
@@ -2967,14 +2959,14 @@
   {
    "id": "blut1.BZ1-10-9-28",
    "title": "BZ1-10-9-28 · Brunnen und Tränke",
-   "notes": "Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (Zähler blut1_well_healed_today, täglich zurückgesetzt).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
+   "notes": "Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (24 Stunden, Zeitgeber blut1_well).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 1",
    "next_ids": {
     "text": 2,
     "mc": 1,
     "if": 1,
     "effect": 5,
     "media": 1,
-    "counter": 1
+    "timer": 1
    },
    "nodes": {
     "start": {
@@ -3022,10 +3014,9 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut1_well_healed_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut1_well",
+       "value": false
       }
      ],
      "next": {
@@ -3105,15 +3096,14 @@
       "id": "courage"
      },
      "next": {
-      "out": "counter_1"
+      "out": "timer_1"
      },
      "duration_hours": 0.25
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut1_well_healed_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut1_well",
+     "minutes": "1440",
      "next": {}
     }
    }
@@ -4260,7 +4250,8 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 10
+      "modifier": 10,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -4407,7 +4398,8 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 10
+      "modifier": 10,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -4637,7 +4629,8 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 4
+      "modifier": 4,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -4904,7 +4897,8 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 4
+      "modifier": 4,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -5177,7 +5171,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": -5
+      "modifier": -5,
+      "at_zero": true
      },
      "performer": "all",
      "select_by": null,
@@ -5293,7 +5288,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": -1
+      "modifier": -1,
+      "at_zero": true
      },
      "performer": "all",
      "select_by": null,
@@ -5812,7 +5808,8 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 6
+      "modifier": 6,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -5934,7 +5931,8 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 4
+      "modifier": 4,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -6471,7 +6469,8 @@
      "check": {
       "kind": "attribute",
       "id": "charisma",
-      "modifier": 0
+      "modifier": 0,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -7649,7 +7648,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 2
+      "modifier": 2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -7771,7 +7771,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 0
+      "modifier": 0,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -7841,7 +7842,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 1
+      "modifier": 1,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -7911,7 +7913,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 0
+      "modifier": 0,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -7981,7 +7984,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 1
+      "modifier": 1,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -8051,7 +8055,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 2
+      "modifier": 2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -8121,7 +8126,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 2
+      "modifier": 2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -8191,7 +8197,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 2
+      "modifier": 2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -8261,7 +8268,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 0
+      "modifier": 0,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -8331,7 +8339,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 1
+      "modifier": 1,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -8401,7 +8410,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 0
+      "modifier": 0,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -8475,7 +8485,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 2
+      "modifier": 2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,

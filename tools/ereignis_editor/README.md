@@ -204,7 +204,8 @@ Schlüssel englisch, Texte deutsch. Was nur in einem Regelwerk gilt, ist unten m
 
 **Probe** `{"kind": …, "id": …, "modifier": 0}` – `modifier` positiv = erschwert.
 `kind`: DSA `attribute|skill|spell|combat|negative`, Mireth `attribute|skill|spell|combat|ocean_against`
-(mit `direction: high|low`). DSA optional `add_mr: true` (Magieresistenz als Zuschlag),
+(mit `direction: high|low`). DSA optional `add_mr: true` (Magieresistenz als Zuschlag) und
+`at_zero: true` (auch ein um genau einen Punkt verfehlter Wurf gelingt, Regelvariante A10),
 Mireth optional `ocean_modifier: "<ocean-id>"` auf Talentproben.
 Waffentalente sind keine Probe; stattdessen `combat` – DSA `at_<talent>`/`pa_<talent>`
 (z. B. `at_swords`, `at_bows`), Mireth `attack_<talent>`/`parry_<talent>`/`ranged_<talent>`,
@@ -492,6 +493,7 @@ Bedingungen:
 - `no_group_on` – dungeon_namenloser1
 - `other_groups_here` – dungeon_binge2
 - `party_has_food` – reise_lager
+- `same_hero` – reise_abschnitte
 - `several_groups` – dungeon_namenloser1, dungeon_namenloser3
 - `spell_castable` – dungeon_binge3, dungeon_binge4, dungeon_binge6, dungeon_binge7, dungeon_blutzinnen1, dungeon_blutzinnen2, dungeon_blutzinnen3, dungeon_namenloser1, dungeon_namenloser2, dungeon_phextempel, dungeon_suempfe, gemeinsam, lowangen.dtlk, reise_abschnitte, reise_eigene, reise_punkte, stadt_gashok, stadt_lowangen, stadt_strasse, stadt_tiefhusen
 - `spell_failed` – dungeon_binge4, dungeon_binge7, dungeon_blutzinnen1, dungeon_blutzinnen2, dungeon_blutzinnen3, dungeon_namenloser1, dungeon_phextempel, dungeon_suempfe, lowangen.dtlk, reise_abschnitte, reise_eigene, reise_punkte, stadt_gashok, stadt_lowangen, stadt_strasse

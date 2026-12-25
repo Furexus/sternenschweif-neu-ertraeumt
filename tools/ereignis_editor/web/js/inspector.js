@@ -229,7 +229,8 @@ function checkEditor(holder, key, V) {
   const mod = intInput(c, 'modifier');
   mod.step = V.R.modStep;
   box.append(row($t('Modifikator'), mod), hint(V.R.modHint));
-  if (V.mode === 'dsa' && c.kind !== 'value') box.append(boolInput(c, 'add_mr', $t('Magieresistenz des Helden als Zuschlag (z. B. Gifte, Zauber)'), { structural: false }));
+  if (V.mode === 'dsa' && c.kind !== 'value') box.append(boolInput(c, 'add_mr', $t('Magieresistenz des Helden als Zuschlag (z. B. Gifte, Zauber)'), { structural: false }),
+    boolInput(c, 'at_zero', $t('Auch ein um genau einen Punkt verfehlter Wurf gelingt (Regelvariante A10)'), { structural: false }));
   box.append(row($t('Zuschlag (Formel)'), textInput(c, 'modifier_expr', { placeholder: $t('optional, z. B. reise_a3_event_state*3+5') })),
     hint($t('Wird zum Modifikator addiert: Zahlen, Zählernamen, + − * / ( ), min(), max(), party_size.')));
   if (V.mode === 'mireth' && c.kind === 'skill') box.append(row($t('OCEAN-Einfluss'), selectInput(c, 'ocean_modifier',

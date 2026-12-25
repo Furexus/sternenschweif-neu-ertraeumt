@@ -114,7 +114,7 @@
        "text_ref": [
         {
          "file": "SECTION.LTX",
-         "index": 1
+         "index": 2
         }
        ],
        "requires": null,
@@ -125,7 +125,7 @@
        "text_ref": [
         {
          "file": "SECTION.LTX",
-         "index": 2
+         "index": 1
         }
        ],
        "requires": null,
@@ -133,7 +133,7 @@
       }
      ],
      "next": {
-      "o2": "text_2"
+      "o1": "text_2"
      }
     },
     "text_2": {
@@ -348,7 +348,7 @@
        "text_ref": [
         {
          "file": "SECTION.LTX",
-         "index": 1
+         "index": 2
         }
        ],
        "requires": null,
@@ -359,7 +359,7 @@
        "text_ref": [
         {
          "file": "SECTION.LTX",
-         "index": 2
+         "index": 1
         }
        ],
        "requires": null,
@@ -367,7 +367,7 @@
       }
      ],
      "next": {
-      "o2": "text_8"
+      "o1": "text_8"
      }
     },
     "text_8": {
@@ -17386,7 +17386,8 @@
      "can_flee": true,
      "next": {
       "fled": "text_6"
-     }
+     },
+     "fight_param": 1
     },
     "text_6": {
      "type": "text",
@@ -22822,7 +22823,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -22831,6 +22832,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -22954,6 +22969,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -29079,11 +29108,11 @@
    "title": "A82 · Der verborgene Pfad (Orientierung)",
    "notes": "Misslungen heißt hier Ergebnis < 0 (nicht ≤ 0). Verirrt: `game_travel_location_state` := 0xF9 – die Reise setzt die Gruppe auf Kreuzung 86 zurück und löscht die Route (REISE.md §7).\nDoku: docs/regeln/REISE_EREIGNISSE.md §2",
    "next_ids": {
-    "if": 2,
-    "text": 3,
+    "if": 4,
+    "text": 5,
     "mc": 1,
     "turn_back": 1,
-    "select_hero": 3,
+    "select_hero": 5,
     "hidden_check": 1,
     "set_flag": 1,
     "effect": 1,
@@ -29197,36 +29226,6 @@
      "classes": [],
      "ref": null,
      "next": {
-      "out": "select_hero_2"
-     }
-    },
-    "select_hero_2": {
-     "type": "select_hero",
-     "mode": "best",
-     "by": {
-      "kind": "skill",
-      "id": 28
-     },
-     "exclude_ref": "select_hero_1",
-     "sex": "any",
-     "classes": [],
-     "ref": null,
-     "next": {
-      "out": "select_hero_3"
-     }
-    },
-    "select_hero_3": {
-     "type": "select_hero",
-     "mode": "worst",
-     "by": {
-      "kind": "skill",
-      "id": 28
-     },
-     "exclude_ref": "select_hero_1",
-     "sex": "any",
-     "classes": [],
-     "ref": null,
-     "next": {
       "out": "set_flag_1"
      }
     },
@@ -29235,14 +29234,15 @@
      "check": {
       "kind": "skill",
       "id": 28,
-      "modifier": 6
+      "modifier": 6,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
      "success_rule": "any",
      "next": {
-      "fail": "text_2",
-      "success": "text_3"
+      "fail": "select_hero_2",
+      "success": "select_hero_4"
      },
      "ref": "select_hero_1"
     },
@@ -29252,6 +29252,57 @@
      "value": true,
      "next": {
       "out": "hidden_check_1"
+     }
+    },
+    "effect_1": {
+     "type": "effect",
+     "target": "party",
+     "ref": null,
+     "stat": "hours",
+     "amount": "+12",
+     "next": {
+      "out": "counter_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "game_travel_location_state",
+     "op": "set",
+     "value": 249,
+     "next": {}
+    },
+    "select_hero_2": {
+     "type": "select_hero",
+     "mode": "best",
+     "by": {
+      "kind": "skill",
+      "id": 28
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "same_hero",
+       "args": [
+        "select_hero_2",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_2",
+      "true": "select_hero_3"
      }
     },
     "text_2": {
@@ -29274,24 +29325,73 @@
       "{hero:select_hero_1}"
      ]
     },
-    "effect_1": {
-     "type": "effect",
-     "target": "party",
+    "select_hero_3": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
      "ref": null,
-     "stat": "hours",
-     "amount": "+12",
      "next": {
-      "out": "counter_1"
+      "out": "text_3"
      }
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "game_travel_location_state",
-     "op": "set",
-     "value": 249,
-     "next": {}
-    },
     "text_3": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SECTION2.LTX",
+       "index": 51
+      },
+      {
+       "file": "SECTION2.LTX",
+       "index": 52
+      }
+     ],
+     "next": {
+      "out": "effect_1"
+     },
+     "text_args": [
+      "{hero:select_hero_3}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "select_hero_4": {
+     "type": "select_hero",
+     "mode": "worst",
+     "by": {
+      "kind": "skill",
+      "id": 28
+     },
+     "exclude_ref": null,
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "if_4"
+     }
+    },
+    "if_4": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "engine",
+       "name": "same_hero",
+       "args": [
+        "select_hero_4",
+        "select_hero_1"
+       ],
+       "value": true
+      }
+     ],
+     "next": {
+      "false": "text_4",
+      "true": "select_hero_5"
+     }
+    },
+    "text_4": {
      "type": "text",
      "text_ref": [
       {
@@ -29301,7 +29401,33 @@
      ],
      "next": {},
      "text_args": [
-      "{hero:select_hero_3}",
+      "{hero:select_hero_4}",
+      "{hero:select_hero_1}"
+     ]
+    },
+    "select_hero_5": {
+     "type": "select_hero",
+     "mode": "random",
+     "by": null,
+     "exclude_ref": "select_hero_1",
+     "sex": "any",
+     "classes": [],
+     "ref": null,
+     "next": {
+      "out": "text_5"
+     }
+    },
+    "text_5": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "SECTION2.LTX",
+       "index": 51
+      }
+     ],
+     "next": {},
+     "text_args": [
+      "{hero:select_hero_5}",
       "{hero:select_hero_1}"
      ]
     }
@@ -30386,7 +30512,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -30395,6 +30521,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -30518,6 +30658,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -32016,6 +32170,7 @@
      "next": {
       "won": "set_flag_2"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_1"
     },
     "set_flag_2": {
@@ -32062,6 +32217,7 @@
      "next": {
       "won": "set_flag_4"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_2"
     },
     "set_flag_4": {
@@ -40196,6 +40352,7 @@
      "next": {
       "won": "set_flag_2"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_1"
     },
     "set_flag_2": {
@@ -40242,6 +40399,7 @@
      "next": {
       "won": "set_flag_4"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_2"
     },
     "set_flag_4": {
@@ -45960,7 +46118,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -45969,6 +46127,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -46092,6 +46264,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -54827,7 +55013,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -54836,6 +55022,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -54959,6 +55159,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -56622,7 +56836,8 @@
       "kind": "attribute",
       "id": "strength",
       "modifier": 4,
-      "modifier_expr": "0-(party_size*3-3)"
+      "modifier_expr": "0-(party_size*3-3)",
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -56805,7 +57020,8 @@
      "check": {
       "kind": "attribute",
       "id": "strength",
-      "modifier": 4
+      "modifier": 4,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -56874,7 +57090,8 @@
      "check": {
       "kind": "attribute",
       "id": "strength",
-      "modifier": -2
+      "modifier": -2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -57410,7 +57627,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -57419,6 +57636,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -57542,6 +57773,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -60148,7 +60393,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -60157,6 +60402,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -60280,6 +60539,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -64283,7 +64556,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -64292,6 +64565,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -64415,6 +64702,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -66409,7 +66710,8 @@
       "kind": "attribute",
       "id": "strength",
       "modifier": 3,
-      "modifier_expr": "0-(party_size*3-3)"
+      "modifier_expr": "0-(party_size*3-3)",
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -66592,7 +66894,8 @@
      "check": {
       "kind": "attribute",
       "id": "strength",
-      "modifier": 3
+      "modifier": 3,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -66661,7 +66964,8 @@
      "check": {
       "kind": "attribute",
       "id": "strength",
-      "modifier": -3
+      "modifier": -3,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -69125,7 +69429,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -69134,6 +69438,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -69257,6 +69575,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -70000,7 +70332,8 @@
       "kind": "skill",
       "id": 13,
       "modifier": 0,
-      "modifier_expr": "rs*2+5"
+      "modifier_expr": "rs*2+5",
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -75673,7 +76006,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -75682,6 +76015,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -75805,6 +76152,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -80111,7 +80472,7 @@
     },
     "if_4": {
      "type": "if",
-     "combine": "and",
+     "combine": "or",
      "conditions": [
       {
        "kind": "item",
@@ -80120,6 +80481,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]
@@ -80243,6 +80618,20 @@
         "terms": [
          {
           "item": 5,
+          "count": 1
+         }
+        ]
+       },
+       "value": true,
+       "ref": "select_hero_1"
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 216,
           "count": 1
          }
         ]

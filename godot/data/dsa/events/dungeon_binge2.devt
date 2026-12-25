@@ -1576,7 +1576,7 @@
      "target": "ref",
      "ref": "select_hero_3",
      "stat": "le",
-     "amount": "-1W2",
+     "amount": "-(1W2+2)",
      "next": {
       "out": "effect_8"
      }
@@ -1841,7 +1841,7 @@
      "target": "ref",
      "ref": "select_hero_2",
      "stat": "le",
-     "amount": "-1W2",
+     "amount": "-(1W2+2)",
      "next": {
       "out": "effect_19"
      }
@@ -2314,13 +2314,13 @@
   {
    "id": "binge2.B2-9",
    "title": "B2-9 · Der Altar",
-   "notes": "Münzen in der Altarmulde `binge2_altar_coins_heller` (32 Bit, Start 3530 H). Nehmen: Ingerimm −1000 und Hausverbot in Finsterkoppen (`finster_banned_dwarves_angry`, FK3). Opfern: n Silberstücke (höchstens Gruppengeld/10), Ingerimm +n. Vision nur, wenn der Ringträger verfügbar und kein NPC ist (sonst passiert nach BB47 nichts): der Träger wird abgespalten (eigene Gruppe, wenn die Gruppe größer ist – Knoten „Gruppe teilen“), bis zu drei Runden; die Übrigen können eingreifen. Ohne Unterbrechung: +30 Std. wie Schlaf. Danach werden die Teilgruppen vereint (Knoten „Gruppen vereinen“); beim ersten Mal (`binge2_altar_vision_seen`) +10 AP.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 2",
+   "notes": "Münzen in der Altarmulde `binge2_altar_coins_heller` (32 Bit, Start 3530 H). Nehmen: Ingerimm −1000 und Hausverbot in Finsterkoppen (`finster_banned_dwarves_angry`, FK3). Opfern: n Silberstücke (höchstens Gruppengeld/10), Ingerimm +n. Vision nur, wenn der Ringträger verfügbar und kein NPC ist (sonst passiert nach BB47 nichts): der Träger wird abgespalten (eigene Gruppe, wenn die Gruppe größer ist – Knoten „Gruppe teilen“). Die Übrigen können von der ersten Runde an eingreifen, und die Vision läuft, bis es jemand tut; allein endet sie nach drei Runden. Ohne Unterbrechung: +30 Std. wie Schlaf. Danach werden die Teilgruppen vereint (Knoten „Gruppen vereinen“); beim ersten Mal (`binge2_altar_vision_seen`) +10 AP.\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 2",
    "next_ids": {
     "text": 21,
     "if": 11,
     "mc": 2,
     "effect": 14,
-    "counter": 6,
+    "counter": 7,
     "set_flag": 3,
     "input_number": 2,
     "media": 7,
@@ -2769,7 +2769,7 @@
       }
      ],
      "next": {
-      "out": "counter_4"
+      "out": "if_6"
      },
      "text_args": [
       "{hero:select_hero_1:ihm}",
@@ -2808,17 +2808,8 @@
       }
      ],
      "next": {
-      "false": "text_9",
+      "false": "counter_4",
       "true": "if_8"
-     }
-    },
-    "counter_4": {
-     "type": "counter",
-     "counter": "tmp_round",
-     "op": "add",
-     "value": 1,
-     "next": {
-      "out": "if_6"
      }
     },
     "text_9": {
@@ -2880,6 +2871,15 @@
       "false": "text_9"
      }
     },
+    "counter_4": {
+     "type": "counter",
+     "counter": "tmp_round",
+     "op": "add",
+     "value": 1,
+     "next": {
+      "out": "if_7"
+     }
+    },
     "if_8": {
      "type": "if",
      "combine": "and",
@@ -2888,28 +2888,13 @@
        "kind": "counter",
        "counter": "tmp_round",
        "op": "==",
-       "value": 1
+       "value": 0
       }
      ],
      "next": {
       "true": "text_11",
       "false": "text_12"
      }
-    },
-    "text_11": {
-     "type": "text",
-     "text_ref": [
-      {
-       "file": "BINGE2.LTX",
-       "index": 64
-      }
-     ],
-     "next": {
-      "out": "if_7"
-     },
-     "text_args": [
-      "{hero:select_hero_1}"
-     ]
     },
     "mc_2": {
      "type": "mc",
@@ -2970,6 +2955,30 @@
       "o2": "text_15",
       "o3": "effect_9",
       "o4": "effect_12"
+     }
+    },
+    "text_11": {
+     "type": "text",
+     "text_ref": [
+      {
+       "file": "BINGE2.LTX",
+       "index": 64
+      }
+     ],
+     "next": {
+      "out": "counter_5"
+     },
+     "text_args": [
+      "{hero:select_hero_1}"
+     ]
+    },
+    "counter_5": {
+     "type": "counter",
+     "counter": "tmp_round",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "mc_2"
      }
     },
     "text_12": {
@@ -3124,10 +3133,10 @@
      "stat": "money",
      "amount": "+binge2_altar_coins_heller",
      "next": {
-      "out": "counter_5"
+      "out": "counter_6"
      }
     },
-    "counter_5": {
+    "counter_6": {
      "type": "counter",
      "counter": "binge2_altar_coins_heller",
      "op": "set",
@@ -3176,7 +3185,7 @@
       }
      ],
      "next": {
-      "out": "if_7"
+      "out": "text_17"
      }
     },
     "effect_12": {
@@ -3217,7 +3226,7 @@
      ],
      "next": {
       "out": "if_11",
-      "cancelled": "if_7"
+      "cancelled": "text_8"
      }
     },
     "if_11": {
@@ -3233,7 +3242,7 @@
      ],
      "next": {
       "true": "effect_13",
-      "false": "if_7"
+      "false": "text_8"
      }
     },
     "effect_13": {
@@ -3252,10 +3261,10 @@
      "file": "SOUND",
      "index": 71,
      "next": {
-      "out": "counter_6"
+      "out": "counter_7"
      }
     },
-    "counter_6": {
+    "counter_7": {
      "type": "counter",
      "counter": "binge2_altar_coins_heller",
      "op": "add",
@@ -3272,7 +3281,7 @@
      "amount": "+tmp_offering",
      "god": 11,
      "next": {
-      "out": "if_7"
+      "out": "text_8"
      }
     },
     "text_21": {
@@ -3284,7 +3293,7 @@
       }
      ],
      "next": {
-      "out": "if_7"
+      "out": "text_8"
      }
     }
    }
@@ -3791,7 +3800,7 @@
      "target": "ref",
      "ref": "hidden_check_1",
      "stat": "le",
-     "amount": "-1",
+     "amount": "-2",
      "next": {
       "out": "effect_2"
      }
@@ -4381,7 +4390,7 @@
      "target": "ref",
      "ref": "select_hero_1",
      "stat": "le",
-     "amount": "-1W2",
+     "amount": "-(1W2+2)",
      "next": {
       "out": "if_2"
      }
@@ -4672,7 +4681,7 @@
      "target": "ref",
      "ref": "select_hero_2",
      "stat": "le",
-     "amount": "-1W2",
+     "amount": "-(1W2+2)",
      "next": {
       "out": "if_3"
      }

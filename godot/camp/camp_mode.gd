@@ -702,7 +702,8 @@ func sleep() -> bool:
 			CampLog.line("Lagergefecht %d mit %d Gegnern; schlafend (kommen in Runde 2 aufs Brett): %s" % [fight, limit,
 				_names(sleeping)])
 			CampLog.end("Weiter im Kampf")
-			SceneRouter.fight(fight, {"enemy_limit": limit, "sleeping_heroes": sleeping, "tactics": guards[shift] != null})
+			SceneRouter.fight(fight, {"enemy_limit": limit, "sleeping_heroes": sleeping, "tactics": guards[shift] != null,
+				"fight_param": 1})   # die Gegner beginnen
 			return true
 		await _night_event(guards[shift], _night_tag("camp_night", shift, wake, entered))
 	return await _night_end(wake, entered)

@@ -5,6 +5,28 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.11] – 2026-12-25
+
+Noch einmal gründlich mit dem Original verglichen. Einige Kämpfe und Fallen sind dadurch etwas schwerer, viele Proben etwas leichter.
+
+### Behoben
+
+- **Wer beginnt:** Bei Überfällen auf der Reise, im Lager in der Wildnis und in einigen festen Kämpfen haben wie im Original die Gegner
+  die erste Runde.
+- **Aufstellung:** In rund 20 Kämpfen beginnen Schützen, Zauberer und Anführer weiter hinten statt gleich vor den Helden.
+- **Hindernisse:** Durch Büsche, Bäume, Truhen und Statuen, über Brückenränder und die Brüstung der Empore in der Zwergenbinge kann man nicht
+  mehr hindurchgehen. Truhen öffnet man wie bisher vom Feld davor.
+- **Knapp verfehlt:** An rund 35 weiteren Stellen (Fallgruben, Geheimtüren, Schwimmen, Schleichen …) gilt eine um einen Punkt verfehlte
+  Probe wie im Original als gelungen. Der Schalter dafür steht wie bisher in den Optionen.
+- Zwergenbinge: 13 Fallen und Unfälle richten den vollen Schaden an; nach dem Durchwühlen eines Grabs ohne Axt steht ein untoter Zwerg auf;
+  der Ablauf am Altar, an der Zisterne und am Wasserrad stimmt.
+- Tempel des Namenlosen: Das Fallgitter lässt sich mit einer zweiten Gruppe an den Haken heben. Gibt es keine zweite Gruppe, geht es auch so,
+  damit niemand gefangen ist. Gartengeräte und Krüge verhalten sich wie im Original.
+- Blutzinnen: Brunnen, Schmutz und Gestank wirken nach 24 Stunden wieder, statt nur einmal im ganzen Spiel.
+- Reise: Nach einer Nacht in der Herberge steht das Boot in Svellmia und Norhus weiter zur Wahl, die Fähre in Hilvalla immer. Zum Jagen
+  taugt auch der zweite Speer. An der Burgruine kommt der Tagebucheintrag schon bei der Ankunft.
+- Kvirasim: Nach dem Vorspann sitzt die Gruppe gleich am Tisch, ohne noch einmal nach dem Platz gefragt zu werden.
+
 ## [0.9.1.10] – 2026-12-25
 
 ### Behoben

@@ -468,13 +468,16 @@ class Ereignis:
     def verzweige(self, dimension):
         return self._neu("switch", dimension=dimension)
 
-    def probe(self, art, wert, mod=0, wer="best", nach=None, mod_expr=None, mr=False, regel="any", anzahl=None, ref=None, ohne=None):
-        """Verdeckte Probe. wer: best|worst|all|random_one|random_some|ref; nach = (art, id) für Auswahl."""
+    def probe(self, art, wert, mod=0, wer="best", nach=None, mod_expr=None, mr=False, regel="any", anzahl=None, ref=None, ohne=None, knapp=False):
+        """Verdeckte Probe. wer: best|worst|all|random_one|random_some|ref; nach = (art, id) für Auswahl.
+        knapp = auch ein um genau einen Punkt verfehlter Wurf gilt als gelungen (Regelvariante A10)."""
         chk = {"kind": art, "id": wert, "modifier": mod}
         if mod_expr:
             chk["modifier_expr"] = mod_expr
         if mr:
             chk["add_mr"] = True
+        if knapp:
+            chk["at_zero"] = True
         k = self._neu("hidden_check", check=chk, performer=wer, select_by={"kind": nach[0], "id": nach[1]} if nach else None,
                       success_rule=regel)
         if anzahl:
@@ -716,7 +719,7 @@ class Ereignis:
         return self._neu("counter", **d)
 
     def kampf(self, nr, flucht=True, anzahl=None, param=None, gruppen=None, allein=None, taktik=False):
-        """param = Kampfparameter des Originals (1 = Gegner überraschen, 2 = Gruppe überrascht – Vermutung).
+        """param = Kampfparameter des Originals (wer in der ersten Runde beginnt: 1 Gegner, 2 Helden, sonst Zufall).
         taktik = die Gruppe sieht den Kampf kommen: Kriegskunst und Aufstellung (A97, S-06; mit param 2–4 immer).
         gruppen = dynamische Gegnergruppen (Kampf 171): [(monster, anzahl[, band[, runde[, chance %[, Wurfkennung]]]]), …]."""
         k = self._neu("combat", enemies=str(nr), can_flee=flucht)

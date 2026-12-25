@@ -332,6 +332,7 @@ func _check_effects() -> void:
 	cost = await _cast(mage, 2)
 	_expect(mage.item_at(dagger) == null and cost >= 5 and cost <= 50, "Destructibo zerstört, W(5..50)")
 	mage.set_slot(magical, null)
+	mage.astral_energy = mage.max_astral   # Destructibo kostet bis zu 50 AE
 	var berries := _give(mage, MagicDSA2.SPOILED_BERRY, 3)
 	await _cast(mage, 76)
 	_expect(mage.item_at(berries).item_index == MagicDSA2.GOOD_BERRY and mage.count_at(berries) == 3,

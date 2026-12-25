@@ -124,7 +124,7 @@ func _hidden_check(runner: EventRunner, id: String, node: Dictionary) -> String:
 			var result := EventHeroes.roll(runner, hero, check)
 			runner.values[id] = result
 			results.append(result)
-			var passed_check := GameState.rules.checks.succeeded(result)
+			var passed_check := EventHeroes.succeeded(check, result)
 			var values := dice.stop_recording()
 			(passed if passed_check else failed).append(hero)
 			var resisted := not passed_check if check.get("kind") == "negative" else passed_check
@@ -194,7 +194,7 @@ func _roll_shown(runner: EventRunner, hero: Hero, check: Dictionary, node: Dicti
 	var result := EventHeroes.roll(runner, hero, check)
 	if not id.is_empty():
 		runner.values[id] = result
-	var success := GameState.rules.checks.succeeded(result)
+	var success := EventHeroes.succeeded(check, result)
 	var values := dice.stop_recording()
 	var resisted := not success if check.get("kind") == "negative" else success
 	await runner.ui.show_check(EventHeroes.check_title(hero, check), 20, values, resisted, hidden, _corner(node))

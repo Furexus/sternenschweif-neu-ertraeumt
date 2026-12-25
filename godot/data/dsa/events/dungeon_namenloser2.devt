@@ -1293,7 +1293,8 @@
      "check": {
       "kind": "skill",
       "id": 48,
-      "modifier": 20
+      "modifier": 20,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -1415,7 +1416,8 @@
      "check": {
       "kind": "skill",
       "id": 48,
-      "modifier": 10
+      "modifier": 10,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -1761,23 +1763,23 @@
   {
    "id": "final2.FN2-5-30-3",
    "title": "FN2-5-30-3 · Gartengeräte",
-   "notes": "Ja: Beutesatz 50. Danach Sinnesschärfe +5 des ersten marschfähigen Helden: Bronzeschlüssel (Item 194), einmalig (`final2_garden_tools_key_found`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "notes": "`final2_garden_tools_key_found`: 0 Frage, bei Ja Beutesatz 50 (→ 1); 1 beim nächsten Nachsehen Sinnesschärfe +5 des ersten marschfähigen Helden: Bronzeschlüssel (Item 194, → 2); 2 nur noch FN2.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
    "next_ids": {
     "text": 4,
     "mc": 1,
-    "select_hero": 1,
-    "if": 1,
+    "if": 2,
+    "counter": 2,
     "loot": 1,
+    "select_hero": 1,
     "hidden_check": 1,
-    "receive_item": 1,
-    "set_flag": 1
+    "receive_item": 1
    },
    "nodes": {
     "start": {
      "type": "start",
      "repeat": "always",
      "next": {
-      "out": "text_1"
+      "out": "if_1"
      },
      "where": "Blick auf das Regal (30,3) (Objektcode 0x65/0x66)"
     },
@@ -1810,8 +1812,40 @@
       }
      ],
      "next": {
-      "o1": "loot_1"
+      "o1": "counter_1"
      }
+    },
+    "if_1": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_garden_tools_key_found",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_1",
+      "false": "select_hero_1"
+     }
+    },
+    "counter_1": {
+     "type": "counter",
+     "counter": "final2_garden_tools_key_found",
+     "op": "set",
+     "value": 1,
+     "next": {
+      "out": "loot_1"
+     }
+    },
+    "loot_1": {
+     "type": "loot",
+     "stock": "spoil_50",
+     "persistent": true,
+     "dynamic": true,
+     "next": {}
     },
     "select_hero_1": {
      "type": "select_hero",
@@ -1822,17 +1856,18 @@
      "classes": [],
      "ref": null,
      "next": {
-      "out": "if_1"
+      "out": "if_2"
      }
     },
-    "if_1": {
+    "if_2": {
      "type": "if",
      "combine": "and",
      "conditions": [
       {
-       "kind": "flag",
-       "flag": "final2_garden_tools_key_found",
-       "value": false
+       "kind": "counter",
+       "counter": "final2_garden_tools_key_found",
+       "op": "==",
+       "value": 1
       }
      ],
      "next": {
@@ -1840,21 +1875,13 @@
       "false": "text_4"
      }
     },
-    "loot_1": {
-     "type": "loot",
-     "stock": "spoil_50",
-     "persistent": true,
-     "dynamic": true,
-     "next": {
-      "out": "select_hero_1"
-     }
-    },
     "hidden_check_1": {
      "type": "hidden_check",
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 5
+      "modifier": 5,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -1885,13 +1912,14 @@
      "item": 194,
      "count": 1,
      "next": {
-      "out": "set_flag_1"
+      "out": "counter_2"
      }
     },
-    "set_flag_1": {
-     "type": "set_flag",
-     "flag": "final2_garden_tools_key_found",
-     "value": true,
+    "counter_2": {
+     "type": "counter",
+     "counter": "final2_garden_tools_key_found",
+     "op": "set",
+     "value": 2,
      "next": {}
     },
     "text_3": {
@@ -1975,23 +2003,22 @@
   {
    "id": "final2.FN2-5-9-7",
    "title": "FN2-5-9-7 · Krüge (9,7)",
-   "notes": "Beim zweiten Blick (Zähler tmp_jugs_9_7_looks – im Original ab dem zweiten Aufruf) Sinnesschärfe +5: Trockenwirselkraut (Item 267), einmalig (`final2_jugs_herb_found`).\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
+   "notes": "`final2_jugs_herb_found`: 0 erster Blick (→ 1); 1 Sinnesschärfe +5, gelungen → 2; 2 Trockenwirselkraut (Item 267) gesehen, noch nicht genommen (keine Probe mehr); 3 genommen.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 2",
    "next_ids": {
     "text": 2,
-    "if": 1,
-    "counter": 1,
+    "if": 3,
+    "counter": 3,
     "select_hero": 1,
     "hidden_check": 1,
     "mc": 1,
-    "receive_item": 1,
-    "set_flag": 1
+    "receive_item": 1
    },
    "nodes": {
     "start": {
      "type": "start",
      "repeat": "always",
      "next": {
-      "out": "text_1"
+      "out": "if_1"
      },
      "where": "Blick auf die Krüge (9,7)"
     },
@@ -2003,9 +2030,7 @@
        "index": 6
       }
      ],
-     "next": {
-      "out": "counter_1"
-     }
+     "next": {}
     },
     "if_1": {
      "type": "if",
@@ -2013,27 +2038,55 @@
      "conditions": [
       {
        "kind": "counter",
-       "counter": "final2_jugs_9_7_looks",
-       "op": ">=",
-       "value": 1
-      },
-      {
-       "kind": "flag",
-       "flag": "final2_jugs_herb_found",
-       "value": false
+       "counter": "final2_jugs_herb_found",
+       "op": "==",
+       "value": 0
       }
      ],
      "next": {
-      "true": "select_hero_1"
+      "true": "counter_1",
+      "false": "if_2"
      }
     },
     "counter_1": {
      "type": "counter",
-     "counter": "final2_jugs_9_7_looks",
-     "op": "add",
+     "counter": "final2_jugs_herb_found",
+     "op": "set",
      "value": 1,
      "next": {
-      "out": "if_1"
+      "out": "text_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_jugs_herb_found",
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "next": {
+      "false": "if_3",
+      "true": "select_hero_1"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final2_jugs_herb_found",
+       "op": "==",
+       "value": 2
+      }
+     ],
+     "next": {
+      "false": "text_1",
+      "true": "text_2"
      }
     },
     "select_hero_1": {
@@ -2053,13 +2106,15 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 5
+      "modifier": 5,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
      "success_rule": "any",
      "next": {
-      "success": "text_2"
+      "fail": "text_1",
+      "success": "counter_2"
      },
      "ref": "select_hero_1"
     },
@@ -2095,18 +2150,28 @@
       "o1": "receive_item_1"
      }
     },
+    "counter_2": {
+     "type": "counter",
+     "counter": "final2_jugs_herb_found",
+     "op": "set",
+     "value": 2,
+     "next": {
+      "out": "text_2"
+     }
+    },
     "receive_item_1": {
      "type": "receive_item",
      "item": 267,
      "count": 1,
      "next": {
-      "out": "set_flag_1"
+      "out": "counter_3"
      }
     },
-    "set_flag_1": {
-     "type": "set_flag",
-     "flag": "final2_jugs_herb_found",
-     "value": true,
+    "counter_3": {
+     "type": "counter",
+     "counter": "final2_jugs_herb_found",
+     "op": "set",
+     "value": 3,
      "next": {}
     }
    }
@@ -2469,7 +2534,8 @@
      "check": {
       "kind": "skill",
       "id": 51,
-      "modifier": 5
+      "modifier": 5,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -2749,7 +2815,7 @@
       {
        "monster": 55,
        "count": 1,
-       "band": 0,
+       "band": 1,
        "round": 0
       },
       {
@@ -2817,7 +2883,7 @@
       {
        "monster": 19,
        "count": 1,
-       "band": 0,
+       "band": 2,
        "round": 0
       }
      ]
@@ -2941,7 +3007,7 @@
       {
        "monster": 19,
        "count": 1,
-       "band": 0,
+       "band": 2,
        "round": 3
       }
      ]
@@ -3009,7 +3075,7 @@
       {
        "monster": 87,
        "count": 1,
-       "band": 0,
+       "band": 2,
        "round": 0
       }
      ]
@@ -3289,7 +3355,7 @@
       {
        "monster": 55,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 0
       },
       {
@@ -3363,7 +3429,7 @@
       {
        "monster": 87,
        "count": 1,
-       "band": 0,
+       "band": 2,
        "round": 0
       }
      ]

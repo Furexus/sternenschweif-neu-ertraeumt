@@ -3,7 +3,7 @@ extends RefCounted
 ## Helden in Ereignissen: Heldenfilter (README „Heldenfilter“: `exclude_ref`, `sex`, `classes`,
 ## `npc_only`, `exclude_companions`, `no_companions`, `slot_empty`, `has_status`/`lacks_status`,
 ## `wielding`, `carrying`, `exclude_auto`), Werte für best/worst und Proben (`check`: `attribute`, `skill`, `spell`,
-## `combat`, `negative`; `modifier`, `modifier_expr`, `add_mr`).
+## `combat`, `negative`; `modifier`, `modifier_expr`, `add_mr`, `at_zero`).
 
 ## NPC-Begleiter im Ereignisformat → `Hero.npc_id` (`vocab/dsa/party.json`)
 const COMPANIONS: PackedStringArray = ["", "thurazz", "ingramosch", "orc_cave_warrior", "helen", "agdan",
@@ -181,10 +181,18 @@ static func combat_value(hero: Hero, id: String) -> int:
 ## Probe `check` für einen Helden; liefert das Ergebnis wie `CheckRules` (gelungen ab 1)
 static func roll(runner: EventRunner, hero: Hero, check: Dictionary) -> int:
 	# Ereignisse zeigen ihre Proben selbst (`EventUi.show_check`), nicht noch einmal über `CheckRules.checked`
-	GameState.rules.checks.quiet += 1
+	var checks := GameState.rules.checks
+	checks.quiet += 1
+	checks.counts_zero = check.get("at_zero", false)
 	var result := _roll(runner, hero, check)
-	GameState.rules.checks.quiet -= 1
+	checks.counts_zero = false
+	checks.quiet -= 1
 	return result
+
+
+## Gelungen? Mit dem Feld `at_zero` zählt auch ein um genau einen Punkt verfehlter Wurf (Regelvariante A10)
+static func succeeded(check: Dictionary, result: int) -> bool:
+	return GameState.rules.checks.succeeded(result, check.get("at_zero", false))
 
 
 static func _roll(runner: EventRunner, hero: Hero, check: Dictionary) -> int:
@@ -209,7 +217,7 @@ static func _roll(runner: EventRunner, hero: Hero, check: Dictionary) -> int:
 				return rules.checks.skill(hero, Database.talent_by_index(RANGED[id]).talent_name, modifier)
 			var target := combat_value(hero, str(id)) - modifier
 			var result := rules.checks.single_result(target, rules.dice.roll(20))
-			rules.checks.probed.emit("%s: %s %d" % [hero.character_name, check_name(check), target], [Array()], rules.checks.succeeded(result), result)
+			rules.checks.probed.emit("%s: %s %d" % [hero.character_name, check_name(check), target], [Array()], succeeded(check, result), result)
 			return result
 	runner.note("unbekannte Probe %s" % check)
 	return -1

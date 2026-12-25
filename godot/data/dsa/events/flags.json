@@ -2495,26 +2495,6 @@
    "length": 1,
    "description": "Port (A97): Bolzenfalle (7,16) mit Motoricus entschärft (BZ1-20)"
   },
-  "blut1_dirtied_today": {
-   "kind": "counter",
-   "areas": [
-    "dungeon/blutzinnen1"
-   ],
-   "set_in": [
-    {
-     "event": "blut1.BZ1-3",
-     "title": "BZ1-3 · Strohlager",
-     "file": "dungeon_blutzinnen1.devt"
-    }
-   ],
-   "read_in": [
-    {
-     "event": "blut1.BZ1-3",
-     "title": "BZ1-3 · Strohlager",
-     "file": "dungeon_blutzinnen1.devt"
-    }
-   ]
-  },
   "blut1_dog_cage_state": {
    "kind": "counter",
    "areas": [
@@ -3420,46 +3400,6 @@
    "length": 1,
    "description": "Waffenständer (29,2) zerstört oder leer"
   },
-  "blut1_well_healed_today": {
-   "kind": "counter",
-   "areas": [
-    "dungeon/blutzinnen1"
-   ],
-   "set_in": [
-    {
-     "event": "blut1.BZ1-10-23-11",
-     "title": "BZ1-10-23-11 · Brunnen und Tränke",
-     "file": "dungeon_blutzinnen1.devt"
-    },
-    {
-     "event": "blut1.BZ1-10-27-25",
-     "title": "BZ1-10-27-25 · Brunnen und Tränke",
-     "file": "dungeon_blutzinnen1.devt"
-    },
-    {
-     "event": "blut1.BZ1-10-9-28",
-     "title": "BZ1-10-9-28 · Brunnen und Tränke",
-     "file": "dungeon_blutzinnen1.devt"
-    }
-   ],
-   "read_in": [
-    {
-     "event": "blut1.BZ1-10-23-11",
-     "title": "BZ1-10-23-11 · Brunnen und Tränke",
-     "file": "dungeon_blutzinnen1.devt"
-    },
-    {
-     "event": "blut1.BZ1-10-27-25",
-     "title": "BZ1-10-27-25 · Brunnen und Tränke",
-     "file": "dungeon_blutzinnen1.devt"
-    },
-    {
-     "event": "blut1.BZ1-10-9-28",
-     "title": "BZ1-10-9-28 · Brunnen und Tränke",
-     "file": "dungeon_blutzinnen1.devt"
-    }
-   ]
-  },
   "blut2_alarm": {
    "kind": "flag",
    "areas": [
@@ -3649,26 +3589,6 @@
    ],
    "length": 1,
    "description": "Schnapsflasche genommen"
-  },
-  "blut2_dirtied_today": {
-   "kind": "counter",
-   "areas": [
-    "dungeon/blutzinnen2"
-   ],
-   "set_in": [
-    {
-     "event": "blut2.BZ2-13",
-     "title": "BZ2-13 · Strohlager",
-     "file": "dungeon_blutzinnen2.devt"
-    }
-   ],
-   "read_in": [
-    {
-     "event": "blut2.BZ2-13",
-     "title": "BZ2-13 · Strohlager",
-     "file": "dungeon_blutzinnen2.devt"
-    }
-   ]
   },
   "blut2_field_amulet_taken": {
    "kind": "flag",
@@ -4014,36 +3934,6 @@
    ],
    "length": 1,
    "description": "Ring genommen"
-  },
-  "blut2_kennel_stench_today": {
-   "kind": "counter",
-   "areas": [
-    "dungeon/blutzinnen2"
-   ],
-   "set_in": [
-    {
-     "event": "blut2.BZ2-11-10-7",
-     "title": "BZ2-11-10-7 · Hundezwinger",
-     "file": "dungeon_blutzinnen2.devt"
-    },
-    {
-     "event": "blut2.BZ2-11-16-7",
-     "title": "BZ2-11-16-7 · Hundezwinger",
-     "file": "dungeon_blutzinnen2.devt"
-    }
-   ],
-   "read_in": [
-    {
-     "event": "blut2.BZ2-11-10-7",
-     "title": "BZ2-11-10-7 · Hundezwinger",
-     "file": "dungeon_blutzinnen2.devt"
-    },
-    {
-     "event": "blut2.BZ2-11-16-7",
-     "title": "BZ2-11-16-7 · Hundezwinger",
-     "file": "dungeon_blutzinnen2.devt"
-    }
-   ]
   },
   "blut2_kettle_eaten": {
    "kind": "flag",
@@ -5166,26 +5056,6 @@
    ],
    "length": 1,
    "description": "Skelett im Netz geplündert"
-  },
-  "blut2_well_healed_today": {
-   "kind": "counter",
-   "areas": [
-    "dungeon/blutzinnen2"
-   ],
-   "set_in": [
-    {
-     "event": "blut2.BZ2-25-Brunnen",
-     "title": "BZ2-25-Brunnen · Der Brunnen",
-     "file": "dungeon_blutzinnen2.devt"
-    }
-   ],
-   "read_in": [
-    {
-     "event": "blut2.BZ2-25-Brunnen",
-     "title": "BZ2-25-Brunnen · Der Brunnen",
-     "file": "dungeon_blutzinnen2.devt"
-    }
-   ]
   },
   "blut3_alarm": {
    "kind": "flag",
@@ -8169,7 +8039,7 @@
    "description": "Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept"
   },
   "final2_garden_tools_key_found": {
-   "kind": "flag",
+   "kind": "counter",
    "areas": [
     "dungeon/namenloser2"
    ],
@@ -8188,9 +8058,9 @@
     }
    ],
    "length": 1,
-   "description": "Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept"
+   "description": "Gartengeräte: 0 unberührt, 1 durchsucht, 2 Schlüssel gefunden"
   },
-  "final2_jugs_9_7_looks": {
+  "final2_jugs_herb_found": {
    "kind": "counter",
    "areas": [
     "dungeon/namenloser2"
@@ -8208,29 +8078,9 @@
      "title": "FN2-5-9-7 · Krüge (9,7)",
      "file": "dungeon_namenloser2.devt"
     }
-   ]
-  },
-  "final2_jugs_herb_found": {
-   "kind": "flag",
-   "areas": [
-    "dungeon/namenloser2"
-   ],
-   "set_in": [
-    {
-     "event": "final2.FN2-5-9-7",
-     "title": "FN2-5-9-7 · Krüge (9,7)",
-     "file": "dungeon_namenloser2.devt"
-    }
-   ],
-   "read_in": [
-    {
-     "event": "final2.FN2-5-9-7",
-     "title": "FN2-5-9-7 · Krüge (9,7)",
-     "file": "dungeon_namenloser2.devt"
-    }
    ],
    "length": 1,
-   "description": "Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept"
+   "description": "Krüge: 0 unberührt, 1 angesehen, 2 Kraut gesehen, 3 Kraut genommen"
   },
   "final2_level3_just_entered": {
    "kind": "flag",

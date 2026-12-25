@@ -493,7 +493,7 @@
      "target": "party",
      "ref": null,
      "stat": "le",
-     "amount": "-1W11",
+     "amount": "-(1W11+4)",
      "next": {}
     },
     "select_hero_2": {
@@ -563,7 +563,7 @@
      "classes": [],
      "ref": null,
      "next": {
-      "out": "text_1"
+      "out": "if_1"
      }
     },
     "text_1": {
@@ -599,7 +599,7 @@
       }
      ],
      "next": {
-      "o1": "if_1"
+      "o1": "text_3"
      }
     },
     "if_1": {
@@ -613,8 +613,8 @@
       }
      ],
      "next": {
-      "true": "text_2",
-      "false": "text_3"
+      "false": "text_1",
+      "true": "text_2"
      }
     },
     "text_2": {
@@ -1688,7 +1688,7 @@
      "target": "party",
      "ref": null,
      "stat": "le",
-     "amount": "-1W3",
+     "amount": "-(1W3+3)",
      "next": {}
     }
    }

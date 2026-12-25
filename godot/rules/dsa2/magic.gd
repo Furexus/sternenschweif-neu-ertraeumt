@@ -1042,7 +1042,7 @@ func _analysis(context: Dictionary) -> int:
 		return ABORTED
 	var item := hero.item_at(slot)
 	var points := _probe_points(context)
-	if points < 0:
+	if not checks.succeeded(points, true):
 		context.text = spells_text(TEXT_MEDITATES) % [hero.character_name, spells_text(TEXT_ANALYSIS_FAILED)]
 		return FAILED
 	context.text = spells_text(TEXT_MEDITATES) % [hero.character_name, _analysis_finding(item, points, hero)]

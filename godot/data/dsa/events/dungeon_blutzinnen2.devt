@@ -2107,7 +2107,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": -4
+      "modifier": -4,
+      "at_zero": true
      },
      "performer": "all",
      "select_by": null,
@@ -2223,7 +2224,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": -2
+      "modifier": -2,
+      "at_zero": true
      },
      "performer": "all",
      "select_by": null,
@@ -2339,7 +2341,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": -4
+      "modifier": -4,
+      "at_zero": true
      },
      "performer": "all",
      "select_by": null,
@@ -2455,7 +2458,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": -4
+      "modifier": -4,
+      "at_zero": true
      },
      "performer": "all",
      "select_by": null,
@@ -2530,14 +2534,14 @@
   {
    "id": "blut2.BZ2-11-10-7",
    "title": "BZ2-11-10-7 · Hundezwinger",
-   "notes": "Gestank: alle Helden CH −2 für einen Tag, höchstens einmal am Tag (Zähler blut2_kennel_stench_today, täglich zurückgesetzt).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
+   "notes": "Gestank: alle Helden CH −2 für einen Tag, höchstens einmal am Tag (24 Stunden, Zeitgeber blut2_kennel_stench).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
    "next_ids": {
     "if": 2,
     "text": 2,
     "mc": 1,
     "effect": 2,
     "set_flag": 1,
-    "counter": 1
+    "timer": 1
    },
    "nodes": {
     "start": {
@@ -2599,14 +2603,13 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut2_kennel_stench_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut2_kennel_stench",
+       "value": false
       }
      ],
      "next": {
-      "true": "counter_1"
+      "true": "timer_1"
      }
     },
     "effect_1": {
@@ -2639,11 +2642,10 @@
       "out": "if_2"
      }
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut2_kennel_stench_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut2_kennel_stench",
+     "minutes": "1440",
      "next": {
       "out": "effect_2"
      }
@@ -2666,13 +2668,13 @@
   {
    "id": "blut2.BZ2-11-16-7",
    "title": "BZ2-11-16-7 · Hundezwinger",
-   "notes": "Gestank: alle Helden CH −2 für einen Tag, höchstens einmal am Tag (Zähler blut2_kennel_stench_today, täglich zurückgesetzt).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
+   "notes": "Gestank: alle Helden CH −2 für einen Tag, höchstens einmal am Tag (24 Stunden, Zeitgeber blut2_kennel_stench).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
    "next_ids": {
     "if": 2,
     "text": 2,
     "mc": 2,
     "effect": 2,
-    "counter": 1,
+    "timer": 1,
     "receive_item": 1,
     "set_flag": 1
    },
@@ -2736,14 +2738,13 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut2_kennel_stench_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut2_kennel_stench",
+       "value": false
       }
      ],
      "next": {
-      "true": "counter_1",
+      "true": "timer_1",
       "false": "text_2"
      }
     },
@@ -2789,11 +2790,10 @@
       "out": "if_2"
      }
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut2_kennel_stench_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut2_kennel_stench",
+     "minutes": "1440",
      "next": {
       "out": "effect_2"
      }
@@ -3044,13 +3044,13 @@
   {
    "id": "blut2.BZ2-13",
    "title": "BZ2-13 · Strohlager",
-   "notes": "Eingesaut (19,10)/(19,15): CH −1 für einen Tag, einmal am Tag (Zähler blut2_dirtied_today). (1,17): siehe BZ2-4 (eigener Merker `blut2_straw_amulet_taken`; gefunden wird es nur einmal, F36).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
+   "notes": "Eingesaut (19,10)/(19,15): CH −1 für einen Tag, einmal am Tag (24 Stunden, Zeitgeber blut2_dirtied). (1,17): siehe BZ2-4 (eigener Merker `blut2_straw_amulet_taken`; gefunden wird es nur einmal, F36).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
    "next_ids": {
     "select_hero": 1,
     "text": 4,
     "effect": 2,
     "if": 5,
-    "counter": 1,
+    "timer": 1,
     "mc": 1,
     "receive_item": 2,
     "set_flag": 3
@@ -3118,21 +3118,19 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut2_dirtied_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut2_dirtied",
+       "value": false
       }
      ],
      "next": {
-      "true": "counter_1"
+      "true": "timer_1"
      }
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut2_dirtied_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut2_dirtied",
+     "minutes": "1440",
      "next": {
       "out": "effect_2"
      }
@@ -12329,14 +12327,14 @@
   {
    "id": "blut2.BZ2-25-Brunnen",
    "title": "BZ2-25-Brunnen · Der Brunnen",
-   "notes": "Wie BZ1-10; Heilung einmal am Tag (Zähler blut2_well_healed_today).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
+   "notes": "Wie BZ1-10; Heilung einmal am Tag (24 Stunden, Zeitgeber blut2_well).\nDoku: docs/regeln/DUNGEONS.md §8 Ebene 2",
    "next_ids": {
     "text": 2,
     "mc": 1,
     "if": 1,
     "effect": 5,
     "media": 1,
-    "counter": 1
+    "timer": 1
    },
    "nodes": {
     "start": {
@@ -12384,10 +12382,9 @@
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "blut2_well_healed_today",
-       "op": "==",
-       "value": 0
+       "kind": "timer",
+       "timer": "blut2_well",
+       "value": false
       }
      ],
      "next": {
@@ -12467,15 +12464,14 @@
       "id": "courage"
      },
      "next": {
-      "out": "counter_1"
+      "out": "timer_1"
      },
      "duration_hours": 0.25
     },
-    "counter_1": {
-     "type": "counter",
-     "counter": "blut2_well_healed_today",
-     "op": "set",
-     "value": 1,
+    "timer_1": {
+     "type": "timer",
+     "timer": "blut2_well",
+     "minutes": "1440",
      "next": {}
     }
    }
@@ -12725,7 +12721,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 0
+      "modifier": 0,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -12777,7 +12774,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": -2
+      "modifier": -2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -12829,7 +12827,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 2
+      "modifier": 2,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -12881,7 +12880,8 @@
      "check": {
       "kind": "skill",
       "id": 13,
-      "modifier": 4
+      "modifier": 4,
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -13476,7 +13476,7 @@
       {
        "monster": 27,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 3
       }
      ]
@@ -13519,7 +13519,7 @@
       {
        "monster": 27,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 3
       }
      ]
@@ -13547,7 +13547,7 @@
       {
        "monster": 2,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 6
       }
      ]
@@ -13702,7 +13702,7 @@
       {
        "monster": 27,
        "count": 3,
-       "band": 0,
+       "band": 1,
        "round": 3
       }
      ]
@@ -13745,7 +13745,7 @@
       {
        "monster": 27,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 3
       }
      ]
@@ -13773,7 +13773,7 @@
       {
        "monster": 2,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 6
       }
      ]
@@ -13868,7 +13868,7 @@
       {
        "monster": 27,
        "count": 3,
-       "band": 0,
+       "band": 1,
        "round": 3
       }
      ]
@@ -13911,7 +13911,7 @@
       {
        "monster": 27,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 3
       }
      ]
@@ -13939,7 +13939,7 @@
       {
        "monster": 2,
        "count": 2,
-       "band": 0,
+       "band": 1,
        "round": 6
       }
      ]

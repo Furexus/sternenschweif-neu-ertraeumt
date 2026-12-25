@@ -1236,10 +1236,10 @@ def datei():
     def rondra_kampf(erfahren):
         """Begegnung bis zum Sieg über die Orks. erfahren (A73 modern, G21.1 Forum B-18): nur Dank, keine Leihgabe."""
         t0 = e.text("E0")
-        m0 = e.mc("E1", "E2")
+        m0 = e.mc("E2", "E1")
         t0 >> m0
         t3 = e.text("E3", bild=("FEATS64.NVF", 28))
-        m0.o2 >> t3
+        m0.o1 >> t3
         m1 = e.mc("E4", "E5")
         t3 >> m1
         k = e.kampf(131)
@@ -1823,7 +1823,7 @@ def datei():
     t68 = e.text("E68")
     k50.won >> t68
     k49.won >> t68
-    k2 = e.kampf(159)
+    k2 = e.kampf(159, param=1)
     t68 >> k2
     k2.fled >> e.text("E69")
 
@@ -2105,13 +2105,18 @@ def datei():
     m.o1 >> probe_ok
     a = e.held("first")
     probe_ok.true >> a
-    b = e.held("best", nach=("skill", 28), ohne=a)
-    c = e.held("worst", nach=("skill", 28), ohne=a)
-    a >> b >> c
-    pa = e.probe("skill", 28, mod=6, wer="ref", ref=a)
-    e.kette(c, e.setze("reise_a82_hidden_path_attempted"), pa)
-    pa.fail >> e.text("E51", "E52", args=[b.held, a.held]) >> e.stunden(12) >> e.zaehler("game_travel_location_state", 0xF9, op="set")
-    pa.success >> e.text("E51", args=[c.held, a.held])
+    pa = e.probe("skill", 28, mod=6, wer="ref", ref=a, knapp=True)
+    e.kette(a, e.setze("reise_a82_hidden_path_attempted"), pa)
+    verirrt = e.stunden(12)
+    verirrt >> e.zaehler("game_travel_location_state", 0xF9, op="set")
+    # Wer widerspricht: der beste bzw. schlechteste Orientierer; ist das der erste Held selbst, irgendein anderer
+    for ausgang, art, texte, weiter in ((pa.fail, "best", ("E51", "E52"), verirrt), (pa.success, "worst", ("E51",), None)):
+        b = e.held(art, nach=("skill", 28))
+        selbst = e.wenn(C.engine("same_hero", b.id, a.id))
+        e.kette(ausgang, b, selbst)
+        selbst.false >> e.text(*texte, args=[b.held, a.held]) >> weiter
+        anderer = e.held("random", ohne=a)
+        selbst.true >> anderer >> e.text(*texte, args=[anderer.held, a.held]) >> weiter
 
     e = ev(83, "Steppenrinder im Schatten", "Abschnitt 83 (55 – 85), auf halber Strecke; jeder vierte Durchgang (Byte 8 1 → 2 → 3 → 4 → 5 → 1, Ereignis bei 2)",
            "Die Abfrage der Fernwaffe ist im Original verschachtelt; Vermutung nach den Texten.")
@@ -2906,7 +2911,7 @@ def datei():
     wer = e.text("A84")
     m.o1 >> wer
     h = e.held("choose")
-    p = e.probe("skill", 13, mod_expr="rs*2+5", wer="ref", ref=h)
+    p = e.probe("skill", 13, mod_expr="rs*2+5", wer="ref", ref=h, knapp=True)
     e.kette(wer, h, p)
     # A97 (T-19, Nutzerentscheidung 18.12.2026): entdeckt, kann sich die Gruppe noch am Wegrand verstecken
     mehr = G.mehr_inhalt(e)

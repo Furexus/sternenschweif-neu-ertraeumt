@@ -36,7 +36,7 @@ def geheimtuer(d, eid, feld, zuschlag, kachel, ap, text, bedingung=None, fehl_me
                    notiz="Sinnesschärfe des ersten marschfähigen Helden; Erfolg bei Ergebnis ≥ 0.")
     st = e.start()
     h = e.held("first")
-    p = e.probe("skill", 51, mod=zuschlag, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=zuschlag, wer="ref", ref=h, knapp=True)
     st >> h
     h >> p
     anz = {"PT51": 2, "PT56": 0}
@@ -206,7 +206,7 @@ def phextempel():
     w = e.wenn(C.flag("phextempel_pit_triggered", False))
     st >> w
     h = e.held("first")
-    p = e.probe("skill", 51, mod=7, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=7, wer="ref", ref=h, knapp=True)
     w.true >> e.setze("phextempel_pit_triggered") >> h
     h >> p
     p.success >> e.text("PT3", args=[h.held, h.held])
@@ -302,7 +302,7 @@ def phextempel():
     w.true >> e.musik(0x0E) >> t
     t >> m
     kampf = e.zaehler("game_next_fight_mode", 4, op="set")
-    k = e.kampf(165)
+    k = e.kampf(165, param=1)
     e.kette(kampf, k)
     for port in ("won", "fled", "lost"):
         k.port(port) >> e.setze("tiefhusen_hensger_hostile") >> immer
@@ -352,7 +352,7 @@ def phextempel():
     st = e.start()
     w = e.wenn(C.flag("phextempel_priests_at_chest_8_defeated", False))
     st >> w
-    k = e.kampf171((58, 4), (58, 2, 1), (59, 1, 2, 5))
+    k = e.kampf171((58, 4), (58, 2, 1), (59, 1, 1, 5))
     w.true >> k
     t8 = truhe(e, 8)
     k.won >> e.setze("phextempel_priests_at_chest_8_defeated") >> t8
@@ -467,7 +467,7 @@ def phextempel():
                    notiz="Lässt sich nie durch Suchen öffnen – nur über den Opferstock (PT21).")
     st = e.start()
     h = e.held("first")
-    p = e.probe("skill", 51, mod=10, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=10, wer="ref", ref=h, knapp=True)
     st >> h
     h >> p
     p.success >> e.text("PT40", args=[h.held]) >> e.setze("phextempel_secret_door_17_6_found_locked")
@@ -801,7 +801,7 @@ def suempfe():
     st = e.start()
     w = e.wenn(C.flag("suempfe_belmart_found", False))
     st >> w
-    p = e.probe("skill", 29, mod=5)
+    p = e.probe("skill", 29, mod=5, knapp=True)
     w.true >> p
     e.kette(p.success >> e.text("NA1", args=[p.held]), e.item(123), e.setze("suempfe_belmart_found"))
 
@@ -822,7 +822,7 @@ def suempfe():
         z = e.zufall(15)
         erst.false >> z
         z.b1 >> h
-        p = e.probe("skill", 51, mod=3, wer="ref", ref=h)
+        p = e.probe("skill", 51, mod=3, wer="ref", ref=h, knapp=True)
         h >> p
         p.success >> e.text("NA4", args=[h.held])
         biss = e.zufall(50)
@@ -983,7 +983,7 @@ def suempfe():
     w = e.wenn(C.flag("suempfe_hedge_cut_through", False))
     st >> w
     h = e.held("first")
-    p = e.probe("skill", 51, mod=5, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=5, wer="ref", ref=h, knapp=True)
     w.true >> h
     h >> p
     e.kette(p.success >> e.text("NA18", args=[h.held]), e.karte(1, 23, "tile", "0xa"), e.setze("suempfe_hedge_cut_through"), e.stunden(1))
@@ -1082,7 +1082,7 @@ def suempfe():
     st = e.start()
     w = e.wenn(C.zaehler("lowangen_order_castle_quest_state", "==", 2), C.flag("suempfe_fight_30_8_won", False))
     st >> w
-    k = e.kampf(155)
+    k = e.kampf(155, param=1)
     e.kette(w.true >> e.zaehler("game_next_fight_mode", 3, op="set"), k)
     k.won >> e.setze("suempfe_fight_30_8_won")
     return d
@@ -1319,7 +1319,7 @@ def binge_gemein():
     # der zweite marschierende Held biegt die Falle auf (BA14: Helfer,
     # Gefangener); gibt es keinen, der Gefangene selbst (BA13)
     helfer = e.held("first", nr=2)
-    falle = e.le("-1W4", ziel="ref", ref=h)
+    falle = e.le("-(1W4+2)", ziel="ref", ref=h)
     wf_ein, wf_aus = G.wundfieber(e, h, 50)
     falle >> wf_ein
     e.kette(wf_aus, e.setze("binge_rat_hole_2_emptied"), menue)
@@ -1469,7 +1469,7 @@ def ringprobe(e, h, fehl, erfolg):
     ge = e.probe("attribute", "agility", mod=4, wer="ref", ref=h)
     kb.success >> mu
     mu.success >> ge
-    e.kette(kb.fail >> e.text("BB41", "BB45", args=[h.held, P(h, "seine")]), e.le("-1W2", ziel="ref", ref=h), e.minuten(5), fehl)
+    e.kette(kb.fail >> e.text("BB41", "BB45", args=[h.held, P(h, "seine")]), e.le("-(1W2+2)", ziel="ref", ref=h), e.minuten(5), fehl)
     e.kette(mu.fail >> e.text("BB42", "BB45", args=[h.held, P(h, "seine")]), e.le(-1, ziel="ref", ref=h), e.minuten(5), fehl)
     e.kette(ge.fail >> e.text("BB43", "BB45", args=[h.held, P(h, "er")]), e.le("-(1W3+3)", ziel="ref", ref=h),
             e.wert_aendern("attribute", "dexterity", "-10", ziel="ref", ref=h, dauer=24), e.minuten(5), fehl)
@@ -1513,7 +1513,7 @@ def morsche_truhe(e, h):
     """B2-15 nach dem Öffnen: Lumpen, Tellereisen, weiterwühlen."""
     los = e.minuten(5)
     wf_ein, wf_aus = G.wundfieber(e, h, 10)
-    e.kette(los, e.text("BB90", args=[h.held, P(h, "seine")]), e.le("-1W2", ziel="ref", ref=h), wf_ein)
+    e.kette(los, e.text("BB90", args=[h.held, P(h, "seine")]), e.le("-(1W2+2)", ziel="ref", ref=h), wf_ein)
     e.kette(wf_aus,
             e.wert_aendern("attribute", "dexterity", "-4", ziel="ref", ref=h, dauer=6), e.setze("binge2_rotten_chest_opened"), e.minuten(5), e.text("BB91", args=[h.held]))
     return los
@@ -1644,7 +1644,8 @@ def binge2():
     e = d.ereignis("B2-9", "Der Altar", wo="Blick auf (14,9) oder (15,9) (Objektcode 0x6a, K2ALTAR1/2)",
                    notiz="Münzen in der Altarmulde `binge2_altar_coins_heller` (32 Bit, Start 3530 H). Nehmen: Ingerimm −1000 und Hausverbot in Finsterkoppen (`finster_banned_dwarves_angry`, FK3). "
                          "Opfern: n Silberstücke (höchstens Gruppengeld/10), Ingerimm +n. Vision nur, wenn der Ringträger verfügbar und kein NPC ist (sonst passiert nach BB47 nichts): "
-                         "der Träger wird abgespalten (eigene Gruppe, wenn die Gruppe größer ist – Knoten „Gruppe teilen“), bis zu drei Runden; die Übrigen können eingreifen. "
+                         "der Träger wird abgespalten (eigene Gruppe, wenn die Gruppe größer ist – Knoten „Gruppe teilen“). Die Übrigen können von der ersten Runde an eingreifen, "
+                         "und die Vision läuft, bis es jemand tut; allein endet sie nach drei Runden. "
                          "Ohne Unterbrechung: +30 Std. wie Schlaf. Danach werden die Teilgruppen vereint (Knoten „Gruppen vereinen“); beim ersten Mal (`binge2_altar_vision_seen`) +10 AP.")
     st = e.start()
     t47 = e.text("BB47")
@@ -1667,24 +1668,24 @@ def binge2():
     runde = e.text("BB53", "BB54", "BB55", "BB56", args=[P(tr, "ihm"), tr.held])
     e.kette(tr, e.teilen(tr), *anim, vision, e.zaehler("tmp_runde", 0, op="set"), runde)
     andere = e.wenn(C.engine("other_groups_here"))
-    e.kette(runde, e.zaehler("tmp_runde", 1), andere)
+    e.kette(runde, andere)
     alptraum = e.text("BB57", args=[tr.held, tr.held, P(tr, "ihm")])
     e.kette(alptraum, e.stunden(30), e.text("BB58", args=[tr.held, P(tr, "er")]), erst)
-    andere.false >> alptraum
     naechste = e.wenn(C.zaehler("tmp_runde", "<", 3))
+    e.kette(andere.false, e.zaehler("tmp_runde", 1), naechste)
     naechste.true >> runde
     naechste.false >> alptraum
-    eins = e.wenn(C.zaehler("tmp_runde", "==", 1))
+    eins = e.wenn(C.zaehler("tmp_runde", "==", 0))
     andere.true >> eins
-    eins.true >> e.text("BB64", args=[tr.held]) >> naechste
     m65 = e.mc({"code": "BB66", "args": [tr.held]}, {"code": "BB67", "args": [tr.held]}, "BB48", "BB49")
+    e.kette(eins.true >> e.text("BB64", args=[tr.held]), e.zaehler("tmp_runde", 1, op="set"), m65)
     eins.false >> e.text("BB65", args=[tr.held]) >> m65
     e.kette(m65.o1 >> e.text("BB68", args=[tr.held]), e.text("BB59", "BB60", args=[tr.held, P(tr, "er"), P(tr, "er"), P(tr, "er")]), erst)
     e.kette(m65.o2 >> e.text("BB68", args=[tr.held]), e.text("BB61", "BB62", args=[tr.held, P(tr, "er"), P(tr, "er")]), erst)
     jaeh = e.text("BB63", args=[tr.held, P(tr, "seinen")])
     jaeh >> erst
-    m65.o3 >> muenzen_nehmen(e, jaeh, naechste)
-    m65.o4 >> muenzen_opfern(e, naechste)
+    m65.o3 >> muenzen_nehmen(e, jaeh, jaeh)
+    m65.o4 >> muenzen_opfern(e, runde)
 
     e = d.ereignis("B2-10", "Hammer und Amboss", wo="Blick auf (16,18) (Objektcode 0x6b, K2DAYWOR)")
     t = e.text("BB0")
@@ -1729,7 +1730,7 @@ def binge2():
     p = e.probe("attribute", "agility", mod=-3, wer="ref", ref=alle)
     alle.fail >> p
     helfer = e.held("first", ohne=alle)
-    e.kette(p.fail >> e.text("BB83", args=[alle.held, P(alle, "Sein")]), e.le(-1, ziel="ref", ref=alle), e.minuten(5), helfer, e.text("BB84", args=[helfer.held]))
+    e.kette(p.fail >> e.text("BB83", args=[alle.held, P(alle, "Sein")]), e.le(-2, ziel="ref", ref=alle), e.minuten(5), helfer, e.text("BB84", args=[helfer.held]))
 
     for eid, feld, merker, code, satz, titel in (("B2-13", "(3,12)", "binge2_tool_corner_opened", "BB85", 0x24, "Die Werkzeugecke"), ("B2-14", "(7,12)", "binge2_junk_opened", "BB86", 0x25, "Das Gerümpel")):
         e = d.ereignis(eid, titel, wo=f"Feldwechsel auf {feld}",
@@ -1891,7 +1892,7 @@ def bolzenfalle3(d, nr, feld, sicht, merker, ausloesen=None):
     ge = e.probe("attribute", "agility", mod=4, wer="ref", ref=h)
     entdeckt.false >> ge
     ge.success >> e.text("BC5", args=[h.held, P(h, "er")]) >> fertig
-    ge.fail >> e.text("BC6", args=[h.held, P(h, "er"), P(h, "er")]) >> e.le("-1W6", ziel="ref", ref=h) >> fertig
+    ge.fail >> e.text("BC6", args=[h.held, P(h, "er"), P(h, "er")]) >> e.le("-(1W6+6)", ziel="ref", ref=h) >> fertig
 
 
 def binge3():
@@ -2004,7 +2005,7 @@ def binge3():
     gezogen >> fall
     e.kette(fall, e.setze("binge3_pit_open"), e.karte(9, 3, "tile", "0x29"),
             e.karte("10-12", 3, "tile", "0x28"), e.karte(9, "4-5", "tile", "0x27"), e.karte("10-12", "4-6", "tile", "0x26"),
-            e.karte(9, 6, "tile", "0x2c"), e.karte(11, 7, "tile", "0x2a"), e.le("-1W2"), e.kampf(168))
+            e.karte(9, 6, "tile", "0x2c"), e.karte(11, 7, "tile", "0x2a"), e.le("-(1W2+1)"), e.kampf(168))
 
     e = d.ereignis("B3-9", "Die Rampe aus der Grube", wo="Feldwechsel von (9,5) nach (9,6) (Godot merkt den Schritt auf (9,5))",
                    notiz="Nach 4 Fehlversuchen (`binge3_ramp_failed_attempts`) gibt es keine Probe mehr. Fehlschlag: der Held wird (bei mehreren Helden) abgespalten und auf (9,5) zurückgesetzt.")
@@ -2012,10 +2013,10 @@ def binge3():
     w = e.wenn(C.flag("binge3_pit_open"), C.zaehler("binge3_ramp_failed_attempts", "<", 4))
     st >> w
     h = e.held("worst", nach=("attribute", "agility"))
-    p = G.besen(e.probe("attribute", "agility", mod_expr="2-binge3_ramp_failed_attempts", wer="ref", ref=h), "aus der Grube")
+    p = G.besen(e.probe("attribute", "agility", mod_expr="2-binge3_ramp_failed_attempts", wer="ref", ref=h, knapp=True), "aus der Grube")
     w.true >> h
     h >> p
-    e.kette(p.fail >> e.text("BC58", args=[h.held]), e.zaehler("binge3_ramp_failed_attempts", 1), e.le("-1W2", ziel="ref", ref=h), e.teilen(h),
+    e.kette(p.fail >> e.text("BC58", args=[h.held]), e.zaehler("binge3_ramp_failed_attempts", 1), e.le("-(1W2+2)", ziel="ref", ref=h), e.teilen(h),
             e.reise("BINGE3", 9, 5, wer="ref", ref=h))
 
     for eid, wo, merker, code, titel in (("B3-10", "Feldwechsel auf (16,3)", "binge3_plate_16_3_seen", "BC25", "Die Platte bei (16,3)"),
@@ -2327,7 +2328,7 @@ def binge4():
     quer = e.engine("pit_cross", "party")
     e.kette(pa.success >> e.text("BD44", "BD45", args=[sp.held, sp.held, P(sp, "ihm")]), quer)
     pa.auto >> e.text("BD45", args=[sp.held, P(sp, "ihm")]) >> quer   # auf dem Besen: kein Sprung, gleich das Seil
-    pa.fail >> e.text("BD46", args=[sp.held, P(sp, "er"), P(sp, "ihn")]) >> e.le("-1W2", ziel="ref", ref=sp)
+    pa.fail >> e.text("BD46", args=[sp.held, P(sp, "er"), P(sp, "ihn")]) >> e.le("-(1W2+1)", ziel="ref", ref=sp)
     po = G.besen(e.probe("attribute", "agility", mod=5, wer="ref", ref=sp), "über die Grube")
     m41.o2 >> e.text("BD43", args=[sp.held]) >> po
     mit.false >> po
@@ -2390,11 +2391,11 @@ def binge4():
     gut >> e.setze("binge4_dwarf_ghost_blessing") >> t
     zornig >> t
     e = d.ereignis("B4-11-leer", "Ein Zwergengrab ohne Axt", wo="Blick auf ein Grab mit Objektcode 0x73",
-                   notiz="Das Grab verschwindet (Kachel 1–4 – „Karte ändern“ auf dem auslösenden Feld, gleiche Drehung).")
+                   notiz="Das Grab verschwindet (Kachel 1–4 – „Karte ändern“ auf dem auslösenden Feld, gleiche Drehung), dann Kampf gegen einen untoten Zwerg (95).")
     st = e.start()
     t, m = e.janein("BD52")
     st >> t
-    e.kette(m.o1 >> e.text("BD54"), e.gott(11, -300), e.setze("finster_banned_dwarves_angry"), e.karte("trigger", 0, "tile", "0x1", ab="0x3c"))
+    e.kette(m.o1 >> e.text("BD54"), e.gott(11, -300), e.setze("finster_banned_dwarves_angry"), e.karte("trigger", 0, "tile", "0x1", ab="0x3c"), e.kampf171((95, 1)))
 
     e = d.ereignis("B4-12", "Der Altar Tordols", wo="Blick auf (1,16) (Objektcode 0x74, K4ALTAR)",
                    notiz="Leser = bester Held in Alte Sprachen; jeder verfügbare Zwerg in der Gruppe erleichtert die Probe um 1 (Formel count_class(6)).")
@@ -2439,7 +2440,7 @@ def binge4():
     h = e.held("first")
     p = e.probe("attribute", "agility", mod=0, wer="ref", ref=h)
     e.kette(m.o1 >> e.minuten(20), h, p)
-    for port, code, ap, schaden in ((p.success, "BD66", 5, None), (p.fail, "BD67", 10, "-1W3")):
+    for port, code, ap, schaden in ((p.success, "BD66", 5, None), (p.fail, "BD67", 10, "-(1W3+3)")):
         k = port >> e.text("BD65", code, args=[h.held])
         if schaden:
             k = k >> e.le(schaden, ziel="ref", ref=h)
@@ -2467,7 +2468,7 @@ def binge4():
         z.hit >> noch
         g = e.probe("attribute", "agility", mod=-2, wer="ref", ref=z)
         noch.true >> e.setze("binge4_beam_fallen") >> g
-        e.kette(g.fail >> e.text("BD69", "BD70", args=[z.held, z.held, P(z, "er")]), e.le("-1W5", ziel="ref", ref=z), e.ap(10, ziel="ref", ref=z))
+        e.kette(g.fail >> e.text("BD69", "BD70", args=[z.held, z.held, P(z, "er")]), e.le("-(1W5+3)", ziel="ref", ref=z), e.ap(10, ziel="ref", ref=z))
         g.success >> e.text("BD71", args=[z.held]) >> e.ap(10, ziel="ref", ref=z)
 
     e = d.ereignis("B4-16", "Beute (1,7)", wo="Feldwechsel auf (1,7), bis der Beutesatz leer ist (`binge4_loot_1_7_empty`)")
@@ -2539,7 +2540,7 @@ def binge5():
     pulver.true >> t5
     t5 >> m5
     m5.o1 >> e.text("BE8") >> e.reise("BINGE5", 4, 4)
-    m5.o2 >> e.text("BE9") >> e.le("-1W11")
+    m5.o2 >> e.text("BE9") >> e.le("-(1W11+4)")
     ab = e.held("first", traegt=traegt(121), sonst_erster=True)
     m1.o2 >> ab
     ab >> e.text("BE11", args=[ab.held, P(ab, "er"), P(ab, "er")])
@@ -2550,11 +2551,11 @@ def binge5():
     st = e.start()
     h = e.held("first")
     t, m = e.janein("BE13", args=[h.held, P(h, "seine")])
-    e.kette(st, h, t)
     schon = e.wenn(C.flag("binge5_water_wheel_turned"))
-    m.o1 >> schon
+    e.kette(st, h, schon)
+    schon.false >> t
     schon.true >> e.text("BE15", args=[h.held])
-    e.kette(schon.false >> e.text("BE14", args=[h.held]), e.setze("binge5_water_wheel_turned"), e.karte(1, 8, "tile", "0x16"),
+    e.kette(m.o1 >> e.text("BE14", args=[h.held]), e.setze("binge5_water_wheel_turned"), e.karte(1, 8, "tile", "0x16"),
             e.karte(9, 8, "tile", "0x17"), e.karte(10, 18, "tile", "0x18"), e.karte(10, 8, "tile", "0x19"), e.karte("2-8", 8, "tile", "0x14"),
             e.karte(10, "9-17", "tile", "0x15"), e.engine("relocate_map_groups", "BINGE6B", "BINGE6A"), e.minuten(5))
 
@@ -2618,7 +2619,7 @@ def binge5():
     drin = e.wenn(C.zaehler("tmp_pos_x", ">=", 6), C.zaehler("tmp_pos_y", "<=", 5))
     e.kette(st, qualm)
     e.kette(qualm.true >> lage, e.zaehler("tmp_pos_y", "party_y", op="set"), drin)
-    e.kette(drin.true >> e.text("BA33"), e.le("-1W3"))
+    e.kette(drin.true >> e.text("BA33"), e.le("-(1W3+3)"))
 
     e = d.ereignis("B5-8", "Die Salzschicht", wo="Blick auf (8,6) (Objektcode 0x68, K5SPONG3)")
     e.start() >> e.text("BE24")
@@ -2862,7 +2863,7 @@ def binge7():
     p = s2 >> e.probe("attribute", "agility", mod=8, wer="ref", ref=s1)
     e.kette(p.success >> e.text("BG8", args=[s1.held, s2.held, P(s1, "ihn")]), e.ap(10, ziel="ref", ref=s1), e.ap(10, ziel="ref", ref=s2), e.setze("binge7_casket_recovered"),
             e.spoil(0x38), e.minuten(10))
-    e.kette(p.fail >> e.text("BG9", args=[s1.held, s2.held, P(s1, "ihn"), P(s1, "er"), P(s1, "seine"), P(s1, "ihm")]), e.le("-1W4", ziel="ref", ref=s1),
+    e.kette(p.fail >> e.text("BG9", args=[s1.held, s2.held, P(s1, "ihn"), P(s1, "er"), P(s1, "seine"), P(s1, "ihm")]), e.le("-(1W4+4)", ziel="ref", ref=s1),
             e.ap(5, ziel="ref", ref=s1), e.setze("binge7_casket_trap_triggered"), e.minuten(10))
 
     e = d.ereignis("B7-4", "Der Plattenkorridor", wo="Feldwechsel auf (12–14, 11–14); (12,11) und (14,11) merken die Eintrittsseite; "
@@ -3120,19 +3121,20 @@ def binge7():
     zurueck = e.minuten(5)
     m39.o1 >> zurueck
     zu = e.setze("binge7_cistern_grate_removed", False)
+    zu >> e.setze("binge7_someone_wet", False)
+    zweiter = e.wenn(C.helden(">", 1))
+    zurueck >> zweiter
     schon_nass = e.wenn(C.flag("binge7_someone_wet"))
-    zurueck >> schon_nass
+    zweiter.false >> schon_nass
     n = e.held("first")
     schon_nass.true >> n
     n >> e.text("BG40", args=[n.held, P(n, "er")]) >> zu
-    zweiter = e.wenn(C.helden(">", 1))
-    schon_nass.false >> zweiter
     a = e.held("first")
-    zweiter.false >> a
+    schon_nass.false >> a
     pa = e.probe("attribute", "agility", mod=2, wer="ref", ref=a)
     a >> pa
     d3, j3 = G.dumpf(e, a, 10)
-    e.kette(pa.fail >> e.text("BG41", args=[a.held, P(a, "er"), P(a, "er")]), e.setze("binge7_someone_wet"), d3)
+    e.kette(pa.fail >> e.text("BG41", args=[a.held, P(a, "er"), P(a, "er")]), d3)
     j3 >> zu
     pa.success >> e.text("BG42", args=[a.held]) >> zu
     x1 = e.held("first")
@@ -3141,7 +3143,7 @@ def binge7():
     pb = e.probe("attribute", "agility", mod=2, wer="ref", ref=x2)
     e.kette(x1, x2, pb)
     d4, j4 = G.dumpf(e, x2, 10)
-    e.kette(pb.fail >> e.text("BG43", args=[x1.held, x2.held, x2.held]), e.setze("binge7_someone_wet"), d4)
+    e.kette(pb.fail >> e.text("BG43", args=[x1.held, x2.held, x2.held]), d4)
     j4 >> zu
     pb.success >> e.text("BG44", args=[x2.held, x1.held, P(x2, "er")]) >> zu
 
@@ -3464,7 +3466,7 @@ def schleichfeld(d, eid, felder, mod, gewicht, kampf_merker=None):
     st = e.start()
     jeder = e.jeder()
     e.kette(st, e.zaehler("tmp_laut", 0, op="set"), jeder)
-    p = e.probe("skill", 13, mod=mod, wer="ref", ref=jeder)
+    p = e.probe("skill", 13, mod=mod, wer="ref", ref=jeder, knapp=True)
     jeder.each >> p
     if gewicht:
         p.fail >> alarm(e, gewicht) >> e.zaehler("tmp_laut", 1)
@@ -3520,8 +3522,8 @@ def blut1():
     tag.false >> e.text("BLA14", args=["{text:BLUT1.LTX#15}"]) >> raus
 
     e = d.ereignis("BZ1-3", "Strohlager", wo="Blick auf ein Strohlager (Objektcode 0x64, Z1STRAW; 34 Felder) – Godot übergibt das Feld in tmp_x/tmp_y",
-                   notiz="Eingesaut: der genannte Held CH −1 für einen Tag, höchstens einmal am Tag für die ganze Gruppe (Zähler tmp_eingesaut_tag "
-                         "wird von Godot täglich zurückgesetzt).")
+                   notiz="Eingesaut: der genannte Held CH −1 für einen Tag, höchstens einmal am Tag für die ganze Gruppe (24 Stunden, "
+                         "Zeitgeber blut1_dirtied).")
     st = e.start()
     h = e.held("first")
     t1 = e.text("BLA1")
@@ -3530,9 +3532,9 @@ def blut1():
 
     def eingesaut(e, held, code, args):
         k = e.text(code, args=args)
-        frei = e.wenn(C.zaehler("tmp_eingesaut_tag", "==", 0))
+        frei = e.wenn(C.zeitgeber("blut1_dirtied", laeuft=False))
         k >> frei
-        frei.true >> e.zaehler("tmp_eingesaut_tag", 1, op="set") >> e.wert_aendern("attribute", "charisma", "-1", ziel="ref", ref=held, dauer=24)
+        frei.true >> e.zeitgeber("blut1_dirtied", 1440) >> e.wert_aendern("attribute", "charisma", "-1", ziel="ref", ref=held, dauer=24)
         return k
 
     vorige = None
@@ -3645,13 +3647,13 @@ def blut1():
 
     for feld, code in (((23, 11), "BLA51"), ((27, 25), "BLA76"), ((9, 28), "BLA109")):
         e = d.ereignis(f"BZ1-10-{feld[0]}-{feld[1]}", "Brunnen und Tränke", wo=f"Blick auf {feld} (Objektcode 0x6f, Z1WELL)",
-                       notiz="Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (Zähler tmp_brunnen1_tag, täglich zurückgesetzt).")
+                       notiz="Heilung (+1 LE je Held, MU +1 für ¼ Stunde) nur einmal am Tag (24 Stunden, Zeitgeber blut1_well).")
         st = e.start()
         t, m = e.janein(code)
         st >> t
-        frei = e.wenn(C.zaehler("tmp_brunnen1_tag", "==", 0))
+        frei = e.wenn(C.zeitgeber("blut1_well", laeuft=False))
         e.kette(m.o1 >> e.minuten(5), e.ton(0x5D), e.engine("refill_water"), e.wirkung("thirst", "=0"), e.text("BLA52"), frei)
-        e.kette(frei.true >> e.le("+1"), e.wert_aendern("attribute", "courage", "+1", dauer=0.25), e.zaehler("tmp_brunnen1_tag", 1, op="set"))
+        e.kette(frei.true >> e.le("+1"), e.wert_aendern("attribute", "courage", "+1", dauer=0.25), e.zeitgeber("blut1_well", 1440))
 
     e = d.ereignis("BZ1-11-Bier", "Das Bierfass", wo="Blick auf das Bierfass (15,21) (Objektcode 0x75, Z1CASK1–3)",
                    notiz="`blut1_beer_drunk_today` := 1 (vom Tageswechsel zurückgesetzt, sonst nie gelesen).")
@@ -3738,7 +3740,7 @@ def blut1():
                                 if feld == (10, 20) else ""))
         st = e.start()
         h = e.held("first")
-        p = e.probe("skill", 51, mod=10, wer="ref", ref=h)
+        p = e.probe("skill", 51, mod=10, wer="ref", ref=h, knapp=True)
         e.kette(st, h, p)
         sch = e.wenn(C.item(266), C.item(273), oder=True)
         p.success >> e.text("BLA119", args=[h.held, P(h, "er")]) >> sch
@@ -3759,7 +3761,7 @@ def blut1():
                              "sind sie scharf, solange Vollalarm herrscht (`blut1_full_alarm`).")
         st = e.start()
         h = e.held("first")
-        p = e.probe("skill", 51, mod=4, wer="ref", ref=h)
+        p = e.probe("skill", 51, mod=4, wer="ref", ref=h, knapp=True)
         z = e.wenn(C.zaehler(merker, "==", 2))
         st >> z
         z.true >> e.text("BLA36") >> e.minuten(5)
@@ -3786,7 +3788,7 @@ def blut1():
         st = e.start()
         gross = e.wenn(C.helden(">", schwelle), C.flag(merker, False))
         st >> gross
-        s = e.probe("skill", 13, mod=mod, wer="all", regel="all")
+        s = e.probe("skill", 13, mod=mod, wer="all", regel="all", knapp=True)
         gross.true >> s
         g = e.probe("attribute", "agility", mod=0, wer="all", regel="all")
         s.fail >> e.text("BLA37") >> g
@@ -3816,7 +3818,7 @@ def blut1():
     w = e.wenn(C.flag("blut1_beetle_pit_from_east"), C.item(266, vorhanden=False), C.item(281, vorhanden=False))
     weg.false >> w
     h = e.held("first")
-    p = e.probe("skill", 51, mod=6, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=6, wer="ref", ref=h, knapp=True)
     e.kette(w.true >> h, p)
     p.success >> e.text("BLA116", args=[h.held])
     e.kette(p.fail >> e.text("BLA117"), e.le("-(1W8+7)"), e.setze("blut1_beetle_pit_triggered"), e.kampf171((11, 2)))
@@ -3828,7 +3830,7 @@ def blut1():
     w = e.wenn(C.flag("blut1_tripwire_found", False))
     st >> w
     h = e.held("first")
-    p = e.probe("skill", 51, mod=4, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=4, wer="ref", ref=h, knapp=True)
     e.kette(w.true >> h, p)
     p.success >> e.text("BLA75", args=[h.held]) >> e.setze("blut1_tripwire_found")
     draht = e.wenn(ALARM_REGEL)
@@ -3870,7 +3872,7 @@ def blut1():
     a >> pa
     b2 = e.held("best", nach=("attribute", "charisma"), ohne=a)
     pa.port("succumb") >> e.text("BLA41", args=[a.held, P(a, "er")]) >> b2
-    pc = e.probe("attribute", "charisma", mod=0, wer="ref", ref=b2)
+    pc = e.probe("attribute", "charisma", mod=0, wer="ref", ref=b2, knapp=True)
     b2 >> pc
     pc.success >> e.text("BLA43", args=[b2.held, a.held, P(b2, "ihm"), P(a, "ihn")]) >> e.minuten(5)
     e.kette(pc.fail >> e.text("BLA42", args=[b2.held, P(a, "ihm"), a.held, P(a, "ihn")]), e.ton(0x7C), e.le("-1W6", ziel="ref", ref=a), e.minuten(5))
@@ -4003,7 +4005,7 @@ def schleichfeld23(d, eid, felder, mod, gewicht, ebene):
                    notiz="Alarmzähler `blut_sneak_alarm_counter` (Ebene 2 und 3) – wird nie ausgewertet. Im Original legen auch nicht marschfähige Helden die Probe ab.")
     jeder = e.jeder()
     e.start() >> jeder
-    p = e.probe("skill", 13, mod=mod, wer="ref", ref=jeder)
+    p = e.probe("skill", 13, mod=mod, wer="ref", ref=jeder, knapp=True)
     jeder.each >> p
     p.fail >> e.zaehler(ALARM23, gewicht, max=100)
     return e
@@ -4394,7 +4396,7 @@ def blut2():
         st = e.start()
         gross = e.wenn(C.helden(">", 3), C.flag(merker, False))
         st >> gross
-        s = e.probe("skill", 13, mod=mod, wer="all", regel="all")
+        s = e.probe("skill", 13, mod=mod, wer="all", regel="all", knapp=True)
         gross.true >> s
         g = e.probe("attribute", "agility", mod=0, wer="all", regel="all")
         s.fail >> e.text("BLB26") >> g
@@ -4403,20 +4405,20 @@ def blut2():
 
     for feld, merker in (((10, 7), "blut2_kennel_10_7_searched"), ((16, 7), "blut2_kennel_ring_taken")):
         e = d.ereignis(f"BZ2-11-{feld[0]}-{feld[1]}", "Hundezwinger", wo=f"Feldwechsel auf {feld}, solange `{merker}` = 0",
-                       notiz="Gestank: alle Helden CH −2 für einen Tag, höchstens einmal am Tag (Zähler tmp_zwinger_tag, täglich zurückgesetzt).")
+                       notiz="Gestank: alle Helden CH −2 für einen Tag, höchstens einmal am Tag (24 Stunden, Zeitgeber blut2_kennel_stench).")
         st = e.start()
         w = e.wenn(C.flag(merker, False))
         st >> w
         t, m = e.janein("BLB6")
         w.true >> t
-        stinkt = e.wenn(C.zaehler("tmp_zwinger_tag", "==", 0))
+        stinkt = e.wenn(C.zeitgeber("blut2_kennel_stench", laeuft=False))
         if feld == (10, 7):
             e.kette(m.o1 >> e.minuten(10), e.text("BLB7"), e.setze(merker), stinkt)
-            stinkt.true >> e.zaehler("tmp_zwinger_tag", 1, op="set") >> e.wert_aendern("attribute", "charisma", "-2", dauer=24)
+            stinkt.true >> e.zeitgeber("blut2_kennel_stench", 1440) >> e.wert_aendern("attribute", "charisma", "-2", dauer=24)
         else:
             t8, m8 = e.janein("BLB8")
             e.kette(m.o1 >> e.minuten(10), stinkt)
-            e.kette(stinkt.true >> e.zaehler("tmp_zwinger_tag", 1, op="set"), e.wert_aendern("attribute", "charisma", "-2", dauer=24), t8)
+            e.kette(stinkt.true >> e.zeitgeber("blut2_kennel_stench", 1440), e.wert_aendern("attribute", "charisma", "-2", dauer=24), t8)
             stinkt.false >> t8
             m8.o1 >> e.item(165) >> e.setze(merker)
 
@@ -4434,16 +4436,16 @@ def blut2():
             k.won >> e.setze(merker)
 
     e = d.ereignis("BZ2-13", "Strohlager", wo="Blick auf ein Strohlager (Objektcode 0x64, Z2STRAW) – Godot übergibt das Feld in tmp_x/tmp_y",
-                   notiz="Eingesaut (19,10)/(19,15): CH −1 für einen Tag, einmal am Tag (Zähler tmp_eingesaut2_tag). (1,17): siehe BZ2-4 "
+                   notiz="Eingesaut (19,10)/(19,15): CH −1 für einen Tag, einmal am Tag (24 Stunden, Zeitgeber blut2_dirtied). (1,17): siehe BZ2-4 "
                          "(eigener Merker `blut2_straw_amulet_taken`; gefunden wird es nur einmal, F36).")
     st = e.start()
     h = e.held("first")
     t = e.text("BLB11")
     e.kette(st, e.minuten(5), h, t)
     sau = e.text("BLB12", args=[h.held])
-    frei = e.wenn(C.zaehler("tmp_eingesaut2_tag", "==", 0))
+    frei = e.wenn(C.zeitgeber("blut2_dirtied", laeuft=False))
     sau >> frei
-    frei.true >> e.zaehler("tmp_eingesaut2_tag", 1, op="set") >> e.wert_aendern("attribute", "charisma", "-1", ziel="ref", ref=h, dauer=24)
+    frei.true >> e.zeitgeber("blut2_dirtied", 1440) >> e.wert_aendern("attribute", "charisma", "-1", ziel="ref", ref=h, dauer=24)
     vorige = None
     for x, y in ((19, 10), (19, 15)):
         w = e.wenn(C.zaehler("tmp_x", "==", x), C.zaehler("tmp_y", "==", y))
@@ -4696,12 +4698,12 @@ def blut2():
     w.true >> e.setze("blut2_latrine_seen") >> e.text("BLB47")
 
     e = d.ereignis("BZ2-25-Brunnen", "Der Brunnen", wo="Blick auf den Brunnen (1,26) (Objektcode 0x6f)",
-                   notiz="Wie BZ1-10; Heilung einmal am Tag (Zähler tmp_brunnen2_tag).")
+                   notiz="Wie BZ1-10; Heilung einmal am Tag (24 Stunden, Zeitgeber blut2_well).")
     t, m = e.janein("BLB52")
     e.start() >> t
-    frei = e.wenn(C.zaehler("tmp_brunnen2_tag", "==", 0))
+    frei = e.wenn(C.zeitgeber("blut2_well", laeuft=False))
     e.kette(m.o1 >> e.minuten(5), e.ton(0x5D), e.engine("refill_water"), e.wirkung("thirst", "=0"), e.text("BLB53"), frei)
-    e.kette(frei.true >> e.le("+1"), e.wert_aendern("attribute", "courage", "+1", dauer=0.25), e.zaehler("tmp_brunnen2_tag", 1, op="set"))
+    e.kette(frei.true >> e.le("+1"), e.wert_aendern("attribute", "courage", "+1", dauer=0.25), e.zeitgeber("blut2_well", 1440))
     e = d.ereignis("BZ2-25-Kessel", "Der Kessel", wo="Blick auf einen Kessel (Objektcode 0x76)")
     st = e.start()
     leer = e.wenn(C.flag("blut2_kettle_eaten"))
@@ -4733,13 +4735,13 @@ def blut2():
     def brillenschluessel(e, ende):
         ende >> e.text("BLB46") >> e.item(222)
 
-    wache23(d, "BZ2-W-16-11", "(16,11)", "blut2_guard_post_16_11_defeated", [(2, 2), (72, 1), (27, 2, 0, 3)], [(72, 1), (26, 3, 0, 4), (2, 2, 0, 6)], sieg=zangenschluessel,
-            alarm_g=[(72, 2), (26, 2), (27, 2, 0, 3)])
+    wache23(d, "BZ2-W-16-11", "(16,11)", "blut2_guard_post_16_11_defeated", [(2, 2), (72, 1), (27, 2, 1, 3)], [(72, 1), (26, 3, 0, 4), (2, 2, 1, 6)], sieg=zangenschluessel,
+            alarm_g=[(72, 2), (26, 2), (27, 2, 1, 3)])
     for feld, merker in (("(20,11)", "blut2_guard_post_20_11_defeated"), ("(18,15)", "blut2_guard_post_18_15_defeated")):
-        wache23(d, "BZ2-W-" + feld.strip("()").replace(",", "-"), feld, merker, [(2, 2), (26, 1), (27, 2, 0, 3)], [(27, 2), (26, 2, 0, 4), (2, 2, 0, 6)],
+        wache23(d, "BZ2-W-" + feld.strip("()").replace(",", "-"), feld, merker, [(2, 2), (26, 1), (27, 2, 1, 3)], [(27, 2), (26, 2, 0, 4), (2, 2, 1, 6)],
                 notiz="Bei (18,15) fällt das Original nach der Alarm-Variante in die Tag-/Nacht-Prüfung durch (dort ohne Wirkung, da Alarm nie); "
                       "hier wie (20,11) (F51)." if merker == "blut2_guard_post_18_15_defeated" else "",
-                alarm_g=[(2, 2), (26, 2), (27, 3, 0, 3)])
+                alarm_g=[(2, 2), (26, 2), (27, 3, 1, 3)])
     wache23(d, "BZ2-W-10-13", "(10,13)", "blut2_guard_post_10_13_defeated", [(26, 2), (27, 2)], [(26, 2), (27, 2)], sieg=brillenschluessel, alarm_g=[(26, 2), (27, 2), (72, 1)])
     wache23(d, "BZ2-W-5-15", "(5,15), (12,15)", "blut2_guard_post_5_15_defeated", [(26, 1, 0, 0, 5), (27, 2, 0, 0, 5)], [(27, 1, 0, 0, 50)],
             alarm_g=[(26, 2, 0, 0, 50, "a"), (27, 1, 0, 0, 50, "a"), (1, 2, 0, 0, 10)])
@@ -4876,7 +4878,7 @@ def blut3():
         st >> w
         jeder = e.jeder()
         e.kette(w.true >> e.setze(merker), e.text("BLC50"), e.zaehler("tmp_laut", 0, op="set"), jeder)
-        p = e.probe("skill", 13, mod=0, wer="ref", ref=jeder)
+        p = e.probe("skill", 13, mod=0, wer="ref", ref=jeder, knapp=True)
         jeder.each >> p
         p.fail >> e.zaehler(ALARM23, 10, max=100) >> e.zaehler("tmp_laut", 1)
         laut = e.wenn(C.zaehler("tmp_laut", ">", 0))
@@ -5049,7 +5051,7 @@ def blut3():
         w.true >> t
         wer = e.held("choose")
         m.o1 >> e.text("BLC80") >> wer
-        p = e.probe("skill", 48, mod=mod, wer="ref", ref=wer)
+        p = e.probe("skill", 48, mod=mod, wer="ref", ref=wer, knapp=True)
         wer >> p
         p.success >> e.text("BLC82", args=[wer.held]) >> e.setze(merker)
         e.kette(p.fail >> e.text("BLC81", args=[wer.held, P(wer, "er")]), e.le("-(1W8+7)", ziel="ref", ref=wer), e.zaehler("blut3_bolt_hits_counter", 2))
@@ -5132,7 +5134,7 @@ def blut3():
     w = e.wenn(C.flag("blut3_pit_14_21_from_west"), C.flag("blut3_alarm"))
     st >> w
     h = e.held("first")
-    p = e.probe("skill", 51, mod=4, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=4, wer="ref", ref=h, knapp=True)
     e.kette(w.true >> e.setze("blut3_pit_14_21_armed"), h, p)
     p.success >> e.text("BLC55", args=[h.held, P(h, "er")])
     gestuerzt = e.text("BLC56")
@@ -5310,7 +5312,7 @@ def final1():
     w = e.wenn(C.flag("final1_troll_defeated", False))
     st >> w
     n = e.held("best", nach=("negative", "curiosity"))
-    k = e.kampf(170)
+    k = e.kampf(170, param=1)
     e.kette(w.true >> n, e.text("FN103", args=[P(n, "gen"), P(n, "seine"), P(n, "er")]), k)
     k.won >> e.setze("final1_troll_defeated")
 
@@ -5356,31 +5358,38 @@ def final1():
     st >> w
     e.kette(w.true >> e.text("FN84", args=["{hook_holder}", "{hook_holder:seine}"]), e.zaehler("final1_hooks_state", 0, op="set"), e.engine("hook_holder", "none"))
 
-    e = d.ereignis("FN1-6-Fallen", "Das Gitter fällt", wo="Feldwechsel auf (18,1)/(19,2) (erstes Fallen) bzw. (20,2)/(21,1) (zweites Fallen), solange das Gitter oben ist", notiz="Gitter (19,1) unten (Feldobjekt 22, Kachel 0x3e), Geräusch 0xa5, `final1_hooks_state` := 2. Wer dann noch die Haken hält: W4 LE.")
+    e = d.ereignis("FN1-6-Fallen", "Das Gitter fällt", wo="Feldwechsel auf (18,1)/(19,2) (einmal) bzw. (20,2)/(21,1) (sooft das Gitter danach hochgeschoben wurde)", notiz="Gitter (19,1) unten (Feldobjekt 22, Kachel 0x3e), Geräusch 0xa5, `final1_hooks_state` := 2. Wer dann noch die Haken hält: W4 LE.")
     st = e.start()
-    oben = e.wenn(C.zaehler("final1_hooks_state", "!=", 2))
-    st >> oben
+    vorn = e.wenn(C.feld("18,1", "19,2"))
+    st >> vorn
     erst = e.wenn(C.flag("final1_grate_fallen_once", False))
-    oben.true >> erst
+    vorn.true >> erst
+    wieder = e.wenn(C.flag("final1_grate_fallen_once"), C.zaehler("final1_hooks_state", "==", 0))
+    vorn.false >> wieder
     halter = e.wenn(C.engine("hook_holder_on", 15, 2))
     gitter = e.karte(19, 1, "tile", "0x3e")
     e.kette(gitter, e.ton(0xA5), e.zaehler("final1_hooks_state", 2, op="set"), halter)
     erst.true >> e.text("FN65") >> e.setze("final1_grate_fallen_once") >> gitter
-    erst.false >> e.text("FN66") >> gitter
+    wieder.true >> e.text("FN66") >> gitter
     e.kette(halter.true >> e.text("FN123", args=["{hook_holder}", "{hook_holder:er}", "{hook_holder:ihn}"]), e.engine("hook_holder_damage", "1W4"),
             e.engine("hook_holder", "none"))
 
     e = d.ereignis("FN1-6", "Das Gitter (19,1)", wo="Blick auf das Gitter (19,1) (Objektcode 0x65)",
-                   notiz="Hochschieben gelingt nur, wenn der Hakenhalter in einer anderen Gruppe auf (15,2) steht (die Gruppe muss sich teilen): Gitter oben "
+                   notiz="Hochschieben gelingt nur, wenn der Hakenhalter in einer anderen Gruppe auf (15,2) steht (die Gruppe muss sich teilen), oder wenn es keine zweite Gruppe gibt: Gitter oben "
                          "(Feldobjekt 13, Kachel 0x41), `final1_hooks_state` := 0. Jede Wahl: +10 Min.")
     st = e.start()
     t = e.text("FN67")
     m = e.mc("FN68", "FN69", "FN70")
     e.kette(st, t, m)
-    geht = e.wenn(C.zaehler("final1_hooks_state", "==", 2), C.engine("hook_holder_on", 15, 2), C.engine("hook_holder_other_group"))
+    geht = e.wenn(C.zaehler("final1_hooks_state", "==", 1), C.engine("hook_holder_on", 15, 2), C.engine("hook_holder_other_group"))
     m.o1 >> e.minuten(10) >> geht
-    e.kette(geht.true >> e.text("FN74"), e.karte(19, 1, "tile", "0x41"), e.zaehler("final1_hooks_state", 0, op="set"))
-    geht.false >> e.text("FN73")
+    # Sind alle Helden eingesperrt, könnte niemand mehr die Haken ziehen: dann geht es auch so (im Original eine Sackgasse)
+    allein = e.wenn(C.zaehler("final1_hooks_state", "==", 2), C.engine("several_groups", wahr=False))
+    hoch = e.text("FN74")
+    e.kette(geht.true >> hoch, e.karte(19, 1, "tile", "0x41"), e.zaehler("final1_hooks_state", 0, op="set"))
+    geht.false >> allein
+    allein.true >> hoch
+    allein.false >> e.text("FN73")
     m.o2 >> e.minuten(10) >> e.text("FN71")
     m.o3 >> e.minuten(10) >> e.text("FN72")
 
@@ -5458,7 +5467,7 @@ def final1():
     m99.o1 >> e.text("FN100")
     waechter = e.wenn(C.feld("10,0", "10,3", "12,3"), C.flag("final1_guards_8_6_defeated", False), C.flag("final1_guards_14_6_defeated", False))
     leise.false >> waechter
-    k = e.kampf171((100, 4), (119, 2))
+    k = e.kampf171((100, 4), (119, 2, 2))
     e.kette(waechter.true >> e.text("FN101"), e.ton(0x96), k)
     k.won >> e.setze("final1_guards_8_6_defeated") >> e.setze("final1_guards_14_6_defeated")
     waechter.false >> e.text("FN102")
@@ -5720,8 +5729,8 @@ def final1():
         leer.false >> e.spoil(satz)
     truhen(d, "FN1-14", "Blick auf die Truhe (Objektcode 0x6c)", [((2, 8), 46), ((17, 20), 47)])
 
-    for feld, merker, gruppen in (("(8,6)/(8,7)", "final1_guards_8_6_defeated", [(54, 1), (100, 1, 0, 3), (119, 1)]), ("(14,6)/(14,7)", "final1_guards_14_6_defeated", [(54, 1), (100, 1, 0, 3), (119, 1)]),
-                                  ("(24,8)/(25,8)/(26,8)/(25,7)", "final1_spiders_24_8_defeated", [(38, 4), (39, 3), (39, 4, 0, 5)]), ("(1,1)/(1,2)/(2,1)", "final1_spiders_1_1_defeated", [(37, 3), (39, 2)])):
+    for feld, merker, gruppen in (("(8,6)/(8,7)", "final1_guards_8_6_defeated", [(54, 1), (100, 1, 2, 3), (119, 1, 2, 1)]), ("(14,6)/(14,7)", "final1_guards_14_6_defeated", [(54, 1), (100, 1, 2, 3), (119, 1, 2, 1)]),
+                                  ("(24,8)/(25,8)/(26,8)/(25,7)", "final1_spiders_24_8_defeated", [(38, 4), (39, 3), (39, 4, 2, 5)]), ("(1,1)/(1,2)/(2,1)", "final1_spiders_1_1_defeated", [(37, 3), (39, 2)])):
         kampffeld(d, "FN1-15-" + feld.split("/")[0].strip("()").replace(",", "-"), feld, merker, gruppen)
 
     tueren(d, "FN1-T", "Blick auf eine Tür (Objektcode 1)", [
@@ -5811,7 +5820,7 @@ def final2():
         w = e.wenn(C.flag(merker, False))
         st >> w
         h = e.held("first")
-        p = e.probe("skill", 48, mod=mod, wer="ref", ref=h)
+        p = e.probe("skill", 48, mod=mod, wer="ref", ref=h, knapp=True)
         e.kette(w.true >> h, p)
         p.fail >> e.text("FN17", args=[h.held, P(h, "ihm")])
         auf = e.text(code_ok, args=[h.held] if schluessel else [h.held, P(h, "ihm")])
@@ -5836,16 +5845,19 @@ def final2():
             e.setze("final2_sun_lock_open"))
 
     e = d.ereignis("FN2-5-30-3", "Gartengeräte", wo="Blick auf das Regal (30,3) (Objektcode 0x65/0x66)",
-                   notiz="Ja: Beutesatz 50. Danach Sinnesschärfe +5 des ersten marschfähigen Helden: Bronzeschlüssel (Item 194), einmalig (`final2_garden_tools_key_found`).")
+                   notiz="`final2_garden_tools_key_found`: 0 Frage, bei Ja Beutesatz 50 (→ 1); 1 beim nächsten Nachsehen Sinnesschärfe +5 des ersten marschfähigen Helden: Bronzeschlüssel (Item 194, → 2); 2 nur noch FN2.")
     st = e.start()
     t, m = e.janein("FN0")
-    st >> t
+    erst = e.wenn(C.zaehler("final2_garden_tools_key_found", "==", 0))
+    st >> erst
+    erst.true >> t
+    m.o1 >> e.zaehler("final2_garden_tools_key_found", 1, op="set") >> e.spoil(50)
     h = e.held("first")
-    neu = e.wenn(C.flag("final2_garden_tools_key_found", False))
-    e.kette(m.o1 >> e.spoil(50), h, neu)
-    p = e.probe("skill", 51, mod=5, wer="ref", ref=h)
+    neu = e.wenn(C.zaehler("final2_garden_tools_key_found", "==", 1))
+    e.kette(erst.false, h, neu)
+    p = e.probe("skill", 51, mod=5, wer="ref", ref=h, knapp=True)
     neu.true >> p
-    p.success >> e.text("FN1", args=[h.held]) >> e.item(194) >> e.setze("final2_garden_tools_key_found")
+    p.success >> e.text("FN1", args=[h.held]) >> e.item(194) >> e.zaehler("final2_garden_tools_key_found", 2, op="set")
     p.fail >> e.text("FN2")
     neu.false >> e.text("FN2")
     e = d.ereignis("FN2-5-Lebensmittel", "Lebensmittel", wo="Blick auf das Regal (20,5) oder (20,7)")
@@ -5853,18 +5865,26 @@ def final2():
     e = d.ereignis("FN2-5-Krüge", "Krüge", wo="Blick auf die Krüge (6,4), (8,8), (12,5)")
     e.start() >> e.text("FN6")
     e = d.ereignis("FN2-5-9-7", "Krüge (9,7)", wo="Blick auf die Krüge (9,7)",
-                   notiz="Beim zweiten Blick (Zähler tmp_kruege97 – im Original ab dem zweiten Aufruf) Sinnesschärfe +5: Trockenwirselkraut (Item 267), einmalig (`final2_jugs_herb_found`).")
+                   notiz="`final2_jugs_herb_found`: 0 erster Blick (→ 1); 1 Sinnesschärfe +5, gelungen → 2; 2 Trockenwirselkraut (Item 267) gesehen, noch nicht genommen (keine Probe mehr); 3 genommen.")
     st = e.start()
     t = e.text("FN6")
-    zweit = e.wenn(C.zaehler("krug_9_7", ">=", 1), C.flag("final2_jugs_herb_found", False))
-    e.kette(st, t, e.zaehler("krug_9_7", 1), zweit)
+    erst = e.wenn(C.zaehler("final2_jugs_herb_found", "==", 0))
+    st >> erst
+    erst.true >> e.zaehler("final2_jugs_herb_found", 1, op="set") >> t
+    zweit = e.wenn(C.zaehler("final2_jugs_herb_found", "==", 1))
+    erst.false >> zweit
+    gesehen = e.wenn(C.zaehler("final2_jugs_herb_found", "==", 2))
+    zweit.false >> gesehen
+    gesehen.false >> t
     h = e.held("first")
-    p = e.probe("skill", 51, mod=5, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=5, wer="ref", ref=h, knapp=True)
     zweit.true >> h
     h >> p
     t7, m7 = e.janein("FN7")
-    p.success >> t7
-    m7.o1 >> e.item(267) >> e.setze("final2_jugs_herb_found")
+    p.fail >> t
+    p.success >> e.zaehler("final2_jugs_herb_found", 2, op="set") >> t7
+    gesehen.true >> t7
+    m7.o1 >> e.item(267) >> e.zaehler("final2_jugs_herb_found", 3, op="set")
     for feld, merker, code, item in (((5, 11), "final2_fishhook_taken", "FN14", 28), ((8, 21), "final2_otter_pelt_taken", "FN15", 291)):
         e = d.ereignis(f"FN2-5-{feld[0]}-{feld[1]}", "Bett", wo=f"Blick auf das Bett {feld} (Objektcode 0x67)")
         st = e.start()
@@ -5891,7 +5911,7 @@ def final2():
     h = e.held("first")
     neu = e.wenn(C.flag("final2_recipe_taken", False))
     e.kette(st, h, neu)
-    p = e.probe("skill", 51, mod=5, wer="ref", ref=h)
+    p = e.probe("skill", 51, mod=5, wer="ref", ref=h, knapp=True)
     neu.true >> p
     t16, m16 = e.janein("FN16", args=[h.held])
     p.success >> t16
@@ -5908,10 +5928,10 @@ def final2():
     truhen(d, "FN2-6", "Blick auf die Truhe (Objektcode 0x69)", [((5, 30), 1), ((11, 14), 2), ((11, 17), 3), ((11, 26), 4), ((17, 20), 5), ((17, 23), 6)])
     # Truhe 0 („eine andere Truhe“, Code 0x69): kein Modell der Karte trägt den Code, sie liegt auf keinem Feld.
 
-    for feld, merker, gruppen in (((28, 5), "final2_fight_28_5_won", [(18, 2)]), ((8, 2), "final2_fight_8_2_won", [(55, 1), (94, 2)]), ((4, 2), "final2_fight_4_2_won", [(54, 2), (19, 1)]), ((2, 11), "final2_fight_2_11_won", [(54, 2)]),
-                                  ((7, 13), "final2_fight_7_13_won", [(53, 2), (55, 1), (19, 1, 0, 3)]), ((4, 28), "final2_fight_4_28_won", [(55, 6), (56, 3), (87, 1)]), ((11, 23), "final2_fight_11_23_won", [(5, 2)]),
-                                  ((15, 12), "final2_fight_15_12_won", [(5, 1)]), ((15, 28), "final2_fight_15_28_won", [(5, 1)]), ((21, 12), "final2_fight_21_12_won", [(39, 5)]), ((23, 29), "final2_fight_23_29_won", [(55, 2), (94, 4)]),
-                                  ((28, 27), "final2_fight_28_27_won", [(55, 3), (56, 2), (87, 1)])):
+    for feld, merker, gruppen in (((28, 5), "final2_fight_28_5_won", [(18, 2)]), ((8, 2), "final2_fight_8_2_won", [(55, 1, 1), (94, 2)]), ((4, 2), "final2_fight_4_2_won", [(54, 2), (19, 1, 2)]), ((2, 11), "final2_fight_2_11_won", [(54, 2)]),
+                                  ((7, 13), "final2_fight_7_13_won", [(53, 2), (55, 1), (19, 1, 2, 3)]), ((4, 28), "final2_fight_4_28_won", [(55, 6), (56, 3), (87, 1, 2)]), ((11, 23), "final2_fight_11_23_won", [(5, 2)]),
+                                  ((15, 12), "final2_fight_15_12_won", [(5, 1)]), ((15, 28), "final2_fight_15_28_won", [(5, 1)]), ((21, 12), "final2_fight_21_12_won", [(39, 5)]), ((23, 29), "final2_fight_23_29_won", [(55, 2, 1), (94, 4)]),
+                                  ((28, 27), "final2_fight_28_27_won", [(55, 3), (56, 2), (87, 1, 2)])):
         kampffeld(d, f"FN2-K-{feld[0]}-{feld[1]}", str(feld), merker, gruppen)
     spinnendaemon(d)
 
@@ -6050,7 +6070,7 @@ def final3():
         st >> geloest
         geloest.true >> e.text("FN27")
         h = e.held("first")
-        p = e.probe("skill", 51, mod=10, wer="ref", ref=h)
+        p = e.probe("skill", 51, mod=10, wer="ref", ref=h, knapp=True)
         e.kette(geloest.false >> h, p)
         p.success >> e.text("FN33", args=[h.held, silbe]) >> e.setze(SILBEN[silbe]) >> silben_deuten(e)
 
@@ -6075,7 +6095,7 @@ def final3():
     helfer = e.held("choose", ohne=a)
     m.o2 >> e.text("FN49", args=[a.held]) >> helfer
     helfer.none >> e.text("FN50") >> m
-    pc = e.probe("attribute", "charisma", mod_expr="tmp_zureden", wer="ref", ref=helfer)
+    pc = e.probe("attribute", "charisma", mod_expr="tmp_zureden", wer="ref", ref=helfer, knapp=True)
     e.kette(helfer, e.stunden(1), pc)
     pc.success >> e.text("FN51", args=[helfer.held, a.held])
     hart = e.wenn(C.zaehler("tmp_zureden", ">=", 8))
@@ -6113,7 +6133,7 @@ def final3():
         h = e.held("first")
         t, m = e.janein("FN22", args=[h.held])
         e.kette(w.true >> h, t)
-        p = e.probe("skill", 48, mod=12, wer="ref", ref=h)
+        p = e.probe("skill", 48, mod=12, wer="ref", ref=h, knapp=True)
         m.o1 >> p
         e.kette(p.success >> e.text("FN24", args=[h.held]), e.karte(feld[0], feld[1], "tile", hex(kachel)), e.ton(0xAC), e.setze(merker))
         p.fail >> e.text("FN23", args=[h.held, P(h, "er")])
@@ -6146,7 +6166,7 @@ def final3():
     st = e.start()
     w = e.wenn(C.flag("final1_final_fight_won", False))
     st >> w
-    k = e.kampf(0x493)
+    k = e.kampf(0x493, param=1)
     w.true >> k
     stein = e.wenn(C.flag("final3_salamander_stone_taken_by_man_in_black"))
     k.won >> e.setze("final1_final_fight_won") >> stein
@@ -6180,20 +6200,20 @@ def final3():
     offen.true >> s
     s >> e.text("FN59", args=[s.held])
     h = e.held("first")
-    ps = e.probe("skill", 51, mod=5, wer="ref", ref=h)
+    ps = e.probe("skill", 51, mod=5, wer="ref", ref=h, knapp=True)
     e.kette(offen.false >> h, ps)
     ps.fail >> e.text("FN29")
-    pk = e.probe("skill", 48, mod=15, wer="ref", ref=h)
+    pk = e.probe("skill", 48, mod=15, wer="ref", ref=h, knapp=True)
     ps.success >> e.text("FN60", args=[h.held, P(h, "er")]) >> pk
     t62, m62 = e.janein("FN62")
     pk.fail >> e.text("FN61", args=[h.held, P(h, "ihn")]) >> e.le("-1W6", ziel="ref", ref=h) >> t62
     pk.success >> t62
     m62.o1 >> e.item(146) >> e.setze("final3_desk_secret_compartment_opened")
 
-    for feld, merker, gruppen in (((23, 29), "final3_fight_23_29_won", [(93, 3)]), ((25, 28), "final3_fight_25_28_won", [(116, 6)]), ((21, 25), "final3_fight_21_25_won", [(115, 2)]), ((4, 29), "final3_fight_4_29_won", [(93, 2)]),
-                                  ((27, 21), "final3_fight_27_21_won", [(115, 3), (116, 2)]), ((11, 23), "final3_fight_11_23_won", [(93, 2), (116, 4)]), ((19, 19), "final3_fight_19_19_won", [(115, 2), (16, 2)]),
-                                  ((19, 14), "final3_fight_19_14_won", [(17, 1)]), ((8, 12), "final3_fight_8_12_won", [(49, 1)]), ((14, 12), "final3_fight_14_12_won", [(49, 1)]), ((7, 2), "final3_fight_7_2_won", [(46, 1), (57, 2)]),
-                                  ((7, 4), "final3_fight_7_4_won", [(46, 1), (57, 2)]), ((13, 1), "final3_fight_13_1_won", [(58, 4), (56, 2)]), ((14, 29), "final3_fight_14_29_won", [(103, 1)])):
+    for feld, merker, gruppen in (((23, 29), "final3_fight_23_29_won", [(93, 3, 1)]), ((25, 28), "final3_fight_25_28_won", [(116, 6)]), ((21, 25), "final3_fight_21_25_won", [(115, 2, 1)]), ((4, 29), "final3_fight_4_29_won", [(93, 2)]),
+                                  ((27, 21), "final3_fight_27_21_won", [(115, 3, 2), (116, 2)]), ((11, 23), "final3_fight_11_23_won", [(93, 2), (116, 4)]), ((19, 19), "final3_fight_19_19_won", [(115, 2), (16, 2)]),
+                                  ((19, 14), "final3_fight_19_14_won", [(17, 1)]), ((8, 12), "final3_fight_8_12_won", [(49, 1)]), ((14, 12), "final3_fight_14_12_won", [(49, 1)]), ((7, 2), "final3_fight_7_2_won", [(46, 1, 2), (57, 2)]),
+                                  ((7, 4), "final3_fight_7_4_won", [(46, 1, 2), (57, 2)]), ((13, 1), "final3_fight_13_1_won", [(58, 4), (56, 2, 2)]), ((14, 29), "final3_fight_14_29_won", [(103, 1)])):
         # (14,29): vor dem Kampf wird 0x149 der erste Beuteplatz – das Kult-Dokument (329)
         kampffeld(d, f"FN3-K-{feld[0]}-{feld[1]}", str(feld), merker, gruppen, beute=[329] if feld == (14, 29) else None)
 

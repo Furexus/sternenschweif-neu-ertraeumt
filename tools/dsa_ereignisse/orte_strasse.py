@@ -324,7 +324,7 @@ def gemein():
     schutz = e.wenn(C.zustand("water_breathing"), C.zeitgeber("water_protection"), oder=True)
     st >> schutz
     # A94 modern: eine Hexe mit Hexenbesen fliegt über das Wasser (keine Probe, nie das Opfer)
-    p = G.besen(e.probe("skill", 14, wer="all", regel="count", anzahl=("fail", ">=", "1")), "über das Wasser")
+    p = G.besen(e.probe("skill", 14, wer="all", regel="count", anzahl=("fail", ">=", "1"), knapp=True), "über das Wasser")
     schutz.false >> p
     opfer = e.held("worst", nach=("skill", 14), ohne_auto=p)
     p.success >> opfer

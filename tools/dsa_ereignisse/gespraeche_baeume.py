@@ -251,10 +251,10 @@ def probe_ch(mod, z_gut, z_schlecht):
     return f
 
 
-def kampf(nr, gewonnen=None, anzahl=None):
+def kampf(nr, gewonnen=None, anzahl=None, param=None):
     """Kampf; gewonnen = Zustand nach dem Sieg (sonst endet das Gespräch)."""
     def f(b, z):
-        k = b.e.kampf(nr, anzahl=anzahl)
+        k = b.e.kampf(nr, anzahl=anzahl, param=param)
         if gewonnen is not None:
             b.zu(k.won, gewonnen)
         return k, None
@@ -1044,7 +1044,7 @@ def vindaria_kampf_haus(b, z):
     """Z4: Porträt 180, Tagebuch T14, Kampf 152; gewonnen → Z7."""
     e = b.e
     s = b.sprecher(bild=180)
-    k = e.kampf(152)
+    k = e.kampf(152, param=2)
     e.kette(s, b.tagebuch(14), k)
     b.zu(k.won, 7)
     return s, None
@@ -1087,7 +1087,7 @@ def lowangen_lw16(d):
                                                     merker="lowangen_vindaria_sensibar", ap=15))),
                  1: schritte(lambda b: b.e.zaehler("lowangen_vindaria_knock_count", 1, op="set")),
                  2: schritte(lambda b: b.e.zaehler("lowangen_vindaria_knock_count", 2, op="set")),
-                 3: vindaria_tuer, 4: vindaria_kampf_haus, 5: kampf(151, gewonnen=7), 6: kampf(151, gewonnen=7), 8: vindaria_beute},
+                 3: vindaria_tuer, 4: vindaria_kampf_haus, 5: kampf(151, gewonnen=7, param=1), 6: kampf(151, gewonnen=7, param=1), 8: vindaria_beute},
         vor={3: vindaria_helden}, args={3: lambda b: [b.ctx["h1"].held, b.ctx["h2"].held]})
 
 
@@ -1243,7 +1243,7 @@ def hexe_einstieg(b, z):
 
 def hexe_kampf(b, z):
     """P1 Z9: Kampf 169; Sieg: `suempfe_witch_quest_state` := −1."""
-    k = b.e.kampf(169)
+    k = b.e.kampf(169, param=1)
     k.won >> b.e.zaehler("suempfe_witch_quest_state", -1, op="set")
     return k, None
 

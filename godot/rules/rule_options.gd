@@ -150,8 +150,8 @@ const CHOICES := {  # TR
 ## A9: Bei Proben auf eine Eigenschaft (1W20) ist eine Eins kein automatischer
 ## Erfolg, nur die 20 entscheidet (Fehlschlag). Regelwerk: eine Eins gelingt immer.
 @export var no_single_one_success := true
-## A10: An einigen Stellen zählt eine Probe schon mit Ergebnis 0 als gelungen (Schloss knacken,
-## Fallgrube, Geheimtüren, Phiole lesen), obwohl die Probe Überschuss + 1 liefert (vermutlich ein
+## A10: An einigen Stellen zählt eine Probe schon mit Ergebnis 0 als gelungen (Schloss knacken, Phiole lesen, dazu rund
+## 35 Proben der Ereignisse: Fallgruben, Geheimtüren, Schwimmen, Schleichen in den Blutzinnen …), obwohl die Probe Überschuss + 1 liefert (vermutlich ein
 ## Fehler um eins). Korrektur: gelungen erst ab 1 wie überall sonst.
 @export var zero_result_success := true
 ## A11: Die Computerverteilung der Talentversuche beim Stufenaufstieg setzt nach einem
@@ -974,7 +974,7 @@ const SIDES := {  # TR
 		"Bei Proben auf eine Eigenschaft (ein W20) ist eine Eins kein sicherer Erfolg; nur die Zwanzig entscheidet (Misserfolg).",
 		"Eine Eins gelingt immer, wie im Regelwerk."],
 	&"zero_result_success": [
-		"Beim Schlossknacken, an einigen Fallen und Geheimtüren und beim Lesen einer Phiole gilt so eine Probe als gelungen.",
+		"Beim Schlossknacken, beim Lesen einer Phiole und an rund 35 Stellen in Ereignissen (Fallgruben, Geheimtüren, Schwimmen, Schleichen …) gilt so eine Probe als gelungen.",
 		"Sie misslingt dort wie überall sonst."],
 	&"auto_increase_counter_bug": [
 		"Verteilt der Computer die Steigerungen, wirkt die Grenze „höchstens so oft je Talent und Stufe“ nie; ein Talent kann bis zu sechsmal steigen.",

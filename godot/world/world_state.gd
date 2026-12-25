@@ -3,7 +3,7 @@ extends RefCounted
 ## Weltzustand des Spielstands (`docs/GODOT_FAHRPLAN.md` 3.1, G1.4/G1.5), gehalten von
 ## `GameState.world`: Merker der Ereignisse, Götterstimmung, Gesprächszustand, Tagebuch. Die
 ## Spieluhr führt das Autoload `World` (`World.clock`), das Wetter steht hier (G2.4). Zeitgeber des
-## Originals (Block RUNV des Spielstands) sind hier Zähler unter den Merkern (`blut1_dirtied_today` …).
+## Originals (Block RUNV des Spielstands) sind hier Zähler unter den Merkern (`lowangen_lodging_22_free_today` …).
 ## Gespeichert wird, was `@export` ist (`SaveCodec`).
 ##
 ## Merker sind `int`: Ja/Nein-Merker 0/1, Zähler beliebig. 0 heißt „nicht gesetzt“ und steht nicht

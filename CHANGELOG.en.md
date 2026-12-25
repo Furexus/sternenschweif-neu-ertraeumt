@@ -5,6 +5,28 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.1.11] – 2026-12-25
+
+Another thorough comparison with the original. Some fights and traps are a little harder as a result, many tests a little easier.
+
+### Fixed
+
+- **Who goes first:** In ambushes while travelling, in wilderness camps and in some fixed fights the enemies have the first round, as in
+  the original.
+- **Line-up:** In about 20 fights archers, spellcasters and leaders start further back instead of right in front of the heroes.
+- **Obstacles:** You can no longer walk through bushes, trees, chests and statues, over the edges of bridges or the railing of the gallery
+  in the dwarven pit. Chests are opened from the square in front of them, as before.
+- **Narrow misses:** At about 35 more places (pits, secret doors, swimming, sneaking …) a test missed by one point counts as a success, as
+  in the original. The switch for this is still in the options.
+- Dwarven pit: 13 traps and accidents deal their full damage; searching a grave without an axe wakes an undead dwarf; the events at the
+  altar, the cistern and the water wheel run as they should.
+- Temple of the Nameless One: The portcullis can be lifted while a second party holds the hooks. Without a second party it can be lifted
+  anyway, so nobody gets trapped. Garden tools and jugs behave as in the original.
+- Blood Peaks: Wells, dirt and stench take effect again after 24 hours instead of only once in the whole game.
+- Travel: After a night at the inn the boat in Svellmia and Norhus is still on offer, the ferry in Hilvalla always is. The second spear can
+  also be used for hunting. At the castle ruin the diary entry is written on arrival.
+- Kvirasim: After the introduction the party is already seated at a table and is not asked again where to sit.
+
 ## [0.9.1.10] – 2026-12-25
 
 ### Fixed

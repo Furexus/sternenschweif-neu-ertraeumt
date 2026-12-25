@@ -3377,7 +3377,7 @@
    "title": "P28 · Svellmia – Herberge und Flusshafen",
    "notes": "Zu wenig Geld oder „zurück“: `game_on_board` := 0xFF, zurück ins Ortsmenü (die gelöschte Route bleibt leer).\nDoku: docs/regeln/REISE_EREIGNISSE.md §3",
    "next_ids": {
-    "if": 5,
+    "if": 6,
     "comment": 1,
     "diary": 4,
     "media": 1,
@@ -3548,7 +3548,23 @@
       }
      ],
      "next": {
-      "out": "mc_2"
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_on_board",
+       "op": "==",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "mc_2",
+      "false": "mc_1"
      }
     },
     "text_2": {
@@ -3695,9 +3711,9 @@
      ],
      "next": {
       "o4": "counter_6",
-      "o1": "if_3",
-      "o2": "if_4",
-      "o3": "if_5"
+      "o1": "if_4",
+      "o2": "if_5",
+      "o3": "if_6"
      }
     },
     "counter_6": {
@@ -3709,7 +3725,7 @@
       "out": "text_1"
      }
     },
-    "if_3": {
+    "if_4": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -3803,7 +3819,7 @@
       "{text:GLOBLTXT.LTX#370}"
      ]
     },
-    "if_4": {
+    "if_5": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -3898,7 +3914,7 @@
       "{text:GLOBLTXT.LTX#370}"
      ]
     },
-    "if_5": {
+    "if_6": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -4005,10 +4021,10 @@
     "comment": 1,
     "diary": 3,
     "media": 1,
-    "mc": 3,
+    "mc": 2,
     "text": 5,
-    "counter": 10,
-    "enter_building": 2,
+    "counter": 9,
+    "enter_building": 1,
     "effect": 5
    },
    "nodes": {
@@ -4128,39 +4144,8 @@
      ],
      "next": {
       "o1": "counter_1",
-      "o3": "counter_3",
+      "o3": "counter_2",
       "o2": "text_3"
-     }
-    },
-    "mc_2": {
-     "type": "mc",
-     "options": [
-      {
-       "id": "o1",
-       "text_ref": [
-        {
-         "file": "POINT2.LTX",
-         "index": 62
-        }
-       ],
-       "requires": null,
-       "unavailable": "hide"
-      },
-      {
-       "id": "o2",
-       "text_ref": [
-        {
-         "file": "POINT2.LTX",
-         "index": 64
-        }
-       ],
-       "requires": null,
-       "unavailable": "hide"
-      }
-     ],
-     "next": {
-      "o1": "counter_2",
-      "o2": "counter_3"
      }
     },
     "text_1": {
@@ -4172,7 +4157,7 @@
       }
      ],
      "next": {
-      "out": "mc_2"
+      "out": "mc_1"
      }
     },
     "text_2": {
@@ -4205,19 +4190,14 @@
      "type": "counter",
      "counter": "game_travel_location_state",
      "op": "set",
-     "value": 4,
+     "value": 0,
      "next": {
-      "out": "enter_building_2"
+      "out": "counter_3"
      }
-    },
-    "enter_building_2": {
-     "type": "enter_building",
-     "building": "res://assets/nlt/data/buildings/inn/024 - Fuhrmann & Flößer.tres",
-     "next": {}
     },
     "counter_3": {
      "type": "counter",
-     "counter": "game_travel_location_state",
+     "counter": "game_on_board",
      "op": "set",
      "value": 0,
      "next": {
@@ -4225,15 +4205,6 @@
      }
     },
     "counter_4": {
-     "type": "counter",
-     "counter": "game_on_board",
-     "op": "set",
-     "value": 0,
-     "next": {
-      "out": "counter_5"
-     }
-    },
-    "counter_5": {
      "type": "counter",
      "counter": "game_travel_location_state",
      "op": "set",
@@ -4262,14 +4233,14 @@
       }
      ],
      "next": {
-      "out": "mc_3"
+      "out": "mc_2"
      },
      "image": {
       "file": "FEATR64.NVF",
       "index": 1
      }
     },
-    "mc_3": {
+    "mc_2": {
      "type": "mc",
      "options": [
       {
@@ -4307,12 +4278,12 @@
       }
      ],
      "next": {
-      "o3": "counter_6",
+      "o3": "counter_5",
       "o1": "if_3",
       "o2": "if_4"
      }
     },
-    "counter_6": {
+    "counter_5": {
      "type": "counter",
      "counter": "game_on_board",
      "op": "set",
@@ -4345,7 +4316,7 @@
       }
      ],
      "next": {
-      "out": "counter_6"
+      "out": "counter_5"
      }
     },
     "effect_2": {
@@ -4369,19 +4340,19 @@
      "stat": "money",
      "amount": "-500",
      "next": {
-      "out": "counter_7"
+      "out": "counter_6"
      }
     },
-    "counter_7": {
+    "counter_6": {
      "type": "counter",
      "counter": "game_on_board",
      "op": "set",
      "value": 1,
      "next": {
-      "out": "counter_8"
+      "out": "counter_7"
      }
     },
-    "counter_8": {
+    "counter_7": {
      "type": "counter",
      "counter": "game_travel_location_state",
      "op": "set",
@@ -4427,7 +4398,7 @@
       }
      ],
      "next": {
-      "out": "counter_6"
+      "out": "counter_5"
      }
     },
     "effect_4": {
@@ -4451,19 +4422,19 @@
      "stat": "money",
      "amount": "-300",
      "next": {
-      "out": "counter_9"
+      "out": "counter_8"
      }
     },
-    "counter_9": {
+    "counter_8": {
      "type": "counter",
      "counter": "game_on_board",
      "op": "set",
      "value": 1,
      "next": {
-      "out": "counter_10"
+      "out": "counter_9"
      }
     },
-    "counter_10": {
+    "counter_9": {
      "type": "counter",
      "counter": "game_travel_location_state",
      "op": "set",
@@ -4492,7 +4463,7 @@
    "title": "P31 · Norhus – Herberge und Schiffer",
    "notes": "Die Bootsfahrt führt an Hilvalla vorbei bis Tiefhusen.\nDoku: docs/regeln/REISE_EREIGNISSE.md §3",
    "next_ids": {
-    "if": 3,
+    "if": 4,
     "comment": 1,
     "diary": 2,
     "media": 1,
@@ -4663,7 +4634,23 @@
       }
      ],
      "next": {
-      "out": "mc_2"
+      "out": "if_3"
+     }
+    },
+    "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "game_on_board",
+       "op": "==",
+       "value": 255
+      }
+     ],
+     "next": {
+      "true": "mc_2",
+      "false": "mc_1"
      }
     },
     "text_2": {
@@ -4788,7 +4775,7 @@
      ],
      "next": {
       "o2": "counter_6",
-      "o1": "if_3"
+      "o1": "if_4"
      }
     },
     "counter_6": {
@@ -4800,7 +4787,7 @@
       "out": "text_1"
      }
     },
-    "if_3": {
+    "if_4": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -12661,12 +12648,12 @@
    "next_ids": {
     "media": 1,
     "if": 5,
+    "diary": 3,
+    "set_flag": 3,
     "text": 7,
     "hidden_check": 2,
-    "set_flag": 3,
     "effect": 7,
     "receive_item": 2,
-    "diary": 3,
     "mc": 1,
     "counter": 1
    },
@@ -12685,7 +12672,7 @@
      "file": "FEATR64.NVF",
      "index": 11,
      "next": {
-      "out": "if_1"
+      "out": "if_2"
      }
     },
     "if_1": {
@@ -12700,7 +12687,55 @@
      ],
      "next": {
       "false": "text_1",
-      "true": "if_3"
+      "true": "if_4"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "punkt_p103_ruin_diary_written",
+       "value": false
+      },
+      {
+       "kind": "item",
+       "query": {
+        "op": "any",
+        "terms": [
+         {
+          "item": 307,
+          "count": 1
+         }
+        ]
+       },
+       "value": true
+      }
+     ],
+     "next": {
+      "true": "diary_1",
+      "false": "if_1"
+     }
+    },
+    "diary_1": {
+     "type": "diary",
+     "text_ref": [
+      {
+       "file": "ALL_SECT.LTX",
+       "index": 113
+      }
+     ],
+     "next": {
+      "out": "set_flag_1"
+     }
+    },
+    "set_flag_1": {
+     "type": "set_flag",
+     "flag": "punkt_p103_ruin_diary_written",
+     "value": true,
+     "next": {
+      "out": "if_1"
      }
     },
     "text_1": {
@@ -12712,10 +12747,10 @@
       }
      ],
      "next": {
-      "out": "if_2"
+      "out": "if_3"
      }
     },
-    "if_2": {
+    "if_3": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -12752,10 +12787,10 @@
      "type": "text",
      "text": "{hero:hidden_check_1} geht an den bemoosten Mauern entlang und zählt leise die Schritte. „Solche Burgen hat man hier vor dreihundert Jahren gebaut“, erklärt {hero:hidden_check_1:er}, „und jede hatte einen Fluchtkeller, gleich unter der Küche. Die Burgherren trauten ihren eigenen Leuten nicht.“ Unter Efeu und einer dicken Schicht Laub findet Ihr tatsächlich eine Steinplatte mit einem rostigen Ring.",
      "next": {
-      "out": "set_flag_1"
+      "out": "set_flag_2"
      }
     },
-    "set_flag_1": {
+    "set_flag_2": {
      "type": "set_flag",
      "flag": "punkt_p103_escape_cellar_found",
      "value": true,
@@ -12806,10 +12841,10 @@
      "stat": "minutes",
      "amount": "+45",
      "next": {
-      "out": "diary_1"
+      "out": "diary_2"
      }
     },
-    "diary_1": {
+    "diary_2": {
      "type": "diary",
      "text": "In der Burgruine bei Lowangen haben wir den alten Fluchtkeller gefunden. In einer Truhe lagen Dukaten und ein grüner Armreif der letzten Burgherrin.",
      "next": {}
@@ -12853,10 +12888,10 @@
       }
      ],
      "next": {
-      "o1": "if_4"
+      "o1": "if_5"
      }
     },
-    "if_3": {
+    "if_4": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -12895,10 +12930,10 @@
      "type": "text",
      "text": "{hero:hidden_check_2} geht an den bemoosten Mauern entlang und zählt leise die Schritte. „Solche Burgen hat man hier vor dreihundert Jahren gebaut“, erklärt {hero:hidden_check_2:er}, „und jede hatte einen Fluchtkeller, gleich unter der Küche. Die Burgherren trauten ihren eigenen Leuten nicht.“ Unter Efeu und einer dicken Schicht Laub findet Ihr tatsächlich eine Steinplatte mit einem rostigen Ring.",
      "next": {
-      "out": "set_flag_2"
+      "out": "set_flag_3"
      }
     },
-    "set_flag_2": {
+    "set_flag_3": {
      "type": "set_flag",
      "flag": "punkt_p103_escape_cellar_found",
      "value": true,
@@ -12949,17 +12984,17 @@
      "stat": "minutes",
      "amount": "+45",
      "next": {
-      "out": "diary_2"
+      "out": "diary_3"
      }
     },
-    "diary_2": {
+    "diary_3": {
      "type": "diary",
      "text": "In der Burgruine bei Lowangen haben wir den alten Fluchtkeller gefunden. In einer Truhe lagen Dukaten und ein grüner Armreif der letzten Burgherrin.",
      "next": {
       "out": "text_4"
      }
     },
-    "if_4": {
+    "if_5": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -12979,7 +13014,7 @@
      ],
      "next": {
       "false": "text_7",
-      "true": "if_5"
+      "true": "effect_7"
      }
     },
     "text_7": {
@@ -12992,21 +13027,6 @@
      ],
      "next": {}
     },
-    "if_5": {
-     "type": "if",
-     "combine": "and",
-     "conditions": [
-      {
-       "kind": "flag",
-       "flag": "punkt_p103_ruin_diary_written",
-       "value": false
-      }
-     ],
-     "next": {
-      "true": "diary_3",
-      "false": "effect_7"
-     }
-    },
     "effect_7": {
      "type": "effect",
      "target": "party",
@@ -13016,26 +13036,6 @@
      "args": [],
      "next": {
       "out": "counter_1"
-     }
-    },
-    "diary_3": {
-     "type": "diary",
-     "text_ref": [
-      {
-       "file": "ALL_SECT.LTX",
-       "index": 113
-      }
-     ],
-     "next": {
-      "out": "set_flag_3"
-     }
-    },
-    "set_flag_3": {
-     "type": "set_flag",
-     "flag": "punkt_p103_ruin_diary_written",
-     "value": true,
-     "next": {
-      "out": "effect_7"
      }
     },
     "counter_1": {
@@ -14912,6 +14912,7 @@
      "next": {
       "won": "set_flag_2"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_1"
     },
     "set_flag_2": {
@@ -14958,6 +14959,7 @@
      "next": {
       "won": "set_flag_4"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_2"
     },
     "set_flag_4": {
@@ -15004,6 +15006,7 @@
      "next": {
       "won": "set_flag_6"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_3"
     },
     "set_flag_6": {
@@ -15050,6 +15053,7 @@
      "next": {
       "won": "set_flag_8"
      },
+     "fight_param": 1,
      "solo_ref": "select_hero_4"
     },
     "set_flag_8": {

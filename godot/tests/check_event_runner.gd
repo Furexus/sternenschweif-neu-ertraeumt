@@ -19,6 +19,8 @@ class ScriptedUi extends EventUi:
 	var texts: PackedStringArray = []
 	var titles: PackedStringArray = []
 	var images: Array = []
+	## Wie viele Antworten jede Frage hatte
+	var option_counts: Array[int] = []
 
 	## Wie oft die Heldenansicht offen war; Ergebnis von „Godot-Szene“
 	var hero_screens := 0
@@ -32,6 +34,8 @@ class ScriptedUi extends EventUi:
 
 	func show_text(title: String, text: String, image: Dictionary, options: Array, _cancelable: bool) -> int:
 		titles.append(title)
+		if not options.is_empty():
+			option_counts.append(options.size())
 		texts.append(text)
 		images.append(EventImage.path(image))
 		if options.is_empty():
@@ -140,6 +144,7 @@ func _ready() -> void:
 	await _check_swamp_witch()
 	await _check_dungeon_fixes()
 	await _check_jewellery_and_pits()
+	await _check_original_flow()
 	await _check_talent_events()
 	await _check_idea_events()
 	await _check_spell_events()
@@ -1443,7 +1448,7 @@ func _check_rondra(run: Callable) -> void:
 		EventConditions.travel_override = {"from": "1", "phases": ["start"]}
 		var runner := EventRunner.new(load(SECTIONS), "reise.A0")
 		var ui := ScriptedUi.new()
-		ui.answers = [1, 0]
+		ui.answers = [0, 0]
 		ui.fight_port = "won"
 		runner.ui = ui
 		await runner.run()
@@ -1761,6 +1766,90 @@ func _check_jewellery_and_pits() -> void:
 	_expect(not world.is_set(&"binge4_dwarf_graves_prayed") and "\n".join(full.texts).contains(I18n.t("Doch Euer Gepäck ist so voll, dass dafür kein Platz mehr bleibt. Schweren Herzens lasst Ihr das Stück zurück.")),
 		"volles Gepäck: Hinweis, das Gebet bleibt möglich")
 	rules.no_extra_probes = saved
+	GameState.new_game()
+	GameState.fill_demo_group()
+
+
+## Abgleich mit dem Original (F117–F134): Vision am Altar, Zisterne, Gartengeräte, Krüge, Hafen nach der Herberge,
+## Gräber mit Kampf, Fallgitter, knapp verfehlte Proben, wer in der ersten Runde beginnt
+func _check_original_flow() -> void:
+	var world := GameState.world
+	var saved := Settings.rules.no_extra_probes
+	Settings.rules.no_extra_probes = true
+	var heroes := GameState.active_heroes()
+	var run := func(file: String, id: String, answers: Array, forced := 0) -> ScriptedUi:
+		var ui := ScriptedUi.new()
+		ui.answers = answers
+		ui.fight_port = "won"
+		if forced > 0:
+			var rolls: Array[int] = []
+			rolls.resize(60)
+			rolls.fill(forced)
+			GameState.rules.dice.forced.assign(rolls)
+		var runner := EventRunner.new(load("res://data/dsa/events/%s.devt" % file), id)
+		runner.ui = ui
+		await runner.run()
+		GameState.rules.dice.forced.clear()
+		return ui
+	var count := func(index: int) -> int: return EventConditions.count_items(heroes, {"item": index})
+	# Gartengeräte: durchsuchen, beim nächsten Mal die Probe, danach nur noch der Text
+	world.set_flag(&"final2_garden_tools_key_found", 0)
+	await run.call("dungeon_namenloser2", "final2.FN2-5-30-3", [0], 1)
+	_expect(world.flag(&"final2_garden_tools_key_found") == 1 and count.call(194) == 0, "Gartengeräte: erst durchsucht, noch kein Schlüssel")
+	await run.call("dungeon_namenloser2", "final2.FN2-5-30-3", [], 20)
+	_expect(world.flag(&"final2_garden_tools_key_found") == 1, "Gartengeräte: Probe misslungen, neuer Versuch möglich")
+	await run.call("dungeon_namenloser2", "final2.FN2-5-30-3", [], 1)
+	await run.call("dungeon_namenloser2", "final2.FN2-5-30-3", [], 1)
+	_expect(world.flag(&"final2_garden_tools_key_found") == 2 and count.call(194) == 1, "Gartengeräte: Schlüssel einmal")
+	# Krüge: der Fund bleibt gemerkt, auch wenn man ihn erst liegen lässt
+	world.set_flag(&"final2_jugs_herb_found", 0)
+	await run.call("dungeon_namenloser2", "final2.FN2-5-9-7", [], 1)
+	await run.call("dungeon_namenloser2", "final2.FN2-5-9-7", [1], 1)
+	_expect(world.flag(&"final2_jugs_herb_found") == 2 and count.call(267) == 0, "Krüge: Kraut gesehen, liegen gelassen")
+	var jugs: ScriptedUi = await run.call("dungeon_namenloser2", "final2.FN2-5-9-7", [0], 20)
+	_expect(world.flag(&"final2_jugs_herb_found") == 3 and count.call(267) == 1 and jugs.checks.is_empty(), "Krüge: ohne neue Probe genommen")
+	# Zisterne: mit dem Gitter ist auch „jemand ist nass“ zurückgesetzt; bei mehreren übernimmt der zweite Held
+	world.set_flag(&"binge7_cistern_grate_removed", 1)
+	world.set_flag(&"binge7_someone_wet", 1)
+	var cistern: ScriptedUi = await run.call("dungeon_binge7", "binge7.B7-10", [0], 1)
+	_expect(not world.is_set(&"binge7_cistern_grate_removed") and not world.is_set(&"binge7_someone_wet") and cistern.checks.size() == 1,
+		"Zisterne: zurückgeschoben, niemand mehr nass (%s)" % " / ".join(cistern.texts))
+	# Wasserrad schon gedreht: gleich der Text, keine Frage
+	world.set_flag(&"binge5_water_wheel_turned", 1)
+	var wheel: ScriptedUi = await run.call("dungeon_binge5", "binge5.B5-4", [])
+	_expect(wheel.texts.size() == 1, "Wasserrad: schon gedreht (%d Texte)" % wheel.texts.size())
+	world.set_flag(&"binge5_water_wheel_turned", 0)
+	# Leeres Grab: danach der Kampf
+	for hero in heroes:
+		hero.life = hero.max_life
+	var grave: ScriptedUi = await run.call("dungeon_binge4", "binge4.B4-11-leer", [0], 1)
+	_expect(grave.fights.is_empty() or grave.fights == [EventCatalog.RANDOM_FIGHT], "leeres Grab: %s" % [grave.fights])
+	_expect(grave.fights == [EventCatalog.RANDOM_FIGHT], "leeres Grab: ein untoter Zwerg (%s)" % " / ".join(grave.texts).left(300))
+	# Hafen: nach der Herberge weiter zur Wahl, nach „zurück“ nicht mehr; in Hilvalla immer
+	for entry: Array in [["punkt.P28", 4, 0, 3], ["punkt.P28", 4, 0xFF, 2], ["punkt.P31", 4, 0, 3], ["punkt.P31", 4, 0xFF, 2],
+			["punkt.P30", 4, 0xFF, 3]]:
+		world.set_flag(&"game_travel_location_state", entry[1])
+		world.set_flag(&"game_on_board", entry[2])
+		var port: ScriptedUi = await run.call("reise_punkte", entry[0], [-1])
+		_expect(port.option_counts.size() >= 1 and port.option_counts[0] == entry[3],
+			"%s, Hafen %d: %d Möglichkeiten erwartet (%s)" % [entry[0], entry[2], entry[3], port.option_counts])
+	world.set_flag(&"game_travel_location_state", 0)
+	world.set_flag(&"game_on_board", 0)
+	# Eine Probe mit genau 0 übrigen Punkten gilt an den so gekennzeichneten Stellen
+	_expect(EventHeroes.succeeded({"at_zero": true}, 0) and not EventHeroes.succeeded({}, 0)
+		and not EventHeroes.succeeded({"at_zero": true}, -1), "knapp verfehlt: 0 zählt nur mit `at_zero`")
+	# Fallgitter: ist es unten, hebt es eine einzige Gruppe selbst (sonst wäre sie gefangen); eingehängte Haken allein reichen nicht
+	for entry: Array in [[2, 0], [1, 1], [0, 0]]:
+		world.set_flag(&"final1_hooks_state", entry[0])
+		await run.call("dungeon_namenloser1", "final1.FN1-6", [0])
+		_expect(world.flag(&"final1_hooks_state") == entry[1], "Fallgitter: Zustand %d, danach %d" % [entry[0],
+			world.flag(&"final1_hooks_state")])
+	world.set_flag(&"final1_hooks_state", 0)
+	# Wer in der ersten Runde beginnt
+	world.set_flag(&"final1_troll_defeated", 0)
+	var troll: ScriptedUi = await run.call("dungeon_namenloser1", "final1.FN1-4", [])
+	_expect(troll.fights == [170] and int(troll.fight_extra.get("fight_param", 0)) == 1, "Troll auf der Truhe: die Gegner beginnen")
+	Settings.rules.no_extra_probes = saved
 	GameState.new_game()
 	GameState.fill_demo_group()
 

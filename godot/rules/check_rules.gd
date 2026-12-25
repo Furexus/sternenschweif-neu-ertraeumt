@@ -16,6 +16,9 @@ signal probed(title: String, values: Array[int], success: bool, result: int)
 var dice: Dice
 ## > 0: Proben melden sich nicht über `checked` (Ereignisse zeigen ihre Proben selbst, `EventHeroes.roll`)
 var quiet := 0
+## Bei der laufenden Probe gilt schon ein Ergebnis von 0 als Erfolg (`succeeded`, `at_zero`; Ereignisproben mit dem Feld
+## `at_zero`), damit Würfelprotokoll und Fenster dasselbe melden wie das Ereignis
+var counts_zero := false
 
 
 func _init(ruleset_dice: Dice) -> void:
@@ -24,7 +27,7 @@ func _init(ruleset_dice: Dice) -> void:
 
 ## Probe melden: immer über `probed`, über `checked` nur, wenn jemand zuhört und nicht `quiet`
 func report(title: String, values: Array[int], result: int) -> void:
-	probed.emit(title, values, succeeded(result), result)
+	probed.emit(title, values, succeeded(result, counts_zero), result)
 	if quiet == 0 and checked.get_connections().size() > 0:
 		checked.emit({"title": title, "values": values, "result": result})
 

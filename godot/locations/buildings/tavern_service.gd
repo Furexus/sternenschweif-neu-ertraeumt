@@ -29,6 +29,8 @@ const ICON_TALK := 21
 const ICON_DRINK := 13
 const ICON_SKILL := 25
 const ICON_SEAT := 57
+## Merker aus K1: die Gruppe sitzt nach dem Vorspann schon in der Taverne
+const AFTER_INTRO_FLAG := &"kvirasim_tavern_no_greeting_after_intro"
 const ICON_ROUND := 58
 ## Eigenes Symbol (Faust): Streit suchen (A126)
 const ICON_BRAWL := 900
@@ -154,6 +156,14 @@ func entered() -> void:
 	var rules := _rules()
 	visit.crowd = rules.crowd(visit.tavern, World.clock.time_seconds)
 	_last_travellers_check = World.clock.now()
+	# Nach dem Vorspann (K1) sitzt die Gruppe schon an einem freien Tisch: keine Platzfrage, keine Bestellung. Nur, solange K1 sie
+	# hineinführt: In älteren Spielständen steht der Merker noch und gälte sonst für die nächste Taverne
+	var after_intro := GameState.world.flag(AFTER_INTRO_FLAG) != 0
+	GameState.world.set_flag(AFTER_INTRO_FLAG, 0)
+	if after_intro and EventRunner.is_any_running():
+		visit.seat = TavernRules.Seat.FREE_TABLE
+		await _after_action()
+		return
 	await _wait_at_door()
 	var seats := [_text(TEXT_COUNTER), _text(TEXT_COUNTER + 1)]
 	if visit.crowd >= 2:

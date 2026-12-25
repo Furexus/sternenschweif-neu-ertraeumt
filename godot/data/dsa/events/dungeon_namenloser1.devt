@@ -523,7 +523,8 @@
      "can_flee": true,
      "next": {
       "won": "set_flag_1"
-     }
+     },
+     "fight_param": 1
     },
     "text_1": {
      "type": "text",
@@ -1124,7 +1125,7 @@
    "title": "FN1-6-Fallen · Das Gitter fällt",
    "notes": "Gitter (19,1) unten (Feldobjekt 22, Kachel 0x3e), Geräusch 0xa5, `final1_hooks_state` := 2. Wer dann noch die Haken hält: W4 LE.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
    "next_ids": {
-    "if": 3,
+    "if": 4,
     "map_change": 1,
     "media": 1,
     "counter": 1,
@@ -1139,21 +1140,20 @@
      "next": {
       "out": "if_1"
      },
-     "where": "Feldwechsel auf (18,1)/(19,2) (erstes Fallen) bzw. (20,2)/(21,1) (zweites Fallen), solange das Gitter oben ist"
+     "where": "Feldwechsel auf (18,1)/(19,2) (einmal) bzw. (20,2)/(21,1) (sooft das Gitter danach hochgeschoben wurde)"
     },
     "if_1": {
      "type": "if",
      "combine": "and",
      "conditions": [
       {
-       "kind": "counter",
-       "counter": "final1_hooks_state",
-       "op": "!=",
-       "value": 2
+       "kind": "field",
+       "fields": "18,1; 19,2"
       }
      ],
      "next": {
-      "true": "if_2"
+      "true": "if_2",
+      "false": "if_3"
      }
     },
     "if_2": {
@@ -1167,11 +1167,30 @@
       }
      ],
      "next": {
-      "true": "text_1",
-      "false": "text_2"
+      "true": "text_1"
      }
     },
     "if_3": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "flag",
+       "flag": "final1_grate_fallen_once",
+       "value": true
+      },
+      {
+       "kind": "counter",
+       "counter": "final1_hooks_state",
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "next": {
+      "true": "text_2"
+     }
+    },
+    "if_4": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -1215,7 +1234,7 @@
      "op": "set",
      "value": 2,
      "next": {
-      "out": "if_3"
+      "out": "if_4"
      }
     },
     "text_1": {
@@ -1296,11 +1315,11 @@
   {
    "id": "final1.FN1-6",
    "title": "FN1-6 · Das Gitter (19,1)",
-   "notes": "Hochschieben gelingt nur, wenn der Hakenhalter in einer anderen Gruppe auf (15,2) steht (die Gruppe muss sich teilen): Gitter oben (Feldobjekt 13, Kachel 0x41), `final1_hooks_state` := 0. Jede Wahl: +10 Min.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
+   "notes": "Hochschieben gelingt nur, wenn der Hakenhalter in einer anderen Gruppe auf (15,2) steht (die Gruppe muss sich teilen), oder wenn es keine zweite Gruppe gibt: Gitter oben (Feldobjekt 13, Kachel 0x41), `final1_hooks_state` := 0. Jede Wahl: +10 Min.\nDoku: docs/regeln/DUNGEONS.md §9 Ebene 1",
    "next_ids": {
     "text": 5,
     "mc": 1,
-    "if": 1,
+    "if": 2,
     "effect": 3,
     "map_change": 1,
     "counter": 1
@@ -1377,7 +1396,7 @@
        "kind": "counter",
        "counter": "final1_hooks_state",
        "op": "==",
-       "value": 2
+       "value": 1
       },
       {
        "kind": "engine",
@@ -1397,7 +1416,7 @@
      ],
      "next": {
       "true": "text_2",
-      "false": "text_3"
+      "false": "if_2"
      }
     },
     "effect_1": {
@@ -1408,6 +1427,28 @@
      "amount": "+10",
      "next": {
       "out": "if_1"
+     }
+    },
+    "if_2": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "counter",
+       "counter": "final1_hooks_state",
+       "op": "==",
+       "value": 2
+      },
+      {
+       "kind": "engine",
+       "name": "several_groups",
+       "args": [],
+       "value": false
+      }
+     ],
+     "next": {
+      "true": "text_2",
+      "false": "text_3"
      }
     },
     "text_2": {
@@ -2429,7 +2470,7 @@
       {
        "monster": 119,
        "count": 2,
-       "band": 0,
+       "band": 2,
        "round": 0
       }
      ]
@@ -5686,14 +5727,14 @@
       {
        "monster": 100,
        "count": 1,
-       "band": 0,
+       "band": 2,
        "round": 3
       },
       {
        "monster": 119,
        "count": 1,
-       "band": 0,
-       "round": 0
+       "band": 2,
+       "round": 1
       }
      ]
     },
@@ -5754,14 +5795,14 @@
       {
        "monster": 100,
        "count": 1,
-       "band": 0,
+       "band": 2,
        "round": 3
       },
       {
        "monster": 119,
        "count": 1,
-       "band": 0,
-       "round": 0
+       "band": 2,
+       "round": 1
       }
      ]
     },
@@ -5828,7 +5869,7 @@
       {
        "monster": 39,
        "count": 4,
-       "band": 0,
+       "band": 2,
        "round": 5
       }
      ]

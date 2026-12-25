@@ -1060,11 +1060,11 @@ def reh(e):
     wer_t >> h
     armbrust = e.wenn(C.item(None, alle=[12, 13], held=h), C.item(None, alle=[257, 13], held=h), oder=True)
     bogen = e.wenn(C.item(None, alle=[9, 10], held=h), C.item(None, alle=[19, 10], held=h), C.item(None, alle=[256, 10], held=h), oder=True)
-    speer = e.wenn(C.item(5, held=h))
+    speer = e.wenn(C.item(5, held=h), C.item(216, held=h), oder=True)
     for_w = {f: _p(h, f) for f in ("er", "ihm", "seinem")} | {"held": h.held}
     offen = e.zaehler(REH_TARNUNG, 0, op="set")
     bewaffnet = e.wenn(C.item(None, alle=[12, 13], held=h), C.item(None, alle=[257, 13], held=h), C.item(None, alle=[9, 10], held=h),
-                       C.item(None, alle=[19, 10], held=h), C.item(None, alle=[256, 10], held=h), C.item(5, held=h), oder=True)
+                       C.item(None, alle=[19, 10], held=h), C.item(None, alle=[256, 10], held=h), C.item(5, held=h), C.item(216, held=h), oder=True)
     h >> offen >> bewaffnet
     bewaffnet.false >> armbrust
     tarnen = mehr_inhalt(e, C.engine("spell_known", CHAMAELEONI, CHAMAELEONI_AE, h.id))
@@ -1236,7 +1236,7 @@ def waldschrat(e, variante):
     s = e.setze("reise_wood_troll_pursuing", True)
     h = e.held("first", waffe={"talents": [4], "items": [11, 16, 33, 258]})
     s >> h
-    k = e.kampf(51 if variante in (2, 4) else 52, allein=h)
+    k = e.kampf(51 if variante in (2, 4) else 52, param=1, allein=h)
     h >> k
     sieg = e.setze("reise_wood_troll_pursuing", False)
     k.won >> sieg
@@ -1438,7 +1438,7 @@ def sumpf(e, variante):
     h1 = e.wirkung("item_destroy", ziel="ref", ref=anf, slot="right_hand")
     h2 = e.wirkung("item_destroy", ziel="ref", ref=anf, slot="left_hand")
     seil.true >> h1 >> h2
-    kk = e.probe("attribute", "strength", mod=variante, mod_expr="0-(party_size*3-3)", wer="ref", ref=retter)
+    kk = e.probe("attribute", "strength", mod=variante, mod_expr="0-(party_size*3-3)", wer="ref", ref=retter, knapp=True)
     h2 >> kk
     zwei = e.wenn(C.helden("<=", 2))
     tod2 = sofort_tod(e)
@@ -1457,7 +1457,7 @@ def sumpf(e, variante):
     g1 = e.wirkung("item_destroy", ziel="ref", ref=anf, slot="right_hand")
     g2 = e.wirkung("item_destroy", ziel="ref", ref=anf, slot="left_hand")
     rm.o2 >> g1 >> g2
-    kk2 = e.probe("attribute", "strength", mod=variante, wer="ref", ref=retter)
+    kk2 = e.probe("attribute", "strength", mod=variante, wer="ref", ref=retter, knapp=True)
     g2 >> kk2
     hand = e.text("A70", args=[retter.held, anf.held, f"{{hero:{anf.id}:ihn}}"])
     kk2.success >> hand
@@ -1466,7 +1466,7 @@ def sumpf(e, variante):
     sch = e.le("-1W10", ziel="ref", ref=anf)
     rucks = e.wirkung("item_destroy", ziel="ref", ref=anf, slot="backpack")
     schwer >> sch >> rucks
-    kk3 = e.probe("attribute", "strength", mod=variante - 6, wer="ref", ref=retter)
+    kk3 = e.probe("attribute", "strength", mod=variante - 6, wer="ref", ref=retter, knapp=True)
     rucks >> kk3
     tod3 = sofort_tod(e)
     kk3.fail >> tod3

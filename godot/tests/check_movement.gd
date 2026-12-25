@@ -28,6 +28,7 @@ func _ready() -> void:
 	await _check_location_menu()
 	await _check_signpost()
 	await _check_water()
+	await _check_closed_sides()
 	await _check_houses()
 	await _check_location_events()
 	await _check_arrival_k1()
@@ -322,8 +323,9 @@ func _check_arrival_k1() -> void:
 	TavernService.door_wait = true
 	await _enter(Vector2i(15, 5), 2)
 	_player._start_walking(1)
-	# In der Taverne „Weit weg von hier!“ (letzter Eintrag): Die Platzwahl darf nur einmal kommen
+	# Nach dem Vorspann sitzt die Gruppe schon in der Taverne: keine Platzwahl; dann geht sie hinaus
 	var seat_menus := 0
+	var seated := false
 	# Wer ungeduldig in die 3D-Ansicht klickt (oben Mitte = vorwärts), während K1 läuft, darf keinen Schritt vormerken,
 	# der nach dem Versetzen vor die Taverne in ihre Tür geht (Platzwahl doppelt, Nutzerbefund 21.11.2026)
 	var view: Control = null
@@ -332,7 +334,11 @@ func _check_arrival_k1() -> void:
 			view = node
 	for i in 200:
 		await get_tree().create_timer(0.1).timeout
-		if view != null and i % 3 == 0 and seat_menus == 0:
+		var building: BuildingScreen = _mode.get_node("BuildingScreen")
+		if building.visible and building._busy == 0 and building._service is TavernService:
+			seated = (building._service as TavernService).visit.seat == TavernRules.Seat.FREE_TABLE
+			building.leave()
+		if view != null and i % 3 == 0 and not seated:
 			var rect := view.get_global_rect()
 			await _click_at(rect.position + rect.size * Vector2(0.5, 0.15))
 		for child in Ui.get_children():
@@ -356,7 +362,7 @@ func _check_arrival_k1() -> void:
 	_expect([_player.field, _player.facing, World.clock.hour(), events.busy] == [Vector2i(11, 9), 3, 20, false],
 		"K1: vor der Taverne (11,9), Blick West, 20 Uhr, Ereignis vorbei (%s, %d, %d Uhr)" % [_player.field,
 		_player.facing, World.clock.hour()])
-	_expect(seat_menus == 1, "K1: in der Taverne „Weit weg von hier!“ – die Platzwahl kommt nur einmal (%d)" % seat_menus)
+	_expect(seat_menus == 0 and seated, "K1: in der Taverne an einem freien Tisch, ohne Platzwahl (%d)" % seat_menus)
 	_player.command(&"ui_right")
 	await get_tree().create_timer(_player.turn_duration + 0.2).timeout
 	_player.command(&"ui_up")
@@ -370,6 +376,26 @@ func _check_arrival_k1() -> void:
 	_expect(_player.field == Vector2i(14, 8) and not _player._animating,
 		"nach K1 über die Auslöserfelder des Marktplatzes (%s)" % _player.field)
 	TavernService.door_wait = true
+
+
+## Hindernisse an der Feldgrenze: jede Grenze zwischen zwei begehbaren Feldern ist von beiden Seiten gleich, Büsche, Truhen und
+## Statuen sperren rundum, die Empore an der Brüstung
+func _check_closed_sides() -> void:
+	await _enter(Vector2i(-1, -1), 0)
+	_expect(not _map.can_move(Vector2i(8, 6), Vector2i(9, 6)) and _map.can_move(Vector2i(9, 6), Vector2i(10, 6))
+		and _map.walkable(9, 6), "Busch (9,6): nicht hinein, hinaus schon")
+	for entry: Array in [["BINGE6A", Vector2i(2, 1), Vector2i(2, 2)], ["LOWANGEN", Vector2i(11, 30), Vector2i(12, 30)],
+			["FINAL1", Vector2i(15, 2), Vector2i(16, 2)], ["NATURE", Vector2i(3, 31), Vector2i(3, 32)]]:
+		var loader := MapLoader.new()
+		loader.map = entry[0]
+		loader.layout = load(MapLoader.MAPS_DIR + entry[0] + ".tscn").instantiate()
+		loader._read_cells(loader.layout.grid())
+		_expect(loader.walkable(entry[1].x, entry[1].y) and loader.walkable(entry[2].x, entry[2].y)
+			and not loader.can_move(entry[1], entry[2]), "%s: von %s nach %s gesperrt" % entry)
+		if entry[0] == "BINGE6A":
+			_expect(loader.can_move(Vector2i(2, 1), Vector2i(3, 1)), "BINGE6A: die Empore entlang geht es")
+		loader.layout.free()
+		loader.free()
 
 
 ## Linksklick (Drücken, Loslassen) an `at` über die Eingabe des Fensters

@@ -995,7 +995,7 @@
      "target": "ref",
      "ref": "select_hero_5",
      "stat": "le",
-     "amount": "-1W4",
+     "amount": "-(1W4+4)",
      "next": {
       "out": "effect_9"
      }
@@ -3401,7 +3401,7 @@
     "select_hero": 5,
     "hidden_check": 3,
     "comment": 4,
-    "set_flag": 9,
+    "set_flag": 8,
     "combat": 1
    },
    "nodes": {
@@ -3934,9 +3934,32 @@
      "type": "set_flag",
      "flag": "binge7_cistern_grate_removed",
      "value": false,
+     "next": {
+      "out": "set_flag_8"
+     }
+    },
+    "set_flag_8": {
+     "type": "set_flag",
+     "flag": "binge7_someone_wet",
+     "value": false,
      "next": {}
     },
     "if_6": {
+     "type": "if",
+     "combine": "and",
+     "conditions": [
+      {
+       "kind": "party_size",
+       "op": ">",
+       "value": 1
+      }
+     ],
+     "next": {
+      "false": "if_7",
+      "true": "select_hero_4"
+     }
+    },
+    "if_7": {
      "type": "if",
      "combine": "and",
      "conditions": [
@@ -3948,7 +3971,7 @@
      ],
      "next": {
       "true": "select_hero_2",
-      "false": "if_7"
+      "false": "select_hero_3"
      }
     },
     "select_hero_2": {
@@ -3978,21 +4001,6 @@
       "{hero:select_hero_2}",
       "{hero:select_hero_2:er}"
      ]
-    },
-    "if_7": {
-     "type": "if",
-     "combine": "and",
-     "conditions": [
-      {
-       "kind": "party_size",
-       "op": ">",
-       "value": 1
-      }
-     ],
-     "next": {
-      "false": "select_hero_3",
-      "true": "select_hero_4"
-     }
     },
     "select_hero_3": {
      "type": "select_hero",
@@ -4064,21 +4072,13 @@
       }
      ],
      "next": {
-      "out": "set_flag_8"
+      "out": "if_8"
      },
      "text_args": [
       "{hero:select_hero_3}",
       "{hero:select_hero_3:er}",
       "{hero:select_hero_3:er}"
      ]
-    },
-    "set_flag_8": {
-     "type": "set_flag",
-     "flag": "binge7_someone_wet",
-     "value": true,
-     "next": {
-      "out": "if_8"
-     }
     },
     "text_15": {
      "type": "text",
@@ -4177,21 +4177,13 @@
       }
      ],
      "next": {
-      "out": "set_flag_9"
+      "out": "if_9"
      },
      "text_args": [
       "{hero:select_hero_4}",
       "{hero:select_hero_5}",
       "{hero:select_hero_5}"
      ]
-    },
-    "set_flag_9": {
-     "type": "set_flag",
-     "flag": "binge7_someone_wet",
-     "value": true,
-     "next": {
-      "out": "if_9"
-     }
     },
     "text_17": {
      "type": "text",

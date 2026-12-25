@@ -347,6 +347,9 @@ static func query(runner: EventRunner, condition: Dictionary) -> bool:
 			return spell != null and heroes.any(func(hero: Hero) -> bool:
 				return hero.is_spellcaster() and hero.can_act() and hero.astral_energy >= astral \
 					and hero.spell_value(spell.spell_name) >= MagicDSA2.MIN_SPELL_VALUE)
+		"same_hero":   # bezeichnen die Knoten args[0] und args[1] denselben Helden?
+			return args.size() > 1 and hero_arg(runner, str(args[0])) != null \
+				and hero_arg(runner, str(args[0])) == hero_arg(runner, str(args[1]))
 		"door_is_open":
 			var door := _find_door(int(args[0]) if not args.is_empty() else -1)
 			return door != null and door.is_open()

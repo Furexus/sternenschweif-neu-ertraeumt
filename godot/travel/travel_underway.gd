@@ -184,7 +184,7 @@ func _report(messages: Array[String], fight := -1) -> void:
 		await show.call(message)
 	controller.release(&"underway")
 	if fight >= 0 and SceneRouter.slot != null:
-		SceneRouter.fight(fight)
+		SceneRouter.fight(fight, {"fight_param": 1})   # Überfall: die Gegner beginnen
 
 
 func _heroes() -> Array[Hero]:

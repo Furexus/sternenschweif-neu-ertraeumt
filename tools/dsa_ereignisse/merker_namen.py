@@ -732,8 +732,8 @@ MERKER = {
     "lowangen_signal_14": ("14:00-Signal (Lowangen) (nicht im Spielstand)", 1),  # 14-Uhr-Signal (RAST_UND_ZEIT.md), nicht im Spielstand des Originals
     "final1_spiders_1_1_defeated": ("(1,1) besiegt", 1),
     # ------------------------------------------------------------- Tempel des Namenlosen 2
-    "final2_garden_tools_key_found": ("Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept", 1),
-    "final2_jugs_herb_found": ("Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept", 1),
+    "final2_garden_tools_key_found": ("Gartengeräte: 0 unberührt, 1 durchsucht, 2 Schlüssel gefunden", 1),
+    "final2_jugs_herb_found": ("Krüge: 0 unberührt, 1 angesehen, 2 Kraut gesehen, 3 Kraut genommen", 1),
     "final2_fishhook_taken": ("Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept", 1),
     "final2_otter_pelt_taken": ("Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept", 1),
     "final2_small_change_taken": ("Funde Gartengeräte, Krüge, Angelhaken, Otterfell, Kleingeld, Rezept", 1),
@@ -793,11 +793,11 @@ ZEITGEBER = {"lowangen_well_healing_timer"}
 
 # Hilfszähler (nur während eines Ereignisses, nicht im Spielstand): alter Name → neuer Name
 TMP = {
-    "tmp_aktion": "tmp_temple_action", "tmp_arbeit": "tmp_digging_work", "tmp_brunnen1_tag": "blut1_well_healed_today",
-    "tmp_brunnen2_tag": "blut2_well_healed_today", "tmp_buettel": "tmp_bailiff_count", "tmp_ebene": "tmp_mine_level",
-    "tmp_eingesaut2_tag": "blut2_dirtied_today", "tmp_eingesaut_tag": "blut1_dirtied_today", "tmp_gabe": "tmp_gift_amount",
+    "tmp_aktion": "tmp_temple_action", "tmp_arbeit": "tmp_digging_work",
+    "tmp_buettel": "tmp_bailiff_count", "tmp_ebene": "tmp_mine_level",
+    "tmp_gabe": "tmp_gift_amount",
     "tmp_geheilt": "tmp_healed_count", "tmp_gepflegt": "tmp_bed_in_use", "tmp_knoten": "tmp_dialog_node",
-    "tmp_kruege97": "tmp_jugs_9_7_looks", "krug_9_7": "final2_jugs_9_7_looks", "tmp_laerm": "tmp_noise",
+    "tmp_laerm": "tmp_noise",
     "tmp_lager": "tmp_straw_with_blankets", "tmp_laut": "tmp_noise_made", "tmp_loch": "tmp_rat_hole",
     "tmp_luke": "tmp_hatch_is_exit", "tmp_markt": "tmp_market_town", "tmp_modus": "tmp_arrival_mode",
     "tmp_opfer": "tmp_offering", "tmp_eolan_free": "tmp_eolan_free", "tmp_pflanze": "tmp_plant_number", "tmp_preis": "tmp_price",
@@ -806,7 +806,7 @@ TMP = {
     "tmp_unhoeflich": "tmp_rudeness", "tmp_w100": "tmp_roll_d100", "tmp_w2": "tmp_roll_d2",
     "tmp_w21": "tmp_roll_d21", "tmp_w3": "tmp_roll_d3", "tmp_wand": "tmp_wall", "tmp_warten": "tmp_waiting",
     "tmp_x": "tmp_field_x", "tmp_y": "tmp_field_y", "tmp_zahl": "tmp_number", "tmp_zureden": "tmp_persuasion_modifier",
-    "tmp_zuschlag": "tmp_modifier", "tmp_zwinger_tag": "blut2_kennel_stench_today",
+    "tmp_zuschlag": "tmp_modifier",
 }
 
 
@@ -821,7 +821,7 @@ NEUE_TMP = {"tmp_amulet", "tmp_deer_camouflage", "tmp_door_sealed", "tmp_dead_pl
             "tmp_tavern_leave", "tmp_tavern_rounds_paid",
             "tmp_pos_x", "tmp_pos_y", "tmp_lw3_done", "tmp_step_mod", "tmp_silver_coins", "tmp_lie_success", "tmp_farmer_seen_through", "tmp_preacher_argued", "tmp_baskets"}
 
-_TOKEN = re.compile(r"\b(sect8_\d+|tmp_[a-z0-9_]+|krug_9_7)\b")
+_TOKEN = re.compile(r"\b(sect8_\d+|tmp_[a-z0-9_]+)\b")
 
 
 def name(token):

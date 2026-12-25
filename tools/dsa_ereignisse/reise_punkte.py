@@ -282,9 +282,10 @@ def nordhag_raeuber(e, hinein, zurueck):
     return mi
 
 
-def hafen(e, ort, gl, intro, rueck, opts, hafen_bild, hafen_text, ziele, zurueck_opt, wartezeit=0):
+def hafen(e, ort, gl, intro, rueck, opts, hafen_bild, hafen_text, ziele, zurueck_opt, wartezeit=0, immer=False):
     """Ort mit Herberge und Bootsanleger (Svellmia, Hilvalla, Norhus).
-    opts = (Herberge, Hafen, zu Fuß weiter); ziele = [(kürzel, preis_heller, route), …]."""
+    opts = (Herberge, Hafen, zu Fuß weiter); ziele = [(kürzel, preis_heller, route), …].
+    Nach „zurück“ oder zu wenig Geld fällt der Anleger weg, nicht aber nach der Herberge; immer = er bleibt stets zur Wahl."""
     st = e.start()
     ein, platz = ankunft(e, ort, gl, None)
     st >> ein
@@ -292,16 +293,23 @@ def hafen(e, ort, gl, intro, rueck, opts, hafen_bild, hafen_text, ziele, zurueck
     besucht = e.wenn(C.zaehler(ORT, "==", 4), C.zaehler(BOOT, "==", 0xFF), oder=True)
     e.kette(platz, b, besucht)
     m_voll = e.mc(*opts)
-    m_kurz = e.mc(opts[0], opts[2])
+    m_kurz = None if immer else e.mc(opts[0], opts[2])
     t_rueck = e.text(rueck)
-    besucht.true >> t_rueck >> m_kurz
+    if immer:
+        besucht.true >> t_rueck >> m_voll
+    else:
+        ohne = e.wenn(C.zaehler(BOOT, "==", 0xFF))
+        besucht.true >> t_rueck >> ohne
+        ohne.true >> m_kurz
+        ohne.false >> m_voll
     besucht.false >> e.text(intro) >> m_voll
-    for m in (m_voll, m_kurz):
+    for m in ((m_voll,) if immer else (m_voll, m_kurz)):
         m.o1 >> gebaeude(e, ort, HERBERGE)
     weg = e.zaehler(ORT, 0, op="set")
     e.kette(weg, e.zaehler(BOOT, 0, op="set"), verlassen(e, ort))
     m_voll.o3 >> weg
-    m_kurz.o2 >> weg
+    if m_kurz:
+        m_kurz.o2 >> weg
     t = e.text(hafen_text, bild=hafen_bild)
     m_voll.o2 >> t
     mh = e.mc(*[z[0] for z in ziele], zurueck_opt)
@@ -529,7 +537,7 @@ def datei():
           [("E51", 900, (28, 196, 197, 16)), ("E52", 1200, (28, 196, 197, 16, 30)), ("E53", 1500, (28, 196, 197, 16, 30, 31))], "E54", wartezeit=4)
     hafen(ev(30, "Hilvalla – Herberge und Fährstation", "Kreuzung 30, bei jeder Ankunft und nach jeder Rückkehr aus der Herberge"),
           17, 372, "E61", "E69", ("E62", "E63", "E64"), ("FEATR64.NVF", 1), "E65",
-          [("E66", 500, (30, 31)), ("E67", 300, (30, 16))], "E68")
+          [("E66", 500, (30, 31)), ("E67", 300, (30, 16))], "E68", immer=True)
     hafen(ev(31, "Norhus – Herberge und Schiffer", "Kreuzung 31, bei jeder Ankunft und nach jeder Rückkehr aus der Herberge",
              "Die Bootsfahrt führt an Hilvalla vorbei bis Tiefhusen."),
           18, 373, "E70", "E77", ("E71", "E72", "E73"), ("FEAT80.NVF", 5), "E74",
@@ -628,7 +636,10 @@ def datei():
     st = e.start()
     b = e.bild("FEATR64.NVF", 11)
     schon = e.wenn(C.flag("game_left_through_order_castle_tunnel"))
-    e.kette(st, b, schon)
+    erst = e.wenn(C.flag("punkt_p103_ruin_diary_written", False), C.item(307))
+    e.kette(st, b, erst)
+    erst.true >> e.tagebuch("A113") >> e.setze("punkt_p103_ruin_diary_written") >> schon
+    erst.false >> schon
     t57 = e.text("E57")
     schon.false >> t57 >> fluchtkeller(e)
     t52 = e.text("E52")
@@ -638,12 +649,7 @@ def datei():
     schl = e.wenn(C.item(307))
     m.o1 >> schl
     schl.false >> e.text("E59")
-    erst = e.wenn(C.flag("punkt_p103_ruin_diary_written", False))
-    schl.true >> erst
-    gang = e.engine("route_ends_here")
-    erst.true >> e.tagebuch("A113") >> e.setze("punkt_p103_ruin_diary_written") >> gang
-    erst.false >> gang
-    gang >> e.zaehler(ORT, 0xFB, op="set")
+    schl.true >> e.engine("route_ends_here") >> e.zaehler(ORT, 0xFB, op="set")
 
     e = ev(106, "Die Höhle am Ende des Pfades", "Kreuzung 106, bei jeder Ankunft",
            "① `game_travel_location_state` := 0xFA – Höhle betreten, Finsterkoppen-Binge Ebene 7, Feld (1,3) (REISE.md §7).")

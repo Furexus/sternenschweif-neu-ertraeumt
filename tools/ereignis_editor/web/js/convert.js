@@ -162,6 +162,8 @@ function convertNode(n, T, notes) {
     if (to === 'dsa' && out.ocean_modifier) { keep('ocean_modifier', out.ocean_modifier); mark($t('{0}: OCEAN-Einfluss entfällt', where)); delete out.ocean_modifier; }
     if (to === 'mireth' && out.add_mr) { keep('add_mr', true); mark($t('{0}: Zuschlag Magieresistenz entfällt (Mireth hat keine MR)', where)); delete out.add_mr; }
     if (to === 'dsa' && restore('add_mr') && s.kind !== '?') out.add_mr = true;
+    if (to === 'mireth' && out.at_zero) { keep('at_zero', true); delete out.at_zero; }
+    if (to === 'dsa' && restore('at_zero') && s.kind !== '?') out.at_zero = true;
     if (to === 'mireth' && restore('ocean_modifier')) out.ocean_modifier = restore('ocean_modifier');
     if (to === 'mireth' && T.ambBack?.[s.kind]?.has(String(out.id))) out.foreign = { [fmode]: clone(s), via: out.id };
     return out;

@@ -569,7 +569,7 @@ def verfolger(d):
     st = e.start()
     fs = e.probe("skill", FAEHRTENSUCHEN, mod=4)
     st >> fs
-    angriff = e.kampf("pursuers")
+    angriff = e.kampf("pursuers", param=1)
     fs.fail >> e.text(VERFOLGER_TEXT) >> angriff
     z = e.zufall(20, 20, 20, 20)
     fs.success >> z

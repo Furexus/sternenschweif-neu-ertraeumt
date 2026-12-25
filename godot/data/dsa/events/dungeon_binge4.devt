@@ -2916,7 +2916,7 @@
      "target": "ref",
      "ref": "select_hero_2",
      "stat": "le",
-     "amount": "-1W2",
+     "amount": "-(1W2+1)",
      "next": {}
     },
     "hidden_check_2": {
@@ -3657,13 +3657,14 @@
   {
    "id": "binge4.B4-11-leer",
    "title": "B4-11-leer · Ein Zwergengrab ohne Axt",
-   "notes": "Das Grab verschwindet (Kachel 1–4 – „Karte ändern“ auf dem auslösenden Feld, gleiche Drehung).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
+   "notes": "Das Grab verschwindet (Kachel 1–4 – „Karte ändern“ auf dem auslösenden Feld, gleiche Drehung), dann Kampf gegen einen untoten Zwerg (95).\nDoku: docs/regeln/DUNGEONS.md §7 Ebene 4",
    "next_ids": {
     "text": 2,
     "mc": 1,
     "effect": 1,
     "set_flag": 1,
-    "map_change": 1
+    "map_change": 1,
+    "combat": 1
    },
    "nodes": {
     "start": {
@@ -3743,8 +3744,24 @@
      "at": "trigger",
      "change": "tile",
      "value": "0x1",
-     "next": {},
+     "next": {
+      "out": "combat_1"
+     },
      "from": "0x3c"
+    },
+    "combat_1": {
+     "type": "combat",
+     "enemies": "171",
+     "can_flee": true,
+     "next": {},
+     "groups": [
+      {
+       "monster": 95,
+       "count": 1,
+       "band": 0,
+       "round": 0
+      }
+     ]
     }
    }
   },
@@ -4549,7 +4566,7 @@
      "target": "ref",
      "ref": "select_hero_1",
      "stat": "le",
-     "amount": "-1W3",
+     "amount": "-(1W3+3)",
      "next": {
       "out": "if_2"
      }
@@ -4769,7 +4786,7 @@
      "target": "ref",
      "ref": "random_1",
      "stat": "le",
-     "amount": "-1W5",
+     "amount": "-(1W5+3)",
      "next": {
       "out": "effect_3"
      }
@@ -4869,7 +4886,7 @@
      "target": "ref",
      "ref": "random_2",
      "stat": "le",
-     "amount": "-1W5",
+     "amount": "-(1W5+3)",
      "next": {
       "out": "effect_6"
      }

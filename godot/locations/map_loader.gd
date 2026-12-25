@@ -31,6 +31,15 @@ const TEST_MAP_SCENE := "res://locations/maps/testmap.tscn"
 const MAPS_DIR := "res://locations/maps/"
 ## Wandbits je Feldkante in Blickrichtungs-Reihenfolge (0=N 1=O 2=S 3=W, wie player.gd)
 const WALL_BITS: Array[int] = [1, 2, 4, 8]
+## Modelle, um die man nicht herumkommt: ihr Feld ist begehbar, die Einrichtung füllt es aber aus. Man kommt von keiner Seite
+## hinein (wer schon darauf steht, etwa aus einem älteren Spielstand, kommt noch heraus).
+const FULL_MODELS: PackedStringArray = ["BUSH.3D", "N_TREE.3D", "F1BUSH.3D", "F1CHEST.3D", "F2CHEST.3D", "Z1CHEST.3D", "Z2CHEST1.3D",
+	"Z2STATUE.3D"]
+## Modelle, an deren Seite es nicht weitergeht (Bits in der Lage des ungedrehten Modells): Brückenränder, die Brüstung der
+## Empore, die Wand mit den Totenköpfen und das gefallene Gitter, der Rand des Sumpfs hinter den Ausgängen
+const CLOSED_SIDES := {"BRIDGE.3D": 2 | 8, "K6CHOIR1.3D": 1, "F1WALL4.3D": 2, "N_EXIT2.3D": 4, "N_EXIT3.3D": 4}
+## … davon nur von innen: wer (aus einem älteren Spielstand) außerhalb der Sumpfkarte steht, kommt noch zurück
+const ONE_WAY_MODELS: PackedStringArray = ["N_EXIT2.3D", "N_EXIT3.3D"]
 
 ## Voreinstellungen der Materialregeln (`cutout_keywords`, `double_sided_keywords`; auch `NltModel`)
 ## Durchsichtig ist, was das Modell selbst sagt (Flächenflag 0x10, Material `…__cut`, `tools/nlt3d.py`); die Liste
@@ -1250,15 +1259,29 @@ func walls_at(field: Vector2i) -> int:
 
 
 ## Kann man von `from` ins Nachbarfeld `to` gehen? Das Ziel muss begehbar sein, und auf der
-## gemeinsamen Kante darf keine Wand stehen - weder auf der Seite von `from` noch auf der von `to`.
+## gemeinsamen Kante darf keine Wand stehen - weder auf der Seite von `from` noch auf der von `to`
+## (`walls`, `CLOSED_SIDES`); Felder, die ihr Modell ausfüllt (`FULL_MODELS`), betritt man nicht.
 func can_move(from: Vector2i, to: Vector2i) -> bool:
 	if not walkable(to.x, to.y):
 		return false
 	var direction := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(to - from)
 	if direction < 0:
 		return true
-	return walls_at(from) & WALL_BITS[direction] == 0 \
-		and walls_at(to) & WALL_BITS[(direction + 2) % 4] == 0
+	if model_at(to) in FULL_MODELS:
+		return false
+	return (walls_at(from) | closed_sides_at(from)) & WALL_BITS[direction] == 0 \
+		and (walls_at(to) | (0 if model_at(to) in ONE_WAY_MODELS else closed_sides_at(to))) & WALL_BITS[(direction + 2) % 4] == 0
+
+
+## Seiten eines Feldes, an denen das Modell nicht weitergehen lässt (`CLOSED_SIDES`, mit der Kachel gedreht; Bits wie `walls`)
+func closed_sides_at(field: Vector2i) -> int:
+	var cell: Dictionary = _cells.get(field, {})
+	var sides: int = CLOSED_SIDES.get(model_at(field), 0)
+	var turned := 0
+	for side in 4:
+		if sides & WALL_BITS[side]:
+			turned |= WALL_BITS[posmod(side + int(cell.rotation), 4)]
+	return turned
 
 
 ## Zusatzkarten mit den Beschriftungen einer anderen Karte (wie `ZUSATZ_KARTEN` in tools/nltmap.py)

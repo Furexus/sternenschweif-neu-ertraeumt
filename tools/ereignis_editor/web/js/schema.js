@@ -368,7 +368,7 @@ export function checkText(c, V) {
   if (!c) return '?';
   if (c.kind === '?') return '?';
   const dir = c.kind === 'ocean_against' ? $t(' (gegen {0} Wert)', c.direction === 'low' ? 'niedrigen' : 'hohen') : '';
-  const mr = (c.add_mr ? ' + MR' : '') + (c.modifier_expr ? ` + (${c.modifier_expr})` : '');
+  const mr = (c.add_mr ? ' + MR' : '') + (c.at_zero ? $t(' (knapp reicht)') : '') + (c.modifier_expr ? ` + (${c.modifier_expr})` : '');
   const oc = c.ocean_modifier ? $t(' · OCEAN: {0}', statName({ kind: 'ocean', id: c.ocean_modifier }, V)) : '';
   const only = c.require_groups?.length ? $t(' (nur mit {0})', c.require_groups.map(g => groupName(g, V)).join(' oder ')) : '';
   return `${statName(c, V)}${dir}${modText(c.modifier)}${mr}${oc}${only}`;

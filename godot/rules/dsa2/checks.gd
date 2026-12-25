@@ -34,8 +34,8 @@ func magic_blocked() -> bool:
 	return World.timers.is_running(TimerSystem.NO_MAGIC)
 
 
-## Gelungen ab 1; wo das Original ≥ 0 prüft (`at_zero`: Schloss knacken, Fallgrube und
-## Geheimtüren, Phiole lesen), mit A10 schon ab 0. Die Proben
+## Gelungen ab 1; wo das Original ≥ 0 prüft (`at_zero`: Schloss knacken, Phiole lesen, Analüs, rund 35 Proben der
+## Ereignisse), mit A10 schon ab 0. Die Proben
 ## liefern Überschuss + 1, dort gilt also ein um einen Punkt verfehlter Wurf als gelungen.
 func succeeded(result: int, at_zero := false) -> bool:
 	return result >= 0 if at_zero and Settings.rules.zero_result_success else result > 0

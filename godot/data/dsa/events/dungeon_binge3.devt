@@ -486,7 +486,7 @@
      "target": "ref",
      "ref": "select_hero_1",
      "stat": "le",
-     "amount": "-1W6",
+     "amount": "-(1W6+6)",
      "next": {
       "out": "counter_2"
      }
@@ -895,7 +895,7 @@
      "target": "ref",
      "ref": "select_hero_1",
      "stat": "le",
-     "amount": "-1W6",
+     "amount": "-(1W6+6)",
      "next": {
       "out": "set_flag_2"
      }
@@ -1304,7 +1304,7 @@
      "target": "ref",
      "ref": "select_hero_1",
      "stat": "le",
-     "amount": "-1W6",
+     "amount": "-(1W6+6)",
      "next": {
       "out": "set_flag_2"
      }
@@ -2525,7 +2525,7 @@
      "target": "party",
      "ref": null,
      "stat": "le",
-     "amount": "-1W2",
+     "amount": "-(1W2+1)",
      "next": {
       "out": "combat_1"
      }
@@ -2602,7 +2602,8 @@
       "kind": "attribute",
       "id": "agility",
       "modifier": 0,
-      "modifier_expr": "2-binge3_ramp_failed_attempts"
+      "modifier_expr": "2-binge3_ramp_failed_attempts",
+      "at_zero": true
      },
      "performer": "ref",
      "select_by": null,
@@ -2651,7 +2652,7 @@
      "target": "ref",
      "ref": "select_hero_1",
      "stat": "le",
-     "amount": "-1W2",
+     "amount": "-(1W2+2)",
      "next": {
       "out": "split_group_1"
      }
