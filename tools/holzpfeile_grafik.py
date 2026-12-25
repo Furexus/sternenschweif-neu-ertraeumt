@@ -17,15 +17,25 @@ UI = REPO / "godot/assets/eigen/ui"
 ZIEL = UI / "character_screen"
 HOEHE = 64
 SPITZE = 5   # so weit läuft das Brettchen spitz zu
-RAND = (42, 20, 6)
-LICHT = (247, 206, 134)
-SCHATTEN = (122, 66, 22)
-HOLZ = [(214, 152, 78), (204, 140, 68), (192, 128, 58), (208, 146, 72)]
-MASER = (170, 106, 44)
-KERBE = (255, 244, 208)
-KERBE_RAND = (84, 40, 10)
-NAGEL = (74, 70, 72)
-NAGEL_LICHT = (196, 192, 188)
+
+
+def farbe_aus(text):
+    return tuple(int(text[i:i + 2], 16) for i in (0, 2, 4))
+
+
+# Alle Farben aus der Palette des Inventars (character_screen/dsa_inv.hex, geprueft in alle())
+RAND = farbe_aus("300800")
+LICHT = farbe_aus("e39a71")
+SCHATTEN = farbe_aus("834314")
+HOLZ = [farbe_aus(f) for f in ("c37951", "bf764d", "b26941", "be774d")]
+MASER = farbe_aus("a25930")
+KERBE = farbe_aus("f3f3f3")
+KERBE_RAND = farbe_aus("481814")
+NAGEL = farbe_aus("515151")
+NAGEL_LICHT = farbe_aus("d3d3d3")
+# Unter der Maus rueckt jede Holzfarbe eine Stufe heller
+HELLER = {farbe_aus(a): farbe_aus(b) for a, b in (("e39a71", "f3aa82"), ("c37951", "e39a71"), ("bf764d", "d38a61"),
+          ("be774d", "d38a61"), ("b26941", "d38a61"), ("a25930", "bf764d"), ("834314", "a25930"), ("f3f3f3", "ffffff"))}
 
 
 def breite_bei(y, breite):
@@ -68,13 +78,15 @@ def brett(breite, esel=None):
 
 
 def heller(bild):
-    r, g, b, a = bild.split()
-    return Image.merge("RGBA", [k.point(lambda v: min(255, round(v * 1.18 + 10))) for k in (r, g, b)] + [a])
+    hell = bild.copy()
+    hell.putdata([HELLER.get(p[:3], p[:3]) + (p[3],) for p in bild.get_flattened_data()])
+    return hell
 
 
 def alle():
     esel = Image.open(UI / "hud/pack_donkey.png").convert("RGBA")
     rechts, rechts_breit = brett(13), brett(24, esel)
+    palette = {farbe_aus(z.strip()) for z in (ZIEL / "dsa_inv.hex").read_text().splitlines() if z.strip()}
     bilder = {}
     for name, zeigt_rechts, breit in (("gui_char_arrow_left", True, False), ("gui_char_arrow_right", False, False),
                                       ("donkey_arrow_out", True, True), ("donkey_arrow_in", False, True)):
@@ -83,9 +95,11 @@ def alle():
             bild = bild.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         if breit:   # der Esel selbst wird nicht gespiegelt
             x = 3 if zeigt_rechts else bild.width - esel.width - 3
-            bild.alpha_composite(esel, (x, (HOEHE - esel.height) // 2))
-        bilder[name] = bild
-        bilder[name + "_hover"] = heller(bild)
+        for ende, brettchen in (("", bild), ("_hover", heller(bild))):
+            assert {p[:3] for p in brettchen.get_flattened_data() if p[3]} <= palette, name
+            if breit:
+                brettchen.alpha_composite(esel, (x, (HOEHE - esel.height) // 2))
+            bilder[name + ende] = brettchen
     return bilder
 
 
