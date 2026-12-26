@@ -389,6 +389,26 @@ func distribute(is_skill: bool) -> void:
 	save_state()
 
 
+## Alle übrigen Versuche verteilen (Schritt für Schritt, „Ja, verteilen und weiter“): die Liste der Klasse, solange sie etwas
+## bringt, danach der jeweils höchste noch steigerbare Wert
+func distribute_all(is_skill: bool) -> void:
+	var left := -1
+	while _can_spend(is_skill) and left != _attempts(is_skill):
+		left = _attempts(is_skill)
+		distribute(is_skill)
+	while _can_spend(is_skill):
+		var values := hero.skills if is_skill else hero.spells
+		var best := ""
+		for key: String in values:
+			if can_increase(key, is_skill) and (best.is_empty() or values[key] > values[best]):
+				best = key
+		increase(best, is_skill)
+
+
+func _attempts(is_skill: bool) -> int:
+	return hero.skill_increases if is_skill else hero.spell_increases
+
+
 ## AT/PA eines Kampftalents verschieben
 func shift_weapon_point(type_name: String, to_attack: bool) -> bool:
 	var type := Hero.WEAPON_TYPE_NAMES.find(type_name)

@@ -1053,7 +1053,7 @@ const SIDES := {  # TR
 		"„Abwehrmaßnahmen ergreifen“ öffnet nur die Heldenansicht. Schutz bringt allein eine Fackel, die man dort selbst anzünden muss – das Spiel sagt es nicht.",
 		"Das Spiel fragt, ob eine mitgebrachte Fackel angezündet wird."],
 	&"creation_assign_rolls": [
-		"Die 14 Würfe kommen einzeln; jeder muss sofort einer noch freien Eigenschaft zugeordnet werden.",
+		"Die 14 Würfe kommen einzeln; jeder muss sofort einer noch freien Eigenschaft zugeordnet werden. Danach führt „Weiter“ Schritt für Schritt durch die Erschaffung.",
 		"Alle Würfe kommen auf einmal; danach lassen sich die Werte frei zwischen den guten bzw. den schlechten Eigenschaften tauschen."],
 	&"carrying_dsa2": [
 		"Ein Held trägt bis zu Körperkraft × 100 Unzen, bevor er langsamer wird.",

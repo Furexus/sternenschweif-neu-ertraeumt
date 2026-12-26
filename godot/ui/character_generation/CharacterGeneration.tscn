@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://ui/character_generation/character_generation.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/themes/character_generation_theme.tres" id="2_theme"]
@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/save.png" id="11_save"]
 [ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/load.png" id="12_load"]
 [ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/dice.png" id="13_dice"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/undo.png" id="22_undo"]
+[ext_resource type="Texture2D" path="res://assets/eigen/ui/character_generation/redo.png" id="23_redo"]
 [ext_resource type="PackedScene" path="res://ui/character_generation/CreationListPage.tscn" id="14_page"]
 [ext_resource type="PackedScene" path="res://ui/character_generation/ClassPicker.tscn" id="15_class"]
 [ext_resource type="PackedScene" path="res://ui/character_generation/PortraitPicker.tscn" id="16_portrait"]
@@ -113,11 +115,13 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="PortraitMargin" type="MarginContainer" parent="Root/Layout/Top/LeftColumn"]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 6
 
 [node name="PortraitRow" type="HBoxContainer" parent="Root/Layout/Top/LeftColumn/PortraitMargin"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
@@ -256,7 +260,30 @@ theme_override_styles/panel = SubResource("paper_top")
 layout_mode = 2
 mouse_filter = 2
 
+[node name="History" type="HBoxContainer" parent="Root/Layout/Top/RightColumn/TopPaper/TopRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Undo" type="TextureButton" parent="Root/Layout/Top/RightColumn/TopPaper/TopRow/History"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("22_undo")
+stretch_mode = 3
+
+[node name="Redo" type="TextureButton" parent="Root/Layout/Top/RightColumn/TopPaper/TopRow/History"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("23_redo")
+stretch_mode = 3
+
 [node name="NameBox" type="VBoxContainer" parent="Root/Layout/Top/RightColumn/TopPaper/TopRow"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -278,6 +305,7 @@ flat = true
 
 [node name="ClassLabel" type="Label" parent="Root/Layout/Top/RightColumn/TopPaper/TopRow/NameBox"]
 unique_name_in_owner = true
+mouse_default_cursor_shape = 2
 texture_filter = 1
 layout_mode = 2
 mouse_filter = 0
@@ -286,6 +314,7 @@ theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 
 [node name="LevelBox" type="VBoxContainer" parent="Root/Layout/Top/RightColumn/TopPaper/TopRow"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 mouse_filter = 2
@@ -408,6 +437,15 @@ flat = true
 icon_alignment = 1
 vertical_icon_alignment = 0
 
+[node name="StepMode" type="Button" parent="Root/Layout/Top/RightColumn/Body/AttributesView/LeftPaper/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 4
+text = "Schritt für Schritt"
+flat = true
+
 [node name="AttrPaper" type="PanelContainer" parent="Root/Layout/Top/RightColumn/Body/AttributesView"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -415,6 +453,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("attr_paper")
 
 [node name="Columns" type="HBoxContainer" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 14
@@ -490,6 +529,38 @@ theme_override_constants/h_separation = 3
 theme_override_constants/v_separation = -3
 columns = 2
 
+[node name="StartPanel" type="VBoxContainer" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StartText" type="Label" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/StartPanel"]
+layout_mode = 2
+text = "Schritt für Schritt zum Helden: Du würfelst sieben gute und sieben schlechte Werte und entscheidest bei jedem Wurf, für welche Eigenschaft er gilt. Danach führt dich „Weiter“ durch Klasse, Kampfwerte, Talente und Zauber."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Start" type="Button" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/StartPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(140, 22)
+size_flags_horizontal = 4
+text = "Start"
+
+[node name="FreeMode" type="Button" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/StartPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 4
+text = "Lieber alles auf einmal würfeln"
+flat = true
+
 [node name="SubPage" parent="Root/Layout/Top/RightColumn/Body" instance=ExtResource("14_page")]
 unique_name_in_owner = true
 visible = false
@@ -549,6 +620,42 @@ theme_override_constants/margin_right = 2
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
+
+[node name="Guide" type="VBoxContainer" parent="Root/Layout/Bar/ButtonMargin/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="GuideStep" type="Label" parent="Root/Layout/Bar/ButtonMargin/Buttons/Guide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="GuideText" type="Label" parent="Root/Layout/Bar/ButtonMargin/Buttons/Guide"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -3
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="Next" type="Button" parent="Root/Layout/Bar/ButtonMargin/Buttons/Guide"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Weiter"
 
 [node name="CombatButton" type="Button" parent="Root/Layout/Bar/ButtonMargin/Buttons"]
 unique_name_in_owner = true

@@ -11,6 +11,9 @@ extends CanvasLayer
 ##   sie (rot), ein Klick auf eine zweite derselben Art tauscht die Werte. Wie im Original (A29 an): je Wurf ein Fenster
 ##   „Welche Eigenschaft …?“, gewählte Eigenschaften fallen aus der Liste. Plus/Minus neben den guten Eigenschaften ist
 ##   „Werte ändern“. Alles nur, solange keine Klasse gewählt ist.
+##   Mit A29 läuft die Erschaffung **Schritt für Schritt** (Nutzerwunsch 26.12.2026): Vor dem Würfeln steht nur „Start“ da, danach
+##   nennt ein Kasten statt der Seitenknöpfe den nächsten Schritt, „Weiter“ führt hin. Umschalten direkt hier oder in den Optionen.
+## - **Rückgängig/Vorwärts:** Pfeile oben links, Strg+Z und Strg+Y; jeder Schritt bis zum Anfang (`CreationHistory`).
 ## - **Klasse:** Klick auf Bild oder Text; nur die Klassen, die die Werte erlauben. Größe, Gewicht, Schutzgott, LE/AE und
 ##   die Startwerte entstehen mit der Klasse.
 ## - **Heldenleiste:** gelbe Umrandung unter der Maus, rote um den aktuellen Helden. Ein Klick auf einen freien Platz
@@ -103,6 +106,31 @@ const TEXT_INCOMPLETE := "Bei folgenden Helden fehlt noch etwas:\n%s\nUnfertige 
 const INCOMPLETE_OPTIONS := ["Zurück zur Charaktergenerierung", "Unfertige verwerfen und beenden"]  # TR
 const TEXT_CANCEL := "Charaktererschaffung abbrechen? Helden, die nicht gesichert sind, gehen verloren."
 const TEXT_MISSING_VALUES := "Werte fehlen noch"
+## Schritt für Schritt (A29): je Schritt Text und Knopf
+const TEXT_STEP := "Schritt %d von %d"
+const TEXT_ROLL_BACK := "Rückgängig"
+const GUIDE := {
+	&"roll": ["Ordne die Würfe zu.", "Weiter würfeln"],  # TR
+	&"class": ["Ändere Werte mit + und - oder wähle gleich die Klasse.", "Klasse wählen"],  # TR
+	&"combat": ["Als Nächstes: Waffen steigern und AT/PA verteilen.", "Kampfwerte"],  # TR
+	&"skills": ["Als Nächstes: Talente steigern.", "Talente"],  # TR
+	&"spells": ["Als Nächstes: Zauber steigern.", "Zauber"],  # TR
+	&"portrait": ["Wähle ein Bild für den Helden.", "Portrait wählen"],  # TR
+	&"name": ["Wie heißt der Held?", "Namen eingeben"],  # TR
+}
+## … und auf einer Unterseite
+const GUIDE_PAGE := {
+	&"combat": "Klick steigert die Waffe, + legt Punkte auf AT/PA.",  # TR
+	&"skills": "Ein Klick auf ein Talent ist ein Versuch.",  # TR
+	&"spells": "Ein Klick auf einen Zauber ist ein Versuch.",  # TR
+}
+const TEXT_GUIDE_NO_CLASS := "Keine Klasse passt: Werte ändern oder neu würfeln."
+const TEXT_ATTEMPTS_LEFT := "Es sind noch %d Steigerungsversuche übrig. Soll der Computer sie verteilen?"
+const ATTEMPTS_LEFT_OPTIONS := ["Ja, verteilen und weiter", "Nein, ich verteile selbst"]  # TR
+const TEXT_POINTS_LEFT := "Es sind noch %d AT/PA-Punkte offen. Soll der Computer sie verteilen?"
+const POINTS_LEFT_OPTIONS := ["Ja, verteilen und weiter", "Später verteilen", "Nein, ich verteile selbst"]  # TR
+## Leuchten des Würfels, solange noch nicht gewürfelt ist (Sekunden je Welle)
+const GLOW_TIME := 1.6
 const TEXT_EXIT_DISABLED := "Erstelle mindestens einen Helden!"
 
 ## Aufruf beim neuen Spiel (Hinweis, wenn nicht alle sechs Plätze belegt sind); im Tempel nicht
@@ -125,6 +153,10 @@ var _hover_key := ""
 var _drag_from := -1
 var _tips: Node = null
 var _slot_nodes: Array[Dictionary] = []
+var _history := CreationHistory.new()
+var _glow: TextureRect
+## Die Würfe werden gerade zugeordnet (Schritt für Schritt)
+var _assigning := false
 
 @onready var _hover_frame: HoverFrame = %HoverFrame
 @onready var _tooltip: HoverTooltip = %Tooltip
@@ -146,6 +178,13 @@ func _ready() -> void:
 			current().hero.voice_gender = %Voice.get_item_id(index) as Hero.Gender
 			_refresh())
 	%Dice.pressed.connect(_on_dice)
+	%Start.pressed.connect(_on_dice)
+	%StepMode.pressed.connect(_set_step_mode.bind(true))
+	%FreeMode.pressed.connect(_set_step_mode.bind(false))
+	%Next.pressed.connect(_on_next)
+	%Undo.pressed.connect(_move_history.bind(-1))
+	%Redo.pressed.connect(_move_history.bind(1))
+	_build_glow()
 	%SaveHero.pressed.connect(_save_hero)
 	%LoadHero.pressed.connect(_load_hero)
 	%CombatButton.pressed.connect(show_page.bind(&"combat"))
@@ -194,6 +233,7 @@ func setup(existing: Array[Hero], for_new_game := true) -> void:
 		_slots[i] = HeroCreation.new(existing[i])
 		_locked[i] = true
 	_current = _first_free() if _first_free() >= 0 else 0
+	_history.clear()
 	_refresh()
 
 
@@ -481,6 +521,12 @@ func _register_targets() -> void:
 	_targets.append({"control": %Female, "key": "gender:female"})
 	_targets.append({"control": %Diverse, "key": "gender:diverse"})
 	_targets.append({"control": %ClassBox, "key": "class"})
+	_targets.append({"control": %ClassLabel, "key": "class:label"})
+	_targets.append({"control": %Undo, "key": "undo"})
+	_targets.append({"control": %Redo, "key": "redo"})
+	_targets.append({"control": %StepMode, "key": "step_mode"})
+	_targets.append({"control": %FreeMode, "key": "free_mode"})
+	_targets.append({"control": %Next, "key": "next"})
 	_targets.append({"control": %SaveHero, "key": "save"})
 	_targets.append({"control": %LoadHero, "key": "load"})
 	_targets.append({"control": %Dice, "key": "dice"})
@@ -540,6 +586,212 @@ func _status_icon(done: bool, active: bool) -> Texture2D:
 	return load(EMPTY if active else (CHECKED if done else UNCHECKED))
 
 
+## --- Schritt für Schritt (A29) -----------------------------------------------------------------------
+
+func _step_mode() -> bool:
+	return Settings.rules.creation_assign_rolls and (current() == null or _editable())
+
+
+## Schon Würfe zugeordnet, aber noch nicht alle?
+func _partly_rolled(creation: HeroCreation) -> bool:
+	return creation != null and not creation.rolled() and creation.hero.attributes.values().any(func(value: int) -> bool: return value > 0)
+
+
+func _set_step_mode(on: bool) -> void:
+	if _busy:
+		return
+	Settings.rules.creation_assign_rolls = on
+	Settings.save_settings()
+	_refresh()
+
+
+## Alle Schritte des Helden in ihrer Reihenfolge
+func _steps(creation: HeroCreation) -> Array[StringName]:
+	var steps: Array[StringName] = [&"roll", &"class"]
+	if creation == null or not creation.automatic():
+		steps.append_array([&"combat", &"skills"])
+		if creation != null and creation.hero.is_spellcaster():
+			steps.append(&"spells")
+	steps.append_array([&"portrait", &"name"])
+	return steps
+
+
+## Der erste offene Schritt; "" = der Held ist fertig
+func _open_step(creation: HeroCreation) -> StringName:
+	if creation == null or not creation.rolled():
+		return &"roll"
+	if not creation.has_class():
+		return &"class"
+	if not creation.weapons_done():
+		return &"combat"
+	if not creation.skills_done():
+		return &"skills"
+	if not creation.spells_done():
+		return &"spells"
+	if creation.hero.portrait_source.is_empty() and creation.hero.portrait == null:
+		return &"portrait"
+	return &"name" if creation.hero.character_name.strip_edges().is_empty() else &""
+
+
+func _refresh_steps(creation: HeroCreation) -> void:
+	var guided := _step_mode()
+	var rolled := creation != null and creation.rolled()
+	var start := guided and not rolled and not _partly_rolled(creation) and not _assigning
+	# Am Anfang bleiben nur das Klassenbild, Sichern und Laden und „Start“
+	for node: Control in [%PortraitRow, %NameBox, %LevelBox, %Height, %Weight, %Deity, %Columns]:
+		node.visible = not start
+	%StartPanel.visible = start
+	%Dice.visible = not guided or not start and not _assigning and not creation.has_class()
+	%Dice.text = I18n.t("Weiter würfeln") if _partly_rolled(creation) else I18n.t("Neu würfeln") if guided and rolled else I18n.t("Würfeln")
+	%StepMode.visible = not guided and not rolled
+	if start:
+		%VoiceRow.visible = false
+	var step := _open_step(creation)
+	%Guide.visible = guided and not start and not step.is_empty()
+	for button: Control in [%CombatButton, %SpellsButton, %SkillsButton, %AttributesButton]:
+		button.visible = not guided or step.is_empty()
+	%ExitButton.visible = not start or _any_complete()
+	if %Guide.visible:
+		var shown := _page if _page != &"attributes" else step
+		var steps := _steps(creation)
+		%GuideStep.text = I18n.t(TEXT_STEP) % [steps.find(shown) + 1, steps.size()]
+		%GuideText.text = I18n.t(GUIDE_PAGE[_page]) if _page != &"attributes" else I18n.t(GUIDE[step][0])
+		%Next.disabled = _assigning
+		if step == &"class" and _page == &"attributes" and creation.allowed_classes().is_empty():
+			%GuideText.text = I18n.t(TEXT_GUIDE_NO_CLASS)
+		%Next.text = I18n.t("Weiter") if _page != &"attributes" else I18n.t(GUIDE[step][1])
+	_glow.visible = creation == null or not rolled and _editable()
+
+
+## „Weiter“: den angezeigten Schritt abschließen bzw. den nächsten öffnen
+func _on_next() -> void:
+	var creation := current()
+	if _busy or creation == null or not _editable():
+		return
+	if _page != &"attributes":
+		if not await _finish_page(creation):
+			return
+		var step := _open_step(creation)
+		await show_page(step if step in [&"combat", &"skills", &"spells"] else &"attributes")
+		return
+	match _open_step(creation):
+		&"roll":
+			await _on_dice()
+		&"class":
+			await _open_classes()
+		&"portrait":
+			_open_portraits()
+		&"name":
+			%NameEdit.grab_focus()
+		var step:
+			await show_page(step)
+
+
+## Reste einer Unterseite: der Computer verteilt sie, oder der Spieler bleibt; true = weiter
+func _finish_page(creation: HeroCreation) -> bool:
+	if _page == &"combat":
+		var points := creation.hero.open_weapon_total()
+		if points > 0:
+			var choice := await _choose(I18n.t(TEXT_POINTS_LEFT) % points, POINTS_LEFT_OPTIONS)
+			if choice == 0:
+				creation.assign_open_weapon_points()
+			elif choice != 1:
+				return false
+		creation.confirm_weapons()
+		return true
+	var is_skill := _page == &"skills"
+	if creation.skills_done() if is_skill else creation.spells_done():
+		return true
+	var left := creation.hero.skill_increases if is_skill else creation.hero.spell_increases
+	if await _choose(I18n.t(TEXT_ATTEMPTS_LEFT) % left, ATTEMPTS_LEFT_OPTIONS) != 0:
+		return false
+	creation.distribute_all(is_skill)
+	if is_skill and creation.hero.open_weapon_total() > 0:
+		creation.assign_open_weapon_points()   # die Liste steigert auch Waffen
+	_refresh()
+	return creation.skills_done() if is_skill else creation.spells_done()
+
+
+func _choose(text: String, options: Array) -> int:
+	_busy = true
+	_clear_hover()
+	var choice := await Ui.choose(text, options.map(I18n.t))
+	_busy = false
+	return choice
+
+
+## Weicher Schein hinter dem Würfel, solange er gedrückt werden soll (Nutzerwunsch 26.12.2026)
+func _build_glow() -> void:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(1.0, 0.85, 0.3, 0.95))
+	gradient.set_color(1, Color(1.0, 0.55, 0.1, 0.0))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.width = 48
+	texture.height = 48
+	_glow = TextureRect.new()
+	_glow.texture = texture
+	_glow.show_behind_parent = true
+	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_glow.offset_left = -14
+	_glow.offset_right = 14
+	_glow.offset_top = -10
+	_glow.offset_bottom = -6
+	%Dice.add_child(_glow)
+	var tween := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(_glow, ^"modulate:a", 1.0, GLOW_TIME / 2.0).from(0.25)
+	tween.tween_property(_glow, ^"modulate:a", 0.25, GLOW_TIME / 2.0)
+
+
+## --- Rückgängig und Vorwärts -------------------------------------------------------------------------
+
+func _record_history() -> void:
+	var editable: Array = []
+	var sources: Array = []
+	for i in SLOT_COUNT:
+		var slot: HeroCreation = _slots[i] if not _locked[i] else null
+		editable.append(slot)
+		sources.append(str(slot.get_meta(SOURCE_META, "")) if slot != null else "")
+	_history.record(editable, sources, _current)
+	for pair: Array in [[%Undo, _history.can_undo()], [%Redo, _history.can_redo()]]:
+		(pair[0] as TextureButton).disabled = not pair[1]
+		(pair[0] as TextureButton).modulate.a = 1.0 if pair[1] else 0.35
+
+
+func _move_history(direction: int) -> void:
+	if _busy:
+		return
+	var step := _history.move(direction)
+	if step.is_empty():
+		return
+	%NameEdit.release_focus()
+	for i in SLOT_COUNT:
+		if _locked[i]:
+			continue
+		var data: Dictionary = step.heroes[i]
+		if data.is_empty():
+			_slots[i] = null
+			continue
+		_slots[i] = HeroCreation.new(HeroFile.decode(data))
+		if not str(step.sources[i]).is_empty():
+			_slots[i].set_meta(SOURCE_META, step.sources[i])
+	_current = int(step.changed)
+	_selected_attribute = ""
+	var creation := current()
+	if _page != &"attributes":
+		if creation == null or not creation.has_class() or _page == &"spells" and not creation.hero.is_spellcaster():
+			_page = &"attributes"
+		else:
+			%SubPage.creation = creation
+	_clear_hover()
+	_refresh()
+
+
 ## --- Anzeige ---------------------------------------------------------------------------------------
 
 func _refresh() -> void:
@@ -590,7 +842,7 @@ func _refresh() -> void:
 	%SaveHero.modulate.a = 0.4 if hero == null else 1.0
 	# Eigenschaften
 	for abbr: String in Character.ATTRIBUTES:
-		(%GoodGrid.get_node("Value_" + abbr) as Label).text = str(hero.base_attribute(abbr)) if rolled else ""
+		(%GoodGrid.get_node("Value_" + abbr) as Label).text = str(hero.base_attribute(abbr)) if hero != null and hero.base_attribute(abbr) > 0 else ""
 		for raise in [true, false]:
 			var button := %GoodGrid.get_node(("Raise_" if raise else "Lower_") + abbr) as TextureButton
 			var allowed: bool = editable and rolled and not has_class and (creation.can_free_change(abbr, raise)
@@ -606,7 +858,7 @@ func _refresh() -> void:
 		%FreePoints.add_theme_color_override(&"font_color", YELLOW if creation.free_points() > 0 or creation.half_point() \
 			else DIM)
 	for abbr: String in Hero.NEGATIVE_ATTRIBUTES:
-		(%BadGrid.get_node("Value_" + abbr) as Label).text = str(hero.negative_attributes.get(abbr, 0)) if rolled else ""
+		(%BadGrid.get_node("Value_" + abbr) as Label).text = str(hero.negative_attributes.get(abbr, 0)) if hero != null and hero.negative_attributes.get(abbr, 0) > 0 else ""
 		for raise in [true, false]:
 			var button := %BadGrid.get_node(("Raise_" if raise else "Lower_") + abbr) as TextureButton
 			var allowed: bool = editable and rolled and not has_class and creation.can_free_change(abbr, raise)
@@ -648,6 +900,8 @@ func _refresh() -> void:
 	%SubPage.visible = _page != &"attributes"
 	if %SubPage.visible:
 		%SubPage.refresh()
+	_refresh_steps(creation)
+	_record_history()
 
 
 ## Eine Seite zeigen: Eigenschaften oder eine Unterseite (Kampfwerte, Talente, Zauber; erst mit Klasse)
@@ -841,15 +1095,14 @@ func _on_dice() -> void:
 	if _page != &"attributes":
 		_page = &"attributes"
 	if Settings.rules.creation_assign_rolls:
-		await _assign_rolls(creation)
-	else:
-		creation.roll_all()
+		await _assign_rolls()
+		return
+	creation.roll_all()
 	if Settings.check_dice_sound:
 		Audio.play_sound(DiceWindow.ROLL_SOUND)
 	_refresh()
 
 
-## Wie im Original (A29): jeder Wurf einzeln auf eine noch freie Eigenschaft; Abbruch verwirft die Würfe
 ## {Kürzel: Name} der Eigenschaften aus GLOBLTXT (308 + Platz in ATTRIBUTES bzw. 315 + Platz in NEGATIVE_ATTRIBUTES)
 ## Tooltip von Plus/Minus an einer schlechten Eigenschaft (freie Verteilung)
 func _bad_change_tooltip(creation: HeroCreation, abbr: String, raise: bool) -> String:
@@ -876,25 +1129,42 @@ static func _attribute_names(abbrs: Array) -> Dictionary:
 	return names
 
 
-func _assign_rolls(creation: HeroCreation) -> void:
-	creation.reset()
+## Wie im Original (A29): jeder Wurf einzeln auf eine noch freie Eigenschaft. Esc unterbricht („Weiter würfeln“ setzt fort),
+## „Rückgängig“ nimmt die letzte Zuordnung zurück; derselbe Wurf kommt dann wieder
+func _assign_rolls() -> void:
+	if not _partly_rolled(current()):
+		current().reset()
+	_assigning = true
 	_refresh()
-	for group: Array in [[Character.ATTRIBUTES, _attribute_names(Character.ATTRIBUTES), true],
-			[Hero.NEGATIVE_ATTRIBUTES, _attribute_names(Hero.NEGATIVE_ATTRIBUTES), false]]:
-		var free: Array = (group[0] as Array).duplicate()
-		while not free.is_empty():
-			var value := creation.rules().roll_attribute() if group[2] else creation.rules().roll_negative()
-			var names: Array = free.map(func(abbr: String) -> String: return group[1][abbr])
-			_busy = true
-			var index := await Ui.choose((I18n.t(TEXT_ROLLED) if group[2] else I18n.t(TEXT_ROLLED_BAD)) % value, names)
-			_busy = false
-			if index < 0:
-				creation.reset()
-				_refresh()
-				return
-			creation.assign_roll(free[index], value)
-			free.remove_at(index)
-			_refresh()
+	while not current().rolled():
+		var creation := current()
+		var free: Array = Character.ATTRIBUTES.filter(func(abbr: String) -> bool: return creation.hero.base_attribute(abbr) == 0)
+		var good := not free.is_empty()
+		if not good:
+			free = Hero.NEGATIVE_ATTRIBUTES.filter(func(abbr: String) -> bool: return creation.hero.negative_attributes.get(abbr, 0) == 0)
+		var names := _attribute_names(Character.ATTRIBUTES if good else Hero.NEGATIVE_ATTRIBUTES)
+		var dice_state := GameState.rules.dice.to_save()
+		var value := creation.rules().roll_attribute() if good else creation.rules().roll_negative()
+		if Settings.check_dice_sound:
+			Audio.play_sound(DiceWindow.ROLL_SOUND)
+		var options: Array = free.map(func(abbr: String) -> String: return names[abbr])
+		options.append(I18n.t(TEXT_ROLL_BACK))
+		var disabled := [] if _partly_rolled(creation) else [free.size()]
+		_busy = true
+		_clear_hover()
+		var index := await Ui.choose((I18n.t(TEXT_ROLLED) if good else I18n.t(TEXT_ROLLED_BAD)) % value, options, disabled, {},
+			(%ClassBox as Control).global_position + Vector2(2, 2))   # über dem Klassenbild, damit die Werte zu sehen sind
+		_busy = false
+		if index < 0:
+			GameState.rules.dice.from_save(dice_state)
+			break
+		if index == free.size():
+			_move_history(-1)
+			continue
+		creation.assign_roll(free[index], value)
+		_refresh()
+	_assigning = false
+	_refresh()
 
 
 ## Klick auf eine Eigenschaft: freie Verteilung = wählen und tauschen
@@ -1255,6 +1525,10 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_context_menu(event.position)
 	# Ein Klick neben das Namensfeld beendet die Eingabe
+	elif event is InputEventKey and event.pressed and event.is_command_or_control_pressed() and event.keycode in [KEY_Z, KEY_Y] \
+			and not _overlay_open() and visible:
+		get_viewport().set_input_as_handled()
+		_move_history(1 if event.keycode == KEY_Y or event.shift_pressed else -1)
 	elif event is InputEventMouseButton and event.pressed and %NameEdit.has_focus() \
 			and not %NameEdit.get_global_rect().has_point(event.position):
 		%NameEdit.release_focus()
@@ -1365,7 +1639,17 @@ func tooltip_for(key: String) -> String:
 			return I18n.t("Portrait wählen: Bilder der Klasse und des Geschlechts, alle Bilder oder eigene.")
 		"figure":
 			return I18n.t("Kampffigur wählen: Figuren der Klasse und des Geschlechts oder alle.")
-		"class":
+		"undo":
+			return I18n.t("Letzten Schritt zurücknehmen (Strg+Z), bis ganz zum Anfang. Derselbe Wurf bringt danach wieder dasselbe Ergebnis.") if _history.can_undo() else ""
+		"redo":
+			return I18n.t("Zurückgenommenen Schritt wiederherstellen (Strg+Y).") if _history.can_redo() else ""
+		"step_mode":
+			return I18n.t("Klassisch: Jeder Wurf kommt einzeln und gehört gleich zu einer Eigenschaft; danach führt „Weiter“ durch alle Schritte.")
+		"free_mode":
+			return I18n.t("Alle 14 Werte kommen auf einmal; danach lassen sie sich tauschen und umverteilen.")
+		"next":
+			return %GuideText.text
+		"class", "class:label":
 			return I18n.t("Klasse wählen (nur die, die die Werte erlauben).") if creation != null and creation.rolled() \
 				else I18n.t("Würfle zuerst.")
 		"save":

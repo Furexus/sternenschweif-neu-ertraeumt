@@ -19,6 +19,12 @@ Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschwei
 
 - **Ruhigere Umgebung:** Statt vieler kleiner Dinge gibt es wenige große und viel freien Boden, nur manchmal steht mehr herum. Stehen auf dem Kampffeld
   viele Bäume, geht der Wald ringsum weiter.
+- **Charaktererschaffung:** Rückgängig und Vorwärts für jeden Schritt, bis ganz zum Anfang (Pfeile oben, Strg+Z und Strg+Y). Derselbe Wurf bringt
+  danach wieder dasselbe Ergebnis.
+- **Klassisch Schritt für Schritt:** Auf Wunsch startet die Erschaffung mit einem einzigen Knopf, fragt bei jedem Wurf, für welche Eigenschaft er gilt, und
+  führt dann mit „Weiter“ durch Klasse, Kampfwerte, Talente, Zauber, Portrait und Namen. Das Spiel fragt nach dem Startbildschirm
+  von „Neues Spiel“ danach; umschalten geht auch unter dem Würfel oder in den Optionen.
+- Der Würfel der Erschaffung leuchtet, solange noch nicht gewürfelt ist.
 - **Marktplatz:** Die Gebäude am Rand sind geschlossen und eingerichtet, Mauerenden zeigen Stein statt grauer Flächen, und am Bildrand halbierte Büsche und
   Felsen sind wieder ganz.
 

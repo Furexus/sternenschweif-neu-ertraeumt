@@ -23,12 +23,15 @@ func _ready() -> void:
 	var saved_mode := GameState.game_mode
 	GameState.game_mode = GameState.GameMode.ADVANCED
 
-	_check_catalog()
-	_check_presets()
-	_check_creation()
-	_check_files()
-	await _check_setup_screen()
-	await _check_generation_screen()
+	# Teil: -- --steps (nur Schritt für Schritt)
+	if not "--steps" in OS.get_cmdline_user_args():
+		_check_catalog()
+		_check_presets()
+		_check_creation()
+		_check_files()
+		await _check_setup_screen()
+		await _check_generation_screen()
+	await _check_step_mode()
 
 	RulePresets.apply(saved_rules)
 	GameState.game_mode = saved_mode
@@ -287,7 +290,19 @@ func _check_setup_screen() -> void:
 	var finished := []
 	setup.finished.connect(func(result: Dictionary) -> void: finished.append(result))
 	setup.get_node("%Automatic").button_pressed = true
+	# Neue Gruppe: zuletzt die Frage nach dem Stil der Erschaffung; Esc bleibt auf dem Bildschirm
 	setup.get_node("%Start").pressed.emit()
+	await _frames(3)
+	_expect(_popup() != null and finished.is_empty(), "Weiter: Frage nach dem Stil der Erschaffung")
+	await _shot("setup_style")
+	_popup().chosen.emit(-1)
+	await _frames(3)
+	_expect(finished.is_empty(), "Esc: zurück auf den Startbildschirm")
+	setup.get_node("%Start").pressed.emit()
+	await _frames(3)
+	_popup().chosen.emit(1)
+	await _frames(3)
+	_expect(Settings.rules.creation_assign_rolls, "Stil DSA2: Schritt für Schritt")
 	_expect(finished.size() == 1 and finished[0].group == NewGameSetup.Group.NEW and finished[0].automatic
 		and Settings.rules.get(check.get_meta(&"key").get_slice("/", 1)) == check.is_dsa2(),
 		"Weiter: Ergebnis und Regeln übernommen")
@@ -338,6 +353,26 @@ func _check_generation_screen() -> void:
 	_expect(first.free_points() == 0 and first.hero.base_attribute(top) == top_value
 		and generation.get_node("%ClassLabel").text == "Klasse festlegen", "Plus: Punkt verteilt, Klassenwahl wieder frei")
 	await _check_drag_swap(generation, first)
+	# Klick (echte Maus) auf „Klasse festlegen“ öffnet dieselbe Klassenwahl wie das Bild
+	var label_at := (generation.get_node("%ClassLabel") as Control).get_global_rect().get_center()
+	for pressed in [true, false]:
+		var click := _click(pressed)
+		click.position = label_at
+		click.global_position = label_at
+		get_viewport().push_input(click, true)
+	await _frames(3)
+	_expect(generation.get_node("%ClassPicker").visible, "Klick auf „Klasse festlegen“ öffnet die Klassenwahl")
+	generation.get_node("%ClassPicker").hide()
+	# Der Zustand der Prüfung kam teils an der Oberfläche vorbei: Rückgängig und Vorwärts nur für zwei echte Schritte
+	var before := HeroFile.encode(first.hero)
+	generation._change_attribute(top, false)
+	var after := HeroFile.encode(first.hero)
+	generation._move_history(-1)
+	_expect(HeroFile.encode(generation.current().hero) == before, "Rückgängig: Minus zurückgenommen")
+	generation._move_history(1)
+	_expect(HeroFile.encode(generation.current().hero) == after and generation.current().free_points() == 1, "Vorwärts: Minus wieder da")
+	generation._move_history(-1)
+	first = generation.current()
 	generation._open_classes()
 	await _frames(3)
 	_expect(generation.get_node("%ClassPicker").visible
@@ -607,6 +642,95 @@ func _check_remove_and_esc() -> void:
 	await _frames(3)
 	_expect(setup_result.size() == 1 and setup_result[0] == {}, "Startbildschirm als Fenster: Esc führt zurück")
 	await _frames(2)
+
+
+## Schritt für Schritt (A29, Nutzerwunsch 26.12.2026): Start, Würfe einzeln, Rückgängig mitten im Zuordnen, „Weiter“ bis zum
+## fertigen Helden, dann alles zurück bis zum Anfang und wieder vor
+func _check_step_mode() -> void:
+	Settings.rules.creation_assign_rolls = true
+	GameState.rules.dice.set_seed(4711)
+	var generation: CharacterGeneration = load("res://ui/character_generation/CharacterGeneration.tscn").instantiate()
+	add_child(generation)
+	await generation.setup([])
+	await _frames(3)
+	_expect(generation.get_node("%StartPanel").visible and not generation.get_node("%Columns").visible and not generation.get_node("%PortraitRow").visible
+		and not generation.get_node("%CombatButton").visible and generation.get_node("%LoadHero").is_visible_in_tree(), "Start: nur Klassenbild, Laden, „Start“")
+	await _shot("step_start")
+	generation.get_node("%Start").pressed.emit()
+	await _frames(3)
+	var popup := _popup()
+	_expect(popup != null, "Start: erster Wurf")
+	await _shot("step_roll")
+	popup.chosen.emit(0)
+	await _frames(3)
+	var question := _roll_text()
+	_popup().chosen.emit(2)
+	await _frames(3)
+	await _shot("step_roll_3")
+	_popup().chosen.emit(5)   # Rückgängig: fünf freie Eigenschaften, dann der Knopf
+	await _frames(3)
+	_expect(_roll_text() == question and generation.current().hero.attributes.values().filter(func(v: int) -> bool: return v > 0).size() == 1,
+		"Rückgängig beim Zuordnen: derselbe Wurf kommt wieder")
+	_popup().chosen.emit(-1)
+	await _frames(3)
+	_expect(_popup() == null and generation.get_node("%Dice").visible and generation._partly_rolled(generation.current()), "Esc unterbricht das Würfeln")
+	await _shot("step_paused")
+	generation._on_next()
+	await _frames(3)
+	for i in 13:
+		_popup().chosen.emit(0)
+		await _frames(2)
+	_expect(generation.current().rolled() and generation._open_step(generation.current()) == &"class", "alle 14 Würfe zugeordnet: Klasse")
+	await _shot("step_class")
+	generation._on_class_chosen(Hero.HeroClass.DRUID)
+	await _frames(3)
+	_expect(generation._open_step(generation.current()) == &"combat" and generation._steps(generation.current()).size() == 7, "Klasse: weiter mit Kampfwerten (7 Schritte)")
+	for page: StringName in [&"combat", &"skills", &"spells"]:
+		generation._on_next()
+		await _answer_first()
+		_expect(generation._page == page, "Weiter: Seite %s" % page)
+		await _shot("step_" + page)
+		if page == &"skills":
+			# mehr Versuche, als die Liste der Klasse aufnimmt: „verteilen und weiter“ darf nicht hängen bleiben
+			generation.current().hero.spell_increases += 60
+		if page != &"spells":
+			continue
+		generation._on_next()
+		await _answer_first()
+	_expect(generation._page == &"attributes" and generation._open_step(generation.current()) == &"portrait", "Weiter: Portrait (%s, %s, %d übrig)" % [
+		generation._page, generation._open_step(generation.current()), generation.current().hero.spell_increases])
+	generation.current().hero.portrait_source = "NVF_CHEADS/000"
+	generation._refresh()
+	generation.get_node("%NameEdit").text = "Alrik"
+	for part: String in ["A", "Al", "Alrik"]:
+		generation._on_name_changed(part)
+	_expect(generation._open_step(generation.current()).is_empty() and generation.get_node("%CombatButton").visible, "Held fertig: Seitenknöpfe wieder da")
+	var done := HeroFile.encode(generation.current().hero)
+	generation._move_history(-1)
+	_expect(generation.current().hero.character_name.is_empty(), "Rückgängig: der ganze Name ist ein Schritt")
+	var steps := 1
+	while generation._history.can_undo():
+		generation._move_history(-1)
+		steps += 1
+	_expect(generation.current() == null and steps > 17, "Rückgängig bis zum Anfang (%d Schritte)" % steps)
+	while generation._history.can_redo():
+		generation._move_history(1)
+	_expect(HeroFile.encode(generation.current().hero) == done, "Vorwärts bis zum Ende: derselbe Held")
+	generation.queue_free()
+	Settings.rules.creation_assign_rolls = false
+	await _frames(2)
+
+
+func _roll_text() -> String:
+	return _popup().title_text()
+
+
+## Offene Rückfragen mit der ersten Antwort schließen
+func _answer_first() -> void:
+	for i in 4:
+		await _frames(4)
+		if _popup() != null:
+			_popup().chosen.emit(0)
 
 
 ## Ziehen tauscht (Playtest 20.12.2026): Griff sichtbar, während des Ziehens zeigen die Zahlen schon den Tausch,

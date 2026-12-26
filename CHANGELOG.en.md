@@ -19,6 +19,12 @@ Ready-made packages are available under [Releases](https://github.com/Furexus/st
 
 - **Calmer surroundings:** A few large things and plenty of open ground instead of many small objects; only now and then is there more. If the battlefield
   has many trees, the forest continues all around.
+- **Character creation:** Undo and redo for every step, right back to the beginning (arrows at the top, Ctrl+Z and Ctrl+Y). Repeating the same roll gives the
+  same result.
+- **Classic step by step:** If you like, creation starts with a single button, asks for every roll which attribute it is for, and then leads you with “Continue”
+  through class, combat values, skills, spells, portrait and name. You are asked after the “New game” screen (first choice: modern);
+  you can switch right below the die or in the options.
+- The die in character creation glows until you have rolled.
 - **Market square:** The buildings at the edge are closed and furnished, wall ends show stone instead of grey areas, and bushes and rocks cut in half at the
   edge of the picture are whole again.
 

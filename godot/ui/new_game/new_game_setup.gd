@@ -13,6 +13,8 @@ extends CanvasLayer
 ## 5. Schwierigkeitsgrad (G13.1d): Leichter, Mittel (Original), Schwerer oder Manuell mit Schiebern (`DifficultyEditor`);
 ##    später jederzeit in den Optionen änderbar.
 ##
+## Bei einer neuen Gruppe fragt „Weiter“ zuletzt nach dem Stil der Charaktererschaffung (Nutzerwunsch 26.12.2026, A29): modern oder
+## DSA2/Schritt für Schritt; Esc führt zurück auf den Bildschirm.
 ## „Weiter“ übernimmt die Regeln in `Settings` (gespeichert) und meldet `finished` mit dem Ergebnis
 ## {"group": Group, "automatic": bool, "difficulty": Difficulty}; „Zurück“ bzw. Esc meldet `finished` mit {} (nichts übernommen).
 
@@ -23,6 +25,9 @@ enum RulesChoice { RECOMMENDED, DSA, MANUAL }
 
 const GROUP_ITEMS := ["Neue Gruppe", "DSA 1 Import", "Vorgefertigte Gruppe"]  # TR
 const RULES_ITEMS := ["Empfohlene Einstellungen", "DSA-Einstellungen", "Manuelle Einstellungen"]  # TR
+const TEXT_CREATION := "Wie wollt ihr eure Helden erschaffen?"
+const CREATION_ITEMS := ["Modern: alle Werte auf einmal würfeln, dann frei verteilen", "DSA2: jeden Wurf einzeln zuordnen, Schritt für Schritt"]  # TR
+const CREATION_KEY := Settings.RULES_SECTION + "/creation_assign_rolls"
 const WEATHER_ITEMS := ["Old-School (DSA-Style)", "Modern"]  # TR (Reihenfolge wie Settings.SkyStyle)
 const TEXT_DSA := "So gut wie alle Regeln und Verhaltensweisen werden aus dem Original DSA übernommen, ohne Bugfixes. Ihr könnt das aber im Spiel jederzeit in den Optionen ändern."
 const TEXT_OK := "Verstanden"
@@ -274,6 +279,13 @@ func values() -> Dictionary:
 func _confirm() -> void:
 	if _busy:
 		return
+	if %StartGroup.selected == Group.NEW:
+		_busy = true
+		var style := await Ui.choose(I18n.t(TEXT_CREATION), CREATION_ITEMS.map(I18n.t))
+		_busy = false
+		if style < 0:
+			return
+		_values[CREATION_KEY] = style == 1
 	RulePresets.apply(_values)
 	Settings.native_animation_size = %NativeAnimationSize.button_pressed
 	Settings.save_settings()
