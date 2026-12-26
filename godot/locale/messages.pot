@@ -356,42 +356,102 @@ msgstr ""
 msgid "keine Klasse"
 msgstr ""
 
-#: characters/hero_creation.gd:114
+#: characters/hero_creation.gd:130
 #: ui/menus/OptionsMenu.tscn:458
 msgid "Name"
 msgstr ""
 
-#: characters/hero_creation.gd:116
+#: characters/hero_creation.gd:132
 msgid "Portrait"
 msgstr ""
 
-#: characters/hero_creation.gd:118
+#: characters/hero_creation.gd:134
 msgid "Eigenschaften (noch nicht gewürfelt)"
 msgstr ""
 
-#: characters/hero_creation.gd:121
+#: characters/hero_creation.gd:137
 msgid "Eigenschaften (%d Punkte zu verteilen)"
 msgstr ""
 
-#: characters/hero_creation.gd:123
+#: characters/hero_creation.gd:139
 #: ui/character_generation/class_requirements.gd:18
 msgid "Klasse"
 msgstr ""
 
-#: characters/hero_creation.gd:126
+#: characters/hero_creation.gd:142
 msgid "Schutzgott"
 msgstr ""
 
-#: characters/hero_creation.gd:128
+#: characters/hero_creation.gd:144
 msgid "Kampfwerte (AT/PA)"
 msgstr ""
 
-#: characters/hero_creation.gd:130
+#: characters/hero_creation.gd:146
 msgid "Talente (%d Steigerungsversuche übrig)"
 msgstr ""
 
-#: characters/hero_creation.gd:132
+#: characters/hero_creation.gd:148
 msgid "Zauber (%d Steigerungsversuche übrig)"
+msgstr ""
+
+#: characters/hero_creation.gd:23
+msgid "%s: Bei der Erschaffung nicht steigerbar."
+msgstr ""
+
+#: characters/hero_creation.gd:24
+msgid "%s: Der Höchstwert %d ist schon erreicht."
+msgstr ""
+
+#: characters/hero_creation.gd:25
+msgid "%s: %d Fehlversuche hintereinander, auf dieser Stufe geht es nicht mehr weiter."
+msgstr ""
+
+#: characters/hero_creation.gd:26
+msgid "%s: Mehr geht auf dieser Stufe nicht, nur eine Steigerung je Stufe ist erlaubt."
+msgstr ""
+
+#: characters/hero_creation.gd:27
+msgid "%s: Mehr geht auf dieser Stufe nicht, höchstens %d Steigerungen je Stufe sind erlaubt."
+msgstr ""
+
+#: characters/hero_creation.gd:28
+msgid "Es sind keine Steigerungsversuche mehr übrig."
+msgstr ""
+
+#: characters/hero_creation.gd:29
+msgid "%s: AT und PA lassen sich erst ab einem Talentwert von 1 verschieben."
+msgstr ""
+
+#: characters/hero_creation.gd:30
+msgid "%s: Der andere Wert steht schon auf dem Grundwert %d, von dort lässt sich kein Punkt holen."
+msgstr ""
+
+#: characters/hero_creation.gd:31
+msgid "%s: Mehr als %d geht bei der Erschaffung nicht."
+msgstr ""
+
+#: characters/hero_creation.gd:32
+msgid "%s: Weniger als %d geht bei der Erschaffung nicht."
+msgstr ""
+
+#: characters/hero_creation.gd:33
+msgid "%s wurde schon in die andere Richtung geändert."
+msgstr ""
+
+#: characters/hero_creation.gd:34
+msgid "Verteile zuerst die Punkte im Vorrat."
+msgstr ""
+
+#: characters/hero_creation.gd:35
+msgid "Dafür fehlt ein Punkt im Vorrat. Senke zuerst eine gute oder hebe zwei schlechte Eigenschaften."
+msgstr ""
+
+#: characters/hero_creation.gd:36
+msgid "Dafür müssten zwei schlechte Eigenschaften steigen, sie können aber nicht mehr weit genug steigen."
+msgstr ""
+
+#: characters/hero_creation.gd:37
+msgid "Dafür müssten zwei schlechte Eigenschaften sinken, sie können aber nicht mehr weit genug sinken."
 msgstr ""
 
 #: characters/pack_donkey.gd:25
@@ -12169,7 +12229,7 @@ msgid "Portrait auswählen"
 msgstr ""
 
 #: ui/character_generation/CharacterGeneration.tscn:244
-#: ui/character_generation/character_generation.gd:818
+#: ui/character_generation/character_generation.gd:823
 msgid "Würfle zuerst"
 msgstr ""
 
@@ -12203,7 +12263,7 @@ msgstr ""
 
 #: ui/character_generation/CharacterGeneration.tscn:434
 #: ui/character_generation/character_generation.gd:57
-#: ui/character_generation/character_generation.gd:645
+#: ui/character_generation/character_generation.gd:650
 msgid "Würfeln"
 msgstr ""
 
@@ -12238,7 +12298,7 @@ msgid "Lieber alles auf einmal würfeln"
 msgstr ""
 
 #: ui/character_generation/CharacterGeneration.tscn:658
-#: ui/character_generation/character_generation.gd:662
+#: ui/character_generation/character_generation.gd:667
 #: ui/new_game/NewGameSetup.tscn:262
 msgid "Weiter"
 msgstr ""
@@ -12260,9 +12320,9 @@ msgstr ""
 
 #: ui/character_generation/ClassPicker.tscn:32
 #: ui/character_generation/character_generation.gd:114
-#: ui/character_generation/character_generation.gd:824
-#: ui/character_generation/character_generation.gd:827
-#: ui/character_generation/character_generation.gd:830
+#: ui/character_generation/character_generation.gd:829
+#: ui/character_generation/character_generation.gd:832
+#: ui/character_generation/character_generation.gd:835
 msgid "Klasse wählen"
 msgstr ""
 
@@ -12439,32 +12499,12 @@ msgstr ""
 msgid "Rückgängig"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1115
-msgid "%s wieder um 1 heben (nimmt das Senken zurück)."
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:1116
-msgid "%s um 1 heben; je zwei so gehobene schlechte Punkte geben einen Punkt in den Vorrat für die guten Eigenschaften."
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:1118
-msgid "%s wieder um 1 senken (nimmt das Heben zurück)."
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:1120
-msgid "%s um 1 senken; das ist die zweite Hälfte eines schon ausgegebenen Punkts."
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:1121
-msgid "%s um 1 senken; ein Punkt aus dem Vorrat reicht für zwei schlechte Eigenschaften."
-msgstr ""
-
 #: ui/character_generation/character_generation.gd:113
 msgid "Ordne die Würfe zu."
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:113
-#: ui/character_generation/character_generation.gd:645
+#: ui/character_generation/character_generation.gd:650
 msgid "Weiter würfeln"
 msgstr ""
 
@@ -12480,8 +12520,28 @@ msgstr ""
 msgid "Als Nächstes: Talente steigern."
 msgstr ""
 
+#: ui/character_generation/character_generation.gd:1167
+msgid "%s wieder um 1 heben (nimmt das Senken zurück)."
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:1168
+msgid "%s um 1 heben; je zwei so gehobene schlechte Punkte geben einen Punkt in den Vorrat für die guten Eigenschaften."
+msgstr ""
+
 #: ui/character_generation/character_generation.gd:117
 msgid "Als Nächstes: Zauber steigern."
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:1170
+msgid "%s wieder um 1 senken (nimmt das Heben zurück)."
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:1172
+msgid "%s um 1 senken; das ist die zweite Hälfte eines schon ausgegebenen Punkts."
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:1173
+msgid "%s um 1 senken; ein Punkt aus dem Vorrat reicht für zwei schlechte Eigenschaften."
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:118
@@ -12514,193 +12574,205 @@ msgstr ""
 msgid "Ein Klick auf einen Zauber ist ein Versuch."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:127
-msgid "Keine Klasse passt: Werte ändern oder neu würfeln."
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:128
-msgid "Es sind noch %d Steigerungsversuche übrig. Soll der Computer sie verteilen?"
-msgstr ""
-
 #: ui/character_generation/character_generation.gd:129
-#: ui/character_generation/character_generation.gd:131
-msgid "Ja, verteilen und weiter"
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:129
-#: ui/character_generation/character_generation.gd:131
-msgid "Nein, ich verteile selbst"
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:1297
-msgid "Der Held"
+msgid "Am nächsten dran:"
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:130
-msgid "Es sind noch %d AT/PA-Punkte offen. Soll der Computer sie verteilen?"
+msgid "Allein durch Tauschen der Werte wählbar: %s."
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:131
-msgid "Später verteilen"
+msgid "Fast wählbar: %s"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:132
+msgid "Keine Klasse passt: Werte ändern oder neu würfeln."
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:133
+msgid "Es sind noch %d Steigerungsversuche übrig. Soll der Computer sie verteilen?"
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:134
+#: ui/character_generation/character_generation.gd:136
+msgid "Ja, verteilen und weiter"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:134
+#: ui/character_generation/character_generation.gd:136
+msgid "Nein, ich verteile selbst"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:135
+msgid "Es sind noch %d AT/PA-Punkte offen. Soll der Computer sie verteilen?"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:1352
+msgid "Der Held"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:136
+msgid "Später verteilen"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:139
 msgid "Erstelle mindestens einen Helden!"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1391
+#: ui/character_generation/character_generation.gd:1446
 msgid "Held %d"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1596
+#: ui/character_generation/character_generation.gd:1651
 msgid "Ausdauer: Lebensenergie plus Körperkraft (%d)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1600
+#: ui/character_generation/character_generation.gd:1659
 msgid ""
 "\n"
 "Ziehen (am Griff links) tauscht den Wert mit einer anderen Eigenschaft derselben Art; ebenso ein Klick hier und dann ein Klick auf die andere."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1603
+#: ui/character_generation/character_generation.gd:1665
 msgid "Einen Punkt von der Parade auf die Attacke verschieben."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1604
+#: ui/character_generation/character_generation.gd:1666
 msgid "Einen Punkt von der Attacke auf die Parade verschieben."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1613
+#: ui/character_generation/character_generation.gd:1678
 msgid "%s um 1 senken; der Punkt kommt in den Vorrat und lässt sich auf eine andere gute Eigenschaft verteilen."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1615
+#: ui/character_generation/character_generation.gd:1680
 msgid "%s um 1 heben (ein Punkt aus dem Vorrat)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1616
+#: ui/character_generation/character_generation.gd:1681
 msgid "%s um 1 heben; dafür steigen zwei schlechte Eigenschaften um je 1 (Werte ändern, wie im Original)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1617
+#: ui/character_generation/character_generation.gd:1682
 msgid "%s um 1 senken; dafür sinken zwei schlechte Eigenschaften um je 1 (Werte ändern, wie im Original)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1622
+#: ui/character_generation/character_generation.gd:1687
 #: ui/character_generation/portrait_picker.gd:26
 #: ui/new_game/dsa1_import_screen.gd:17
 msgid "Männlich"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1622
+#: ui/character_generation/character_generation.gd:1687
 #: ui/character_generation/portrait_picker.gd:26
 #: ui/new_game/dsa1_import_screen.gd:17
 msgid "Weiblich"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1623
+#: ui/character_generation/character_generation.gd:1688
 msgid "Divers: zählt bei Bedingungen immer als Mann und als Frau; Anrede und Stimme wählst du links."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1627
+#: ui/character_generation/character_generation.gd:1692
 msgid "Platz noch frei. Anklicken und würfeln: der neue Held kommt auf den ersten freien Platz."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1629
+#: ui/character_generation/character_generation.gd:1694
 msgid "%s ist schon in der Gruppe."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1631
+#: ui/character_generation/character_generation.gd:1696
 msgid "(ohne Namen)"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1632
+#: ui/character_generation/character_generation.gd:1697
 msgid "Es fehlt noch: "
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1632
+#: ui/character_generation/character_generation.gd:1697
 msgid "Fertig. Ziehen verschiebt den Helden."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1639
+#: ui/character_generation/character_generation.gd:1704
 msgid "Portrait wählen: Bilder der Klasse und des Geschlechts, alle Bilder oder eigene."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1641
+#: ui/character_generation/character_generation.gd:1706
 msgid "Kampffigur wählen: Figuren der Klasse und des Geschlechts oder alle."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1643
+#: ui/character_generation/character_generation.gd:1708
 msgid "Letzten Schritt zurücknehmen (Strg+Z), bis ganz zum Anfang. Derselbe Wurf bringt danach wieder dasselbe Ergebnis."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1645
+#: ui/character_generation/character_generation.gd:1710
 msgid "Zurückgenommenen Schritt wiederherstellen (Strg+Y)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1647
+#: ui/character_generation/character_generation.gd:1712
 msgid "Klassisch: Jeder Wurf kommt einzeln und gehört gleich zu einer Eigenschaft; danach führt „Weiter“ durch alle Schritte."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1649
+#: ui/character_generation/character_generation.gd:1714
 msgid "Alle 14 Werte kommen auf einmal; danach lassen sie sich tauschen und umverteilen."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1653
+#: ui/character_generation/character_generation.gd:1720
 msgid "Klasse wählen (nur die, die die Werte erlauben)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1654
+#: ui/character_generation/character_generation.gd:1721
 msgid "Würfle zuerst."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1656
+#: ui/character_generation/character_generation.gd:1723
 msgid "Helden als Datei sichern (auch unfertig)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1658
+#: ui/character_generation/character_generation.gd:1725
 msgid "Helden aus einer Datei laden (auch die vorgefertigten)."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1660
+#: ui/character_generation/character_generation.gd:1727
 msgid "Eigenschaften würfeln: gute 8–13, schlechte 2–7."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1662
+#: ui/character_generation/character_generation.gd:1729
 msgid "Den Helden entfernen (gesichert) oder löschen."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:1664
+#: ui/character_generation/character_generation.gd:1731
 msgid "Anrede und Stimme: wie Texte den Helden nennen (er/sie, seine/ihre …) und welche Stimme und Schreie er hat. Bei Bedingungen zählt ein diverser Held immer als Mann und als Frau."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:174
+#: ui/character_generation/character_generation.gd:179
 msgid "männlich"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:175
+#: ui/character_generation/character_generation.gd:180
 msgid "weiblich"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:268
+#: ui/character_generation/character_generation.gd:273
 msgid "Entfernen"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:331
+#: ui/character_generation/character_generation.gd:336
 #: ui/screens/CharacterScreen.tscn:1418
 msgid "Astralenergie"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:331
+#: ui/character_generation/character_generation.gd:336
 #: ui/screens/CharacterScreen.tscn:1386
 msgid "Lebensenergie"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:334
+#: ui/character_generation/character_generation.gd:339
 msgid "Ausdauer"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:334
+#: ui/character_generation/character_generation.gd:339
 #: ui/screens/CharacterScreen.tscn:1455
 msgid "Magieresistenz"
 msgstr ""
@@ -12758,6 +12830,7 @@ msgstr ""
 
 #: ui/character_generation/character_generation.gd:59
 #: ui/character_generation/character_generation.gd:60
+#: ui/character_generation/creation_list_page.gd:35
 msgid "Okay"
 msgstr ""
 
@@ -12781,12 +12854,12 @@ msgstr ""
 msgid "Du hast eine %d gewürfelt (schlechte Eigenschaft). Welche Eigenschaft willst du dafür verwenden?"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:645
-msgid "Neu würfeln"
-msgstr ""
-
 #: ui/character_generation/character_generation.gd:65
 msgid "Die Werte lassen sich nur vor der Klassenwahl ändern. Klasse zurücknehmen? Talente und Zauber beginnen dann neu."
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:650
+msgid "Neu würfeln"
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:66
@@ -12856,14 +12929,6 @@ msgstr ""
 msgid "Was möchtet ihr tun?"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:825
-msgid "Erst alle Punkte verteilen"
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:828
-msgid "Keine Klasse wählbar, würfle erneut."
-msgstr ""
-
 #: ui/character_generation/character_generation.gd:83
 #: ui/character_generation/character_generation.gd:86
 #: ui/menus/GameMenu.tscn:104
@@ -12880,33 +12945,37 @@ msgstr ""
 msgid "Zurück zum Startbildschirm"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:831
+#: ui/character_generation/character_generation.gd:830
+msgid "Erst alle Punkte verteilen"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:836
 msgid "Klasse festlegen"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:833
+#: ui/character_generation/character_generation.gd:838
 msgid "%d cm"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:833
+#: ui/character_generation/character_generation.gd:838
 msgid "Größe: %s"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:834
+#: ui/character_generation/character_generation.gd:839
 msgid "%d Unzen"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:834
+#: ui/character_generation/character_generation.gd:839
 msgid "Gewicht: %s"
-msgstr ""
-
-#: ui/character_generation/character_generation.gd:835
-msgid "Schutzgott: %s"
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:84
 #: ui/character_generation/character_generation.gd:86
 msgid "Zurück zum Hauptmenü"
+msgstr ""
+
+#: ui/character_generation/character_generation.gd:840
+msgid "Schutzgott: %s"
 msgstr ""
 
 #: ui/character_generation/character_generation.gd:87
@@ -12918,11 +12987,11 @@ msgstr ""
 msgid "Wirklich beenden? Was nicht gespeichert ist, geht verloren."
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:884
+#: ui/character_generation/character_generation.gd:887
 msgid "Noch kein Portrait gewählt"
 msgstr ""
 
-#: ui/character_generation/character_generation.gd:884
+#: ui/character_generation/character_generation.gd:887
 msgid "Platz noch frei"
 msgstr ""
 
@@ -12974,28 +13043,20 @@ msgstr ""
 msgid "der Held"
 msgstr ""
 
-#: ui/character_generation/creation_list_page.gd:287
+#: ui/character_generation/creation_list_page.gd:298
 msgid "Steigerungsversuche: %d"
 msgstr ""
 
-#: ui/character_generation/creation_list_page.gd:297
+#: ui/character_generation/creation_list_page.gd:308
 msgid "Seite %d/%d"
 msgstr ""
 
-#: ui/character_generation/creation_list_page.gd:32
+#: ui/character_generation/creation_list_page.gd:33
 msgid "Gelungen! %s steigt auf %d."
 msgstr ""
 
-#: ui/character_generation/creation_list_page.gd:33
-msgid "Mißlungen. %s bleibt bei %d."
-msgstr ""
-
 #: ui/character_generation/creation_list_page.gd:34
-msgid "%s lässt sich bei der Erschaffung nicht weiter steigern."
-msgstr ""
-
-#: ui/character_generation/creation_list_page.gd:35
-msgid "Es sind keine Steigerungsversuche mehr übrig."
+msgid "Mißlungen. %s bleibt bei %d."
 msgstr ""
 
 #: ui/character_generation/creation_list_page.gd:36

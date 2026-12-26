@@ -19,6 +19,22 @@ extends RefCounted
 ## - `astral_offer`: der Magier darf noch einmal 10 Zauberversuche in AE tauschen (Fortgeschrittene)
 
 const ROLLED := "rolled"
+## Gründe, warum etwas gerade nicht geht (Klick auf das graue Plus bzw. Minus und Tooltip, Nutzerwunsch 26.12.2026)
+const TEXT_WHY_NEVER := "%s: Bei der Erschaffung nicht steigerbar."
+const TEXT_WHY_MAX := "%s: Der Höchstwert %d ist schon erreicht."
+const TEXT_WHY_FAILED := "%s: %d Fehlversuche hintereinander, auf dieser Stufe geht es nicht mehr weiter."
+const TEXT_WHY_LIMIT_ONE := "%s: Mehr geht auf dieser Stufe nicht, nur eine Steigerung je Stufe ist erlaubt."
+const TEXT_WHY_LIMIT := "%s: Mehr geht auf dieser Stufe nicht, höchstens %d Steigerungen je Stufe sind erlaubt."
+const TEXT_WHY_NO_ATTEMPTS := "Es sind keine Steigerungsversuche mehr übrig."
+const TEXT_WHY_SHIFT_VALUE := "%s: AT und PA lassen sich erst ab einem Talentwert von 1 verschieben."
+const TEXT_WHY_SHIFT_BASE := "%s: Der andere Wert steht schon auf dem Grundwert %d, von dort lässt sich kein Punkt holen."
+const TEXT_WHY_HIGHEST := "%s: Mehr als %d geht bei der Erschaffung nicht."
+const TEXT_WHY_LOWEST := "%s: Weniger als %d geht bei der Erschaffung nicht."
+const TEXT_WHY_OTHER_WAY := "%s wurde schon in die andere Richtung geändert."
+const TEXT_WHY_POINTS_FIRST := "Verteile zuerst die Punkte im Vorrat."
+const TEXT_WHY_NO_POINT := "Dafür fehlt ein Punkt im Vorrat. Senke zuerst eine gute oder hebe zwei schlechte Eigenschaften."
+const TEXT_WHY_NO_ROOM_RAISE := "Dafür müssten zwei schlechte Eigenschaften steigen, sie können aber nicht mehr weit genug steigen."
+const TEXT_WHY_NO_ROOM_LOWER := "Dafür müssten zwei schlechte Eigenschaften sinken, sie können aber nicht mehr weit genug sinken."
 
 var hero: Hero
 var session: CreationRules.Session
@@ -338,6 +354,59 @@ func _restore_base() -> void:
 		hero.creation.erase("base")
 
 
+## Was den Werten zu einer Klasse fehlt: {Kürzel: Änderung} (gute +n, schlechte −n)
+func class_gap(hero_class: Hero.HeroClass) -> Dictionary[String, int]:
+	var gap: Dictionary[String, int] = {}
+	var data := Database.hero_class(hero_class)
+	for abbr: String in data.min_attributes:
+		var missing_points := int(data.min_attributes[abbr]) - hero.base_attribute(abbr)
+		if missing_points > 0:
+			gap[abbr] = missing_points
+	for abbr: String in data.max_negative_attributes:
+		var too_much: int = hero.negative_attributes.get(abbr, 0) - (int(data.max_negative_attributes[abbr]) - 1)
+		if too_much > 0:
+			gap[abbr] = -too_much
+	return gap
+
+
+## Die Klassen, denen am wenigsten fehlt, beste zuerst
+func nearest_classes(count: int) -> Array[Hero.HeroClass]:
+	var distances := {}
+	for hero_class in _all_classes():
+		distances[hero_class] = class_gap(hero_class).values().reduce(func(sum: int, change: int) -> int: return sum + absi(change), 0)
+	var result := _all_classes()
+	result.sort_custom(func(a: Hero.HeroClass, b: Hero.HeroClass) -> bool:
+		return distances[a] < distances[b] or distances[a] == distances[b] and a < b)
+	return result.slice(0, count)
+
+
+## Klassen, die allein durch Tauschen der Werte wählbar würden: der höchste gute Wert auf die höchste Anforderung usw.,
+## der niedrigste schlechte auf die strengste Obergrenze
+func classes_by_swapping() -> Array[Hero.HeroClass]:
+	var good: Array = Character.ATTRIBUTES.map(func(abbr: String) -> int: return hero.base_attribute(abbr))
+	var bad: Array = Hero.NEGATIVE_ATTRIBUTES.map(func(abbr: String) -> int: return hero.negative_attributes.get(abbr, 0))
+	good.sort()
+	good.reverse()
+	bad.sort()
+	return _all_classes().filter(func(hero_class: Hero.HeroClass) -> bool:
+		var data := Database.hero_class(hero_class)
+		var needed: Array = data.min_attributes.values()
+		needed.sort()
+		needed.reverse()
+		var below: Array = data.max_negative_attributes.values()
+		below.sort()
+		return range(needed.size()).all(func(i: int) -> bool: return good[i] >= needed[i]) \
+			and range(below.size()).all(func(i: int) -> bool: return bad[i] < below[i]))
+
+
+static func _all_classes() -> Array[Hero.HeroClass]:
+	var result: Array[Hero.HeroClass] = []
+	for hero_class: Hero.HeroClass in Hero.HeroClass.values():
+		if hero_class != Hero.HeroClass.NONE and Database.hero_class(hero_class) != null:
+			result.append(hero_class)
+	return result
+
+
 ## --- Steigern ----------------------------------------------------------------------------------------
 
 func limit(key: String, is_skill: bool) -> int:
@@ -360,6 +429,54 @@ func can_increase(key: String, is_skill: bool) -> bool:
 	var value: int = hero.skills.get(key, 0) if is_skill else hero.spells.get(key, 0)
 	var advancement := GameState.rules.advancement
 	return counter.x < advancement.max_failures() and counter.y < limit(key, is_skill) and value < advancement.max_value()
+
+
+## Warum `can_increase` gerade nein sagt ("" = es geht); `title` = angezeigter Name
+func why_no_increase(key: String, is_skill: bool, title: String) -> String:
+	if can_increase(key, is_skill) or not has_class() or is_finished() or automatic():
+		return ""
+	var counter: Vector2i = (session.skill_counters if is_skill else session.spell_counters).get(key, Vector2i.ZERO)
+	var advancement := GameState.rules.advancement
+	var most := limit(key, is_skill)
+	if most <= 0:
+		return I18n.t(TEXT_WHY_NEVER) % title
+	if (hero.skills.get(key, 0) if is_skill else hero.spells.get(key, 0)) >= advancement.max_value():
+		return I18n.t(TEXT_WHY_MAX) % [title, advancement.max_value()]
+	if counter.y >= most:
+		return I18n.t(TEXT_WHY_LIMIT_ONE) % title if most == 1 else I18n.t(TEXT_WHY_LIMIT) % [title, most]
+	if counter.x >= advancement.max_failures():
+		return I18n.t(TEXT_WHY_FAILED) % [title, advancement.max_failures()]
+	return I18n.t(TEXT_WHY_NO_ATTEMPTS)
+
+
+## Warum sich kein Punkt auf AT bzw. PA legen lässt ("" = es geht)
+func why_no_shift(type_name: String, to_attack: bool, title: String) -> String:
+	if hero.open_weapon_points.get(type_name, 0) > 0:
+		return ""
+	if hero.skills.get(type_name, 0) < 1:
+		return I18n.t(TEXT_WHY_SHIFT_VALUE) % title
+	var other: int = (hero.parry_values if to_attack else hero.attack_values).get(type_name, 0)
+	var base := hero.parry_base if to_attack else hero.attack_base
+	return "" if other > base else I18n.t(TEXT_WHY_SHIFT_BASE) % [title, base]
+
+
+## Warum sich eine Eigenschaft gerade nicht um 1 heben bzw. senken lässt ("" = kein Hinweis nötig)
+func why_no_change(abbr: String, raise: bool, title: String) -> String:
+	var bad := abbr in Hero.NEGATIVE_ATTRIBUTES
+	var limits := rules().bad_limits() if bad else rules().good_limits()
+	var value: int = hero.negative_attributes.get(abbr, 0) if bad else hero.base_attribute(abbr)
+	if raise and value >= limits.y:
+		return I18n.t(TEXT_WHY_HIGHEST) % [title, limits.y]
+	if not raise and value <= limits.x:
+		return I18n.t(TEXT_WHY_LOWEST) % [title, limits.x]
+	if bad:
+		return I18n.t(TEXT_WHY_NO_POINT) if not raise else ""
+	if free_points() > 0:
+		return I18n.t(TEXT_WHY_POINTS_FIRST)
+	var mark: int = session.marks.get(abbr, 0)
+	if mark != 0 and (mark > 0) != raise:
+		return I18n.t(TEXT_WHY_OTHER_WAY) % title
+	return I18n.t(TEXT_WHY_NO_ROOM_RAISE if raise else TEXT_WHY_NO_ROOM_LOWER)
 
 
 ## Ein gelungener Punkt in einer Nahkampfwaffe wird offen („Übrig“) und vom Spieler auf AT/PA verteilt

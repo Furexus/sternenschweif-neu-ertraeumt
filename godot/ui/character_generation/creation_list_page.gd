@@ -3,7 +3,8 @@ extends PanelContainer
 ## Unterseite der Charaktererschaffung (G13.1, Mockup `MOCKUP_dsa_char_gen_seite2_var2`): Kampfwerte, Talente oder Zauber
 ## auf dem großen Pergament. Die Einträge stehen nach Gruppen in Spalten; was nicht auf eine Seite passt, kommt auf die
 ## nächste (Pfeile links und rechts unten). Steigern wie im Original (Talent bzw. Zauber): ein Klick auf
-## einen Eintrag ist ein Versuch; das Ergebnis steht unten. Neben steigerbaren Einträgen steht das Plus.
+## einen Eintrag ist ein Versuch; das Ergebnis steht unten. Neben steigerbaren Einträgen steht das Plus; geht es nicht, ist es
+## grau, und Klick und Tooltip nennen den Grund (`HeroCreation.why_no_increase`, Nutzerwunsch 26.12.2026).
 ##
 ## - **Kampfwerte:** die Kampftalente mit TaW, AT, PA und „Übrig“; bei den Nahkampfwaffen legt das Plus einen offenen
 ##   Punkt auf AT bzw. PA, sonst verschiebt es einen Punkt herüber (nur bei positivem TaW und nicht unter den Grundwert).
@@ -31,8 +32,7 @@ const MINUS := "res://assets/eigen/ui/character_screen/minus.png"
 const TITLES := ["Kampfwerte", "Talente", "Zauber"]
 const TEXT_DONE := "Gelungen! %s steigt auf %d."
 const TEXT_FAILED := "Mißlungen. %s bleibt bei %d."
-const TEXT_LOCKED := "%s lässt sich bei der Erschaffung nicht weiter steigern."
-const TEXT_NO_INCREASES := "Es sind keine Steigerungsversuche mehr übrig."
+const TEXT_OKAY := "Okay"
 const TEXT_TRANSFER_TO_SPELLS := "Wie viele Talentversuche sollen zu Zauberversuchen werden? (höchstens %d)"
 const TEXT_TRANSFER_TO_SKILLS := "Wie viele Zauberversuche sollen zu Talentversuchen werden? (höchstens %d)"
 const TEXT_ASTRAL := "Sollen 10 Zaubersteigerungsversuche in Astralenergie umgewandelt werden? Die AE steigt um 3 bis 8 Punkte."
@@ -51,6 +51,7 @@ var _lines: Array[Dictionary] = []
 var _pages: Array = []
 var _targets: Array[Dictionary] = []
 var _busy := false
+static var _grey := {}
 
 @onready var _columns: HBoxContainer = %Columns
 @onready var _status: Label = %Status
@@ -257,7 +258,12 @@ func _shift_button(entry: String, to_attack: bool, shown: bool) -> TextureButton
 	button.modulate.a = 1.0 if shown else 0.0
 	button.disabled = not shown
 	button.pressed.connect(func() -> void:
-		if creation.shift_weapon_point(entry, to_attack):
+		if _busy:
+			return
+		var why := creation.why_no_shift(entry, to_attack, SkillListPage.display_name(entry, true))
+		if not why.is_empty():
+			_explain(why)
+		elif creation.shift_weapon_point(entry, to_attack):
 			refresh()
 			changed.emit())
 	if shown:
@@ -277,11 +283,16 @@ func refresh() -> void:
 		var entry: String = control.get_meta(&"entry")
 		var value: int = hero.skills.get(entry, 0) if is_skill_page() else hero.spell_value(entry)
 		(control.get_node("Value") as Label).text = str(value)
-		(control.get_node("Mark") as CanvasItem).modulate.a = 1.0 if creation.can_increase(entry, is_skill_page()) else 0.0
+		var mark := control.get_node("Mark") as TextureRect
+		mark.texture = load(PLUS) if creation.can_increase(entry, is_skill_page()) else grey(PLUS)
+		mark.modulate.a = 0.0 if creation.automatic() or creation.is_finished() else 1.0
 		if kind == Kind.COMBAT and control.has_node("Attack"):
 			var melee := entry in Hero.WEAPON_TYPE_NAMES
 			(control.get_node("Attack") as Label).text = str(hero.attack_values.get(entry, 0)) if melee else ""
 			(control.get_node("Parry") as Label).text = str(hero.parry_values.get(entry, 0)) if melee else ""
+			for to_attack: bool in [true, false] if melee else []:
+				(control.get_node("ToAttack" if to_attack else "ToParry") as TextureButton).texture_normal = \
+					load(PLUS) if creation.why_no_shift(entry, to_attack, "").is_empty() else grey(PLUS)
 			WeaponPoints.show_open(control.get_node("Open") as Label, hero, entry)
 	var left := hero.skill_increases if is_skill_page() else hero.spell_increases
 	%Attempts.text = I18n.t("Steigerungsversuche: %d") % left
@@ -310,11 +321,9 @@ func attempt(entry: String) -> void:
 	var is_skill := is_skill_page()
 	var hero := creation.hero
 	var title := SkillListPage.display_name(entry, is_skill)
-	if (hero.skill_increases if is_skill else hero.spell_increases) <= 0:
-		_status.text = I18n.t(TEXT_NO_INCREASES)
-		return
-	if not creation.can_increase(entry, is_skill):
-		_status.text = I18n.t(TEXT_LOCKED) % title
+	var why := creation.why_no_increase(entry, is_skill, title)
+	if not why.is_empty():
+		_explain(why)
 		return
 	var result := creation.increase(entry, is_skill)
 	var value: int = hero.skills.get(entry, 0) if is_skill else hero.spell_value(entry)
@@ -327,6 +336,28 @@ func attempt(entry: String) -> void:
 				else I18n.t(TEXT_FAILED) % [title, value]
 	refresh()
 	changed.emit()
+
+
+## Fenster mit dem Grund, warum es nicht geht
+func _explain(text: String) -> void:
+	_status.text = ""
+	_busy = true
+	await Ui.choose(text, [I18n.t(TEXT_OKAY)])
+	_busy = false
+
+
+## Graue Fassung eines Plus- bzw. Minuszeichens
+static func grey(path: String) -> Texture2D:
+	if not _grey.has(path):
+		var image := (load(path) as Texture2D).get_image()
+		image.convert(Image.FORMAT_RGBA8)
+		for y in image.get_height():
+			for x in image.get_width():
+				var color := image.get_pixel(x, y)
+				var light := 0.3 + 0.35 * color.get_luminance()
+				image.set_pixel(x, y, Color(light, light, light, color.a * 0.75))
+		_grey[path] = ImageTexture.create_from_image(image)
+	return _grey[path]
 
 
 func _auto() -> void:

@@ -167,6 +167,11 @@ func give_starting_gear(_hero: Hero) -> void:
 
 
 ## Grenzen der schlechten Eigenschaften beim Verschieben in der Erschaffung (x = untere, y = obere; S4, G18.9)
+func good_limits() -> Vector2i:
+	_missing("good_limits")
+	return Vector2i.ZERO
+
+
 func bad_limits() -> Vector2i:
 	_missing("bad_limits")
 	return Vector2i.ZERO

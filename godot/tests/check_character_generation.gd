@@ -29,6 +29,7 @@ func _ready() -> void:
 		_check_presets()
 		_check_creation()
 		_check_files()
+		_check_nearest()
 		await _check_setup_screen()
 		await _check_generation_screen()
 	await _check_step_mode()
@@ -644,6 +645,39 @@ func _check_remove_and_esc() -> void:
 	await _frames(2)
 
 
+## Keine Klasse wählbar: was am nächsten dran ist, was allein durch Tauschen ginge (Nutzerwunsch 26.12.2026)
+func _check_nearest() -> void:
+	for i in 40:
+		var creation := _rolled_creation()
+		var allowed := creation.allowed_classes()
+		var swapped := creation.classes_by_swapping()
+		var nearest := creation.nearest_classes(3)
+		var fits := allowed.all(func(c: Hero.HeroClass) -> bool: return creation.class_gap(c).is_empty() and c in swapped)
+		if not fits or nearest.size() != 3 or creation.class_gap(nearest[0]).is_empty() == allowed.is_empty():
+			_expect(false, "nächste Klassen, Wurf %d" % i)
+			return
+		if allowed.is_empty():
+			# genau die genannten Änderungen machen die Klasse wählbar
+			var gap := creation.class_gap(nearest[0])
+			for abbr in gap:
+				var table: Dictionary = creation.hero.attributes if abbr in Character.ATTRIBUTES else creation.hero.negative_attributes
+				table[abbr] += gap[abbr]
+			if not nearest[0] in creation.allowed_classes():
+				_expect(false, "nächste Klasse mit den genannten Änderungen wählbar, Wurf %d" % i)
+				return
+	_expect(true, "nächste Klassen und Tauschen: 40 Würfe")
+
+
+## Fenster mit einem Grund: Text prüfen und schließen
+func _expect_reason(part: String, what: String) -> void:
+	await _frames(3)
+	_expect(_popup() != null and _popup().title_text().contains(part), "%s: %s" % [what, _popup().title_text() if _popup() != null else "kein Fenster"])
+	if _popup() != null:
+		await _shot("reason_" + what.to_snake_case())
+		_popup().chosen.emit(0)
+	await _frames(2)
+
+
 ## Schritt für Schritt (A29, Nutzerwunsch 26.12.2026): Start, Würfe einzeln, Rückgängig mitten im Zuordnen, „Weiter“ bis zum
 ## fertigen Helden, dann alles zurück bis zum Anfang und wieder vor
 func _check_step_mode() -> void:
@@ -682,6 +716,17 @@ func _check_step_mode() -> void:
 		await _frames(2)
 	_expect(generation.current().rolled() and generation._open_step(generation.current()) == &"class", "alle 14 Würfe zugeordnet: Klasse")
 	await _shot("step_class")
+	_expect(generation.current().allowed_classes().is_empty() and generation.get_node("%ClassLabel").text.begins_with("Fast wählbar: "),
+		"keine Klasse wählbar: " + generation.get_node("%ClassLabel").text)
+	generation._open_classes()
+	await _expect_reason("Am nächsten dran", "Klasse")
+	generation.current().hero.attributes["MU"] = 13
+	generation._refresh()
+	var raise: TextureButton = generation.get_node("%GoodGrid").get_node("Raise_MU")
+	_expect(raise.modulate.a == 1.0 and raise.texture_normal == CreationListPage.grey(CharacterGeneration.PLUS), "Mut 13: Plus grau")
+	raise.pressed.emit()
+	await _expect_reason("Mehr als 13", "Eigenschaft")
+	_expect(generation.tooltip_for("change:Raise_MU").contains("Mehr als 13"), "Tooltip am grauen Plus")
 	generation._on_class_chosen(Hero.HeroClass.DRUID)
 	await _frames(3)
 	_expect(generation._open_step(generation.current()) == &"combat" and generation._steps(generation.current()).size() == 7, "Klasse: weiter mit Kampfwerten (7 Schritte)")
@@ -690,6 +735,20 @@ func _check_step_mode() -> void:
 		await _answer_first()
 		_expect(generation._page == page, "Weiter: Seite %s" % page)
 		await _shot("step_" + page)
+		if page == &"combat":
+			var list: CreationListPage = generation.get_node("%SubPage")
+			generation.current().session.skill_counters["Aexte"] = Vector2i(0, generation.current().limit("Aexte", true))
+			list.refresh()
+			list.attempt("Aexte")
+			await _expect_reason("je Stufe", "Waffe")
+			generation.current().session.skill_counters["Aexte"] = Vector2i(3, 0)
+			_expect(generation.tooltip_for("skill:Aexte").contains("3 Fehlversuche"), "Tooltip: drei Fehlversuche")
+			for target in list.targets():
+				if target.key == "to_attack:Aexte":
+					(target.control as TextureButton).pressed.emit()
+			await _expect_reason("ab einem Talentwert", "Verschieben")
+			generation.current().session.skill_counters.erase("Aexte")
+			list.refresh()
 		if page == &"skills":
 			# mehr Versuche, als die Liste der Klasse aufnimmt: „verteilen und weiter“ darf nicht hängen bleiben
 			generation.current().hero.spell_increases += 60

@@ -24,6 +24,8 @@ Ready-made packages are available under [Releases](https://github.com/Furexus/st
 - **Classic step by step:** If you like, creation starts with a single button, asks for every roll which attribute it is for, and then leads you with “Continue”
   through class, combat values, skills, spells, portrait and name. You are asked after the “New game” screen (first choice: modern);
   you can switch right below the die or in the options.
+- **Why does it not work?** If something cannot be raised or shifted, its plus stays visible in grey; click it or hover over it to see the reason.
+- If no class is available, the game shows which one is closest and what is missing, and which ones you could reach just by swapping values.
 - The die in character creation glows until you have rolled.
 - **Market square:** The buildings at the edge are closed and furnished, wall ends show stone instead of grey areas, and bushes and rocks cut in half at the
   edge of the picture are whole again.

@@ -443,6 +443,10 @@ func _creation_spell_list(hero: Hero) -> Array[int]:
 	return result
 
 
+func good_limits() -> Vector2i:
+	return GOOD_LIMITS
+
+
 func bad_limits() -> Vector2i:
 	return BAD_LIMITS
 

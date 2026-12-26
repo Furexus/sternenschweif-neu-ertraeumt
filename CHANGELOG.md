@@ -24,6 +24,8 @@ Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschwei
 - **Klassisch Schritt für Schritt:** Auf Wunsch startet die Erschaffung mit einem einzigen Knopf, fragt bei jedem Wurf, für welche Eigenschaft er gilt, und
   führt dann mit „Weiter“ durch Klasse, Kampfwerte, Talente, Zauber, Portrait und Namen. Das Spiel fragt nach dem Startbildschirm
   von „Neues Spiel“ danach; umschalten geht auch unter dem Würfel oder in den Optionen.
+- **Warum geht das nicht?** Lässt sich etwas nicht steigern oder verschieben, bleibt das Plus grau stehen; ein Klick oder die Maus darüber nennt den Grund.
+- Ist keine Klasse wählbar, steht da, welche am nächsten dran ist und was fehlt, dazu, welche allein durch Tauschen der Werte ginge.
 - Der Würfel der Erschaffung leuchtet, solange noch nicht gewürfelt ist.
 - **Marktplatz:** Die Gebäude am Rand sind geschlossen und eingerichtet, Mauerenden zeigen Stein statt grauer Flächen, und am Bildrand halbierte Büsche und
   Felsen sind wieder ganz.

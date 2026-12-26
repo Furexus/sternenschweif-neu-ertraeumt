@@ -124,6 +124,11 @@ const GUIDE_PAGE := {
 	&"skills": "Ein Klick auf ein Talent ist ein Versuch.",  # TR
 	&"spells": "Ein Klick auf einen Zauber ist ein Versuch.",  # TR
 }
+## Keine Klasse wählbar (Nutzerwunsch 26.12.2026): so viele Klassen nennt das Fenster, denen am wenigsten fehlt
+const NEAREST_COUNT := 3
+const TEXT_NEAREST := "Am nächsten dran:"
+const TEXT_BY_SWAPPING := "Allein durch Tauschen der Werte wählbar: %s."
+const TEXT_NEAREST_LABEL := "Fast wählbar: %s"
 const TEXT_GUIDE_NO_CLASS := "Keine Klasse passt: Werte ändern oder neu würfeln."
 const TEXT_ATTEMPTS_LEFT := "Es sind noch %d Steigerungsversuche übrig. Soll der Computer sie verteilen?"
 const ATTEMPTS_LEFT_OPTIONS := ["Ja, verteilen und weiter", "Nein, ich verteile selbst"]  # TR
@@ -825,7 +830,7 @@ func _refresh() -> void:
 		%ClassLabel.text = I18n.t("Erst alle Punkte verteilen")
 	elif creation.allowed_classes().is_empty():
 		%ClassCaption.text = I18n.t("Klasse wählen")
-		%ClassLabel.text = I18n.t("Keine Klasse wählbar, würfle erneut.")
+		%ClassLabel.text = I18n.t(TEXT_NEAREST_LABEL) % _class_gap_text(creation, creation.nearest_classes(1)[0])
 	else:
 		%ClassCaption.text = I18n.t("Klasse wählen")
 		%ClassLabel.text = I18n.t("Klasse festlegen")
@@ -848,8 +853,7 @@ func _refresh() -> void:
 			var allowed: bool = editable and rolled and not has_class and (creation.can_free_change(abbr, raise)
 				or raise and creation.free_points() == 0 and creation.can_change_attribute(abbr, raise)
 				or Settings.rules.creation_exchange_only and creation.can_change_attribute(abbr, raise))
-			button.disabled = not allowed
-			button.modulate.a = 1.0 if allowed else 0.0
+			_show_change_button(button, allowed, editable and rolled and not has_class, raise)
 	%FreePoints.visible = editable and rolled and not has_class and (not Settings.rules.creation_exchange_only
 		or creation.free_points() > 0 or creation.half_point())
 	if %FreePoints.visible:
@@ -862,8 +866,7 @@ func _refresh() -> void:
 		for raise in [true, false]:
 			var button := %BadGrid.get_node(("Raise_" if raise else "Lower_") + abbr) as TextureButton
 			var allowed: bool = editable and rolled and not has_class and creation.can_free_change(abbr, raise)
-			button.disabled = not allowed
-			button.modulate.a = 1.0 if allowed else 0.0
+			_show_change_button(button, allowed, editable and rolled and not has_class and not Settings.rules.creation_exchange_only, raise)
 	(%EnergyGrid.get_node("Value_LE") as Label).text = str(hero.max_life) if has_class else ""
 	(%EnergyGrid.get_node("Value_AE") as Label).text = str(hero.max_astral) if has_class else ""
 	(%ExtraGrid.get_node("Value_stamina") as Label).text = str(hero.max_life + hero.attribute("KK")) if has_class else ""
@@ -1025,7 +1028,7 @@ func _open_classes() -> void:
 	var classes := creation.allowed_classes()
 	if classes.is_empty():
 		_busy = true
-		var answer := await Ui.choose(I18n.t(TEXT_NO_CLASS) + I18n.t(TEXT_NO_CLASS_FREE), NO_CLASS_OPTIONS.map(I18n.t))
+		var answer := await Ui.choose(I18n.t(TEXT_NO_CLASS) + "\n\n" + _nearest_text(creation) + I18n.t(TEXT_NO_CLASS_FREE), NO_CLASS_OPTIONS.map(I18n.t))
 		_busy = false
 		if answer == 1:
 			_open_free_classes()
@@ -1104,6 +1107,55 @@ func _on_dice() -> void:
 
 
 ## {Kürzel: Name} der Eigenschaften aus GLOBLTXT (308 + Platz in ATTRIBUTES bzw. 315 + Platz in NEGATIVE_ATTRIBUTES)
+func _change_allowed(creation: HeroCreation, abbr: String, raise: bool) -> bool:
+	if creation.can_free_change(abbr, raise):
+		return true
+	return abbr in Character.ATTRIBUTES and (raise or Settings.rules.creation_exchange_only) and creation.free_points() == 0 \
+		and creation.can_change_attribute(abbr, raise)
+
+
+## Grund hinter einem grauen Plus bzw. Minus
+func _why_no_change(creation: HeroCreation, abbr: String, raise: bool) -> String:
+	if creation == null or not creation.rolled() or creation.has_class() or not _editable() or _change_allowed(creation, abbr, raise):
+		return ""
+	var names := _attribute_names(Character.ATTRIBUTES if abbr in Character.ATTRIBUTES else Hero.NEGATIVE_ATTRIBUTES)
+	return creation.why_no_change(abbr, raise, names[abbr])
+
+
+## Plus bzw. Minus: farbig = geht, grau = geht nicht (ein Klick sagt, warum), unsichtbar = hier gibt es nichts zu ändern
+func _show_change_button(button: TextureButton, allowed: bool, possible: bool, raise: bool) -> void:
+	var path := PLUS if raise else MINUS
+	button.texture_normal = load(path) if allowed else CreationListPage.grey(path)
+	button.disabled = not possible
+	button.modulate.a = 1.0 if possible else 0.0
+
+
+## „Krieger (Mut +1, Jähzorn -2)“
+func _class_gap_text(creation: HeroCreation, hero_class: Hero.HeroClass) -> String:
+	var names := _attribute_names(Character.ATTRIBUTES).merged(_attribute_names(Hero.NEGATIVE_ATTRIBUTES))
+	var parts := PackedStringArray()
+	var gap := creation.class_gap(hero_class)
+	for abbr in gap:
+		parts.append("%s %+d" % [names[abbr], gap[abbr]])
+	return "%s (%s)" % [Database.hero_class(hero_class).display_name(creation.hero.gender), ", ".join(parts)]
+
+
+## Keine Klasse wählbar: was am nächsten dran ist und was fehlt; dazu, was allein durch Tauschen ginge
+func _nearest_text(creation: HeroCreation) -> String:
+	var text := I18n.t(TEXT_NEAREST)
+	for hero_class in creation.nearest_classes(NEAREST_COUNT):
+		text += "\n- " + _class_gap_text(creation, hero_class)
+	var swapped := creation.classes_by_swapping() if _swapping_possible() else ([] as Array[Hero.HeroClass])
+	if not swapped.is_empty():
+		text += "\n\n" + I18n.t(TEXT_BY_SWAPPING) % ", ".join(PackedStringArray(swapped.map(func(hero_class: Hero.HeroClass) -> String:
+			return Database.hero_class(hero_class).display_name(creation.hero.gender))))
+	return text
+
+
+func _swapping_possible() -> bool:
+	return not Settings.rules.creation_assign_rolls
+
+
 ## Tooltip von Plus/Minus an einer schlechten Eigenschaft (freie Verteilung)
 func _bad_change_tooltip(creation: HeroCreation, abbr: String, raise: bool) -> String:
 	var attribute: String = _attribute_names(Hero.NEGATIVE_ATTRIBUTES)[abbr]
@@ -1197,7 +1249,10 @@ func _change_attribute(abbr: String, raise: bool) -> void:
 		creation.free_change(abbr, raise)
 		_refresh()
 		return
-	if abbr in Hero.NEGATIVE_ATTRIBUTES:
+	if abbr in Hero.NEGATIVE_ATTRIBUTES or not _change_allowed(creation, abbr, raise):
+		var why := _why_no_change(creation, abbr, raise)
+		if not why.is_empty():
+			await _notice(why, I18n.t(TEXT_OKAY))
 		return
 	if creation.free_points() > 0 or not raise and not Settings.rules.creation_exchange_only \
 			or not creation.can_change_attribute(abbr, raise):
@@ -1595,16 +1650,26 @@ func tooltip_for(key: String) -> String:
 			if arg == "stamina":
 				return I18n.t("Ausdauer: Lebensenergie plus Körperkraft (%d).") % (hero.max_life + hero.attribute("KK"))
 			var text := _inventory_tooltip(hero, key)
+			if kind != "attr" and _editable():
+				var why := creation.why_no_increase(arg, kind == "skill", SkillListPage.display_name(arg, kind == "skill"))
+				if not why.is_empty():
+					text += "\n\n" + why
 			if kind == "attr" and not creation.has_class() and not Settings.rules.creation_assign_rolls \
 					and (arg in Character.ATTRIBUTES or arg in Hero.NEGATIVE_ATTRIBUTES):
 				text += I18n.t("\nZiehen (am Griff links) tauscht den Wert mit einer anderen Eigenschaft derselben Art; ebenso ein Klick hier und dann ein Klick auf die andere.")
 			return text
 		"to_attack", "to_parry":
+			var why := creation.why_no_shift(arg, kind == "to_attack", SkillListPage.display_name(arg, true)) if creation != null else ""
+			if not why.is_empty():
+				return why
 			return I18n.t("Einen Punkt von der Parade auf die Attacke verschieben.") if kind == "to_attack" \
 				else I18n.t("Einen Punkt von der Attacke auf die Parade verschieben.")
 		"change":
 			var raise := arg.begins_with("Raise_")
 			var abbr := arg.get_slice("_", 1)
+			var why := _why_no_change(creation, abbr, raise)
+			if not why.is_empty():
+				return why
 			if abbr in Hero.NEGATIVE_ATTRIBUTES:
 				return _bad_change_tooltip(creation, abbr, raise)
 			var attribute: String = _attribute_names(Character.ATTRIBUTES)[abbr]
@@ -1650,6 +1715,8 @@ func tooltip_for(key: String) -> String:
 		"next":
 			return %GuideText.text
 		"class", "class:label":
+			if creation != null and creation.rolled() and not creation.has_class() and creation.free_points() == 0 and creation.allowed_classes().is_empty():
+				return I18n.t(TEXT_NO_CLASS) + "\n\n" + _nearest_text(creation)
 			return I18n.t("Klasse wählen (nur die, die die Werte erlauben).") if creation != null and creation.rolled() \
 				else I18n.t("Würfle zuerst.")
 		"save":
