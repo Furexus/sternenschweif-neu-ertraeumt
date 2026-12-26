@@ -304,6 +304,30 @@ func guard_falls_asleep(hero: Hero, shift: int, shifts: int, march := March.NONE
 	return asleep
 
 
+## Praiodan, der Vampir (Gast 3): In einer ruhigen Nacht holt er sich Punkt für Punkt LE vom Helden mit den meisten, bis er
+## selbst voll ist oder der Held höchstens `VAMPIRE_LEAVES` hat. Niemand bemerkt es.
+const VAMPIRE_LEAVES := 6
+const VAMPIRE_NPC := 3
+
+
+func vampire_feeds(guest: Hero, heroes: Array[Hero]) -> void:
+	if guest == null or guest.npc_id != VAMPIRE_NPC or guest.dead:
+		return
+	var drained := 0
+	while guest.life < guest.max_life:
+		var victim: Hero = null
+		for hero in heroes:
+			if hero != null and hero != guest and not hero.dead and (victim == null or hero.life > victim.life):
+				victim = hero
+		if victim == null or victim.life <= VAMPIRE_LEAVES:
+			break
+		victim.change_life(-1)   # ohne Geräusch und Meldung, er weckt niemanden
+		guest.change_life(1)
+		drained += 1
+	if drained > 0:
+		CampLog.line("%s saugt %d LE" % [guest.character_name, drained])  # NO_TRANSLATE (Lagerprotokoll)
+
+
 func sleep_hours(hour: int) -> int:
 	return WAKE_HOUR - hour if hour < WAKE_HOUR else 32 - hour
 

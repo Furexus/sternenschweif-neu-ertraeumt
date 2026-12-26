@@ -2,7 +2,8 @@ class_name SlideTransition
 extends RefCounted
 ## Wiederverwendbarer Seitenwechsel für Menüs und Fenster: die alte Seite gleitet zur Seite hinaus und
 ## blendet aus, die neue gleitet von der anderen Seite herein. Für zwei Controls an derselben Stelle (z. B.
-## Panels in einem CenterContainer); danach ist `from` versteckt und wieder an seinem Platz.
+## Panels in einem CenterContainer); danach ist `from` versteckt und wieder an seinem Platz. Bis zum Ende darf kein
+## weiterer Wechsel derselben Seiten beginnen; der Aufrufer sperrt so lange (`GameMenu._slide`).
 ##
 ##     await SlideTransition.swap(main_panel, options_panel)            # vorwärts: neue Seite von rechts
 ##     await SlideTransition.swap(options_panel, main_panel, SlideTransition.BACK)

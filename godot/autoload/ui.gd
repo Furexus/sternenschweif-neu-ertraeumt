@@ -503,6 +503,14 @@ func hide_windows() -> void:
 			_hidden_windows.append(child)
 
 
+## Hat das Spielmenü selbst ein Fenster geöffnet (Rückfrage, Meldung, Voraussetzungen)? Die ausgeblendeten Fenster
+## darunter, z. B. ein wartendes Ereignis, zählen nicht (F173)
+func window_above_menu() -> bool:
+	return open_windows > 0 and get_children().any(func(child: Node) -> bool:
+		return child != _fade and child.get(&"visible") == true and not child.is_queued_for_deletion() \
+			and not InputManager.under_menu(child))
+
+
 func show_windows() -> void:
 	for child: Variant in _hidden_windows:
 		if is_instance_valid(child) and not (child as Node).is_queued_for_deletion():
@@ -943,6 +951,13 @@ func fade(to_black: bool, seconds := 0.6) -> void:
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0 if to_black else 0.0, maxf(seconds, 0.01))
 	await tween.finished
+
+
+## Liegt ein ganzer Bildschirm aus `run_scene` über dem Spiel?
+func has_screen() -> bool:
+	return get_children().any(func(child: Node) -> bool:
+		return child is CanvasLayer and (child as CanvasLayer).visible and child.has_signal(&"finished") \
+			and not child.is_queued_for_deletion())
 
 
 ## Eine Godot-Szene über allem zeigen (Ereignisknoten „Godot-Szene“, z. B. das Aufdeckspiel PT23) und warten, bis sie ihr

@@ -205,6 +205,7 @@ func _check_town_camp() -> void:
 	party.field = Vector2i(5, 5)
 	party.building = CampMode.TOWN_CAMP_BUILDING
 	var ui := ScriptedUi.new()
+	ui.answers.assign([11])
 	Ui.dialogs = ui
 	CampMode.night_ms_per_hour = 0
 	var mode: CampMode = load("res://camp/CampMode.tscn").instantiate()
@@ -239,8 +240,87 @@ func _check_town_camp() -> void:
 	Ui.dialogs = Dialogs.new()
 	mode.queue_free()
 	await get_tree().process_frame
+	await _check_town_hours()
 	await _check_town_raid()
 	await _check_nightmare()
+
+
+## F165–F168: Stundenfrage im Stadtlager, Erholung nach den gewählten Stunden, keine nach dem Dieb, Praiodan in Schicht 2
+func _check_town_hours() -> void:
+	print("Schlafstunden im Stadtlager")
+	var dice := GameState.rules.dice
+	var saved_raids := Settings.rules.town_camp_thief_only
+	Settings.rules.town_camp_thief_only = true
+	var clock: Clock = World.clock
+	var question := NltTexts.format(NltTexts.text("CAMP", CampMode.TEXT_SLEEP_HOURS), [3, 11])
+	var gains := []
+	GameState.fill_demo_group()
+	var members := GameState.active().members.duplicate()   # danach wieder die alte Gruppe
+	for case: Array in [[11, false], [5, false], [Ui.CANCELLED, false], [11, true]]:
+		var party := GameState.active()
+		party.members.assign(_group())
+		party.map = "KVIRASIM"
+		party.field = Vector2i(5, 5)
+		party.building = CampMode.TOWN_CAMP_BUILDING
+		var heroes := GameState.active_heroes()
+		var ui := ScriptedUi.new()
+		ui.answers.assign([case[0]])
+		Ui.dialogs = ui
+		var mode: CampMode = load("res://camp/CampMode.tscn").instantiate()
+		mode.configure({"kind": CampMode.Kind.TOWN, "new": true})
+		add_child(mode)
+		await _frames(3)
+		clock.advance(posmod(21 * Clock.HOUR_SECONDS - clock.time_seconds, Clock.DAY_SECONDS))
+		for hero in heroes:
+			hero.max_life = 60
+			hero.life = 20
+			hero.hunger = 0
+			hero.thirst = 0
+		dice.forced.assign([1, 1] if case[1] else [100])   # Vorfall in Schicht 1 (Dieb) bzw. keiner
+		await mode.sleep()
+		dice.forced.clear()
+		var gained := 0
+		for hero in heroes:
+			gained += hero.life - 20
+		gains.append(gained)
+		_expect("Stadtlager, Antwort %d, Dieb %s: Frage, Uhrzeit" % case,
+			[ui.texts.has(question), clock.hour()], [true, 21 if case[0] == Ui.CANCELLED else (21 + int(case[0])) % 24])
+		mode.queue_free()
+		await _frames(2)
+	print("  | LE der Gruppe: elf Stunden +%d, fünf +%d, abgebrochen +%d, Dieb +%d" % gains)
+	_expect("Erholung: mehr Stunden, mehr LE; nach Abbruch und Dieb keine", [gains[0] > gains[1], gains[1] > 0, gains[2], gains[3]],
+		[true, true, 0, 0])
+	Settings.rules.town_camp_thief_only = saved_raids
+	Ui.dialogs = Dialogs.new()
+	# Praiodan
+	var group := _group()
+	for i in group.size():
+		group[i].max_life = 40
+		group[i].life = [20, 18][mini(i, 1)]
+	var guest: Hero = group[0].duplicate()
+	guest.npc_id = MagicDSA2.PRAIODAN
+	guest.max_life = 30
+	guest.life = 25
+	var heroes_and_guest := group.duplicate()
+	heroes_and_guest.append(guest)
+	var before: int = group.reduce(func(sum: int, hero: Hero) -> int: return sum + hero.life, 0)
+	GameState.rules.camp.vampire_feeds(guest, heroes_and_guest)
+	var after: int = group.reduce(func(sum: int, hero: Hero) -> int: return sum + hero.life, 0)
+	_expect("Praiodan: 5 LE geholt, reihum vom Stärksten", [guest.life, before - after, group[0].life <= 18], [30, 5, true])
+	guest.max_life = 500
+	GameState.rules.camp.vampire_feeds(guest, heroes_and_guest)
+	_expect("Praiodan: lässt jedem 6 LE", group.all(func(hero: Hero) -> bool: return hero.life == 6), true)
+	guest.npc_id = 1
+	for hero in group:
+		hero.life = 20
+	GameState.rules.camp.vampire_feeds(guest, heroes_and_guest)
+	_expect("andere Gäste nicht", group.all(func(hero: Hero) -> bool: return hero.life == 20), true)
+	GameState.active().members.assign(members)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().process_frame
 
 
 ## Überfall auf das Stadtlager (G16.1, A50 modern): sieben Ereignisse der Phase `town_raid` mit Kampfangabe; ein Vorfall
@@ -320,6 +400,7 @@ func _check_town_raid() -> void:
 	party.field = Vector2i(5, 5)
 	party.building = CampMode.TOWN_CAMP_BUILDING
 	var ui := ScriptedUi.new()
+	ui.answers.assign([11])
 	Ui.dialogs = ui
 	var event_ui := ScriptedEventUi.new()
 	Ui.event_ui_override = event_ui
@@ -461,6 +542,7 @@ func _check_sealed_camp(party: Party, ui: ScriptedUi) -> void:
 	var clock: Clock = World.clock
 	clock.advance(posmod(21 * Clock.HOUR_SECONDS - clock.time_seconds, Clock.DAY_SECONDS))
 	ui.texts.clear()
+	ui.answers.assign([11])
 	mode.guards.fill(null)
 	GameState.rules.dice.forced.assign([1, 1, 30, 1, 1])
 	await mode.sleep()
@@ -623,6 +705,7 @@ func _check_guard_asleep() -> void:
 	heroes[0].guard_shifts = 1
 	var lives := heroes.map(func(hero: Hero) -> int: return hero.life)
 	# Vorfall (W100 = 1), in Schicht 1 (W3 = 1), Wache besteht die KK-Probe nicht (W20 = 20), kein Kampf (W100 = 100)
+	GameState.rules.dice.set_seed(4)   # die Regeneration der anderen nicht dem Zufall überlassen
 	GameState.rules.dice.forced.assign([1, 1, 20, 100])
 	mode._bob = BobPlayer.new()
 	mode._view = Control.new()

@@ -5,6 +5,20 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.5] – 2026-12-26
+
+### Fixed
+
+- **Camping in towns and dungeons:** The game asks again how many hours the party should sleep (at least three, at most until 8 o'clock), and the heroes
+  recover accordingly. Until now, a quiet night there restored only a few LE. If a thief shows up, nobody recovers, as in the original.
+- **Praiodan:** With him in the party, a quiet night in camp now has the same consequences as in the original.
+- **Game menu:** Double-clicking “Options” or pressing Esc during the page transition no longer displaces the pages. Esc now closes the menu even if an event
+  window is waiting below it.
+- **Key bindings:** Esc cancels the input instead of being assigned itself.
+- **Quick load:** Opening the automap at the very same moment could leave the game unresponsive.
+- **Character creation:** Buttons behind the context menu no longer light up.
+- **Chests:** After many attempts, the text showed “%s” instead of the name.
+
 ## [0.9.3.4] – 2026-12-26
 
 ### Changed

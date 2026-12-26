@@ -50,6 +50,9 @@ var _locale_at_options := ""
 @onready var _update: UpdateWindow = %UpdateWindow
 ## `Music.generation` beim Öffnen (Musik des Menüs)
 var _music_generation := -1
+## Eine Seite gleitet gerade herein: Bis sie steht, nimmt das Menü nichts an (F169: Doppelklick, Esc)
+var _sliding := false
+var _slide_blocker := Control.new()
 
 
 func _ready() -> void:
@@ -76,6 +79,9 @@ func _ready() -> void:
 	%UpdateButton.pressed.connect(_show_update)
 	_update.closed.connect(_update_closed)
 	ModalShield.guard($Root)
+	_slide_blocker.visible = false
+	_slide_blocker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	$Root.add_child(_slide_blocker)
 	%Confirm.pressed.connect(_confirm)
 	%Delete.pressed.connect(_delete)
 	%Back.pressed.connect(_show_main)
@@ -190,12 +196,23 @@ func show_slots(saving: bool) -> void:
 		_name.grab_focus()
 
 
+## Seitenwechsel mit Sperre: Ein zweiter Wechsel vor dem Ende nähme die verschobene Lage als Ziel (F169)
+func _slide(from: Control, to: Control, direction := SlideTransition.FORWARD) -> void:
+	_sliding = true
+	_slide_blocker.visible = true
+	await SlideTransition.swap(from, to, direction)
+	_slide_blocker.visible = false
+	_sliding = false
+
+
 func _show_options() -> void:
+	if _sliding:
+		return
 	# Musik 23 (OPTIONS) wie im Original, beim Zurück wieder das vorige Stück
 	Music.push(MusicTrack.by_id(OPTIONS_MUSIC))
 	_locale_at_options = TranslationServer.get_locale()
 	_options.open()
-	await SlideTransition.swap(_main, _options)
+	await _slide(_main, _options)
 
 
 ## Hilfe (Nutzerwunsch 20.12.2026): Untermenü mit den Hilfeseiten
@@ -207,23 +224,31 @@ func _show_help() -> void:
 
 ## Hilfe „Spielregeln“: die Spielmechaniken für neue Spieler (PT54)
 func _show_rules_help() -> void:
+	if _sliding:
+		return
 	_rules_help.open()
-	await SlideTransition.swap(%HelpPanel, _rules_help)
+	await _slide(%HelpPanel, _rules_help)
 
 
 func _rules_help_closed() -> void:
-	await SlideTransition.swap(_rules_help, %HelpPanel, SlideTransition.BACK)
+	if _sliding:
+		return
+	await _slide(_rules_help, %HelpPanel, SlideTransition.BACK)
 	%RulesButton.grab_focus()
 
 
 ## Hilfe „Waffen und Rüstungen“ je Klasse (PT46)
 func _show_equipment() -> void:
+	if _sliding:
+		return
 	_equipment.open()
-	await SlideTransition.swap(%HelpPanel, _equipment)
+	await _slide(%HelpPanel, _equipment)
 
 
 func _equipment_closed() -> void:
-	await SlideTransition.swap(_equipment, %HelpPanel, SlideTransition.BACK)
+	if _sliding:
+		return
+	await _slide(_equipment, %HelpPanel, SlideTransition.BACK)
 	%EquipmentButton.grab_focus()
 
 
@@ -234,8 +259,10 @@ func _show_requirements() -> void:
 
 
 func _options_closed() -> void:
+	if _sliding:
+		return
 	Music.pop()
-	await SlideTransition.swap(_options, _main, SlideTransition.BACK)
+	await _slide(_options, _main, SlideTransition.BACK)
 	%OptionsButton.grab_focus()
 	if TranslationServer.get_locale() != _locale_at_options and _can_save():
 		_rebuild_for_language()
@@ -424,9 +451,11 @@ func _on_action(action: StringName, context: InputManager.Context) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed(&"ui_cancel"):
 		# Ein Fenster darüber (z. B. Voraussetzungen der Klassen aus der Hilfe) schließt sich selbst
-		if Ui.open_windows > 0:
+		if Ui.window_above_menu():
 			return
 		get_viewport().set_input_as_handled()
+		if _sliding:
+			return
 		if _update.visible:
 			_update.back()
 		elif _options.visible:

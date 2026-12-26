@@ -199,6 +199,9 @@ func _ask_number(text: String, minimum: int, maximum: int) -> int:
 	_note("Zahl", text)
 	if not answers.is_empty() and not answers[0] is String:
 		return clampi(int(answers.pop_front()), minimum, maximum)
+	# Lager in Stadt und Dungeon: bis 8 Uhr schlafen
+	if strategy == "first" and text.begins_with(NltTexts.text("CAMP", CampMode.TEXT_SLEEP_HOURS).get_slice("(", 0)):
+		return maximum
 	# Beute „Wie viele … mitnehmen?“ (SPOIL 2): ohne Vorgabe alles, wie bisher die ganze Zeile
 	if strategy == "first" and text.begins_with(NltTexts.text("SPOIL", EventPlaceNodes.TEXT_HOW_MANY).get_slice("%", 0)):
 		return maximum

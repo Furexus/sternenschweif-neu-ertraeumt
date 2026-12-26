@@ -32,6 +32,10 @@ func _ready() -> void:
 	await _automap()
 	await _screens()
 	await _menu_question()
+	await _menu_slide()
+	await _menu_over_event()
+	await _dead_automap()
+	await _creation_context_menu()
 	await _pause()
 	await _focus()
 	print("Fehler: %d" % errors)
@@ -344,6 +348,108 @@ func _menu_question() -> void:
 	_expect(not is_instance_valid(question) and menu.visible, "Rechtsklick schließt die Rückfrage, das Menü bleibt")
 	menu.close()
 	await _frames(3)
+
+
+func _escape() -> void:
+	for pressed: bool in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ESCAPE
+		key.physical_keycode = KEY_ESCAPE
+		key.pressed = pressed
+		get_viewport().push_input(key, true)
+		await _frames(1)
+
+
+## F169: Doppelklick auf „Optionen“ und Esc, während die Seite noch gleitet
+func _menu_slide() -> void:
+	print("Seitenwechsel des Spielmenüs")
+	var menu := _main.get_node("GameMenu") as GameMenu
+	var main_panel: Control = menu.get_node("%MainPanel")
+	var options: Control = menu.get_node("%Options")
+	menu.open()
+	await _frames(4)
+	var place := main_panel.global_position
+	(menu.get_node("%OptionsButton") as Button).pressed.emit()
+	(menu.get_node("%OptionsButton") as Button).pressed.emit()
+	await _frames(2)
+	await _escape()
+	await _click((menu.get_node("%OptionsButton") as Control).get_global_rect().get_center())
+	await get_tree().create_timer(1.0).timeout
+	_expect(options.visible and not main_panel.visible and Rect2(0, 0, 640, 360).encloses(options.get_global_rect()),
+		"Optionen stehen im Bild (%s)" % options.get_global_rect())
+	await _escape()
+	await _escape()
+	await get_tree().create_timer(1.0).timeout
+	_expect(menu.visible and main_panel.visible and not options.visible and main_panel.global_position.is_equal_approx(place),
+		"zweimal Esc: einmal zurück, das Menü an seinem Platz (%s, %s; Menü %s, Optionen %s)" % [place,
+		main_panel.global_position, main_panel.visible, options.visible])
+	await _escape()
+	_expect(not menu.visible, "danach schließt Esc das Menü")
+	await _frames(3)
+
+
+## F173: Unter dem Spielmenü wartet ein Ereignisfenster; Esc schließt trotzdem erst die Optionen, dann das Menü
+func _menu_over_event() -> void:
+	print("Spielmenü über einem Ereignis")
+	var menu := _main.get_node("GameMenu") as GameMenu
+	var run := func() -> void: await Ui.event_window("Titel", "Text", {}, [{"text": "Ja"}, {"text": "Nein"}], true)
+	run.call()
+	await _frames(5)
+	menu.open()
+	await _frames(3)
+	await menu._show_options()
+	await _escape()
+	await get_tree().create_timer(1.0).timeout
+	_expect(menu.visible and (menu.get_node("%MainPanel") as Control).visible, "Esc schließt die Optionen")
+	var ask := func() -> void: await Ui.confirm("Wirklich?")
+	ask.call()
+	await _frames(4)
+	_expect(Ui.window_above_menu(), "eine Rückfrage über dem Menü geht vor")
+	_button(Vector2(2, 2), true, MOUSE_BUTTON_RIGHT)
+	_button(Vector2(2, 2), false, MOUSE_BUTTON_RIGHT)
+	await _frames(4)
+	await _escape()
+	await _frames(3)
+	_expect(not menu.visible and Ui.open_windows == 1, "Esc schließt das Menü, das Ereignis wartet noch")
+	_button(Vector2(2, 2), true, MOUSE_BUTTON_RIGHT)
+	_button(Vector2(2, 2), false, MOUSE_BUTTON_RIGHT)
+	await _frames(4)
+	Ui.close_windows()
+	await _frames(3)
+
+
+## F171: Moduswechsel (Laden) und Automap im selben Bild: Die alte Automap nimmt die Taste nicht mehr an
+func _dead_automap() -> void:
+	print("Automap-Taste im Bild des Moduswechsels")
+	var party := GameState.active()
+	SceneRouter.change_mode(&"exploration", {"map": party.map, "field": party.field, "facing": party.facing})
+	InputManager.action_pressed.emit(&"automap", InputManager.Context.EXPLORATION)
+	await _frames(20)
+	var map := _main.find_child("Automap", true, false)
+	if map.visible:   # die neue Automap darf sich öffnen, sie lässt sich auch schließen
+		map._on_action(&"automap", InputManager.Context.AUTOMAP)
+		await _frames(3)
+	_expect(InputManager.is_active(InputManager.Context.EXPLORATION), "die Tastatur gehört wieder der Erkundung")
+	_hud = _main.find_child("Hud", true, false)
+	_screen = _hud._character_screen
+
+
+## F172: Kontextmenü der Heldenerschaffung: Die Knöpfe unter den verdeckten Portraits des Spiels reagieren nicht
+func _creation_context_menu() -> void:
+	print("Kontextmenü der Heldenerschaffung")
+	var generation: CharacterGeneration = load("res://ui/character_generation/CharacterGeneration.tscn").instantiate()
+	generation.setup([])
+	Ui.run_scene(generation)
+	await _frames(5)
+	generation._context_menu(Vector2(320, 100))
+	await _frames(5)
+	var list: Node = Ui.get_children().filter(func(node: Node) -> bool: return node is PopupList)[0]
+	_expect(list.has_meta(Ui.DISMISSABLE) and _leaks([list]).is_empty(), "nichts darunter reagiert %s" % _list(_leaks([list])))
+	(list as PopupList).chosen.emit(-1)
+	await _frames(3)
+	generation.finished.emit(null)
+	await _frames(5)
+	_expect(not Ui.has_screen(), "Erschaffung zu")
 
 
 ## Eine Pfeiltaste beendet die Pause, geht aber nicht als Schritt an die Gruppe

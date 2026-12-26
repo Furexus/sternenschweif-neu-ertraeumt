@@ -120,6 +120,11 @@ func guard_falls_asleep(_hero: Hero, _shift: int, _shifts: int, _march := March.
 	return false
 
 
+## In einer ruhigen Nacht stillt ein Vampir als Gast seinen Hunger an den Helden
+func vampire_feeds(_guest: Hero, _heroes: Array[Hero]) -> void:
+	_missing("vampire_feeds")
+
+
 ## Schlafstunden bis zum Morgen ab Stunde `hour`
 func sleep_hours(_hour: int) -> int:
 	_missing("sleep_hours")

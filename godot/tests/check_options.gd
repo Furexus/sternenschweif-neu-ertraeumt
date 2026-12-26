@@ -197,6 +197,15 @@ func _check_keys(options: OptionsMenu, menu: Node) -> void:
 	options._start_capture("pause", 2)
 	press.call(KEY_K, true)
 	var with_ctrl := "Ctrl+K" in Settings.key_bindings.keys("pause")
+	# F170: Esc bricht die Eingabe ab, nur dem Spielmenü lässt es sich zuweisen
+	var pause_before := Settings.key_bindings.keys("pause").duplicate()
+	options._start_capture("pause", 0)
+	press.call(KEY_ESCAPE)
+	_expect(options._capturing.is_empty() and Settings.key_bindings.keys("pause") == pause_before
+		and "Escape" in Settings.key_bindings.keys("game_menu"), "Esc bricht die Tasteneingabe ab")
+	options._start_capture("game_menu", 0)
+	press.call(KEY_ESCAPE)
+	_expect("Escape" in Settings.key_bindings.keys("game_menu"), "Esc für das Spielmenü zuweisbar")
 	var buttons: Array = options._key_buttons["pause"]
 	var shown: String = (buttons[2] as Button).text
 	var right := InputEventMouseButton.new()

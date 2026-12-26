@@ -11,7 +11,8 @@ extends Control
 
 ## Alle modalen Fenster
 const GROUP := &"modal_window"
-## Bedienfelder, die trotz eines Kontextmenüs oder Hinweises (`Ui.DISMISSABLE`) erreichbar bleiben: die Portraits
+## Bedienfelder, die trotz eines Kontextmenüs oder Hinweises (`Ui.DISMISSABLE`) erreichbar bleiben: die Portraits, solange kein
+## ganzer Bildschirm (`Ui.run_scene`, z. B. die Heldenerschaffung) sie überdeckt
 const PASS_GROUP := &"through_dismissable"
 
 ## Wer den Tastaturfokus hatte, bevor das Fenster kam
@@ -32,7 +33,8 @@ func _has_point(point: Vector2) -> bool:
 	var window := get_parent()
 	if InputManager.under_menu(window):
 		return false
-	if window.has_meta(Ui.DISMISSABLE) and not InputManager.is_open(InputManager.Context.CHARACTER_SCREEN):
+	if window.has_meta(Ui.DISMISSABLE) and not InputManager.is_open(InputManager.Context.CHARACTER_SCREEN) \
+			and not Ui.has_screen():
 		var at := get_global_transform() * point
 		for control: Control in get_tree().get_nodes_in_group(PASS_GROUP):
 			if control.is_visible_in_tree() and control.get_global_rect().has_point(at):

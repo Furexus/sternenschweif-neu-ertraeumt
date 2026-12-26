@@ -92,7 +92,7 @@ static func open(chest: Chest, heroes: Array[Hero]) -> void:
 
 static func _unlock(chest: Chest, leader: Hero, heroes: Array[Hero]) -> bool:
 	if chest.attempts > ANNOYED_AFTER:
-		await _say(TEXT_NOT_AGAIN, [])
+		await _say(TEXT_NOT_AGAIN, [leader.character_name])
 	if chest.special >= 0:
 		chest.attempts += 1
 		return await _special(chest, leader, heroes)

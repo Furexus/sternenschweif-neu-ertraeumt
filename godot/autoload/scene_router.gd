@@ -50,6 +50,7 @@ func change_mode(mode: StringName, options := {}) -> Node:
 	if current != null:
 		current.queue_free()
 		slot.remove_child(current)
+		_stop_listening(current)
 	current = (load(MODES[mode]) as PackedScene).instantiate()
 	current_mode = mode
 	InputManager.set_base_context(BASE_CONTEXTS.get(mode, InputManager.Context.EXPLORATION))
@@ -60,6 +61,15 @@ func change_mode(mode: StringName, options := {}) -> Node:
 	# erst beim Aufruf geladen: StateAudit greift auf GameState, World und den Spielstand zu (sonst Ladezyklus)
 	load("res://core/state_audit.gd").debug_check("Moduswechsel zu %s" % mode)
 	return current
+
+
+## Der alte Modus lebt noch bis zum Ende des Bilds: Bis dahin darf er keine Taste mehr annehmen, sonst legte etwa seine
+## Automap ihren Kontext auf den Stapel, wo ihn niemand mehr wegnimmt (F171)
+func _stop_listening(old: Node) -> void:
+	for connection in InputManager.action_pressed.get_connections():
+		var listener := (connection.callable as Callable).get_object() as Node
+		if listener != null and (listener == old or old.is_ancestor_of(listener)):
+			InputManager.action_pressed.disconnect(connection.callable)
 
 
 ## Kampf `number` des Originals (0-170) starten (Debug-Konsole); wie `fight`, ohne auf das Ende zu

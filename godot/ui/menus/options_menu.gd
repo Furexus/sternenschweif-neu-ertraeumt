@@ -321,8 +321,8 @@ func _stop_capture() -> void:
 	_fill_keys()
 
 
-## Wartet ein Knopf auf eine Taste, gehört ihm der nächste Tastendruck (auch Esc und die Spieltasten); ein Mausklick
-## anderswo bricht ab
+## Wartet ein Knopf auf eine Taste, gehört ihm der nächste Tastendruck (auch die Spieltasten); Esc und ein
+## Mausklick anderswo brechen ab
 func _input(event: InputEvent) -> void:
 	if _capturing.is_empty() or not is_visible_in_tree():
 		return
@@ -338,6 +338,10 @@ func _input(event: InputEvent) -> void:
 	var action: String = _capturing[0]
 	var slot: int = _capturing[1]
 	_capturing = []
+	# Esc bricht ab (F170); nur dem Spielmenü, dessen Taste es ist, lässt es sich zuweisen
+	if key.keycode == KEY_ESCAPE and action != "game_menu":
+		_fill_keys()
+		return
 	var text := KeyBindings.text_of(key)
 	var previous := Settings.key_bindings.assign(action, slot, text)
 	_fill_keys()

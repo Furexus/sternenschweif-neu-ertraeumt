@@ -61,6 +61,12 @@ const MAGIC_SECONDS := 30 * 60
 const SUPPLY_SECONDS := 60 * 60
 ## Nach einem Vorfall zählt die Nacht als gestört („Zahleneingabe“ 3, `CampNight.entered`)
 const INCIDENT_ENTERED := 3
+## Stadt und Dungeon: Nach einem Dieb oder einem ausgebliebenen Lagerkampf wird die Nacht nicht abgerechnet (keine Erholung)
+const NIGHT_LOST := -1
+## Stadt und Dungeon: So viele Stunden schläft die Gruppe mindestens
+const MIN_SLEEP_HOURS := 3
+## In dieser Schicht (die zweite) stillt der Vampir seinen Hunger
+const VAMPIRE_SHIFT := 1
 const SHIFTS := 3
 ## CAMP.LTX
 const CAMP := "CAMP"
@@ -82,6 +88,7 @@ const TEXT_WHICH_HERBS := 21
 const TEXT_ALREADY_HERBS := 22
 const TEXT_HERB_HOURS := 23
 const TEXT_REALLY_SLEEP := 27
+const TEXT_SLEEP_HOURS := 31
 const TEXT_MAGIC_SPENT := 29
 const TEXT_WHICH_MAGIC := 32
 const TEXT_DISK := 35
@@ -170,6 +177,8 @@ static var night_ms_per_hour := NIGHT_MS_PER_HOUR
 var ui: Dialogs = Ui.dialogs
 ## Wachen je Schicht (null = keine)
 var guards: Array[Hero] = [null, null, null]
+## Der letzte Vorfall im Stadtlager war ein Überfall (A50 modern) und kein Dieb
+var _raided := false
 ## Wildnis, Stadt oder Dungeon (`configure` mit `kind`, sonst nach dem Gebäudecode der Gruppe)
 var kind := Kind.WILD
 ## Der Lagerkampf auf dem Feld des Lagers, sobald die Erkundung wieder steht (dynamischer Kampf 171)
@@ -634,6 +643,14 @@ func sleep() -> bool:
 		return false
 	var rules := GameState.rules.camp
 	var hours := rules.sleep_hours(World.clock.hour())
+	if kind != Kind.WILD:
+		# In Stadt und Dungeon wählt der Spieler die Stunden, höchstens bis 8 Uhr (Vorschlag)
+		var most := maxi(hours, MIN_SLEEP_HOURS)
+		Ui.next_number_preset = most
+		hours = await ui.number(NltTexts.format(_text(TEXT_SLEEP_HOURS), [MIN_SLEEP_HOURS, most]), MIN_SLEEP_HOURS, most)
+		Ui.next_number_preset = Ui.CANCELLED
+		if hours < MIN_SLEEP_HOURS:
+			return false
 	var wake := World.clock.now() + hours * Clock.HOUR_SECONDS
 	@warning_ignore("integer_division")
 	var shift_length := hours * Clock.HOUR_SECONDS / SHIFTS
@@ -658,7 +675,9 @@ func sleep() -> bool:
 	if sealed:
 		CampLog.decision("Vorfall abgehalten (Claudibus)")
 	var start := World.clock.now()
-	var entered := 0
+	# „Zahleneingabe“ (`CampNight.entered`): in Stadt und Dungeon die Schlafstunden, sie gehen in die Erholung ein
+	var entered := 0 if kind == Kind.WILD else hours
+	var disturbed := false
 	World.needs.slowdown = 1
 	# Schicht für Schicht: erst die Wachprobe, dann ein Vorfall dieser Schicht (nach der halben
 	# Schicht). Schläft die Wache ein (CAMP 44), wacht für den Rest der Nacht niemand mehr – die Wachdienste
@@ -667,17 +686,22 @@ func sleep() -> bool:
 	for shift in SHIFTS:
 		await _guard_check(shift, shift_of, forced, incident_shift)
 		if shift != incident_shift:
+			if shift == VAMPIRE_SHIFT and not disturbed and GameState.guest in GameState.active_heroes():
+				rules.vampire_feeds(GameState.guest, _heroes())
 			continue
 		@warning_ignore("integer_division")
 		await _pass_to(start + shift * shift_length + shift_length / 2)
 		if sealed:
 			await ui.message(I18n.t(TEXT_SEAL_HOLDS))
 			continue
+		disturbed = true
 		entered = INCIDENT_ENTERED
 		CampLog.line("Vorfall in der %d. Schicht, %s" % [shift + 1, World.clock.clock_text()])
 		if kind != Kind.WILD:
 			if await _town_incident(zone, guards[shift], wake, entered, _night_tag("camp_raid", shift, wake, entered)):
 				return true
+			if not _raided:
+				entered = NIGHT_LOST
 			continue
 		if forced == "nightmare" or (forced.is_empty() and rules.nightmare()):
 			if await _nightmare(guards[shift], wake, entered, _night_tag("camp_raid", shift, wake, entered)):
@@ -803,12 +827,14 @@ func after_resumed(tag: Dictionary, _runner: EventRunner) -> void:
 ## G16.1 (Schalter A50, modern): Statt des Diebs kommt manchmal ein Überfall – ein zufälliges Ereignis der Phase
 ## `town_raid` (Einleitung), danach sofort der Kampf (`_town_raid`). `wake`/`entered` braucht die Nacht nach dem Kampf.
 func _town_incident(zone: CampZone, guard: Hero, wake := 0, entered := 0, tag := {}) -> bool:
+	_raided = false
 	var incident: CampZone.Incident = zone.incident if zone != null else CampZone.Incident.NONE
 	match incident:
 		CampZone.Incident.THIEF:
 			var raids := camp_events("town_raid")
 			if not raids.is_empty() and GameState.rules.camp.town_raid():
 				var entry: Array = raids[GameState.rules.dice.about(I18n.t("Lager: welcher Überfall")).roll(raids.size()) - 1]
+				_raided = true
 				return await _town_raid(entry[0], entry[1], guard, wake, entered, tag)
 			var stolen := GameState.rules.camp.theft(GameState.active_heroes())
 			if not stolen.is_empty():
@@ -1007,7 +1033,10 @@ func _finish_night() -> void:
 	night.weather = World.weather.felt_level()
 	var messages: Array[String] = []
 	CampLog.line("Aufwachen %s" % World.clock.clock_text())
-	GameState.rules.rest.camp_night(_heroes(), night, messages)
+	if night.entered == NIGHT_LOST:
+		CampLog.line("Nacht nicht abgerechnet: keine Erholung")
+	else:
+		GameState.rules.rest.camp_night(_heroes(), night, messages)
 	Fx.wake(_heroes())   # weckt alle
 	GameState.world.set_flag(SLEEP_BONUS_FLAG, 0)
 	GameState.world.set_flag(SkillUse.CAMP_MUSIC_FLAG, 0)

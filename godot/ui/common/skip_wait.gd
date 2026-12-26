@@ -60,6 +60,6 @@ func _finish() -> void:
 	if _finished:
 		return
 	_finished = true
-	if not _skip.is_null() and _skip.is_connected(_on_skip):
+	if is_instance_valid(_skip.get_object()) and _skip.is_connected(_on_skip):
 		_skip.disconnect(_on_skip)
 	done.emit()

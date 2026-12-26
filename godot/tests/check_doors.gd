@@ -182,6 +182,16 @@ func _check_rules() -> void:
 			"nach zehn Versuchen zuerst der genervte Ausruf (DOOR 0)")
 	door.queue_free()
 
+	# F174: ebenso an der Truhe, mit Namen statt „%s“
+	var chest := Chest.new()
+	chest.attempts = ChestLock.ANNOYED_AFTER + 1
+	chest.special = 1
+	_dialogs.texts.clear()
+	await ChestLock._unlock(chest, party[0], party)
+	_expect(_dialogs.texts[0].contains(party[0].character_name) and not _dialogs.texts[0].contains("%"),
+			"Truhe nach zehn Versuchen: „%s“" % _dialogs.texts[0])
+	chest.free()
+
 
 ## Wie im Original: Anschauen löst nichts aus, erst der Schritt in die Tür (der nicht ausgeführt wird)
 func _check_trigger() -> void:

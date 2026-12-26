@@ -5,6 +5,20 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.5] – 2026-12-26
+
+### Behoben
+
+- **Lager in Stadt und Dungeon:** Das Spiel fragt wieder, wie viele Stunden die Gruppe schlafen soll (mindestens drei, höchstens bis 8 Uhr), und die Helden
+  erholen sich entsprechend. Bisher brachte eine ruhige Nacht dort nur wenige LE. Kommt ein Dieb, erholt sich niemand, wie im Original.
+- **Praiodan:** Ist er in der Gruppe, hat eine ruhige Nacht im Lager jetzt dieselben Folgen wie im Original.
+- **Spielmenü:** Ein Doppelklick auf „Optionen“ oder Esc während des Seitenwechsels verschiebt die Seiten nicht mehr. Liegt ein Ereignisfenster darunter,
+  schließt Esc das Menü trotzdem.
+- **Tasten belegen:** Esc bricht die Eingabe ab, statt selbst zugewiesen zu werden.
+- **Schnellladen:** Wer im selben Augenblick die Automap öffnete, konnte danach nichts mehr bedienen.
+- **Heldenerschaffung:** Knöpfe hinter dem Kontextmenü leuchten nicht mehr auf.
+- **Truhen:** Nach vielen Versuchen stand im Text „%s“ statt des Namens.
+
 ## [0.9.3.4] – 2026-12-26
 
 ### Geändert
