@@ -6,13 +6,14 @@ extends Node
 ##     Godot --path godot res://tests/CheckHouses.tscn
 
 const NEEDS_RENDERING := true
-const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c"]
+const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
 ## Bilder im Spiel: Karte, Feld und Blickrichtung
 const VIEWS := [["KVIRASIM", Vector2i(11, 10), 2], ["KVIRASIM", Vector2i(16, 13), 2], ["KVIRASIM", Vector2i(12, 14), 3],
-	["LOWANGEN", Vector2i(28, 20), 2], ["LOWANGEN", Vector2i(28, 18), 2], ["LOWANGEN", Vector2i(27, 20), 3], ["LOWANGEN", Vector2i(15, 21), 0], ["LOWANGEN", Vector2i(8, 26), 0]]
+	["LOWANGEN", Vector2i(28, 20), 2], ["LOWANGEN", Vector2i(28, 18), 2], ["LOWANGEN", Vector2i(27, 20), 3], ["LOWANGEN", Vector2i(15, 21), 0], ["LOWANGEN", Vector2i(8, 26), 0],
+	["GASHOK", Vector2i(17, 24), 1], ["GASHOK", Vector2i(15, 24), 1], ["GASHOK", Vector2i(14, 23), 1], ["GASHOK", Vector2i(17, 6), 0]]
 
 var _errors := 0
 

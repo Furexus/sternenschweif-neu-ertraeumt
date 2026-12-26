@@ -105,7 +105,7 @@ def bruchstein(f, orte, rng):
 def ziegel(f, orte, rng, dunkel=(62, 18, 12), hell=(164, 78, 48), alt=(150, 100, 60), moosgrenze=0.62, schief=False):
     """Dachziegel in Reihen, nach dem Weltort, damit die Reihen über alle Teilflächen laufen"""
     quer = np.abs(f.normale[2]) > np.abs(f.normale[0])   # Gaube, Walm, Vordach: fällt nach z
-    schraeg = 1 / abs(f.normale[1]) if quer else 1.158
+    schraeg = 1 / max(abs(f.normale[1]), 0.01) if quer else 1.158
     ab = (np.abs(orte[..., 2]) if quer else np.abs(orte[..., 0])) * schraeg
     laengs = orte[..., 0] if quer else orte[..., 2]
     if schief:   # beliebig gedrehte Flächen (Turmhelm): Gefälle und Waagerechte aus der Normalen
@@ -274,7 +274,7 @@ def laden(f, orte, rng):
     for m in (0.16, 0.80):
         y = int(h * m)
         farbe[y:y + 4] = farbe[y:y + 4] * 1.18 + 6
-        farbe[y + 4] *= 0.5
+        farbe[min(h - 1, y + 4)] *= 0.5
         farbe[y] += 14
     return _kanten(farbe, 20, 34, "oulr")
 
@@ -355,6 +355,7 @@ class Seite:
 
     def __init__(self, haus, richtung, weit, holz=balken):
         self.haus, self.richtung, self.weit, self.holz = haus, richtung, weit, holz
+        self.laeden = (laden, "laden")
 
     def ort(self, s, y, aus=0.0):
         w = self.weit + aus
@@ -393,12 +394,12 @@ class Seite:
             h.flaeche(o(*a, 0), o(*a, tief), o(*e, tief), o(*e, 0), maler, rampe)
             h.flaeche(o(*b, tief), o(*b, 0), o(*c, 0), o(*c, tief), maler, rampe)
 
-    def fenster(self, s0, s1, y0, y1, scheiben=(4, 3), laeden=0.0, kasten=False):
+    def fenster(self, s0, s1, y0, y1, scheiben=(4, 3), laeden=0.0, kasten=False, welche=(True, False)):
         self.flaeche(s0, s1, y0, y1, fensterglas(*scheiben), "glasbild", aus=0.4)
         for a in ((s0 - 1.5, y0 - 3, s0 - 1.5, y1 + 3), (s1 + 1.5, y0 - 3, s1 + 1.5, y1 + 3), (s0, y1 + 1.5, s1, y1 + 1.5)):
             self.balken(*a, dick=3.0, tief=2.8, maler=rahmen, rampe="rahmen", enden=True)
         self.kasten(s0 - 4.5, s1 + 4.5, y0 - 3, y0, 0, 5.0, rahmen, "rahmen")
-        for links in ((True, False) if laeden else ()):
+        for links in (welche if laeden else ()):
             self._laden(s0 - 3 if links else s1 + 3, y0 - 1, y1 + 2, -laeden if links else laeden)
         if kasten:
             self.kasten(s0 - 2, s1 + 2, y0 - 9, y0 - 1.5, 0.5, 8.5, self.holz, "balken", ohne="o")
@@ -410,13 +411,13 @@ class Seite:
         o, h, dick = self.ort, self.haus, 1.4
         frei = s + breite
         l, r = ((s, 1.6), (frei, 4.6)) if breite > 0 else ((frei, 4.6), (s, 1.6))
-        h.flaeche(o(l[0], y1, l[1]), o(r[0], y1, r[1]), o(r[0], y0, r[1]), o(l[0], y0, l[1]), laden, "laden")
-        h.flaeche(o(l[0], y1, l[1] - dick), o(r[0], y1, r[1] - dick), o(r[0], y1, r[1]), o(l[0], y1, l[1]), laden, "laden")
-        h.flaeche(o(l[0], y0, l[1]), o(r[0], y0, r[1]), o(r[0], y0, r[1] - dick), o(l[0], y0, l[1] - dick), laden, "laden")
+        h.flaeche(o(l[0], y1, l[1]), o(r[0], y1, r[1]), o(r[0], y0, r[1]), o(l[0], y0, l[1]), *self.laeden)
+        h.flaeche(o(l[0], y1, l[1] - dick), o(r[0], y1, r[1] - dick), o(r[0], y1, r[1]), o(l[0], y1, l[1]), *self.laeden)
+        h.flaeche(o(l[0], y0, l[1]), o(r[0], y0, r[1]), o(r[0], y0, r[1] - dick), o(l[0], y0, l[1] - dick), *self.laeden)
         if breite > 0:
-            h.flaeche(o(frei, y1, 4.6), o(frei, y1, 4.6 - dick), o(frei, y0, 4.6 - dick), o(frei, y0, 4.6), laden, "laden")
+            h.flaeche(o(frei, y1, 4.6), o(frei, y1, 4.6 - dick), o(frei, y0, 4.6 - dick), o(frei, y0, 4.6), *self.laeden)
         else:
-            h.flaeche(o(frei, y1, 4.6 - dick), o(frei, y1, 4.6), o(frei, y0, 4.6), o(frei, y0, 4.6 - dick), laden, "laden")
+            h.flaeche(o(frei, y1, 4.6 - dick), o(frei, y1, 4.6), o(frei, y0, 4.6), o(frei, y0, 4.6 - dick), *self.laeden)
 
 
 class Wand(Seite):
@@ -816,11 +817,15 @@ def buergerhaus_b() -> Haus:
     return h
 
 
-def _querdach(h: Haus, first: float, neigung: float, maler, rampe, holzmaler):
-    """Satteldach mit dem First längs x (Traufe zur Straße), leicht durchhängend"""
+def _querdach(h: Haus, first: float, neigung: float, maler, rampe, holzmaler, kappe=None, first_z=False, auslauf=0.45):
+    """Satteldach mit dem First längs x (Traufe zur Straße; `first_z`: Giebel zur Straße), leicht durchhängend"""
+    kappe = kappe or schieferfirst
+    if first_z:
+        echt, h = h, type("Gedreht", (), {})()
+        h.aussen = lambda ecken, zu, *rest, **mehr: echt.aussen([e[::-1] for e in ecken], zu[::-1], *rest, **mehr)
     ende, baender = 92.0, [0, 40, 78, 96]
     senke = lambda x: 2.4 * (1 - (x / ende) ** 2)
-    punkt = lambda z, x: first - neigung * min(z, 78) - 0.45 * max(0, z - 78) - senke(x) * (1 - z / 130)
+    punkt = lambda z, x: first - neigung * min(z, 78) - auslauf * max(0, z - 78) - senke(x) * (1 - z / 130)
     stuecke = np.linspace(-ende, ende, 7)
     for seite in (1, -1):
         for x0, x1 in zip(stuecke, stuecke[1:]):
@@ -831,7 +836,7 @@ def _querdach(h: Haus, first: float, neigung: float, maler, rampe, holzmaler):
             h.aussen(tr + [(x, y - 3, z) for x, y, z in tr[::-1]], (0, 0, seite), holzmaler, "balken")
             h.aussen([(x, y - 3, z) for x, y, z in tr] + [(x, punkt(80, x) - 3, seite * 80) for x in (x1, x0)], (0, -1, 0), holzmaler, "balken")
             h.aussen([(x0, punkt(0, x0) + 2, 0), (x1, punkt(0, x1) + 2, 0), (x1, punkt(5, x1) + 1, seite * 5), (x0, punkt(5, x0) + 1, seite * 5)],
-                (0, 1, seite * 0.1), schieferfirst, rampe, schatten=0.3)
+                (0, 1, seite * 0.1), kappe, rampe, schatten=0.3)
         for x in (-ende, ende):
             aus = np.sign(x)
             for z0, z1 in zip(baender, baender[1:]):
@@ -1059,7 +1064,245 @@ def buergerhaus_c() -> Haus:
     return h
 
 
-HAEUSER = {"buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c}
+# ---- Klinkerhaus
+
+GELB = ((150, 120, 74), (226, 206, 156))
+KLINKER = ((84, 32, 22), (170, 84, 58))
+
+
+def _ziegelreihen(orte, normale, hoch, breit):
+    """Reihe, Stein und Lage im Stein (0 … 1) nach dem Weltort, dazu eine Zufallszahl je Stein"""
+    laengs = orte[..., 0] if abs(normale[2]) > abs(normale[0]) else orte[..., 2]
+    ab = (orte[..., 1] + 60) / hoch
+    reihe = np.floor(ab)
+    quer = laengs / breit + 0.5 * (reihe % 2) + 50
+    stein = np.floor(quer)
+    return reihe, stein, ab - reihe, quer - stein, np.abs(np.sin(reihe * 21.17 + stein * 57.31) * 9731.337) % 1
+
+
+def klinker(f, orte, rng):
+    reihe, stein, v, u, zahl = _ziegelreihen(orte, f.normale, 3.0, 8.2)
+    farbe = einfaerben(0.30 + 0.50 * zahl + 0.12 * (rng.random((f.h, f.b)) - 0.5), *KLINKER)
+    farbe[zahl > 0.93] *= 0.6
+    fuge = (v < 0.22) | (u < 0.09)
+    farbe[fuge] = farbe[fuge] * 0.35 + np.array([92, 68, 52]) * 0.65
+    # Ruß und Feuchte: große, weiche Flecken
+    farbe *= (0.86 + 0.28 * rauschen((f.h, f.b), 46, int(rng.integers(1 << 30))))[..., None]
+    return farbe
+
+
+def gelbziegel(f, orte, rng):
+    _, _, v, u, zahl = _ziegelreihen(orte, f.normale, 3.0, 5.0)
+    farbe = einfaerben(0.35 + 0.55 * zahl, *GELB)
+    farbe[(v < 0.2) | (u < 0.12)] *= 0.62
+    return farbe
+
+
+def bogenziegel(f, orte, rng):
+    return _kanten(einfaerben(np.full((f.h, f.b), 0.4 + 0.5 * rng.random()), *GELB), 10, 44, "olr")
+
+
+def eckziegel(f, orte, rng):
+    """Gelbe Eckverzahnung, abwechselnd rote Läufer"""
+    reihe, _, v, _, zahl = _ziegelreihen(orte, f.normale, 3.0, 5.0)
+    u = (np.arange(f.b) + 0.5) / f.b
+    farbe = einfaerben(0.35 + 0.55 * zahl, *GELB)
+    rot = einfaerben(0.35 + 0.4 * zahl, *KLINKER)
+    teil = np.floor(u * 4)[None] + np.zeros((f.h, 1))
+    wechsel = (reihe % 4 < 2) & ((teil == 1) | (teil == 3)) | (reihe % 4 >= 2) & (teil == 2)
+    farbe[wechsel] = rot[wechsel]
+    farbe[(v < 0.2)] *= 0.62
+    farbe[:, np.abs(u * 4 - np.round(u * 4)) < 2.0 / f.b] *= 0.72
+    return farbe
+
+
+def zierband(f, orte, rng):
+    """Gelbes Band mit rotem Zickzack zwischen zwei Rollschichten"""
+    if f.h < 7:
+        return gelbziegel(f, orte, rng)
+    laengs = orte[..., 0] if abs(f.normale[2]) > abs(f.normale[0]) else orte[..., 2]
+    v = ((np.arange(f.h) + 0.5) / f.h)[:, None]
+    farbe = einfaerben(0.62 + 0.3 * rauschen((f.h, f.b), 4, int(rng.integers(1 << 30))), *GELB)
+    welle = np.abs((laengs / 6.4) % 1 - 0.5) * 2          # 0 … 1 … 0
+    farbe[np.abs(v - (0.30 + 0.40 * welle)) < 0.11] = (142, 62, 42)
+    farbe[np.broadcast_to((v < 0.13) | (v > 0.87), (f.h, f.b)) & ((laengs / 3.2) % 1 < 0.2)] *= 0.6
+    farbe[np.broadcast_to(np.abs(np.abs(v - 0.5) - 0.36) < 0.5 / f.h, (f.h, f.b))] *= 0.55
+    return _kanten(farbe, 12, 50)
+
+
+def sandstein(f, orte, rng):
+    bild = foto("bruchstein", 74)
+    teil = kacheln(bild, f.h, f.b, int(rng.integers(120)), int(rng.integers(120)))
+    farbe = np.array([142, 88, 70]) + (teil - bild.mean((0, 1))) * 1.35
+    nass = np.clip((-46 - orte[..., 1] + 10 * rauschen((f.h, f.b), 9, int(rng.integers(1 << 30)))) / 26, 0, 1)[..., None] * 0.5
+    return _kanten(farbe * (1 - nass) + np.array([72, 68, 44]) * nass, 20, 34)
+
+
+def ziegel_rot(f, orte, rng):
+    return ziegel(f, orte, rng, (82, 28, 16), (190, 92, 56), (156, 104, 70), 0.86, True)
+
+
+def firstziegel_rot(f, orte, rng):
+    laengs = f.b >= f.h
+    h, b = (f.h, f.b) if laengs else (f.b, f.h)
+    farbe = einfaerben(0.5 + 0.35 * rauschen((h, b), 8, int(rng.integers(1 << 30))), (82, 28, 16), (196, 100, 62))
+    farbe[:, (np.arange(b) / DICHTE / 9.0) % 1 < 0.14] *= 0.5
+    return farbe if laengs else np.swapaxes(farbe, 0, 1)
+
+
+def laden_hell(f, orte, rng):
+    """Weiß gestrichener Laden: oben Lamellen, unten eine Füllung"""
+    h, b = f.h, f.b
+    farbe = einfaerben(0.72 + 0.16 * (rauschen((h, b), 8, int(rng.integers(1 << 30))) - 0.5), (52, 50, 46), (240, 238, 226))
+    if min(h, b) < 6:
+        return farbe * 0.8
+    oben, unten = int(h * 0.09), int(h * 0.42)
+    streifen = np.arange(oben, unten)
+    farbe[streifen[streifen % 3 == 0], 3:b - 3] *= 0.45
+    farbe[streifen[streifen % 3 == 1], 3:b - 3] *= 0.80
+    a, c = int(h * 0.52), int(h * 0.92)
+    farbe[a, 3:b - 3] *= 0.55
+    farbe[a:c, 3] *= 0.6
+    farbe[c, 3:b - 3] += 12
+    farbe[a:c, b - 4] += 10
+    farbe[int(h * 0.47)] *= 0.7
+    # abgeblätterte Farbe an der Unterkante
+    ab = (rauschen((h, b), 4, int(rng.integers(1 << 30))) > 0.66) & (np.arange(h) > h * 0.8)[:, None]
+    farbe[ab] = (112, 100, 84)
+    return _kanten(farbe, 8, 60, "oulr")
+
+
+def _ziegelfenster(seite: Seite, m, halb, y0, y1, scheiben=(2, 3), laeden=8.0, welche=(True, False), konsolen=True):
+    """Fenster mit flachem Bogen aus gelben Ziegeln, Sandsteinbank und zwei Konsolen"""
+    seite.fenster(m - halb, m + halb, y0, y1, scheiben=scheiben, laeden=laeden, welche=welche)
+    _flachbogen(seite, m, halb + 4, y1 + 3.2)
+    seite.kasten(m - halb - 5, m + halb + 5, y0 - 5.4, y0 - 3, 0, 5.6, sandstein, "sandstein")
+    for s in ((m - halb, m + halb) if konsolen else ()):
+        seite.kasten(s - 1.5, s + 1.5, y0 - 8.4, y0 - 5.4, 0, 3.6, gelbziegel, "klinker")
+        seite.kasten(s - 0.9, s + 0.9, y0 - 10.8, y0 - 8.4, 0, 2.2, gelbziegel, "klinker")
+
+
+def _flachbogen(seite: Seite, m, halb, y, dick=4.6, stich=2.4):
+    n = max(5, int(round(halb / 1.7)) | 1)
+    hoch = lambda s: y - stich * (s / halb) ** 2 + stich * 0.6
+    s = np.linspace(-halb, halb, n + 1)
+    o = seite.ort
+    vor = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
+    for a, b in zip(s, s[1:]):
+        oben = 1 + dick / (halb * 2.6)               # Fugen laufen nach oben auseinander
+        h, k = hoch(a), hoch(b)
+        seite.haus.aussen([o(m + a * oben, h + dick, 2.0), o(m + b * oben, k + dick, 2.0), o(m + b, k, 2.0), o(m + a, h, 2.0)], vor, bogenziegel, "klinker")
+    seite.kasten(m - halb * (1 + dick / (halb * 2.6)), m + halb * (1 + dick / (halb * 2.6)), hoch(halb) + dick - 0.8, hoch(halb) + dick, 0, 2.0, gelbziegel, "klinker", ohne="uv")
+
+
+def buergerhaus_d() -> Haus:
+    """Klinkerhaus auf Sandsteinsockel: gelbe Ecken, Zierbänder und getreppter Giebel, helle Läden, große Schiefergaube"""
+    h = Haus("buergerhaus_d", 31)
+    w = balken_dunkel
+    first, neigung = 106.0, 0.95
+    _querdach(h, first, neigung, ziegel_rot, "ziegelrot", w, firstziegel_rot, first_z=True, auslauf=0.62)
+    vorn, hinten, rechts, links = seiten = [Seite(h, r, 82, w) for r in "nsow"]
+    for seite in seiten:
+        seite.laeden = (laden_hell, "ladenhell")
+    sockel = -37.0
+    unter = lambda s: first - 3 - neigung * abs(s)         # Unterkante des Dachs am Giebel
+
+    for seite in seiten:
+        giebel = seite in (vorn, hinten)
+        seite.flaeche(-82, 82, sockel, 27 if not giebel else 25.1, klinker, "klinker")
+        stuecke = ((-85, -59), (-19, 85)) if seite is vorn else ((-85, 85),)
+        for s0, s1 in stuecke:
+            seite.kasten(s0, s1, BODEN, sockel, 0, 3.2, sandstein, "sandstein", ohne="u" + ("r" if s1 == 85 else "") + ("l" if s0 == -85 else ""))
+        for s0, s1 in (((-82, -61), (-17, 82)) if seite is vorn else ((-82, 82),)):
+            seite.kasten(s0, s1, sockel, sockel + 3, 0, 1.8, gelbziegel, "klinker", ohne="ulr")
+        for s0, s1 in ((-83.4, -71), (71, 83.4)):
+            seite.kasten(s0, s1, sockel + 3, 21 if not giebel else 24, 0, 1.4, eckziegel, "klinker", ohne="uo" + ("l" if s0 < 0 else "r"))
+        if giebel:
+            seite.flaeche(-82, 82, 25.1, first - 3, klinker, "klinker", umriss=[(0.5, 0), (1, 1), (0, 1)])
+            seite.kasten(-83.4, 83.4, 19.5, 27.5, 0, 2.2, zierband, "klinker", ohne="lr")
+            breit = (first - 3 - 82) / neigung
+            seite.kasten(-breit, breit, 73.5, 80.5, 0, 2.2, zierband, "klinker", ohne="lr")
+            # getreppter Ortgang: zwei versetzte Lagen gelber Ziegel
+            for v in (-1, 1):
+                for k in range(12):
+                    a, b = 5.5 + k * 6.1, 5.5 + (k + 1) * 6.1
+                    y = unter(b)
+                    s0, s1 = sorted((v * a, v * b))
+                    if y < 28 or y > 84:
+                        continue
+                    seite.kasten(s0, s1, y - 4.6, y, 0, 2.6, gelbziegel, "klinker", ohne="ov")
+                    o = seite.ort                       # vorn schließt die Stufe schräg am Dach ab
+                    h.aussen([o(v * a, unter(a), 2.6), o(v * b, y, 2.6), o(v * b, y - 4.6, 2.6), o(v * a, y - 4.6, 2.6)],
+                        np.array(o(0, 0, 1)) - np.array(o(0, 0, 0)), gelbziegel, "klinker")
+                    if not (73 < y + 1 < 88 or y < 36):
+                        s2, s3 = sorted((v * a, v * (a + 3.1)))
+                        seite.kasten(s2, s3, y - 8.2, y - 4.6, 0, 1.7, gelbziegel, "klinker", ohne="o")
+            for m, aussen in ((-20, (True,)), (20, (False,))):
+                _ziegelfenster(seite, m, 7.0, 43, 61, laeden=8.0, welche=aussen)
+            for m in (-4.6, 4.6):
+                seite.flaeche(m - 2.2, m + 2.2, 83.5, 90.5, fensterglas(1, 2), "glasbild", aus=0.4)
+                for s in (m - 2.5, m + 2.5):
+                    seite.balken(s, 83, s, 91, dick=1.0, tief=1.2, maler=rahmen, rampe="rahmen")
+                seite.kasten(m - 3.2, m + 3.2, 82.2, 83.5, 0, 2.0, sandstein, "sandstein")
+                _flachbogen(seite, m, 3.0, 91.0, dick=2.6, stich=0.8)
+        else:
+            seite.kasten(-83.4, 83.4, 14.5, 21.5, 0, 2.2, zierband, "klinker", ohne="lr")
+
+    # vorn: Tür mit Freitreppe, Fenster mit Läden, davor blühende Sträucher
+    vorn.flaeche(-56, -22, -40, 9, tuer, "tuerbild", aus=0.5)
+    for s in (-58, -20):
+        vorn.kasten(s - 2.2, s + 2.2, -40, 10, 0, 3.4, sandstein, "sandstein", ohne="u")
+    vorn.kasten(-60.2, -17.8, 9, 11.5, 0, 3.8, sandstein, "sandstein")
+    _flachbogen(vorn, -39, 21, 12.6, dick=4.4, stich=1.8)
+    for y, aus in ((-40, 6.5), (-46.7, 11.5), (-53.4, 16.5)):
+        vorn.kasten(-61, -17, BODEN, y, 0, aus, sandstein, "sandstein", ohne="u")
+    _ziegelfenster(vorn, 34, 10, -15, 9, scheiben=(2, 3), laeden=10.5)
+    for s0, s1, y1, aus in ((6, 44, -36, 6.5), (30, 74, -31, 9.5), (14, 66, -42, 12.5)):
+        vorn.flaeche(s0, s1, BODEN, y1, blumen, "blumen", aus=aus, schnitt=True, schatten=0.35)
+    vorn.kasten(-10, -8.4, 3, 4.4, 0, 7, eisen, "eisen")
+    vorn.kasten(-11.2, -7.2, -6, 1, 3.3, 7.3, laterne, "lampe", ohne="ou")
+    vorn.kasten(-12, -6.4, 1, 2.6, 2.5, 8.1, eisen, "eisen")
+    vorn.kasten(-11.8, -6.6, -7, -6, 2.7, 7.9, eisen, "eisen")
+
+    for m in (-38, 38):
+        _ziegelfenster(hinten, m, 9, -15, 9, laeden=10.0)
+    for seite in (rechts, links):
+        for m in (-48, 0, 48):
+            _ziegelfenster(seite, m, 7.5, -17, 5, laeden=8.5)
+    # Kellerluke
+    for seite, s in ((rechts, 30), (links, -52)):
+        seite.kasten(s - 7, s + 7, -54, -42, 3.2, 4.4, laden, "laden", ohne="")
+
+    # Schiefergaube mit Satteldach auf der rechten Seite
+    hx = lambda y: (first - 1.2 - y) / neigung - 1.5       # dort trifft die Höhe y das Hauptdach
+    gaube = Seite(h, "o", 67, w)
+    gaube.laeden = seiten[0].laeden
+    gaube.flaeche(-22, 22, 38, 66, schiefer, "schiefer")
+    gaube.flaeche(-22, 22, 66, 90, schiefer, "schiefer", umriss=[(0.5, 0), (1, 1), (0, 1)])
+    gaube.fenster(-8, 8, 46, 63, scheiben=(2, 3))
+    gaube.kasten(-3, 3, 71, 79, 0, 1.2, laden, "laden", ohne="")
+    for v in (1, -1):
+        h.aussen([(67, 66, v * 22), (hx(66), 66, v * 22), (hx(66), 38, v * 22), (67, 38, v * 22)], (0, 0, v), schiefer, "schiefer", umriss=[(0, 0), (1, 0), (0, 1)])
+        h.aussen([(74, 93, 0), (hx(93), 93, 0), (hx(62.5), 62.5, v * 28), (74, 62.5, v * 28)], (0, 1, v), ziegel_rot, "ziegelrot", schatten=0.7)
+        h.aussen([(74, 93.6, 0), (74, 63.1, v * 28), (74, 59, v * 28), (74, 89.5, 0)], (1, 0, 0), w, "balken")
+        h.aussen([(74, 90, 0), (74, 59.5, v * 28), (66, 59.5, v * 28), (66, 90, 0)], (0, -1, 0), w, "balken")
+        h.aussen([(74, 62.5, v * 28), (hx(62), 62.5, v * 28), (hx(62), 59.5, v * 28), (74, 59.5, v * 28)], (0, 0, v), w, "balken")
+        h.aussen([(74, 59.6, v * 28), (hx(60), 59.6, v * 28), (hx(60), 59.6, v * 21), (74, 59.6, v * 21)], (0, -1, 0), w, "balken")
+        h.aussen([(74, 94.8, 0), (hx(94), 94.8, 0), (hx(90), 90.4, v * 4), (74, 90.4, v * 4)], (0, 1, v), firstziegel_rot, "ziegelrot", schatten=0.3)
+
+    # Schornstein aus Klinker mit Haube
+    x, z = 12.0, -44.0
+    h.quader((x - 7, 86, z - 7), (x + 7, 121, z + 7), klinker, "klinker", ohne="tu")
+    h.quader((x - 8.2, 115, z - 8.2), (x + 8.2, 118, z + 8.2), gelbziegel, "klinker")
+    h.quader((x - 9.4, 121, z - 9.4), (x + 9.4, 123.5, z + 9.4), sandstein, "sandstein")
+    for vx, vz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        a, b = (x + 9 * (vx - vz), 123.5, z + 9 * (vz + vx)), (x + 9 * (vx + vz), 123.5, z + 9 * (vz - vx))
+        h.aussen([(a[0] - vx * 9, 129, a[2] - vz * 9), (b[0] - vx * 9, 129, b[2] - vz * 9), b, a], (vx, 1, vz), schieferfirst, "schiefer", umriss=[(0.5, 0), (1, 1), (0, 1)])
+    h.quader((x - 0.7, 128, z - 0.7), (x + 0.7, 134, z + 0.7), eisen, "eisen", ohne="u")
+    return h
+
+
+HAEUSER = {"buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():
