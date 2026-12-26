@@ -6,7 +6,7 @@ extends Node
 ##     Godot --path godot res://tests/CheckHouses.tscn
 
 const NEEDS_RENDERING := true
-const HOUSES := ["buergerhaus_a"]
+const HOUSES := ["buergerhaus_a", "buergerhaus_b"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}

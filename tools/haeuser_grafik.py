@@ -28,19 +28,25 @@ def _kanten(farbe, hell=26, dunkel=34, seiten="ou"):
     return farbe
 
 
-def balken(f, orte, rng):
-    """Holz, Maserung längs der Fläche"""
-    laengs = f.b >= f.h
-    h, b = (f.h, f.b) if laengs else (f.b, f.h)
-    vorlage = helligkeit(foto("balken", 70)).T
-    wert = 0.40 + 0.15 * kacheln(vorlage, h, b, int(rng.integers(200)), int(rng.integers(200)))
-    wert += 0.22 * (rauschen((h, b), 14, int(rng.integers(1 << 30))) - 0.5)
-    farbe = einfaerben(wert, (24, 14, 6), (128, 88, 50))
-    # vereinzelt grünlich verwittert wie im Original
-    moos = np.clip(rauschen((h, b), 22, int(rng.integers(1 << 30))) - 0.52, 0, 1)[..., None] * 2.6
-    farbe = farbe * (1 - moos) + np.array([62, 58, 26]) * moos
-    farbe = _kanten(farbe, 24, 26) if h >= 4 else farbe
-    return farbe if laengs else np.swapaxes(farbe, 0, 1)
+def holz(dunkel, hell, moosfarbe, moosgrenze):
+    """Maler für Balken, Maserung längs der Fläche"""
+    def malen(f, orte, rng):
+        laengs = f.b >= f.h
+        h, b = (f.h, f.b) if laengs else (f.b, f.h)
+        vorlage = helligkeit(foto("balken", 70)).T
+        wert = 0.40 + 0.15 * kacheln(vorlage, h, b, int(rng.integers(200)), int(rng.integers(200)))
+        wert += 0.22 * (rauschen((h, b), 14, int(rng.integers(1 << 30))) - 0.5)
+        farbe = einfaerben(wert, dunkel, hell)
+        # vereinzelt grünlich verwittert wie im Original
+        moos = np.clip(rauschen((h, b), 22, int(rng.integers(1 << 30))) - moosgrenze, 0, 1)[..., None] * 2.6
+        farbe = farbe * (1 - moos) + np.array(moosfarbe, float) * moos
+        farbe = _kanten(farbe, 24, 26) if h >= 4 else farbe
+        return farbe if laengs else np.swapaxes(farbe, 0, 1)
+    return malen
+
+
+balken = holz((24, 14, 6), (128, 88, 50), (62, 58, 26), 0.52)
+balken_dunkel = holz((18, 12, 6), (104, 78, 44), (66, 62, 30), 0.40)
 
 
 def stirnholz(f, orte, rng):
@@ -96,10 +102,10 @@ def bruchstein(f, orte, rng):
     return _kanten(farbe, 20, 30)
 
 
-def ziegel(f, orte, rng):
+def ziegel(f, orte, rng, dunkel=(62, 18, 12), hell=(164, 78, 48), alt=(150, 100, 60), moosgrenze=0.62):
     """Dachziegel in Reihen, nach dem Weltort, damit die Reihen über alle Teilflächen laufen"""
-    schraeg = 1.158
-    quer = np.abs(f.normale[2]) > np.abs(f.normale[0])   # Dach der Gaube: fällt nach z
+    quer = np.abs(f.normale[2]) > np.abs(f.normale[0])   # Gaube, Walm, Vordach: fällt nach z
+    schraeg = 1 / abs(f.normale[1]) if quer else 1.158
     ab = (np.abs(orte[..., 2]) if quer else np.abs(orte[..., 0])) * schraeg
     laengs = orte[..., 0] if quer else orte[..., 2]
     hoch, breit = 7.0, 5.9   # Einheiten je Reihe und Ziegel (12 bzw. 10 Texel)
@@ -114,8 +120,8 @@ def ziegel(f, orte, rng):
     hoehe, breite = bild.shape[:2]
     probe = helligkeit(bild)[(ab * DICHTE).astype(int) % hoehe, (laengs * DICHTE).astype(int) % breite]
     wert = 0.38 + 0.36 * zahl + 0.09 * probe
-    farbe = einfaerben(wert, (62, 18, 12), (164, 78, 48))
-    farbe[art > 0.90] = einfaerben(wert, (74, 42, 24), (150, 100, 60))[art > 0.90]
+    farbe = einfaerben(wert, dunkel, hell)
+    farbe[art > 0.90] = einfaerben(wert, (74, 42, 24), alt)[art > 0.90]
     farbe[art < 0.06] = einfaerben(wert, (36, 14, 10), (92, 44, 30))[art < 0.06]
     # Wölbung, Fuge, abgerundete Unterkante mit Schatten auf die nächste Reihe
     farbe *= (0.80 + 0.38 * np.sin(np.pi * np.clip(u, 0, 1)))[..., None]
@@ -126,9 +132,40 @@ def ziegel(f, orte, rng):
     farbe[v < 0.14] *= 0.62
     # Moos nahe der Traufe
     flecken = rauschen((f.h, f.b), 14, int(rng.integers(1 << 30)))
-    moos = np.clip(flecken - 0.62 + 0.0016 * (ab - 60), 0, 1)[..., None] * 3.2
+    moos = np.clip(flecken - moosgrenze + 0.0016 * (ab - 60), 0, 1)[..., None] * 3.2
     moos = np.clip(moos, 0, 0.8)
     return farbe * (1 - moos) + np.array([70, 74, 34]) * moos * (0.7 + 0.5 * zahl[..., None])
+
+
+def ziegel_dunkel(f, orte, rng):
+    """Älteres Dach: braun, stärker bemoost"""
+    return ziegel(f, orte, rng, (40, 18, 12), (128, 70, 46), (112, 94, 56), 0.53)
+
+
+def backstein(f, orte, rng):
+    """Dunkle Ziegelfüllung im Fachwerk, Reihen nach dem Weltort"""
+    laengs = orte[..., 0] if abs(f.normale[2]) > abs(f.normale[0]) else orte[..., 2]
+    hoch, breit = 4.2, 9.4
+    reihe = np.floor((orte[..., 1] + 60) / hoch)
+    versatz = laengs / breit + 0.5 * (reihe % 2) + 0.12 * np.sin(reihe * 7.3) + 50
+    stein = np.floor(versatz)
+    v, u = (orte[..., 1] + 60) / hoch - reihe, versatz - stein
+    zahl = np.abs(np.sin(reihe * 21.17 + stein * 57.31) * 9731.337) % 1
+    art = np.abs(np.sin(reihe * 5.71 + stein * 83.7) * 4513.77) % 1
+    wert = 0.28 + 0.50 * zahl + 0.12 * helligkeit(rng.random((f.h, f.b, 3))) * 0.6
+    farbe = einfaerben(wert, (42, 24, 16), (134, 80, 54))
+    farbe[art > 0.80] = einfaerben(wert, (56, 46, 30), (122, 106, 74))[art > 0.80]
+    farbe[v > 0.72] += 14
+    fuge = (v < 0.25) | (u < 0.11)
+    farbe[fuge] = einfaerben(0.4 + 0.5 * rng.random((f.h, f.b)), (44, 36, 26), (96, 84, 60))[fuge]
+    feucht = np.clip((-22 - orte[..., 1]) / 30, 0, 1)[..., None] * 0.4
+    return farbe * (1 - feucht) + np.array([48, 48, 28]) * feucht
+
+
+def fass(f, orte, rng):
+    farbe = einfaerben(0.45 + 0.35 * rauschen((f.h, f.b), 6, int(rng.integers(1 << 30))), (48, 28, 14), (150, 104, 62))
+    farbe[:, 0] *= 0.5
+    return farbe
 
 
 def firstziegel(f, orte, rng):
@@ -290,8 +327,8 @@ def scheitseite(f, orte, rng):
 class Seite:
     """Eine Hauswand von außen gesehen: s nach rechts, y nach oben, `aus` vor die Wand (Abstand der Wand zur Mitte: `weit`)"""
 
-    def __init__(self, haus, richtung, weit):
-        self.haus, self.richtung, self.weit = haus, richtung, weit
+    def __init__(self, haus, richtung, weit, holz=balken):
+        self.haus, self.richtung, self.weit, self.holz = haus, richtung, weit, holz
 
     def ort(self, s, y, aus=0.0):
         w = self.weit + aus
@@ -314,8 +351,9 @@ class Seite:
         if "r" not in ohne:
             h.flaeche(o(s1, y1, aus1), o(s1, y1, aus0), o(s1, y0, aus0), o(s1, y0, aus1), maler, rampe)
 
-    def balken(self, s0, y0, s1, y1, dick=7.0, tief=1.8, maler=balken, rampe="balken", enden=False):
+    def balken(self, s0, y0, s1, y1, dick=7.0, tief=1.8, maler=None, rampe="balken", enden=False):
         """Balken von (s0, y0) nach (s1, y1), steht `tief` vor der Wand"""
+        maler = maler or self.holz
         d = np.array([s1 - s0, y1 - y0], float)
         d /= np.linalg.norm(d)
         q = np.array([-d[1], d[0]]) * dick / 2
@@ -337,7 +375,7 @@ class Seite:
         for links in ((True, False) if laeden else ()):
             self._laden(s0 - 3 if links else s1 + 3, y0 - 1, y1 + 2, -laeden if links else laeden)
         if kasten:
-            self.kasten(s0 - 2, s1 + 2, y0 - 9, y0 - 1.5, 0.5, 8.5, balken, "balken", ohne="o")
+            self.kasten(s0 - 2, s1 + 2, y0 - 9, y0 - 1.5, 0.5, 8.5, self.holz, "balken", ohne="o")
             for aus, saum in ((9.2, 0.0), (5.0, 3.0)):
                 self.flaeche(s0 - 6, s1 + 6, y0 - 13 + saum, y0 + 8 + saum, blumen, "blumen", aus=aus, schnitt=True, schatten=0.25)
 
@@ -546,7 +584,200 @@ def buergerhaus_a() -> Haus:
     return h
 
 
-HAEUSER = {"buergerhaus_a": buergerhaus_a}
+def _walmdach(h: Haus, first: float, neigung: float, walm: float, maler, holzmaler):
+    """Satteldach (First längs z) mit abgewalmten Giebelspitzen oberhalb der Höhe `walm`"""
+    ende, kante = 91.0, (first - walm) / neigung
+    firstende = ende - 27
+    senke = lambda z: 2.0 * (1 - (z / ende) ** 2)
+    punkt = lambda x, z: (first - neigung * min(x, 76) - 0.40 * max(0, x - 76) - senke(z) * (1 - x / 130))
+    stuecke = [-ende, -firstende, -firstende / 3, firstende / 3, firstende, ende]
+    baender = [0, kante, 76, 92]
+    for seite in (1, -1):
+        for z0, z1 in zip(stuecke, stuecke[1:]):
+            for x0, x1 in zip(baender, baender[1:]):
+                e = [(seite * x, punkt(x, z), z) for x, z in ((x0, z0), (x0, z1), (x1, z1), (x1, z0))]
+                umriss = None
+                if x0 == 0 and z0 == -ende:
+                    umriss = [(1, 0), (1, 1), (0, 1)]
+                elif x0 == 0 and z1 == ende:
+                    umriss = [(0, 0), (1, 1), (0, 1)]
+                h.aussen(e, (0, 1, 0), maler, "schindel", schatten=0.8, umriss=umriss)
+            tr = [(seite * 92, punkt(92, z), z) for z in (z0, z1)]
+            h.aussen([tr[0], tr[1]] + [(x, y - 3, z) for x, y, z in tr[::-1]], (seite, 0, 0), firstziegel, "schindel")
+            h.aussen([(x, y - 3, z) for x, y, z in tr] + [(seite * 80, punkt(80, z) - 3, z) for z in (z1, z0)], (0, -1, 0), holzmaler, "balken")
+            if abs(z0 + z1) < 2 * firstende:
+                h.aussen([(0, punkt(0, z0) + 2, z0), (0, punkt(0, z1) + 2, z1), (seite * 5, punkt(5, z1) + 1, z1), (seite * 5, punkt(5, z0) + 1, z0)],
+                    (0, 1, 0), firstziegel, "schindel", schatten=0.3)
+        for nach in (-1, 1):
+            z, zf = nach * ende, nach * firstende
+            # Gratziegel vom First zur Ecke des Walms
+            oben, unten = np.array([0, punkt(0, zf) + 1.6, zf]), np.array([seite * kante, punkt(kante, z) + 1.6, z])
+            for ab in ((0, -0.9, -nach * 4.5), (-seite * 4.5, -0.9, 0)):
+                h.aussen([oben, unten, unten + ab, oben + ab], (0, 1, 0), firstziegel_grat, "schindel", schatten=0.3)
+            # Windbretter unterhalb des Walms und Untersicht
+            for x0, x1 in zip(baender[1:], baender[2:]):
+                e = [(seite * x0, punkt(x0, z) + 0.8, z), (seite * x1, punkt(x1, z) + 0.8, z), (seite * x1, punkt(x1, z) - 5.2, z), (seite * x0, punkt(x0, z) - 5.2, z)]
+                h.aussen(e, (0, 0, nach), holzmaler, "balken")
+                innen = nach * 81.5
+                e = [(seite * x0, punkt(x0, z) - 3, innen), (seite * x1, punkt(x1, z) - 3, innen), (seite * x1, punkt(x1, z) - 3, z), (seite * x0, punkt(x0, z) - 3, z)]
+                h.aussen(e, (0, -1, 0), holzmaler, "balken")
+    for nach in (-1, 1):
+        z, zf, y = nach * ende, nach * firstende, punkt(kante, ende)
+        h.aussen([(-kante, punkt(0, zf), zf), (kante, punkt(0, zf), zf), (kante, y, z), (-kante, y, z)], (0, 1, nach), maler, "schindel",
+            umriss=[(0.5, 0), (1, 1), (0, 1)], schatten=0.8)
+        h.aussen([(-kante - 1, y + 0.8, z), (kante + 1, y + 0.8, z), (kante + 1, y - 4, z), (-kante - 1, y - 4, z)], (0, 0, nach), holzmaler, "balken")
+        h.aussen([(-kante, y - 3, nach * 81.5), (kante, y - 3, nach * 81.5), (kante, y - 3, z), (-kante, y - 3, z)], (0, -1, 0), holzmaler, "balken")
+
+
+def firstziegel_grat(f, orte, rng):
+    """Gratziegel, Teilung längs der Fläche"""
+    u = (np.arange(f.b) / DICHTE / 9.0) % 1
+    farbe = einfaerben(0.55 + 0.3 * rauschen((f.h, f.b), 9, int(rng.integers(1 << 30))), (40, 18, 12), (132, 74, 48))
+    farbe[:, u < 0.16] *= 0.45
+    farbe[:, (u >= 0.16) & (u < 0.3)] += 20
+    return farbe
+
+
+def _fass(h: Haus, x, z, radius, hoch):
+    """Achteckiges Fass mit Bauch und zwei Reifen"""
+    ringe = [(BODEN, 0.84), (BODEN + hoch * 0.28, 0.98), (BODEN + hoch * 0.36, 1.0), (BODEN + hoch * 0.66, 1.0), (BODEN + hoch * 0.74, 0.98), (BODEN + hoch, 0.84)]
+    ecke = lambda i, y, r: (x + radius * r * np.cos((i + 0.5) * np.pi / 4), y, z + radius * r * np.sin((i + 0.5) * np.pi / 4))
+    for i in range(8):
+        mitte = (np.cos((i + 1) * np.pi / 4), 0, np.sin((i + 1) * np.pi / 4))
+        for k, ((y0, r0), (y1, r1)) in enumerate(zip(ringe, ringe[1:])):
+            reif = k in (1, 3)
+            h.aussen([ecke(i, y1, r1), ecke(i + 1, y1, r1), ecke(i + 1, y0, r0), ecke(i, y0, r0)], mitte, eisen if reif else fass, "eisen" if reif else "stirn")
+    a = radius * 0.84
+    h.aussen([(x - a, BODEN + hoch, z - a), (x + a, BODEN + hoch, z - a), (x + a, BODEN + hoch, z + a), (x - a, BODEN + hoch, z + a)], (0, 1, 0), fass, "stirn",
+        umriss=[(0.5 + 0.54 * np.cos((i + 0.5) * np.pi / 4), 0.5 + 0.54 * np.sin((i + 0.5) * np.pi / 4)) for i in range(8)])
+
+
+def buergerhaus_b() -> Haus:
+    """Dunkles Fachwerk mit Ziegelfüllung, Krüppelwalmdach, Vordach auf Streben und Schornstein an der Rückwand; Tür vorn"""
+    h = Haus("buergerhaus_b", 11)
+    first, neigung, walm = 67.5, 0.60, 47.0
+    w = balken_dunkel
+    _walmdach(h, first, neigung, walm, ziegel_dunkel, w)
+    vorn, hinten, rechts, links = (Seite(h, r, 82, w) for r in "nsow")
+    sockel = -48.0
+    unter = lambda s: min(first - neigung * abs(s), walm) - 3   # Unterkante des Dachs am Giebel
+
+    for seite in (hinten, rechts, links):
+        seite.kasten(-86, 86, BODEN, sockel, 0, 4, bruchstein, "stein", ohne="ulr")
+    for s0, s1, ohne in ((-86, -61, "ul"), (-13, 86, "ur")):
+        vorn.kasten(s0, s1, BODEN, sockel, 0, 4, bruchstein, "stein", ohne=ohne)
+    vorn.kasten(-64, -10, BODEN, -56, 0, 13, bruchstein, "stein", ohne="u")
+
+    for seite in (vorn, hinten, rechts, links):
+        seite.flaeche(-82, 82, BODEN if seite is vorn else sockel, 17.5, backstein, "backstein")
+        for s in (-78, 78):
+            seite.balken(s, sockel, s, 17, dick=8.5, tief=2.4)
+    kante = (first - walm + 3) / neigung
+    for giebel in (vorn, hinten):
+        giebel.flaeche(-84, 84, 14, walm - 3, backstein, "backstein", umriss=[(0.5 - kante / 168 - 0.02, 0), (0.5 + kante / 168 + 0.02, 0), (1, 1), (0, 1)])
+        giebel.balken(-80, 16.5, 80, 16.5, dick=7.5, tief=3.0, enden=True)
+
+    # vorn: Tür links unter dem Vordach, Fenster rechts
+    vorn.flaeche(-56, -18, -56, 6, tuer, "tuerbild", aus=0.5)
+    for s in (-58.5, -15.5):
+        vorn.balken(s, -56, s, 12.5, dick=6, tief=3.6)
+    vorn.balken(-61.5, 9, -12.5, 9, dick=6, tief=4.0, enden=True)
+    vorn.balken(-73.5, -18, -61.5, -18, dick=5)
+    vorn.balken(-12, sockel + 3, 73.5, sockel + 3, dick=6.5)
+    vorn.balken(-4, sockel + 6, -4, 12.5, dick=6)
+    for s in (12, 60):
+        vorn.balken(s, sockel + 6, s, 12.5, dick=5.5)
+    vorn.balken(15, -21, 57, -21, dick=5)
+    vorn.balken(17, sockel + 7, 55, -24, dick=4.5, tief=1.6)
+    vorn.balken(17, -24, 55, sockel + 7, dick=4.5, tief=1.9)
+    for s0, s1 in ((-1, 9.2), (62.8, 73.5)):
+        vorn.balken(s0, -10, s1, -10, dick=5)
+    vorn.balken(63.5, 11, 73, -7, dick=4.5)
+    vorn.balken(63.5, sockel + 7, 73, -13, dick=4.5)
+    vorn.fenster(23, 49, -14, 7, scheiben=(2, 3), laeden=7.5, kasten=True)
+
+    # Vordach: Platte mit Ziegeln auf zwei Streben
+    o = vorn.ort
+    s0, s1, yo, yu, weit = -65.0, -9.0, 24.0, 13.5, 17.0
+    h.aussen([o(s0, yo, 0), o(s1, yo, 0), o(s1, yu, weit), o(s0, yu, weit)], (0, 1, -1), ziegel_dunkel, "schindel", schatten=0.6)
+    h.aussen([o(s0, yo - 3, 0), o(s1, yo - 3, 0), o(s1, yu - 3, weit), o(s0, yu - 3, weit)], (0, -1, 0), w, "balken")
+    h.aussen([o(s0, yu, weit), o(s1, yu, weit), o(s1, yu - 3, weit), o(s0, yu - 3, weit)], (0, 0, -1), w, "balken")
+    for s, zu in ((s0, 1), (s1, -1)):
+        h.aussen([o(s, yo, 0), o(s, yu, weit), o(s, yu - 3, weit), o(s, yo - 3, 0)], (zu, 0, 0), w, "balken")
+    for s in (-60.5, -13.5):
+        a, b = np.array([-14.0, 2.0]), np.array([10.5, 14.5])   # (Höhe, Abstand) unten und oben
+        q = np.array([b[1] - a[1], a[0] - b[0]]) / np.linalg.norm(b - a) * 2.0
+        for zu, t0 in ((1, s - 2), (-1, s + 2)):
+            h.aussen([o(t0, *(b + q)), o(t0, *(b - q)), o(t0, *(a - q)), o(t0, *(a + q))], (zu, 0, 0), w, "balken")
+        for v, zu in ((1, 1), (-1, -1)):
+            h.aussen([o(s - 2, *(b + v * q)), o(s + 2, *(b + v * q)), o(s + 2, *(a + v * q)), o(s - 2, *(a + v * q))],
+                np.array(o(0, *(q * zu))) - np.array(o(0, 0, 0)), w, "balken")
+
+    # Giebel vorn: Fenster mit Läden, schräge Streben
+    vorn.fenster(-9, 9, 25, 38.5, scheiben=(2, 2), laeden=9.0)
+    for v in (-1, 1):
+        vorn.balken(v * 25, 20, v * 25, unter(25) - 1, dick=5, tief=2)
+        vorn.balken(*((29, 38, 50, 20.5) if v > 0 else (-50, 20.5, -29, 38)), dick=4.5, tief=1.6)
+    _fass(h, *[vorn.ort(72, 0, 13)[i] for i in (0, 2)], 9.5, 25)
+
+    # hinten: Schornstein aus Bruchstein, daneben Fenster
+    hinten.kasten(14, 46, BODEN, 6, 0, 13, bruchstein, "stein", ohne="u")
+    h.aussen([hinten.ort(14, 6, 13), hinten.ort(46, 6, 13), hinten.ort(40, 17, 11.5), hinten.ort(20, 17, 11.5)][::-1], (0, 1, 1), bruchstein, "stein")
+    hinten.kasten(20, 40, 6, 76, -4, 11.5, bruchstein, "stein", ohne="u")
+    hinten.kasten(17.5, 42.5, 76, 80, -6.5, 14, bruchstein, "stein")
+    hinten.kasten(25, 35, 80, 85, -1, 8, firstziegel, "schindel", ohne="u")
+    # über dem Dach sieht man auch die dem Haus zugewandte Seite
+    for s0, s1, y0, y1, aus, maler, rampe in ((20, 40, 30, 76, -4, bruchstein, "stein"), (17.5, 42.5, 76, 80, -6.5, bruchstein, "stein"), (25, 35, 80, 85, -1, firstziegel, "schindel")):
+        h.aussen([hinten.ort(s0, y1, aus), hinten.ort(s1, y1, aus), hinten.ort(s1, y0, aus), hinten.ort(s0, y0, aus)], (0, 0, -1), maler, rampe)
+    hinten.balken(-73.5, sockel + 3, 14, sockel + 3, dick=6.5)
+    hinten.balken(46, sockel + 3, 73.5, sockel + 3, dick=6.5)
+    for s in (-52, -12):
+        hinten.balken(s, sockel + 6, s, 12.5, dick=5.5)
+    hinten.balken(-49, -21, -15, -21, dick=5)
+    hinten.balken(-73, -14, -55, -14, dick=5)
+    hinten.balken(-72, 11, -56, -10, dick=4.5)
+    hinten.balken(-72, -18, -56, sockel + 7, dick=4.5)
+    hinten.balken(-9, 11, 13, -14, dick=4.5)
+    hinten.balken(50, 11, 72, -16, dick=4.5)
+    hinten.balken(48, -20, 73, -20, dick=5)
+    hinten.balken(-47, sockel + 7, -17, -24, dick=4.5)
+    hinten.fenster(-43, -21, -14, 7, scheiben=(2, 3))
+    for s in (-46, -18, 8):
+        hinten.balken(s, 20, s, unter(s) - 2, dick=5)
+    hinten.balken(-43, 24, -22, 40, dick=4.5)
+
+    # rechte Traufseite: ein breites Fenster mit Läden und Blumen, geneigte Streben wie beim Vorbild
+    for seite in (rechts, links):
+        seite.balken(-73.5, sockel + 3, 73.5, sockel + 3, dick=6.5)
+        seite.balken(-73.5, 13.5, 73.5, 13.5, dick=6.5)
+    for v in (-1, 1):
+        rechts.balken(v * 41, sockel + 6, v * 41, 10, dick=6)
+        a, b = sorted((v * 44, v * 73.5))
+        rechts.balken(a, -17, b, -17, dick=5)
+        rechts.balken(*((50, 10, 61, -14.5) if v > 0 else (-61, -14.5, -50, 10)), dick=5)
+        rechts.balken(*((50, -19.5, 66, sockel + 7) if v > 0 else (-66, sockel + 7, -50, -19.5)), dick=5)
+    rechts.balken(-38, -23, 38, -23, dick=5)
+    for s in (-20, 0, 20):
+        rechts.balken(s, sockel + 6, s, -25.5, dick=4.5)
+    rechts.fenster(-19, 19, -15, 6, scheiben=(4, 3), laeden=16.0, kasten=True)
+
+    # linke Traufseite: zwei kleine Fenster, darunter hängt eine Leiter
+    for m in (-40, 40):
+        for v in (-15, 15):
+            links.balken(m + v, sockel + 6, m + v, 10, dick=5)
+        links.fenster(m - 9, m + 9, -11, 6, scheiben=(2, 2))
+        links.balken(m - 12, -18, m + 12, -18, dick=4.5)
+    links.balken(-22, 9, 0, -20, dick=4.5)
+    links.balken(0, -20, 22, 9, dick=4.5, tief=1.6)
+    links.balken(-22, -20, 22, -20, dick=5, tief=2.0)
+    for y in (-26, -37):
+        links.kasten(-58, 58, y - 1.3, y + 1.3, 3.2, 5.6, balken, "balken")
+    for s in np.linspace(-52, 52, 11):
+        links.kasten(s - 1, s + 1, -36, -27, 3.8, 5.0, balken, "balken", ohne="ou")
+    return h
+
+
+HAEUSER = {"buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b}
 
 
 def main():

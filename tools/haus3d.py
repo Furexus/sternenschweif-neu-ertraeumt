@@ -32,6 +32,8 @@ RAMPEN = {
     "putz": _hex("3c3428 544a3a 6c604c 847660 9c8e76 b0a288 c0b49a d0c6ac dcd4bc e8e2cc f2eedc b89c70 a08458 8a7a50"),
     "stein": _hex("18140f 28221a 383026 484034 585042 685e4e 786c5a 887c68 988c76 a89c86 6c5438 80684a 54583c 404830"),
     "ziegel": _hex("180806 28100a 381610 481c12 582216 682a1a 783220 883c28 984a32 a85c40 5c4424 4c4c24 3c4020 70582c"),
+    "backstein": _hex("140e0a 20160f 2e1e14 3c261a 4a2c1e 583424 663e2a 744a32 84583c 5c5038 726448 483c2a 343420"),
+    "schindel": _hex("120a08 1e100c 2c1810 3a2016 4a281a 583020 683a26 78462e 8a5438 4c4026 5e5030 3c4020 2e3218"),
     "tuer": _hex("100604 1c0a06 2a100a 38160e 461c12 542418 622c1e 703626 804432"),
     "laden": _hex("10140a 1c220e 283014 343e1a 424c22 505a2a 606a34 707a42 848c54"),
     "eisen": _hex("080a0c 14181c 22282c 32383e 444c52 5a6268"),
@@ -157,7 +159,13 @@ def verdeckung(orte: np.ndarray, normale: np.ndarray, drei: np.ndarray, weit=34.
 
 def _verdeckung_einer(auftrag) -> np.ndarray:
     orte, normale, drei, form = auftrag
-    return verdeckung(orte, normale, drei).reshape(form)
+    # in kleinen Kacheln: weniger Speicher, und je Kachel sind nur wenige Dreiecke in Reichweite
+    orte, frei = orte.reshape(*form, 3), np.ones(form)
+    for y in range(0, form[0], 8):
+        for x in range(0, form[1], 8):
+            teil = orte[y:y + 8, x:x + 8]
+            frei[y:y + 8, x:x + 8] = verdeckung(teil.reshape(-1, 3), normale, drei).reshape(teil.shape[:2])
+    return frei
 
 
 class Haus:
@@ -168,6 +176,16 @@ class Haus:
 
     def flaeche(self, a, b, c, d, maler, rampe, **mehr):
         self.flaechen.append(Flaeche((a, b, c, d), maler, rampe, **mehr))
+
+    def aussen(self, ecken, zu, maler, rampe, **mehr):
+        """Fläche, deren Vorderseite nach `zu` zeigt; tauscht dafür links und rechts, wenn nötig"""
+        f = Flaeche(ecken, maler, rampe, **mehr)
+        if f.normale @ np.array(zu, float) < 0:
+            a, b, c, d = ecken
+            if mehr.get("umriss"):
+                mehr["umriss"] = [(1 - u, v) for u, v in mehr["umriss"]][::-1]
+            f = Flaeche((b, a, d, c), maler, rampe, **mehr)
+        self.flaechen.append(f)
 
     def quader(self, ecke0, ecke1, maler, rampe, ohne="", **mehr):
         """Achsenparalleler Quader; `ohne`: Seiten, die niemand sieht (Buchstaben aus nsowtu: -z, +z, +x, -x, oben, unten)"""
