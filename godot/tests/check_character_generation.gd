@@ -377,9 +377,12 @@ func _check_generation_screen() -> void:
 	generation._open_classes()
 	await _frames(3)
 	_expect(generation.get_node("%ClassPicker").visible
-		and generation.get_node("%ClassPicker/Lines/Scroll/Pictures").get_child_count() == first.allowed_classes().size(),
-		"Klassenwahl: nur erlaubte Klassen")
+		and generation.get_node("%ClassPicker/Lines/Scroll/Pictures").get_child_count() == first.nearest_classes().size(),
+		"Klassenwahl: alle Klassen, die noch nicht erlaubten abgedunkelt dahinter")
 	await _shot("classes")
+	generation.get_node("%ClassPicker/Lines/Scroll").scroll_horizontal = 100000
+	await _frames(2)
+	await _shot("classes_end")
 	var chosen: int = first.allowed_classes()[0]
 	if chosen == Hero.HeroClass.MAGE and first.allowed_classes().size() > 1:
 		chosen = first.allowed_classes()[1]
@@ -744,7 +747,18 @@ func _check_step_mode() -> void:
 	generation._slots[generation._current] = HeroCreation.new(HeroFile.decode(kept))
 	generation._refresh()
 	generation._open_classes()
-	await _expect_reason(CharacterGeneration.TEXT_NEAREST, "Klasse")
+	await _frames(3)
+	var class_picker: ClassPicker = generation.get_node("%ClassPicker")
+	_expect(class_picker.visible and class_picker.get_node("%Free").visible, "keine Klasse wählbar: Klassenwahl mit „Klasse frei wählen“")
+	await _shot("classes_none")
+	# echter Klick auf die erste, noch gesperrte Klasse erklärt, was fehlt
+	for pressed in [true, false]:
+		var click := _click(pressed)
+		click.position = Vector2(200, 100)
+		click.global_position = click.position
+		get_viewport().push_input(click, true)
+	await _expect_reason(CharacterGeneration.TEXT_REDISTRIBUTE, "Klasse")
+	_expect(not class_picker.visible and not generation.current().has_class(), "„Werte ändern“ schließt die Klassenwahl")
 	generation.current().hero.attributes["MU"] = 13
 	generation._refresh()
 	var raise: TextureButton = generation.get_node("%GoodGrid").get_node("Raise_MU")

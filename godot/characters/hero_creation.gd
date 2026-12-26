@@ -369,15 +369,15 @@ func class_gap(hero_class: Hero.HeroClass) -> Dictionary[String, int]:
 	return gap
 
 
-## Die Klassen, denen am wenigsten fehlt, beste zuerst
-func nearest_classes(count: int) -> Array[Hero.HeroClass]:
+## Die Klassen, denen am wenigsten fehlt, beste zuerst (`count` 0 = alle)
+func nearest_classes(count := 0) -> Array[Hero.HeroClass]:
 	var distances := {}
 	for hero_class in _all_classes():
 		distances[hero_class] = class_gap(hero_class).values().reduce(func(sum: int, change: int) -> int: return sum + absi(change), 0)
 	var result := _all_classes()
 	result.sort_custom(func(a: Hero.HeroClass, b: Hero.HeroClass) -> bool:
 		return distances[a] < distances[b] or distances[a] == distances[b] and a < b)
-	return result.slice(0, count)
+	return result.slice(0, count) if count > 0 else result
 
 
 ## Klassen, die allein durch Tauschen der Werte wählbar würden: der höchste gute Wert auf die höchste Anforderung usw.,

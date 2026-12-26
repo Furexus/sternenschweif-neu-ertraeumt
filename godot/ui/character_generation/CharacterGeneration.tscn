@@ -475,28 +475,29 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 3
-theme_override_constants/v_separation = -3
+theme_override_constants/v_separation = -1
 columns = 4
 
-[node name="FreePoints" type="Label" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/GoodColumn"]
+[node name="PointsRow" type="Control" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/GoodColumn"]
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FreePoints" type="Label" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/GoodColumn/PointsRow"]
 unique_name_in_owner = true
 visible = false
-layout_mode = 2
+layout_mode = 0
+offset_top = 1.0
 theme_override_colors/font_color = Color(0.949, 0.851, 0.149, 1)
 text = "Noch verfügbare Punkte: 0"
-
-[node name="Spacer" type="Control" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/GoodColumn"]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
 
 [node name="EnergyGrid" type="GridContainer" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/GoodColumn"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 3
-theme_override_constants/v_separation = -3
-columns = 2
+theme_override_constants/v_separation = -1
+columns = 4
 
 [node name="BadColumn" type="VBoxContainer" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns"]
 layout_mode = 2
@@ -514,12 +515,12 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 3
-theme_override_constants/v_separation = -3
+theme_override_constants/v_separation = -1
 columns = 4
 
-[node name="Spacer" type="Control" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/BadColumn"]
+[node name="PointsRow" type="Control" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/BadColumn"]
+custom_minimum_size = Vector2(0, 21)
 layout_mode = 2
-size_flags_vertical = 3
 mouse_filter = 2
 
 [node name="ExtraGrid" type="GridContainer" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper/Columns/BadColumn"]
@@ -527,8 +528,8 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 3
-theme_override_constants/v_separation = -3
-columns = 2
+theme_override_constants/v_separation = -1
+columns = 4
 
 [node name="StartPanel" type="VBoxContainer" parent="Root/Layout/Top/RightColumn/Body/AttributesView/AttrPaper"]
 unique_name_in_owner = true

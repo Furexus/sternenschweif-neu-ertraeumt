@@ -8,7 +8,7 @@
 
 [**⬇ Download**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases/download/v0.9.3.3/Sternenschweif-0.9.3.3.zip) · [Installation](ANLEITUNG.md#installation--step-by-step) · [Guide for veterans](VETERANEN.en.md) · [Report a bug](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇩🇪 Deutsch](README.md)
 
-Version 0.9.3.3 (beta) · Windows · English and German
+Version 0.9.3.4 (beta) · Windows · English and German
 
 </div>
 
@@ -90,7 +90,7 @@ weather, combat, magic, skills, travel and more (spoilers are collapsed).
 - **Modern or original – your choice:** 128 rule switches change individual game mechanics. If you want Star Trail as close
   to 1994 as possible, set them all to “DSA2”.
 
-## Status: version 0.9.3.3 (beta)
+## Status: version 0.9.3.4 (beta)
 
 A bot plays through the main story from start to finish; no human has done so completely yet. Expect bugs, and
 **please report them under [Issues](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues)** – but never attach original game files or `nlt.pck`.

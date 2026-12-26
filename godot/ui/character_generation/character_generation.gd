@@ -55,8 +55,14 @@ const SCHOOL_NAMES := {  # TR
 
 const TEXT_ROLL_FIRST := "Du musst zuerst würfeln, um eine Klasse zu wählen. Nutze dafür den Button „Würfeln“.\n\nOder du wählst die Klasse frei, ohne zu würfeln: Dann setzt der Computer die Eigenschaften passend zur Klasse. Wer selbst würfelt, bekommt meist die besseren Eigenschaftswerte."
 const ROLL_FIRST_OPTIONS := ["Würfeln", "Klasse frei wählen", "Abbrechen"]  # TR
-const TEXT_NO_CLASS_FREE := "\n\nDu kannst die Klasse auch frei wählen; dann setzt der Computer die Eigenschaften neu (meist schlechter als gewürfelt)."
-const NO_CLASS_OPTIONS := ["Okay", "Klasse frei wählen", "Voraussetzungen zeigen"]  # TR
+## Klick auf eine noch nicht erlaubte Klasse der Klassenwahl
+const TEXT_CLASS_LOCKED := "Für %s passen die Werte noch nicht:"
+const TEXT_NEEDS_MORE := "- %s: %d, nötig sind mindestens %d"
+const TEXT_NEEDS_LESS := "- %s: %d, erlaubt sind höchstens %d"
+const TEXT_REDISTRIBUTE := "Verteile die Werte erst noch um. Nutze dafür die Plus- und Minuszeichen bei den guten und schlechten Eigenschaften."
+const TEXT_SWAP_ENOUGH := "Hier genügt schon Tauschen: Zieh einen Wert am Griff links auf eine andere Eigenschaft derselben Art."
+const TEXT_CLASS_FIRST := "Nimm dafür zuerst die gewählte Klasse zurück (Pfeil „Rückgängig“ oben)."
+const CLASS_LOCKED_OPTIONS := ["Werte ändern", "Andere Klasse wählen"]  # TR
 const TEXT_OKAY := "Okay"
 const TEXT_NO_CLASS := "Mit diesen Werten ist keine Klasse wählbar. Würfle erneut oder ändere die Werte."
 const TEXT_REROLL := "Neu würfeln? Alle gewürfelten Werte, die Klasse, Talente und Zauber gehen verloren."
@@ -201,6 +207,8 @@ func _ready() -> void:
 	%ExitButton.pressed.connect(_on_exit)
 	%SubPage.changed.connect(_refresh)
 	%ClassPicker.chosen.connect(_on_class_chosen)
+	%ClassPicker.locked_chosen.connect(_on_class_locked)
+	%ClassPicker.free_requested.connect(_open_free_classes)
 	%ClassPicker.requirements_requested.connect(_show_requirements)
 	%ClassPicker.cancelled.connect(func() -> void:
 		_free_class = false
@@ -338,9 +346,20 @@ func _build_attribute_rows() -> void:
 	for pair in [[I18n.t("Lebensenergie"), "LE"], [I18n.t("Astralenergie"), "AE"]]:
 		%EnergyGrid.add_child(_attribute_label(pair[0], pair[1]))
 		%EnergyGrid.add_child(_value_label("Value_" + pair[1]))
+		_fill_change_columns(%EnergyGrid)
 	for pair in [[I18n.t("Ausdauer"), "stamina"], [I18n.t("Magieresistenz"), "MR"]]:
 		%ExtraGrid.add_child(_attribute_label(pair[0], pair[1]))
 		%ExtraGrid.add_child(_value_label("Value_" + pair[1]))
+		_fill_change_columns(%ExtraGrid)
+
+
+## Leere Felder statt Plus und Minus, damit die Zahlen unter denen der Eigenschaften stehen
+func _fill_change_columns(grid: GridContainer) -> void:
+	for i in 2:
+		var space := Control.new()
+		space.custom_minimum_size = Vector2(9, 9)
+		space.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		grid.add_child(space)
 
 
 func _change_button(abbr: String, raise: bool) -> TextureButton:
@@ -1029,18 +1048,13 @@ func _open_classes() -> void:
 		await _notice(I18n.t(TEXT_SPEND_FIRST) % creation.free_points(), I18n.t(TEXT_OKAY))
 		return
 	var classes := creation.allowed_classes()
-	if classes.is_empty():
-		_busy = true
-		var answer := await Ui.choose(I18n.t(TEXT_NO_CLASS) + "\n\n" + _nearest_text(creation) + I18n.t(TEXT_NO_CLASS_FREE), NO_CLASS_OPTIONS.map(I18n.t))
-		_busy = false
-		if answer == 1:
-			_open_free_classes()
-		elif answer == 2:
-			await _show_requirements()
-		return
+	var locked: Dictionary[int, String] = {}
+	for hero_class in creation.nearest_classes():
+		if not hero_class in classes:
+			locked[hero_class] = "\n".join(_gap_parts(creation, hero_class))
 	_free_class = false
 	_clear_hover()
-	%ClassPicker.show_classes(classes, creation.hero.gender, int(creation.hero.hero_class))
+	%ClassPicker.show_classes(classes, creation.hero.gender, int(creation.hero.hero_class), locked)
 	%ClassPicker.show()
 
 
@@ -1135,12 +1149,41 @@ func _show_change_button(button: TextureButton, allowed: bool, possible: bool, r
 
 ## „Krieger (Mut +1, Jähzorn -2)“
 func _class_gap_text(creation: HeroCreation, hero_class: Hero.HeroClass, short := false) -> String:
+	return "%s (%s)" % [Database.hero_class(hero_class).display_name(creation.hero.gender), ", ".join(_gap_parts(creation, hero_class, short))]
+
+
+## Je fehlendem Wert „Mut +1“
+func _gap_parts(creation: HeroCreation, hero_class: Hero.HeroClass, short := false) -> PackedStringArray:
 	var names := _attribute_names(Character.ATTRIBUTES).merged(_attribute_names(Hero.NEGATIVE_ATTRIBUTES))
 	var parts := PackedStringArray()
 	var gap := creation.class_gap(hero_class)
 	for abbr in gap:
 		parts.append("%s %+d" % [abbr if short else names[abbr], gap[abbr]])
-	return "%s (%s)" % [Database.hero_class(hero_class).display_name(creation.hero.gender), ", ".join(parts)]
+	return parts
+
+
+## Klick auf eine noch nicht erlaubte Klasse: welche Werte wie weit fehlen und wie man sie ändert
+func _on_class_locked(hero_class: int) -> void:
+	var creation := current()
+	if creation == null or _busy:
+		return
+	var names := _attribute_names(Character.ATTRIBUTES).merged(_attribute_names(Hero.NEGATIVE_ATTRIBUTES))
+	var text := I18n.t(TEXT_CLASS_LOCKED) % Database.hero_class(hero_class).display_name(creation.hero.gender)
+	var gap := creation.class_gap(hero_class as Hero.HeroClass)
+	for abbr in gap:
+		var good := gap[abbr] > 0
+		var value: int = creation.hero.base_attribute(abbr) if good else creation.hero.negative_attributes.get(abbr, 0)
+		text += "\n" + I18n.t(TEXT_NEEDS_MORE if good else TEXT_NEEDS_LESS) % [names[abbr], value, value + gap[abbr]]
+	text += "\n\n" + I18n.t(TEXT_REDISTRIBUTE)
+	if creation.has_class():
+		text += " " + I18n.t(TEXT_CLASS_FIRST)
+	elif _swapping_possible() and hero_class in creation.classes_by_swapping():
+		text += "\n\n" + I18n.t(TEXT_SWAP_ENOUGH)
+	_busy = true
+	var answer := await Ui.choose(text, CLASS_LOCKED_OPTIONS.map(I18n.t))
+	_busy = false
+	if answer == 0:
+		%ClassPicker.hide()
 
 
 ## Unter dem Namen, was am nächsten dran ist: in der schmalen Schrift der übrigen Texte (Nutzerwunsch 26.12.2026); passt es

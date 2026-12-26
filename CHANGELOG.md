@@ -5,6 +5,15 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.4] – 2026-12-26
+
+### Geändert
+
+- **Klassenwahl zeigt alle Klassen:** Hinter den wählbaren stehen abgedunkelt alle übrigen, die am besten passende zuerst, jeweils mit den Werten, die noch
+  fehlen. Ein Klick darauf erklärt, was umzuverteilen ist und ob schon Tauschen genügt.
+- **Eigenschaften:** Lebensenergie, Astralenergie, Ausdauer und Magieresistenz stehen direkt unter den Eigenschaften statt am unteren Rand, die Zeilen haben
+  mehr Abstand, und alle Zahlen stehen in einer Linie.
+
 ## [0.9.3.3] – 2026-12-26
 
 ### Neu

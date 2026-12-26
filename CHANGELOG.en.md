@@ -5,6 +5,15 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.4] – 2026-12-26
+
+### Changed
+
+- **Class selection shows all classes:** Behind the available ones, all others appear darkened, the best match first, each with the values that are still
+  missing. Click one to see what to redistribute and whether swapping values is enough.
+- **Attributes:** Life energy, astral energy, endurance and magic resistance are right below the attributes instead of at the bottom edge, the rows have more
+  space, and all numbers line up.
+
 ## [0.9.3.3] – 2026-12-26
 
 ### Added
