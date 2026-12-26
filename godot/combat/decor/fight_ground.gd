@@ -40,6 +40,7 @@ var _view := Rect2(Vector2.ZERO, SIZE)
 var _outer := {}
 var _outer_dim := 1.0
 ## Die gezeigten Felder des Bretts bei erweitertem Bild (manche Bretter haben Felder jenseits des alten Bildausschnitts, die zur Umgebung zählen)
+var _ship := false
 var _board := {}
 
 
@@ -73,7 +74,8 @@ func add(scene: FightScene, entry: Dictionary) -> void:
 
 
 ## Boden außerhalb des Bretts zeichnen (nur Anzeige); mit dem Bereich des Originals wieder nur das Brett
-func set_surroundings(outer: Dictionary, view: Rect2, dim: float, board: Dictionary) -> void:
+func set_surroundings(outer: Dictionary, view: Rect2, dim: float, board: Dictionary, ship := false) -> void:
+	_ship = ship
 	_board = board
 	_outer = outer
 	_view = view
@@ -137,4 +139,8 @@ func _show() -> void:
 	shade.set_shader_parameter(&"snow", 1.0 if snow else 0.0)
 	shade.set_shader_parameter(&"frozen", 1.0 if frozen else 0.0)
 	shade.set_shader_parameter(&"clouds", clouds)
+	shade.set_shader_parameter(&"at_sea", _ship)
+	if _ship:
+		shade.set_shader_parameter(&"hull", FightSurroundings.hull())
+		shade.set_shader_parameter(&"upper", Vector2(FightSurroundings.SHIP_CABIN + 1, FightSurroundings.UPPER))
 	queue_redraw()

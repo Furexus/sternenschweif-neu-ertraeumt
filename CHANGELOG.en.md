@@ -19,6 +19,8 @@ Ready-made packages are available under [Releases](https://github.com/Furexus/st
 
 - **Calmer surroundings:** A few large things and plenty of open ground instead of many small objects; only now and then is there more. If the battlefield
   has many trees, the forest continues all around.
+- **Market square:** The buildings at the edge are closed and furnished, wall ends show stone instead of grey areas, and bushes and rocks cut in half at the
+  edge of the picture are whole again.
 
 ## [0.9.3.2] – 2026-12-25
 

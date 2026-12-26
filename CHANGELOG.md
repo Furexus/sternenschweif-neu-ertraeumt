@@ -19,6 +19,8 @@ Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschwei
 
 - **Ruhigere Umgebung:** Statt vieler kleiner Dinge gibt es wenige große und viel freien Boden, nur manchmal steht mehr herum. Stehen auf dem Kampffeld
   viele Bäume, geht der Wald ringsum weiter.
+- **Marktplatz:** Die Gebäude am Rand sind geschlossen und eingerichtet, Mauerenden zeigen Stein statt grauer Flächen, und am Bildrand halbierte Büsche und
+  Felsen sind wieder ganz.
 
 ## [0.9.3.2] – 2026-12-25
 

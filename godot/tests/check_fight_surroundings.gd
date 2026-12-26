@@ -98,6 +98,36 @@ func _check_ship(scene: FightScene) -> void:
 				_expect(image.get_pixelv(at + Vector2i(int(part.atlas[0]), int(part.atlas[1])) * 8).a < 0.5, "Schiff: Mast oder Segel über Feld %s" % field)
 
 
+## Gebäude am Bildrand: rundum Mauern (oder Brett), kein Haus und keine Dekoration von draußen darin, eingerichtet
+func _check_buildings(number: int, scene: FightScene) -> void:
+	var record: Dictionary = scene.get_meta(FightSurroundings.RECORD)
+	var buildings: Array = record.get("buildings", [])
+	_expect(buildings.size() == (FightSurroundings.BUILDINGS.get(number, []) as Array).size(), "Brett %d: Gebäude geschlossen" % number)
+	var walls := {}
+	for entry: Dictionary in scene.decor_placements:
+		walls[Vector2i(int(entry.x), int(entry.y))] = true
+	for field in scene.object_fields():
+		walls[field] = true
+	for piece: Array in record.pieces:
+		for cell: Array in FightDecor.data().get(piece[0], {}).get("cells", [[0, 0]]) if piece[0] is String else [[0, 0], [1, 0], [0, -1]]:
+			walls[Vector2i(int(piece[1]) + int(cell[0]), int(piece[2]) + int(cell[1]))] = true
+	for building: Array in buildings:
+		var inside := FightSurroundings._rect(building)
+		_expect(Settings.rules.no_new_decorations or scene.decor_placements.any(func(entry: Dictionary) -> bool:
+			return str(entry.name).contains("/highU") and inside.has_point(Vector2i(int(entry.x), int(entry.y)))), "Brett %d: Gebäude ohne Tür" % number)
+		var area := FightSurroundings._rect(building)
+		for x in range(area.position.x, 0):
+			for y in range(area.position.y, area.end.y):
+				if x == area.position.x or y == area.position.y or y == area.end.y - 1:
+					_expect(walls.has(Vector2i(x, y)), "Brett %d: Lücke in der Mauer bei (%d, %d)" % [number, x, y])
+		for house: Array in record.houses:
+			_expect(not area.intersects(Rect2i(int(house[0]) - int(house[2]), int(house[1]), int(house[2]) + 1, int(house[3]) + 1)), "Brett %d: Haus im Gebäude" % number)
+		var allowed: Array = FightSurroundings.BUILDINGS[number].map(func(entry: Array) -> Array: return entry[1].map(func(piece: Array) -> String: return piece[0]))
+		for piece: Array in record.pieces:
+			if area.grow(-1).has_point(Vector2i(int(piece[1]), int(piece[2]))):
+				_expect(allowed.any(func(names: Array) -> bool: return names.has(piece[0])), "Brett %d: %s steht im Gebäude" % [number, piece[0]])
+
+
 func _check_board(number: int) -> void:
 	Settings.rules.no_fight_extension = true
 	GameState.new_game()
@@ -123,6 +153,7 @@ func _check_board(number: int) -> void:
 		await _save("%d_%s" % [number, (RuleOptions.FightBorder.find_key(border) as String).to_lower()])
 	if bool((scene.get_meta(FightSurroundings.RECORD) as Dictionary).get("ship", false)):
 		_check_ship(scene)
+	_check_buildings(number, scene)
 	_check_weather(number, scene)
 	print("Brett %d: %d Stücke Dekoration außerhalb" % [number, tiles.size()])
 	_expect(not Settings.rules.no_new_decorations and not tiles.is_empty() or Settings.rules.no_new_decorations, "Brett %d: Dekoration" % number)

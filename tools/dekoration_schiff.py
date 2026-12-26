@@ -163,9 +163,10 @@ def _(s):
         s.kette([p, (p[0], p[1] - 14, 18 if u == 0 else 60)], 0.6, 0.6, "tau")
 
 
-@schiff("ship_bow", 19, 14, "Reling am Bug", 140, 40, 200, niedrig=True)
+@schiff("ship_bow", 19, 14, "Reling am Bug", 140, 40, 200, 60, niedrig=True)
 def _(s):
     """Bogen von der Ecke hinten links bis zum Bug (Anker): Halbe Breite 18 Felder auf 13 Felder Laenge"""
+    s.boden = -46
     def ort(t):
         return np.array([-0.5 * F - 17.93 * F * math.sin(t * math.pi / 2) ** 0.8, t * 13.5 * F, 0.0])
     n = 66
@@ -180,6 +181,12 @@ def _(s):
         s.quader(m + (0, 0, 20), (laenge + 0.8, 5.4, 2.4), "planke", 0.12, dreh)
         if i % 4 == 0:
             s.quader(p + (0, 0, 9.5), (3.4, 3.4, 19), "planke", 0.06, dreh)
+        # Rumpf unter dem Deck, wo die Bordwand zum Betrachter zeigt; nach unten zieht er ein
+        aussen = np.array([d[1], -d[0], 0.0]) / laenge
+        aussen = aussen if aussen[0] < 0 else -aussen
+        if aussen[0] - aussen[1] > 0.05:
+            for k in range(9):
+                s.quader(m - aussen * (0.4 + (k / 8) ** 1.6 * 9) + (0, 0, -1 - k * 5.0), (laenge + 1.2, 3, 4.7), "planke", -0.02 - 0.03 * k + 0.04 * (k % 2), dreh)
 
 
 @schiff("ship_hatch", 4, 4, "Ladeluke", 48, 48, 60, niedrig=True)

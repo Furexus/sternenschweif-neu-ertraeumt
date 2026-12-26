@@ -72,6 +72,16 @@ const SHIP_DECK := [["ship_mast", Vector2i(7, 24)], ["ship_hatch", Vector2i(2, -
 ## Stücke auf dem Achterdeck
 const SHIP_UPPER := [["ship_wheel", Vector2i(-4, 31)]]
 
+## Gebäude am Rand des Marktplatzes (Kämpfe 157 und 158), deren Mauern der Bildrand des Originals abschneidet: Umriss samt Mauern und feste
+## Einrichtung. Sie werden geschlossen; Zufälliges steht nur draußen (Nutzervorgabe 26.12.2026)
+const MARKET := [
+	[Rect2i(-6, 2, 11, 8), [["fireplace", Vector2i(-5, 5)], ["bookcase_q", Vector2i(-2, 8)], ["wardrobe_q", Vector2i(2, 8)], ["table_q", Vector2i(-1, 6)],
+		["bench_q", Vector2i(-1, 7)], ["bed", Vector2i(-5, 3)], ["desk", Vector2i(2, 5)]]],
+	[Rect2i(-6, 16, 10, 6), [["rack_wine_q", Vector2i(-3, 20)], ["wardrobe_q", Vector2i(1, 20)], ["bed", Vector2i(-5, 18)], ["table_q", Vector2i(-1, 18)],
+		["stool_fallen", Vector2i(1, 18)]]],
+]
+const BUILDINGS := {157: MARKET, 158: MARKET}
+
 ## Bereich in Bildkoordinaten (das Bild des Originals ist 320 × 200 ab 0, 0)
 var _area := Rect2()
 var _rng := RandomNumberGenerator.new()
@@ -144,11 +154,13 @@ func _build(scene: FightScene, area: Rect2, themes: PackedStringArray, texture: 
 	if fresh:
 		_at_sea = background == "shipback"
 		kinds = _ground_kinds(scene, board, outside, _at_sea)
+		if _at_sea and themes.has("ship") and not Settings.rules.no_new_decorations:
+			_record["ship"] = true
 		_record["ground"] = kinds.keys().map(func(field: Vector2i) -> Array: return [field.x, field.y, int(kinds[field])])
 	else:
 		for entry: Array in _record.ground:
 			kinds[Vector2i(int(entry[0]), int(entry[1]))] = int(entry[2])
-	(scene.get_node("%Ground") as FightGround).set_surroundings(kinds, area, dim, board)
+	(scene.get_node("%Ground") as FightGround).set_surroundings(kinds, area, dim, board, bool(_record.get("ship", false)))
 	_add_layers(scene, dim)
 	if fresh:
 		_decorate(scene, board, outside, kinds, themes, background == "landback")
@@ -297,11 +309,12 @@ func _paint_floor(texture: Texture2D, board: Dictionary, outside: Array[Vector2i
 	for field in outside:
 		reach = reach.expand(field)
 	reach = reach.grow(1)
+	var rooms: Array = [_house] + (_record.get("buildings", []) as Array).map(func(numbers: Array) -> Rect2i: return _rect(numbers))
 	var image := Image.create_empty(reach.size.x + 1, reach.size.y + 1, false, Image.FORMAT_RG8)
 	for x in image.get_width():
 		for y in image.get_height():
 			var field := reach.position + Vector2i(x, y)
-			image.set_pixel(x, y, Color(float(board.has(field)), float(joints or _house.has_point(field)), 0))
+			image.set_pixel(x, y, Color(float(board.has(field)), float(joints or rooms.any(func(room: Rect2i) -> bool: return room.has_point(field))), 0))
 	var shade := ShaderMaterial.new()
 	shade.shader = SHADER
 	shade.set_shader_parameter(&"background", texture)
@@ -384,12 +397,17 @@ func _ground_kinds(scene: FightScene, board: Dictionary, outside: Array[Vector2i
 	return kinds
 
 
-## Vorn läuft das Deck zum Bug spitz zu (Form wie `ship_bow` in tools/dekoration_schiff.py), ein halbes Feld bis unter die Reling
+## Umriss des Rumpfs für den Wasserzeichner (`FightGround`)
+static func hull() -> Vector4:
+	return Vector4(SHIP_BACK - 0.5, SHIP_FRONT + 0.5, SHIP_BOW.x - 0.5, SHIP_BOW.y)
+
+
+## Vorn läuft das Deck zum Bug spitz zu (Form wie `ship_bow` in tools/dekoration_schiff.py); nur Felder, die ganz auf dem Deck liegen
 static func _within_bow(field: Vector2i) -> bool:
 	if field.y >= SHIP_BOW.x:
 		return true
 	var along := clampf((field.y - SHIP_BOW.y + 0.5) / 13.5, 0.0, 1.0)
-	return absf(field.x - (SHIP_BACK + SHIP_FRONT) / 2.0) <= 17.9 * pow(sin(along * PI / 2.0), 0.8) + 0.4
+	return absf(field.x - (SHIP_BACK + SHIP_FRONT) / 2.0) <= 17.9 * pow(sin(along * PI / 2.0), 0.8) - 0.5
 
 
 # --- Dekoration ---------------------------------------------------------------------------------------------------------
@@ -441,6 +459,8 @@ func _decorate(scene: FightScene, board: Dictionary, outside: Array[Vector2i], k
 	var indoors := not landscape and _indoors(themes) and not _house.has_area()
 	var town := themes.has("town") or themes.has("market") or _house.has_area()
 	var own := not Settings.rules.no_new_decorations
+	_close_buildings(scene, board, used, own)
+	_complete_objects(scene, board, used)
 	var style := _continue_walls(board, used, indoors)
 	if landscape and not town and Array(themes).any(func(theme: String) -> bool: return theme in FightDecor.NATURE):
 		var flat := board.duplicate()
@@ -451,8 +471,7 @@ func _decorate(scene: FightScene, board: Dictionary, outside: Array[Vector2i], k
 				level.append([field.x, field.y])
 		_record["flat"] = level
 		_relief = FightRelief.new(int(_record.seed), themes, flat, _reach(_rect(_record.area)))
-	if own and themes.has("ship") and _at_sea:
-		_record["ship"] = true
+	if _record.get("ship", false):
 		_build_ship(used)
 	var rooms := {}   # Innenraum des Hauses neben dem Brett
 	if _house.has_area():
@@ -639,6 +658,54 @@ func _find_walls(scene: FightScene) -> void:
 			_walls[FightScene.to_field(cell)] = ["", FightDecor.MASONRY[number][1], FightDecor.MASONRY[number][0]]
 
 
+## Vorgegebene Gebäude (`BUILDINGS`) schließen und einrichten
+func _close_buildings(scene: FightScene, board: Dictionary, used: Dictionary, own: bool) -> void:
+	for entry: Array in BUILDINGS.get(scene.fight_id, []):
+		var area: Rect2i = entry[0]
+		var last := area.end - Vector2i.ONE
+		var known: Array = _walls.get(Vector2i(0, area.position.y), [])
+		if known.is_empty():
+			continue
+		_kind = known[2]
+		_place_wall(known[0], "high", "W", area.position, board, used)
+		for x in range(area.position.x, area.end.x):
+			for y: int in [area.position.y, last.y]:
+				var form := "A" if x == area.position.x and y == last.y else "L"
+				_place_wall(known[0], "high", form, Vector2i(x, y), board, used)
+		for y in range(area.position.y, area.end.y):
+			_place_wall(known[0], "high", "R", Vector2i(area.position.x, y), board, used)
+		if own:
+			for piece: Array in entry[1]:
+				if FightDecor.data().has(piece[0]):
+					_place(piece[0], piece[1], board, used)
+		var around := area.grow(1)
+		for x in range(around.position.x, around.end.x):
+			for y in range(around.position.y, around.end.y):
+				used[Vector2i(x, y)] = true
+		_record["buildings"] = (_record.get("buildings", []) as Array) + [_numbers(area)]
+
+
+## Büsche und Felsen aus zwei Hälften, von denen am Bildrand des Originals nur eine steht: die andere ergänzen
+func _complete_objects(scene: FightScene, board: Dictionary, used: Dictionary) -> void:
+	var layer := scene.get_node("%Objects") as TileMapLayer
+	var numbers := {}
+	for cell in layer.get_used_cells():
+		numbers[FightScene.to_field(cell)] = int(layer.get_cell_tile_data(cell).get_custom_data("fightobj"))
+	for field: Vector2i in numbers:
+		for main: int in FightDecor.GROUPS:
+			var parts: Array = [[main, 0, 0]] + (FightDecor.GROUPS[main][1] as Array)
+			for part: Array in parts:
+				if part[0] != numbers[field] or parts.size() < 2:
+					continue
+				var origin := field - Vector2i(int(part[1]), int(part[2]))
+				for other: Array in parts:
+					var at := origin + Vector2i(int(other[1]), int(other[2]))
+					if not numbers.has(at) and not used.has(at) and not board.has(at):
+						_put_object(int(other[0]), at)
+						_record.pieces.append([int(other[0]), at.x, at.y])
+						used[at] = true
+
+
 ## Mauern, die am Rand des Bretts enden, laufen in derselben Richtung und im selben Stil weiter: unter Tage bis aus dem Bild,
 ## im Haus bis zu seiner Außenwand, im Freien ein Stück. Liefert den Stil (Name eines Wandstils, "" = Wände des Originals)
 func _continue_walls(board: Dictionary, used: Dictionary, indoors: bool) -> String:
@@ -697,7 +764,7 @@ func _place_wall(style: String, height: String, form: String, field: Vector2i, b
 			if not numbers.is_empty() and _place_object([[numbers[posmod(field.x + field.y, numbers.size())], 0, 0]], field, board, used, low_anywhere and size == "low"):
 				return true
 			continue
-		var along := field.x if form in ["L", "T", "E"] else 0 if form in ["V", "A"] else field.y
+		var along := field.x if form in ["L", "T", "E"] else 0 if form in ["V", "A", "W"] else field.y
 		var piece := "%s/%s%s%d" % [style, size, form, posmod(along, FightDecor.WALL_PERIOD)]
 		if FightDecor.data().has(piece) and _place(piece, field, board, used, low_anywhere and size == "low"):
 			return true

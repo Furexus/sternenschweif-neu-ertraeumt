@@ -6,6 +6,9 @@ extends RefCounted
 const NEIGHBOURS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 ## Versuche je Zusatz
 const TRIES := 40
+## Feste Türen: Kampf → erstes von vier Feldern entlang y. Das zweite Gebäude am Marktplatz hätte sonst nie einen Eingang, weil seine
+## Wand nicht in der Teilung des Musters liegt (Nutzervorgabe 26.12.2026)
+const FIXED_DOORS := {157: [Vector2i(4, 4), Vector2i(3, 17)], 158: [Vector2i(4, 4), Vector2i(3, 17)]}
 ## Aussicht auf das erste und das zweite große Motiv (Prozent)
 const GIANT_CHANCES: Array[int] = [40]
 
@@ -197,7 +200,8 @@ func _build_walls() -> void:
 			if FightDecor.MASONRY.has(numbers[field]) and FightDecor.MASONRY[numbers[field]][0] == kind:
 				own[field] = FightDecor.MASONRY[numbers[field]][1]
 		var given: Array = doors if kind == "stone" else []
-		if own.is_empty() or styles.is_empty() or given.is_empty() and _rng.randi_range(1, 100) <= FightDecor.KEEP_WALLS[kind]:
+		var entrances: Array = FIXED_DOORS.get(_scene.fight_id, []) if kind == "stone" else []
+		if own.is_empty() or styles.is_empty() or given.is_empty() and entrances.is_empty() and _rng.randi_range(1, 100) <= FightDecor.KEEP_WALLS[kind]:
 			continue
 		var style := _weighted_wall(styles)
 		for field: Vector2i in given:
@@ -210,6 +214,14 @@ func _build_walls() -> void:
 			_add_open_doors(style)
 		if given.is_empty():
 			_set_doors(own)
+		var fixed := {}   # Feld → Stück der festen Tür
+		for first: Vector2i in entrances:
+			for i in FightDecor.WALL_PERIOD:
+				var part := first + Vector2i(0, i)
+				if own.has(part):
+					fixed[part] = "highU%d" % i
+					_doors[part] = true
+					_flat_used[part + Vector2i(1, 0)] = true
 		var fields := own.keys()
 		fields.sort()
 		for field: Vector2i in fields:
@@ -220,7 +232,7 @@ func _build_walls() -> void:
 			if _doors.has(field):
 				piece = piece.replace("L", "T").replace("R", "U")
 			_styled[field] = style
-			_out.append({"name": "%s/%s%d" % [style, piece, posmod(along, FightDecor.WALL_PERIOD)], "x": field.x, "y": field.y,
+			_out.append({"name": "%s/%s" % [style, fixed.get(field, piece + str(posmod(along, FightDecor.WALL_PERIOD)))], "x": field.x, "y": field.y,
 				"removed": [[numbers[field], field.x, field.y]]})
 
 

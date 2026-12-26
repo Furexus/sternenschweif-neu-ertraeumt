@@ -106,6 +106,12 @@ def bloecke(l, stoff, reihen, je_modul, fuge=0.5, streuung=0.14, vor=0.4, fugens
             t = (l.zufall(r, i % je_modul) - 0.5) * 2 * streuung
             l.kasten(a + fuge / 2, a + lang - fuge / 2, r * hoch + fuge / 2, (r + 1) * hoch - fuge / 2, stoff, t, vor)
             i += 1
+        # Stirnseite am Ende des Laufs: derselbe Stein, ein Block je Lage oder zwei
+        tief = l.hinten - l.vorn
+        teile = [(0, 1)] if tief < lang * 0.8 else [(0, 0.5), (0.5, 1)] if r % 2 else [(0, 0.25), (0.25, 0.75), (0.75, 1)]
+        for k, (u, v) in enumerate(teile):
+            m = l.vorn + tief * (u + v) / 2
+            l.s.quader((l.a1 - 0.4, m, (r + 0.5) * hoch), (1.0, tief * (v - u) - fuge, hoch - fuge), stoff, (l.zufall(r, k, 5) - 0.5) * 2 * streuung)
 
 
 def fenster(l, a, h, breit=9, hoch=11, scheibe="scheibe", rahmen="balken", kreuz=True, laden=None):
@@ -582,9 +588,9 @@ def stuecke(name, stoffe):
             ab(s, -10, 10, (k, 0), "%sE%d" % (q, k))
             s = lauf(True, niedrig, -k - 1, -k)
             ab(s, -10, 10, (0, k), "%sS%d" % (q, k))
-        for ecke in ("V", "A"):
+        for ecke in ("V", "A", "W"):   # vorn, hinten, links
             s = _szene(stoffe, False, niedrig, art)
-            grenzen = ((-1, 0), (-1, 0)) if ecke == "V" else ((0, 1), (0, 1))
+            grenzen = ((-1, 0), (-1, 0)) if ecke == "V" else ((0, 1), (0, 1)) if ecke == "A" else ((0, 1), (-1, 0))
             for quer in (False, True):
                 s.dreh = np.array([[0, -1, 0], [-1, 0, 0], [0, 0, 1.0]]) if quer else np.eye(3)
                 l = Lauf(s, *grenzen[quer], art)

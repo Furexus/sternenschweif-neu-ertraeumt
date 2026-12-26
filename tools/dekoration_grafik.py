@@ -171,7 +171,7 @@ def main():
         for stueck, (b, ecke) in st.items():
             teil = {"cell": [0, 0], "size": [-(-b.width // EINHEIT), -(-b.height // EINHEIT)], "top_left": list(ecke), "frames": 1}
             lagen.append((teil["size"][1], teil["size"][0], [b], teil))
-            neu.append(0)
+            neu.append(3 if "W" in stueck else 0)
             felder = [[0, 0]] + ([[1, 0], [0, -1]] if "A" in stueck else [])
             if stueck[-2] in "OQ" and stueck[-1] in "12":
                 felder = []      # der Durchgang einer offenen Tuer

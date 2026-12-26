@@ -7,6 +7,10 @@ uniform ivec2 corner = ivec2(-1);   // Feld im ersten Bildpunkt von fields
 uniform float outer_dim = 1.0;     // Helligkeit außerhalb des Bretts
 uniform float snow = 0.0;
 uniform float frozen = 0.0;   // Wasser als Eis, Löcher (Art 6) bleiben offen
+// Schiff (FightSurroundings): Umriss des Rumpfs [links x, rechts x, Beginn des Bugs y, Bugspitze y], ringsum offenes Wasser ohne Ufer
+uniform bool at_sea = false;
+uniform vec4 hull = vec4(0.0);
+uniform vec2 upper = vec2(0.0);   // Achterdeck: ab dieser Zeile y, so viele Bildpunkte höher
 uniform float clouds = 0.0;   // Stärke der ziehenden Wolkenschatten
 
 varying vec2 place;
@@ -56,6 +60,23 @@ vec2 stones(vec2 p, float spread) {
 
 vec3 step5(float v, vec3 a, vec3 b, vec3 c, vec3 d, vec3 e) {
 	return v < 0.2 ? a : v < 0.4 ? b : v < 0.6 ? c : v < 0.8 ? d : e;
+}
+
+// Liegt der Bildpunkt mit Brettkoordinaten p auf dem Schiff?
+bool on_ship(vec2 p) {
+	if (p.y >= hull.z) {
+		return p.x >= hull.x && p.x <= hull.y;
+	}
+	if (p.y <= hull.w) {
+		return false;
+	}
+	float along = (p.y - hull.w) / (hull.z - hull.w);
+	return abs(p.x - (hull.x + hull.y) / 2.0) <= (hull.y - hull.x) / 2.0 * pow(sin(along * 1.5707963), 0.8);
+}
+
+vec2 board_of(vec2 px) {
+	vec2 d = px - ORIGIN;
+	return vec2(d.x / 10.0 + d.y / 5.0, d.x / 10.0 - d.y / 5.0) / 2.0;
 }
 
 void vertex() {
@@ -116,6 +137,12 @@ void fragment() {
 			}
 		}
 		float level = wet + (n - 0.5) * 0.16;
+		if (at_sea) {
+			vec2 raised = board_of(px + vec2(0.0, upper.y));
+			bool ship = on_ship(p) || upper.y > 0.0 && raised.y >= upper.x - 0.5 && on_ship(raised);
+			wet = ship ? 0.0 : 1.0;
+			level = wet;
+		}
 		if (wet > 0.02 && level > 0.27) {
 			float t = floor(TIME * 5.0) / 5.0;
 			bool bog = marsh > ford && marsh > wet * 0.5;
