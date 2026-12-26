@@ -6,7 +6,7 @@
 
 ***Sternenschweif – Neu erträumt:* a Godot port of *Realms of Arkania: Star Trail* (Attic, 1994)**
 
-[**⬇ Download**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases/download/v0.9.3.3/Sternenschweif-0.9.3.3.zip) · [Installation](ANLEITUNG.md#installation--step-by-step) · [Guide for veterans](VETERANEN.en.md) · [Report a bug](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇩🇪 Deutsch](README.md)
+[**⬇ Download**](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases/download/v0.9.3.4/Sternenschweif-0.9.3.4.zip) · [Installation](ANLEITUNG.md#installation--step-by-step) · [Guide for veterans](VETERANEN.en.md) · [Report a bug](https://github.com/Furexus/sternenschweif-neu-ertraeumt/issues) · [🇩🇪 Deutsch](README.md)
 
 Version 0.9.3.4 (beta) · Windows · English and German
 
