@@ -26,6 +26,7 @@ Ready-made packages are available under [Releases](https://github.com/Furexus/st
   you can switch right below the die or in the options.
 - **Why does it not work?** If something cannot be raised or shifted, its plus stays visible in grey; click it or hover over it to see the reason.
 - If no class is available, the game shows which one is closest and what is missing, and which ones you could reach just by swapping values.
+- The combat figure selection shows the figures at their original size instead of enlarged.
 - The die in character creation glows until you have rolled.
 - **Market square:** The buildings at the edge are closed and furnished, wall ends show stone instead of grey areas, and bushes and rocks cut in half at the
   edge of the picture are whole again.

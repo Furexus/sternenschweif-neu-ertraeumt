@@ -2,14 +2,14 @@ class_name FigurePicker
 extends PanelContainer
 ## Wahl der Kampffigur in der Charaktererschaffung, aufgebaut wie die Portraitwahl (`PortraitPicker`): zuerst die Figuren der Klasse
 ## und des Geschlechts (divers: beide; ohne Klasse alle Klassen), mit „Alle Figuren anzeigen“ alle, nach Klasse und Geschlecht
-## gefiltert. Gelbe Umrandung unter der Maus (die Figur dreht sich dann), rote um die gewählte. Setzt `Hero.figure`.
+## gefiltert. Die Figuren stehen 1:1 da, nie vergrößert (Nutzerwunsch 26.12.2026). Gelbe Umrandung unter der Maus (die Figur dreht sich dann), rote um die gewählte. Setzt `Hero.figure`.
 
 signal changed
 signal closed
 
 const YELLOW := PortraitPicker.YELLOW
 const RED := PortraitPicker.RED
-const CELL := Vector2(64, 92)
+const CELL := Vector2(64, 64)
 
 var hero: Hero
 var show_all := false
@@ -86,8 +86,6 @@ func _cell(figure_name: String, chosen: bool) -> Panel:
 	cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	cell.set_meta(&"figure", figure_name)
 	var view := FigureView.new()
-	view.zoom = 2
-	view.ground = 12
 	view.figure = FigureCatalog.load_figure(figure_name)
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.set_anchors_preset(Control.PRESET_FULL_RECT)
