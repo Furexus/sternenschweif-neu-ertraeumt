@@ -1,0 +1,106 @@
+extends Node
+## Eigene Häuser (`assets/eigen/buildings/`): Bilder von allen vier Seiten (Spiellicht) und im Spiel neben den Originalen nach
+## screens/house_*.png; prüft Größe (Grundfläche innerhalb des Feldes samt Dachüberstand) und die Umschaltung der
+## Häuserschau. Echtes Rendering. Exitcode 0 = ok.
+##
+##     Godot --path godot res://tests/CheckHouses.tscn
+
+const NEEDS_RENDERING := true
+const HOUSES := ["buergerhaus_a"]
+const SHOT := Vector2i(640, 480)
+## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
+const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
+## Bilder im Spiel: Feld und Blickrichtung in Kvirasim
+const VIEWS := [[Vector2i(10, 10), 2], [Vector2i(11, 9), 2], [Vector2i(16, 13), 2], [Vector2i(13, 13), 1], [Vector2i(17, 13), 2], [Vector2i(12, 14), 3], [Vector2i(9, 7), 2]]
+
+var _errors := 0
+
+
+func _ready() -> void:
+	for house: String in HOUSES:
+		await _studio(house)
+	await _game()
+	print("Fehler: %d" % _errors)
+	get_tree().quit(1 if _errors > 0 else 0)
+
+
+func _studio(house: String) -> void:
+	var mesh: Mesh = load("res://assets/eigen/buildings/%s.obj" % house)
+	var box := mesh.get_aabb()
+	print("%s: %s" % [house, box])
+	_expect(box.position.y >= -60.01 and maxf(absf(box.position.x), absf(box.position.z)) < 104.0 and maxf(box.end.x, box.end.z) < 104.0, house + ": Größe")
+	var view := SubViewport.new()
+	view.size = SHOT
+	view.own_world_3d = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(view)
+	var environment := WorldEnvironment.new()
+	environment.environment = Environment.new()
+	environment.environment.background_mode = Environment.BG_COLOR
+	environment.environment.background_color = Color(0.36, 0.5, 0.74)
+	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.environment.ambient_light_color = Color.WHITE
+	environment.environment.ambient_light_energy = 0.75
+	view.add_child(environment)
+	var light := DirectionalLight3D.new()
+	light.light_energy = 0.45
+	view.add_child(light)
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.scale = Vector3.ONE / 86.0
+	HouseViewer.use_materials(node, true)
+	view.add_child(node)
+	var floor_node := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(14, 14)
+	floor_node.mesh = plane
+	floor_node.position.y = -60.2 / 86.0
+	var ground := StandardMaterial3D.new()
+	ground.albedo_color = Color(0.33, 0.27, 0.2)
+	floor_node.material_override = ground
+	view.add_child(floor_node)
+	var camera := Camera3D.new()
+	camera.fov = 45.0
+	view.add_child(camera)
+	var sheet := Image.create(SHOT.x * 2, SHOT.y * 2, false, Image.FORMAT_RGBA8)
+	var i := 0
+	for side: String in SIDES:
+		var angle := deg_to_rad(SIDES[side])
+		var from := Vector3(sin(angle) * 3.35, 0.75, -cos(angle) * 3.35)
+		camera.look_at_from_position(from, Vector3(0, 0.05, 0))
+		light.look_at_from_position(from.rotated(Vector3.UP, 0.7) + Vector3(0, 2.4, 0), Vector3.ZERO)
+		await _frames(4)
+		var image := view.get_texture().get_image()
+		image.convert(Image.FORMAT_RGBA8)
+		image.save_png("res://../screens/house_%s_%s.png" % [house, side])
+		sheet.blit_rect(image, Rect2i(Vector2i.ZERO, SHOT), Vector2i(i % 2, int(i >= 2)) * SHOT)
+		i += 1
+	sheet.save_png("res://../screens/house_%s.png" % house)
+	view.queue_free()
+
+
+func _game() -> void:
+	var viewer: HouseViewer = load("res://tools/HouseViewer.tscn").instantiate()
+	add_child(viewer)
+	await _frames(25)
+	var houses := 0
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		houses += int(node.has_meta(&"original_house"))
+	_expect(houses > 30, "Häuser in Kvirasim gefunden: %d" % houses)
+	for i in VIEWS.size():
+		SceneRouter.change_mode(&"exploration", {"map": "KVIRASIM", "field": VIEWS[i][0], "facing": VIEWS[i][1]})
+		await _frames(8)
+		for which: int in [HouseViewer.Show.ALL, HouseViewer.Show.ORIGINAL]:
+			viewer.show_only(which)
+			await _frames(3)
+			get_viewport().get_texture().get_image().save_png("res://../screens/house_game_%d_%s.png" % [i, "new" if which == 0 else "original"])
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().process_frame
+
+
+func _expect(ok: bool, text: String) -> void:
+	print(("ok      " if ok else "FEHLER  ") + text)
+	_errors += int(not ok)
