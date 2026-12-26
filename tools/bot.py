@@ -11,6 +11,7 @@ läuft in einem eigenen Godot mit eigenem Benutzerordner und alle laufen gleichz
     python tools/bot.py --alle --neu-laden  # nach jedem Schritt speichern und laden (Protokoll „NACH DEM LADEN ANDERS“)
     python tools/bot.py --alle --regeln off # alle Regelschalter aus (bzw. on = wie das Original)
     python tools/bot.py --umher [BLUT1 …] --seeds 1 2   # Zufallsläufe: die Gruppe irrt auf jeder Karte umher
+    python tools/bot.py --fenster --ungeduldig --orte building town_camp travel --seeds 1 2   # hastig, in Gebäuden, Lager, Reise
     python tools/bot.py --fenster --seeds 1 2 3         # Zufallsläufe über die Fenster (Tasten, Knöpfe, Bildpunkte)
     python tools/bot.py --alle --streng     # ohne Zweitversuch: sonst spielt ein gescheiterter Abschnitt noch einmal mit zwei anderen
                                             # Seeds; gelingen beide, gilt er als „Pech“ (unglückliche Würfel) statt als Fehler
@@ -108,6 +109,9 @@ def zufallslauf(marke, szene, argumente):
     aufruf = [GODOT, "--headless", "--path", str(REPO / "godot"), "res://tests/%s.tscn" % szene, "--",
               "--update-source=" + str(heim / "leer")] + argumente
     return laufe(marke, marke, heim, aufruf, False)
+
+
+ORTE = ["building", "town_camp", "dungeon_camp", "wild_camp", "travel"]
 
 
 def karten():
@@ -223,6 +227,8 @@ def main():
     ap.add_argument("--neu-laden", action="store_true", help="nach jedem Schritt speichern und laden")
     ap.add_argument("--umher", action="store_true", help="statt der Geschichte: je Karte und Seed ein Zufallslauf")
     ap.add_argument("--fenster", action="store_true", help="statt der Geschichte: Zufallsläufe über die Fenster")
+    ap.add_argument("--ungeduldig", action="store_true", help="zu --fenster: Doppelklicks, Tastenstöße, mehrere Eingaben im selben Bild")
+    ap.add_argument("--orte", nargs="+", choices=ORTE, default=[""], help="zu --fenster: Beginn in Gebäuden, im Lager oder auf der Reise")
     ap.add_argument("--schritte", type=int, default=200)
     ap.add_argument("--streng", action="store_true", help="gescheiterte Abschnitte nicht mit anderen Seeds wiederholen")
     a = ap.parse_args()
@@ -239,8 +245,10 @@ def main():
             läufe = [("umher-%s-%d" % (k, s), "CheckBot", ["--random", "--monkey=%d:%d:%s" % (s, a.schritte, k)] + (["--rules=" + a.regeln] if a.regeln else []))
                      for s in seeds for k in (a.namen or karten())]
         else:
-            läufe = [("fenster-%s-%d" % (k, s), "CheckWindowMonkey", ["--seed=%d" % s, "--steps=%d" % a.schritte, "--map=" + k])
-                     for s in seeds for k in (a.namen or ["KVIRASIM"])]
+            läufe = [("-".join(filter(None, ["fenster", k, o, "ungeduldig" if a.ungeduldig else "", str(s)])), "CheckWindowMonkey",
+                      ["--seed=%d" % s, "--steps=%d" % a.schritte, "--map=" + k] + (["--place=" + o] if o else [])
+                      + (["--impatient"] if a.ungeduldig else []))
+                     for s in seeds for k in (a.namen or ["KVIRASIM"]) for o in a.orte]
         return berichte(a.parallel, [lambda l=l: zufallslauf(*l) for l in läufe])
     if a.namen:
         wahl = [x for x in liste if any(x[1] == n or x[3] == n for n in a.namen)]
