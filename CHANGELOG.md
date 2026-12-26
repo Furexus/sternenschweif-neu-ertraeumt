@@ -13,7 +13,7 @@ Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschwei
   erholen sich entsprechend. Bisher brachte eine ruhige Nacht dort nur wenige LE. Kommt ein Dieb, erholt sich niemand, wie im Original.
 - **Praiodan:** Ist er in der Gruppe, hat eine ruhige Nacht im Lager jetzt dieselben Folgen wie im Original.
 - **Spielmenü:** Ein Doppelklick auf „Optionen“ oder Esc während des Seitenwechsels verschiebt die Seiten nicht mehr. Liegt ein Ereignisfenster darunter,
-  schließt Esc das Menü trotzdem.
+  schließt Esc das Menü trotzdem. Würfelfenster erscheinen nicht mehr über dem Menü; das Spiel wartet mit der Probe, bis es geschlossen ist.
 - **Tasten belegen:** Esc bricht die Eingabe ab, statt selbst zugewiesen zu werden.
 - **Schnellladen:** Wer im selben Augenblick die Automap öffnete, konnte danach nichts mehr bedienen.
 - **Heldenerschaffung:** Knöpfe hinter dem Kontextmenü leuchten nicht mehr auf.

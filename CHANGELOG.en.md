@@ -13,7 +13,7 @@ Ready-made packages are available under [Releases](https://github.com/Furexus/st
   recover accordingly. Until now, a quiet night there restored only a few LE. If a thief shows up, nobody recovers, as in the original.
 - **Praiodan:** With him in the party, a quiet night in camp now has the same consequences as in the original.
 - **Game menu:** Double-clicking “Options” or pressing Esc during the page transition no longer displaces the pages. Esc now closes the menu even if an event
-  window is waiting below it.
+  window is waiting below it. Dice windows no longer appear on top of the menu; the game holds the check until the menu is closed.
 - **Key bindings:** Esc cancels the input instead of being assigned itself.
 - **Quick load:** Opening the automap at the very same moment could leave the game unresponsive.
 - **Character creation:** Buttons behind the context menu no longer light up.

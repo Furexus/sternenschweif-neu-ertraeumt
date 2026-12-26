@@ -34,6 +34,7 @@ func _ready() -> void:
 	await _menu_question()
 	await _menu_slide()
 	await _menu_over_event()
+	await _menu_over_checks()
 	await _dead_automap()
 	await _creation_context_menu()
 	await _pause()
@@ -415,6 +416,59 @@ func _menu_over_event() -> void:
 	_button(Vector2(2, 2), false, MOUSE_BUTTON_RIGHT)
 	await _frames(4)
 	Ui.close_windows()
+	await _frames(3)
+
+
+func _dice_windows() -> int:
+	return Ui.get_children().filter(func(node: Node) -> bool:
+		return node is DiceWindow and (node as Control).visible and not node.is_queued_for_deletion()).size()
+
+
+## F175: Würfelfenster einer Probe liegen nie über dem Spielmenü, der Ablauf wartet darauf
+func _menu_over_checks() -> void:
+	print("Spielmenü und Proben")
+	var menu := _main.get_node("GameMenu") as GameMenu
+	var values: Array[int] = [3, 4, 5]
+	var entries := []
+	for i in 6:
+		entries.append({"title": "Probe %d" % i, "values": values, "success": true})
+	for started_before: bool in [false, true]:
+		var done := [false]
+		var run := func() -> void:
+			await Ui.check_rolls(entries, 20, "top_left", false)
+			done[0] = true
+		if started_before:
+			run.call()
+			await _frames(3)
+			_expect(_dice_windows() == 6, "sechs Würfelfenster vor dem Öffnen des Menüs")
+		menu.open()
+		if not started_before:
+			run.call()
+		await get_tree().create_timer(5.0).timeout
+		_expect(_dice_windows() == 0 and not done[0], "Probe %s dem Menü: nichts darüber, der Ablauf wartet"
+			% ("vor" if started_before else "unter"))
+		menu.close()
+		await _frames(3)
+		_expect(_dice_windows() == 6 or done[0], "nach dem Menü geht es weiter")
+		if not done[0]:
+			await get_tree().create_timer(5.0).timeout
+		_expect(done[0] and _dice_windows() == 0, "Probe zu Ende")
+	# Ausstehende Proben: die Rückfrage des Menüs würfelt sie nicht aus
+	var saved := Settings.check_dice
+	Settings.check_dice = true
+	Ui._pending_checks.append({"title": "Probe", "values": values, "success": true})
+	menu.open()
+	var ask := func() -> void: await Ui.confirm("Wirklich?")
+	ask.call()
+	await _frames(5)
+	_expect(_dice_windows() == 0 and Ui.window_above_menu() and Ui._pending_checks.size() == 1,
+		"Rückfrage des Menüs: gleich da, ausstehende Proben warten")
+	_button(Vector2(2, 2), true, MOUSE_BUTTON_RIGHT)
+	_button(Vector2(2, 2), false, MOUSE_BUTTON_RIGHT)
+	await _frames(4)
+	Ui._pending_checks.clear()
+	Settings.check_dice = saved
+	menu.close()
 	await _frames(3)
 
 

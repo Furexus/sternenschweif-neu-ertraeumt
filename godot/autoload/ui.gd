@@ -154,9 +154,10 @@ func _on_checked(entry: Dictionary) -> void:
 		"success": _shown_source.succeeded(entry.result)})
 
 
-## Gesammelte Proben würfeln (Optionen `Settings.check_dice`, `check_dice_sound`); die Fenster rufen das selbst
+## Gesammelte Proben würfeln (Optionen `Settings.check_dice`, `check_dice_sound`); die Fenster rufen das selbst. Eine
+## Rückfrage des Spielmenüs würfelt sie nicht aus, sie warten auf das nächste Fenster des Spiels (F175)
 func flush_checks() -> void:
-	if _pending_checks.is_empty():
+	if _pending_checks.is_empty() or _menu_open:
 		return
 	var entries := _pending_checks.duplicate()
 	_pending_checks.clear()
@@ -494,9 +495,18 @@ func close_windows() -> void:
 ## Solange das Spielmenü offen ist, sind die Fenster darunter (Ereignis, Gespräch, Liste …) nicht zu sehen: Sie lägen sonst
 ## über dem Menü und fingen seine Klicks (F106)
 var _hidden_windows: Array[Node] = []
+## Solange das Spielmenü offen ist, beginnen keine Proben, und eine laufende gibt den Ablauf erst danach frei (F175)
+var _menu_open := false
+signal _menu_closed
+
+
+func _wait_for_menu() -> void:
+	while _menu_open:
+		await _menu_closed
 
 
 func hide_windows() -> void:
+	_menu_open = true
 	for child in get_children():
 		if child != _fade and (child is CanvasItem or child is CanvasLayer) and child.get(&"visible"):
 			child.set(&"visible", false)
@@ -516,6 +526,8 @@ func show_windows() -> void:
 		if is_instance_valid(child) and not (child as Node).is_queued_for_deletion():
 			(child as Node).set(&"visible", true)
 	_hidden_windows.clear()
+	_menu_open = false
+	_menu_closed.emit()
 
 
 ## Kontextmenüs und reine Hinweise (`DISMISSABLE`) ohne Wahl schließen, z. B. wenn der Spieler ins Inventar wechselt
@@ -553,6 +565,7 @@ func close_dialog_talk(talk: DialogTalk) -> void:
 ## 3D-Ansicht (`corner`, `CORNERS`), Titel, die gewürfelten Augen, danach „geschafft!“ bzw. „nicht
 ## geschafft!“
 func check_roll(title: String, sides: int, values: Array[int], success: bool, corner: String, sound := true) -> void:
+	await _wait_for_menu()
 	var window: DiceWindow = DICE_WINDOW.instantiate()
 	add_child(window)
 	window.roll_sound = sound
@@ -562,13 +575,16 @@ func check_roll(title: String, sides: int, values: Array[int], success: bool, co
 	await window.roll(sides, values)
 	await window.show_result(I18n.t(TEXT_CHECK_SUCCESS) if success else I18n.t(TEXT_CHECK_FAILURE), DiceWindow.check_style(success))
 	await get_tree().create_timer(CHECK_HOLD_SECONDS).timeout
-	window.queue_free()
+	await _wait_for_menu()
+	if is_instance_valid(window):   # beim Laden schon geschlossen
+		window.queue_free()
 
 
 ## Mehrere Proben zugleich (`EventUi.show_checks`): je Eintrag {"title", "values", "success"} ein Würfelfenster,
 ## alle würfeln gleichzeitig; von der Ecke aus nebeneinander und untereinander. Die Fenster werden so klein
 ## gebaut, dass alle in die 3D-Ansicht passen (die Schrift bleibt in Originalgröße).
 func check_rolls(entries: Array, sides: int, corner: String, sound := true) -> void:
+	await _wait_for_menu()
 	var windows: Array[DiceWindow] = []
 	for i in entries.size():
 		var window: DiceWindow = DICE_WINDOW.instantiate()
@@ -614,8 +630,10 @@ func check_rolls(entries: Array, sides: int, corner: String, sound := true) -> v
 			await windows[i].show_result(I18n.t(TEXT_CHECK_SUCCESS) if entries[i].success else I18n.t(TEXT_CHECK_FAILURE),
 				DiceWindow.check_style(entries[i].success))
 	await get_tree().create_timer(CHECK_HOLD_SECONDS).timeout
-	for window in windows:
-		window.queue_free()
+	await _wait_for_menu()
+	for window: Variant in windows:
+		if is_instance_valid(window):
+			(window as DiceWindow).queue_free()
 
 
 ## Kurzer Hinweis in einer Ecke der 3D-Ansicht (z. B. „Verdeckte Probe“), blendet sich wieder aus
