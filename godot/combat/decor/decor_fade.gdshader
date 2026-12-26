@@ -1,6 +1,6 @@
 shader_type canvas_item;
 // Objekte und Dekoration werden um verdeckte Figuren herum durchsichtig (`DecorFade`), mit weichem Rand. Je Kachel steckt
-// die Zeile ihres Fußpunkts im Atlas in COLOR.r (1/1024): Nur was vor der Figur steht, weicht zurück.
+// die Zeile ihres Fußpunkts im Atlas in COLOR.r (1/1024) und COLOR.g (volle 1024, Achtel): Nur was vor der Figur steht, weicht zurück.
 
 const int MOST = 24;
 uniform int count = 0;
@@ -17,7 +17,7 @@ varying flat float unit;
 varying vec2 world;
 
 void vertex() {
-	foot_row = COLOR.r * 1024.0;
+	foot_row = COLOR.r * 1024.0 + round(COLOR.g * 8.0) * 1024.0;
 	unit = length(MODEL_MATRIX[1].xy);
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }

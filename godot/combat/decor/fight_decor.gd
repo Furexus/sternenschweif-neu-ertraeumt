@@ -77,6 +77,10 @@ const KEEP_WALLS := {"stone": 25, "thin": 15}
 ## Platzhalter-Namen des Bodens in `decor_placements`: "~water" … (`FightGround.NAMES`), Felder unter "fields"
 const GROUND := "~"
 
+## Stand der Verteilung (`FightScene.decor_version`): Feste Bretter aus einer älteren Einrichtung der Originaldaten werden beim
+## Kampfbeginn so neu verteilt, wie der heutige Bau der Szenen es täte. 2 = große Motive
+const VERSION := 2
+
 ## Themen unter einem Dach
 const INDOORS: Array[String] = ["house", "tavern", "prison", "office", "temple", "mine", "cave", "castle"]
 
@@ -149,8 +153,8 @@ static func setup(scene: FightScene, map_name: String, travel_landscape: String,
 		# Ereignisse mit festen Plätzen sind feste Kämpfe: jedes Mal dieselbe Verteilung
 		var number := randi() if scene.shuffle_decor or scene.has_meta(&"plan") else hash([scene.fight_id, place])
 		apply(scene, plan(scene, themes, number, place, snow, dry))
-	elif not scene.decor_placements.is_empty() and (snow or dry and has_water(scene.decor_placements)):
-		# feste Bretter: mit Schnee bzw. ohne Wasser (A129) neu verteilt, immer gleich
+	elif not scene.decor_placements.is_empty() and (snow or dry and has_water(scene.decor_placements) or scene.decor_version < VERSION):
+		# feste Bretter: mit Schnee, ohne Wasser (A129) bzw. aus älteren Spieldaten neu verteilt, immer gleich
 		clear(scene)
 		apply(scene, plan(scene, themes, scene.fight_id, board(scene.fight_id).get("place", []), snow, dry))
 	_freeze(scene, winter)

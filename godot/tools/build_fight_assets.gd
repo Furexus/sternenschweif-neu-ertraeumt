@@ -258,6 +258,7 @@ func _build_fight(fight: Dictionary, board: TileSet, floor_set: TileSet, objects
 	var decor := FightDecor.board(int(fight.nr))
 	root.decor_themes = PackedStringArray(decor.get("themes", []))
 	root.shuffle_decor = decor.get("shuffle", false)
+	root.decor_version = FightDecor.VERSION
 	if not decor.is_empty() and not decor.get("none", false):
 		FightDecor.apply(root, FightDecor.plan(root, root.decor_themes, int(fight.nr), decor.get("place", [])))
 	var packed := PackedScene.new()

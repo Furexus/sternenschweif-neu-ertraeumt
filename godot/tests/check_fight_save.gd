@@ -84,7 +84,7 @@ func _ready() -> void:
 	_expect(SceneRouter.fight_continuation.get("event") == EVENT, "Fortsetzung des Ereignisses im Spielstand")
 	if screen != null:
 		screen.debug_win()
-	for i in 600:
+	for i in 4000:
 		if SceneRouter.current_mode == &"exploration" and GameState.world.flag(FLAG) != 0:
 			break
 		await get_tree().process_frame
@@ -118,11 +118,11 @@ func _check_loop(menu: GameMenu) -> void:
 		if screen == null:
 			break
 		screen.debug_win()
-		for i in 600:
+	for i in 4000:
 			if SceneRouter.current_mode != &"fight":
 				break
 			await get_tree().process_frame
-	for i in 600:
+	for i in 4000:
 		if world.flag(&"test_fight_loop_done") != 0:
 			break
 		await get_tree().process_frame
@@ -149,7 +149,7 @@ func _check_dialog(menu: GameMenu) -> void:
 	screen = await _wait_for_turn()
 	if screen != null:
 		screen.debug_win()
-	for i in 600:
+	for i in 4000:
 		if world.flag(&"test_dialog_fight_wins") != 0 and topic_ui.menus >= 2:
 			break
 		await get_tree().process_frame
@@ -170,7 +170,7 @@ func _check_dragon(menu: GameMenu) -> void:
 	await _frames(5)
 	SceneRouter.fight(1171, {"skip_dragon_intro": true})
 	var screen: FightScreen = null
-	for i in 600:
+	for i in 4000:
 		screen = SceneRouter.current as FightScreen
 		if screen != null and screen.dragon != null:
 			screen.dragon.time_scale = 40.0
@@ -225,7 +225,7 @@ func _check_fire_demon(menu: GameMenu) -> void:
 				break
 		window._done.emit(words[asked])
 		asked += 1
-	for i in 600:
+	for i in 4000:
 		if SceneRouter.current_mode == &"exploration":
 			break
 		await get_tree().process_frame

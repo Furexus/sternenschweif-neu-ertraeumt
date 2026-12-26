@@ -71,6 +71,7 @@ class Szene:
         self.ton = np.zeros(n)
         self.dreh = np.eye(3)
         self.ort = np.zeros(3)
+        self.boden = -0.7   # nichts darunter (Bordwaende reichen tiefer)
         self.deckel = None  # Hoehe, in der alles abgeschnitten wird (niedrige Mauern)
         self.schnee = False
         self.bewuchs = None  # (Stoff, wie flach die Flaeche sein muss, Anteil): Moos oder Gras auf der Oberseite
@@ -91,7 +92,7 @@ class Szene:
 
     def _setzen(self, feld, grund, k, n, treffer, stoff, heller, muster):
         vorn = treffer & (k > self.tiefe[feld])
-        vorn &= grund[..., 2] + k * ZUR_KAMERA[2] > -0.7  # nichts unter dem Boden
+        vorn &= grund[..., 2] + k * ZUR_KAMERA[2] > self.boden
         if self.deckel is not None:
             vorn &= grund[..., 2] + k * ZUR_KAMERA[2] < self.deckel + 0.2
         if not vorn.any():
@@ -199,6 +200,40 @@ class Szene:
         d = [(r + r2) / 2 / l] * seiten + [hoehe / 2] * 2
         R = np.eye(3) if dreh is None else dreh
         self.konvex(np.asarray(fuss, float) + R @ np.array([0, 0, hoehe / 2]), n, d, stoff, heller, dreh, muster)
+
+    def gelaende(self, hoehe, x0, x1, y0, y1, oben, stoff, hang=None, steil=0.62, muster=None, heller=0.0):
+        """Huegel, Haenge, Mulden: `hoehe(a, b)` (Felder gleicher Form) ueber dem Rechteck x0..x1 / y0..y1, hoechstens `oben`
+        hoch. Wo die Flaeche steiler ist als `steil` (Normale nach oben), liegt der Stoff `hang`."""
+        fein = 0.5
+        ga, gb = np.meshgrid(np.arange(x0, x1 + fein, fein), np.arange(y0, y1 + fein, fein), indexing="ij")
+        karte = np.maximum(hoehe(ga, gb), 0.0)
+        da, db = np.gradient(karte, fein)
+        ecken = np.array([[a, b, h] for a in (x0, x1) for b in (y0, y1) for h in (0, oben)], float)
+        k = self._kasten(ecken @ self.dreh.T + self.ort, 1)
+        if k is None:
+            return
+        feld, grund = k
+        g = (grund - self.ort) @ self.dreh   # Rechnen im gedrehten Modell
+        d = ZUR_KAMERA @ self.dreh
+        form = g.shape[:2]
+        treffer, kk = np.zeros(form, bool), np.full(form, -1e9)
+        n = np.zeros(form + (3,))
+        for h in np.arange(oben, 0.4, -0.3):
+            t = (h - g[..., 2]) / d[2]
+            ia = np.rint((g[..., 0] + t * d[0] - x0) / fein).astype(int)
+            ib = np.rint((g[..., 1] + t * d[1] - y0) / fein).astype(int)
+            drin = ~treffer & (ia >= 0) & (ib >= 0) & (ia < karte.shape[0]) & (ib < karte.shape[1])
+            ia, ib = np.where(drin, ia, 0), np.where(drin, ib, 0)
+            neu = drin & (karte[ia, ib] >= h)
+            kk[neu] = t[neu]
+            n[neu] = np.stack([-da[ia, ib][neu], -db[ia, ib][neu], np.ones(neu.sum())], -1)
+            treffer |= neu
+        n = n / (np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9)
+        schroff = treffer & (n[..., 2] < steil) if hang else np.zeros(form, bool)
+        n = n @ self.dreh.T
+        self._setzen(feld, grund, kk, n, treffer & ~schroff, stoff, heller, muster)
+        if hang:
+            self._setzen(feld, grund, kk, n, schroff, hang, heller, muster)
 
     def fels(self, mitte, masse, stoff="fels", heller=0.0, kanten=16, samen=None):
         """Brocken mit Bruchflaechen; Masse = halbe Achsen"""

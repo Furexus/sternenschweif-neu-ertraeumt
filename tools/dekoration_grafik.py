@@ -20,6 +20,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import dekoration_modelle as M
+import dekoration_riesen as R
+import dekoration_schiff as S
 import dekoration_stuecke as T
 import dekoration_waende as W
 from dekor3d import Szene
@@ -32,7 +34,7 @@ THEMEN = {"wald": "forest", "steppe": "steppe", "aue": "river_meadow", "gebirge"
           "lager": "camp", "friedhof": "graveyard", "burg": "castle", "tempel": "temple", "mine": "mine", "hoehle": "cave",
           "kerker": "prison", "gruft": "crypt", "schiff": "ship"}
 KLASSEN = {"baum": "tree", "gross": "large", "paar": "pair", "stein": "rock", "strauch": "shrub", "dickicht": "thicket",
-           "zusatz": "extra", "flach": "flat", "wand": "wall"}
+           "zusatz": "extra", "flach": "flat", "wand": "wall", "riese": "giant"}
 SPALTEN = 128  # Atlasbreite in Einheiten
 
 
@@ -59,7 +61,7 @@ def stuecke(d, bilder, ecke):
     """[(Feld, Bilder, Ecke zum Fusspunkt des Felds)]"""
     f = d["felder"]
     xs, ys = [x for x, y in f], [y for x, y in f]
-    if not f or d["klasse"] not in ("zusatz",) or max(max(xs) - min(xs), max(ys) - min(ys)) < 2:
+    if not f or d["klasse"] not in ("zusatz", "riese") or max(max(xs) - min(xs), max(ys) - min(ys)) < 2:
         return [((0, 0), bilder, ecke)]
     felder = [(x, 0) for x in range(min(xs), 0)] + [(0, 0)] + [(0, y) for y in range(1, max(ys) + 1)]
     out = []
@@ -130,8 +132,11 @@ def main():
     namen = [n for n in M.LISTE if not a.nur or any(n == t or n == t + "_q" or (t.endswith("*") and n.startswith(t[:-1])) for t in a.nur.split(","))]
     with ProcessPoolExecutor(max_workers=10) as pool:
         erg = {}
-        rechne = lambda: list(pool.map(zeichnen, namen))
-        for n, b, e, rand in rechne() if a.nur else gemerkt("stuecke", ("dekoration_modelle.py", "dekoration_stuecke.py"), rechne):
+        rechne = lambda welche: list(pool.map(zeichnen, welche))
+        modelle = ("dekoration_modelle.py", "dekoration_stuecke.py")
+        for n, b, e, rand in rechne(namen) if a.nur else gemerkt("stuecke", modelle, lambda: rechne([n for n in namen if n not in R.NAMEN | S.NAMEN])) \
+                + gemerkt("riesen", modelle + ("dekoration_riesen.py",), lambda: rechne([n for n in namen if n in R.NAMEN])) \
+                + gemerkt("schiff", modelle + ("dekoration_riesen.py", "dekoration_schiff.py"), lambda: rechne([n for n in namen if n in S.NAMEN])):
             erg[n] = (n, b, e)
             if rand:
                 print("Achtung, am Rand abgeschnitten:", n)
@@ -140,7 +145,7 @@ def main():
         bogen(namen, a.bogen, erg)
         return
     ZIEL.mkdir(parents=True, exist_ok=True)
-    daten, lagen = {}, []
+    daten, lagen, neu = {}, [], []
     for n in namen:
         d = M.LISTE[n]
         teile = []
@@ -150,8 +155,11 @@ def main():
             teil = {"cell": list(feld), "size": [gw, gh], "top_left": list(ecke), "frames": len(bilder)}
             teile.append(teil)
             lagen.append((gh, gw * len(bilder), bilder, teil))
+            neu.append(1 if n in R.NAMEN else 2 if n in S.NAMEN else 0)
         daten[n] = {"title": d["titel"], "class": KLASSEN[d["klasse"]], "themes": [THEMEN[t] for t in d["themen"]], "cells": [list(c) for c in d["felder"]],
                     "low": d["niedrig"], "dense": d["dicht"], "weight": d["gewicht"], "enemies": d["gegner"], "parts": teile}
+        if d["klasse"] == "riese":
+            daten[n]["board"] = d.get("brett", False)
         if n.removesuffix("_q") in T.WAND:
             daten[n]["wall"] = T.WAND[n.removesuffix("_q")]
     # Mauerstuecke: "<stil>/<high|low><Form><Lage>"
@@ -163,16 +171,20 @@ def main():
         for stueck, (b, ecke) in st.items():
             teil = {"cell": [0, 0], "size": [-(-b.width // EINHEIT), -(-b.height // EINHEIT)], "top_left": list(ecke), "frames": 1}
             lagen.append((teil["size"][1], teil["size"][0], [b], teil))
+            neu.append(0)
             felder = [[0, 0]] + ([[1, 0], [0, -1]] if "A" in stueck else [])
             if stueck[-2] in "OQ" and stueck[-1] in "12":
                 felder = []      # der Durchgang einer offenen Tuer
             # auch niedrige Mauern sperren die Sicht (wie im Original)
             daten[stil + "/" + stueck] = {"title": w["titel"], "class": "masonry", "themes": [], "cells": felder, "low": False,
                                           "dense": True, "weight": 0, "enemies": [], "parts": [teil]}
-    # Regale, hohe Stuecke zuerst
+    # Regale, hohe Stuecke zuerst. Die grossen Motive stehen geschlossen darunter: So behalten alle aelteren ihren Platz im
+    # Atlas, auf den Kampfszenen frueherer Einrichtungen verweisen
     x = y = hoch = 0
-    for gh, gw, bilder, teil in sorted(lagen, key=lambda t: (-t[0], -t[1])):
-        if x + gw > SPALTEN:
+    vorher = 0
+    for spaeter, gh, gw, bilder, teil in sorted(((s,) + l for s, l in zip(neu, lagen)), key=lambda t: (t[0], -t[1], -t[2])):
+        if x + gw > SPALTEN or spaeter != vorher:
+            vorher = spaeter
             x, y, hoch = 0, y + hoch, 0
         teil["atlas"] = [x, y]
         teil["_b"] = bilder

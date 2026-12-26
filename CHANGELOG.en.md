@@ -5,6 +5,21 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.3] – 2026-12-26
+
+### Added
+
+- **A whole ship:** The fight on board now takes place on a proper ship with bow, hull, mast and sail, dinghy, cargo hatch, ballistas, cabin and
+  quarterdeck. Mast and sail stand behind the battlefield and never cover a figure.
+- **Terrain around the battlefield:** Rock ledges, slopes and meadows run through the landscape in free shapes.
+- **Large scenery:** rock massifs, groves, lakes, ruins, a stone circle and the skeleton of a giant beast. Some of the smaller ones also stand on the
+  battlefields themselves.
+
+### Changed
+
+- **Calmer surroundings:** A few large things and plenty of open ground instead of many small objects; only now and then is there more. If the battlefield
+  has many trees, the forest continues all around.
+
 ## [0.9.3.2] – 2026-12-25
 
 ### New

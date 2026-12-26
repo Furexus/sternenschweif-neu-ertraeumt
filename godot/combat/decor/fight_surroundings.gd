@@ -14,18 +14,33 @@ extends Node2D
 
 const NAME := "Surroundings"
 ## Meta der Kampfszene mit der fertigen Umgebung: {seed, area [x, y, b, h], board [[x, y], …], ground [[x, y, Kind], …], house
-## [x, y, b, h], pieces [[Name oder FIGHTOBJ-Nummer, x, y], …], houses [[x, y, Breite, Tiefe, Zufallszahl], …]}
+## [x, y, b, h], flat [[x, y], …] (Felder außerhalb des Bretts, die eben bleiben; nur mit Gelände), pieces [[Name oder FIGHTOBJ-Nummer, x, y], …], houses [[x, y, Breite, Tiefe, Zufallszahl], …]}
 const RECORD := &"surroundings"
 ## So viel wird mindestens verteilt (das übliche Kampfbild)
 const USUAL_AREA := Rect2(-165, -115, 650, 320)
 const TILE_SHADER := preload("res://combat/decor/surrounding_tiles.gdshader")
 const SHADER := preload("res://combat/decor/fight_surroundings.gdshader")
+const LUT_PATH := "res://assets/nlt/ui/palettes/ALL_lut.png"
 const LINE_COLOR := Color(0.85, 0.08, 0.05)
 const DIM := 0.5
 ## Hintergründe mit Fugen, die auch außerhalb weiterlaufen
 const JOINTS: Array[String] = ["dungback", "shipback"]
-## Chance je freiem Feld (Prozent) und Klasse; Bäume richten sich nach dem Thema
-const CHANCES := {"tree": 3.0, "large": 1.6, "pair": 1.2, "rock": 1.4, "shrub": 5.0, "thicket": 0.8, "flat": 3.0, "extra": 1.6}
+## Chance je freiem Feld (Prozent) und Klasse; Bäume richten sich nach dem Thema. In der Landschaft gilt sie nur in Gruppen
+## (`_density`), dazwischen bleibt es offen: wenige große Formen statt vieler kleiner (Rückmeldung eines Testers, 26.12.2026). Alles mal
+## `fullness`: Meist ist ringsum flacher, leerer Boden wie auf dem Brett, nur ab und zu steht viel (Nutzervorgabe 26.12.2026)
+const CHANCES := {"tree": 3.0, "large": 1.4, "pair": 0.8, "rock": 0.8, "shrub": 3.6, "thicket": 1.0, "flat": 2.0, "extra": 1.6}
+## Große Motive in der Landschaft: [mindestens so viele Felder, höchstens so viele Stücke], das Größte zuerst
+const GIANTS := [[25, 3], [9, 5], [4, 2]]
+const GIANTS_INDOORS := [[4, 5]]
+const GIANTS_TOWN := [[4, 3]]
+## Baum des Originals (FIGHTOBJ) und Zahl der Bäume auf dem Brett, ab der ringsum dichter Wald steht
+const TREE := 86
+const TREES_FOR_WOOD := 7.0
+## Abstand zwischen zwei großen Motiven und Versuche je Stück
+const GIANT_GAP := 3
+const GIANT_TRIES := 40
+## So dicht steht Kleines zwischen den Gruppen (Anteil der Chance)
+const OPEN_DENSITY := 0.05
 const TREES := {"forest": 9.0, "river_meadow": 3.5, "mountain": 3.0, "swamp": 3.5, "steppe": 0.8}
 const INDOOR_EXTRA := 5.0
 ## In der Landschaft stehen Wagen, Wegweiser und dergleichen nur vereinzelt
@@ -41,8 +56,21 @@ const WALL_LENGTH := Vector2i(5, 10)
 const HOUSES := 9
 ## Breite der Straßen um das Haus, in dem gekämpft wird
 const STREET := 3
-## Felder Deck rings um das Brett auf dem Schiff, dahinter Wasser
+## Felder Deck rings um das Brett auf dem Schiff, dahinter Wasser (nur ohne eigene Dekorationen)
 const DECK := 2
+## Das ganze Schiff (`_build_ship`), 36 Felder breit: Reling hinten und Bordwand vorn (x), Ecke, an der der Bug beginnt, und Bugspitze (y),
+## Wand der Kajüte (y), dahinter `UPPER` Bildpunkte höher das Achterdeck
+const SHIP_BACK := -11
+const SHIP_FRONT := 24
+const SHIP_BOW := Vector2i(-1, -15)
+const SHIP_CABIN := 27
+const UPPER := 36
+## Feste Stücke auf dem Deck: [Name, Feld]. Der Großmast steht in der Mitte des Schiffs gleich hinter dem Brett: So verdecken er und sein
+## Segel nie eine Figur (Nutzervorgabe 26.12.2026)
+const SHIP_DECK := [["ship_mast", Vector2i(7, 24)], ["ship_hatch", Vector2i(2, -6)], ["ship_boat", Vector2i(-4, 6)], ["ship_capstan", Vector2i(-5, -4)],
+	["ship_rotze", Vector2i(-9, 17)], ["ship_rotze", Vector2i(-9, 1)], ["ship_stairs", Vector2i(-6, 23)]]
+## Stücke auf dem Achterdeck
+const SHIP_UPPER := [["ship_wheel", Vector2i(-4, 31)]]
 
 ## Bereich in Bildkoordinaten (das Bild des Originals ist 320 × 200 ab 0, 0)
 var _area := Rect2()
@@ -54,6 +82,11 @@ var _walls := {}
 ## Haus in der Stadt, in dem gekämpft wird, nach seinen Wänden; leer = keins
 var _house := Rect2i()
 var _record: Dictionary = {}
+## Gelände in der Landschaft, sonst null
+var _relief: FightRelief
+var _at_sea := false
+## Bäume des Bretts: Name der Dekoration, "" = Baum des Originals
+var _board_trees: Array[String] = []
 
 
 ## Umgebung nach den Schaltern zeigen oder entfernen. `area`: der sichtbare Bereich in Koordinaten der Kampfszene
@@ -107,10 +140,10 @@ func _build(scene: FightScene, area: Rect2, themes: PackedStringArray, texture: 
 	_copy_layers(scene, board)
 	var border := Settings.rules.fight_border
 	var dim := 1.0 if border == RuleOptions.FightBorder.LINE else DIM
-	_paint_floor(texture, board, outside, dim, background in JOINTS)
 	var kinds := {}
 	if fresh:
-		kinds = _ground_kinds(scene, board, outside, background == "shipback")
+		_at_sea = background == "shipback"
+		kinds = _ground_kinds(scene, board, outside, _at_sea)
 		_record["ground"] = kinds.keys().map(func(field: Vector2i) -> Array: return [field.x, field.y, int(kinds[field])])
 	else:
 		for entry: Array in _record.ground:
@@ -121,6 +154,13 @@ func _build(scene: FightScene, area: Rect2, themes: PackedStringArray, texture: 
 		_decorate(scene, board, outside, kinds, themes, background == "landback")
 		scene.set_meta(RECORD, _record)
 	else:
+		if _record.get("ship", false):
+			_build_ship({})
+		if _record.has("flat"):
+			var flat := board.duplicate()
+			for field: Array in _record.flat:
+				flat[Vector2i(int(field[0]), int(field[1]))] = true
+			_relief = FightRelief.new(int(_record.seed), themes, flat, _reach(_rect(_record.area)))
 		for piece: Array in _record.pieces:
 			var field := Vector2i(int(piece[1]), int(piece[2]))
 			if piece[0] is String:
@@ -130,6 +170,7 @@ func _build(scene: FightScene, area: Rect2, themes: PackedStringArray, texture: 
 				_put_object(int(piece[0]), field)
 		for house: Array in _record.houses:
 			_put_house(Vector2i(int(house[0]), int(house[1])), Vector2i(int(house[2]), int(house[3])), int(house[4]))
+	_paint_floor(texture, board, outside, dim, background in JOINTS)
 	if border != RuleOptions.FightBorder.DIMMED:
 		_draw_border(scene, board)
 
@@ -231,8 +272,13 @@ static func _reach(area: Rect2) -> Rect2i:
 
 # --- Boden --------------------------------------------------------------------------------------------------------------
 
+## Der Boden wird einmal in ein eigenes Bild gezeichnet; das Gelände wäre für jedes Einzelbild zu aufwendig
+var _picture: SubViewport
+
+
 func _draw() -> void:
-	draw_rect(_area, Color.WHITE)
+	if _picture != null:
+		draw_texture(_picture.get_texture(), _area.position.floor())
 
 
 static func _bounds(fields: Dictionary) -> Rect2i:
@@ -262,7 +308,30 @@ func _paint_floor(texture: Texture2D, board: Dictionary, outside: Array[Vector2i
 	shade.set_shader_parameter(&"fields", ImageTexture.create_from_image(image))
 	shade.set_shader_parameter(&"first", reach.position)
 	shade.set_shader_parameter(&"dim", dim)
-	material = shade
+	if _relief != null:
+		shade.set_shader_parameter(&"has_relief", true)
+		shade.set_shader_parameter(&"relief", _relief.texture())
+		shade.set_shader_parameter(&"ramps", _relief.ramps())
+		shade.set_shader_parameter(&"relief_first", Vector2(_relief.first))
+		shade.set_shader_parameter(&"highest", _relief.highest)
+		if ResourceLoader.exists(LUT_PATH):
+			shade.set_shader_parameter(&"has_lut", true)
+			shade.set_shader_parameter(&"lut", load(LUT_PATH))
+	if _record.get("ship", false):
+		shade.set_shader_parameter(&"upper_from", float(SHIP_CABIN + 1))
+		shade.set_shader_parameter(&"upper_height", float(UPPER))
+	var from := _area.position.floor()
+	_picture = SubViewport.new()
+	_picture.name = "Picture"
+	_picture.size = Vector2i((_area.end - from).ceil())
+	_picture.disable_3d = true
+	_picture.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var painter := Node2D.new()
+	painter.position = -from
+	painter.material = shade
+	painter.draw.connect(func() -> void: painter.draw_rect(Rect2(from, _picture.size), Color.WHITE))
+	_picture.add_child(painter)
+	add_child(_picture)
 	queue_redraw()
 
 
@@ -273,8 +342,10 @@ func _ground_kinds(scene: FightScene, board: Dictionary, outside: Array[Vector2i
 		# das Deck als ganzes Viereck, auch wo das Bild des Originals es rechts und unten abschneidet
 		var deck := _bounds(board)
 		deck = deck.grow(DECK)
+		if not Settings.rules.no_new_decorations:   # das ganze Schiff, längs bis aus dem Bild
+			deck = Rect2i(SHIP_BACK, SHIP_BOW.y, SHIP_FRONT - SHIP_BACK + 1, 400)
 		for field in outside:
-			if not deck.has_point(field):
+			if not deck.has_point(field) or not Settings.rules.no_new_decorations and not _within_bow(field):
 				kinds[field] = FightGround.Kind.WATER
 		return kinds
 	if _house.has_area():   # Straßen rings um das Haus (samt Hof) bis aus dem Bild
@@ -311,6 +382,14 @@ func _ground_kinds(scene: FightScene, board: Dictionary, outside: Array[Vector2i
 						kinds[at] = kinds[at - turn]
 				at += step
 	return kinds
+
+
+## Vorn läuft das Deck zum Bug spitz zu (Form wie `ship_bow` in tools/dekoration_schiff.py), ein halbes Feld bis unter die Reling
+static func _within_bow(field: Vector2i) -> bool:
+	if field.y >= SHIP_BOW.x:
+		return true
+	var along := clampf((field.y - SHIP_BOW.y + 0.5) / 13.5, 0.0, 1.0)
+	return absf(field.x - (SHIP_BACK + SHIP_FRONT) / 2.0) <= 17.9 * pow(sin(along * PI / 2.0), 0.8) + 0.4
 
 
 # --- Dekoration ---------------------------------------------------------------------------------------------------------
@@ -352,10 +431,29 @@ func _decorate(scene: FightScene, board: Dictionary, outside: Array[Vector2i], k
 		used[field] = true
 	for field: Vector2i in scene.object_fields():
 		used[field] = true
+	for entry: Dictionary in scene.decor_placements:
+		if FightDecor.data().get(entry.name, {}).get("class", "") == "tree":
+			_board_trees.append(entry.name)
+	var objects := scene.get_node("%Objects") as TileMapLayer
+	for cell in objects.get_used_cells():
+		if int(objects.get_cell_tile_data(cell).get_custom_data("fightobj")) == TREE:
+			_board_trees.append("")
 	var indoors := not landscape and _indoors(themes) and not _house.has_area()
 	var town := themes.has("town") or themes.has("market") or _house.has_area()
 	var own := not Settings.rules.no_new_decorations
 	var style := _continue_walls(board, used, indoors)
+	if landscape and not town and Array(themes).any(func(theme: String) -> bool: return theme in FightDecor.NATURE):
+		var flat := board.duplicate()
+		var level: Array = []
+		for field: Vector2i in used:
+			if not board.has(field):
+				flat[field] = true
+				level.append([field.x, field.y])
+		_record["flat"] = level
+		_relief = FightRelief.new(int(_record.seed), themes, flat, _reach(_rect(_record.area)))
+	if own and themes.has("ship") and _at_sea:
+		_record["ship"] = true
+		_build_ship(used)
 	var rooms := {}   # Innenraum des Hauses neben dem Brett
 	if _house.has_area():
 		_close_house(board, used, style)
@@ -376,22 +474,43 @@ func _decorate(scene: FightScene, board: Dictionary, outside: Array[Vector2i], k
 		_add_rooms(outside, board, used, themes, style)
 	var choices := _choices(themes, _snow) if own else {}
 	var choices_town := _choices(PackedStringArray(["town"]), _snow) if own and _house.has_area() else choices
+	var full := fullness(int(_record.seed))
 	var chances := CHANCES.duplicate()
+	for group: String in chances:
+		chances[group] *= full
 	chances.tree = 0.0
 	for theme in themes:
 		chances.tree = maxf(chances.tree, TREES.get(theme, 0.0))
 	var nature: bool = chances.tree > 0.0
+	# viele Bäume auf dem Brett: ringsum ebenso, auch zwischen den Gruppen
+	var wooded := minf(_board_trees.size() / TREES_FOR_WOOD, 1.0)
+	if nature:
+		chances.tree = maxf(chances.tree, 3.0 * ceilf(wooded)) * (1.0 + 1.2 * wooded) * lerpf(full, 1.0, 0.6 * wooded)
 	if indoors:
-		chances.extra = INDOOR_EXTRA
+		chances.extra = INDOOR_EXTRA * full
 	elif nature:
-		chances.extra = NATURE_EXTRA
+		chances.extra = NATURE_EXTRA * full
 	var count := {}
+	var noise := FastNoiseLite.new()
+	noise.seed = _rng.randi()
+	noise.frequency = 0.09
+	if own and not themes.has("ship"):
+		_add_giants(outside.filter(func(field: Vector2i) -> bool: return not rooms.has(field)), board, used, choices_town if town else choices,
+			GIANTS if nature and not town else GIANTS_INDOORS if indoors else GIANTS_TOWN, full)
 	for field in outside:
 		if used.has(field):
 			continue
 		var inside := indoors or rooms.has(field)
 		var roll := _rng.randf() * 100.0
+		if nature and not inside:
+			var density := _density(noise, field)
+			if _rng.randf() * 100.0 < chances.tree * lerpf(density, 1.0, 0.45 * wooded):
+				if _place_tree(own, choices, field, board, used):
+					continue
+			roll /= density
 		for group: String in chances:
+			if group == "tree" and nature and not inside:
+				continue
 			roll -= chances[group]
 			if roll >= 0.0:
 				continue
@@ -405,6 +524,104 @@ func _decorate(scene: FightScene, board: Dictionary, outside: Array[Vector2i], k
 			elif nature:
 				_place_original(group, field, board, used)
 			break
+
+
+## Meist einer der Bäume, die auch auf dem Brett stehen
+func _place_tree(own: bool, choices: Dictionary, field: Vector2i, board: Dictionary, used: Dictionary) -> bool:
+	var tree := ""
+	if not _board_trees.is_empty() and (_rng.randf() < 0.7 or not own):
+		tree = _board_trees[_rng.randi() % _board_trees.size()]
+	elif own and not (choices.get("tree", []) as Array).is_empty():
+		tree = _weighted(choices.tree)
+	return _place_object([[TREE, 0, 0]], field, board, used) if tree.is_empty() else _place(tree, field, board, used)
+
+
+## Kleines steht in Gruppen: 1 mitten in einer Gruppe, dazwischen `OPEN_DENSITY`
+static func _density(noise: FastNoiseLite, field: Vector2i) -> float:
+	return lerpf(OPEN_DENSITY, 1.0, smoothstep(0.12, 0.35, noise.get_noise_2d(field.x, field.y)))
+
+
+## Hügel, Hänge, Felsen, Baumgruppen: das Größte zuerst, mit Abstand zueinander
+func _add_giants(outside: Array[Vector2i], board: Dictionary, used: Dictionary, choices: Dictionary, sizes: Array, full: float) -> void:
+	var names: Array = choices.get("giant", [])
+	var near := {}
+	var count := {}
+	for i in sizes.size():
+		var most: int = sizes[i - 1][0] if i > 0 else 1000
+		var fitting := names.filter(func(decor_name: String) -> bool:
+			var size: int = FightDecor.data()[decor_name].cells.size()
+			return size >= sizes[i][0] and size < most)
+		for piece in ceili(sizes[i][1] * full):
+			if fitting.is_empty() or outside.is_empty():
+				break
+			var decor_name := _weighted(fitting)
+			var base := decor_name.trim_suffix("_snow").trim_suffix("_q")
+			for try in GIANT_TRIES:
+				var field := outside[_rng.randi() % outside.size()]
+				var cells := (FightDecor.data()[decor_name].cells as Array).map(func(cell: Array) -> Vector2i:
+					return field + Vector2i(int(cell[0]), int(cell[1])))
+				if cells.any(func(cell: Vector2i) -> bool: return near.has(cell)) or not _place(decor_name, field, board, used):
+					continue
+				for cell: Vector2i in cells:
+					for x in range(-GIANT_GAP, GIANT_GAP + 1):
+						for y in range(-GIANT_GAP, GIANT_GAP + 1):
+							near[cell + Vector2i(x, y)] = true
+				count[base] = count.get(base, 0) + 1
+				if count[base] >= (1 if FightDecor.data()[decor_name].weight < 1.5 else MAX_SAME):   # Auffälliges nur einmal
+					fitting = fitting.filter(func(other: String) -> bool: return other.trim_suffix("_snow").trim_suffix("_q") != base)
+				break
+
+
+## Wie voll die Umgebung ist: meist ruhig, manchmal mehr, selten voll. Hängt nur an der Zufallszahl des Kampfs
+static func fullness(number: int) -> float:
+	var roll := RandomNumberGenerator.new()
+	roll.seed = number + 77
+	var value := roll.randf()
+	return 0.35 if value < 0.7 else 0.6 if value < 0.92 else 1.0
+
+
+## Schiff rings um das Deck: Bordwände, Kajüte mit Achterdeck, Bug, Beiboot, Rotzen. Immer gleich, deshalb nicht im Spielstand
+func _build_ship(used: Dictionary) -> void:
+	var reach := _reach(_rect(_record.area))
+	var put := func(decor_name: String, field: Vector2i, height := 0) -> void:
+		if not FightDecor.data().has(decor_name):   # älteres Datenpaket
+			return
+		_put(decor_name, field, height)
+		used[field] = true
+		for cell: Array in FightDecor.data()[decor_name].cells:
+			used[field + Vector2i(int(cell[0]), int(cell[1]))] = true
+	put.call("ship_bow", Vector2i(roundi((SHIP_BACK + SHIP_FRONT) / 2.0), SHIP_BOW.y))
+	for y in range(SHIP_CABIN - 4, SHIP_BOW.x - 1, -4):
+		put.call("ship_rail", Vector2i(SHIP_BACK, y))
+	for y in range(SHIP_CABIN - 3, SHIP_BOW.x - 1, -4):
+		put.call("ship_hull", Vector2i(SHIP_FRONT, y))
+	var walls := ["ship_cabin", "ship_cabin_window", "ship_cabin_door", "ship_cabin_window"]
+	var i := 0
+	for x in range(SHIP_BACK + 3, SHIP_FRONT + 4, 4):
+		put.call(walls[i % walls.size()], Vector2i(x, SHIP_CABIN))
+		put.call("ship_rail_q", Vector2i(x, SHIP_CABIN + 1), UPPER)
+		i += 1
+	for y in range(SHIP_CABIN + 1, reach.end.y + 4, 4):
+		put.call("ship_rail", Vector2i(SHIP_BACK, y), UPPER)
+	for entry: Array in SHIP_DECK:
+		put.call(entry[0], entry[1])
+	for entry: Array in SHIP_UPPER:
+		put.call(entry[0], entry[1], UPPER)
+	for x in range(SHIP_BACK, SHIP_FRONT + 1):   # auf dem Achterdeck stände sonst manches zu tief
+		for y in range(SHIP_CABIN, reach.end.y + 1):
+			used[Vector2i(x, y)] = true
+
+
+func _weighted(names: Array) -> String:
+	var total := 0.0
+	for decor_name: String in names:
+		total += float(FightDecor.data()[decor_name].weight)
+	var roll := _rng.randf() * total
+	for decor_name: String in names:
+		roll -= float(FightDecor.data()[decor_name].weight)
+		if roll <= 0.0:
+			return decor_name
+	return names.back()
 
 
 # --- Mauern, Räume, Häuser ----------------------------------------------------------------------------------------------
@@ -573,7 +790,7 @@ func _add_houses(outside: Array[Vector2i], board: Dictionary, used: Dictionary) 
 ## Passende eigene Dekorationen je Klasse
 static func _choices(themes: PackedStringArray, snow: bool) -> Dictionary:
 	var out := {}
-	for group: String in CHANCES:
+	for group: String in CHANCES.keys() + ["giant"]:
 		out[group] = FightDecor.of_class(group).filter(func(decor_name: String) -> bool:
 			var entry: Dictionary = FightDecor.data()[decor_name]
 			if entry.has("wall") or snow and decor_name in FightDecorPlanner.NOT_IN_SNOW:
@@ -592,9 +809,12 @@ func _place(decor_name: String, field: Vector2i, board: Dictionary, used: Dictio
 		cells.append(field + Vector2i(int(cell[0]), int(cell[1])))
 	if cells.any(func(cell: Vector2i) -> bool: return used.has(cell) or board.has(cell)):
 		return false
+	if _relief != null and not _relief.carries(cells):
+		return false
+	var raised := Vector2(0, _level(field))
 	for part: Dictionary in entry.parts:
 		var foot := FightFigure.cell_to_board(field + Vector2i(int(part.cell[0]), int(part.cell[1])))
-		if not anywhere and _covers(Rect2(foot + Vector2(part.top_left[0], part.top_left[1]), Vector2(part.size[0], part.size[1]) * 8.0), foot, board):
+		if not anywhere and _covers(Rect2(foot - raised + Vector2(part.top_left[0], part.top_left[1]), Vector2(part.size[0], part.size[1]) * 8.0), foot, board):
 			return false
 	_put(decor_name, field)
 	_record.pieces.append([decor_name, field.x, field.y])
@@ -603,13 +823,34 @@ func _place(decor_name: String, field: Vector2i, board: Dictionary, used: Dictio
 	return true
 
 
-func _put(decor_name: String, field: Vector2i) -> void:
+func _put(decor_name: String, field: Vector2i, height := 0) -> void:
 	var entry: Dictionary = FightDecor.data()[decor_name]
-	var layer: TileMapLayer = _layers["SurroundingFlat" if entry["class"] == "flat" else "SurroundingDecor"]
+	var layer := _raised_layer("SurroundingFlat" if entry["class"] == "flat" or decor_name == "ship_bow" else "SurroundingDecor", height if height > 0 else _level(field))
 	var tiles := FightDecor._tiles_of(layer.tile_set, decor_name)
 	for i in tiles.size():
 		var cell: Array = entry.parts[i].cell
 		layer.set_cell(FightScene.to_cell(field + Vector2i(int(cell[0]), int(cell[1]))), 0, tiles[i])
+
+
+func _level(field: Vector2i) -> int:
+	return _relief.level(field) if _relief != null else 0
+
+
+## Ebene für das, was so hoch im Gelände steht; mit der untersten zusammen nach der Tiefe sortiert
+func _raised_layer(layer_name: String, height: int) -> TileMapLayer:
+	var base: TileMapLayer = _layers[layer_name]
+	if height == 0:
+		return base
+	var layer := base.get_node_or_null("Level%d" % height) as TileMapLayer
+	if layer == null:
+		layer = TileMapLayer.new()
+		layer.name = "Level%d" % height
+		layer.tile_set = base.tile_set
+		layer.material = base.material
+		layer.y_sort_enabled = true
+		layer.position.y = -height
+		base.add_child(layer)
+	return layer
 
 
 func _put_house(corner: Vector2i, size: Vector2i, number: int) -> void:
@@ -619,7 +860,7 @@ func _put_house(corner: Vector2i, size: Vector2i, number: int) -> void:
 
 
 func _put_object(number: int, field: Vector2i) -> void:
-	var layer: TileMapLayer = _layers["SurroundingObjects"]
+	var layer := _raised_layer("SurroundingObjects", _level(field))
 	var tiles := _object_tiles(layer)
 	if tiles.has(number):
 		layer.set_cell(FightScene.to_cell(field), 0, tiles[number])
@@ -649,17 +890,20 @@ func _place_object(pieces: Array, field: Vector2i, board: Dictionary, used: Dict
 	var layer: TileMapLayer = _layers["SurroundingObjects"]
 	var tiles := _object_tiles(layer)
 	var source := layer.tile_set.get_source(0) as TileSetAtlasSource
+	var height := _level(field)
+	if _relief != null and not _relief.carries(pieces.map(func(piece: Array) -> Vector2i: return field + Vector2i(int(piece[1]), int(piece[2])))):
+		return false
 	for piece: Array in pieces:
 		var at := field + Vector2i(int(piece[1]), int(piece[2]))
 		if used.has(at) or board.has(at) or not tiles.has(piece[0]):
 			return false
 		var foot := FightFigure.cell_to_board(at)
 		var size := Vector2(source.get_tile_size_in_atlas(tiles[piece[0]])) * 8.0
-		if not anywhere and _covers(Rect2(foot - Vector2(size.x / 2.0, size.y), size), foot, board):
+		if not anywhere and _covers(Rect2(foot - Vector2(size.x / 2.0, size.y + height), size), foot, board):
 			return false
 	for piece: Array in pieces:
 		var at := field + Vector2i(int(piece[1]), int(piece[2]))
-		layer.set_cell(FightScene.to_cell(at), 0, tiles[piece[0]])
+		_raised_layer("SurroundingObjects", _level(at)).set_cell(FightScene.to_cell(at), 0, tiles[piece[0]])
 		_record.pieces.append([int(piece[0]), at.x, at.y])
 		used[at] = true
 	return true

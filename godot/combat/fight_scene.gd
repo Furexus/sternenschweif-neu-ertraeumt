@@ -51,6 +51,8 @@ enum Special { NONE, DRAGON, FIRE_DEMON }
 ## Was hier steht (`FightDecor.apply`): [{name, x, y, removed: [[FIGHTOBJ, x, y], …]}]; ohne die Dekoration kommen die
 ## Objekte in `removed` zurück
 @export var decor_placements: Array = []
+## Stand der Verteilung beim Bau der Szene (`FightDecor.VERSION`)
+@export var decor_version := 0
 
 ## QCOMBAT.XMI
 const DEFAULT_MUSIC := 26

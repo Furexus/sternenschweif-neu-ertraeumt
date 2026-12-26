@@ -6,6 +6,8 @@ extends RefCounted
 const NEIGHBOURS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 ## Versuche je Zusatz
 const TRIES := 40
+## Aussicht auf das erste und das zweite große Motiv (Prozent)
+const GIANT_CHANCES: Array[int] = [40]
 
 var _scene: FightScene
 var _themes: PackedStringArray
@@ -99,6 +101,7 @@ func run(fixed: Array) -> Array:
 	_build_walls()
 	_ground = FightGroundPlanner.new(self)
 	_ground.run()
+	_add_giants()
 	_add_extras()
 	_decorate_walls()
 	_add_flat()
@@ -278,6 +281,29 @@ func _weighted_wall(styles: Array) -> String:
 		if roll <= 0.0:
 			return style
 	return styles.back()
+
+
+# --- Große Motive ------------------------------------------------------------------------------------------------------
+
+## Ein, selten zwei große Motive (2 × 2 bis 4 × 4 Felder). Eigener Zufall, damit Bretter ohne Platz dafür bleiben, wie sie waren
+func _add_giants() -> void:
+	var own := RandomNumberGenerator.new()
+	own.seed = hash([_rng.seed, "giants"])
+	var saved := _rng
+	_rng = own
+	var choices := _seasonal(_choices("giant")).filter(func(decor_name: String) -> bool: return FightDecor.data()[decor_name].get("board", false))
+	var count := 0
+	for chance: int in GIANT_CHANCES:
+		count += int(count >= 0 and _rng.randi_range(1, 100) <= chance)
+	while count > 0 and not choices.is_empty():
+		var decor_name := _weighted(choices)
+		var base := decor_name.trim_suffix("_snow").trim_suffix("_q")
+		var field := _place_for(decor_name)
+		choices = choices.filter(func(other: String) -> bool: return other.trim_suffix("_snow").trim_suffix("_q") != base)
+		if field.x >= 0:
+			_put(decor_name, field)
+			count -= 1
+	_rng = saved
 
 
 # --- Zusätze -----------------------------------------------------------------------------------------------------------

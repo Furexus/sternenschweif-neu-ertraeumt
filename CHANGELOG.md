@@ -5,6 +5,21 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.3] – 2026-12-26
+
+### Neu
+
+- **Ein ganzes Schiff:** Der Kampf an Bord findet jetzt auf einem richtigen Schiff statt, mit Bug, Bordwand, Mast und Segel, Beiboot, Ladeluke, Rotzen,
+  Kajüte und Achterdeck. Mast und Segel stehen hinter dem Kampffeld und verdecken keine Figur.
+- **Gelände um das Kampffeld:** Felsstufen, Hänge und Wiesen ziehen sich in freien Formen durch die Landschaft.
+- **Große Motive:** Felsmassive, Wäldchen, Seen, Ruinen, ein Steinkreis und das Gerippe eines Riesentiers. Einige der kleineren stehen auch auf den
+  Kampffeldern selbst.
+
+### Geändert
+
+- **Ruhigere Umgebung:** Statt vieler kleiner Dinge gibt es wenige große und viel freien Boden, nur manchmal steht mehr herum. Stehen auf dem Kampffeld
+  viele Bäume, geht der Wald ringsum weiter.
+
 ## [0.9.3.2] – 2026-12-25
 
 ### Neu

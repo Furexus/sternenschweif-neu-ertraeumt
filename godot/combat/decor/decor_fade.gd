@@ -190,7 +190,9 @@ static func _mark(source: TileSetAtlasSource, index: int) -> void:
 	var coords := source.get_tile_id(index)
 	var region := source.get_tile_texture_region(coords)
 	var tile := source.get_tile_data(coords, 0)
-	tile.modulate = Color((region.position.y + region.size.y / 2.0 + tile.texture_origin.y) / 1024.0, 1, 1)
+	# Farbwerte über 1 schneidet Godot ab, deshalb in zwei Teilen: Zeile innerhalb von 1024 (r), volle 1024 (g, Achtel)
+	var row := region.position.y + region.size.y / 2.0 + tile.texture_origin.y
+	tile.modulate = Color(fmod(row, 1024.0) / 1024.0, floorf(row / 1024.0) / 8.0, 1)
 
 
 static func _keep(original: TileSet, tile_set: TileSet) -> void:

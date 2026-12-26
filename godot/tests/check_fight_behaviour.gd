@@ -231,9 +231,12 @@ func _check_heroes() -> void:
 	foe.cell = _beside(screen, slot)
 	var fields: Array[Vector2i] = screen.ai.tactics._foe_fields(slot)
 	var before := FightDonkey._nearest(slot.cell, fields)
+	var finder := screen.ai._pathfinder(slot)
 	var gone := await screen.ai.tactics.withdraw(slot)
 	_expect(gone and FightDonkey._nearest(slot.cell, fields) > before and slot.bp == 0, "Rückzug: %d statt %d Felder" % [FightDonkey._nearest(slot.cell, fields), before])
-	_expect(slot.last_action == FightHeroSlot.Action.GUARD, "und sichert")
+	# nach mehr als fünf Feldern reichen die BP nicht mehr zum Sichern
+	var walked := finder.distance_to(slot.cell)
+	_expect(slot.last_action == FightHeroSlot.Action.GUARD or walked > 8 - FightScreen.ATTACK_BP, "und sichert, wenn die BP reichen (%d Felder)" % walked)
 	hero.life = hero.max_life
 	_expect(not await screen.ai.tactics.withdraw(slot), "gesund: kein Rückzug")
 

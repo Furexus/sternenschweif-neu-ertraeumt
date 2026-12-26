@@ -79,6 +79,25 @@ func _check_edge(number: int, screen: FightScreen) -> void:
 		layer.material.set_shader_parameter(&"view", DecorFade.view_limits(scene))
 
 
+## Das Schiff: alles neben dem Brett, Mast und Segel verdecken kein Feld
+func _check_ship(scene: FightScene) -> void:
+	var board := FightSurroundings.board_of(scene)
+	for entry: Array in FightSurroundings.SHIP_DECK:
+		var decor: Dictionary = FightDecor.data()[entry[0]]
+		for cell: Array in decor.cells:
+			_expect(not board.has((entry[1] as Vector2i) + Vector2i(int(cell[0]), int(cell[1]))), "Schiff: %s neben dem Brett" % entry[0])
+		if entry[0] != "ship_mast":
+			continue
+		var part: Dictionary = decor.parts[0]
+		var source := (scene.get_node("%Decor") as TileMapLayer).tile_set.get_source(0) as TileSetAtlasSource
+		var image := source.texture.get_image()
+		var foot := FightFigure.cell_to_board(entry[1])
+		for field: Vector2i in board:
+			var at := Vector2i(FightFigure.cell_to_board(field) - foot - Vector2(part.top_left[0], part.top_left[1]))
+			if Rect2i(Vector2i.ZERO, Vector2i(int(part.size[0]), int(part.size[1])) * 8).has_point(at):
+				_expect(image.get_pixelv(at + Vector2i(int(part.atlas[0]), int(part.atlas[1])) * 8).a < 0.5, "Schiff: Mast oder Segel über Feld %s" % field)
+
+
 func _check_board(number: int) -> void:
 	Settings.rules.no_fight_extension = true
 	GameState.new_game()
@@ -102,6 +121,8 @@ func _check_board(number: int) -> void:
 		_expect(tiles.is_empty() or now == tiles, "Brett %d: gleiche Verteilung" % number)
 		tiles = now
 		await _save("%d_%s" % [number, (RuleOptions.FightBorder.find_key(border) as String).to_lower()])
+	if bool((scene.get_meta(FightSurroundings.RECORD) as Dictionary).get("ship", false)):
+		_check_ship(scene)
 	_check_weather(number, scene)
 	print("Brett %d: %d Stücke Dekoration außerhalb" % [number, tiles.size()])
 	_expect(not Settings.rules.no_new_decorations and not tiles.is_empty() or Settings.rules.no_new_decorations, "Brett %d: Dekoration" % number)
@@ -212,9 +233,10 @@ func _state(scene: FightScene) -> Array:
 func _tiles(scene: FightScene) -> Dictionary:
 	var out := {}
 	for layer_name: String in ["SurroundingFlat", "SurroundingDecor", "SurroundingObjects"]:
-		var layer := scene.get_node("Board/" + layer_name) as TileMapLayer
-		for cell in layer.get_used_cells():
-			out[[layer_name, cell]] = layer.get_cell_atlas_coords(cell)
+		var base := scene.get_node("Board/" + layer_name) as TileMapLayer
+		for layer: TileMapLayer in [base] + base.get_children():   # Kinder: was höher im Gelände steht
+			for cell in layer.get_used_cells():
+				out[[layer_name, layer.position.y, cell]] = layer.get_cell_atlas_coords(cell)
 	return out
 
 

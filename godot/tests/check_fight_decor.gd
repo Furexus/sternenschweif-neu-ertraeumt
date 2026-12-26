@@ -57,7 +57,7 @@ func _check_data() -> void:
 
 ## Jeder Zusatz findet auf wenigstens einem von vier Brettern einen Platz
 func _check_every_kind() -> void:
-	var missing := FightDecor.data().keys().filter(func(key: String) -> bool: return FightDecor.data()[key]["class"] == "extra" and FightDecor.data()[key].weight > 0)
+	var missing := FightDecor.data().keys().filter(func(key: String) -> bool: return FightDecor.data()[key]["class"] == "extra" and FightDecor.data()[key].weight > 0 or FightDecor.data()[key].get("board", false) and key.trim_suffix("_snow").trim_suffix("_q") == key)
 	for number: int in [106, 157, 151, 161, 170]:
 		var scene: FightScene = (load(Database.fight_scene_path(number)) as PackedScene).instantiate()
 		FightDecor.clear(scene)
@@ -85,6 +85,15 @@ func _check_scenes(seeds: int) -> void:
 		var shown := scene.decor_placements.duplicate(true)
 		_expect(not shown.is_empty(), "Kampf %d hat Dekoration" % int(fight.nr))
 		var with_decor := _state(scene)
+		if not scene.shuffle_decor:
+			# Szene aus einer älteren Einrichtung: beim Kampfbeginn dieselbe Verteilung wie heute gebaut
+			_expect(scene.decor_version == FightDecor.VERSION, "Kampf %d: Stand der Verteilung" % int(fight.nr))
+			var forced := FightWeather.forced_snow
+			FightWeather.forced_snow = 0
+			scene.decor_version = 0
+			FightDecor.setup(scene, "", "", true, {})
+			FightWeather.forced_snow = forced
+			_expect(scene.decor_placements == shown, "Kampf %d: ältere Szene neu verteilt" % int(fight.nr))
 		FightDecor.clear(scene)
 		_expect((scene.get_node("%Decor") as TileMapLayer).get_used_cells().is_empty(), "Kampf %d: clear leert" % int(fight.nr))
 		var original := _state(scene)
@@ -122,7 +131,7 @@ func _check_scenes(seeds: int) -> void:
 	print("%d feste Bretter mit Wasser, mit A129 trocken" % _dried)
 	_expect(_waters > 0 and (_furniture > 0 or _parts_total > 1), "Wasser und Wandmöbel kommen vor")
 	var unused := FightDecor.data().keys().filter(func(key: String) -> bool:
-		return not used.has(key) and not key.ends_with("_snow") and FightDecor.data()[key]["class"] != "masonry")
+		return not used.has(key) and not key.ends_with("_snow") and FightDecor.data()[key]["class"] != "masonry" and FightDecor.data()[key].get("board", true))
 	print("%d von %d Dekorationen kamen vor; nicht: %s" % [used.size(), FightDecor.data().size(), ", ".join(unused)])
 
 
@@ -168,7 +177,7 @@ func _compare(number: int, scene: FightScene, original: Dictionary, state: Dicti
 		if FightGround.NAMES.has(entry.name):
 			continue
 		var decor: Dictionary = FightDecor.data()[entry.name]
-		if decor["class"] == "extra":
+		if decor["class"] in ["extra", "giant"]:
 			for cell: Array in decor.cells:
 				extra[Vector2i(int(entry.x) + int(cell[0]), int(entry.y) + int(cell[1]))] = decor.low
 	var expected_objects: Dictionary = original.objects.duplicate()
