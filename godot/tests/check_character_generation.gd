@@ -668,10 +668,18 @@ func _check_nearest() -> void:
 	_expect(true, "nächste Klassen und Tauschen: 40 Würfe")
 
 
+## Steht dieser eigene Text (in der laufenden Sprache, mit beliebigen Werten in den Platzhaltern) in `text`?
+func _says(text: String, template: String) -> bool:
+	for part in I18n.t(template).replace("%d", "%s").split("%s", false):
+		if not text.contains(part):
+			return false
+	return true
+
+
 ## Fenster mit einem Grund: Text prüfen und schließen
 func _expect_reason(part: String, what: String) -> void:
 	await _frames(3)
-	_expect(_popup() != null and _popup().title_text().contains(part), "%s: %s" % [what, _popup().title_text() if _popup() != null else "kein Fenster"])
+	_expect(_popup() != null and _says(_popup().title_text(), part), "%s: %s" % [what, _popup().title_text() if _popup() != null else "kein Fenster"])
 	if _popup() != null:
 		await _shot("reason_" + what.to_snake_case())
 		_popup().chosen.emit(0)
@@ -716,17 +724,34 @@ func _check_step_mode() -> void:
 		await _frames(2)
 	_expect(generation.current().rolled() and generation._open_step(generation.current()) == &"class", "alle 14 Würfe zugeordnet: Klasse")
 	await _shot("step_class")
-	_expect(generation.current().allowed_classes().is_empty() and generation.get_node("%ClassLabel").text.begins_with("Fast wählbar: "),
+	_expect(generation.current().allowed_classes().is_empty() and _says(generation.get_node("%ClassLabel").text, CharacterGeneration.TEXT_NEAREST_LABEL),
 		"keine Klasse wählbar: " + generation.get_node("%ClassLabel").text)
+	# der längste Fall: niedrigste gute, höchste schlechte Werte; die Zeile bleibt einzeilig und in ihrem Platz
+	var kept := HeroFile.encode(generation.current().hero)
+	var hero := generation.current().hero
+	for abbr in Character.ATTRIBUTES:
+		hero.attributes[abbr] = 8
+	for abbr in Hero.NEGATIVE_ATTRIBUTES:
+		hero.negative_attributes[abbr] = 8
+	generation._refresh()
+	await _frames(2)
+	var line: Label = generation.get_node("%ClassLabel")
+	var font := line.get_theme_font(&"font")
+	_expect(font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= line.size.x and line.size.x < 460.0 and line.get_line_count() == 1,
+		"schlechteste Werte passen in eine Zeile: %s (%d px)" % [line.text, line.size.x])
+	await _shot("step_class_worst")
+	generation._history.move(-1)
+	generation._slots[generation._current] = HeroCreation.new(HeroFile.decode(kept))
+	generation._refresh()
 	generation._open_classes()
-	await _expect_reason("Am nächsten dran", "Klasse")
+	await _expect_reason(CharacterGeneration.TEXT_NEAREST, "Klasse")
 	generation.current().hero.attributes["MU"] = 13
 	generation._refresh()
 	var raise: TextureButton = generation.get_node("%GoodGrid").get_node("Raise_MU")
 	_expect(raise.modulate.a == 1.0 and raise.texture_normal == CreationListPage.grey(CharacterGeneration.PLUS), "Mut 13: Plus grau")
 	raise.pressed.emit()
-	await _expect_reason("Mehr als 13", "Eigenschaft")
-	_expect(generation.tooltip_for("change:Raise_MU").contains("Mehr als 13"), "Tooltip am grauen Plus")
+	await _expect_reason(HeroCreation.TEXT_WHY_HIGHEST, "Eigenschaft")
+	_expect(_says(generation.tooltip_for("change:Raise_MU"), HeroCreation.TEXT_WHY_HIGHEST), "Tooltip am grauen Plus")
 	generation._on_class_chosen(Hero.HeroClass.DRUID)
 	await _frames(3)
 	_expect(generation._open_step(generation.current()) == &"combat" and generation._steps(generation.current()).size() == 7, "Klasse: weiter mit Kampfwerten (7 Schritte)")
@@ -740,13 +765,13 @@ func _check_step_mode() -> void:
 			generation.current().session.skill_counters["Aexte"] = Vector2i(0, generation.current().limit("Aexte", true))
 			list.refresh()
 			list.attempt("Aexte")
-			await _expect_reason("je Stufe", "Waffe")
+			await _expect_reason(HeroCreation.TEXT_WHY_LIMIT_ONE, "Waffe")
 			generation.current().session.skill_counters["Aexte"] = Vector2i(3, 0)
-			_expect(generation.tooltip_for("skill:Aexte").contains("3 Fehlversuche"), "Tooltip: drei Fehlversuche")
+			_expect(_says(generation.tooltip_for("skill:Aexte"), HeroCreation.TEXT_WHY_FAILED), "Tooltip: drei Fehlversuche")
 			for target in list.targets():
 				if target.key == "to_attack:Aexte":
 					(target.control as TextureButton).pressed.emit()
-			await _expect_reason("ab einem Talentwert", "Verschieben")
+			await _expect_reason(HeroCreation.TEXT_WHY_SHIFT_VALUE, "Verschieben")
 			generation.current().session.skill_counters.erase("Aexte")
 			list.refresh()
 		if page == &"skills":

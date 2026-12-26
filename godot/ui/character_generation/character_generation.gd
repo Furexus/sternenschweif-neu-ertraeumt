@@ -126,6 +126,8 @@ const GUIDE_PAGE := {
 }
 ## Keine Klasse wählbar (Nutzerwunsch 26.12.2026): so viele Klassen nennt das Fenster, denen am wenigsten fehlt
 const NEAREST_COUNT := 3
+const SMALL_FONT := preload("res://assets/eigen/fonts/CelticTime_ger.ttf")
+const CLASS_FONT := preload("res://assets/eigen/fonts/pixelrund/pixelrund_14.fnt")
 const TEXT_NEAREST := "Am nächsten dran:"
 const TEXT_BY_SWAPPING := "Allein durch Tauschen der Werte wählbar: %s."
 const TEXT_NEAREST_LABEL := "Fast wählbar: %s"
@@ -818,6 +820,7 @@ func _refresh() -> void:
 		%NameEdit.text = hero.character_name
 	var rolled := creation != null and creation.rolled()
 	var has_class := creation != null and creation.has_class()
+	_class_label_font(false)
 	%ClassPicture.texture = PortraitCatalog.class_picture(hero.hero_class if has_class else 0)
 	if not rolled:
 		%ClassCaption.text = I18n.t("Würfle zuerst")
@@ -830,7 +833,7 @@ func _refresh() -> void:
 		%ClassLabel.text = I18n.t("Erst alle Punkte verteilen")
 	elif creation.allowed_classes().is_empty():
 		%ClassCaption.text = I18n.t("Klasse wählen")
-		%ClassLabel.text = I18n.t(TEXT_NEAREST_LABEL) % _class_gap_text(creation, creation.nearest_classes(1)[0])
+		_show_nearest(creation)
 	else:
 		%ClassCaption.text = I18n.t("Klasse wählen")
 		%ClassLabel.text = I18n.t("Klasse festlegen")
@@ -1131,13 +1134,38 @@ func _show_change_button(button: TextureButton, allowed: bool, possible: bool, r
 
 
 ## „Krieger (Mut +1, Jähzorn -2)“
-func _class_gap_text(creation: HeroCreation, hero_class: Hero.HeroClass) -> String:
+func _class_gap_text(creation: HeroCreation, hero_class: Hero.HeroClass, short := false) -> String:
 	var names := _attribute_names(Character.ATTRIBUTES).merged(_attribute_names(Hero.NEGATIVE_ATTRIBUTES))
 	var parts := PackedStringArray()
 	var gap := creation.class_gap(hero_class)
 	for abbr in gap:
-		parts.append("%s %+d" % [names[abbr], gap[abbr]])
+		parts.append("%s %+d" % [abbr if short else names[abbr], gap[abbr]])
 	return "%s (%s)" % [Database.hero_class(hero_class).display_name(creation.hero.gender), ", ".join(parts)]
+
+
+## Unter dem Namen, was am nächsten dran ist: in der schmalen Schrift der übrigen Texte (Nutzerwunsch 26.12.2026); passt es
+## nicht in eine Zeile, mit Kürzeln, notfalls nur die Klasse (alles Weitere nennt der Klick)
+func _show_nearest(creation: HeroCreation) -> void:
+	_class_label_font(true)
+	var label: Label = %ClassLabel
+	var hero_class := creation.nearest_classes(1)[0]
+	var font := label.get_theme_font(&"font")
+	for text: String in [_class_gap_text(creation, hero_class), _class_gap_text(creation, hero_class, true),
+			Database.hero_class(hero_class).display_name(creation.hero.gender)]:
+		label.text = I18n.t(TEXT_NEAREST_LABEL) % text
+		var width := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size(&"font_size")).x
+		if width <= label.size.x:
+			return
+
+
+## Klassenzeile: große Zierschrift bzw. für lange Hinweise CelticTime in Originalgröße
+func _class_label_font(small: bool) -> void:
+	if small:
+		%ClassLabel.add_theme_font_override(&"font", SMALL_FONT)
+		%ClassLabel.add_theme_font_size_override(&"font_size", 16)
+	else:
+		%ClassLabel.add_theme_font_override(&"font", CLASS_FONT)
+		%ClassLabel.add_theme_font_size_override(&"font_size", 14)
 
 
 ## Keine Klasse wählbar: was am nächsten dran ist und was fehlt; dazu, was allein durch Tauschen ginge
