@@ -1,15 +1,16 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://tools/house_viewer.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_a.obj" id="2"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_b.obj" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_c.obj" id="4"]
 
 [node name="HouseViewer" type="Node"]
 script = ExtResource("1")
 houses = Dictionary[String, Mesh]({
 "STONEH1": ExtResource("2"),
 "STONEH2": ExtResource("3"),
-"STONEH3": ExtResource("2"),
+"STONEH3": ExtResource("4"),
 "STONEH4": ExtResource("2")
 })
 

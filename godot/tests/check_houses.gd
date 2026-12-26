@@ -6,12 +6,13 @@ extends Node
 ##     Godot --path godot res://tests/CheckHouses.tscn
 
 const NEEDS_RENDERING := true
-const HOUSES := ["buergerhaus_a", "buergerhaus_b"]
+const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
-## Bilder im Spiel: Feld und Blickrichtung in Kvirasim
-const VIEWS := [[Vector2i(10, 10), 2], [Vector2i(11, 9), 2], [Vector2i(16, 13), 2], [Vector2i(13, 13), 1], [Vector2i(17, 13), 2], [Vector2i(12, 14), 3], [Vector2i(9, 7), 2]]
+## Bilder im Spiel: Karte, Feld und Blickrichtung
+const VIEWS := [["KVIRASIM", Vector2i(11, 10), 2], ["KVIRASIM", Vector2i(16, 13), 2], ["KVIRASIM", Vector2i(12, 14), 3],
+	["LOWANGEN", Vector2i(28, 20), 2], ["LOWANGEN", Vector2i(28, 18), 2], ["LOWANGEN", Vector2i(27, 20), 3], ["LOWANGEN", Vector2i(15, 21), 0], ["LOWANGEN", Vector2i(8, 26), 0]]
 
 var _errors := 0
 
@@ -66,8 +67,10 @@ func _studio(house: String) -> void:
 	var i := 0
 	for side: String in SIDES:
 		var angle := deg_to_rad(SIDES[side])
-		var from := Vector3(sin(angle) * 3.35, 0.75, -cos(angle) * 3.35)
-		camera.look_at_from_position(from, Vector3(0, 0.05, 0))
+		var middle := (box.end.y - 60.0) / 172.0   # höhere Häuser aus größerem Abstand
+		var away := 2.0 + box.size.y / 108.0
+		var from := Vector3(sin(angle) * away, middle + 0.65, -cos(angle) * away)
+		camera.look_at_from_position(from, Vector3(0, middle - 0.1, 0))
 		light.look_at_from_position(from.rotated(Vector3.UP, 0.7) + Vector3(0, 2.4, 0), Vector3.ZERO)
 		await _frames(4)
 		var image := view.get_texture().get_image()
@@ -88,7 +91,7 @@ func _game() -> void:
 		houses += int(node.has_meta(&"original_house"))
 	_expect(houses > 30, "Häuser in Kvirasim gefunden: %d" % houses)
 	for i in VIEWS.size():
-		SceneRouter.change_mode(&"exploration", {"map": "KVIRASIM", "field": VIEWS[i][0], "facing": VIEWS[i][1]})
+		SceneRouter.change_mode(&"exploration", {"map": VIEWS[i][0], "field": VIEWS[i][1], "facing": VIEWS[i][2]})
 		await _frames(8)
 		for which: int in [HouseViewer.Show.ALL, HouseViewer.Show.ORIGINAL]:
 			viewer.show_only(which)

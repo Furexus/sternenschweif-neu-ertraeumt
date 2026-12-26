@@ -102,12 +102,16 @@ def bruchstein(f, orte, rng):
     return _kanten(farbe, 20, 30)
 
 
-def ziegel(f, orte, rng, dunkel=(62, 18, 12), hell=(164, 78, 48), alt=(150, 100, 60), moosgrenze=0.62):
+def ziegel(f, orte, rng, dunkel=(62, 18, 12), hell=(164, 78, 48), alt=(150, 100, 60), moosgrenze=0.62, schief=False):
     """Dachziegel in Reihen, nach dem Weltort, damit die Reihen über alle Teilflächen laufen"""
     quer = np.abs(f.normale[2]) > np.abs(f.normale[0])   # Gaube, Walm, Vordach: fällt nach z
     schraeg = 1 / abs(f.normale[1]) if quer else 1.158
     ab = (np.abs(orte[..., 2]) if quer else np.abs(orte[..., 0])) * schraeg
     laengs = orte[..., 0] if quer else orte[..., 2]
+    if schief:   # beliebig gedrehte Flächen (Turmhelm): Gefälle und Waagerechte aus der Normalen
+        n = f.normale
+        flach = np.hypot(n[0], n[2])
+        ab, laengs = (140 - orte[..., 1]) / flach, orte @ np.array([-n[2], 0, n[0]]) / flach
     hoch, breit = 7.0, 5.9   # Einheiten je Reihe und Ziegel (12 bzw. 10 Texel)
     reihe = np.floor(ab / hoch)
     versatz = laengs / breit + 0.5 * (reihe % 2) + 100
@@ -140,6 +144,28 @@ def ziegel(f, orte, rng, dunkel=(62, 18, 12), hell=(164, 78, 48), alt=(150, 100,
 def ziegel_dunkel(f, orte, rng):
     """Älteres Dach: braun, stärker bemoost"""
     return ziegel(f, orte, rng, (40, 18, 12), (128, 70, 46), (112, 94, 56), 0.53)
+
+
+def schiefer(f, orte, rng):
+    """Graue Schindeln, stellenweise bemoost"""
+    return ziegel(f, orte, rng, (30, 34, 40), (116, 124, 126), (104, 90, 78), 0.60, True)
+
+
+def schieferfirst(f, orte, rng):
+    laengs = f.b >= f.h
+    h, b = (f.h, f.b) if laengs else (f.b, f.h)
+    u = (np.arange(b) / DICHTE / 9.0) % 1
+    farbe = einfaerben(0.5 + 0.35 * rauschen((h, b), 8, int(rng.integers(1 << 30))), (28, 32, 38), (122, 130, 132))
+    farbe[:, u < 0.14] *= 0.5
+    farbe[:, (u >= 0.14) & (u < 0.26)] += 18
+    return farbe if laengs else np.swapaxes(farbe, 0, 1)
+
+
+def quaderstein(f, orte, rng):
+    """Behauener Eck- und Bogenstein"""
+    probe = helligkeit(foto("bruchstein", 74))
+    wert = 0.55 + 0.22 * (rng.random() - 0.5) + 0.07 * kacheln(probe, f.h, f.b, int(rng.integers(99)), int(rng.integers(99)))
+    return _kanten(einfaerben(wert, (62, 54, 40), (178, 164, 134)), 18, 44, "oulr")
 
 
 def backstein(f, orte, rng):
@@ -391,6 +417,19 @@ class Seite:
             h.flaeche(o(frei, y1, 4.6), o(frei, y1, 4.6 - dick), o(frei, y0, 4.6 - dick), o(frei, y0, 4.6), laden, "laden")
         else:
             h.flaeche(o(frei, y1, 4.6 - dick), o(frei, y1, 4.6), o(frei, y0, 4.6), o(frei, y0, 4.6 - dick), laden, "laden")
+
+
+class Wand(Seite):
+    """Wie Seite, aber beliebig gedreht um einen Punkt (x, z); `winkel` in Grad: 0 = -z (vorn), 90 = +x"""
+
+    def __init__(self, haus, mitte, winkel, weit, holz=balken):
+        super().__init__(haus, "", weit, holz)
+        w = np.radians(winkel)
+        self.mitte, self.n = mitte, (np.sin(w), -np.cos(w))
+
+    def ort(self, s, y, aus=0.0):
+        w, (nx, nz) = self.weit + aus, self.n
+        return (self.mitte[0] + nx * w + nz * s, y, self.mitte[1] + nz * w - nx * s)
 
 
 # ---- Das Bürgerhaus
@@ -777,7 +816,250 @@ def buergerhaus_b() -> Haus:
     return h
 
 
-HAEUSER = {"buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b}
+def _querdach(h: Haus, first: float, neigung: float, maler, rampe, holzmaler):
+    """Satteldach mit dem First längs x (Traufe zur Straße), leicht durchhängend"""
+    ende, baender = 92.0, [0, 40, 78, 96]
+    senke = lambda x: 2.4 * (1 - (x / ende) ** 2)
+    punkt = lambda z, x: first - neigung * min(z, 78) - 0.45 * max(0, z - 78) - senke(x) * (1 - z / 130)
+    stuecke = np.linspace(-ende, ende, 7)
+    for seite in (1, -1):
+        for x0, x1 in zip(stuecke, stuecke[1:]):
+            for z0, z1 in zip(baender, baender[1:]):
+                h.aussen([(x0, punkt(z0, x0), seite * z0), (x1, punkt(z0, x1), seite * z0), (x1, punkt(z1, x1), seite * z1), (x0, punkt(z1, x0), seite * z1)],
+                    (0, 1, 0), maler, rampe, schatten=0.8)
+            tr = [(x, punkt(96, x), seite * 96) for x in (x0, x1)]
+            h.aussen(tr + [(x, y - 3, z) for x, y, z in tr[::-1]], (0, 0, seite), holzmaler, "balken")
+            h.aussen([(x, y - 3, z) for x, y, z in tr] + [(x, punkt(80, x) - 3, seite * 80) for x in (x1, x0)], (0, -1, 0), holzmaler, "balken")
+            h.aussen([(x0, punkt(0, x0) + 2, 0), (x1, punkt(0, x1) + 2, 0), (x1, punkt(5, x1) + 1, seite * 5), (x0, punkt(5, x0) + 1, seite * 5)],
+                (0, 1, seite * 0.1), schieferfirst, rampe, schatten=0.3)
+        for x in (-ende, ende):
+            aus = np.sign(x)
+            for z0, z1 in zip(baender, baender[1:]):
+                y0, y1 = punkt(z0, x), punkt(z1, x)
+                h.aussen([(x, y0 + 0.8, seite * z0), (x, y1 + 0.8, seite * z1), (x, y1 - 5.2, seite * z1), (x, y0 - 5.2, seite * z0)], (aus, 0, 0), holzmaler, "balken")
+                h.aussen([(aus * 81.5, y0 - 3, seite * z0), (aus * 81.5, y1 - 3, seite * z1), (x, y1 - 3, seite * z1), (x, y0 - 3, seite * z0)], (0, -1, 0), holzmaler, "balken")
+    return punkt
+
+
+def _erker(h: Haus, mx: float, mz: float, w):
+    """Achteckiges Türmchen an der Ecke des Obergeschosses mit spitzem Helm"""
+    r = 17.0                                      # Abstand der Wände von der Mitte
+    ecke = lambda i, y, weit: (mx + weit / np.cos(np.pi / 8) * np.sin((i - 0.5) * np.pi / 4), y, mz - weit / np.cos(np.pi / 8) * np.cos((i - 0.5) * np.pi / 4))
+    halb = r * np.tan(np.pi / 8)
+    for i in range(8):
+        aus = (np.sin(i * np.pi / 4), 0, -np.cos(i * np.pi / 4))
+        wand = Wand(h, (mx, mz), i * 45, r, w)
+        wand.flaeche(-halb, halb, 14, 89, putz, "putz")
+        # Fuß: läuft nach unten in Stufen zusammen
+        for (y0, w0), (y1, w1) in zip(((-16, 3.0), (-3, 11.0), (8, 16.0)), ((-3, 11.0), (8, 16.0), (14, 18.6))):
+            h.aussen([ecke(i, y1, w1), ecke(i + 1, y1, w1), ecke(i + 1, y0, w0), ecke(i, y0, w0)], (aus[0], -0.4, aus[2]), quaderstein if y0 < 8 else w, "stein" if y0 < 8 else "balken")
+        h.aussen([ecke(i, 14, 18.6), ecke(i + 1, 14, 18.6), ecke(i + 1, 14, 16), ecke(i, 14, 16)], (0, 1, 0), w, "balken")
+        for y, dick in ((17.5, 5.5), (40, 4.0), (86, 5.0)):
+            wand.balken(-halb - 0.6, y, halb + 0.6, y, dick=dick, tief=1.7)
+        for s in (-halb + 0.6, halb - 0.6):
+            wand.balken(s, 20, s, 84, dick=2.8, tief=1.5)
+        if i in (0, 6, 7):                        # die drei Seiten zur Straße
+            wand.flaeche(-3.9, 3.9, 46, 72, fensterglas(2, 4), "glasbild", aus=0.4)
+            for s in (-4.6, 4.6):
+                wand.balken(s, 44, s, 74, dick=1.8, tief=1.9, maler=rahmen, rampe="rahmen")
+            wand.balken(-5.4, 73.4, 5.4, 73.4, dick=2.0, tief=2.2, maler=rahmen, rampe="rahmen")
+            wand.kasten(-6, 6, 42.5, 45, 0, 3.2, rahmen, "rahmen")
+        # Helm: unten flach ausgestellt, oben steil
+        for (y0, w0), (y1, w1) in zip(((87, 22.5), (96, 15.5), (118, 7.5)), ((96, 15.5), (118, 7.5), (144, 0.35))):
+            h.aussen([ecke(i, y1, w1), ecke(i + 1, y1, w1), ecke(i + 1, y0, w0), ecke(i, y0, w0)], (aus[0], 0.5, aus[2]), schiefer, "schiefer", schatten=0.5)
+        h.aussen([ecke(i, 87, 22.5), ecke(i + 1, 87, 22.5), ecke(i + 1, 86, 16), ecke(i, 86, 16)], (0, -1, 0), w, "balken")
+    h.quader((mx - 0.7, 142, mz - 0.7), (mx + 0.7, 153, mz + 0.7), eisen, "eisen", ohne="u")
+    h.quader((mx - 1.8, 146, mz - 1.8), (mx + 1.8, 149, mz + 1.8), eisen, "eisen")
+
+
+def _bogentuer(h: Haus, seite: Seite, s0: float, s1: float, unten: float, kaempfer: float, dick=6.0):
+    """Rundbogentür mit Gewände aus behauenen Steinen"""
+    mitte, r = (s0 + s1) / 2, (s1 - s0) / 2
+    winkel = np.linspace(np.pi, 0, 10)
+    hoch = kaempfer + r - unten
+    bogen = [(0.5 + 0.5 * np.cos(a), (r - r * np.sin(a)) / hoch) for a in winkel]
+    seite.flaeche(s0, s1, unten, kaempfer + r, tuer, "tuerbild", aus=0.5, umriss=bogen + [(1, 1), (0, 1)])
+    o = seite.ort
+    for a, b in zip(winkel[::1], winkel[1:]):
+        def p(w, weit, aus):
+            return o(mitte + weit * np.cos(w), kaempfer + weit * np.sin(w), aus)
+        w0, w1 = a - 0.018, b + 0.018
+        zu = np.array(p((a + b) / 2, 1, 0)) - np.array(p((a + b) / 2, 0, 0))
+        vorn = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
+        h.aussen([p(w0, r + dick, 3.4), p(w1, r + dick, 3.4), p(w1, r, 3.4), p(w0, r, 3.4)], vorn, quaderstein, "stein")
+        h.aussen([p(w0, r + dick, 0), p(w1, r + dick, 0), p(w1, r + dick, 3.4), p(w0, r + dick, 3.4)], zu, quaderstein, "stein")
+        h.aussen([p(w0, r, 0), p(w1, r, 0), p(w1, r, 3.4), p(w0, r, 3.4)], -zu, quaderstein, "stein")
+    stufen = np.linspace(unten, kaempfer, 5)
+    for k, (y0, y1) in enumerate(zip(stufen, stufen[1:])):
+        mehr = 2.5 if k % 2 == 0 else 0.0
+        seite.kasten(s0 - dick - mehr, s0, y0 + 0.3, y1 - 0.3, 0, 3.4, quaderstein, "stein")
+        seite.kasten(s1, s1 + dick + mehr, y0 + 0.3, y1 - 0.3, 0, 3.4, quaderstein, "stein")
+
+
+def buergerhaus_c() -> Haus:
+    """Zweistöckiges Stadthaus, Traufe zur Straße: Erdgeschoss aus Bruchstein mit Rundbogentür, vorkragendes Fachwerkgeschoss,
+    Eckerker mit spitzem Helm, Zwerchgiebel, hinten eine Laube; Schieferdach"""
+    h = Haus("buergerhaus_c", 23)
+    w = balken_dunkel
+    punkt = _querdach(h, 134.0, 0.68, schiefer, "schiefer", w)
+    unten = {r: Seite(h, r, 80, w) for r in "nsow"}
+    vorn, hinten = Seite(h, "n", 87, w), Seite(h, "s", 82, w)
+    rechts, links = Seite(h, "o", 82, w), Seite(h, "w", 82, w)
+
+    # Erdgeschoss: Bruchstein mit Eckquadern
+    for r, seite in unten.items():
+        seite.flaeche(-80, 80, BODEN, 16, bruchstein, "stein")
+        seite.kasten(-82, 82, BODEN, -52, 0, 2.4, bruchstein, "stein", ohne="ulr") if r != "n" else None
+    unten["n"].kasten(-82, -68, BODEN, -52, 0, 2.4, bruchstein, "stein", ohne="ul")
+    unten["n"].kasten(-6, 82, BODEN, -52, 0, 2.4, bruchstein, "stein", ohne="ur")
+    hoehen = np.linspace(-52, 13, 8)
+    for x in (-1, 1):
+        for z in (-1, 1):
+            for k, (y0, y1) in enumerate(zip(hoehen, hoehen[1:])):
+                lx, lz = (17, 10) if k % 2 else (10, 17)
+                h.quader((x * 81.3, y0 + 0.35, z * 81.3), (x * (81.3 - lx), y1 - 0.35, z * (81.3 - lz)), quaderstein, "stein",
+                    ohne=("w" if x > 0 else "o") + ("n" if z > 0 else "s"))
+
+    eg = unten["n"]
+    _bogentuer(h, eg, -56, -20, -56, -14)
+    eg.kasten(-66, -10, BODEN, -56, 0, 11, quaderstein, "stein", ohne="u")
+    eg.fenster(8, 40, -20, 0, scheiben=(4, 3), laeden=11.0, kasten=True)
+    for k, s in enumerate(np.linspace(2, 46, 8)):   # Entlastungsbogen über dem Fenster
+        n = s + 44 / 7
+        if k < 7:
+            y = lambda q: 3.6 + 4.5 * (1 - ((q - 24) / 22) ** 2)
+            h.aussen([eg.ort(s + 0.3, y(s) + 6, 1.6), eg.ort(n - 0.3, y(n) + 6, 1.6), eg.ort(n - 0.3, y(n), 1.6), eg.ort(s + 0.3, y(s), 1.6)], (0, 0, -1), quaderstein, "stein")
+    # Laterne zwischen Tür und Fenster
+    eg.kasten(-8.3, -6.7, -1, 0.4, 0, 7, eisen, "eisen")
+    eg.kasten(-9.5, -5.5, -10, -3, 3.3, 7.3, laterne, "lampe", ohne="ou")
+    eg.kasten(-10.3, -4.7, -3, -1.4, 2.5, 8.1, eisen, "eisen")
+    eg.kasten(-10.1, -4.9, -11, -10, 2.7, 7.9, eisen, "eisen")
+
+    # Vorkragung: Balkenköpfe, Streben, Untersicht
+    for s in np.linspace(-76, 50, 8):
+        eg.kasten(s - 3, s + 3, 9.5, 15.5, 0, 9.5, w, "balken", ohne="", vorn=(stirnholz, "stirn"))
+    h.aussen([(82, 15.6, -87), (-82, 15.6, -87), (-82, 15.6, -79), (82, 15.6, -79)], (0, -1, 0), w, "balken")
+    for x, zu in ((82, 1), (-82, -1)):
+        h.aussen([(x, 15.6, -87), (x, 15.6, 82), (x - zu * 2.5, 15.6, 82), (x - zu * 2.5, 15.6, -87)], (0, -1, 0), w, "balken")
+
+    # Obergeschoss
+    vorn.flaeche(-82, 82, 15.6, 75.5, putz, "putz")
+    hinten.flaeche(-82, 82, 15.6, 77.0, putz, "putz")
+    rechts.flaeche(-82, 87, 15.6, 71.5, putz, "putz")
+    links.flaeche(-87, 82, 15.6, 71.5, putz, "putz")
+    for seite, spiegel in ((rechts, False), (links, True)):
+        u = [(82 / 169, 0), (1, 59 / 61.5), (1, 1), (0, 1), (0, 55.8 / 61.5)]
+        if spiegel:
+            u = [(1 - a, b) for a, b in u]
+            u = [u[0]] + u[1:][::-1]
+        seite.flaeche(-87 if spiegel else -82, 82 if spiegel else 87, 69, 130.5, putz, "putz", umriss=u)
+
+    vorn.balken(-82, 19, 55, 19, dick=7, tief=2.6, enden=True)
+    vorn.balken(-82, 72, 55, 72, dick=6, tief=2.2)
+    vorn.balken(-75, 40, 52, 40, dick=5, tief=1.8)
+    for s in (-78, -48, -12, 0, 36, 52):
+        vorn.balken(s, 22.5, s, 69, dick=6, tief=2.1)
+    for m in (-30, 18):
+        vorn.fenster(m - 8, m + 8, 46, 65, scheiben=(2, 3), laeden=7.0, kasten=m > 0)
+        vorn.balken(m - 13, 24, m + 13, 37.5, dick=4.4, tief=1.5)
+        vorn.balken(m - 13, 37.5, m + 13, 24, dick=4.4, tief=1.7)
+    for a in ((-75, 24, -52, 37), (-52, 43, -74, 67), (-9.5, 24, -2.5, 37)):
+        vorn.balken(*a, dick=4.4, tief=1.6)
+
+    # Traufseiten des Obergeschosses und Giebel
+    for seite, v in ((rechts, 1), (links, -1)):
+        lang = lambda a, b: sorted((v * a, v * b))
+        for y, dick in ((19, 7), (72, 6), (42, 5)):
+            a, b = lang(-81, 86)
+            seite.balken(a, y, b, y, dick=dick, tief=2.4 if y != 42 else 1.8)
+        for s in (-78, -40, -14, 20, 46, 83):
+            seite.balken(v * s, 22.5, v * s, 69, dick=6, tief=2.1)
+        for s0, y0, s1, y1 in ((-74, 24.5, -44, 39), (-74, 67, -44, 45), (50, 24.5, 79, 39), (50, 45, 79, 67), (-10, 24.5, 16, 39)):
+            if v < 0:
+                s0, s1 = -s0, -s1
+            if s0 > s1:
+                s0, y0, s1, y1 = s1, y1, s0, y0
+            seite.balken(s0, y0, s1, y1, dick=4.6, tief=1.6)
+        a, b = lang(-36, -18)
+        seite.fenster(a, b, 47, 65, scheiben=(2, 3))
+        a, b = lang(24, 42)
+        seite.fenster(a, b, 47, 65, scheiben=(2, 3))
+        # Giebel
+        dach = lambda s: 130 - 0.68 * abs(s)
+        seite.balken(-40, 98, 40, 98, dick=5, tief=2.0)
+        for s in (-13, 13):
+            seite.balken(s, 75, s, dach(13) - 0.3, dick=5.5, tief=2.2)
+        for s in (-42, 42):
+            seite.balken(s, 75, s, dach(42) - 0.3, dick=5, tief=1.9)
+        seite.balken(-38, 76, -17, 95, dick=4.6, tief=1.6)
+        seite.balken(17, 95, 38, 76, dick=4.6, tief=1.6)
+        seite.balken(0, 101, 0, 127, dick=5, tief=1.8)
+        seite.fenster(-7, 7, 79, 93, scheiben=(2, 2))
+        unten["o" if v > 0 else "w"].fenster(-14, 14, -22, -3, scheiben=(4, 2), laeden=12.0 if v > 0 else 0.0)
+
+    _erker(h, -72, -77, w)
+
+    # Zwerchgiebel über der Straße
+    mitte, halb = -30.0, 17.0
+    zwerch = Seite(h, "n", 85, w)
+    zwerch.flaeche(mitte - halb, mitte + halb, 74, 101, putz, "putz")
+    zwerch.flaeche(mitte - halb, mitte + halb, 100, 114, putz, "putz", umriss=[(0.5, 0), (1, 1), (0, 1)])
+    for s in (-halb + 2, halb - 2):
+        zwerch.balken(mitte + s, 78, mitte + s, 99, dick=4.4, tief=1.8)
+    zwerch.balken(mitte - halb - 1, 100, mitte + halb + 1, 100, dick=4.4, tief=2.4, enden=True)
+    zwerch.balken(mitte - halb, 78.5, mitte + halb, 78.5, dick=4, tief=2.0)
+    zwerch.fenster(mitte - 7, mitte + 7, 83, 96, scheiben=(2, 2))
+    x = -mitte                                      # vorn läuft s gegen x
+    hinter = lambda y: -(134 - 2.2 - y) / 0.68 + 1.5   # hier trifft die Höhe y das Hauptdach
+    for v in (1, -1):
+        h.aussen([(x, 116, -92), (x, 116, hinter(116)), (x + v * 22, 97.5, hinter(97.5)), (x + v * 22, 97.5, -92)], (v, 1, 0), schiefer, "schiefer", schatten=0.7)
+        h.aussen([(x, 116.5, -92), (x + v * 22, 98, -92), (x + v * 22, 94.5, -92), (x, 113, -92)], (0, 0, -1), w, "balken")
+        h.aussen([(x, 113.5, -92), (x + v * 22, 95, -92), (x + v * 22, 95, -84), (x, 113.5, -84)], (0, -1, 0), w, "balken")
+        # Wange als Dreieck bis zum Hauptdach
+        h.aussen([(x + v * halb, 101, -85), (x + v * halb, 101, hinter(101)), (x + v * halb, 74, hinter(101)), (x + v * halb, 74, -85)], (v, 0, 0), putz, "putz",
+            umriss=[(0, 0), (1, 0), (0, 1)])
+        h.aussen([(x, 117.6, -92), (x, 117.6, hinter(117)), (x + v * 3.5, 115, hinter(115)), (x + v * 3.5, 115, -92)], (v, 1, 0), schieferfirst, "schiefer", schatten=0.3)
+
+    # hinten: Laube unter dem Dachüberstand, darunter Streben
+    hinten.balken(-82, 19, 82, 19, dick=7, tief=2.4)
+    hinten.balken(-82, 74, 82, 74, dick=6, tief=2.2)
+    for s in (-78, -50, -22, 22, 50, 78):
+        hinten.balken(s, 22.5, s, 71, dick=6, tief=2.0)
+    hinten.balken(-75, 45, -53, 45, dick=5)
+    hinten.balken(53, 45, 75, 45, dick=5)
+    for m in (-36, 36):
+        hinten.fenster(m - 9, m + 9, 45, 64, scheiben=(2, 3))
+    hinten.flaeche(-14, 14, 19, 64, tuer, "tuerbild", aus=0.5)
+    for s in (-16.5, 16.5):
+        hinten.balken(s, 22.5, s, 69, dick=5, tief=2.6)
+    hinten.balken(-19, 66.5, 19, 66.5, dick=5, tief=2.8, enden=True)
+    hinten.kasten(-64, 64, 15.5, 19.5, 0, 13.5, w, "balken")
+    for s in (-62, -21, 21, 62):
+        hinten.kasten(s - 2, s + 2, 19.5, 73, 9.3, 13.3, w, "balken", ohne="ou")
+        a, b = np.array([-6.0, 0.0]), np.array([14.5, 11.5])
+        q = np.array([b[1] - a[1], a[0] - b[0]]) / np.linalg.norm(b - a) * 2.0
+        o = Seite(h, "s", 80, w).ort
+        for zu, t0 in ((1, s + 2), (-1, s - 2)):
+            h.aussen([o(t0, *(b + q)), o(t0, *(b - q)), o(t0, *(a - q)), o(t0, *(a + q))], (zu, 0, 0), w, "balken")
+        for v in (1, -1):
+            h.aussen([o(s - 2, *(b + v * q)), o(s + 2, *(b + v * q)), o(s + 2, *(a + v * q)), o(s - 2, *(a + v * q))],
+                np.array(o(0, *(q * v))) - np.array(o(0, 0, 0)), w, "balken")
+    for s0, s1 in ((-60, -23), (-19, 19), (23, 60)):
+        hinten.kasten(s0, s1, 35, 38, 9.8, 12.8, w, "balken", ohne="lr")
+        for s in np.linspace(s0 + 3, s1 - 3, 8):
+            hinten.kasten(s - 0.8, s + 0.8, 19.5, 35, 10.5, 12.1, w, "balken", ohne="ou")
+    unten["s"].fenster(-50, -28, -24, -4, scheiben=(2, 2), laeden=11.0)
+    unten["s"].fenster(28, 50, -24, -4, scheiben=(2, 2), laeden=11.0)
+
+    # Schornstein auf dem hinteren Dach
+    h.quader((38, 108, 8), (54, 146, 22), bruchstein, "stein", ohne="tu")
+    h.quader((36, 146, 6), (56, 150, 24), quaderstein, "stein")
+    for x0 in (40.5, 47.5):
+        h.quader((x0, 150, 12), (x0 + 5, 156, 18), firstziegel, "ziegel", ohne="u")
+    return h
+
+
+HAEUSER = {"buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c}
 
 
 def main():

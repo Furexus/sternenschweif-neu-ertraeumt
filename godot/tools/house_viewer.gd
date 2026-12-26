@@ -2,7 +2,8 @@ class_name HouseViewer
 extends Node
 ## Häuserschau: das normale Spiel mit eigenen Varianten der Häuser (`assets/eigen/buildings/`, `tools/haeuser_grafik.py`)
 ## anstelle der Originalhäuser. Im Editor `tools/HouseViewer.tscn` mit F6 starten und wie gewohnt durch die Stadt laufen; H
-## wechselt zwischen allen neuen Häusern, jedem zweiten neuen (zum Vergleichen) und den Originalen. Karte und Feld im
+## wechselt zwischen allen neuen Häusern, jedem zweiten neuen (zum Vergleichen) und den Originalen, K reist in die nächste
+## Stadt (`towns`; das zweistöckige Haus steht in Lowangen und Tiefhusen, nicht in Kvirasim). Karte und Feld im
 ## Inspector. Das Spiel selbst benutzt die Varianten noch nicht; Einstellungen und Spielstände bleiben unberührt.
 
 enum Show { ALL, EVERY_SECOND, ORIGINAL }
@@ -13,6 +14,8 @@ const SHOW_NAMES := ["alle neu", "jedes zweite neu", "alle original"]   # NO_TRA
 @export_enum("Nord:0", "Ost:1", "Süd:2", "West:3") var facing := 2
 ## Modell des Originals -> eigenes Haus
 @export var houses: Dictionary[String, Mesh] = {}
+## Städte für die Taste K
+@export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK"]
 @export var show_houses := Show.EVERY_SECOND
 
 @onready var _hint: Label = $Hint/Label
@@ -32,8 +35,14 @@ func _ready() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY_H:
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.physical_keycode == KEY_H:
 		show_only(wrapi(show_houses + 1, 0, Show.size()))
+		get_viewport().set_input_as_handled()
+	elif key.physical_keycode == KEY_K:
+		map = towns[(towns.find(map) + 1) % towns.size()]
+		SceneRouter.change_mode(&"exploration", {"map": map})
 		get_viewport().set_input_as_handled()
 
 
@@ -75,4 +84,4 @@ static func use_materials(house: MeshInstance3D, own: bool) -> void:
 
 
 func _show_hint() -> void:
-	_hint.text = "H: Häuser wechseln (%s)" % SHOW_NAMES[show_houses]   # NO_TRANSLATE
+	_hint.text = "H: Häuser wechseln (%s)   K: nächste Stadt" % SHOW_NAMES[show_houses]   # NO_TRANSLATE
