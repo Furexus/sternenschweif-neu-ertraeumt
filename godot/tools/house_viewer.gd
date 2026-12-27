@@ -15,7 +15,7 @@ const SHOW_NAMES := ["alle neu", "jedes zweite neu", "alle original"]   # NO_TRA
 ## Modell des Originals -> eigene Häuser; gibt es mehrere, entscheidet das Feld (immer gleich verteilt)
 @export var houses: Dictionary[String, Array] = {}
 ## Städte für die Taste K
-@export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK", "TJOLMAR"]
+@export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK", "TJOLMAR", "FINSTER"]
 @export var show_houses := Show.EVERY_SECOND
 
 @onready var _hint: Label = $Hint/Label

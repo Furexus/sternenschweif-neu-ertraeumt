@@ -9,7 +9,7 @@ extends Node
 ## Großbuchstaben bei `--houses=` zeigt das Original (NOBLE1).
 
 const NEEDS_RENDERING := true
-const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a", "waffen_a", "schmied_a", "heiler_a", "wache_a", "tor_a", "bordell_a", "patrizier_a", "magistrat_a", "burg_a", "burg_b", "muehle_a"]
+const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a", "waffen_a", "schmied_a", "heiler_a", "wache_a", "tor_a", "bordell_a", "patrizier_a", "magistrat_a", "burg_a", "burg_b", "muehle_a", "zwerg_a", "zwerg_b", "zwerg_c"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}

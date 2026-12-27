@@ -1699,7 +1699,7 @@ def wagenrad(f, orte, rng):
     return np.dstack([farbe, da.astype(float)])
 
 
-def _dachteil(h: Haus, first, neigung, mitte, weiten, von, bis, quer, durchhang=3.0, offen=(), maler=ziegel_alt, holz=None, rampe=G, dachrampe="schindel"):
+def _dachteil(h: Haus, first, neigung, mitte, weiten, von, bis, quer, durchhang=3.0, offen=(), maler=ziegel_alt, holz=None, rampe=G, dachrampe="schindel", firstmaler=None):
     """Satteldach über einem Teil des Hauses. `quer`: First längs x, sonst längs z; `mitte`: Lage des Firsts, `weiten`: Dachtiefe
     zur negativen und zur positiven Seite, `von`/`bis`: Enden des Firsts; `offen`: Enden ohne Untersicht"""
     w = holz or balken_grau
@@ -1717,7 +1717,7 @@ def _dachteil(h: Haus, first, neigung, mitte, weiten, von, bis, quer, durchhang=
                 h.aussen([p(t0, d0), p(t1, d0), p(t1, d1), p(t0, d1)], (0, 1, 0), maler, dachrampe, schatten=0.8)
             h.aussen([p(t0, weite), p(t1, weite), p(t1, weite, -2.6), p(t0, weite, -2.6)], richtung(0, 0, seite), w, rampe)
             h.aussen([p(t0, weite, -2.6), p(t1, weite, -2.6), p(t1, weite - 13, -2.6), p(t0, weite - 13, -2.6)], (0, -1, 0), w, rampe)
-            h.aussen([p(t0, 0, 2), p(t1, 0, 2), p(t1, 5, 1.6), p(t0, 5, 1.6)], richtung(0, 1, seite * 0.2), firstziegel_grat, "schindel", schatten=0.3)
+            h.aussen([p(t0, 0, 2), p(t1, 0, 2), p(t1, 5, 1.6), p(t0, 5, 1.6)], richtung(0, 1, seite * 0.2), firstmaler or firstziegel_grat, dachrampe if firstmaler else "schindel", schatten=0.3)
         for t, nach in ((von, -1), (bis, 1)):
             p = lambda d, dy, dt=0.0: lage(t + dt, hoehe(d, t) + dy, mitte + seite * d)
             for d0, d1 in zip(baender, baender[1:]):
@@ -3944,7 +3944,7 @@ def pruefe_masse(alle):
     for name, bauen in alle.items():
         for f in bauen().flaechen:
             breit, hoch = np.linalg.norm(f.ecken[1] - f.ecken[0]), np.linalg.norm(f.ecken[3] - f.ecken[0])
-            if f.rampe in ("tuerbild", "wirtstor"):
+            if f.rampe in ("tuerbild", "wirtstor") or getattr(f.maler, "tor", False):
                 erlaubt = (TUER, PORTAL, (PORTAL[0] / 2, PORTAL[1]))   # die Hälfte: Rathaus über zwei Felder
                 gut = any(abs(breit - b) < 0.1 and abs(hoch - h) < 0.1 for b, h in erlaubt)
             elif f.rampe == "glasbild" and breit > 5:     # kleiner: Lüftungsluken

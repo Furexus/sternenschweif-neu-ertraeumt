@@ -1,4 +1,4 @@
-"""Weitere eigene Häuser: Stadtwache, Stadttor, Bordell und die öffentlichen Bauten der Städte.
+"""Weitere eigene Häuser: Stadtwache, Stadttor, Bordell, die öffentlichen Bauten der Städte und die Zwergenhäuser.
 
 Bausteine und Maler wie in haeuser_grafik.py; aufgerufen wird alles von dort:
 
@@ -9,8 +9,8 @@ from __future__ import annotations
 import numpy as np
 
 from haeuser_grafik import (G, RB, ROT, STAHL, STAHL_DUNKEL, Seite, Wand, _bogenring, _bogentuer, _dachteil, _fass, _flecken, _gastfenster, _rohr,
-    _saeule, _strecke, balken, balken_rot, blumen, dunkel, einfarbig, eisen, feldmauer, feldstein, fensterglas, fenstermass, findling, firstziegel_grat, gelaender,
-    gold, gras, holz_hell, kalkputz, laterne, mauerfoto, rotstein, schiefer, stirnholz, tuer, werkstein, wirtstor, ziegel_hell, ziegel_ruhig)
+    _saeule, _strecke, balken, balken_rot, blumen, dunkel, einfarbig, eisen, feldmauer, feldstein, feuer, fensterglas, fenstermass, findling, firstziegel_grat, gelaender,
+    gold, gras, holz_hell, kalkputz, laterne, mauerfoto, quaderstein, rotstein, schiefer, schieferfirst, stirnholz, tuer, werkstein, wirtstor, ziegel_hell, ziegel_ruhig)
 from haus3d import BODEN, Haus, einfaerben
 
 quadermauer = mauerfoto("quadermauer", 140, (134, 114, 84), 0.95)
@@ -1236,4 +1236,238 @@ def muehlstein(f, orte, rng):
     return farbe
 
 
-HAEUSER = {"wache_a": wache_a, "tor_a": tor_a, "bordell_a": bordell_a, "patrizier_a": patrizier_a, "magistrat_a": magistrat_a, "burg_a": burg_a, "burg_b": burg_b, "muehle_a": muehle_a}
+# ---- Zwergenhäuser (Finsterkoppen: niedrig, alles aus Stein)
+
+def zickzack(f, orte, rng):
+    """Zwergischer Fries: goldenes Zickzackband mit Rauten auf dunklem Stein"""
+    h, b = f.h, f.b
+    y, x = np.mgrid[0:h, 0:b] + 0.5
+    if h < 6:
+        return np.full((h, b, 3), (160, 108, 24.0))
+    n = max(1, round(b / (h * 1.7)))
+    u, v = (x / b * n) % 1, y / h
+    farbe = einfaerben(0.42 + 0.10 * _flecken(orte * 2), (16, 20, 24), (70, 78, 88))
+    zack = np.abs(v - 0.22 - 0.56 * np.abs(2 * u - 1))
+    farbe[zack < 0.17] = (112, 72, 12)
+    farbe[zack < 0.11] = (200, 148, 40)
+    farbe[(zack < 0.11) & (v < 0.5)] = (232, 188, 72)
+    for mitte, oben in ((0.0, 0.24), (0.5, 0.80)):
+        d = np.minimum(np.abs(u - mitte), 1 - np.abs(u - mitte)) * 1.7 + np.abs(v - oben)
+        farbe[d < 0.13] = (68, 104, 140)
+    farbe[0] = farbe[-1] = (112, 72, 12)
+    return farbe
+
+
+def zwergentor(gold_):
+    """Zweiflügeliges Tor: eisenbeschlagene Bohlen, für Reiche mit goldenen Rauten und Strahlen"""
+    def malen(f, orte, rng):
+        h, b = f.h, f.b
+        y, x = np.mgrid[0:h, 0:b] + 0.5
+        u, v = np.abs(x / b * 2 - 1), y / h               # u = 0 an der Fuge
+        if gold_:
+            farbe = einfaerben(0.40 + 0.14 * _flecken(orte * 2), (46, 30, 16), (120, 84, 44))
+            for mitte in (0.40, 0.76):
+                d = np.abs(u - 0.5) * 1.3 + np.abs(v - mitte) * 2.6
+                farbe[np.abs(d - 0.42) < 0.07] = (200, 148, 40)
+                farbe[np.abs(d - 0.40) < 0.03] = (248, 224, 136)
+                farbe[d < 0.17] = (160, 108, 24)
+                farbe[d < 0.09] = (232, 188, 72)
+            strahl = np.abs(((np.arctan2(0.30 - v, u + 0.02) / (np.pi / 8)) % 1) - 0.5) < 0.14
+            farbe[strahl & (v < 0.24)] = (200, 148, 40)
+            farbe[(np.abs(v - 0.25) < 0.012) | (np.abs(v - 0.58) < 0.012) | (v > 0.965)] = (232, 188, 72)
+        else:
+            farbe = einfaerben(0.52 + 0.20 * _flecken(orte * 1.6) + 0.1 * np.sin(x * 0.9), (28, 18, 10), (120, 84, 44))
+            farbe[(u * 4) % 1 < 0.10] *= 0.45
+            for mitte in (0.34, 0.62, 0.90):
+                band = np.abs(v - mitte) < 0.028
+                farbe[band] = (46, 54, 62)
+                farbe[band & (v < mitte - 0.012)] = (84, 92, 100)
+                farbe[band & ((u * 6) % 1 < 0.16)] = (16, 20, 24)
+        farbe[u < 0.045] = (16, 14, 12)
+        ring = np.hypot((u - 0.17) * b / 2, (v - 0.54) * h)
+        farbe[(ring < 3.4) & (ring > 1.7)] = (232, 188, 72) if gold_ else (84, 92, 100)
+        return farbe
+    malen.tor = True
+    return malen
+
+
+def hammerschild(f, orte, rng):
+    """Runder Schild mit gekreuzten Hämmern"""
+    y, x = np.mgrid[0:f.h, 0:f.b] + 0.5
+    u, v = x / f.b * 2 - 1, y / f.h * 2 - 1
+    ab = np.hypot(u, v)
+    farbe = einfaerben(0.62 - 0.16 * (u + v), (28, 40, 56), (68, 104, 140))
+    for s in (-1, 1):
+        farbe[_strecke(u, v, s * 0.42, 0.56, -s * 0.36, -0.36) < 0.07] = (160, 108, 60)
+        farbe[_strecke(u, v, -s * 0.56, -0.16, -s * 0.16, -0.56) < 0.15] = (212, 204, 184)
+        farbe[_strecke(u, v, -s * 0.50, -0.14, -s * 0.14, -0.50) < 0.05] = (140, 132, 112)
+    farbe[ab > 0.80] = (160, 108, 24)
+    farbe[(ab > 0.80) & (u + v < -0.2)] = (232, 188, 72)
+    return farbe
+
+
+def schieferplatten(f, orte, rng):
+    """Schiefer ohne Moos"""
+    ton = schiefer(f, orte, rng) @ np.array([0.30, 0.55, 0.15])
+    return ton[..., None] * np.array([0.98, 1.05, 1.16])
+
+
+def _zwergenhaus(h: Haus, first, neigung, M, eck, dach, eckbreite=11.0):
+    """Gedrungener Steinbau: Wände, Giebel, Sockel, Eckpfeiler und flaches Plattendach; gibt vorn, hinten, ost, west zurück"""
+    w = balken
+    _dachteil(h, first, neigung, 0.0, (83, 83), -80, 82, False, 0.0, maler=dach[0], holz=eck[0], rampe=eck[1], dachrampe=dach[1], firstmaler=schieferfirst)
+    vorn, hinten = Seite(h, "n", 72, w), Seite(h, "s", 76, w)
+    ost, west = Seite(h, "o", 76, w), Seite(h, "w", 76, w)
+    traufe = first - 3 - neigung * 76
+    for seite, s0, s1 in ((vorn, -76, 76), (hinten, -76, 76), (ost, -76, 72), (west, -72, 76)):
+        seite.flaeche(s0, s1, BODEN, traufe, *M)
+        if seite in (vorn, hinten):
+            seite.flaeche(s0, s1, traufe, first - 3, *M, umriss=[(0.5, 0), (1, 1), (0, 1)])
+        seite.kasten(s0 - 1, s1 + 1, BODEN, -50, 0, 3.0, *eck, ohne="u")
+        if eckbreite:
+            for a, c in ((s0 - 2, s0 + eckbreite), (s1 - eckbreite, s1 + 2)):
+                seite.kasten(a, c, BODEN, traufe - 1, 0, 3.4, *eck, ohne="uo")
+                seite.kasten(a - 1.4, c + 1.4, traufe - 6, traufe - 1, 0, 5.0, *eck, ohne="")
+    return vorn, hinten, ost, west
+
+
+def _bogenfenster(seite: Seite, m, y0, stein, dick=4.4):
+    """Fenster aus gleich großen Scheiben unter einem flachen Bogen aus Keilsteinen"""
+    halb, y0, y1, scheiben = fenstermass(m, 7.5, y0, y0 + 22)
+    seite.flaeche(m - halb, m + halb, y0, y1, fensterglas(*scheiben), "glasbild", aus=0.4)
+    for s in (m - halb - dick / 2, m + halb + dick / 2):
+        for k in range(3):
+            mehr = 1.6 if k % 2 == 0 else 0.0
+            seite.kasten(s - dick / 2 - (mehr if s < m else 0), s + dick / 2 + (mehr if s > m else 0), y0 + k * 7.3 + 0.2, y0 + k * 7.3 + 7.1, 0, 2.4, *stein, ohne="ou")
+    o = seite.ort
+    raus = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
+    for k in range(5):                                    # Keilsteine, der mittlere steht vor
+        a, c = (m - halb - dick + k * (2 * halb + 2 * dick) / 5 for k in (k, k + 1))
+        hoch = lambda s: y1 + 5.0 + 3.0 * (1 - ((s - m) / (halb + dick)) ** 2)
+        aus = 3.6 if k == 2 else 2.4
+        h = seite.haus
+        h.aussen([o(a, hoch(a), aus), o(c, hoch(c), aus), o(c, y1, aus), o(a, y1, aus)], raus, *stein, umriss=[(0, 0), (1, 0), (1, 1), (0, 1)])
+        h.aussen([o(a, hoch(a), 0), o(c, hoch(c), 0), o(c, hoch(c), aus), o(a, hoch(a), aus)], (0, 1, 0), *stein)
+    seite.kasten(m - halb - dick - 1.6, m + halb + dick + 1.6, y0 - 3.4, y0, 0, 4.0, *stein)
+
+
+def _hacke(h: Haus, unten, oben):
+    """Angelehnte Spitzhacke"""
+    a, b = np.array(unten, float), np.array(oben, float)
+    _rohr(h, ((tuple(a), 0.9), (tuple(b), 0.9)), holz_hell, "stirn", 4)
+    kopf = a + (b - a) * 0.93
+    for v in (-1, 1):
+        _rohr(h, ((tuple(kopf), 1.7), (tuple(kopf + (v * 6, -0.6, 0)), 1.3), (tuple(kopf + (v * 11, -3.4, 0)), 0.2)), eisen, "eisen", 4)
+
+
+def zwerg_a() -> Haus:
+    """Zwergenhaus der Bergleute: Findlinge und Bruchstein unter schweren Schieferplatten, Rundbogentür, Laden am Fenster, davor
+    Spitzhacke, Schaufelkarren mit Erz und eine Bank"""
+    h = Haus("zwerg_a", 179)
+    F = (findling, "findling")
+    vorn, hinten, ost, west = _zwergenhaus(h, 48.0, 0.44, (feldmauer, "findling"), F, (schieferplatten, "schiefer"), 0.0)
+    zug = np.random.default_rng(8)
+    for seite, enden in ((vorn, (-76, 76)), (hinten, (-76, 76)), (ost, (-76, 72)), (west, (-72, 76))):
+        for ende in enden:                                # ungleiche Findlinge an den Ecken
+            innen, y = -np.sign(ende), BODEN
+            while y < 4:
+                hoch, lang = float(zug.uniform(9, 14)), float(zug.uniform(10, 20))
+                s0, s1 = sorted((ende - innen * 2, ende + innen * lang))
+                seite.kasten(s0, s1, y + 0.3, min(y + hoch, 9) - 0.3, 0, float(zug.uniform(1.6, 3.4)), *F)
+                y += hoch
+    m = -30.0
+    _bogentuer(h, vorn, m - 14, m + 14, -56, -14, dick=7.0, stein=F)
+    vorn.kasten(m - 21, m + 21, BODEN, -56, 0, 12, *F, ohne="u")
+    _gastfenster(vorn, 34, 7.5, -23, -1, laeden=8.0)
+    for seite in (ost, west, hinten):
+        _gastfenster(seite, 0, 7.5, -23, -1)
+    vorn.flaeche(-8, 8, 16, 32, hammerschild, "banner", aus=2.2, umriss=RUND, schatten=0.1)
+    _bogenring(vorn, 0, 24, 7.6, 9.6, 2.8, teile=10, rund=2 * np.pi, stein=(eisen, "eisen"))
+    for s in (-52, -26, 26, 52):                          # Steinkonsolen unter dem Dach
+        y = 48 - 0.44 * abs(s) - 7
+        vorn.kasten(s - 3, s + 3, y - 4, y + 2, 0, 7, *F, ohne="")
+    _laterne(vorn, 0, 2)
+    _bank(vorn, 16, 52, 3, (balken_rot, RB))
+    _hacke(h, vorn.ort(-60, BODEN + 1, 14), vorn.ort(-57, -16, 3))
+    # Hunt mit Erz
+    x0, x1, z0, z1 = -80.0, -56.0, -98.0, -82.0
+    h.quader((x0, -54, z0), (x1, -42, z1), balken, "balken", ohne="t")
+    for y in (-53, -43.6):
+        h.quader((x0 - 0.7, y, z0 - 0.7), (x1 + 0.7, y + 1.8, z1 + 0.7), eisen, "eisen", ohne="")
+    for x in (x0 + 5, x1 - 5):
+        _rohr(h, (((x, -55.6, z0 - 1), 4.2), ((x, -55.6, z1 + 1), 4.2)), eisen, "eisen", seiten=8)
+    for _ in range(9):
+        x, z, r = float(zug.uniform(x0 + 4, x1 - 4)), float(zug.uniform(z0 + 4, z1 - 4)), float(zug.uniform(2.6, 4.4))
+        h.quader((x - r, -44, z - r * 0.8), (x + r, -41 + r * float(zug.uniform(0.6, 1.4)), z + r * 0.8), feldstein, "feldstein", ohne="u")
+    return h
+
+
+def zwerg_b() -> Haus:
+    """Zwergenhaus der Handwerker: dunkle Quader mit grauen Eckpfeilern, großes Bogenportal mit Eisentor, Zickzackfries und
+    Schild mit gekreuzten Hämmern"""
+    h = Haus("zwerg_b", 181)
+    H, Q = (quaderstein, "stein"), (tormauer, "tormauer")
+    vorn, hinten, ost, west = _zwergenhaus(h, 50.0, 0.46, Q, H, (schieferplatten, "schiefer"))
+    for seite, s0, s1 in ((vorn, -65, 65), (hinten, -65, 65), (ost, -65, 61), (west, -61, 65)):
+        seite.kasten(s0, s1, 4, 11, 0, 1.6, zickzack, "zwergentor", ohne="ou")
+        m = (s0 + s1) / 2
+        for s in ((-46, 46) if seite is vorn else (m - 34, m + 34)):
+            _bogenfenster(seite, s, -28, H)
+    _bogentuer(h, vorn, -19, 19, -56, -19, dick=8.0, stein=H, blatt=(zwergentor(False), "zwergentor"))
+    vorn.kasten(-4, 4, -1, 12, 0, 5.4, *H, ohne="")
+    vorn.kasten(-30, 30, BODEN, -56, 0, 15, *H, ohne="u")
+    vorn.flaeche(-9, 9, 17, 35, hammerschild, "banner", aus=2.4, umriss=RUND, schatten=0.1)
+    _bogenring(vorn, 0, 26, 8.6, 11.6, 3.0, teile=12, rund=2 * np.pi, stein=H)
+    for v in (-1, 1):
+        x, _, z = vorn.ort(v * 34, 0, 10)
+        _saeule(h, x, z, ((BODEN, 6), (-55, 6), (-53, 4), (-34, 3.4), (-32, 5), (-30, 5)), maler=quaderstein, rampe="stein", seiten=8)
+        h.quader((x - 3, -30, z - 3), (x + 3, -19, z + 3), laterne, "lampe", ohne="tu")
+        _saeule(h, x, z, ((-19, 5), (-17, 5), (-13, 0.4)), maler=eisen, rampe="eisen", seiten=6)
+    return h
+
+
+def zwerg_c() -> Haus:
+    """Zwergenhaus der Reichen: dunkle Quader zwischen hellen Pfeilern mit goldenen Kapitellen, Säulenportal mit goldenem Tor,
+    Zickzackfries, im Giebel ein geschliffener Edelstein, davor Feuerschalen"""
+    h = Haus("zwerg_c", 191)
+    Q, L, GO = (tormauer, "tormauer"), (werkstein, "kalkstein"), (gold, "lampe")
+    vorn, hinten, ost, west = _zwergenhaus(h, 52.0, 0.48, Q, L, (schieferplatten, "schiefer"), 12.0)
+    traufe = 52 - 3 - 0.48 * 76
+    for seite, s0, s1 in ((vorn, -76, 76), (hinten, -76, 76), (ost, -76, 72), (west, -72, 76)):
+        seite.kasten(s0 + 12, s1 - 12, 3, 11, 0, 2.0, zickzack, "zwergentor", ohne="")
+        for s in (s0 + 5, s1 - 5):                        # goldenes Band und Raute an den Pfeilern
+            seite.kasten(s - 7.4, s + 7.4, traufe - 9, traufe - 6.4, 0, 4.4, *GO, ohne="")
+            seite.flaeche(s - 4, s + 4, -32, -12, *GO, aus=3.8, umriss=[(0.5, 0), (1, 0.5), (0.5, 1), (0, 0.5)])
+            seite.flaeche(s - 2.4, s + 2.4, -28, -16, einfarbig((68, 104, 140)), "banner", aus=4.2, umriss=[(0.5, 0), (1, 0.5), (0.5, 1), (0, 0.5)])
+        m = (s0 + s1) / 2
+        for s in ((-47, 47) if seite is vorn else (m - 32, m + 32)):
+            _bogenfenster(seite, s, -28, L)
+    # Portal
+    _bogentuer(h, vorn, -19, 19, -56, -19, dick=5.4, stein=L, blatt=(zwergentor(True), "zwergentor"))
+    vorn.kasten(-36, 36, BODEN, -56, 0, 18, *L, ohne="u")
+    for v in (-1, 1):
+        x, _, z = vorn.ort(v * 29, 0, 9)
+        h.quader((x - 5.4, -56, z - 5.4), (x + 5.4, -51, z + 5.4), *L, ohne="u")
+        _saeule(h, x, z, ((-51, 4.6), (-49, 3.8), (-4, 3.4)), maler=werkstein, rampe="kalkstein", seiten=8)
+        for y in (-47, -28, -7):
+            _saeule(h, x, z, ((y, 4.4), (y + 2.6, 4.4)), maler=gold, rampe="lampe", seiten=8)
+        h.quader((x - 5.4, -4, z - 5.4), (x + 5.4, 1, z + 5.4), *L)
+        _saeule(h, v * 56, -92, ((BODEN, 6), (-56, 6), (-55, 3.4), (-36, 2.8), (-35, 3.6)), maler=werkstein, rampe="kalkstein", seiten=8)
+        _saeule(h, v * 56, -92, ((-35, 2.4), (-32, 5.4), (-28, 7), (-27, 7)), maler=gold, rampe="lampe", seiten=8)
+        _saeule(h, v * 56, -92, ((-28, 6.2), (-23, 4.0), (-17, 0.3)), maler=feuer, rampe="feuer", seiten=6)
+    vorn.kasten(-37, 37, 1, 13, 0, 15.6, *L, ohne="", vorn=(zickzack, "zwergentor"))
+    vorn.kasten(-38.4, 38.4, 13, 15.4, 0, 17, *L, ohne="")
+    # Edelstein im Giebel
+    m, y, r = 0.0, 28.5, 9.0
+    o = vorn.ort
+    vorn.flaeche(-11.4, 11.4, y - 11.4, y + 11.4, *GO, aus=1.4, umriss=RUND)
+    kranz = [(m + r * np.cos(a), y + r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 7)]
+    toene = ((104, 140, 180), (184, 204, 220), (68, 104, 140), (40, 64, 92), (28, 40, 60), (52, 84, 124))
+    for (a, c), ton in zip(zip(kranz, kranz[1:]), toene):
+        i, k = [(m + (p[0] - m) * 0.46, y + (p[1] - y) * 0.46) for p in (a, c)]
+        h.aussen([o(*a, 1.8), o(*c, 1.8), o(*k, 6.0), o(*i, 6.0)], (0, 0, -1), einfarbig(ton), "banner", schatten=0.1)
+    vorn.flaeche(m - r * 0.46, m + r * 0.46, y - r * 0.40, y + r * 0.40, einfarbig((104, 140, 180)), "banner", aus=6.0, umriss=[(0, 0.5), (0.25, 0), (0.75, 0), (1, 0.5), (0.75, 1), (0.25, 1)], schatten=0.1)
+    return h
+
+
+HAEUSER = {"wache_a": wache_a, "tor_a": tor_a, "bordell_a": bordell_a, "patrizier_a": patrizier_a, "magistrat_a": magistrat_a, "burg_a": burg_a, "burg_b": burg_b, "muehle_a": muehle_a, "zwerg_a": zwerg_a, "zwerg_b": zwerg_b, "zwerg_c": zwerg_c}

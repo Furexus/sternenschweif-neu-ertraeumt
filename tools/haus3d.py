@@ -65,7 +65,7 @@ RAMPEN["tuerbild"] = np.vstack([RAMPEN[n] for n in ("tuer", "eisen")])
 RAMPEN["waben"] = np.vstack([RAMPEN["glas"], _hex("0a0a0c 24282c 34444e 4c5c66 708088 98a4a4 c0c4b8")])
 RAMPEN["schild"] = np.vstack([RAMPEN["schwarzholz"], _hex("70480c a06c18 c89428 e8bc48 f8e088")])
 # Stärke des Rasters zwischen den Farbstufen, wo es auf ruhigen Flächen stören würde (sonst 7)
-RASTER = {"ockerputz": 2, "russ": 2, "kohlholz": 2, "kupfer": 2, "quadermauer": 2, "tormauer": 2, "schiefermauer": 2, "backsteinalt": 2, "rosenputz": 2, "banner": 0, "schindelholz": 2, "storch": 0, "heilschild": 0, "findling": 2, "reet": 3, "feuer": 3, "mauer": 2, "waffen": 0, "kraut": 0, "sandputz": 3, "waren": 0, "nachtschild": 0, "rotbraun": 2, "feldstein": 2, "wirtstor": 2, "krug": 0, "taupe": 2, "lehm": 0, "grauholz": 2, "kalkstein": 2}
+RASTER = {"zwergentor": 0, "ockerputz": 2, "russ": 2, "kohlholz": 2, "kupfer": 2, "quadermauer": 2, "tormauer": 2, "schiefermauer": 2, "backsteinalt": 2, "rosenputz": 2, "banner": 0, "schindelholz": 2, "storch": 0, "heilschild": 0, "findling": 2, "reet": 3, "feuer": 3, "mauer": 2, "waffen": 0, "kraut": 0, "sandputz": 3, "waren": 0, "nachtschild": 0, "rotbraun": 2, "feldstein": 2, "wirtstor": 2, "krug": 0, "taupe": 2, "lehm": 0, "grauholz": 2, "kalkstein": 2}
 RAMPEN["wirtstor"] = np.vstack([RAMPEN["tuer"], RAMPEN["eisen"], RAMPEN["glas"]])
 RAMPEN["krug"] = np.vstack([RAMPEN["stirn"], RAMPEN["eisen"], _hex("70480c a06c18 c89428 e8bc48 f8e088 fff8e0 c8c0a8 20320e 3e5c1a 6a8c34")])
 RAMPEN["nachtschild"] = np.vstack([RAMPEN["rotbraun"], _hex("0e1420 18202e 242e3e 344052 485464 6c2018 8a3024 a44a38 b87868 8c8c88 b4b0a4 d4ccb8 ece4d0 70480c a06c18 c89428 e8bc48 f8e088")])
@@ -88,6 +88,7 @@ RAMPEN["ockerputz"] = _hex("000000 000000 54462f 54472f 554730 564730 554830 564
 RAMPEN["russ"] = np.vstack([RAMPEN["findling"], _hex("0c0a09 141210 1c1916 242019 2e2a26 5c5850 706a60")])
 RAMPEN["kohlholz"] = _hex("080706 0e0c0a 161310 1e1a16 28231d 342d25 40382e 4c463e 5c564e 6c665e")
 RAMPEN["kupfer"] = _hex("141c18 1e2a24 2a3a32 384c42 486052 587464 6c8a76 82a08a 98b49c 1a1814")
+RAMPEN["zwergentor"] = np.vstack([RAMPEN["eisen"], _hex("1c120a 2e1e10 442c16 5c3e20 78542c 70480c a06c18 c89428 e8bc48 f8e088 1e2c3a 34546c")])
 RAMPEN["banner"] = np.vstack([RAMPEN["eisen"], _hex("4c1410 6c2018 8a3024 a84434 c46450 70480c a06c18 c89428 e8bc48 f8e088 8c8470 b4ac94 d4ccb8 ece4d0 28405c 44688c 20320e 3e5c1a 6a8c34")])
 RAMPEN["zeichen"] = np.vstack([RAMPEN["kalkstein"], _hex("70480c a06c18 c89428 e8bc48 f8e088")])
 RAMPEN["lampe"] = np.vstack([RAMPEN["eisen"], _hex("a86810 d08c20 e8a828 f0cc50 fce890")])
