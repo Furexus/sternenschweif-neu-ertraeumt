@@ -2169,7 +2169,7 @@ def tempel_a() -> Haus:
 
 balken_taupe = holz((44, 36, 29), (124, 106, 89), (70, 66, 44), 0.74, 0.05, 0.14)
 rahmen_gruen = holz((46, 57, 46), (124, 140, 122), (60, 70, 50), 0.9, 0.03, 0.10)
-WARM_DUNKEL, WARM_HELL = (138, 76, 20), (252, 226, 150)
+GLAS_DUNKEL, GLAS_HELL = (6, 10, 16), (92, 118, 128)       # wie fensterglas
 
 
 def rotstein(f, orte, rng):
@@ -2189,26 +2189,8 @@ def schuppen(f, orte, rng):
     return farbe
 
 
-def warmfenster(breit, hoch):
-    """Von innen beleuchtetes Sprossenfenster"""
-    def malen(f, orte, rng):
-        y, x = np.mgrid[0:f.h, 0:f.b]
-        u, v = (x + 0.5) / f.b, (y + 0.5) / f.h
-        farbe = einfaerben(0.95 - 0.75 * np.hypot((u - 0.5) * 0.9, v - 0.62), WARM_DUNKEL, WARM_HELL)
-        steg = np.zeros((f.h, f.b), bool)
-        for k in range(breit + 1):
-            m = min(f.b - 1, round(k * (f.b - 1) / breit))
-            steg[:, max(0, m - (k == breit)):m + 1 + (k < breit)] = True
-        for k in range(hoch + 1):
-            m = min(f.h - 1, round(k * (f.h - 1) / hoch))
-            steg[max(0, m - (k == hoch)):m + 1 + (k < hoch)] = True
-        farbe[steg] = (214, 204, 178)
-        return farbe
-    return malen
-
-
 def wirtstor(f, orte, rng):
-    """Zweiflügeliges Tor mit erleuchteten Fensterchen, im Bogen ein Oberlicht"""
+    """Zweiflügeliges Tor mit Fensterchen, im Bogen ein Oberlicht"""
     h, b = f.h, f.b
     y, x = np.mgrid[0:h, 0:b]
     farbe = einfaerben(0.55 + 0.10 * (rauschen((h, b), 14, 5) - 0.5), (40, 14, 8), (134, 66, 42))
@@ -2220,7 +2202,9 @@ def wirtstor(f, orte, rng):
     fern = np.hypot(x - mitte, y - oben)
     winkel = np.arctan2(oben - y, x - mitte)
     licht = (y < oben - 2) & (fern < b * 0.5 - 3)
-    farbe[licht] = einfaerben(1.0 - 0.9 * fern / b, WARM_DUNKEL, WARM_HELL)[licht]
+    farbe[licht] = einfaerben(0.20 + 0.30 * (1 - y / oben), GLAS_DUNKEL, GLAS_HELL)[licht]
+    glanz = licht & ((x + y) % (b * 0.45) < b * 0.06)
+    farbe[glanz] = farbe[glanz] * 0.4 + np.array([128, 156, 160]) * 0.6
     speiche = licht & ((np.abs(np.sin(winkel * 3)) * fern / 3 < 1.1) | (np.abs(fern - b * 0.2) < 1.0))
     farbe[speiche] = (54, 22, 12)
     farbe[oben - 2:oben + 2] = (54, 22, 12)
@@ -2228,7 +2212,7 @@ def wirtstor(f, orte, rng):
     for s0, s1 in ((0.10, 0.42), (0.58, 0.90)):
         x0, x1, y0, y1 = int(b * s0), int(b * s1), oben + 8, oben + 26
         farbe[y0 - 2:y1 + 2, x0 - 2:x1 + 2] = (54, 22, 12)
-        farbe[y0:y1, x0:x1] = einfaerben(np.linspace(0.62, 0.95, y1 - y0)[:, None] * np.ones((1, x1 - x0)), WARM_DUNKEL, WARM_HELL)
+        farbe[y0:y1, x0:x1] = einfaerben(np.linspace(0.46, 0.22, y1 - y0)[:, None] * np.ones((1, x1 - x0)), GLAS_DUNKEL, GLAS_HELL)
         farbe[y0:y1, (x0 + x1) // 2] = farbe[(y0 + y1) // 2, x0:x1] = (54, 22, 12)
         for k in (oben + 33, h - 9):
             farbe[k:k + 3, x0 - 3:x1 + 3] = (56, 64, 72)
@@ -2293,9 +2277,9 @@ def ausleger(links):
 
 
 def _wirtsfenster(seite: Seite, m, halb, y0, y1, scheiben=(2, 3), blumenkasten=False):
-    """Erleuchtetes Fenster im grünen Rahmen, auf Wunsch mit Blumenkasten"""
+    """Fenster im grünen Rahmen, auf Wunsch mit Blumenkasten"""
     R = "gruenrahmen"
-    seite.flaeche(m - halb, m + halb, y0, y1, warmfenster(*scheiben), "warm", aus=0.4, schatten=0.2)
+    seite.flaeche(m - halb, m + halb, y0, y1, fensterglas(*scheiben), "glasbild", aus=0.4)
     for s in (m - halb - 1.5, m + halb + 1.5):
         seite.balken(s, y0 - 1, s, y1 + 1, dick=3.2, tief=2.6, maler=rahmen_gruen, rampe=R)
     seite.kasten(m - halb - 4.4, m + halb + 4.4, y1, y1 + 3.4, 0, 3.8, rahmen_gruen, R)
@@ -2307,7 +2291,7 @@ def _wirtsfenster(seite: Seite, m, halb, y0, y1, scheiben=(2, 3), blumenkasten=F
 
 def taverne_a() -> Haus:
     """Gasthaus mit einem Geschoss: großer Sandsteinbogen, graubraunes Fachwerk, weiß geschindelter Quergiebel mit Krugschild,
-    Ausleger, erleuchtete Fenster; vor der Tür Fässer, Tisch und Bank"""
+    Ausleger, Fenster im grünen Rahmen; vor der Tür Fässer, Tisch und Bank"""
     h = Haus("taverne_a", 71)
     w, T = balken_taupe, "taupe"
     first, neigung, tiefe = 86.0, 0.78, 5.0
@@ -2498,10 +2482,10 @@ def wasser(f, orte, rng):
 
 
 def _gastfenster(seite: Seite, m, halb, y0, y1, laeden=0.0, stein=False, scheiben=(2, 3)):
-    """Erleuchtetes Fenster, im Holzrahmen oder mit Einfassung aus rotem Stein, auf Wunsch mit roten Läden"""
+    """Fenster im Holzrahmen oder mit Einfassung aus rotem Stein, auf Wunsch mit roten Läden"""
     maler, rampe = (rotstein, "sandstein") if stein else (balken_rot, RB)
     seite.laeden = (laden_rot, RB)
-    seite.flaeche(m - halb, m + halb, y0, y1, warmfenster(*scheiben), "warm", aus=0.4, schatten=0.2)
+    seite.flaeche(m - halb, m + halb, y0, y1, fensterglas(*scheiben), "glasbild", aus=0.4)
     dick = 3.6 if stein else 3.0
     for s in (m - halb - dick / 2, m + halb + dick / 2):
         seite.balken(s, y0, s, y1, dick=dick, tief=2.0, maler=maler, rampe=rampe)
@@ -2514,7 +2498,7 @@ def _gastfenster(seite: Seite, m, halb, y0, y1, laeden=0.0, stein=False, scheibe
 
 def herberge_a() -> Haus:
     """Herberge: Erdgeschoss aus Feldstein, darüber rötliches Fachwerk unter einem Krüppelwalmdach; großes Schild mit Bett und
-    Mond, erleuchtete Fenster mit roten Läden, Federbett auf dem Fensterbrett, Pferdetränke mit Anbindebalken"""
+    Mond, Fenster mit roten Läden, Federbett auf dem Fensterbrett, Pferdetränke mit Anbindebalken"""
     h = Haus("herberge_a", 83)
     w = balken_rot
     first, neigung = 140.0, 0.79

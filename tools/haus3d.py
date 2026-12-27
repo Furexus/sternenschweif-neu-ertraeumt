@@ -65,9 +65,8 @@ RAMPEN["tuerbild"] = np.vstack([RAMPEN[n] for n in ("tuer", "eisen")])
 RAMPEN["waben"] = np.vstack([RAMPEN["glas"], _hex("0a0a0c 24282c 34444e 4c5c66 708088 98a4a4 c0c4b8")])
 RAMPEN["schild"] = np.vstack([RAMPEN["schwarzholz"], _hex("70480c a06c18 c89428 e8bc48 f8e088")])
 # Stärke des Rasters zwischen den Farbstufen, wo es auf ruhigen Flächen stören würde (sonst 7)
-RASTER = {"kraut": 0, "sandputz": 3, "waren": 0, "nachtschild": 0, "rotbraun": 2, "feldstein": 2, "warm": 0, "wirtstor": 2, "krug": 0, "taupe": 2, "lehm": 0, "grauholz": 2, "kalkstein": 2}
-RAMPEN["warm"] = np.vstack([RAMPEN["rahmen"], _hex("5a2c0c 8a4c14 b87420 dca038 f0c860 fce8a0")])
-RAMPEN["wirtstor"] = np.vstack([RAMPEN["tuer"], RAMPEN["eisen"], _hex("5a2c0c 8a4c14 b87420 dca038 f0c860 fce8a0")])
+RASTER = {"kraut": 0, "sandputz": 3, "waren": 0, "nachtschild": 0, "rotbraun": 2, "feldstein": 2, "wirtstor": 2, "krug": 0, "taupe": 2, "lehm": 0, "grauholz": 2, "kalkstein": 2}
+RAMPEN["wirtstor"] = np.vstack([RAMPEN["tuer"], RAMPEN["eisen"], RAMPEN["glas"]])
 RAMPEN["krug"] = np.vstack([RAMPEN["stirn"], RAMPEN["eisen"], _hex("70480c a06c18 c89428 e8bc48 f8e088 fff8e0 c8c0a8 20320e 3e5c1a 6a8c34")])
 RAMPEN["nachtschild"] = np.vstack([RAMPEN["rotbraun"], _hex("0e1420 18202e 242e3e 344052 485464 6c2018 8a3024 a44a38 b87868 8c8c88 b4b0a4 d4ccb8 ece4d0 70480c a06c18 c89428 e8bc48 f8e088")])
 RAMPEN["waren"] = np.vstack([RAMPEN["stirn"], RAMPEN["rotbraun"], RAMPEN["eisen"], _hex("20320e 3e5c1a 6a8c34 8a3024 a83828 c85840 a06c18 c89428 e8bc48 f8e088 b4b0a4 d4ccb8 ece4d0 34485c 58708a")])
