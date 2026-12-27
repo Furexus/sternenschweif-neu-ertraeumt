@@ -624,8 +624,9 @@ def buergerhaus_a() -> Haus:
     return h
 
 
-def _walmdach(h: Haus, first: float, neigung: float, walm: float, maler, holzmaler):
-    """Satteldach (First längs z) mit abgewalmten Giebelspitzen oberhalb der Höhe `walm`"""
+def _walmdach(h: Haus, first: float, neigung: float, walm: float, maler, holzmaler, wand=(81.5, 81.5)):
+    """Satteldach (First längs z) mit abgewalmten Giebelspitzen oberhalb der Höhe `walm`; `wand`: Abstand der Giebelwände vorn und
+    hinten, bis dorthin reicht die Untersicht"""
     ende, kante = 91.0, (first - walm) / neigung
     firstende = ende - 27
     senke = lambda z: 2.0 * (1 - (z / ende) ** 2)
@@ -658,7 +659,7 @@ def _walmdach(h: Haus, first: float, neigung: float, walm: float, maler, holzmal
             for x0, x1 in zip(baender[1:], baender[2:]):
                 e = [(seite * x0, punkt(x0, z) + 0.8, z), (seite * x1, punkt(x1, z) + 0.8, z), (seite * x1, punkt(x1, z) - 5.2, z), (seite * x0, punkt(x0, z) - 5.2, z)]
                 h.aussen(e, (0, 0, nach), holzmaler, "balken")
-                innen = nach * 81.5
+                innen = nach * wand[nach > 0]
                 e = [(seite * x0, punkt(x0, z) - 3, innen), (seite * x1, punkt(x1, z) - 3, innen), (seite * x1, punkt(x1, z) - 3, z), (seite * x0, punkt(x0, z) - 3, z)]
                 h.aussen(e, (0, -1, 0), holzmaler, "balken")
     for nach in (-1, 1):
@@ -666,7 +667,7 @@ def _walmdach(h: Haus, first: float, neigung: float, walm: float, maler, holzmal
         h.aussen([(-kante, punkt(0, zf), zf), (kante, punkt(0, zf), zf), (kante, y, z), (-kante, y, z)], (0, 1, nach), maler, "schindel",
             umriss=[(0.5, 0), (1, 1), (0, 1)], schatten=0.8)
         h.aussen([(-kante - 1, y + 0.8, z), (kante + 1, y + 0.8, z), (kante + 1, y - 4, z), (-kante - 1, y - 4, z)], (0, 0, nach), holzmaler, "balken")
-        h.aussen([(-kante, y - 3, nach * 81.5), (kante, y - 3, nach * 81.5), (kante, y - 3, z), (-kante, y - 3, z)], (0, -1, 0), holzmaler, "balken")
+        h.aussen([(-kante, y - 3, nach * wand[nach > 0]), (kante, y - 3, nach * wand[nach > 0]), (kante, y - 3, z), (-kante, y - 3, z)], (0, -1, 0), holzmaler, "balken")
 
 
 def firstziegel_grat(f, orte, rng):
@@ -2877,7 +2878,261 @@ def kraemer_a() -> Haus:
     return h
 
 
-HAEUSER = {"kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Kräuterladen
+
+def _brettfarbe(lage, orte, weite):
+    """Rötliche Bretter der Breite `weite` nach dem Weltort"""
+    nummer = np.floor(lage / weite)
+    zahl = np.abs(np.sin(nummer * 12.9898 + 4.1) * 43758.5453) % 1
+    farbe = einfaerben(0.60 + 0.13 * (zahl - 0.5) + 0.05 * _flecken(orte), (52, 24, 16), (158, 88, 62))
+    rest = lage / weite - nummer
+    farbe[rest < 0.10] *= 0.58
+    farbe[(rest >= 0.10) & (rest < 0.20)] += 9
+    return farbe
+
+
+def bretter_waag(f, orte, rng):
+    return _verwittert(_brettfarbe(orte[..., 1] + 60, orte, 9.2), orte)
+
+
+def bretter_senk(f, orte, rng):
+    n = f.normale
+    flach = max(np.hypot(n[0], n[2]), 0.01)
+    return _brettfarbe(orte @ np.array([-n[2], 0, n[0]]) / flach + 400, orte, 8.0)
+
+
+def ziegel_moos(f, orte, rng):
+    """Ruhiges älteres Dach mit etwas Moos"""
+    farbe = ziegel(f, orte, rng, (58, 30, 20), (126, 74, 48), (112, 84, 54), 0.68, True)
+    return farbe * 0.6 + np.array([94, 58, 38]) * (1 + 0.14 * _flecken(orte))[..., None] * 0.4
+
+
+def bogenleiste(f, orte, rng):
+    """Zierleiste mit ausgesägtem Rand"""
+    farbe = einfaerben(np.full((f.h, f.b), 0.82), (52, 24, 16), (166, 96, 68))
+    farbe[f.h // 2:, np.arange(f.b) % 5 == 0] = (62, 29, 19)
+    return farbe
+
+
+def bruestung(f, orte, rng):
+    """Brüstung der Laube: Bretter mit ausgesägten Mustern, dazwischen gemalte Kräuter"""
+    h, b = f.h, f.b
+    lage = orte[..., 0] + 400
+    farbe = _brettfarbe(lage, orte, 8.0) * 1.08
+    y = (np.arange(h) + 0.5)[:, None] / h
+    rest = np.abs((lage / 8.0) % 1 - 0.5) * 8.0
+    nummer = np.floor(lage / 8.0)
+    tropfen = (rest < 1.5 * np.sin(np.clip((y - 0.24) / 0.52, 0, 1) * np.pi) ** 0.7) & (y > 0.24) & (y < 0.76) & (nummer % 3 != 0)
+    farbe[tropfen] = (32, 16, 10)
+    zweig = (nummer % 3 == 0) & ((rest < 0.5) | (np.abs((y * h) % 6 - 3 - rest * 0.6) < 1.1) & (rest < 2.8)) & (y > 0.2) & (y < 0.8)
+    farbe[zweig] = (62, 92, 26)
+    farbe[(nummer % 3 == 0) & (np.hypot(rest, (y - 0.24) * h / DICHTE) < 1.5)] = (232, 188, 72)
+    return farbe
+
+
+def _laubwerk(bild, da, rng, toene, dichte=26):
+    """Dunkle Laubfläche mit einzelnen größeren Blättern"""
+    h, b = da.shape
+    bild[da] = (34, 50, 18, 1)
+    for _ in range(int(h * b / dichte)):
+        by, bx = int(rng.integers(0, max(1, h - 3))), int(rng.integers(0, max(1, b - 3)))
+        if da[by:by + 3, bx:bx + 3].mean() < 0.8:
+            continue
+        ton = np.array(toene[int(rng.integers(len(toene)))], float)
+        bild[by:by + 2, bx:bx + 3] = (*ton, 1)
+        bild[by + 2, bx + 1:bx + 3] = (*(ton * 0.78), 1)
+
+
+GRUEN = ((82, 116, 36), (62, 92, 26), (106, 140, 52), (124, 138, 92))
+
+
+def kraeuter(bluete=(152, 132, 168)):
+    """Kräuterbusch, oben rund ausfransend, mit wenigen Blüten"""
+    def malen(f, orte, rng):
+        h, b = f.h, f.b
+        bild = np.zeros((h, b, 4))
+        y, x = np.mgrid[0:h, 0:b]
+        hoch = 0.55 + 0.40 * rauschen((1, b), 9, int(rng.integers(1 << 30)))[0]
+        hoch *= np.clip(0.5 + np.minimum(np.arange(b), np.arange(b)[::-1]) / 7, 0, 1)
+        da = y > h * (1 - hoch)[None]
+        _laubwerk(bild, da, rng, GRUEN, 20)
+        for _ in range(max(2, b // 7)):
+            bx = int(rng.integers(1, max(2, b - 3)))
+            by = int(h * (1 - hoch[bx]) + rng.integers(1, max(2, h // 3)))
+            bild[by:by + 2, bx:bx + 2] = (*bluete, 1)
+        return bild
+    return malen
+
+
+def buendel(art):
+    """Kräuterbündel, kopfüber zum Trocknen aufgehängt"""
+    toene = (((82, 116, 36), (106, 140, 52)), ((124, 138, 92), (106, 140, 52)), ((160, 136, 80), (200, 168, 72)), ((108, 88, 132), (152, 132, 168)))[art]
+
+    def malen(f, orte, rng):
+        h, b = f.h, f.b
+        bild = np.zeros((h, b, 4))
+        y, x = np.mgrid[0:h, 0:b]
+        v, u = (y + 0.5) / h, np.abs((x + 0.5) / b * 2 - 1)
+        weit = np.where(v < 0.24, 0.42 - 0.9 * v, 0.20 + 0.80 * np.sin(np.clip((v - 0.24) / 0.76, 0, 1) * np.pi * 0.86) ** 0.8)
+        _laubwerk(bild, u < weit, rng, toene + toene[1:], 12)
+        bild[(v < 0.24) & (u < weit)] = (112, 84, 44, 1)
+        bild[(v > 0.19) & (v < 0.27) & (u < 0.30)] = (224, 216, 192, 1)
+        bild[(v < 0.12) & (u < 0.12)] = (160, 136, 80, 1)
+        return bild
+    return malen
+
+
+WAREN["moerser"] = ("..............hh....", ".............hsh....", "...L........hsh.....", "..LlL..L...hsh......", "..LlL.LlL.hsh.......", "...l..LlLhsh........", "...l...lhsh.........",
+    ".aaaaaaaaaaaaaaaaa..", ".aeeaaaaaaaaaagggg..", "...eeaaaaaaaaggg....", "...eeaaaaaaaaggg....", "...eeaaaaaaaaggg....", "....eaaaaaaaagg.....", ".....aaaaaaagg......", "....aaaaaaaaggg.....", "...aaaaaaaaaagggg...")
+
+
+def moerserschild(f, orte, rng):
+    """Helles Schild mit Mörser, Stößel und Blättern"""
+    h, b = f.h, f.b
+    if min(h, b) < 18:
+        return einfaerben(np.full((h, b), 0.5), (52, 24, 16), (150, 80, 56))
+    farbe = np.tile(np.array([212.0, 204, 184]), (h, b, 1))
+    farbe[[0, 1, h - 1, h - 2]] = farbe[:, [0, 1, b - 1, b - 2]] = (62, 92, 26)
+    mal = 2 if h >= 36 and b >= 44 else 1
+    bild = ["".join(z * mal for z in zeile) for zeile in WAREN["moerser"] for _ in range(mal)]
+    _bild(farbe, (b - 19 * mal) // 2, (h - 16 * mal) // 2, bild, WARENTOENE)
+    return farbe
+
+
+def erde(f, orte, rng):
+    return einfaerben(0.4 + 0.3 * (rauschen((f.h, f.b), 7, int(rng.integers(1 << 30))) - 0.5), (28, 16, 8), (110, 76, 44))
+
+
+def _topfpflanze(h: Haus, x, z, dick, hoch, bluete):
+    """Tontopf mit Kräuterbusch aus zwei gekreuzten Bildern"""
+    _saeule(h, x, z, ((BODEN, dick * 0.72), (BODEN + hoch * 0.8, dick), (BODEN + hoch * 0.8 + 0.1, dick * 1.15), (BODEN + hoch, dick * 1.15)), maler=rotstein, rampe="sandstein", seiten=7)
+    y0, y1, a = BODEN + hoch - 1.5, BODEN + hoch + dick * 2.0, dick * 1.5
+    for dx, dz in ((0.8, 0.6), (0.8, -0.6)):
+        e = [(x - a * dx, y1, z - a * dz), (x + a * dx, y1, z + a * dz), (x + a * dx, y0, z + a * dz), (x - a * dx, y0, z - a * dz)]
+        for zu in (-1, 1):
+            h.aussen(e, (-dz * zu, 0, dx * zu), kraeuter(bluete), "kraut", schnitt=True, schatten=0.2)
+
+
+def _kraeuterfenster(seite: Seite, m, halb, y0, y1, busch=None):
+    _gastfenster(seite, m, halb, y0, y1)
+    if busch:
+        seite.kasten(m - halb - 3, m + halb + 3, y0 - 8.4, y0 - 2.8, 0.8, 8.6, balken_rot, RB, ohne="o")
+        seite.flaeche(m - halb - 4.4, m + halb + 4.4, y0 - 6, y0 + 7, kraeuter(busch), "kraut", aus=6.4, schnitt=True, schatten=0.2)
+
+
+def kraeuter_a() -> Haus:
+    """Kräuterladen: kleines Holzhaus mit weit vorgezogenem Dach, rundem Bretterbogen im Giebel und Laube; unter dem Bogen
+    trocknen Kräuterbündel, vorn Kräuterbeet und Töpfe, an den Ecken Efeu"""
+    h = Haus("kraeuter_a", 101)
+    w = balken_rot
+    first, neigung, walm, vor = 88.0, 0.80, 66.0, 64.0
+    _walmdach(h, first, neigung, walm, ziegel_moos, w, wand=(vor - 1, 79))
+    b = lambda seite, *a, **mehr: seite.balken(*a, rampe=RB, **mehr)
+    unter = lambda s: first - 3 - neigung * abs(s)
+    vorn, hinten, ost, west = Seite(h, "n", vor, w), Seite(h, "s", 80, w), Seite(h, "o", 76, w), Seite(h, "w", 76, w)
+    WAAG, SENK = (bretter_waag, RB), (bretter_senk, RB)
+
+    # ---- Wände auf niedrigem Steinsockel
+    for seite, s0, s1, oben in ((vorn, -76, 76, 14), (hinten, -76, 76, 14), (ost, -80, vor, 26), (west, -vor, 80, 26)):
+        seite.flaeche(s0, s1, -50, oben, *WAAG)
+        seite.kasten(s0 - 2, s1 + 2, BODEN, -50, 0, 2.4, feldstein, "feldstein", ohne="u")
+        for s in (s0 + 3, s1 - 3):
+            b(seite, s, -50, s, oben, dick=6.4, tief=2.4)
+    for seite in (vorn, hinten):
+        seite.flaeche(-76, 76, 14, 24, *SENK)
+        halbe, spitze = (first - 3 - 24) / neigung, 27.0
+        seite.flaeche(-halbe, halbe, 24, 64, *SENK, umriss=[(0.5 - spitze / 2 / halbe, 0), (0.5 + spitze / 2 / halbe, 0), (1, 1), (0, 1)])
+        b(seite, -76, 9.5, 76, 9.5, dick=6, tief=2.6)
+
+    # ---- Runder Bretterbogen unter dem Vordach
+    front = 88.6
+    a, hoch, fuss = 68.0, 36.0, 17.0
+    dach = lambda s: min(walm - 2.4, first - 2.6 - neigung * abs(s))
+    winkel = np.linspace(np.pi, 0, 15)
+    punkte = [(a * np.cos(x), fuss + hoch * np.sin(x)) for x in winkel]
+    o = lambda s, y, z=front: (-s, y, -z)
+    for (s0, y0), (s1, y1) in zip(punkte, punkte[1:]):
+        h.aussen([o(s0, dach(s0)), o(s1, dach(s1)), o(s1, y1), o(s0, y0)], (0, 0, -1), *SENK)
+        nach = (-(-(s0 + s1) / 2) / a, -(y0 + y1 - 2 * fuss) / 2 / hoch - 0.01, 0)
+        h.aussen([o(s0, y0), o(s1, y1), o(s1, y1, vor), o(s0, y0, vor)], nach, w, RB)
+        # Zierleiste am Bogenrand
+        n0, n1 = [np.array([s / a ** 2, (y - fuss) / hoch ** 2]) for s, y in ((s0, y0), (s1, y1))]
+        n0, n1 = n0 / np.linalg.norm(n0) * 3.4, n1 / np.linalg.norm(n1) * 3.4
+        h.aussen([o(s0 + n0[0], y0 + n0[1], front + 0.9), o(s1 + n1[0], y1 + n1[1], front + 0.9), o(s1, y1, front + 0.9), o(s0, y0, front + 0.9)], (0, 0, -1), bogenleiste, RB)
+    for v in (-1, 1):                                     # Zwickel bis zur Traufe
+        s0, s1 = sorted((v * a, v * 85.5))
+        umriss = [(0, 0), (1, 1), (0, 1)] if v > 0 else [(1, 0), (1, 1), (0, 1)]
+        h.flaeche(o(s0, dach(a)), o(s1, dach(a)), o(s1, fuss), o(s0, fuss), *SENK, umriss=umriss)
+        h.aussen([o(s0, fuss), o(s1, fuss), o(s1, fuss, vor), o(s0, fuss, vor)], (0, -1, 0), w, RB)
+
+    # ---- Laube
+    vorn.kasten(-66, 66, 12.6, 15.2, 0, 19, w, RB, ohne="")
+    vorn.kasten(-65, 65, 15.2, 28, 16.4, 18.0, w, RB, ohne="ou", vorn=(bruestung, "waren"))
+    vorn.kasten(-66, 66, 28, 30, 15.4, 19.2, w, RB, ohne="")
+    for s in (-63, -21, 21, 63):
+        vorn.kasten(s - 2, s + 2, 7.6, 12.6, 0, 17, w, RB, ohne="o")
+    for s in (-24, 24):
+        _gastfenster(vorn, s, 6.5, 26, 42, scheiben=(2, 2))
+    # Schild und trocknende Kräuter
+    vorn.kasten(-52, 52, 40.4, 41.8, 18.6, 20.0, w, RB, ohne="")
+    vorn.kasten(-15, 15, 29.0, 51.4, 20.4, 22.0, w, RB, ohne="", vorn=(moerserschild, "waren"))
+    for k, (s, art) in enumerate(((-46, 1), (-34.5, 0), (-23, 2), (23, 3), (34.5, 0), (46, 2))):
+        lang = 13.0 + 1.5 * (k % 2)
+        for zu in (1, -1):
+            e = [vorn.ort(s - 5, 42, 19.6), vorn.ort(s + 5, 42, 19.6), vorn.ort(s + 5, 42 - lang, 19.6), vorn.ort(s - 5, 42 - lang, 19.6)]
+            h.aussen([(x, y, z - 0.8 * zu) for x, y, z in e], (0, 0, -zu), buendel(art), "kraut", schnitt=True, schatten=0.1)
+
+    # ---- Erdgeschoss: Tür links, Fensterreihe rechts
+    m = -42.0
+    vorn.flaeche(m - 13, m + 13, -56, 1, tuer, "tuerbild", aus=0.6)
+    for p in ((m - 15.4, -58, m - 15.4, 3.6), (m + 15.4, -58, m + 15.4, 3.6)):
+        b(vorn, *p, dick=5, tief=3.0)
+    vorn.kasten(m - 19, m + 19, 1.2, 6.0, 0, 4.6, w, RB, ohne="")
+    vorn.kasten(m - 19, m + 19, BODEN, -56, 0, 12, feldstein, "feldstein", ohne="u")
+    for s, bluete in ((2, (224, 216, 192)), (29, (152, 132, 168)), (56, (200, 168, 72))):
+        _kraeuterfenster(vorn, s, 8.0, -21, 1, busch=bluete)
+    b(vorn, -23, -42, 73, -42, dick=4.4, tief=1.8)
+    # Ausleger mit kleinem Schild zwischen Tür und Fenstern
+    s = -17.5
+    vorn.kasten(s - 0.7, s + 0.7, 4.4, 5.8, 0, 25, eisen, "eisen", ohne="")
+    vorn.kasten(s - 0.9, s + 0.9, -13.5, 3.6, 5.5, 24, moerserschild, "waren", ohne="")
+    vorn.kasten(-68.6, -67.4, -2, -0.8, 0, 8, eisen, "eisen")
+    vorn.kasten(-70.4, -65.6, -12, -2, 3.6, 8.4, laterne, "lampe", ohne="ou")
+    vorn.kasten(-71.0, -65.0, -2.6, -1.4, 3.0, 9.0, eisen, "eisen", ohne="")
+
+    # ---- Seiten und Rückwand
+    for seite, s0, s1 in ((ost, -80, vor), (west, -vor, 80)):
+        mitte = (s0 + s1) / 2
+        b(seite, s0, -14, s1, -14, dick=4.4, tief=1.8)
+        b(seite, mitte, -50, mitte, 26, dick=5.4, tief=2.2)
+        for s in (mitte - 36, mitte + 36):
+            _gastfenster(seite, s, 8.0, -10, 8)
+    b(hinten, 0, -50, 0, 6.5, dick=5.4, tief=2.2)
+    for s in (-38, 38):
+        _gastfenster(hinten, s, 8.0, -18, 2)
+    _gastfenster(hinten, 0, 7.0, 26, 42, scheiben=(2, 2))
+
+    # ---- Efeu wie am Original
+    for seite, s0, s1, y1, aus in ((vorn, 58, 78, -18, 3.4), (west, -66, -34, 14, 3.2), (west, -66, -50, -14, 5.0), (ost, 30, 66, 6, 3.2), (hinten, 46, 78, 8, 3.2), (hinten, -78, -56, -10, 3.2)):
+        seite.flaeche(s0, s1, BODEN, y1, efeu, "laub", aus=aus, schnitt=True, schatten=0.35)
+
+    # ---- Kräuterbeet und Töpfe
+    vorn.kasten(-4, 66, BODEN, -53, 16, 35, w, RB, ohne="uo")
+    x0, x1 = -66, 4
+    h.aussen([(x0, -54, -vor - 35), (x1, -54, -vor - 35), (x1, -54, -vor - 16), (x0, -54, -vor - 16)], (0, 1, 0), erde, "stirn")
+    for s0, s1, aus, hoch, bluete in ((-2, 21, 29, 12, (224, 216, 192)), (21, 43, 29, 14, (152, 132, 168)), (43, 65, 29, 11, (200, 168, 72)), (4, 34, 21, 16, (200, 168, 72)), (34, 63, 21, 15, (152, 132, 168))):
+        vorn.flaeche(s0, s1, -54.5, -54.5 + hoch, kraeuter(bluete), "kraut", aus=aus, schnitt=True, schatten=0.25)
+        h.aussen([vorn.ort(s, y, aus - 0.3) for s, y in ((s0, -54.5 + hoch), (s1, -54.5 + hoch), (s1, -54.5), (s0, -54.5))], (0, 0, 1), kraeuter(bluete), "kraut", schnitt=True, schatten=0.25)
+    _topfpflanze(h, 68, -84, 6.0, 12, (152, 132, 168))
+    _topfpflanze(h, 15, -83, 5.0, 10, (224, 216, 192))
+
+    # Schornstein
+    h.quader((26, 58, 14), (39, 96, 27), feldstein, "feldstein", ohne="tu")
+    h.quader((24.6, 96, 12.6), (40.4, 98.8, 28.4), rotstein, "sandstein")
+    return h
+
+
+HAEUSER = {"kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():
