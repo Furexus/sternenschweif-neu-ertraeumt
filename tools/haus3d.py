@@ -39,6 +39,8 @@ RAMPEN = {
     "sandstein": _hex("1e100c 34201a 4c3026 624034 785042 8c6250 a07460 b48a74 c49e88 5c5a34 74503c"),
     "ziegelrot": _hex("1c0806 340e0a 4e1810 662216 7e2e1c 943c26 a84c32 b85e40 c87450 70402a 5a3c24 58502c"),
     "ladenhell": _hex("2c2c2a 4a4a46 66665f 827f76 9c988c b4afa2 c8c4b6 dcd8ca eceade"),
+    "schwarzholz": _hex("080808 101010 1a1918 242220 302d29 3e3a34 4e4840 60594e 766d60 2e3024 3c2c22"),
+    "rotholz": _hex("160606 300c0a 4c1612 6a221c 863028 9c4036 b05448 c87464 141414 2e2e2e"),
     "tuer": _hex("100604 1c0a06 2a100a 38160e 461c12 542418 622c1e 703626 804432"),
     "laden": _hex("10140a 1c220e 283014 343e1a 424c22 505a2a 606a34 707a42 848c54"),
     "eisen": _hex("080a0c 14181c 22282c 32383e 444c52 5a6268"),
@@ -51,6 +53,8 @@ RAMPEN = {
 # Bilder aus mehreren Werkstoffen
 RAMPEN["glasbild"] = np.vstack([RAMPEN[n] for n in ("glas", "rahmen", "stoff")])
 RAMPEN["tuerbild"] = np.vstack([RAMPEN[n] for n in ("tuer", "eisen")])
+RAMPEN["waben"] = np.vstack([RAMPEN["glas"], _hex("0a0a0c 24282c 34444e 4c5c66 708088 98a4a4 c0c4b8")])
+RAMPEN["schild"] = np.vstack([RAMPEN["schwarzholz"], _hex("70480c a06c18 c89428 e8bc48 f8e088")])
 RAMPEN["lampe"] = np.vstack([RAMPEN["eisen"], _hex("a86810 d08c20 e8a828 f0cc50 fce890")])
 
 

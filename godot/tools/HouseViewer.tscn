@@ -1,18 +1,19 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://tools/house_viewer.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_a.obj" id="2"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_b.obj" id="3"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_c.obj" id="4"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_d.obj" id="5"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_e.obj" id="6"]
 
 [node name="HouseViewer" type="Node"]
 script = ExtResource("1")
-houses = Dictionary[String, Mesh]({
-"STONEH1": ExtResource("2"),
-"STONEH2": ExtResource("3"),
-"STONEH3": ExtResource("4"),
-"STONEH4": ExtResource("5")
+houses = Dictionary[String, Array]({
+"STONEH1": [ExtResource("2"), ExtResource("6")],
+"STONEH2": [ExtResource("3")],
+"STONEH3": [ExtResource("4"), ExtResource("6")],
+"STONEH4": [ExtResource("2"), ExtResource("5")]
 })
 
 [node name="Hint" type="CanvasLayer" parent="."]

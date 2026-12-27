@@ -3,25 +3,34 @@ extends Node
 ## screens/house_*.png; prüft Größe (Grundfläche innerhalb des Feldes samt Dachüberstand) und die Umschaltung der
 ## Häuserschau. Echtes Rendering. Exitcode 0 = ok.
 ##
-##     Godot --path godot res://tests/CheckHouses.tscn
+##     Godot --path godot res://tests/CheckHouses.tscn [-- --houses=buergerhaus_e --views=12,13 | --views=none]
 
 const NEEDS_RENDERING := true
-const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d"]
+const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
 ## Bilder im Spiel: Karte, Feld und Blickrichtung
 const VIEWS := [["KVIRASIM", Vector2i(11, 10), 2], ["KVIRASIM", Vector2i(16, 13), 2], ["KVIRASIM", Vector2i(12, 14), 3],
 	["LOWANGEN", Vector2i(28, 20), 2], ["LOWANGEN", Vector2i(28, 18), 2], ["LOWANGEN", Vector2i(27, 20), 3], ["LOWANGEN", Vector2i(15, 21), 0], ["LOWANGEN", Vector2i(8, 26), 0],
-	["GASHOK", Vector2i(17, 24), 1], ["GASHOK", Vector2i(15, 24), 1], ["GASHOK", Vector2i(14, 23), 1], ["GASHOK", Vector2i(17, 6), 0]]
+	["GASHOK", Vector2i(17, 24), 1], ["GASHOK", Vector2i(15, 24), 1], ["GASHOK", Vector2i(14, 23), 1], ["GASHOK", Vector2i(17, 6), 0],
+	["LOWANGEN", Vector2i(31, 27), 1], ["LOWANGEN", Vector2i(29, 30), 1], ["LOWANGEN", Vector2i(29, 27), 1], ["LOWANGEN", Vector2i(28, 19), 3]]
 
 var _errors := 0
 
 
 func _ready() -> void:
-	for house: String in HOUSES:
+	var houses := PackedStringArray(HOUSES)
+	var views := range(VIEWS.size())
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--houses="):
+			houses = argument.trim_prefix("--houses=").split(",")
+		elif argument.begins_with("--views="):
+			views = Array(argument.trim_prefix("--views=").split(",")).filter(func(text: String) -> bool: return text.is_valid_int()).map(func(text: String) -> int: return int(text))
+	for house in houses:
 		await _studio(house)
-	await _game()
+	if not views.is_empty():
+		await _game(views)
 	print("Fehler: %d" % _errors)
 	get_tree().quit(1 if _errors > 0 else 0)
 
@@ -83,7 +92,7 @@ func _studio(house: String) -> void:
 	view.queue_free()
 
 
-func _game() -> void:
+func _game(views: Array) -> void:
 	var viewer: HouseViewer = load("res://tools/HouseViewer.tscn").instantiate()
 	add_child(viewer)
 	await _frames(25)
@@ -91,7 +100,7 @@ func _game() -> void:
 	for node: Node in find_children("*", "MeshInstance3D", true, false):
 		houses += int(node.has_meta(&"original_house"))
 	_expect(houses > 30, "Häuser in Kvirasim gefunden: %d" % houses)
-	for i in VIEWS.size():
+	for i: int in views:
 		SceneRouter.change_mode(&"exploration", {"map": VIEWS[i][0], "field": VIEWS[i][1], "facing": VIEWS[i][2]})
 		await _frames(8)
 		for which: int in [HouseViewer.Show.ALL, HouseViewer.Show.ORIGINAL]:

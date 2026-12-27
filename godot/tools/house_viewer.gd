@@ -12,8 +12,8 @@ const SHOW_NAMES := ["alle neu", "jedes zweite neu", "alle original"]   # NO_TRA
 @export var map := "KVIRASIM"
 @export var field := Vector2i(11, 9)
 @export_enum("Nord:0", "Ost:1", "Süd:2", "West:3") var facing := 2
-## Modell des Originals -> eigenes Haus
-@export var houses: Dictionary[String, Mesh] = {}
+## Modell des Originals -> eigene Häuser; gibt es mehrere, entscheidet das Feld (immer gleich verteilt)
+@export var houses: Dictionary[String, Array] = {}
 ## Städte für die Taste K
 @export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK"]
 @export var show_houses := Show.EVERY_SECOND
@@ -65,7 +65,8 @@ func _on_node_added(node: Node) -> void:
 func _dress(house: MeshInstance3D) -> void:
 	var at: Vector2i = house.get_meta(&"field")
 	var changed := show_houses == Show.ALL or (show_houses == Show.EVERY_SECOND and (at.x + at.y) % 2 == 0)
-	var mesh: Mesh = houses[String(house.name).get_slice("_", 0)] if changed else house.get_meta(&"original_house")
+	var choice: Array = houses[String(house.name).get_slice("_", 0)]
+	var mesh: Mesh = choice[floori((at.x * 3 + at.y * 5) / 2.0) % choice.size()] if changed else house.get_meta(&"original_house")
 	if house.mesh != mesh:
 		house.mesh = mesh
 		use_materials(house, changed)

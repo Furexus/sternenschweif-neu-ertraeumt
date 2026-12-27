@@ -1302,7 +1302,280 @@ def buergerhaus_d() -> Haus:
     return h
 
 
-HAEUSER = {"buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Gotisches Haus
+
+balken_schwarz = holz((12, 11, 10), (88, 82, 74), (46, 50, 36), 0.62)
+
+
+def kalkputz(f, orte, rng):
+    """Frisch gekalkter, hellerer Putz"""
+    return putz(f, orte, rng) * 0.62 + np.array([250, 247, 236]) * 0.38
+
+
+def ziegel_braun(f, orte, rng):
+    return ziegel(f, orte, rng, (38, 18, 12), (126, 70, 46), (110, 92, 56), 0.80, True)
+
+
+def rotholz(f, orte, rng):
+    """Rot gestrichenes Brett mit Eisenhaken"""
+    farbe = einfaerben(0.52 + 0.3 * (rauschen((f.h, f.b), 6, int(rng.integers(1 << 30))) - 0.5), (52, 14, 10), (196, 92, 78))
+    if f.b > 40 and f.h > 3:
+        for x in range(8, f.b - 4, 21):
+            farbe[1:, x:x + 2] = (24, 24, 24)
+    return _kanten(farbe, 20, 40)
+
+
+def waben(f, orte, rng):
+    """Bleiverglasung aus sechseckigen Scheiben"""
+    h, b = f.h, f.b
+    y, x = np.mgrid[0:h, 0:b].astype(float)
+    x = x - b / 2 + 0.5
+    weite, zeile = 5.4, 4.7
+    beste, zweite, nummer = np.full((h, b), 99.0), np.full((h, b), 99.0), np.zeros((h, b))
+    for r in range(-1, int(h / zeile) + 2):
+        for s in range(-int(b / weite / 2) - 2, int(b / weite / 2) + 3):
+            ab = np.hypot(x - (s + 0.5 * (r % 2)) * weite, y - r * zeile)
+            neu = ab < beste
+            zweite = np.where(neu, beste, np.minimum(zweite, ab))
+            nummer = np.where(neu, r * 31 + s, nummer)
+            beste = np.minimum(beste, ab)
+    zahl = np.abs(np.sin(nummer * 12.9898 + rng.random() * 9) * 43758.5453) % 1
+    farbe = einfaerben(0.20 + 0.42 * zahl + 0.20 * (1 - y / h) - 0.03 * beste, (24, 38, 52), (176, 196, 196))
+    farbe[zweite - beste < 1.0] = (16, 17, 20)
+    farbe[:2] *= 0.5
+    farbe[:, :1] *= 0.5
+    return farbe
+
+
+def schild(f, orte, rng):
+    """Aushängeschild: goldene Brezel auf dunklem Holz"""
+    h, b = f.h, f.b
+    if min(h, b) < 8:
+        return einfaerben(np.full((h, b), 0.4), (12, 11, 10), (88, 82, 74))
+    y, x = np.mgrid[0:h, 0:b]
+    u, v = (x + 0.5) / b * 2 - 1, (y + 0.5) / h * 2 - 1
+    farbe = einfaerben(0.35 + 0.2 * rng.random((h, b)), (12, 11, 10), (88, 82, 74))
+    ringe = np.minimum(np.abs(np.hypot((u + 0.30) / 0.36, (v + 0.12) / 0.42) - 1), np.abs(np.hypot((u - 0.30) / 0.36, (v + 0.12) / 0.42) - 1))
+    unten = np.where(v > 0, np.abs(np.hypot(u / 0.66, (v + 0.1) / 0.66) - 1), 9)
+    gold = (ringe < 0.28) | (unten < 0.17)
+    farbe[gold] = einfaerben(0.8 - 0.35 * v, (112, 72, 12), (248, 224, 136))[gold]
+    farbe[[0, -1]] = farbe[:, [0, -1]] = (168, 116, 32)
+    return farbe
+
+
+def _bogenband(seite: Seite, s0, y0, s1, y1, bauch, dick=4.8, tief=1.6):
+    """Gebogenes Kopf- oder Fußband; `bauch`: Ausschlag quer zur Sehne"""
+    p0, p1 = np.array([s0, y0], float), np.array([s1, y1], float)
+    q = np.array([-(p1 - p0)[1], (p1 - p0)[0]]) / np.linalg.norm(p1 - p0) * bauch
+    punkte = [p0 + (p1 - p0) * a + q * 4 * a * (1 - a) for a in np.linspace(0, 1, 5)]
+    for k, (a, b) in enumerate(zip(punkte, punkte[1:])):
+        weiter = (b - a) * 0.06                         # die Stücke greifen ineinander
+        seite.balken(*(a - weiter), *(b + weiter), dick=dick, tief=tief + 0.04 * k, rampe="schwarzholz")
+
+
+def _knagge(seite: Seite, s, breit, y0, y1, aus):
+    """Geschnitzte Knagge: Stütze, die nach oben im Bogen bis `aus` vorspringt"""
+    h, o, w = seite.haus, seite.ort, seite.holz
+    a = np.linspace(0, 1, 5)
+    ys, vor = y0 + (y1 - y0) * a, 2.6 + (aus - 2.6) * a ** 2.2
+    ys = np.append(ys, y1 + 0.01)
+    raus = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
+    quer = np.array(o(1, 0, 0)) - np.array(o(0, 0, 0))
+    for k in range(4):
+        u, v = (ys[k], vor[k]), (ys[k + 1], vor[k + 1])
+        h.aussen([o(s - breit, *v), o(s + breit, *v), o(s + breit, *u), o(s - breit, *u)], raus, w, "schwarzholz")
+        for zu in (-1, 1):
+            t = s + zu * breit
+            h.aussen([o(t, v[0], 0), o(t, *v), o(t, *u), o(t, u[0], 0)], quer * zu, w, "schwarzholz")
+    seite.kasten(s - breit - 0.6, s + breit + 0.6, y0 - 2, y0, 0, 3.4, w, "schwarzholz")
+
+
+def _fensterband(seite: Seite, s0, s1, y0, y1, n=3, pfosten=2.2):
+    """Reihe schmaler Fenster mit Wabenglas zwischen Holzpfosten"""
+    weite = (s1 - s0 - pfosten) / n
+    for k in range(n + 1):
+        s = s0 + pfosten / 2 + k * weite
+        seite.balken(s, y0 - 1, s, y1 + 1, dick=pfosten, tief=1.5, rampe="schwarzholz")
+        if k < n:
+            seite.flaeche(s + pfosten / 2, s + weite - pfosten / 2, y0, y1, waben, "waben", aus=0.3)
+    seite.balken(s0, y1 + 1.2, s1, y1 + 1.2, dick=2.6, tief=2.0, rampe="schwarzholz")
+    seite.kasten(s0 - 1, s1 + 1, y0 - 2.4, y0, 0, 3.4, seite.holz, "schwarzholz")
+
+
+def _vorkragung(unten: Seite, aus, y0, y1, s0, s1, koepfe):
+    """Balkenköpfe und dazwischen die weiß verputzte Hohlkehle bis zur oberen Wand"""
+    o = unten.ort
+    raus = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0)) + (0, -1, 0)
+    mitte = (y0 + (y1 - y0) * 0.62, aus * 0.42)
+    for u, v in (((y0, 0), mitte), (mitte, (y1, aus))):
+        unten.haus.aussen([o(s0, *v), o(s1, *v), o(s1, *u), o(s0, *u)], raus, kalkputz, "putz")
+    for s in koepfe:
+        unten.kasten(s - 2.8, s + 2.8, y0 - 0.5, y1 - 0.4, 0, aus + 1.6, unten.holz, "schwarzholz", ohne="")
+
+
+def buergerhaus_e() -> Haus:
+    """Gotisches Fachwerkhaus, Giebel zur Straße: zwei Vorkragungen auf Knaggen, schwarzes Holz, Wabenfenster in Dreiergruppen,
+    rotes Blumenbrett, Spitzbogentür, rechts eine Brandmauer aus Sandstein"""
+    h = Haus("buergerhaus_e", 41)
+    w, S = balken_schwarz, "schwarzholz"
+    first, neigung = 152.0, 0.95
+    _querdach(h, first, neigung, ziegel_braun, "schindel", w, firstziegel_grat, first_z=True)
+    unter = lambda s: first - 3 - neigung * abs(s)
+
+    # Wände je Geschoss: Abstand von der Mitte vorn 74 / 82 / 88, an den Seiten 76 / 82
+    eg = {"n": Seite(h, "n", 74, w), "s": Seite(h, "s", 76, w), "o": Seite(h, "o", 76, w), "w": Seite(h, "w", 76, w)}
+    og = {r: Seite(h, r, 82, w) for r in "nsow"}
+    giebel = {"n": Seite(h, "n", 88, w), "s": Seite(h, "s", 82.3, w)}
+    b = lambda seite, *a, **mehr: seite.balken(*a, rampe=S, **mehr)
+
+    grenzen = {"n": (-76, 76), "s": (-76, 76), "o": (-76, 74), "w": (-74, 76)}
+    for r, seite in eg.items():
+        s0, s1 = grenzen[r]
+        if r == "w":
+            seite.flaeche(s0, s1, BODEN, 15, sandstein, "sandstein")
+        else:
+            seite.flaeche(s0, s1, BODEN, 15, kalkputz, "putz")
+            for a, c in (((s0 - 2, -70), (-30, s1 + 2)) if r == "n" else ((s0 - 2, s1 + 2),)):
+                seite.kasten(a, c, BODEN, -51, 0, 2.4, sandstein, "sandstein", ohne="u")
+    for r, seite in og.items():
+        seite.flaeche(-82, 82, 20, 74, kalkputz, "putz")
+
+    # ---- Erdgeschoss vorn: Spitzbogentür links, drei Dreierfenster
+    vorn = eg["n"]
+    pfosten = (-72, -27, 6, 39, 72)
+    for s in pfosten:
+        b(vorn, s, -51, s, 13, dick=7.5 if abs(s) == 72 else 6.5, tief=3.0)
+    b(vorn, -76, 11.5, 76, 11.5, dick=6, tief=2.4)
+    b(vorn, -23.5, -48, 68, -48, dick=6, tief=2.2)
+    b(vorn, -23.5, -28.5, 68, -28.5, dick=4.6, tief=2.6)
+    b(vorn, -23.5, 1.5, 68, 1.5, dick=4.6, tief=2.2)
+    for s0, s1 in ((-22, 1), (11, 34), (44, 67)):
+        _fensterband(vorn, s0 - 0.6, s1 + 0.6, -23.5, -3)
+    for a in ((-23, -44, -8, -31, 1.5), (68, -44, 53, -31, -1.5)):
+        x0, y0, x1, y1, bauch = a if a[0] < a[2] else (a[2], a[3], a[0], a[1], a[4])
+        _bogenband(vorn, x0, y0, x1, y1, bauch, dick=4.2, tief=1.5)
+    # Türfeld: Holzwand, darin der Spitzbogen
+    vorn.flaeche(-68.5, -30, -56, 9, w, S, aus=0.4)
+    breit, kaempfer, hoch = 30.0, -18.0, 21.0
+    d0 = -49.3 - breit / 2
+    a = np.linspace(0, np.pi / 3, 6)
+    halb = [((1 - np.cos(x)), np.sin(x) / np.sin(np.pi / 3) * hoch) for x in a]       # links: Abstand vom Rand, Höhe über dem Kämpfer
+    ganz = kaempfer + hoch + 56
+    umriss = [(x, (hoch - y) / ganz) for x, y in halb] + [(1 - x, (hoch - y) / ganz) for x, y in halb[:-1][::-1]] + [(1, 1), (0, 1)]
+    vorn.flaeche(d0, d0 + breit, -56, kaempfer + hoch, tuer, "tuerbild", aus=0.9, umriss=umriss)
+    aussen = [(d0 + x * breit, kaempfer + y) for x, y in halb] + [(d0 + breit - x * breit, kaempfer + y) for x, y in halb[:-1][::-1]]
+    aussen = [(d0, -56)] + aussen + [(d0 + breit, -56)]
+    for (x0, y0), (x1, y1) in zip(aussen, aussen[1:]):
+        b(vorn, x0, y0, x1, y1, dick=3.6, tief=3.2)
+    vorn.kasten(-70, -30, BODEN, -56, 0, 13, sandstein, "sandstein", ohne="u")
+
+    # Knaggen und erste Vorkragung
+    for s in pfosten:
+        _knagge(vorn, s, 2.8, -12, 14, 8.4)
+    _vorkragung(vorn, 8, 14, 20.2, -82, 82, (-72, -50, -27, -10, 6, 22, 39, 56, 72))
+    for r in "ow":
+        _vorkragung(eg[r], 6, 14, 20.2, -82, 82, np.linspace(-72, 72, 8))
+        for s in (-72, 72):
+            _knagge(eg[r], s, 2.8, -8, 14, 6.4)
+    _vorkragung(eg["s"], 6, 14, 20.2, -82, 82, np.linspace(-72, 72, 8))
+
+    # ---- Obergeschoss vorn: vier Dreiergruppen über dem roten Blumenbrett
+    vorn = og["n"]
+    b(vorn, -82, 22.8, 82, 22.8, dick=6, tief=2.6, enden=True)
+    b(vorn, -82, 70.5, 82, 70.5, dick=6, tief=2.4, enden=True)
+    for s in (-78, -39, 0, 39, 78):
+        b(vorn, s, 25.8, s, 67.5, dick=6.5, tief=2.8)
+        _knagge(vorn, s, 2.8, 48, 70, 6.6)
+    for m in (-58.5, -19.5, 19.5, 58.5):
+        _fensterband(vorn, m - 15.5, m + 15.5, 43.5, 59.5)
+        for v in (-5, 5):                                # kurze Stiele über den Fenstern
+            b(vorn, m + v, 62, m + v, 67.5, dick=2, tief=1.4)
+    for v in (-1, 1):
+        for x0, y0, x1, y1, bauch in ((74, 38, 62, 26, 1.2),):
+            x0, x1 = v * x0, v * x1
+            _bogenband(vorn, *((x1, y1, x0, y0) if x1 < x0 else (x0, y0, x1, y1)), -bauch if v > 0 else -bauch, dick=4.2)
+    for s0, s1 in ((-82, -40.5), (-39.5, -0.5), (0.5, 39.5), (40.5, 82)):
+        vorn.kasten(s0, s1, 36.8, 41.0, 3.0, 9.0, rotholz, "rotholz", ohne="")
+    for m in (-19.5, 58.5):
+        vorn.flaeche(m - 17, m + 17, 38, 49, blumen, "blumen", aus=7.5, schnitt=True, schatten=0.25)
+        vorn.flaeche(m - 16, m + 16, 39, 51, blumen, "blumen", aus=5.0, schnitt=True, schatten=0.25)
+
+    # Zweite Vorkragung und Giebel
+    _vorkragung(vorn, 6, 72.5, 78.2, -80, 80, (-78, -58.5, -39, -19.5, 0, 19.5, 39, 58.5, 78))
+    unten_g = 73.0
+    for r, seite in giebel.items():
+        # Unterkante so breit wie das Dach dort
+        g0 = 76.5 if r == "n" else unten_g
+        halbe = (first - 3 - g0) / neigung
+        seite.flaeche(-halbe, halbe, g0, first - 3, kalkputz, "putz", umriss=[(0.5, 0), (1, 1), (0, 1)])
+        k = lambda y, dick=5: (first - 3 - y - dick / 2) / neigung - 1.0
+        b(seite, -k(79.5), 79.5, k(79.5), 79.5, dick=5, tief=2.6)
+        b(seite, -k(98), 98, k(98), 98, dick=4.6, tief=2.0)
+        b(seite, -k(119), 119, k(119), 119, dick=4.6, tief=2.2)
+        b(seite, -k(132, 4), 132, k(132, 4), 132, dick=3.6, tief=1.8)
+        for v in (-1, 1):
+            b(seite, v * 36, 82, v * 36, unter(36) - 1.5, dick=5, tief=2.2)
+            b(seite, v * 18.5, 82, v * 18.5, 116.7, dick=5, tief=2.3)
+            b(seite, v * 7, 121, v * 7, unter(7) - 1.5, dick=4, tief=2.0)
+            x0, x1 = v * 42, v * 53
+            _bogenband(seite, *((x0, 95.5, x1, 82) if v > 0 else (x1, 82, x0, 95.5)), 1.0, dick=4.2)
+        b(seite, 0, 82, 0, 95.7, dick=4.4, tief=1.8)
+        _fensterband(seite, -16, 16, 102.5, 114, n=4 if r == "n" else 3)
+        seite.flaeche(-5, 5, 122, 129.5, fensterglas(2, 2), "glasbild", aus=0.4)
+        if r == "n":
+            seite.kasten(-17, 17, 97, 101, 2.4, 7.0, balken, "stirn", ohne="")
+
+    # ---- Seiten und Rückwand
+    for r in "ows":
+        seite, unten = og[r], eg[r]
+        b(seite, -82, 22.8, 82, 22.8, dick=6, tief=2.4)
+        b(seite, -82, 70.5, 82, 70.5, dick=6, tief=2.4)
+        b(seite, -75, 40.5, 75, 40.5, dick=4.6, tief=1.8)
+        for s in (-78, -46, -16, 16, 46, 78):
+            b(seite, s, 25.8, s, 67.5, dick=6, tief=2.2)
+        for s0, s1 in ((-43, -19), (19, 43)):
+            _fensterband(seite, s0 + 1, s1 - 1, 45, 60)
+        for v in (-1, 1):
+            for y0, y1, bauch in ((26, 38, 1.6), (67, 43, -1.8)):
+                x0, x1 = v * 50, v * 74
+                _bogenband(seite, *((x0, y0, x1, y1) if v > 0 else (x1, y1, x0, y0)), bauch)
+        _bogenband(seite, -13, 43, 13, 67, 0.0)
+        if r == "w":
+            continue
+        g0, g1 = grenzen[r]
+        b(unten, g0, 11.5, g1, 11.5, dick=6, tief=2.2)
+        b(unten, g0, -48, g1, -48, dick=6, tief=2.2)
+        b(unten, g0 + 6, -20, g1 - 6, -20, dick=4.6, tief=1.8)
+        for s in (-71, -38, -12, 12, 38, 70):
+            b(unten, s, -45, s, 8.5, dick=6, tief=2.3)
+        for s0, s1 in ((-35, -15), (15, 35)):
+            _fensterband(unten, s0, s1, -15.5, 4)
+        for v in (-1, 1):
+            x0, x1 = v * 42, v * 67
+            _bogenband(unten, *((x0, -44, x1, -23) if v > 0 else (x1, -23, x0, -44)), 2.0 * v)
+            _bogenband(unten, *((x0, 8, x1, -17) if v > 0 else (x1, -17, x0, 8)), -2.0 * v)
+
+    # Brandmauer rechts: Strebepfeiler, nach oben ausgebrochen
+    mauer = eg["w"]
+    for s0, s1, y, aus in ((-80, -56, 6, 8), (-80, -64, 17, 8), (-80, -48, -28, 11), (30, 52, -10, 7)):
+        mauer.kasten(s0, s1, BODEN, y, -1, aus, sandstein, "sandstein", ohne="u")
+    mauer.fenster(-14, 6, -16, 0, scheiben=(2, 2))
+
+    # Aushängeschild und Laterne
+    vorn = eg["n"]
+    vorn.kasten(-20.6, -19.4, 8.6, 9.8, 0, 15, eisen, "eisen")
+    vorn.kasten(-20.4, -19.6, 5.6, 8.6, 5.2, 6.0, eisen, "eisen", ohne="ou")
+    vorn.kasten(-20.4, -19.6, 5.6, 8.6, 12.2, 13.0, eisen, "eisen", ohne="ou")
+    vorn.kasten(-20.7, -19.3, -5, 5.8, 3.6, 14.6, schild, "schild", ohne="")
+
+    # Schornstein
+    h.quader((16, 118, 22), (32, 160, 38), bruchstein, "stein", ohne="tu")
+    h.quader((14, 160, 20), (34, 164, 40), quaderstein, "stein")
+    h.quader((20, 164, 26), (28, 169, 34), firstziegel, "schindel", ohne="u")
+    return h
+
+
+HAEUSER = {"buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():
