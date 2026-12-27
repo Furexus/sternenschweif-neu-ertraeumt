@@ -3621,7 +3621,294 @@ def schmied_a() -> Haus:
     return h
 
 
-HAEUSER = {"schmied_a": schmied_a, "waffen_a": waffen_a, "kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Heiler
+
+holz_hell = holz((70, 48, 28), (186, 148, 102), (96, 88, 56), 0.9, 0.05, 0.12)
+
+
+def holzschindeln(f, orte, rng):
+    """Dach aus gespaltenen Holzschindeln: versetzte Reihen, Maserung aus der Fotovorlage"""
+    n = f.normale
+    lage = orte[..., 2] if abs(n[0]) > abs(n[2]) else orte[..., 0]
+    hang = orte[..., 1] * 1.58 / 9.0 + 50
+    reihe = np.floor(hang)
+    v = hang - reihe                                      # 0 = untere Kante der Schindel
+    u = lage / 5.4 + 0.5 * (reihe % 2) + 0.23 * np.sin(reihe * 2.7) + 60
+    nummer = np.floor(u)
+    zahl = np.abs(np.sin(nummer * 12.9898 + reihe * 78.233) * 43758.5453) % 1
+    maser = kacheln(helligkeit(foto("balken", 60)), f.b, f.h, int(rng.integers(90)), int(rng.integers(90))).T
+    farbe = einfaerben(0.62 + 0.15 * (zahl - 0.5) + 0.06 * maser + 0.07 * _flecken(orte), (48, 34, 24), (164, 128, 96))
+    farbe[(u - nummer) < 0.11] *= 0.66
+    farbe[v < 0.16 + 0.10 * (zahl - 0.5)] *= 0.62
+    moos = np.clip(_flecken(orte * 1.5 + 11) - 0.62, 0, 0.3)[..., None] * 2.0
+    return farbe * (1 - moos) + np.array([84, 84, 46]) * moos
+
+
+def reisig(f, orte, rng):
+    """Storchennest: lauter kurze Zweige, meist waagerecht"""
+    h, b = f.h, f.b
+    farbe = einfaerben(np.full((h, b), 0.12), (52, 32, 16), (196, 156, 98))
+    for _ in range(max(6, h * b // 7)):
+        x, y, lang, steig = rng.integers(b), rng.integers(h), int(rng.integers(4, 10)), rng.uniform(-0.5, 0.5)
+        ton = einfaerben(np.array([[rng.uniform(0.25, 0.95)]]), (52, 32, 16), (196, 156, 98))[0, 0]
+        for i in range(lang):
+            j = int(y + i * steig)
+            if x + i < b and 0 <= j < h:
+                farbe[j, x + i] = ton
+    return farbe
+
+
+def einfarbig(ton):
+    """Eine Farbe mit wenig Licht von oben (Gefieder, Schnabel, Leinen)"""
+    def malen(f, orte, rng):
+        return np.array(ton, float) * (0.94 + 0.08 * np.clip(f.normale[1], -1, 1) + 0.03 * (rng.random((f.h, f.b)) - 0.5))[..., None]
+    return malen
+
+
+def leinenbinde(f, orte, rng):
+    """Leinenstreifen zum Trocknen, Falten senkrecht"""
+    farbe = einfaerben(0.80 + 0.22 * (rauschen((1, f.b), 3, int(rng.integers(1 << 30)))[0][None] - 0.5) + np.zeros((f.h, f.b)), (112, 104, 86), (240, 234, 216))
+    farbe[-2:] *= 0.86
+    return farbe
+
+
+def heilerschild(f, orte, rng):
+    """Schild des Heilers: goldene Strahlen mit Löffeln wie am Zeichen des Originals, darunter eine offene helfende Hand"""
+    h, b = f.h, f.b
+    y, x = np.mgrid[0:h, 0:b] + 0.5
+    farbe = einfaerben(0.5 + 0.16 * _flecken(orte), (22, 40, 22), (62, 92, 50))
+    if min(h, b) < 20:
+        return farbe
+    e = h / 40.0
+    mx, my = b / 2, h * 0.70
+    strecke = lambda x0, y0, x1, y1: np.hypot(x - x0 - (t := np.clip(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)) * (x1 - x0), y - y0 - t * (y1 - y0))
+    for w in np.radians((-78, -52, -26, 0, 26, 52, 78)):
+        weit = (24 + 7 * abs(np.sin(w))) * e
+        ex, ey = mx + weit * np.sin(w), my - weit * np.cos(w)
+        d = np.minimum(strecke(mx, my, ex, ey) - 0.9 * e, np.hypot(x - ex, y - ey) - 2.9 * e)
+        farbe[d < 1.0] = (112, 72, 12)
+        farbe[d < 0] = (200, 148, 40)
+        farbe[np.hypot(x - ex + 0.7 * e, y - ey + 0.7 * e) < 1.5 * e] = (248, 224, 136)
+    # Hand: Ballen, vier Finger, Daumen
+    d = np.hypot((x - mx) / 1.0, (y - my - 2 * e) / 1.1) - 6.4 * e
+    for x0, y0, x1, y1, r in ((-4.6, -1, -6.4, -12, 1.55), (-1.6, -2, -2.1, -15, 1.65), (1.6, -2, 2.0, -14.5, 1.65), (4.6, -1, 5.8, -11, 1.5), (5, 4, 10.6, -3, 1.7)):
+        d = np.minimum(d, strecke(mx + x0 * e, my + y0 * e, mx + x1 * e, my + y1 * e) - r * e)
+    farbe[d < 1.3] = (40, 28, 18)
+    farbe[d < 0] = (236, 226, 202)
+    farbe[(d < 0) & (d > -1.1) & (x > mx - 3 * e)] = (196, 178, 146)
+    farbe[[0, 1, h - 1, h - 2]] = farbe[:, [0, 1, b - 1, b - 2]] = (160, 108, 24)
+    farbe[0] = farbe[:, 0] = (232, 188, 72)
+    return farbe
+
+
+def salbenregal(f, orte, rng):
+    """Regal mit Salbentiegeln, Fläschchen und aufgerollten Binden"""
+    h, b = f.h, f.b
+    farbe = einfaerben(np.full((h, b), 0.22), (28, 16, 8), (128, 88, 50))
+    zug = np.random.default_rng(8)
+    for boden in (int(h * 0.33), int(h * 0.65), h - 3):
+        links = 4
+        while links < b - 8:
+            art = int(zug.integers(3))
+            if art == 0:                                  # Tiegel mit Tuch
+                farbe[boden - 7:boden, links:links + 7] = (212, 204, 184)
+                farbe[boden - 7:boden, links + 5:links + 7] = (164, 154, 132)
+                farbe[boden - 5, links:links + 7] = (52, 72, 92)
+                farbe[boden - 9:boden - 7, links:links + 7] = (168, 56, 40)
+                breit = 7
+            elif art == 1:                                # Fläschchen
+                ton = np.array([(62, 92, 26), (52, 72, 92), (160, 108, 24)][int(zug.integers(3))], float)
+                farbe[boden - 7:boden, links:links + 5] = ton
+                farbe[boden - 6:boden - 1, links + 1] = ton + 70
+                farbe[boden - 11:boden - 7, links + 2:links + 4] = ton * 0.8
+                breit = 5
+            else:                                         # Leinenrolle
+                farbe[boden - 6:boden, links:links + 7] = (236, 228, 208)
+                farbe[boden - 4:boden - 2, links + 2:links + 5] = (164, 150, 122)
+                farbe[boden - 1, links:links + 7] = (180, 170, 146)
+                breit = 7
+            links += breit + int(zug.integers(2, 4))
+        farbe[boden:boden + 3] = (110, 62, 40)
+        farbe[boden] = (158, 92, 64)
+    return farbe
+
+
+def _rohr(h: Haus, punkte, maler, rampe, seiten=6):
+    """Körper entlang einer Linie: ((x, y, z), Halbmesser) der Reihe nach, Enden spitz oder offen"""
+    ringe = []
+    for i, (p, r) in enumerate(punkte):
+        a, b = np.array(punkte[max(i - 1, 0)][0], float), np.array(punkte[min(i + 1, len(punkte) - 1)][0], float)
+        d = (b - a) / np.linalg.norm(b - a)
+        q = np.array([0.0, 0.0, 1.0]) if abs(d[2]) < 0.9 else np.array([1.0, 0.0, 0.0])
+        q -= d * (q @ d)
+        q /= np.linalg.norm(q)
+        k = np.cross(d, q)
+        ringe.append([np.array(p, float) + max(r, 0.05) * (np.cos(w) * q + np.sin(w) * k) for w in np.arange(seiten) * 2 * np.pi / seiten])
+    for i, (r0, r1) in enumerate(zip(ringe, ringe[1:])):
+        achse = (np.array(punkte[i][0], float) + np.array(punkte[i + 1][0], float)) / 2
+        for k in range(seiten):
+            e = [r0[k], r0[(k + 1) % seiten], r1[(k + 1) % seiten], r1[k]]
+            h.aussen([tuple(p) for p in e], np.mean(e, 0) - achse, maler, rampe, schatten=0.3)
+
+
+def _storch(h: Haus, x, y, z):
+    """Storch, steht auf (x, y, z) und schaut nach -x (von vorn gesehen nach rechts)"""
+    weiss, schwarz, rot = (einfarbig(t) for t in ((236, 230, 214), (34, 32, 34), (196, 74, 36)))
+    S = "storch"
+    p = lambda dx, dy, dz=0.0: (x - dx, y + dy, z + dz)
+    _rohr(h, ((p(-0.4, 0, -1.3), 0.55), (p(0.2, 11, -1.1), 0.7)), rot, S, 4)
+    _rohr(h, ((p(1.0, 0, 1.3), 0.55), (p(0.2, 11, 1.1), 0.7)), rot, S, 4)
+    _rohr(h, ((p(-7.5, 11.4), 1.0), (p(-4, 12.6), 3.4), (p(1, 14), 4.3), (p(5, 16.6), 3.2), (p(7, 20), 1.9), (p(6.8, 25), 1.5), (p(7.8, 28), 2.1), (p(10, 28.2), 1.2)), weiss, S, 7)
+    _rohr(h, ((p(10, 28.2), 1.1), (p(18.5, 25.8), 0.1)), rot, S, 4)
+    for v in (-1, 1):                                     # Schwungfedern
+        h.aussen([p(-3, 15.4, v * 3.9), p(-12.5, 11.2, v * 1.2), p(-11.5, 9.4, v * 1.2), p(1, 11.6, v * 4.3)], (0, 0, v), schwarz, S, schatten=0.2)
+    h.aussen([p(-3, 15.4, -3.9), p(-3, 15.4, 3.9), p(-12.5, 11.2, 1.2), p(-12.5, 11.2, -1.2)], (0, 1, 0), schwarz, S, schatten=0.2)
+    for v in (-1, 1):
+        h.aussen([p(8.0, 29.2, v * 2.0), p(9.0, 29.2, v * 1.8), p(9.0, 28.2, v * 1.9), p(8.0, 28.2, v * 2.1)], (0, 0, v), schwarz, S, schatten=0)
+
+
+def heiler_a() -> Haus:
+    """Heiler: Laubenhaus nach Art der Weichselniederung. Der weiß gekalkte Fachwerkgiebel ruht auf gedrechselten Säulen, in der
+    Laube Bank, Salbenregal, Trage und Krücken; am Giebel das Schild mit der Hand, auf dem First ein Storchennest"""
+    h = Haus("heiler_a", 131)
+    w = balken_rot
+    first, neigung = 82.0, 0.82
+    hoehe = _dachteil(h, first, neigung, 0.0, (88, 88), -86, 86, False, 2.4, maler=holzschindeln, holz=w, rampe=RB, dachrampe="schindelholz")
+    vorn, laube, hinten = Seite(h, "n", 76, w), Seite(h, "n", 38, w), Seite(h, "s", 76, w)
+    ost, west = Seite(h, "o", 76, w), Seite(h, "w", 76, w)
+    unter = lambda d: first - 3 - neigung * abs(d)
+    b = lambda seite, *a, **mehr: seite.balken(*a, rampe=RB, **mehr)
+    K, HB = (kalkputz, "putz"), (w, RB)
+
+    # ---- Giebel vorn und hinten: unten gekalktes Fachwerk, oben Bretter
+    traufe, kehl = unter(76), 38.0
+    halb = (first - 3 - kehl) / neigung
+    for seite, unten in ((vorn, 4.0), (hinten, BODEN)):
+        teil = (kehl - traufe) / (kehl - unten)
+        seite.flaeche(-76, 76, unten, kehl, *K, umriss=[(0.5 - halb / 152, 0), (0.5 + halb / 152, 0), (1, teil), (1, 1), (0, 1), (0, teil)])
+        seite.flaeche(-halb, halb, kehl, first - 3, bretter_senk, RB, umriss=[(0.5, 0), (1, 1), (0, 1)])
+        b(seite, -halb + 1, kehl, halb - 1, kehl, dick=5, tief=2.6)
+        b(seite, -76, 7.5, 76, 7.5, dick=7, tief=3.0)
+        for v in (-1, 1):
+            b(seite, v * 73.4, 11, v * 73.4, traufe, dick=5, tief=2.2)
+            b(seite, v * 52, 11, v * 52, unter(52) - 1, dick=4.6, tief=2.2)
+            b(seite, v * 27, 11, v * 27, kehl - 2, dick=4.6, tief=2.2)
+            b(seite, v * 55, 12, v * 63, unter(63) - 2, dick=3.8, tief=1.6)
+            _gastfenster(seite, v * 39.5, 5.6, 16, 28, scheiben=(2, 2))
+        _gastfenster(seite, 0, 6.0, 46, 58, scheiben=(2, 2))
+    b(hinten, 0, 11, 0, kehl - 2, dick=4.6, tief=2.2)
+    vorn.kasten(-22, 22, 11.5, 35.5, 2.6, 5.0, w, RB, ohne="", vorn=(heilerschild, "heilschild"))
+
+    # ---- Seiten: Wand bis zur Laube, darüber läuft der Rähm durch
+    for seite, s0, s1, l0, l1 in ((ost, -76, 38, 38, 76), (west, -38, 76, -76, -38)):
+        seite.flaeche(s0, s1, BODEN, traufe, *K)
+        seite.flaeche(l0, l1, 4, traufe, *K)
+        b(seite, -76, 7.5, 76, 7.5, dick=7, tief=2.6)
+        for s in np.linspace(s0 + 2.6, s1 - 2.6, 4):
+            b(seite, s, -46, s, 4, dick=5, tief=2.0)
+        m = (s0 + s1) / 2
+        for v in (-1, 1):
+            b(seite, m + v * 52, -45, m + v * 23, -28, dick=4, tief=1.5)
+            b(seite, m + v * 54, -26, m + v * 20, -26, dick=4.4, tief=1.8)
+            _gastfenster(seite, m + v * 37, 7.4, -19, -2, scheiben=(2, 2))
+        b(seite, m - 17, -26, m + 17, -26, dick=4.4, tief=1.8)
+    for s in (-73.4, -26, 26, 73.4):
+        b(hinten, s, -46, s, 4, dick=5, tief=2.0)
+    b(hinten, -73, -26, 73, -26, dick=4.4, tief=1.8)
+    for v in (-1, 1):
+        b(hinten, v * 70, -45, v * 30, -28, dick=4, tief=1.5)
+        _gastfenster(hinten, v * 50, 7.4, -19, -2, scheiben=(2, 2))
+    for seite, s0, s1 in ((laube, -76, 76), (hinten, -76, 76), (ost, -76, 38), (west, -38, 76)):
+        seite.kasten(s0 - 1, s1 + 1, BODEN, -48, 0, 2.2, feldstein, "feldstein", ohne="u")
+
+    # ---- Laube: Boden, Decke, Säulen
+    h.quader((-80, BODEN, -82), (80, -56.5, -38), feldstein, "feldstein", ohne="us")
+    h.aussen([(-76, 4, -76), (76, 4, -76), (76, 4, -38), (-76, 4, -38)], (0, -1, 0), bretter_senk, RB)
+    for x in np.linspace(-60, 60, 5):
+        h.quader((x - 2.4, 0.4, -73), (x + 2.4, 4, -38), *HB, ohne="tns")
+    h.quader((-77, 1, -77.6), (77, 4.2, -70), *HB, ohne="t")
+    for v in (-1, 1):
+        h.quader((v * 77, 1, -70), (v * 70, 4.2, -38), *HB, ohne="tns")
+    laube.flaeche(-76, 47, -48, 4, *K)
+    laube.flaeche(47, 76, -48, 4, bretter_senk, RB)       # Bretter hinter Trage und Leinen
+    saeulen = (-73, -12, 31.5, 73)
+    ringe = ((-51.5, 2.7), (-49, 3.7), (-47, 2.6), (-39, 3.7), (-25, 3.2), (-14, 2.5), (-12.5, 3.7), (-10.5, 3.7), (-9, 2.7), (-6, 3.6))
+    for s in saeulen:
+        h.quader((-s - 4.6, -56.5, -77.8), (-s + 4.6, -51.5, -68.6), rotstein, "sandstein", ohne="u")
+        _saeule(h, -s, -73.2, ringe, maler=w, rampe=RB)
+        h.quader((-s - 4.2, -6, -77.4), (-s + 4.2, 1, -69), *HB, ohne="t")
+        vorn.kasten(s - 3, s + 3, 4.6, 10.4, 3, 7, *HB, ohne="", vorn=(stirnholz, "stirn"))
+    vor = Seite(h, "n", 72, w)
+    for s, v in ((-73, 1), (-12, -1), (-12, 1), (31.5, -1), (31.5, 1), (73, -1)):
+        b(vor, s + v * 3, -13, s + v * 14, 1, dick=4, tief=3.4, enden=True)
+    for seite, s0, s1 in ((ost, 38, 70), (west, -70, -38)):   # Brüstung an den Schmalseiten
+        seite.kasten(s0, s1, -36, -33, -5, -1, *HB, ohne="")
+        seite.kasten(s0, s1, -53, -50.6, -4.4, -1.6, *HB, ohne="")
+        for s in np.linspace(s0 + 4, s1 - 2, 5):
+            seite.kasten(s - 1.2, s + 1.2, -50.6, -36, -4, -2, *HB, ohne="ou")
+
+    # ---- Wand in der Laube: Tür, Fenster, Regal
+    m = -36.0
+    laube.flaeche(m - 13, m + 13, -55, -5, tuer, "tuerbild", aus=0.6)
+    for v in (-1, 1):
+        b(laube, m + v * 15.6, -56, m + v * 15.6, -3, dick=5.4, tief=3.6)
+    b(laube, m - 18.4, -2.4, m + 18.4, -2.4, dick=5.4, tief=4.0, enden=True)
+    laube.kasten(m - 17, m + 17, -56.5, -54, 0, 9, rotstein, "sandstein", ohne="u")
+    _gastfenster(laube, 3, 8.4, -27, -8, scheiben=(2, 3))
+    laube.kasten(20, 43, -34, -3, 0, 4.0, *HB, ohne="", vorn=(salbenregal, "waren"))
+    b(laube, 47, -46, 47, 2, dick=4.6, tief=1.8)
+    b(laube, -73, -46, -73, 2, dick=4.6, tief=1.8)
+    s = -16.0
+    laube.kasten(s - 0.6, s + 0.6, -4, -2.8, 0, 8, eisen, "eisen")
+    laube.kasten(s - 2.4, s + 2.4, -14, -4, 3.6, 8.4, laterne, "lampe", ohne="ou")
+    laube.kasten(s - 3, s + 3, -4.6, -3.4, 3.0, 9.0, eisen, "eisen", ohne="")
+    # Wartebank
+    laube.kasten(-9, 45, -43, -40.8, 3, 13, *HB, ohne="")
+    for s in (-5, 18, 41):
+        laube.kasten(s - 1.4, s + 1.4, -56.5, -43, 5, 11.5, *HB, ohne="ou")
+
+    # ---- Trage und Krücken lehnen an der Wand
+    lehne = lambda s, y: laube.ort(s, y, 2.4 + 12 * (-6 - y) / 50)
+    L = (leinenbinde, "storch")
+    for s in (52, 70):
+        _rohr(h, ((lehne(s, -56.3), 1.2), (lehne(s, -3), 1.2)), w, RB, 5)
+    h.aussen([lehne(52, -9), lehne(70, -9), lehne(70, -49), lehne(52, -49)], laube.ort(0, 0, 60) - np.array(laube.ort(0, 0, 0)), *L)
+    for s in (-68, -61):
+        p = lambda ds, y: laube.ort(s + ds, y, 2.0 + 9 * (-10 - y) / 46)
+        _rohr(h, ((p(0, -56.3), 0.9), (p(0, -36), 0.9)), holz_hell, "stirn", 5)
+        for v in (-1, 1):
+            _rohr(h, ((p(0, -36), 0.8), (p(v * 2.6, -17), 0.8)), holz_hell, "stirn", 4)
+        _rohr(h, ((p(-3.6, -16.4), 1.3), (p(3.6, -16.4), 1.3)), L[0], "storch", 5)
+
+    # ---- Waschschüssel auf dem Hocker, Eimer; Binden an der Leine
+    x, z = -45.0, -64.0
+    for dx in (-5, 5):
+        for dz in (-5, 5):
+            h.quader((x + dx - 1, -56.5, z + dz - 1), (x + dx + 1, -42, z + dz + 1), *HB, ohne="tu")
+    h.quader((x - 7, -42, z - 7), (x + 7, -40, z + 7), *HB, ohne="")
+    _saeule(h, x, z, ((-40, 3.6), (-37.6, 6.6), (-35.6, 7.6), (-35.4, 7.0)), maler=gold, rampe="lampe", seiten=10)
+    rund = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 10, endpoint=False)]
+    h.aussen([(x - 7, -36.4, z - 7), (x + 7, -36.4, z - 7), (x + 7, -36.4, z + 7), (x - 7, -36.4, z + 7)], (0, 1, 0), wasser, "glas", umriss=rund)
+    leine = Seite(h, "n", 64, w)
+    leine.kasten(34, 70, -6.6, -6.0, 0, 0.6, *L, ohne="")
+    for s, breit, lang in ((39, 4.4, 15), (45, 3.6, 11), (51, 4.6, 17), (57.5, 3.8, 12), (64, 4.6, 14)):
+        leine.kasten(s - breit / 2, s + breit / 2, -6 - lang, -5.6, -0.3, 0.9, *L, ohne="")
+
+    # ---- Schornstein, Nest und Storch
+    h.quader((28, 48, 26), (43, 92, 40), feldstein, "feldstein", ohne="tu")
+    h.quader((26.4, 92, 24.4), (44.6, 95, 41.6), rotstein, "sandstein")
+    x, z = 0.0, -66.0
+    _saeule(h, x, z, ((77, 7.0), (84, 12.0), (88, 13.0), (88.4, 10.5), (86.6, 4.0)), maler=reisig, rampe="stirn", seiten=10)
+    zug = np.random.default_rng(6)
+    for w0 in np.linspace(0, 2 * np.pi, 11, endpoint=False):  # abstehendes Reisig
+        a, c = w0 + zug.uniform(-0.2, 0.2), w0 + zug.uniform(0.7, 1.1)
+        y = float(zug.uniform(83.5, 88))
+        _rohr(h, (((x + 11.4 * np.cos(a), y, z + 11.4 * np.sin(a)), 0.7), ((x + 14.6 * np.cos(c), y + zug.uniform(-2, 2.5), z + 14.6 * np.sin(c)), 0.4)), holz_hell, "stirn", 4)
+    _storch(h, x + 1.0, 86.8, z)
+    return h
+
+
+HAEUSER = {"heiler_a": heiler_a, "schmied_a": schmied_a, "waffen_a": waffen_a, "kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():
