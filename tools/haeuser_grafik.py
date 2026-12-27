@@ -877,13 +877,13 @@ def _erker(h: Haus, mx: float, mz: float, w):
     h.quader((mx - 1.8, 146, mz - 1.8), (mx + 1.8, 149, mz + 1.8), eisen, "eisen")
 
 
-def _bogentuer(h: Haus, seite: Seite, s0: float, s1: float, unten: float, kaempfer: float, dick=6.0):
+def _bogentuer(h: Haus, seite: Seite, s0: float, s1: float, unten: float, kaempfer: float, dick=6.0, blatt=(tuer, "tuerbild"), stein=(quaderstein, "stein")):
     """Rundbogentür mit Gewände aus behauenen Steinen"""
     mitte, r = (s0 + s1) / 2, (s1 - s0) / 2
     winkel = np.linspace(np.pi, 0, 10)
     hoch = kaempfer + r - unten
     bogen = [(0.5 + 0.5 * np.cos(a), (r - r * np.sin(a)) / hoch) for a in winkel]
-    seite.flaeche(s0, s1, unten, kaempfer + r, tuer, "tuerbild", aus=0.5, umriss=bogen + [(1, 1), (0, 1)])
+    seite.flaeche(s0, s1, unten, kaempfer + r, *blatt, aus=0.5, umriss=bogen + [(1, 1), (0, 1)])
     o = seite.ort
     for a, b in zip(winkel[::1], winkel[1:]):
         def p(w, weit, aus):
@@ -891,14 +891,14 @@ def _bogentuer(h: Haus, seite: Seite, s0: float, s1: float, unten: float, kaempf
         w0, w1 = a - 0.018, b + 0.018
         zu = np.array(p((a + b) / 2, 1, 0)) - np.array(p((a + b) / 2, 0, 0))
         vorn = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
-        h.aussen([p(w0, r + dick, 3.4), p(w1, r + dick, 3.4), p(w1, r, 3.4), p(w0, r, 3.4)], vorn, quaderstein, "stein")
-        h.aussen([p(w0, r + dick, 0), p(w1, r + dick, 0), p(w1, r + dick, 3.4), p(w0, r + dick, 3.4)], zu, quaderstein, "stein")
-        h.aussen([p(w0, r, 0), p(w1, r, 0), p(w1, r, 3.4), p(w0, r, 3.4)], -zu, quaderstein, "stein")
+        h.aussen([p(w0, r + dick, 3.4), p(w1, r + dick, 3.4), p(w1, r, 3.4), p(w0, r, 3.4)], vorn, *stein)
+        h.aussen([p(w0, r + dick, 0), p(w1, r + dick, 0), p(w1, r + dick, 3.4), p(w0, r + dick, 3.4)], zu, *stein)
+        h.aussen([p(w0, r, 0), p(w1, r, 0), p(w1, r, 3.4), p(w0, r, 3.4)], -zu, *stein)
     stufen = np.linspace(unten, kaempfer, 5)
     for k, (y0, y1) in enumerate(zip(stufen, stufen[1:])):
         mehr = 2.5 if k % 2 == 0 else 0.0
-        seite.kasten(s0 - dick - mehr, s0, y0 + 0.3, y1 - 0.3, 0, 3.4, quaderstein, "stein")
-        seite.kasten(s1, s1 + dick + mehr, y0 + 0.3, y1 - 0.3, 0, 3.4, quaderstein, "stein")
+        seite.kasten(s0 - dick - mehr, s0, y0 + 0.3, y1 - 0.3, 0, 3.4, *stein)
+        seite.kasten(s1, s1 + dick + mehr, y0 + 0.3, y1 - 0.3, 0, 3.4, *stein)
 
 
 def buergerhaus_c() -> Haus:
@@ -1679,10 +1679,10 @@ def wagenrad(f, orte, rng):
     return np.dstack([farbe, da.astype(float)])
 
 
-def _dachteil(h: Haus, first, neigung, mitte, weiten, von, bis, quer, durchhang=3.0, offen=()):
+def _dachteil(h: Haus, first, neigung, mitte, weiten, von, bis, quer, durchhang=3.0, offen=(), maler=ziegel_alt, holz=None, rampe=G):
     """Satteldach über einem Teil des Hauses. `quer`: First längs x, sonst längs z; `mitte`: Lage des Firsts, `weiten`: Dachtiefe
     zur negativen und zur positiven Seite, `von`/`bis`: Enden des Firsts; `offen`: Enden ohne Untersicht"""
-    w = balken_grau
+    w = holz or balken_grau
     lage = (lambda t, y, d: (t, y, d)) if quer else (lambda t, y, d: (d, y, t))
     richtung = lambda t, y, d: np.array(lage(t, y, d), float)
     mitte_t, halb_t = (von + bis) / 2, (bis - von) / 2
@@ -1694,16 +1694,16 @@ def _dachteil(h: Haus, first, neigung, mitte, weiten, von, bis, quer, durchhang=
         for t0, t1 in zip(stuecke, stuecke[1:]):
             p = lambda t, d, dy=0.0: lage(t, hoehe(d, t) + dy, mitte + seite * d)
             for d0, d1 in zip(baender, baender[1:]):
-                h.aussen([p(t0, d0), p(t1, d0), p(t1, d1), p(t0, d1)], (0, 1, 0), ziegel_alt, "schindel", schatten=0.8)
-            h.aussen([p(t0, weite), p(t1, weite), p(t1, weite, -2.6), p(t0, weite, -2.6)], richtung(0, 0, seite), w, G)
-            h.aussen([p(t0, weite, -2.6), p(t1, weite, -2.6), p(t1, weite - 13, -2.6), p(t0, weite - 13, -2.6)], (0, -1, 0), w, G)
+                h.aussen([p(t0, d0), p(t1, d0), p(t1, d1), p(t0, d1)], (0, 1, 0), maler, "schindel", schatten=0.8)
+            h.aussen([p(t0, weite), p(t1, weite), p(t1, weite, -2.6), p(t0, weite, -2.6)], richtung(0, 0, seite), w, rampe)
+            h.aussen([p(t0, weite, -2.6), p(t1, weite, -2.6), p(t1, weite - 13, -2.6), p(t0, weite - 13, -2.6)], (0, -1, 0), w, rampe)
             h.aussen([p(t0, 0, 2), p(t1, 0, 2), p(t1, 5, 1.6), p(t0, 5, 1.6)], richtung(0, 1, seite * 0.2), firstziegel_grat, "schindel", schatten=0.3)
         for t, nach in ((von, -1), (bis, 1)):
             p = lambda d, dy, dt=0.0: lage(t + dt, hoehe(d, t) + dy, mitte + seite * d)
             for d0, d1 in zip(baender, baender[1:]):
-                h.aussen([p(d0, 0.7), p(d1, 0.7), p(d1, -3.6), p(d0, -3.6)], richtung(nach, 0, 0), w, G)
+                h.aussen([p(d0, 0.7), p(d1, 0.7), p(d1, -3.6), p(d0, -3.6)], richtung(nach, 0, 0), w, rampe)
                 if t not in offen:
-                    h.aussen([p(d0, -2.6), p(d1, -2.6), p(d1, -2.6, -nach * 10), p(d0, -2.6, -nach * 10)], (0, -1, 0), w, G)
+                    h.aussen([p(d0, -2.6), p(d1, -2.6), p(d1, -2.6, -nach * 10), p(d0, -2.6, -nach * 10)], (0, -1, 0), w, rampe)
     return hoehe
 
 
@@ -2163,7 +2163,250 @@ def tempel_a() -> Haus:
     return h
 
 
-HAEUSER = {"tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Taverne
+
+balken_taupe = holz((44, 36, 29), (124, 106, 89), (70, 66, 44), 0.74, 0.05, 0.14)
+rahmen_gruen = holz((46, 57, 46), (124, 140, 122), (60, 70, 50), 0.9, 0.03, 0.10)
+WARM_DUNKEL, WARM_HELL = (138, 76, 20), (252, 226, 150)
+
+
+def rotstein(f, orte, rng):
+    """Rötlicher Werkstein ohne viel Zeichnung"""
+    farbe = einfaerben(0.66 + 0.12 * (rng.random() - 0.5) + 0.06 * _flecken(orte), (76, 44, 32), (204, 156, 128))
+    return _kanten(_verwittert(farbe, orte), 10, 34, "oulr") if min(f.h, f.b) > 3 else farbe
+
+
+def schuppen(f, orte, rng):
+    """Weiß gestrichene, unten runde Holzschindeln"""
+    x, y = orte[..., 0], orte[..., 1]
+    reihe = np.floor(y / 5.2)
+    u = (x / 5.2 + 0.5 * (reihe % 2)) % 1
+    v = y / 5.2 - reihe
+    farbe = einfaerben(0.84 + 0.06 * _flecken(orte), (92, 84, 66), (240, 236, 222))
+    farbe[v < 0.34 * (np.abs(u - 0.5) * 2) ** 2 + 0.10] *= 0.78
+    return farbe
+
+
+def warmfenster(breit, hoch):
+    """Von innen beleuchtetes Sprossenfenster"""
+    def malen(f, orte, rng):
+        y, x = np.mgrid[0:f.h, 0:f.b]
+        u, v = (x + 0.5) / f.b, (y + 0.5) / f.h
+        farbe = einfaerben(0.95 - 0.75 * np.hypot((u - 0.5) * 0.9, v - 0.62), WARM_DUNKEL, WARM_HELL)
+        steg = np.zeros((f.h, f.b), bool)
+        for k in range(breit + 1):
+            m = min(f.b - 1, round(k * (f.b - 1) / breit))
+            steg[:, max(0, m - (k == breit)):m + 1 + (k < breit)] = True
+        for k in range(hoch + 1):
+            m = min(f.h - 1, round(k * (f.h - 1) / hoch))
+            steg[max(0, m - (k == hoch)):m + 1 + (k < hoch)] = True
+        farbe[steg] = (214, 204, 178)
+        return farbe
+    return malen
+
+
+def wirtstor(f, orte, rng):
+    """Zweiflügeliges Tor mit erleuchteten Fensterchen, im Bogen ein Oberlicht"""
+    h, b = f.h, f.b
+    y, x = np.mgrid[0:h, 0:b]
+    farbe = einfaerben(0.55 + 0.10 * (rauschen((h, b), 14, 5) - 0.5), (40, 14, 8), (134, 66, 42))
+    brett = b / 8
+    for k in range(8):
+        farbe[:, int(k * brett)] *= 0.55
+    oben = int(b * 0.5)                                   # Höhe des Bogens
+    mitte = (b - 1) / 2
+    fern = np.hypot(x - mitte, y - oben)
+    winkel = np.arctan2(oben - y, x - mitte)
+    licht = (y < oben - 2) & (fern < b * 0.5 - 3)
+    farbe[licht] = einfaerben(1.0 - 0.9 * fern / b, WARM_DUNKEL, WARM_HELL)[licht]
+    speiche = licht & ((np.abs(np.sin(winkel * 3)) * fern / 3 < 1.1) | (np.abs(fern - b * 0.2) < 1.0))
+    farbe[speiche] = (54, 22, 12)
+    farbe[oben - 2:oben + 2] = (54, 22, 12)
+    farbe[oben - 2] = (122, 62, 40)
+    for s0, s1 in ((0.10, 0.42), (0.58, 0.90)):
+        x0, x1, y0, y1 = int(b * s0), int(b * s1), oben + 8, oben + 26
+        farbe[y0 - 2:y1 + 2, x0 - 2:x1 + 2] = (54, 22, 12)
+        farbe[y0:y1, x0:x1] = einfaerben(np.linspace(0.62, 0.95, y1 - y0)[:, None] * np.ones((1, x1 - x0)), WARM_DUNKEL, WARM_HELL)
+        farbe[y0:y1, (x0 + x1) // 2] = farbe[(y0 + y1) // 2, x0:x1] = (54, 22, 12)
+        for k in (oben + 33, h - 9):
+            farbe[k:k + 3, x0 - 3:x1 + 3] = (56, 64, 72)
+            farbe[k, x0 - 3:x1 + 3] = (88, 96, 104)
+    farbe[oben + 2:, b // 2 - 1:b // 2 + 1] = (24, 10, 6)
+    farbe[oben + 38:oben + 42, b // 2 - 6:b // 2 - 3] = farbe[oben + 38:oben + 42, b // 2 + 3:b // 2 + 6] = (90, 98, 106)
+    return farbe
+
+
+def _krug(farbe, u, v, maske=None):
+    """Schäumender Krug in ein Bild gemalt; u nach rechts, v nach unten, je -1 … 1"""
+    griff = (np.abs(np.hypot((u - 0.42) / 0.40, (v - 0.10) / 0.42) - 0.82) < 0.20) & (u > 0.36)
+    leib = (np.abs(u + 0.12) < 0.52) & (v > -0.36) & (v < 0.72)
+    schaum = (np.hypot((u + 0.44) / 0.27, (v + 0.44) / 0.24) < 1) | (np.hypot((u + 0.10) / 0.32, (v + 0.56) / 0.30) < 1) | (np.hypot((u - 0.24) / 0.25, (v + 0.44) / 0.24) < 1)
+    tropfen = (np.abs(u + 0.44) < 0.10) & (v > -0.40) & (v < 0.02)
+    farbe[griff] = (200, 148, 40)
+    farbe[leib] = einfaerben(0.80 - 0.55 * np.abs(u + 0.30), (112, 72, 12), (248, 224, 136))[leib]
+    farbe[leib & (np.abs(np.abs(v - 0.18) - 0.34) < 0.055)] = (68, 76, 82)
+    farbe[schaum | tropfen] = (255, 248, 224)
+    farbe[schaum & (v > -0.36) & ~tropfen] = (200, 192, 168)
+    return griff | leib | schaum | tropfen
+
+
+def krugschild(f, orte, rng):
+    """Fassboden mit großem Bierkrug"""
+    y, x = np.mgrid[0:f.h, 0:f.b]
+    u, v = (x + 0.5) / f.b * 2 - 1, (y + 0.5) / f.h * 2 - 1
+    farbe = einfaerben(np.full((f.h, f.b), 0.34), (28, 16, 8), (204, 164, 112))
+    farbe[np.floor((u + 1) * 3.5) % 2 == 0] *= 0.88
+    r = np.hypot(u, v)
+    farbe[r > 0.86] = (68, 76, 82)
+    farbe[(r > 0.80) & (r <= 0.86)] = (28, 16, 8)
+    _krug(farbe, u / 0.72, v / 0.72)
+    return farbe
+
+
+def ausleger(links):
+    """Schmiedeeiserner Ausleger mit Kranz und Krug, ausgeschnitten; `links`: Wand am linken Bildrand"""
+    def malen(f, orte, rng):
+        y, x = np.mgrid[0:f.h, 0:f.b]
+        u, v = (x + 0.5) / f.b, (y + 0.5) / f.h
+        u = u if links else 1 - u
+        bild = np.zeros((f.h, f.b, 4))
+        strich = (v < 0.07) | (u < 0.06) | ((np.abs(np.hypot(u - 0.02, (v - 0.98) / 0.98) - 0.62) < 0.035) & (u < 0.62) & (v < 0.98))
+        for mu, mv, r in ((0.16, 0.22, 0.10), (0.13, 0.60, 0.08)):
+            strich |= np.abs(np.hypot(u - mu, v - mv) - r) < 0.028
+        strich |= (np.abs(u - 0.70) < 0.02) & (v < 0.30)
+        bild[strich] = (34, 40, 46, 1)
+        bild[(v < 0.03) & strich] = (82, 92, 100, 1)
+        a, b = (u - 0.70) / 0.29, (v - 0.62) / 0.36
+        r = np.hypot(a, b)
+        kranz = np.abs(r - 0.84) < 0.16
+        w = np.floor(np.arctan2(b, a) * 14 / np.pi)
+        bild[kranz] = (32, 50, 14, 1)
+        bild[kranz & (w % 2 == 0)] = (62, 92, 26, 1)
+        bild[kranz & (w % 4 == 0) & (r > 0.84)] = (106, 140, 52, 1)
+        innen = np.zeros((f.h, f.b, 3))
+        krug = _krug(innen, a / 0.60 * (1 if links else -1), b / 0.60)
+        bild[krug, :3], bild[krug, 3] = innen[krug], 1
+        return bild
+    return malen
+
+
+def _wirtsfenster(seite: Seite, m, halb, y0, y1, scheiben=(2, 3), blumenkasten=False):
+    """Erleuchtetes Fenster im grünen Rahmen, auf Wunsch mit Blumenkasten"""
+    R = "gruenrahmen"
+    seite.flaeche(m - halb, m + halb, y0, y1, warmfenster(*scheiben), "warm", aus=0.4, schatten=0.2)
+    for s in (m - halb - 1.5, m + halb + 1.5):
+        seite.balken(s, y0 - 1, s, y1 + 1, dick=3.2, tief=2.6, maler=rahmen_gruen, rampe=R)
+    seite.kasten(m - halb - 4.4, m + halb + 4.4, y1, y1 + 3.4, 0, 3.8, rahmen_gruen, R)
+    seite.kasten(m - halb - 4.4, m + halb + 4.4, y0 - 3, y0, 0, 3.8, rahmen_gruen, R)
+    if blumenkasten:
+        seite.kasten(m - halb - 2.6, m + halb + 2.6, y0 - 8, y0 - 1.6, 1.0, 8.4, balken_taupe, "taupe", ohne="o")
+        seite.flaeche(m - halb - 5, m + halb + 5, y0 - 12, y0 + 6, blumen, "blumen", aus=9.0, schnitt=True, schatten=0.2)
+
+
+def taverne_a() -> Haus:
+    """Gasthaus mit einem Geschoss: großer Sandsteinbogen, graubraunes Fachwerk, weiß geschindelter Quergiebel mit Krugschild,
+    Ausleger, erleuchtete Fenster; vor der Tür Fässer, Tisch und Bank"""
+    h = Haus("taverne_a", 71)
+    w, T = balken_taupe, "taupe"
+    first, neigung, tiefe = 86.0, 0.78, 5.0
+    _dachteil(h, first, neigung, tiefe, (83, 83), -89, 89, True, 2.4, maler=ziegel_ruhig, holz=w, rampe=T)
+    vorn, hinten, ost, west = Seite(h, "n", 66, w), Seite(h, "s", 76, w), Seite(h, "o", 80, w), Seite(h, "w", 80, w)
+    b = lambda seite, *a, **mehr: seite.balken(*a, rampe=T, **mehr)
+    unter = lambda d: first - 3 - neigung * d
+
+    for seite, s0, s1 in ((vorn, -80, 80), (hinten, -80, 80), (ost, -76, 66), (west, -66, 76)):
+        seite.flaeche(s0, s1, -48, 25, kalkputz, "putz")
+        seite.kasten(s0 - 1, s1 + 1, BODEN, -48, 0, 2.2, sandstein, "sandstein", ohne="u")
+        b(seite, s0, -45.5, s1, -45.5, dick=5, tief=2.0)
+        b(seite, s0, 18.5, s1, 18.5, dick=6, tief=2.2)
+
+    # ---- Vorderseite: links das Tor, rechts drei Fenster
+    fenster = (12, 40, 67)
+    for s in (-77, -14, 26, 53.5, 77.4):
+        b(vorn, s, -43, s, 15.5, dick=5.2, tief=2.4)
+    b(vorn, -11.4, -23, 77, -23, dick=4.4, tief=1.8)
+    for s in fenster:
+        _wirtsfenster(vorn, s, 7.6, -17, 8, blumenkasten=True)
+    for x0, y0, x1, y1 in ((-10, -42, 3, -25.5), (29, -42, 38, -25.5), (65, -25.5, 74, -42)):
+        b(vorn, x0, y0, x1, y1, dick=4.2, tief=1.5)
+    m, halb = -45.0, 19.0
+    _bogentuer(h, vorn, m - halb, m + halb, -56, -15, dick=7.0, blatt=(wirtstor, "wirtstor"), stein=(rotstein, "sandstein"))
+    vorn.kasten(m - 3.4, m + 3.4, 2.6, 13, 0, 5.0, rotstein, "sandstein", ohne="")
+    vorn.kasten(m - 28, m + 28, BODEN, -56, 0, 13, rotstein, "sandstein", ohne="u")
+
+    # ---- Quergiebel mit Schindeln und Krugschild
+    mitte, spitze, steil, halbe = 8.0, 69.0, 0.95, 45.0
+    giebel = Seite(h, "n", 70, w)
+    g = lambda s: spitze - 3 - steil * abs(s)
+    breite = (spitze - 3 - 25) / steil
+    giebel.flaeche(mitte - breite, mitte + breite, 25, spitze - 3, schuppen, "putz", umriss=[(0.5, 0), (1, 1), (0, 1)])
+    o = lambda s, y, z: (-(mitte + s), y, z)
+    for v in (-1, 1):
+        y1 = spitze - steil * halbe
+        h.aussen([o(0, spitze, -77), o(0, spitze, -6), o(v * halbe, y1, -58), o(v * halbe, y1, -77)], (-v, 1, 0), ziegel_ruhig, "schindel", schatten=0.7)
+        h.aussen([o(0, spitze + 0.6, -77), o(v * halbe, y1 + 0.6, -77), o(v * halbe, y1 - 4.4, -77), o(0, spitze - 4.4, -77)], (0, 0, -1), rahmen, "rahmen")
+        h.aussen([o(0, spitze - 3.2, -77), o(v * halbe, y1 - 3.2, -77), o(v * halbe, y1 - 3.2, -70), o(0, spitze - 3.2, -70)], (0, -1, 0), rahmen, "rahmen")
+        h.aussen([o(0, spitze + 1.8, -77.4), o(0, spitze + 1.8, -10), o(v * 4, spitze - 2.2, -10), o(v * 4, spitze - 2.2, -77.4)], (-v * 0.4, 1, 0), firstziegel_grat, "schindel", schatten=0.3)
+    rund = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
+    r, y = 12.5, 43.0
+    giebel.flaeche(mitte - r, mitte + r, y - r, y + r, krugschild, "krug", aus=2.6, umriss=rund, schatten=0.2)
+    for a0, a1 in zip(np.linspace(0, 2 * np.pi, 17), np.linspace(0, 2 * np.pi, 17)[1:]):
+        p = lambda a, aus: giebel.ort(mitte + r * np.cos(a), y + r * np.sin(a), aus)
+        am = (a0 + a1) / 2
+        h.aussen([p(a0, 0), p(a1, 0), p(a1, 2.6), p(a0, 2.6)], (-np.cos(am), np.sin(am), 0), eisen, "eisen")
+
+    # ---- Ausleger neben dem Tor und Laterne
+    s = -13.5
+    ecken = [vorn.ort(s, 15, 2.4), vorn.ort(s, 15, 35), vorn.ort(s, -17, 35), vorn.ort(s, -17, 2.4)]
+    for zu, reihe, links in ((1, (0, 1, 2, 3), True), (-1, (1, 0, 3, 2), False)):
+        h.aussen([(ecken[k][0] + 0.3 * zu, *ecken[k][1:]) for k in reihe], (zu, 0, 0), ausleger(links), "krug", schnitt=True, schatten=0)
+    vorn.kasten(-75.4, -74.2, 3, 4.2, 0, 8, eisen, "eisen")
+    vorn.kasten(-77.2, -72.4, -7, 3, 3.6, 8.4, laterne, "lampe", ohne="ou")
+    vorn.kasten(-77.8, -71.8, 2.4, 3.6, 3.0, 9.0, eisen, "eisen", ohne="")
+
+    # ---- Seiten und Rückwand
+    for seite, s0, s1, sm in ((ost, -76, 66, -5), (west, -66, 76, 5)):
+        seite.flaeche(sm - 77.5, sm + 77.5, unter(77.5), first - 3, kalkputz, "putz", umriss=[(0.5, 0), (1, 1), (0, 1)])
+        b(seite, s0, -20, s1, -20, dick=4.4, tief=1.6)
+        for s in np.linspace(s0 + 3, s1 - 3, 5):
+            b(seite, s, -43, s, 15.5, dick=5.2, tief=2.0)
+        b(seite, sm - 42, 47, sm + 42, 47, dick=4.6, tief=1.8)
+        for v in (-26, 0, 26):
+            b(seite, sm + v, 21.5, sm + v, unter(abs(v)) - 2, dick=5, tief=2.0)
+        for s in (sm - 17, sm + 17):
+            _wirtsfenster(seite, s, 7.6, -14, 9)
+        for x0, y0, x1, y1 in ((s0 + 6, -42, s0 + 33, -22.5), (s1 - 33, -22.5, s1 - 6, -42)):
+            b(seite, x0, y0, x1, y1, dick=4.2, tief=1.4)
+        _wirtsfenster(seite, sm + 13, 5.4, 28, 41, scheiben=(2, 2))
+    b(hinten, -80, -20, 80, -20, dick=4.4, tief=1.6)
+    for s in (-77, -40, 0, 40, 77):
+        b(hinten, s, -43, s, 15.5, dick=5.2, tief=2.0)
+    for s in (-20, 58):
+        _wirtsfenster(hinten, s, 7.6, -14, 9)
+    for x0, y0, x1, y1 in ((-74, -42, -43, -22.5), (-74, -17.5, -43, 15), (3, -22.5, 37, -42)):
+        b(hinten, x0, y0, x1, y1, dick=4.2, tief=1.4)
+
+    # ---- Fässer, Tisch und Bank
+    _fass(h, 8.5, -80, 9.5, 27)
+    _fass(h, -9.5, -83, 8.0, 21)
+    vorn.kasten(28, 70, -33.4, -31, 21, 34, balken, "balken", ohne="")
+    vorn.kasten(28, 70, -43.4, -41.2, 7, 14.5, balken, "balken", ohne="")
+    for s in (33, 65):
+        vorn.kasten(s - 1.6, s + 1.6, BODEN, -33.4, 24, 31, balken, "balken", ohne="ou")
+        vorn.kasten(s - 1.6, s + 1.6, BODEN, -43.4, 8, 13.5, balken, "balken", ohne="ou")
+    for s, aus in ((38, 28), (47, 25.5), (59, 29)):
+        x, _, z = vorn.ort(s, 0, aus)
+        _saeule(h, x, z, ((-31, 2.1), (-26, 2.0)), maler=gold, rampe="lampe", seiten=6)
+        _saeule(h, x, z, ((-26, 2.3), (-24.4, 1.9), (-24, 0.2)), maler=rahmen, rampe="rahmen", seiten=6)
+        vorn.kasten(s + 1.8, s + 3.4, -30, -27, aus - 0.5, aus + 0.5, gold, "lampe", ohne="l")
+
+    # Schornstein
+    h.quader((34, 62, 18), (50, 100, 32), bruchstein, "stein", ohne="tu")
+    h.quader((32.4, 100, 16.4), (51.6, 103.4, 33.6), rotstein, "sandstein")
+    return h
+
+
+HAEUSER = {"taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():
