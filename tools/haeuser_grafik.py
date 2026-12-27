@@ -2398,7 +2398,7 @@ balken_rot = holz((52, 24, 16), (150, 80, 56), (72, 48, 30), 0.86, 0.05, 0.14)
 RB = "rotbraun"
 
 
-def feldstein(f, orte, rng):
+def feldstein(f, orte, rng, grau=((34, 35, 36), (166, 168, 166)), hell=((58, 46, 34), (196, 174, 138)), rot=None, fuge=(84, 77, 66)):
     """Mauer aus groben Feldsteinen, grau und sandfarben, helle Fugen; nach dem Weltort, damit sie über Teilflächen läuft"""
     n = f.normale
     flach = np.hypot(n[0], n[2])
@@ -2415,10 +2415,12 @@ def feldstein(f, orte, rng):
             zahl = np.where(neu, zufall(i, j, 3), zahl)
             beste = np.where(neu, ab, beste)
     wert = 0.62 + 0.30 * ((zahl * 7) % 1 - 0.5) - 0.28 * beste ** 2 + 0.05 * _flecken(orte)
-    farbe = einfaerben(wert, (34, 35, 36), (166, 168, 166))
+    farbe = einfaerben(wert, *grau)
     sand = zahl > 0.60
-    farbe[sand] = einfaerben(wert, (58, 46, 34), (196, 174, 138))[sand]
-    farbe[zweite - beste < 0.075] = (84, 77, 66)
+    farbe[sand] = einfaerben(wert, *hell)[sand]
+    if rot:
+        farbe[zahl > 0.90] = einfaerben(wert, *rot)[zahl > 0.90]
+    farbe[zweite - beste < 0.075] = fuge
     nass = np.clip((-44 - orte[..., 1] + 5 * _flecken(orte * 2.2)) / 24, 0, 1)[..., None] * 0.4
     return farbe * (1 - nass) + np.array([66, 68, 50]) * nass
 
@@ -3116,7 +3118,250 @@ def kraeuter_a() -> Haus:
     return h
 
 
-HAEUSER = {"kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Waffenladen
+
+def bruchstein(f, orte, rng):
+    """Kräftig warmes Mauerwerk: braungrau, ocker, einzelne rote Steine"""
+    farbe = feldstein(f, orte, rng, ((38, 27, 20), (168, 138, 104)), ((58, 38, 22), (200, 158, 106)), ((60, 32, 22), (186, 124, 92)), (54, 40, 29))
+    return farbe * 0.82 + np.array([122, 94, 66]) * 0.18
+
+
+STAHL, STAHL_DUNKEL, GOLD, GOLD_DUNKEL = (192, 204, 208), (96, 106, 114), (216, 164, 52), (112, 72, 12)
+
+
+def _schwert(farbe, spitze, ende, breit=2.0):
+    """Schwert von der Spitze zum Knauf (Texel: x, y)"""
+    h, b = farbe.shape[:2]
+    y, x = np.mgrid[0:h, 0:b]
+    a, e = np.array(spitze, float), np.array(ende, float)
+    lang = np.linalg.norm(e - a)
+    d = (e - a) / lang
+    laengs, quer = (x - a[0]) * d[0] + (y - a[1]) * d[1], (x - a[0]) * -d[1] + (y - a[1]) * d[0]
+    griff = lang * 0.76
+    weit = np.minimum(breit, 0.3 + laengs * 0.5)
+    klinge = (laengs >= 0) & (laengs < griff)
+    farbe[klinge & (np.abs(quer) < weit + 1.1)] = (12, 10, 12)
+    farbe[klinge & (np.abs(quer) < weit)] = STAHL
+    farbe[klinge & (quer > 0.2) & (quer < weit)] = STAHL_DUNKEL
+    farbe[(laengs >= griff) & (laengs < lang) & (np.abs(quer) < 1.3)] = (112, 60, 36)
+    farbe[(np.abs(laengs - griff) < 1.4) & (np.abs(quer) < breit * 2.6 + 1)] = GOLD
+    farbe[np.hypot(laengs - lang, quer) < breit + 0.2] = GOLD
+
+
+def schwertschild(f, orte, rng):
+    """Schild des Waffenhändlers: Wappenschild vor gekreuzten Schwertern"""
+    h, b = f.h, f.b
+    farbe = einfaerben(np.full((h, b), 0.40), (52, 24, 16), (150, 80, 56))
+    if min(h, b) < 20:
+        return farbe
+    for y in range(0, h, 11):
+        farbe[y] *= 0.8
+    m = b / 2 - 0.5
+    for v in (-1, 1):
+        _schwert(farbe, (m + v * b * 0.40, h * 0.12), (m - v * b * 0.36, h * 0.86), 2.2)
+    y, x = np.mgrid[0:h, 0:b]
+    v, u = (y - h * 0.18) / (h * 0.68), np.abs(x - m) / (h * 0.27)
+    form = lambda rand: (v > rand) & (v < 1 - rand) & (u < np.sqrt(np.clip(1 - np.clip((v - 0.35) / 0.65, 0, 1) ** 2, 0, 1)) - rand * 1.6)
+    farbe[form(-0.05)] = (12, 10, 12)
+    farbe[form(0.0)] = GOLD
+    innen = form(0.09)
+    farbe[innen] = np.where(((x < m) ^ (y < h * 0.48))[..., None], (184, 56, 40), (212, 204, 184))[innen]
+    for k, ton in ((0, GOLD_DUNKEL), (1, GOLD)):
+        farbe[[k, h - 1 - k], k:b - k] = ton
+        farbe[k:h - k, [k, b - 1 - k]] = ton
+    return farbe
+
+
+def rundschild(eins, zwei):
+    """Runder Holzschild mit Eisenrand und Buckel, in Viertel geteilt"""
+    def malen(f, orte, rng):
+        y, x = np.mgrid[0:f.h, 0:f.b]
+        u, v = (x + 0.5) / f.b * 2 - 1, (y + 0.5) / f.h * 2 - 1
+        weit = np.hypot(u, v)
+        farbe = np.where(((u < 0) ^ (v < 0))[..., None], eins, zwei).astype(float)
+        farbe *= (1.0 - 0.18 * (u + v))[..., None]
+        farbe[weit > 0.80] = STAHL_DUNKEL
+        farbe[(weit > 0.80) & (u + v < -0.4)] = STAHL
+        farbe[weit < 0.30] = STAHL_DUNKEL
+        farbe[np.hypot(u + 0.06, v + 0.06) < 0.16] = STAHL
+        return farbe
+    return malen
+
+
+def waffenfenster(f, orte, rng):
+    """Vergitterte Auslage: Schwerter, Helm und Schild vor dunklem Grund"""
+    h, b = f.h, f.b
+    y, x = np.mgrid[0:h, 0:b]
+    farbe = einfaerben(0.42 - 0.30 * y / h, (12, 10, 12), (110, 76, 52))
+    if min(h, b) < 20:
+        return farbe
+    farbe[int(h * 0.80):] = (92, 48, 32)
+    farbe[int(h * 0.80)] = (150, 86, 60)
+    for s in (0.13, 0.37):
+        _schwert(farbe, (b * s, h * 0.76), (b * s, h * 0.10), 1.5)
+    u, v = (x - b * 0.73) / (b * 0.17), (y - h * 0.62) / (h * 0.30)
+    helm = (np.abs(u) < 1) & (v < 0.62) & (v > -np.sqrt(np.clip(1 - u ** 2, 0, 1)))
+    farbe[helm] = STAHL_DUNKEL
+    farbe[helm & (u < -0.15)] = STAHL
+    farbe[helm & (np.abs(v - 0.05) < 0.10)] = (12, 10, 12)
+    farbe[helm & (np.abs(u) < 0.12)] = GOLD
+    for k in (0.25, 0.5, 0.75):                           # Gitter
+        s = int(b * k)
+        farbe[:, s - 1:s + 1] = (40, 46, 52)
+        farbe[:, s - 1] = (88, 96, 104)
+    z = int(h * 0.46)
+    farbe[z - 1:z + 1] = (40, 46, 52)
+    farbe[z - 1] = (88, 96, 104)
+    farbe[:2] = farbe[:, :1] = (12, 10, 12)
+    return farbe
+
+
+def gelaender(f, orte, rng):
+    """Brüstung aus schmalen Brettern mit Lücken, oben und unten ein Riegel"""
+    h, b = f.h, f.b
+    bild = np.ones((h, b, 4))
+    farbe = einfaerben(0.62 + 0.10 * (rng.random((1, b // 6 + 1)).repeat(6, 1)[:, :b] - 0.5) + np.zeros((h, 1)), (40, 24, 14), (150, 102, 62))
+    teil = np.arange(b) % 6
+    farbe[:, teil == 4] *= 0.7
+    riegel = np.zeros(h, bool)
+    riegel[:4] = riegel[-3:] = True
+    bild[..., 3] = np.where((teil == 5)[None] & ~riegel[:, None], 0, 1)
+    farbe[riegel] = (118, 78, 46)
+    farbe[0] = (154, 106, 66)
+    farbe[3] = (56, 34, 20)
+    bild[..., :3] = farbe
+    return bild
+
+
+def _schildscheibe(seite: Seite, s, y, r, aus, toene):
+    rund = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)]
+    seite.flaeche(s - r, s + r, y - r, y + r, rundschild(*toene), "waffen", aus=aus, umriss=rund, schatten=0.2)
+
+
+def waffen_a() -> Haus:
+    """Waffenladen: gedrungener Wohnturm aus warmem Bruchstein mit roten Ecken; vorn eine überdachte Holztreppe zur oberen Tür,
+    im Giebel ein kleiner Erker, links die Ladentür unter gekreuzten Schwertern, rechts die vergitterte Auslage"""
+    h = Haus("waffen_a", 113)
+    w = balken
+    first, neigung, breit = 106.0, 0.92, 76.0
+    traufe = first - 2.6 - neigung * breit
+    _dachteil(h, first, neigung, 0.0, (84, 84), -71, 83, False, 1.6, maler=ziegel_hell, holz=w, rampe="balken")
+    M = (bruchstein, "mauer")
+    vorn, hinten, ost, west = Seite(h, "n", 66, w), Seite(h, "s", 78, w), Seite(h, "o", breit, w), Seite(h, "w", breit, w)
+    o = vorn.ort
+
+    # ---- Mauern mit Ecken aus rotem Sandstein
+    for seite in (vorn, hinten):
+        seite.flaeche(-breit, breit, BODEN, traufe, *M)
+        seite.flaeche(-breit, breit, traufe, first - 2.6, *M, umriss=[(0.5, 0), (1, 1), (0, 1)])
+    for seite, s0, s1 in ((ost, -78, 66), (west, -66, 78)):
+        seite.flaeche(s0, s1, BODEN, traufe, *M)
+    for seite, enden in ((vorn, (-76, 76)), (hinten, (-76, 76)), (ost, (-78, 66)), (west, (-66, 78))):
+        quer = seite in (ost, west)
+        for ende in enden:
+            innen = -np.sign(ende)
+            for k in range(9):
+                y0 = BODEN + k * 10.0
+                lang = 15.0 if (k % 2 == 0) != quer else 9.5
+                s0, s1 = sorted((ende - innen * 1.2, ende + innen * lang))
+                seite.kasten(s0, s1, y0 + 0.2, y0 + 9.8, 0, 1.2, *ROT, ohne="ou" + ("l" if innen > 0 else "r"))
+
+    # ---- Ladentür, Schild, Fenster
+    m = -44.0
+    _bogentuer(h, vorn, m - 13, m + 13, -56, -16, dick=5.4, stein=ROT)
+    vorn.kasten(m - 19, m + 19, BODEN, -56, 0, 12, *ROT, ohne="u")
+    vorn.kasten(m - 25, m + 25, 7, 33, 3.2, 5.0, balken_rot, RB, ohne="", vorn=(schwertschild, "waffen"))
+    for s in (m - 17, m + 17):
+        vorn.kasten(s - 0.8, s + 0.8, 32, 37, 0, 5.4, eisen, "eisen", ohne="")
+    _kuppelfenster(vorn, 5, 17, 27, 5.0)
+
+    # ---- Treppe: Lauf von links unten nach rechts oben, darüber die Laube vor der oberen Tür
+    tief, stufe, podest = 21.0, 6.2, 2.0
+    lauf = lambda s: s - 42.0                             # innere Kante der Stufen
+    for k in range(10):
+        s, y = -18 + stufe * k, BODEN + stufe * (k + 1)
+        if k < 2:
+            vorn.kasten(s, s + stufe * (2 - k), BODEN, y, 0, tief + 1 - k, *ROT, ohne="u")
+        else:
+            vorn.kasten(s, s + stufe, y - stufe, y, 0, tief - 1, w, "balken", ohne="ur")
+    vorn.balken(-5.9, -52.1, 46, -0.2, dick=6, tief=tief, enden=True)
+    vorn.kasten(42, 78, podest - 4.4, podest, 0, tief + 1, w, "balken", ohne="")
+    beidseitig = lambda e, nach, *a, **mehr: [h.aussen(e, tuple(v * np.array(nach, float)), *a, **mehr) for v in (1, -1)]
+    G2 = dict(schnitt=True, schatten=0.25)
+    a = tief - 0.6
+    beidseitig([o(-14, lauf(-14) + 15, a), o(43, lauf(43) + 15, a), o(43, lauf(43) + 1, a), o(-14, lauf(-14) + 1, a)], (0, 0, -1), gelaender, "balken", **G2)
+    beidseitig([o(43, podest + 14.6, a), o(77, podest + 14.6, a), o(77, podest, a), o(43, podest, a)], (0, 0, -1), gelaender, "balken", **G2)
+    beidseitig([o(77, podest + 14.6, a), o(77, podest + 14.6, 0), o(77, podest, 0), o(77, podest, a)], (-1, 0, 0), gelaender, "balken", **G2)
+    for s, y0, y1 in ((-15, BODEN, -9), (43.5, podest, 47), (76.5, podest, 47)):
+        vorn.kasten(s - 1.8, s + 1.8, y0, y1, tief - 2.6, tief + 1, w, "balken", ohne="uo")
+    for s in (45.0, 76.0):                                # Streben von der Wand unter die Laube
+        for v in (-1, 1):
+            h.aussen([o(s + v * 1.6, podest - 4, tief - 5), o(s + v * 1.6, podest - 4, tief), o(s + v * 1.6, -30, 0), o(s + v * 1.6, -24, 0)], (-v, 0, 0), w, "balken")
+        h.aussen([o(s - 1.6, podest - 4, tief), o(s + 1.6, podest - 4, tief), o(s + 1.6, -30, 0), o(s - 1.6, -30, 0)], (0, -0.6, -1), w, "balken")
+        vorn.kasten(s - 2, s + 2, -33, podest - 4.4, 0, 3.2, w, "balken", ohne="o")
+    # Dächer über Lauf und Laube
+    innen, aussen, rand = 10.0, 4.0, tief + 5
+    def pult(s0, s1, y):
+        wand0, wand1, vor0, vor1 = o(s0, y(s0) + innen, 0), o(s1, y(s1) + innen, 0), o(s0, y(s0) + aussen, rand), o(s1, y(s1) + aussen, rand)
+        unter = lambda p, d=2.6: (p[0], p[1] - d, p[2])
+        h.aussen([wand0, wand1, vor1, vor0], (0, 1, -0.2), ziegel_hell, "schindel", schatten=0.6)
+        h.aussen([unter(vor0), unter(vor1), unter(wand1), unter(wand0)], (0, -1, 0), w, "balken")
+        h.aussen([vor0, vor1, unter(vor1, 3.2), unter(vor0, 3.2)], (0, 0, -1), w, "balken")
+        for v, p, q in ((1, wand0, vor0), (-1, wand1, vor1)):
+            h.aussen([p, q, unter(q, 3.2), unter(p, 3.2)], (v, 0, 0), w, "balken")
+    pult(-22, 41, lambda s: float(s))
+    pult(40, 81, lambda s: 43.0)
+    # Obere Tür
+    vorn.flaeche(48, 70, podest, 40, tuer, "tuerbild", aus=0.6)
+    for s in (46.6, 71.4):
+        vorn.balken(s, podest, s, 42, dick=3.6, tief=2.2)
+    # Auslage unter der Laube
+    vorn.flaeche(49.5, 71.5, -41, -14, waffenfenster, "waffen", aus=0.4, schatten=0.1)
+    for s in (48.2, 72.8):
+        vorn.kasten(s - 1.3, s + 1.3, -41, -14, 0, 2.4, *ROT, ohne="ou")
+    vorn.kasten(47, 74, -14, -10, 0, 2.8, *ROT)
+    vorn.kasten(45, 76, -44.4, -41, 0, 4.4, *ROT)
+
+    # ---- Erker im Giebel
+    vorn.flaeche(-7.5, 7.5, 53, 75, tuer, "tuerbild", aus=0.5)
+    vorn.kasten(-14, 14, 50.4, 53, 0, 16, w, "balken", ohne="")
+    for s in (-10.5, 10.5):
+        vorn.kasten(s - 1.5, s + 1.5, 46.4, 50.4, 0, 11, w, "balken", ohne="o")
+    beidseitig([o(-13.4, 65, 15), o(13.4, 65, 15), o(13.4, 53, 15), o(-13.4, 53, 15)], (0, 0, -1), gelaender, "balken", **G2)
+    for s in (-13.4, 13.4):
+        beidseitig([o(s, 65, 15), o(s, 65, 0), o(s, 53, 0), o(s, 53, 15)], (1, 0, 0), gelaender, "balken", **G2)
+        vorn.kasten(s - 1.3, s + 1.3, 53, 80, 13.4, 16, w, "balken", ohne="uo")
+    innen, aussen, rand = 8.0, 2.0, 19.0
+    pult(-17, 17, lambda s: 80.0)
+
+    # ---- Schilde, Laterne, Fass mit Spießen
+    ROTWEISS, BLAUGOLD = ((184, 56, 40), (212, 204, 184)), ((40, 64, 92), (216, 164, 52))
+    _schildscheibe(vorn, -31, 55, 8.5, 1.6, BLAUGOLD)
+    _schildscheibe(vorn, 31, 62, 7.5, 1.6, ROTWEISS)
+    _schildscheibe(vorn, 60, podest + 8, 8.0, tief + 1.4, BLAUGOLD)
+    s = -21.0
+    vorn.kasten(s - 0.6, s + 0.6, 2, 3.2, 0, 8, eisen, "eisen")
+    vorn.kasten(s - 2.4, s + 2.4, -8, 2, 3.6, 8.4, laterne, "lampe", ohne="ou")
+    vorn.kasten(s - 3, s + 3, 1.4, 2.6, 3.0, 9.0, eisen, "eisen", ohne="")
+    _fass(h, 71, -80, 8.0, 23)
+    for x, z, oben in ((74, -82, -6), (68.5, -83, -12), (72, -77, 0)):
+        _saeule(h, x, z, ((BODEN + 20, 0.8), (oben - 9, 0.8)), maler=w, rampe="balken", seiten=4)
+        _saeule(h, x, z, ((oben - 9.4, 0.7), (oben - 7, 2.0), (oben, 0.1)), maler=eisen, rampe="eisen", seiten=4)
+
+    # ---- Seiten und Rückwand
+    for seite, mitte in ((ost, -6), (west, 6)):
+        for s in (mitte - 34, mitte + 34):
+            _kuppelfenster(seite, s, -8, 2, 5.0)
+        for k in (-1, 0, 1):
+            seite.kasten(mitte + 5.4 * k - 1.5, mitte + 5.4 * k + 1.5, -44, -34, 0, 0.4, dunkel, G, ohne="lrou")
+        seite.kasten(mitte - 10, mitte + 10, -34, -31, 0, 1.6, *ROT)
+    _kuppelfenster(hinten, 0, 44, 54, 5.0)
+    for s in (-36, 36):
+        _kuppelfenster(hinten, s, -14, -4, 5.0)
+    return h
+
+
+HAEUSER = {"waffen_a": waffen_a, "kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():

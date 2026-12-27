@@ -6,7 +6,7 @@ extends Node
 ##     Godot --path godot res://tests/CheckHouses.tscn [-- --houses=buergerhaus_e --views=12,13 | --views=none]
 
 const NEEDS_RENDERING := true
-const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a"]
+const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a", "waffen_a"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
@@ -20,7 +20,8 @@ const VIEWS := [["KVIRASIM", Vector2i(11, 10), 2], ["KVIRASIM", Vector2i(16, 13)
 	["KVIRASIM", Vector2i(11, 9), 3], ["KVIRASIM", Vector2i(12, 9), 3], ["LOWANGEN", Vector2i(6, 12), 3], ["TIEFHUS", Vector2i(18, 31), 3],
 	["KVIRASIM", Vector2i(14, 15), 2], ["GASHOK", Vector2i(14, 12), 0], ["LOWANGEN", Vector2i(23, 7), 2], ["TJOLMAR", Vector2i(9, 12), 1],
 	["KVIRASIM", Vector2i(12, 12), 2], ["KVIRASIM", Vector2i(12, 10), 2], ["GASHOK", Vector2i(9, 11), 0], ["LOWANGEN", Vector2i(11, 20), 0],
-	["KVIRASIM", Vector2i(5, 14), 0], ["GASHOK", Vector2i(16, 29), 1], ["LOWANGEN", Vector2i(24, 7), 3], ["TIEFHUS", Vector2i(19, 35), 3]]
+	["KVIRASIM", Vector2i(5, 14), 0], ["GASHOK", Vector2i(16, 29), 1], ["LOWANGEN", Vector2i(24, 7), 3], ["TIEFHUS", Vector2i(19, 35), 3],
+	["LOWANGEN", Vector2i(5, 25), 0], ["LOWANGEN", Vector2i(5, 27), 0], ["LOWANGEN", Vector2i(12, 27), 3], ["TIEFHUS", Vector2i(16, 27), 3]]
 
 var _errors := 0
 
