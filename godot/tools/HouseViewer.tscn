@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://tools/house_viewer.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_a.obj" id="2"]
@@ -13,6 +13,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/kraemer_a.obj" id="11"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/kraeuter_a.obj" id="12"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/waffen_a.obj" id="13"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/schmied_a.obj" id="14"]
 
 [node name="HouseViewer" type="Node"]
 script = ExtResource("1")
@@ -25,6 +26,7 @@ houses = Dictionary[String, Array]({
 "HERBIST": [ExtResource("12")],
 "INN": [ExtResource("10")],
 "SHOP": [ExtResource("11")],
+"SMITH": [ExtResource("14")],
 "TAVERN": [ExtResource("9")],
 "TEMPLE": [ExtResource("8")]
 })

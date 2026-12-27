@@ -48,7 +48,7 @@ RAMPEN = {
     "taupe": _hex("16100c 261e18 362c24 463a30 584a3e 6a5a4c 7c6b5b 90806e a49482 3a3828"),
     "gruenrahmen": _hex("141a14 222c22 323e32 445244 566656 6a7a6a 80907e 98a694"),
     "rotbraun": _hex("180a06 2a130c 3e1d13 52281a 663324 7a4130 8e513c a2634b b67a60 3a2418"),
-    "feldstein": _hex("1a1a1a 2c2c2c 3e3f40 505254 64676a 787c7e 8c8f8e 9e9c94 5c4e3e 74634e 8c7860 a48e70 b8a484 484c3a"),
+    "feldstein": _hex("1b1812 24211b 2a2721 2e2b25 312e28 35312a 39352d 3f3a30 453f35 494339 4d473d 514b41 565045 59544a 5f584c 655d51 6c6457 746c5f 7e7669 8c8477 1a1814 46462e"),
     "sandputz": _hex("241e14 3a3022 504432 665842 7a6a50 8c7b5e 9a886a a69476 b09e80 baa88a c4b294 cebca0 6c6e50 60646a 84888a"),
     "tuer": _hex("100604 1c0a06 2a100a 38160e 461c12 542418 622c1e 703626 804432"),
     "laden": _hex("10140a 1c220e 283014 343e1a 424c22 505a2a 606a34 707a42 848c54"),
@@ -65,14 +65,17 @@ RAMPEN["tuerbild"] = np.vstack([RAMPEN[n] for n in ("tuer", "eisen")])
 RAMPEN["waben"] = np.vstack([RAMPEN["glas"], _hex("0a0a0c 24282c 34444e 4c5c66 708088 98a4a4 c0c4b8")])
 RAMPEN["schild"] = np.vstack([RAMPEN["schwarzholz"], _hex("70480c a06c18 c89428 e8bc48 f8e088")])
 # Stärke des Rasters zwischen den Farbstufen, wo es auf ruhigen Flächen stören würde (sonst 7)
-RASTER = {"mauer": 2, "waffen": 0, "kraut": 0, "sandputz": 3, "waren": 0, "nachtschild": 0, "rotbraun": 2, "feldstein": 2, "wirtstor": 2, "krug": 0, "taupe": 2, "lehm": 0, "grauholz": 2, "kalkstein": 2}
+RASTER = {"findling": 2, "reet": 3, "feuer": 3, "mauer": 2, "waffen": 0, "kraut": 0, "sandputz": 3, "waren": 0, "nachtschild": 0, "rotbraun": 2, "feldstein": 2, "wirtstor": 2, "krug": 0, "taupe": 2, "lehm": 0, "grauholz": 2, "kalkstein": 2}
 RAMPEN["wirtstor"] = np.vstack([RAMPEN["tuer"], RAMPEN["eisen"], RAMPEN["glas"]])
 RAMPEN["krug"] = np.vstack([RAMPEN["stirn"], RAMPEN["eisen"], _hex("70480c a06c18 c89428 e8bc48 f8e088 fff8e0 c8c0a8 20320e 3e5c1a 6a8c34")])
 RAMPEN["nachtschild"] = np.vstack([RAMPEN["rotbraun"], _hex("0e1420 18202e 242e3e 344052 485464 6c2018 8a3024 a44a38 b87868 8c8c88 b4b0a4 d4ccb8 ece4d0 70480c a06c18 c89428 e8bc48 f8e088")])
 RAMPEN["waren"] = np.vstack([RAMPEN["stirn"], RAMPEN["rotbraun"], RAMPEN["eisen"], _hex("20320e 3e5c1a 6a8c34 8a3024 a83828 c85840 a06c18 c89428 e8bc48 f8e088 b4b0a4 d4ccb8 ece4d0 34485c 58708a")])
 RAMPEN["kraut"] = np.vstack([RAMPEN["laub"], _hex("4a3a5c 6c5884 9884a8 c8a848 e0d8c0 a08850 70542c 7c8a5c")])
-RAMPEN["mauer"] = _hex("1e1610 32241a 443224 564030 6a503c 7e6248 927456 a68866 5e4228 7a5836 967048 b08a5c c4a070 5c3426 784636 925c46 aa7458 4a4a34")
+RAMPEN["mauer"] = _hex("251a11 2b2015 2f2419 33281d 3e2b1b 382d22 3d3226 453221 4c3825 4e3d2c 56402b 594633 64482e 604e3a 6c5137 6a5641 765b40 7e644a 896f54 947a5e 1a1814 46462e")
 RAMPEN["waffen"] = np.vstack([RAMPEN["eisen"], RAMPEN["rotbraun"], _hex("0c0a0c 1c1816 98a4ac c0ccd0 e8f0f0 70480c a06c18 d8a434 f4d878 28405c 44688c d4ccb8 8a2018 b83828")])
+RAMPEN["findling"] = _hex("211d15 28231b 2c2820 312b20 312d25 353128 393224 3c362a 433c2d 494131 4e4637 544b3a 554f42 5c523f 615846 695f4b 726651 796e59 82765f 8e8169 1a1814 46462e")
+RAMPEN["reet"] = _hex("1c140c 2e2216 413220 54422b 675237 7a6344 8d7552 a08762 b39a74 c4ac86 4c4c2a 62603a")
+RAMPEN["feuer"] = np.vstack([RAMPEN["eisen"], _hex("1c0804 401004 701c08 a83408 d85810 f08820 f8b840 fce080 fcf4c0")])
 RAMPEN["zeichen"] = np.vstack([RAMPEN["kalkstein"], _hex("70480c a06c18 c89428 e8bc48 f8e088")])
 RAMPEN["lampe"] = np.vstack([RAMPEN["eisen"], _hex("a86810 d08c20 e8a828 f0cc50 fce890")])
 

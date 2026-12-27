@@ -2172,9 +2172,15 @@ rahmen_gruen = holz((46, 57, 46), (124, 140, 122), (60, 70, 50), 0.9, 0.03, 0.10
 GLAS_DUNKEL, GLAS_HELL = (6, 10, 16), (92, 118, 128)       # wie fensterglas
 
 
+def _korn(f, rng):
+    """Helligkeit eines zufälligen Ausschnitts der Sandsteinvorlage"""
+    korn = helligkeit(foto("sandstein", 90))
+    return np.clip(kacheln(korn, f.h, f.b, int(rng.integers(korn.shape[0])), int(rng.integers(korn.shape[1]))), -2.5, 2.0)
+
+
 def rotstein(f, orte, rng):
-    """Rötlicher Werkstein ohne viel Zeichnung"""
-    farbe = einfaerben(0.66 + 0.12 * (rng.random() - 0.5) + 0.06 * _flecken(orte), (76, 44, 32), (204, 156, 128))
+    """Rötlicher Werkstein, Körnung aus der Fotovorlage"""
+    farbe = einfaerben(0.62 + 0.12 * (rng.random() - 0.5) + 0.05 * _flecken(orte) + 0.075 * _korn(f, rng), (76, 44, 32), (204, 156, 128))
     return _kanten(_verwittert(farbe, orte), 10, 34, "oulr") if min(f.h, f.b) > 3 else farbe
 
 
@@ -2398,31 +2404,28 @@ balken_rot = holz((52, 24, 16), (150, 80, 56), (72, 48, 30), 0.86, 0.05, 0.14)
 RB = "rotbraun"
 
 
-def feldstein(f, orte, rng, grau=((34, 35, 36), (166, 168, 166)), hell=((58, 46, 34), (196, 174, 138)), rot=None, fuge=(84, 77, 66)):
-    """Mauer aus groben Feldsteinen, grau und sandfarben, helle Fugen; nach dem Weltort, damit sie über Teilflächen läuft"""
-    n = f.normale
-    flach = np.hypot(n[0], n[2])
-    u = (orte @ np.array([-n[2], 0, n[0]]) / flach if flach > 0.3 else orte[..., 0]) / 13.0 + 50 + 7 * round(n[0]) + 13 * round(n[2])
-    v = (orte[..., 1] if flach > 0.3 else orte[..., 2]) / 8.0 + 50
-    zufall = lambda i, j, k: np.abs(np.sin(i * 12.9898 + j * 78.233 + k * 37.719) * 43758.5453) % 1
-    beste, zweite, zahl = np.full(u.shape, 9.0), np.full(u.shape, 9.0), np.zeros(u.shape)
-    for di in (-1, 0, 1):
-        for dj in (-1, 0, 1):
-            i, j = np.floor(u) + di, np.floor(v) + dj
-            ab = np.hypot(u - i - 0.5 - 0.5 * (zufall(i, j, 1) - 0.5) - 0.5 * (j % 2), (v - j - 0.5 - 0.5 * (zufall(i, j, 2) - 0.5)))
-            neu = ab < beste
-            zweite = np.where(neu, beste, np.minimum(zweite, ab))
-            zahl = np.where(neu, zufall(i, j, 3), zahl)
-            beste = np.where(neu, ab, beste)
-    wert = 0.62 + 0.30 * ((zahl * 7) % 1 - 0.5) - 0.28 * beste ** 2 + 0.05 * _flecken(orte)
-    farbe = einfaerben(wert, *grau)
-    sand = zahl > 0.60
-    farbe[sand] = einfaerben(wert, *hell)[sand]
-    if rot:
-        farbe[zahl > 0.90] = einfaerben(wert, *rot)[zahl > 0.90]
-    farbe[zweite - beste < 0.075] = fuge
-    nass = np.clip((-44 - orte[..., 1] + 5 * _flecken(orte * 2.2)) / 24, 0, 1)[..., None] * 0.4
-    return farbe * (1 - nass) + np.array([66, 68, 50]) * nass
+def mauerfoto(name, breite, mittel, kontrast=0.8, laengs=None):
+    """Mauerwerk aus einer Fotovorlage (`breite` Einheiten für das ganze Bild), auf die Farbe `mittel` gebracht; nach dem
+    Weltort, damit es über Teilflächen läuft. `laengs`: eigene Richtung entlang der Mauer (runde Mauern)"""
+    def malen(f, orte, rng):
+        bild = foto(name, breite)
+        n = f.normale
+        flach = np.hypot(n[0], n[2])
+        if laengs:
+            u = laengs(orte)
+        else:
+            u = orte @ np.array([-n[2], 0, n[0]]) / flach + 31 * round(n[0]) + 57 * round(n[2]) if flach > 0.3 else orte[..., 0]
+        v = -orte[..., 1] if flach > 0.3 else orte[..., 2]
+        seite = bild.shape[0]
+        stein = bild[np.floor(v * DICHTE).astype(int) % seite, np.floor(u * DICHTE).astype(int) % seite]
+        farbe = np.array(mittel, float) + (stein - bild.mean((0, 1))) * kontrast
+        farbe *= (1 + 0.05 * _flecken(orte))[..., None]
+        nass = np.clip((-44 - orte[..., 1] + 5 * _flecken(orte * 2.2)) / 24, 0, 1)[..., None] * 0.35
+        return farbe * (1 - nass) + np.array([62, 62, 44]) * nass
+    return malen
+
+
+feldstein = mauerfoto("bruchstein_grau", 118, (106, 98, 85), 0.68)
 
 
 def laden_rot(f, orte, rng):
@@ -3120,10 +3123,8 @@ def kraeuter_a() -> Haus:
 
 # ---- Waffenladen
 
-def bruchstein(f, orte, rng):
-    """Kräftig warmes Mauerwerk: braungrau, ocker, einzelne rote Steine"""
-    farbe = feldstein(f, orte, rng, ((38, 27, 20), (168, 138, 104)), ((58, 38, 22), (200, 158, 106)), ((60, 32, 22), (186, 124, 92)), (54, 40, 29))
-    return farbe * 0.82 + np.array([122, 94, 66]) * 0.18
+# Kräftig warmes Mauerwerk des Waffenladens
+bruchstein_warm = mauerfoto("bruchstein_warm", 124, (118, 92, 66), 1.0)
 
 
 STAHL, STAHL_DUNKEL, GOLD, GOLD_DUNKEL = (192, 204, 208), (96, 106, 114), (216, 164, 52), (112, 72, 12)
@@ -3246,7 +3247,7 @@ def waffen_a() -> Haus:
     first, neigung, breit = 106.0, 0.92, 76.0
     traufe = first - 2.6 - neigung * breit
     _dachteil(h, first, neigung, 0.0, (84, 84), -71, 83, False, 1.6, maler=ziegel_hell, holz=w, rampe="balken")
-    M = (bruchstein, "mauer")
+    M = (bruchstein_warm, "mauer")
     vorn, hinten, ost, west = Seite(h, "n", 66, w), Seite(h, "s", 78, w), Seite(h, "o", breit, w), Seite(h, "w", breit, w)
     o = vorn.ort
 
@@ -3361,7 +3362,266 @@ def waffen_a() -> Haus:
     return h
 
 
-HAEUSER = {"waffen_a": waffen_a, "kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Schmied
+
+FELDMAUER = ("feldstein", 118, (112, 101, 80), 0.85)
+feldmauer = mauerfoto(*FELDMAUER)
+
+
+def rundmauer(x0, z0, r):
+    """Dasselbe Mauerwerk um eine runde Mauer herum, oben verrußt"""
+    grund = mauerfoto(*FELDMAUER, laengs=lambda o: np.arctan2(o[..., 0] - x0, -(o[..., 2] - z0)) * r)
+
+    def malen(f, orte, rng):
+        russ = np.clip((orte[..., 1] - 84) / 60, 0, 0.6)[..., None]
+        return grund(f, orte, rng) * (1 - russ) + np.array([24, 20, 16]) * russ
+    return malen
+
+
+def findling(f, orte, rng):
+    """Ein einzelner grob behauener Stein, Oberfläche aus der Fotovorlage"""
+    farbe = einfaerben(0.60 + 0.18 * (rng.random() - 0.5) + 0.05 * _flecken(orte * 2.3) + 0.11 * _korn(f, rng), (36, 31, 24), (172, 156, 126))
+    return _kanten(_verwittert(farbe, orte), 10, 34, "oulr") if min(f.h, f.b) > 4 else farbe
+
+
+def reet(f, orte, rng):
+    """Reetdach: Halme in Fallrichtung, unten an jeder Lage ein dunkler Saum"""
+    h, b = f.h, f.b
+    halme = helligkeit(foto("reet", 96))
+    halme = kacheln(halme, h, b, int(rng.integers(halme.shape[0])), int(rng.integers(halme.shape[1])))
+    farbe = einfaerben(0.60 + 0.10 * np.clip(halme, -2.5, 2.5) + 0.06 * _flecken(orte), (42, 31, 19), (184, 158, 118))
+    if h > 8:
+        saum = (h - 3 - (rauschen((1, b), 4, 23)[0] * 3)).astype(int)
+        farbe[np.arange(h)[:, None] > saum[None]] *= 0.62
+        farbe[:2] *= 0.72
+    moos = np.clip(_flecken(orte * 1.5 + 40) - 0.62, 0, 0.3)[..., None] * 2.0
+    return farbe * (1 - moos) + np.array([84, 84, 46]) * moos
+
+
+def feuer(f, orte, rng):
+    """Blick in den Ofen: Glutbett, Flammen, dunkle Decke"""
+    h, b = f.h, f.b
+    y, x = np.mgrid[0:h, 0:b]
+    u, v = np.abs((x + 0.5) / b * 2 - 1), (y + 0.5) / h
+    zunge = 0.62 - 0.30 * rauschen((1, b), 6, 7)[0] * (1 - u ** 2)
+    wert = np.clip((v - zunge + 0.35) * 1.5, 0, 1) * (1 - 0.35 * u ** 2)
+    farbe = einfaerben(np.clip(wert * 1.15, 0, 1), (70, 18, 6), (252, 190, 70))
+    farbe[(v > 0.52) & (wert > 0.72) & (u < 0.7)] = (252, 226, 130)
+    kohle = (v > 0.80) & (rauschen((h, b), 4, 9) > 0.52)
+    farbe[kohle] = (62, 16, 6)
+    return farbe
+
+
+def kohlen(f, orte, rng):
+    """Kohlen, dazwischen Glut"""
+    wert = rauschen((f.h, f.b), 4, int(rng.integers(1 << 30)))
+    farbe = einfaerben(wert, (14, 14, 16), (84, 84, 84))
+    farbe[wert > 0.62] = (216, 88, 16)
+    farbe[wert > 0.76] = (248, 184, 64)
+    return farbe
+
+
+def kohle(f, orte, rng):
+    return einfaerben(0.15 + 0.75 * rauschen((f.h, f.b), 4, int(rng.integers(1 << 30))), (10, 12, 14), (88, 96, 102))
+
+
+def korb(f, orte, rng):
+    """Weidengeflecht"""
+    y, x = np.mgrid[0:f.h, 0:f.b]
+    farbe = einfaerben(0.55 + 0.22 * ((x // 3 + y // 3) % 2) + np.zeros((f.h, f.b)), (52, 32, 16), (184, 138, 88))
+    farbe[y % 3 == 2] *= 0.72
+    return farbe
+
+
+def _hufeisen(farbe, mx, my, r, ton=STAHL, dunkel=STAHL_DUNKEL):
+    h, b = farbe.shape[:2]
+    y, x = np.mgrid[0:h, 0:b]
+    u, v = (x - mx) / r, (y - my) / r
+    unten = v > 0.15
+    weit = np.where(unten, np.abs(u) + 0.16 * (v - 0.15), np.hypot(u, v - 0.15))
+    da = (weit > 0.56) & (weit < 0.98) & (v < 1.05) & (v > -1)
+    rand = (weit > 0.48) & (weit < 1.10) & (v < 1.14)
+    farbe[rand] = (12, 14, 16)
+    farbe[da] = ton
+    farbe[da & (weit > 0.80)] = dunkel
+    for a in np.radians((200, 235, 305, 340)):
+        px, py = int(mx + 0.77 * r * np.cos(a)), int(my + 0.15 * r + 0.77 * r * np.sin(a))
+        farbe[max(py, 0):py + 1, max(px, 0):px + 1] = (12, 14, 16)
+    return rand
+
+
+def schmiedeschild(f, orte, rng):
+    """Schild des Schmieds: Hufeisen zwischen Hammer und Zange"""
+    h, b = f.h, f.b
+    farbe = einfaerben(np.full((h, b), 0.40), (52, 24, 16), (150, 80, 56))
+    if min(h, b) < 20:
+        return farbe
+    for y in range(0, h, 11):
+        farbe[y] *= 0.8
+    _hufeisen(farbe, b / 2 - 0.5, h * 0.50, h * 0.36)
+    hammer = ["".join(z * 2 for z in zeile) for zeile in WAREN["hammer"] for _ in (0, 1)]
+    for x0, spiegeln in ((int(b * 0.05), False), (int(b * 0.95) - 24, True)):
+        _bild(farbe, x0, (h - 26) // 2, [z[::-1] for z in hammer] if spiegeln else hammer, WARENTOENE)
+    farbe[[0, 1, h - 1, h - 2]] = farbe[:, [0, 1, b - 1, b - 2]] = (56, 64, 72)
+    return farbe
+
+
+def hufeisen(f, orte, rng):
+    bild = np.zeros((f.h, f.b, 4))
+    farbe = np.zeros((f.h, f.b, 3))
+    da = _hufeisen(farbe, f.b / 2 - 0.5, f.h * 0.50, f.h * 0.42, (120, 130, 136), (68, 76, 82))
+    bild[..., :3], bild[..., 3] = farbe, da
+    return bild
+
+
+def schmied_a() -> Haus:
+    """Schmiede: grobes Haus aus Feldsteinen mit dickem Reetdach, das rechts über die offene Werkstatt weiterläuft; darin der
+    Schmelzofen mit rundem Schlot, davor Amboss, Löschfass und Kohlenkorb; links die Tür unter dem Hufeisenschild"""
+    h = Haus("schmied_a", 127)
+    w = balken
+    M = (feldmauer, "findling")
+    F = (findling, "findling")
+    mitte, first, knick = -30.0, 80.0, 20.0
+    dach = lambda s: first - 0.9 * abs(s - mitte) if s <= knick else first - 0.9 * (knick - mitte) - 0.36 * (s - knick)
+    vorn, hinten = Seite(h, "n", 66, w), Seite(h, "s", 78, w)
+    links, rechts = Seite(h, "o", 78, w), Seite(h, "w", 80, w)
+    o = lambda s, y, z: (-s, y, z)
+
+    # ---- Reetdach in Lagen, leicht durchhängend und krumm
+    z0, z1 = -80.0, 88.0
+    zs = np.linspace(z0, z1, 8)
+    krumm = lambda s, z: 0.8 * np.sin(z * 0.07 + s * 0.05) - 2.4 * (1 - ((z - 4) / 84) ** 2)
+    ober = lambda s, z: dach(s) + krumm(s, z)
+    for lagen in ((mitte, -44, -58, -72, -87), (mitte, -14, 3, knick, 38, 55, 72, 89)):
+        v = 1 if lagen[1] > mitte else -1
+        for a, b in zip(zs, zs[1:]):
+            for s0, s1 in zip(lagen, lagen[1:]):
+                dick = 2.6 if s1 != lagen[-1] else 1.6
+                e = [o(s0, ober(s0, a), a), o(s0, ober(s0, b), b), o(s1, ober(s1, b) + dick, b), o(s1, ober(s1, a) + dick, a)]
+                h.aussen(e, (0, 1, 0), reet, "reet", schatten=0.7)
+                tiefer = 0.0 if s1 != lagen[-1] else -6.0
+                h.aussen([e[3], e[2], o(s1, ober(s1, b) + tiefer, b), o(s1, ober(s1, a) + tiefer, a)], (-v, 0, 0), reet, "reet")
+                h.aussen([o(s0, ober(s0, a) - 6, a), o(s0, ober(s0, b) - 6, b), o(s1, ober(s1, b) - 6, b), o(s1, ober(s1, a) - 6, a)], (0, -1, 0), w, "balken")
+            h.aussen([o(mitte, ober(mitte, a) + 4, a), o(mitte, ober(mitte, b) + 4, b), o(mitte + 8 * v, ober(mitte + 8 * v, b) + 3, b), o(mitte + 8 * v, ober(mitte + 8 * v, a) + 3, a)],
+                (0, 1, 0), reet, "reet", schatten=0.3)
+        for s0, s1 in zip(lagen, lagen[1:]):
+            for z, nach in ((z0, -1), (z1, 1)):
+                h.aussen([o(s0, ober(s0, z) + 1.5, z), o(s1, ober(s1, z) + 2.2, z), o(s1, ober(s1, z) - 6, z), o(s0, ober(s0, z) - 6, z)], (0, 0, nach), reet, "reet")
+
+    # ---- Mauern
+    def giebel(seite, s0, s1, zu):
+        """Wand bis unters Dach; `zu` rechnet die Lage auf der Wand in die Lage unter dem Dach um"""
+        oben = max(dach(zu(s0)), dach(zu(s1)), first if min(zu(s0), zu(s1)) < mitte < max(zu(s0), zu(s1)) else -99) - 4
+        teil = lambda s, y: ((s - s0) / (s1 - s0), (oben - y) / (oben - BODEN))
+        spitze = [teil(zu(mitte) if zu(1) == 1 else -mitte, oben)] if min(zu(s0), zu(s1)) < mitte < max(zu(s0), zu(s1)) else []
+        seite.flaeche(s0, s1, BODEN, oben, *M, umriss=[teil(s0, dach(zu(s0)) - 4)] + spitze + [teil(s1, dach(zu(s1)) - 4), (1, 1), (0, 1)])
+    giebel(vorn, -78, 18, lambda s: s)
+    giebel(hinten, -18, 78, lambda s: -s)
+    giebel(hinten, -80, -18, lambda s: -s)
+    links.flaeche(-78, 66, BODEN, dach(-78) - 4, *M)
+    innen = Seite(h, "w", 18, w)                          # Hauswand in der Werkstatt
+    innen.flaeche(-66, 20, BODEN, dach(18) - 4, *M)
+    rueck = Seite(h, "n", -20, w)
+    giebel(rueck, 18, 80, lambda s: s)
+    rechts.flaeche(20, 78, BODEN, dach(80) - 4, *M)
+    # niedrige Mauer rechts, mit losen Decksteinen
+    h.quader((-82, BODEN, -62), (-72, -34, 20), *M, ohne="us")
+    zug = np.random.default_rng(3)
+    z = -64.0
+    while z < 16:
+        lang = float(zug.uniform(10, 16))
+        h.quader((-83.4, -34, z), (-70.8, -30.5 + float(zug.uniform(0, 3.5)), min(z + lang, 20) - 0.6), *F, ohne="u")
+        z += lang
+    # Ecken aus dicken, ungleichen Findlingen
+    for seite, ende, innenrichtung, hoch in ((vorn, -78, 1, 30), (vorn, 18, -1, 28), (links, 66, -1, 30), (links, -78, 1, 30), (hinten, 78, -1, 30), (hinten, -80, 1, 6), (rechts, 78, -1, 6)):
+        y = BODEN
+        while y < hoch - 6:
+            dick, lang, aus = float(zug.uniform(9, 14)), float(zug.uniform(9, 19)), float(zug.uniform(1.2, 2.8))
+            s0, s1 = sorted((ende - innenrichtung * 1.6, ende + innenrichtung * lang))
+            seite.kasten(s0, s1, y + 0.3, min(y + dick, hoch) - 0.3, 0, aus, *F)
+            y += dick
+    # Pfetten schauen aus dem Giebel
+    for s in (-74, -52, mitte, -8, 13):
+        y = dach(s) - 10.5
+        vorn.kasten(s - 3, s + 3, y - 3, y + 3, 0, 11.5, w, "balken", ohne="", vorn=(stirnholz, "stirn"))
+    vorn.balken(-74, 28.6, 14, 30.4, dick=5.5, tief=3.0, enden=True)
+
+    # ---- Tür, Schild, Fenster
+    m = -48.0
+    vorn.flaeche(m - 13, m + 13, -57, -5, tuer, "tuerbild", aus=0.6)
+    vorn.balken(m - 16.4, BODEN + 1, m - 15.6, -3, dick=7, tief=4.0)
+    vorn.balken(m + 15.6, BODEN + 1, m + 16.6, -3, dick=7, tief=4.0)
+    vorn.balken(m - 23, -1.6, m + 23, -0.2, dick=7, tief=5.4, enden=True)
+    vorn.kasten(m - 17, m + 18, BODEN, -56.6, 0, 11, *F, ohne="u")
+    vorn.kasten(m - 23, m + 23, 5, 26, 2.6, 4.4, balken_rot, RB, ohne="", vorn=(schmiedeschild, "waffen"))
+    _gastfenster(vorn, -6, 8.0, -26, -8, scheiben=(2, 2))
+    _gastfenster(vorn, mitte, 6.5, 39, 52, scheiben=(2, 2))
+    s = -22.0
+    vorn.kasten(s - 0.6, s + 0.6, 2, 3.2, 0, 8, eisen, "eisen")
+    vorn.kasten(s - 2.4, s + 2.4, -8, 2, 3.6, 8.4, laterne, "lampe", ohne="ou")
+    vorn.kasten(s - 3, s + 3, 1.4, 2.6, 3.0, 9.0, eisen, "eisen", ohne="")
+
+    # ---- Werkstatt: Pfosten und Tragbalken
+    vorn.balken(16, dach(16) - 11.5, 86, dach(86) - 9, dick=6, tief=5, enden=True)
+    for x, z, y in ((-78, -68.5, dach(78) - 10), (-20.5, -68.5, dach(20.5) - 11)):
+        _saeule(h, x, z, ((BODEN, 4.4), (BODEN + 20, 3.6), (y - 14, 3.4), (y, 4.0)), maler=w, rampe="balken", seiten=7)
+    vorn.balken(76, -18, 64, dach(64) - 11, dick=4, tief=4)
+    for s in (34, 45, 56):
+        y = dach(s) - 13.5
+        vorn.kasten(s - 0.4, s + 0.4, y - 3.4, y, 5, 5.8, eisen, "eisen")
+        vorn.flaeche(s - 3.8, s + 3.8, y - 11, y - 3, hufeisen, "eisen", aus=5.4, schnitt=True, schatten=0)
+
+    # ---- Schmelzofen mit rundem Schlot
+    x, z, m = -47.0, -8.0, 47.0
+    ringe = ((BODEN, 27.5), (-38, 25.5), (-8, 21), (20, 17), (58, 14.6), (108, 12.4), (112, 14.6), (118, 14.0))
+    _saeule(h, x, z, ringe, maler=rundmauer(x, z, 20.0), rampe="findling", seiten=12)
+    kranz = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)]
+    h.aussen([(x - 14, 118, z - 14), (x + 14, 118, z - 14), (x + 14, 118, z + 14), (x - 14, 118, z + 14)], (0, 1, 0), kohle, "eisen", umriss=kranz)
+    ofen = Seite(h, "n", 37, w)
+    r0, kaempfer, sohle = 11.5, -26.0, -41.0
+    hoch = kaempfer + r0 - sohle
+    bogen = [(0.5 + 0.5 * np.cos(a), (r0 - r0 * np.sin(a)) / hoch) for a in np.linspace(np.pi, 0, 10)]
+    ofen.flaeche(m - r0, m + r0, sohle, kaempfer + r0, feuer, "feuer", aus=0, umriss=bogen + [(1, 1), (0, 1)], schatten=0)
+    _bogenring(ofen, m, kaempfer, r0, r0 + 6.5, 3.4, unten=sohle, teile=7, hinten=-14, stein=F)
+    ofen.kasten(m - 20, m + 20, BODEN, sohle - 2.4, -14, 10, *M, ohne="u")
+    ofen.kasten(m - 21.5, m + 21.5, sohle - 2.4, sohle, -14, 11.5, *F)
+    h.aussen([ofen.ort(s, sohle + 0.4, a) for s, a in ((m - 10, 0), (m + 10, 0), (m + 10, 8), (m - 10, 8))], (0, 1, 0), kohlen, "feuer", schatten=0)
+    ofen.flaeche(m - 7, m + 7, -57, -47, feuer, "feuer", aus=10.4, schatten=0, umriss=[(0, 0.4), (0.25, 0), (0.75, 0), (1, 0.4), (1, 1), (0, 1)])
+
+    # ---- Amboss auf dem Holzklotz, mit Hammer
+    x, z = -66.0, -68.0
+    _saeule(h, x, z, ((BODEN, 8.0), (-45, 7.2)), maler=fass, rampe="stirn", seiten=8)
+    h.aussen([(x - 7.2, -45, z - 7.2), (x + 7.2, -45, z - 7.2), (x + 7.2, -45, z + 7.2), (x - 7.2, -45, z + 7.2)], (0, 1, 0), fass, "stirn",
+        umriss=[(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)])
+    E = (eisen, "eisen")
+    h.quader((x - 5.5, -45, z - 3.6), (x + 5.5, -42, z + 3.6), *E, ohne="u")
+    h.quader((x - 3, -42, z - 2.2), (x + 3, -38, z + 2.2), *E, ohne="tu")
+    h.quader((x - 7, -38, z - 3.4), (x + 6, -32.5, z + 3.4), *E)
+    spitze = (x + 14, -33.4, z)                           # Horn
+    for a, b, nach in (((x + 6, -32.5, z - 3.2), (x + 6, -32.5, z + 3.2), (0, 1, 0)), ((x + 6, -32.5, z - 3.2), (x + 6, -37, z - 1.5), (0, 0, -1)), ((x + 6, -32.5, z + 3.2), (x + 6, -37, z + 1.5), (0, 0, 1)), ((x + 6, -37, z - 1.5), (x + 6, -37, z + 1.5), (0, -1, 0))):
+        h.aussen([a, b, spitze, spitze], nach, *E, umriss=[(0, 0), (1, 0), (0.5, 1)])
+    h.quader((x - 5, -32.5, z - 2.4), (x - 1.5, -29.4, z + 2.4), *E, ohne="u")
+    h.quader((x - 1.5, -31.6, z - 0.7), (x + 8, -30.2, z + 0.7), w, "balken")
+
+    # ---- Löschfass, Kohlenkörbe, Holz
+    _fass(h, -30, -66, 7.0, 20)
+    for x, z, dick, hoch in ((-6, -80, 8.0, 14), (9, -83, 6.4, 11)):
+        _saeule(h, x, z, ((BODEN, dick * 0.82), (BODEN + hoch * 0.6, dick), (BODEN + hoch, dick * 0.96)), maler=korb, rampe="stirn", seiten=8)
+        h.aussen([(x - dick, BODEN + hoch - 0.6, z - dick), (x + dick, BODEN + hoch - 0.6, z - dick), (x + dick, BODEN + hoch - 0.6, z + dick), (x - dick, BODEN + hoch - 0.6, z + dick)], (0, 1, 0), kohle, "eisen",
+            umriss=[(0.5 + 0.49 * np.cos(a), 0.5 + 0.49 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)])
+    _fass(h, 74, -80, 7.5, 22)
+
+    # ---- Seiten und Rückwand
+    for s in (-40, 26):
+        _gastfenster(links, s, 8.0, -20, -2, scheiben=(2, 2))
+        links.balken(s - 15, 4.5, s + 15, 5.2, dick=5, tief=4.2, enden=True)
+    _gastfenster(hinten, 48, 8.0, -20, -2, scheiben=(2, 2))
+    _gastfenster(hinten, 0, 8.0, -20, -2, scheiben=(2, 2))
+    _gastfenster(hinten, -mitte, 6.5, 36, 49, scheiben=(2, 2))
+    return h
+
+
+HAEUSER = {"schmied_a": schmied_a, "waffen_a": waffen_a, "kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():

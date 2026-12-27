@@ -58,7 +58,7 @@ func show_only(which: Show) -> void:
 func _on_node_added(node: Node) -> void:
 	var house := node as MeshInstance3D
 	if house != null and house.has_meta(&"field") and houses.has(String(house.name).get_slice("_", 0)):
-		house.set_meta(&"original_house", house.mesh)
+		house.set_meta(&"original_house", true)
 		_dress(house)
 
 
@@ -66,10 +66,16 @@ func _dress(house: MeshInstance3D) -> void:
 	var at: Vector2i = house.get_meta(&"field")
 	var changed := show_houses == Show.ALL or (show_houses == Show.EVERY_SECOND and (at.x + at.y) % 2 == 0)
 	var choice: Array = houses[String(house.name).get_slice("_", 0)]
-	var mesh: Mesh = choice[floori((at.x * 3 + at.y * 5) / 2.0) % choice.size()] if changed else house.get_meta(&"original_house")
-	if house.mesh != mesh:
-		house.mesh = mesh
-		use_materials(house, changed)
+	var own := house.get_node_or_null(^"OwnHouse") as MeshInstance3D
+	if own == null:
+		# eigener Knoten: am Original tauscht `TextureAnimation` Texturen aus (Feuer der Schmiede)
+		own = MeshInstance3D.new()
+		own.name = "OwnHouse"
+		own.mesh = choice[floori((at.x * 3 + at.y * 5) / 2.0) % choice.size()]
+		house.add_child(own)
+		use_materials(own, true)
+	own.visible = changed
+	house.layers = 0 if changed else 1
 
 
 ## Materialien wie die der Karte; die feineren eigenen Texturen mit Mipmaps wie die großen Texturen des Spiels
