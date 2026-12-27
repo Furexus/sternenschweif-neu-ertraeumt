@@ -1878,7 +1878,292 @@ def buergerhaus_f() -> Haus:
     return h
 
 
-HAEUSER = {"buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Romanischer Tempel
+
+KALK_DUNKEL, KALK_HELL = (58, 50, 38), (212, 198, 168)
+
+
+def _flecken(orte):
+    """Große, weiche Helligkeitsflecken nach dem Weltort: laufen ohne Sprung über alle Teilflächen"""
+    x, y, z = np.moveaxis(orte, -1, 0)
+    return (np.sin(x * 0.061 + y * 0.043 + 1.3) + np.sin(z * 0.057 - y * 0.071 + 0.4) + np.sin((x + z) * 0.093 + y * 0.11)) / 3
+
+
+def _verwittert(farbe, orte):
+    """Unten feucht und leicht grünlich"""
+    nass = np.clip((-44 - orte[..., 1] + 5 * _flecken(orte * 2.2)) / 24, 0, 1)[..., None] * 0.5
+    return farbe * (1 - nass) + np.array([108, 104, 70]) * nass
+
+
+def kalkquader(f, orte, rng):
+    """Behauene Kalksteinquader mit zarten Fugen"""
+    n = f.normale
+    flach = np.hypot(n[0], n[2])
+    laengs = orte @ np.array([-n[2], 0, n[0]]) / flach if flach > 0.3 else orte[..., 0]
+    hoch = orte[..., 1] + 60 if flach > 0.3 else orte[..., 2]
+    reihe = np.floor(hoch / 7.6)
+    weit = laengs / 15.0 + np.abs(np.sin(reihe * 5.17)) + 40
+    stein = np.floor(weit)
+    zahl = np.abs(np.sin(reihe * 12.9898 + stein * 78.233) * 43758.5453) % 1
+    farbe = einfaerben(0.70 + 0.14 * (zahl - 0.5) + 0.09 * _flecken(orte), KALK_DUNKEL, KALK_HELL)
+    farbe[zahl > 0.90] = (farbe * 0.6 + np.array([168, 138, 98]) * 0.4)[zahl > 0.90]
+    fuge = (hoch - reihe * 7.6 < 0.62) | ((weit - stein) * 15.0 < 0.62)
+    farbe[fuge] *= 0.78
+    return _verwittert(farbe, orte)
+
+
+def kalkwand(f, orte, rng):
+    """Glatt verputzte Wand"""
+    wert = 0.78 + 0.13 * _flecken(orte) + 0.04 * (rauschen((f.h, f.b), 20, int(rng.integers(1 << 30))) - 0.5)
+    return _verwittert(einfaerben(wert, KALK_DUNKEL, KALK_HELL), orte)
+
+
+def werkstein(f, orte, rng):
+    """Einzelner Bogen-, Gesims- oder Säulenstein, etwas heller mit Licht- und Schattenkante"""
+    farbe = einfaerben(0.86 + 0.08 * (rng.random() - 0.5) + 0.06 * _flecken(orte), KALK_DUNKEL, KALK_HELL)
+    return _kanten(_verwittert(farbe, orte), 8, 26) if min(f.h, f.b) > 3 else farbe
+
+
+def ziegel_ruhig(f, orte, rng):
+    """Dachziegel mit wenig Unterschied von Stein zu Stein"""
+    farbe = ziegel(f, orte, rng, (66, 32, 20), (142, 82, 52), (124, 84, 54), 0.80, True)
+    return farbe * 0.55 + np.array([104, 58, 37]) * (1 + 0.14 * _flecken(orte))[..., None] * 0.45
+
+
+def zwoelferkreis(f, orte, rng):
+    """Zwölf goldene Scheiben im Kreis: für jede der zwölf Gottheiten eine"""
+    y, x = np.mgrid[0:f.h, 0:f.b]
+    u, v = (x + 0.5) / f.b * 2 - 1, (y + 0.5) / f.h * 2 - 1
+    r = np.hypot(u, v)
+    farbe = einfaerben(0.40 + 0.12 * r, KALK_DUNKEL, KALK_HELL)
+    gold = r < 0.24
+    for k in range(12):
+        w = k * np.pi / 6
+        gold |= np.hypot(u - 0.66 * np.sin(w), v + 0.66 * np.cos(w)) < 0.135
+    farbe[gold] = einfaerben(0.72 - 0.35 * v, (112, 72, 12), (248, 224, 136))[gold]
+    return farbe
+
+
+def gold(f, orte, rng):
+    return einfaerben(np.full((f.h, f.b), 0.62 + 0.36 * f.normale[1]), (112, 72, 12), (248, 224, 136))
+
+
+def glut(f, orte, rng):
+    wert = rauschen((f.h, f.b), 4, int(rng.integers(1 << 30)))
+    return einfaerben(np.clip(wert * 1.3 - 0.1, 0, 1), (90, 40, 10), (252, 220, 120))
+
+
+def _saeule(h: Haus, x, z, stufen, maler=werkstein, rampe="kalkstein", nach=None, seiten=8, deckel=False):
+    """Säule aus Ringen (Höhe, Halbmesser) von unten nach oben; `nach`: Halbsäule, nur was in diese Richtung (x, z) zeigt"""
+    punkt = lambda w, y, r: (x + r * np.sin(w), y, z - r * np.cos(w))
+    for k in range(seiten):
+        w0, w1 = (k - 0.5) * 2 * np.pi / seiten, (k + 0.5) * 2 * np.pi / seiten
+        aus = np.array([np.sin((w0 + w1) / 2), -np.cos((w0 + w1) / 2)])
+        if nach is not None and aus @ np.array(nach) < -0.25:
+            continue
+        for (y0, r0), (y1, r1) in zip(stufen, stufen[1:]):
+            h.aussen([punkt(w0, y1, r1), punkt(w1, y1, r1), punkt(w1, y0, r0), punkt(w0, y0, r0)], (aus[0], (r0 - r1) / max(abs(y1 - y0), 0.1), aus[1]), maler, rampe)
+    if deckel:
+        y, r = stufen[-1]
+        rund = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, seiten, endpoint=False)]
+        h.aussen([(x - r, y, z - r), (x + r, y, z - r), (x + r, y, z + r), (x - r, y, z + r)], (0, 1, 0), glut, "lampe", umriss=rund, schatten=0)
+
+
+def _bogenring(seite: Seite, m, kaempfer, r0, r1, aus, unten=None, teile=9, rund=np.pi, start=np.pi, hinten=0.0):
+    """Bogen aus Werksteinen vom Halbmesser r0 bis r1, steht `aus` vor der Wand; `unten`: Gewände bis dort"""
+    h, o = seite.haus, seite.ort
+    winkel = start - np.linspace(0, rund, teile + 1)
+    p = lambda w, r, a: o(m + r * np.cos(w), kaempfer + r * np.sin(w), a)
+    vorn = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
+    for a, b in zip(winkel, winkel[1:]):
+        zu = np.array(p((a + b) / 2, 1, 0)) - np.array(p((a + b) / 2, 0, 0))
+        h.aussen([p(a, r1, aus), p(b, r1, aus), p(b, r0, aus), p(a, r0, aus)], vorn, werkstein, "kalkstein")
+        h.aussen([p(a, r1, hinten), p(b, r1, hinten), p(b, r1, aus), p(a, r1, aus)], zu, werkstein, "kalkstein")
+        h.aussen([p(a, r0, hinten), p(b, r0, hinten), p(b, r0, aus), p(a, r0, aus)], -zu, werkstein, "kalkstein")
+    if unten is not None:
+        for s0, s1 in ((m - r1, m - r0), (m + r0, m + r1)):
+            seite.kasten(s0, s1, unten, kaempfer, hinten, aus, kalkquader, "kalkstein", ohne="ou")
+
+
+def _arkade(seite: Seite, mitten, r, s0, s1, y0, kaempfer, oben, tief, maler=kalkquader, teile=8):
+    """Blendbögen: vorgesetzte Wandschicht mit rundbogigen Nischen (Mitten `mitten`, Halbmesser `r`)"""
+    h, o = seite.haus, seite.ort
+    grenzen = [s0] + [s for m in mitten for s in (m - r, m + r)] + [s1]
+    vorn = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
+    quer = np.array(o(1, 0, 0)) - np.array(o(0, 0, 0))
+    for a, b in zip(grenzen[::2], grenzen[1::2]):
+        if b - a > 0.05:
+            seite.flaeche(a, b, y0, oben, maler, "kalkstein", aus=tief)
+    for m in mitten:
+        winkel = np.linspace(np.pi, 0, teile + 1)
+        for a, b in zip(winkel, winkel[1:]):
+            (xa, ya), (xb, yb) = [(m + r * np.cos(w), kaempfer + r * np.sin(w)) for w in (a, b)]
+            h.aussen([o(xa, oben, tief), o(xb, oben, tief), o(xb, yb, tief), o(xa, ya, tief)], vorn, maler, "kalkstein")
+            innen = np.array(o(m, kaempfer)) - np.array(o((xa + xb) / 2, (ya + yb) / 2))
+            h.aussen([o(xa, ya, 0), o(xb, yb, 0), o(xb, yb, tief), o(xa, ya, tief)], innen, werkstein, "kalkstein")
+        for s, zu in ((m - r, quer), (m + r, -quer)):
+            h.aussen([o(s, kaempfer, 0), o(s, kaempfer, tief), o(s, y0, tief), o(s, y0, 0)], zu, werkstein, "kalkstein")
+
+
+def _schlitz(seite: Seite, m, y0, kaempfer, r):
+    """Schmales Rundbogenfenster mit Steinrahmen"""
+    hoch = kaempfer + r - y0
+    bogen = [(0.5 + 0.5 * np.cos(a), (r - r * np.sin(a)) / hoch) for a in np.linspace(np.pi, 0, 8)]
+    seite.flaeche(m - r, m + r, y0, kaempfer + r, dunkel, "grauholz", aus=0.3, umriss=bogen + [(1, 1), (0, 1)])
+    _bogenring(seite, m, kaempfer, r, r + 2.4, 1.1, unten=y0, teile=6)
+    seite.kasten(m - r - 3.2, m + r + 3.2, y0 - 2.4, y0, 0, 2.0, werkstein, "kalkstein")
+
+
+def _strebe(seite: Seite, s, halb, fuss, kopf, tief):
+    """Strebepfeiler mit schräger Abdeckung"""
+    h, o = seite.haus, seite.ort
+    raus = np.array(o(0, 0, 1)) - np.array(o(0, 0, 0))
+    quer = np.array(o(1, 0, 0)) - np.array(o(0, 0, 0))
+    seite.kasten(s - halb - 1.4, s + halb + 1.4, BODEN, -50, 0, tief + 1.6, kalkquader, "kalkstein", ohne="u")
+    seite.flaeche(s - halb, s + halb, -50, fuss, kalkquader, "kalkstein", aus=tief)
+    for zu in (-1, 1):
+        t = s + zu * halb
+        h.aussen([o(t, kopf, 0), o(t, fuss, tief), o(t, -50, tief), o(t, -50, 0)], quer * zu, kalkquader, "kalkstein")
+    g = halb + 1.0
+    steigung = (kopf - fuss) / tief
+    h.aussen([o(s - g, kopf + 1.6, 0), o(s + g, kopf + 1.6, 0), o(s + g, fuss + 1.6 - steigung * 1.4, tief + 1.4), o(s - g, fuss + 1.6 - steigung * 1.4, tief + 1.4)], raus + (0, 1, 0), werkstein, "kalkstein")
+    seite.flaeche(s - g, s + g, fuss - 1.4 - steigung * 1.4, fuss + 1.6 - steigung * 1.4, werkstein, "kalkstein", aus=tief + 1.4)
+    for zu in (-1, 1):
+        t = s + zu * g
+        h.aussen([o(t, kopf + 1.6, 0), o(t, fuss + 1.6 - steigung * 1.4, tief + 1.4), o(t, fuss - 1.4 - steigung * 1.4, tief + 1.4), o(t, kopf - 1.4, 0)], quer * zu, werkstein, "kalkstein")
+
+
+def _zeltring(h: Haus, innen, y_innen, aussen, y_aussen, wand):
+    """Rundum fallendes Dach zwischen zwei Quadraten mit Traufkante und Untersicht bis zur Wand"""
+    for k in range(4):
+        w = k * np.pi / 2
+        c, s = np.cos(w), np.sin(w)
+        d = lambda q, y, weit: (q * c + weit * s, y, q * s - weit * c)
+        zu = np.array([s, 0, -c])
+        h.aussen([d(-innen, y_innen, innen), d(innen, y_innen, innen), d(aussen, y_aussen, aussen), d(-aussen, y_aussen, aussen)], zu + (0, 1, 0), ziegel_ruhig, "schindel", schatten=0.7)
+        h.aussen([d(-aussen, y_aussen, aussen), d(aussen, y_aussen, aussen), d(aussen, y_aussen - 2.4, aussen), d(-aussen, y_aussen - 2.4, aussen)], zu, balken_dunkel, "balken")
+        h.aussen([d(-aussen, y_aussen - 2.4, aussen), d(aussen, y_aussen - 2.4, aussen), d(wand, y_aussen - 2.4, wand), d(-wand, y_aussen - 2.4, wand)], (0, -1, 0), balken_dunkel, "balken")
+
+
+def _konche(h: Haus, richtung, winkel, wand, r):
+    """Halbrunder Anbau: fünf Blendbögen zwischen Halbsäulen, Kragsteine, halbes Kegeldach"""
+    rad = np.radians(winkel)
+    mx, mz = wand * np.sin(rad), -wand * np.cos(rad)
+    ecke = r / np.cos(np.pi / 10)
+    halb = r * np.tan(np.pi / 10)
+    for k in range(-2, 3):
+        teil = Wand(h, (mx, mz), winkel + k * 36, r)
+        teil.flaeche(-halb, halb, -50, 17, kalkquader, "kalkstein")
+        teil.kasten(-halb - 0.8, halb + 0.8, BODEN, -50, 0, 3.0, kalkquader, "kalkstein", ohne="ulr")
+        _arkade(teil, (0,), 8.0, -halb, halb, -50, -4, 9.5, 2.0)
+        if k % 2 == 0:
+            _schlitz(teil, 0, -30, -14, 2.8)
+        teil.kasten(-halb - 1.2, halb + 1.2, 9.5, 11.5, 0, 3.4, werkstein, "kalkstein", ohne="lr")
+        for s in (-7.6, 0, 7.6):
+            teil.kasten(s - 1.5, s + 1.5, 5.4, 9.5, 2.0, 4.0, werkstein, "kalkstein", ohne="o")
+    for k in range(6):
+        w = rad + (k - 2.5) * np.pi / 5
+        aus = (np.sin(w), -np.cos(w))
+        if k in (0, 5):                                   # dicht an der Hallenwand, ein wenig davor
+            aus = tuple(np.array(aus) * 1.0)
+        _saeule(h, mx + aus[0] * (ecke + 0.4), mz + aus[1] * (ecke + 0.4), ((-50, 4.6), (-46.5, 4.6), (-45.5, 3.4), (3, 3.2), (4, 3.6), (9.5, 5.2)), nach=aus)
+    # Halbes Kegeldach
+    weit, oben, unten = 43.0, 38.0, 17.6
+    p = lambda w, y, a: (mx + a * np.sin(w), y, mz - a * np.cos(w))
+    teile = np.linspace(rad - np.pi / 2, rad + np.pi / 2, 11)
+    for a, b in zip(teile, teile[1:]):
+        m = (a + b) / 2
+        zu = np.array([np.sin(m), 0, -np.cos(m)])
+        for (y1, r1), (y0, r0) in (((oben, 0.6), (27.8, 21.5)), ((27.8, 21.5), (unten, weit))):
+            h.aussen([p(a, y1, r1), p(b, y1, r1), p(b, y0, r0), p(a, y0, r0)], zu + (0, 1, 0), ziegel_ruhig, "schindel", schatten=0.7)
+        h.aussen([p(a, unten, weit), p(b, unten, weit), p(b, unten - 2.4, weit), p(a, unten - 2.4, weit)], zu, balken_dunkel, "balken")
+        h.aussen([p(a, unten - 2.4, weit), p(b, unten - 2.4, weit), p(b, unten - 2.4, r - 1), p(a, unten - 2.4, r - 1)], (0, -1, 0), balken_dunkel, "balken")
+
+
+def tempel_a() -> Haus:
+    """Romanischer Tempel als Zentralbau: quadratische Halle mit gedrungenem Turm, an drei Seiten halbrunde Anbauten mit
+    Blendbögen, vorn ein gestuftes Rundbogenportal unter dem Zwölferkreis, davor zwei Feuerschalen"""
+    h = Haus("tempel_a", 67)
+    w = 56.0
+    K = "kalkstein"
+    halle = {r: Seite(h, r, w, balken_dunkel) for r in "nsow"}
+    for r, seite in halle.items():
+        seite.flaeche(-w, w, BODEN, 42, kalkwand, K)
+        seite.kasten(-w - 1.6, w + 1.6, 35.5, 38, 0, 2.2, werkstein, K, ohne="")
+        for s in np.linspace(-50, 50, 9):
+            seite.kasten(s - 1.7, s + 1.7, 31.5, 35.5, 0, 2.6, werkstein, K, ohne="o")
+        for v in (-1, 1):
+            if r == "n":                                  # vorn nur flache Ecklisenen, damit die Front offen bleibt
+                seite.kasten(v * 52.4 - 4.4, v * 52.4 + 4.4, BODEN, 35.5, 0, 2.2, kalkquader, K, ohne="uo")
+            else:
+                _strebe(seite, v * 50.2, 4.8, 2, 26, 13)
+    _zeltring(h, 33.5, 54, 62.5, 41.5, w)
+    for r, winkel in (("o", 90), ("w", 270), ("s", 180)):
+        _konche(h, r, winkel, w, 36.0)
+    vorn = halle["n"]
+    for v in (-1, 1):
+        _schlitz(vorn, v * 40.8, -20, 6, 3.0)
+
+    # ---- Turm
+    t = 34.0
+    for r in "nsow":
+        seite = Seite(h, r, t, balken_dunkel)
+        seite.flaeche(-t, t, 52, 76, kalkquader, K)
+        _arkade(seite, (-20.5, 0, 20.5), 6.6, -t - 2, t + 2, 52, 62, 71, 2.0, maler=kalkwand)
+        bogen = [(0.5 + 0.5 * np.cos(a), (4.4 - 4.4 * np.sin(a)) / 9.4) for a in np.linspace(np.pi, 0, 8)]
+        for m in (-20.5, 0, 20.5):                        # Schallöffnungen in den Nischen
+            seite.flaeche(m - 4.4, m + 4.4, 57, 66.4, dunkel, G, aus=0.3, umriss=bogen + [(1, 1), (0, 1)])
+        for s in (-30.8, -10.25, 10.25, 30.8):
+            seite.kasten(s - 4.0, s + 4.0, 60.6, 62.4, 2.0, 3.2, werkstein, K, ohne="")
+        seite.kasten(-t - 3.2, t + 3.2, 71, 73, 0, 3.2, werkstein, K, ohne="")
+    _zeltring(h, 0.8, 90, 40.5, 75, t)
+    _saeule(h, 0, 0, ((89, 2.0), (91, 1.2), (92, 2.4), (94, 3.2), (96, 2.4), (97.5, 0.3)), maler=gold, rampe="lampe")
+
+    # ---- Vorhalle mit Portal
+    tor, giebel = Seite(h, "n", 82, balken_dunkel), lambda s: 39 - 0.75 * abs(s)
+    b = 32.0
+    tor.flaeche(-b, b, BODEN, giebel(b), kalkquader, K)
+    tor.flaeche(-b, b, giebel(b), 39, kalkquader, K, umriss=[(0.5, 0), (1, 1), (0, 1)])
+    for v in (-1, 1):
+        x = v * b
+        h.aussen([(x, 15, -82), (x, 15, -w), (x, BODEN, -w), (x, BODEN, -82)], (v, 0, 0), kalkquader, K)
+        h.quader((x, BODEN, -84.4), (x + v * 2.4, -50, -w), kalkquader, K, ohne="u")
+        # Dach der Vorhalle
+        for x0, x1 in ((0, 19), (19, 38)):
+            q = lambda x, z, dy=0.0: (v * x, 42 - 0.75 * x + dy, z)
+            h.aussen([q(x0, -w), q(x0, -88), q(x1, -88), q(x1, -w)], (v, 1, 0), ziegel_ruhig, "schindel", schatten=0.7)
+            h.aussen([q(x0, -88, 0.6), q(x1, -88, 0.6), q(x1, -88, -3), q(x0, -88, -3)], (0, 0, -1), werkstein, K)
+            h.aussen([q(x0, -88, -3), q(x1, -88, -3), q(x1, -82, -3), q(x0, -82, -3)], (0, -1, 0), werkstein, K)
+        h.aussen([q(38, -88), q(38, -w), q(38, -w, -2.6), q(38, -88, -2.6)], (v, 0, 0), balken_dunkel, "balken")
+        h.aussen([q(38, -88, -2.6), q(38, -w, -2.6), q(31, -w, 2.6 - 5.3), q(31, -88, 2.6 - 5.3)], (0, -1, 0), balken_dunkel, "balken")
+        h.aussen([(0, 43.6, -88.4), (0, 43.6, -w), (v * 4, 40.4, -w), (v * 4, 40.4, -88.4)], (v * 0.4, 1, 0), firstziegel_grat, "schindel", schatten=0.3)
+    kaempfer, schwelle = -8.0, -52.0
+    hoch = kaempfer + 14 - schwelle
+    bogen = [(0.5 + 0.5 * np.cos(a), (14 - 14 * np.sin(a)) / hoch) for a in np.linspace(np.pi, 0, 12)]
+    tor.flaeche(-14, 14, schwelle, kaempfer + 14, tuer, "tuerbild", aus=0.4, umriss=bogen + [(1, 1), (0, 1)])
+    _bogenring(tor, 0, kaempfer, 14, 17.4, 1.6, unten=schwelle, teile=11)
+    _bogenring(tor, 0, kaempfer, 17.4, 21.4, 3.4, teile=11)
+    _bogenring(tor, 0, kaempfer, 21.4, 26, 5.4, unten=schwelle, teile=11)
+    for v in (-1, 1):
+        x, _, z = tor.ort(v * 19.4, 0, 1.8)
+        _saeule(h, x, z, ((schwelle, 2.8), (schwelle + 3, 2.8), (schwelle + 4, 1.8), (-15, 1.7), (-14, 2.0), (-10, 2.9)), nach=(0, -1))
+        s0, s1 = sorted((v * 14, v * 26.8))
+        tor.kasten(s0, s1, -10, kaempfer, 0, 6.2, werkstein, K, ohne="")
+    rund = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
+    tor.flaeche(-6.6, 6.6, 20.6, 33.8 - 0.0, zwoelferkreis, "zeichen", aus=0.8, umriss=rund, schatten=0.3)
+    _bogenring(tor, 0, 27.2, 6.4, 8.2, 1.8, teile=16, rund=2 * np.pi)
+    # Stufen
+    h.quader((-29, BODEN, -96), (29, -56, -82), werkstein, K, ohne="us")
+    h.quader((-27, -56, -90.5), (27, schwelle, -82), werkstein, K, ohne="us")
+    # Feuerschalen
+    for v in (-1, 1):
+        _saeule(h, v * 37, -92, ((BODEN, 5.4), (-56, 5.4), (-55, 3.2), (-32, 2.8), (-31, 3.4), (-29, 3.4)))
+        _saeule(h, v * 37, -92, ((-29, 2.4), (-26, 5.4), (-22, 7.0), (-21, 7.0)), maler=eisen, rampe="eisen")
+        _saeule(h, v * 37, -92, ((-22, 6.4), (-21.6, 6.3)), maler=eisen, rampe="eisen", deckel=True)
+    return h
+
+
+HAEUSER = {"tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():
