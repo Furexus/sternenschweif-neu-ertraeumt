@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://tools/house_viewer.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_a.obj" id="2"]
@@ -15,10 +15,26 @@
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/waffen_a.obj" id="13"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/schmied_a.obj" id="14"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/heiler_a.obj" id="15"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/wache_a.obj" id="16"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/tor_a.obj" id="17"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/bordell_a.obj" id="18"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/patrizier_a.obj" id="19"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/magistrat_a.obj" id="20"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/burg_a.obj" id="21"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/burg_b.obj" id="22"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/muehle_a.obj" id="23"]
 
 [node name="HouseViewer" type="Node"]
 script = ExtResource("1")
 houses = Dictionary[String, Array]({
+"MILL": [ExtResource("23")],
+"CASTLE2": [ExtResource("22")],
+"CASTLE1": [ExtResource("21")],
+"NOBLE1": [ExtResource("20")],
+"NOBLE2": [ExtResource("19")],
+"BROTHEL": [ExtResource("18")],
+"PORTAL": [ExtResource("17")],
+"GUARD": [ExtResource("16")],
 "STONEH1": [ExtResource("2"), ExtResource("6")],
 "STONEH2": [ExtResource("3"), ExtResource("7")],
 "STONEH3": [ExtResource("4"), ExtResource("6")],

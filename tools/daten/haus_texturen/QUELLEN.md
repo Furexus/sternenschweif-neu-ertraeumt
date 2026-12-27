@@ -14,3 +14,6 @@ Alle von [Poly Haven](https://polyhaven.com/textures), Lizenz CC0 (gemeinfrei), 
 | `bruchstein_grau.jpg` | Broken Wall (`broken_wall`) |
 | `reet.jpg` | Thatch Roof Angled (`thatch_roof_angled`) |
 | `sandstein.jpg` | Sandstone Cracks (`sandstone_cracks`) |
+| `backstein_alt.jpg` | Medieval Red Brick (`medieval_red_brick`) |
+| `quadermauer.jpg` | Rustic Stone Wall (`rustic_stone_wall`) |
+| `schiefermauer.jpg` | Castle Wall Slates (`castle_wall_slates`) |

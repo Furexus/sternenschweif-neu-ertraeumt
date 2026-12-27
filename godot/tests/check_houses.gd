@@ -4,14 +4,17 @@ extends Node
 ## Häuserschau. Echtes Rendering. Exitcode 0 = ok.
 ##
 ##     Godot --path godot res://tests/CheckHouses.tscn [-- --houses=buergerhaus_e --views=12,13 | --views=none]
+##
+## `--at=LOWANGEN:27:17:0,…` nimmt weitere Felder dazu (Karte, Feld, Blickrichtung; Bilder house_game_at0_*.png …), ein Name in
+## Großbuchstaben bei `--houses=` zeigt das Original (NOBLE1).
 
 const NEEDS_RENDERING := true
-const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a", "waffen_a", "schmied_a", "heiler_a"]
+const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a", "waffen_a", "schmied_a", "heiler_a", "wache_a", "tor_a", "bordell_a", "patrizier_a", "magistrat_a", "burg_a", "burg_b", "muehle_a"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
 ## Bilder im Spiel: Karte, Feld und Blickrichtung
-const VIEWS := [["KVIRASIM", Vector2i(11, 10), 2], ["KVIRASIM", Vector2i(16, 13), 2], ["KVIRASIM", Vector2i(12, 14), 3],
+const VIEWS: Array[Array] = [["KVIRASIM", Vector2i(11, 10), 2], ["KVIRASIM", Vector2i(16, 13), 2], ["KVIRASIM", Vector2i(12, 14), 3],
 	["LOWANGEN", Vector2i(28, 20), 2], ["LOWANGEN", Vector2i(28, 18), 2], ["LOWANGEN", Vector2i(27, 20), 3], ["LOWANGEN", Vector2i(15, 21), 0], ["LOWANGEN", Vector2i(8, 26), 0],
 	["GASHOK", Vector2i(17, 24), 1], ["GASHOK", Vector2i(15, 24), 1], ["GASHOK", Vector2i(14, 23), 1], ["GASHOK", Vector2i(17, 6), 0],
 	["LOWANGEN", Vector2i(31, 27), 1], ["LOWANGEN", Vector2i(29, 30), 1], ["LOWANGEN", Vector2i(29, 27), 1], ["LOWANGEN", Vector2i(28, 19), 3],
@@ -30,25 +33,31 @@ var _errors := 0
 
 func _ready() -> void:
 	var houses := PackedStringArray(HOUSES)
-	var views := range(VIEWS.size())
+	var views := VIEWS.duplicate()
+	var extra: Array[Array] = []
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--houses="):
 			houses = argument.trim_prefix("--houses=").split(",")
 		elif argument.begins_with("--views="):
-			views = Array(argument.trim_prefix("--views=").split(",")).filter(func(text: String) -> bool: return text.is_valid_int()).map(func(text: String) -> int: return int(text))
+			views = Array(argument.trim_prefix("--views=").split(",")).filter(func(text: String) -> bool: return text.is_valid_int()).map(func(text: String) -> Array: return VIEWS[int(text)])
+		elif argument.begins_with("--at="):
+			for text in argument.trim_prefix("--at=").split(","):
+				var parts := text.split(":")
+				extra.append([parts[0], Vector2i(int(parts[1]), int(parts[2])), int(parts[3])])
 	for house in houses:
 		await _studio(house)
-	if not views.is_empty():
-		await _game(views)
+	if not views.is_empty() or not extra.is_empty():
+		await _game(views + extra)
 	print("Fehler: %d" % _errors)
 	get_tree().quit(1 if _errors > 0 else 0)
 
 
 func _studio(house: String) -> void:
-	var mesh: Mesh = load("res://assets/eigen/buildings/%s.obj" % house)
+	var original := house == house.to_upper()
+	var mesh: Mesh = load(("res://assets/nlt/modelle/%s.obj" if original else "res://assets/eigen/buildings/%s.obj") % house)
 	var box := mesh.get_aabb()
 	print("%s: %s" % [house, box])
-	_expect(box.position.y >= -60.01 and maxf(absf(box.position.x), absf(box.position.z)) < 104.0 and maxf(box.end.x, box.end.z) < 104.0, house + ": Größe")
+	_expect(original or (box.position.y >= -60.01 and maxf(absf(box.position.x), absf(box.position.z)) < 104.0 and maxf(box.end.x, box.end.z) < 104.0), house + ": Größe")
 	var view := SubViewport.new()
 	view.size = SHOT
 	view.own_world_3d = true
@@ -68,7 +77,7 @@ func _studio(house: String) -> void:
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.scale = Vector3.ONE / 86.0
-	HouseViewer.use_materials(node, true)
+	HouseViewer.use_materials(node, not original)
 	view.add_child(node)
 	var floor_node := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
@@ -109,13 +118,15 @@ func _game(views: Array) -> void:
 	for node: Node in find_children("*", "MeshInstance3D", true, false):
 		houses += int(node.has_meta(&"original_house"))
 	_expect(houses > 30, "Häuser in Kvirasim gefunden: %d" % houses)
-	for i: int in views:
-		SceneRouter.change_mode(&"exploration", {"map": VIEWS[i][0], "field": VIEWS[i][1], "facing": VIEWS[i][2]})
+	for view: Array in views:
+		var number := VIEWS.find(view)
+		var label := str(number) if number >= 0 else "at%d" % (views.slice(0, views.find(view)).filter(func(other: Array) -> bool: return other not in VIEWS).size())
+		SceneRouter.change_mode(&"exploration", {"map": view[0], "field": view[1], "facing": view[2]})
 		await _frames(8)
 		for which: int in [HouseViewer.Show.ALL, HouseViewer.Show.ORIGINAL]:
 			viewer.show_only(which)
 			await _frames(3)
-			get_viewport().get_texture().get_image().save_png("res://../screens/house_game_%d_%s.png" % [i, "new" if which == 0 else "original"])
+			get_viewport().get_texture().get_image().save_png("res://../screens/house_game_%s_%s.png" % [label, "new" if which == 0 else "original"])
 
 
 func _frames(count: int) -> void:

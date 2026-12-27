@@ -1,6 +1,7 @@
 """Eigene Varianten der Häuser (3D-Modell und Textur) nach godot/assets/eigen/buildings/; danach Godot --import.
 
     python tools/haeuser_grafik.py [buergerhaus_a ...]
+    python tools/haeuser_grafik.py --masse        # Türen und Fenster aller Häuser gegen das gemeinsame Maß prüfen
 
 Baukasten und Backen: tools/haus3d.py. Ansehen im Spiel: godot/tools/HouseViewer.tscn (F6).
 """
@@ -11,6 +12,20 @@ import sys
 import numpy as np
 
 from haus3d import BODEN, DICHTE, Haus, einfaerben, foto, helligkeit, kacheln, rauschen
+
+# ---- Gemeinsames Maß aller Häuser (86 Einheiten = 1 m): gleiche Türen, Fenster aus gleich großen Scheiben. Prüfung: --masse
+TUER = (28.0, 56.0)                                       # Haustür, Balkontür
+PORTAL = (38.0, 56.0)                                     # zweiflügeliges Tor von Taverne, Rathaus, Burg
+SCHEIBE = (7.5, 7.3)                                      # eine Fensterscheibe
+
+
+def fenstermass(m, halb, y0, y1):
+    """Nächstes Fenster aus ganzen Scheiben (1–4 breit, 1–3 hoch) um dieselbe Mitte: halbe Breite, unten, oben, Scheiben"""
+    breit = 1 if 2 * halb < 9 else int(np.clip(np.floor(2 * halb / SCHEIBE[0] + 0.5), 2, 4))
+    hoch = int(np.clip(np.floor((y1 - y0) / SCHEIBE[1] + 0.5), 1, 3))
+    mitte, h = (y0 + y1) / 2, hoch * SCHEIBE[1] / 2
+    return breit * SCHEIBE[0] / 2, mitte - h, mitte + h, (breit, hoch)
+
 
 # ---- Maler: (Fläche, Weltpunkte, Zufall) -> Farben
 
@@ -395,6 +410,9 @@ class Seite:
             h.flaeche(o(*b, tief), o(*b, 0), o(*c, 0), o(*c, tief), maler, rampe)
 
     def fenster(self, s0, s1, y0, y1, scheiben=(4, 3), laeden=0.0, kasten=False, welche=(True, False)):
+        m = (s0 + s1) / 2
+        halb, y0, y1, scheiben = fenstermass(m, (s1 - s0) / 2, y0, y1)
+        s0, s1 = m - halb, m + halb
         self.flaeche(s0, s1, y0, y1, fensterglas(*scheiben), "glasbild", aus=0.4)
         for a in ((s0 - 1.5, y0 - 3, s0 - 1.5, y1 + 3), (s1 + 1.5, y0 - 3, s1 + 1.5, y1 + 3), (s0, y1 + 1.5, s1, y1 + 1.5)):
             self.balken(*a, dick=3.0, tief=2.8, maler=rahmen, rampe="rahmen", enden=True)
@@ -500,7 +518,7 @@ def buergerhaus_a() -> Haus:
     for s0, s1, ohne in ((-86, -61, "ul"), (-13, 86, "ur")):
         vorn.kasten(s0, s1, BODEN, sockel, 0, 6, bruchstein, "stein", ohne=ohne)
     # Stufe und Türschwelle
-    vorn.kasten(-62, -12, BODEN, -56, 0, 10, bruchstein, "stein", ohne="u")
+    vorn.kasten(-60, -14, BODEN, -56, 0, 10, bruchstein, "stein", ohne="u")
 
     # Wände und Fachwerk
     for seite in (vorn, hinten, rechts, links):
@@ -508,11 +526,11 @@ def buergerhaus_a() -> Haus:
         for s in (-78.5, 78.5):
             seite.balken(s, sockel, s, 18, dick=8, tief=2.2)
     # vorn: Tür links, Fenster rechts
-    tuer0, tuer1 = -56.0, -18.0
-    vorn.flaeche(tuer0, tuer1, -56, 6, tuer, "tuerbild", aus=0.5)
+    tuer0, tuer1 = -51.0, -23.0
+    vorn.flaeche(tuer0, tuer1, -56, 0, tuer, "tuerbild", aus=0.5)
     for s in (tuer0 - 2.5, tuer1 + 2.5):
         vorn.balken(s, -56, s, 12, dick=5.5, tief=3.6)
-    vorn.balken(tuer0 - 5, 9, tuer1 + 5, 9, dick=6, tief=4.0, enden=True)
+    vorn.balken(tuer0 - 5, 3, tuer1 + 5, 3, dick=6, tief=4.0, enden=True)
     vorn.balken(-9, sockel, -9, 14, dick=6.5)
     vorn.balken(-6, sockel + 3, 75, sockel + 3, dick=6.5)
     vorn.balken(-6, 12, 75, 12, dick=6)
@@ -719,11 +737,11 @@ def buergerhaus_b() -> Haus:
         giebel.balken(-80, 16.5, 80, 16.5, dick=7.5, tief=3.0, enden=True)
 
     # vorn: Tür links unter dem Vordach, Fenster rechts
-    vorn.flaeche(-56, -18, -56, 6, tuer, "tuerbild", aus=0.5)
-    for s in (-58.5, -15.5):
+    vorn.flaeche(-51, -23, -56, 0, tuer, "tuerbild", aus=0.5)
+    for s in (-54, -20):
         vorn.balken(s, -56, s, 12.5, dick=6, tief=3.6)
-    vorn.balken(-61.5, 9, -12.5, 9, dick=6, tief=4.0, enden=True)
-    vorn.balken(-73.5, -18, -61.5, -18, dick=5)
+    vorn.balken(-57, 3, -17, 3, dick=6, tief=4.0, enden=True)
+    vorn.balken(-73.5, -18, -57, -18, dick=5)
     vorn.balken(-12, sockel + 3, 73.5, sockel + 3, dick=6.5)
     vorn.balken(-4, sockel + 6, -4, 12.5, dick=6)
     for s in (12, 60):
@@ -865,11 +883,11 @@ def _erker(h: Haus, mx: float, mz: float, w):
         for s in (-halb + 0.6, halb - 0.6):
             wand.balken(s, 20, s, 84, dick=2.8, tief=1.5)
         if i in (0, 6, 7):                        # die drei Seiten zur Straße
-            wand.flaeche(-3.9, 3.9, 46, 72, fensterglas(2, 4), "glasbild", aus=0.4)
+            wand.flaeche(-3.75, 3.75, 47.5, 69.4, fensterglas(1, 3), "glasbild", aus=0.4)
             for s in (-4.6, 4.6):
-                wand.balken(s, 44, s, 74, dick=1.8, tief=1.9, maler=rahmen, rampe="rahmen")
-            wand.balken(-5.4, 73.4, 5.4, 73.4, dick=2.0, tief=2.2, maler=rahmen, rampe="rahmen")
-            wand.kasten(-6, 6, 42.5, 45, 0, 3.2, rahmen, "rahmen")
+                wand.balken(s, 46, s, 71.4, dick=1.8, tief=1.9, maler=rahmen, rampe="rahmen")
+            wand.balken(-5.4, 70.6, 5.4, 70.6, dick=2.0, tief=2.2, maler=rahmen, rampe="rahmen")
+            wand.kasten(-6, 6, 45, 47.5, 0, 3.2, rahmen, "rahmen")
         # Helm: unten flach ausgestellt, oben steil
         for (y0, w0), (y1, w1) in zip(((87, 22.5), (96, 15.5), (118, 7.5)), ((96, 15.5), (118, 7.5), (144, 0.35))):
             h.aussen([ecke(i, y1, w1), ecke(i + 1, y1, w1), ecke(i + 1, y0, w0), ecke(i, y0, w0)], (aus[0], 0.5, aus[2]), schiefer, "schiefer", schatten=0.5)
@@ -927,8 +945,8 @@ def buergerhaus_c() -> Haus:
                     ohne=("w" if x > 0 else "o") + ("n" if z > 0 else "s"))
 
     eg = unten["n"]
-    _bogentuer(h, eg, -56, -20, -56, -14)
-    eg.kasten(-66, -10, BODEN, -56, 0, 11, quaderstein, "stein", ohne="u")
+    _bogentuer(h, eg, -52, -24, -56, -14)
+    eg.kasten(-62, -14, BODEN, -56, 0, 11, quaderstein, "stein", ohne="u")
     eg.fenster(8, 40, -20, 0, scheiben=(4, 3), laeden=11.0, kasten=True)
     for k, s in enumerate(np.linspace(2, 46, 8)):   # Entlastungsbogen über dem Fenster
         n = s + 44 / 7
@@ -1027,7 +1045,8 @@ def buergerhaus_c() -> Haus:
         h.aussen([(x, 117.6, -92), (x, 117.6, hinter(117)), (x + v * 3.5, 115, hinter(115)), (x + v * 3.5, 115, -92)], (v, 1, 0), schieferfirst, "schiefer", schatten=0.3)
 
     # hinten: Laube unter dem Dachüberstand, darunter Streben
-    hinten.balken(-82, 19, 82, 19, dick=7, tief=2.4)
+    hinten.balken(-82, 19, -16, 19, dick=7, tief=2.4)
+    hinten.balken(16, 19, 82, 19, dick=7, tief=2.4)
     hinten.balken(-82, 74, 82, 74, dick=6, tief=2.2)
     for s in (-78, -50, -22, 22, 50, 78):
         hinten.balken(s, 22.5, s, 71, dick=6, tief=2.0)
@@ -1035,14 +1054,13 @@ def buergerhaus_c() -> Haus:
     hinten.balken(53, 45, 75, 45, dick=5)
     for m in (-36, 36):
         hinten.fenster(m - 9, m + 9, 45, 64, scheiben=(2, 3))
-    hinten.flaeche(-14, 14, 19, 64, tuer, "tuerbild", aus=0.5)
+    hinten.flaeche(-14, 14, 15, 71, tuer, "tuerbild", aus=0.5)
     for s in (-16.5, 16.5):
-        hinten.balken(s, 22.5, s, 69, dick=5, tief=2.6)
-    hinten.balken(-19, 66.5, 19, 66.5, dick=5, tief=2.8, enden=True)
-    hinten.kasten(-64, 64, 15.5, 19.5, 0, 13.5, w, "balken")
+        hinten.balken(s, 15, s, 71, dick=5, tief=2.6)
+    hinten.kasten(-64, 64, 11, 15, 0, 13.5, w, "balken")
     for s in (-62, -21, 21, 62):
-        hinten.kasten(s - 2, s + 2, 19.5, 73, 9.3, 13.3, w, "balken", ohne="ou")
-        a, b = np.array([-6.0, 0.0]), np.array([14.5, 11.5])
+        hinten.kasten(s - 2, s + 2, 15, 73, 9.3, 13.3, w, "balken", ohne="ou")
+        a, b = np.array([-10.0, 0.0]), np.array([10.0, 11.5])
         q = np.array([b[1] - a[1], a[0] - b[0]]) / np.linalg.norm(b - a) * 2.0
         o = Seite(h, "s", 80, w).ort
         for zu, t0 in ((1, s + 2), (-1, s - 2)):
@@ -1051,9 +1069,9 @@ def buergerhaus_c() -> Haus:
             h.aussen([o(s - 2, *(b + v * q)), o(s + 2, *(b + v * q)), o(s + 2, *(a + v * q)), o(s - 2, *(a + v * q))],
                 np.array(o(0, *(q * v))) - np.array(o(0, 0, 0)), w, "balken")
     for s0, s1 in ((-60, -23), (-19, 19), (23, 60)):
-        hinten.kasten(s0, s1, 35, 38, 9.8, 12.8, w, "balken", ohne="lr")
+        hinten.kasten(s0, s1, 30.5, 33.5, 9.8, 12.8, w, "balken", ohne="lr")
         for s in np.linspace(s0 + 3, s1 - 3, 8):
-            hinten.kasten(s - 0.8, s + 0.8, 19.5, 35, 10.5, 12.1, w, "balken", ohne="ou")
+            hinten.kasten(s - 0.8, s + 0.8, 15, 30.5, 10.5, 12.1, w, "balken", ohne="ou")
     unten["s"].fenster(-50, -28, -24, -4, scheiben=(2, 2), laeden=11.0)
     unten["s"].fenster(28, 50, -24, -4, scheiben=(2, 2), laeden=11.0)
 
@@ -1175,6 +1193,7 @@ def laden_hell(f, orte, rng):
 
 def _ziegelfenster(seite: Seite, m, halb, y0, y1, scheiben=(2, 3), laeden=8.0, welche=(True, False), konsolen=True):
     """Fenster mit flachem Bogen aus gelben Ziegeln, Sandsteinbank und zwei Konsolen"""
+    halb, y0, y1, scheiben = fenstermass(m, halb, y0, y1)
     seite.fenster(m - halb, m + halb, y0, y1, scheiben=scheiben, laeden=laeden, welche=welche)
     _flachbogen(seite, m, halb + 4, y1 + 3.2)
     seite.kasten(m - halb - 5, m + halb + 5, y0 - 5.4, y0 - 3, 0, 5.6, sandstein, "sandstein")
@@ -1210,11 +1229,11 @@ def buergerhaus_d() -> Haus:
 
     for seite in seiten:
         giebel = seite in (vorn, hinten)
-        seite.flaeche(-82, 82, sockel, 27 if not giebel else 25.1, klinker, "klinker")
-        stuecke = ((-85, -59), (-19, 85)) if seite is vorn else ((-85, 85),)
+        seite.flaeche(-82, 82, sockel if seite is not vorn else -52, 27 if not giebel else 25.1, klinker, "klinker")
+        stuecke = ((-85, -57), (-21, 85)) if seite is vorn else ((-85, 85),)
         for s0, s1 in stuecke:
             seite.kasten(s0, s1, BODEN, sockel, 0, 3.2, sandstein, "sandstein", ohne="u" + ("r" if s1 == 85 else "") + ("l" if s0 == -85 else ""))
-        for s0, s1 in (((-82, -61), (-17, 82)) if seite is vorn else ((-82, 82),)):
+        for s0, s1 in (((-82, -58), (-20, 82)) if seite is vorn else ((-82, 82),)):
             seite.kasten(s0, s1, sockel, sockel + 3, 0, 1.8, gelbziegel, "klinker", ohne="ulr")
         for s0, s1 in ((-83.4, -71), (71, 83.4)):
             seite.kasten(s0, s1, sockel + 3, 21 if not giebel else 24, 0, 1.4, eckziegel, "klinker", ohne="uo" + ("l" if s0 < 0 else "r"))
@@ -1241,7 +1260,7 @@ def buergerhaus_d() -> Haus:
             for m, aussen in ((-20, (True,)), (20, (False,))):
                 _ziegelfenster(seite, m, 7.0, 43, 61, laeden=8.0, welche=aussen)
             for m in (-4.6, 4.6):
-                seite.flaeche(m - 2.2, m + 2.2, 83.5, 90.5, fensterglas(1, 2), "glasbild", aus=0.4)
+                seite.flaeche(m - 2.2, m + 2.2, 83.5, 90.5, fensterglas(1, 1), "glasbild", aus=0.4)
                 for s in (m - 2.5, m + 2.5):
                     seite.balken(s, 83, s, 91, dick=1.0, tief=1.2, maler=rahmen, rampe="rahmen")
                 seite.kasten(m - 3.2, m + 3.2, 82.2, 83.5, 0, 2.0, sandstein, "sandstein")
@@ -1250,12 +1269,12 @@ def buergerhaus_d() -> Haus:
             seite.kasten(-83.4, 83.4, 14.5, 21.5, 0, 2.2, zierband, "klinker", ohne="lr")
 
     # vorn: Tür mit Freitreppe, Fenster mit Läden, davor blühende Sträucher
-    vorn.flaeche(-56, -22, -40, 9, tuer, "tuerbild", aus=0.5)
-    for s in (-58, -20):
-        vorn.kasten(s - 2.2, s + 2.2, -40, 10, 0, 3.4, sandstein, "sandstein", ohne="u")
-    vorn.kasten(-60.2, -17.8, 9, 11.5, 0, 3.8, sandstein, "sandstein")
-    _flachbogen(vorn, -39, 21, 12.6, dick=4.4, stich=1.8)
-    for y, aus in ((-40, 6.5), (-46.7, 11.5), (-53.4, 16.5)):
+    vorn.flaeche(-53, -25, -50, 6, tuer, "tuerbild", aus=0.5)
+    for s in (-55.2, -22.8):
+        vorn.kasten(s - 2.2, s + 2.2, -50, 7, 0, 3.4, sandstein, "sandstein", ohne="u")
+    vorn.kasten(-57.4, -20.6, 6, 8.5, 0, 3.8, sandstein, "sandstein")
+    _flachbogen(vorn, -39, 18, 9.6, dick=4.4, stich=1.8)
+    for y, aus in ((-50, 7.5), (-55, 13.0)):
         vorn.kasten(-61, -17, BODEN, y, 0, aus, sandstein, "sandstein", ohne="u")
     _ziegelfenster(vorn, 34, 10, -15, 9, scheiben=(2, 3), laeden=10.5)
     for s0, s1, y1, aus in ((6, 44, -36, 6.5), (30, 74, -31, 9.5), (14, 66, -42, 12.5)):
@@ -1457,7 +1476,7 @@ def buergerhaus_e() -> Haus:
         _bogenband(vorn, x0, y0, x1, y1, bauch, dick=4.2, tief=1.5)
     # Türfeld: Holzwand, darin der Spitzbogen
     vorn.flaeche(-68.5, -30, -56, 9, w, S, aus=0.4)
-    breit, kaempfer, hoch = 30.0, -18.0, 21.0
+    breit, kaempfer, hoch = 28.0, -21.0, 21.0
     d0 = -49.3 - breit / 2
     a = np.linspace(0, np.pi / 3, 6)
     halb = [((1 - np.cos(x)), np.sin(x) / np.sin(np.pi / 3) * hoch) for x in a]       # links: Abstand vom Rand, Höhe über dem Kämpfer
@@ -1522,7 +1541,7 @@ def buergerhaus_e() -> Haus:
             _bogenband(seite, *((x0, 95.5, x1, 82) if v > 0 else (x1, 82, x0, 95.5)), 1.0, dick=4.2)
         b(seite, 0, 82, 0, 95.7, dick=4.4, tief=1.8)
         _fensterband(seite, -16, 16, 102.5, 114, n=4 if r == "n" else 3)
-        seite.flaeche(-5, 5, 122, 129.5, fensterglas(2, 2), "glasbild", aus=0.4)
+        seite.flaeche(-3.75, 3.75, 122, 129.3, fensterglas(1, 1), "glasbild", aus=0.4)
         if r == "n":
             seite.kasten(-17, 17, 97, 101, 2.4, 7.0, balken, "stirn", ohne="")
 
@@ -1801,15 +1820,15 @@ def buergerhaus_f() -> Haus:
         b(klein, x0, y0, x1, y1, dick=4.2, tief=1.8)
 
     # ---- hoher Teil vorn: unten zwei Tore, dazwischen geflicktes Feld, oben Fachwerk
-    b(haupt, -12, -6, 82, -6, dick=7.5, tief=3.0, enden=True)
+    b(haupt, 26, -6, 82, -6, dick=7.5, tief=3.0, enden=True)
     for s in np.linspace(-6, 76, 6):
         haupt.kasten(s - 2.2, s + 2.2, -1.8, 1.8, 0, 4.6, w, G, ohne="", vorn=(stirnholz, "stirn"))
     b(haupt, -12, 4.4, 82, 4.4, dick=5, tief=2.4)
     b(haupt, -12, 26.8, 82, 26.8, dick=5, tief=2.4)
     for s in (-9, 26, 46.5, 79):
-        b(haupt, s, -59, s, -10, dick=6.5, tief=2.8)
-    _tor(haupt, -5, 22, -59, -16)
-    b(haupt, -5, -13.5, 22, -13.5, dick=5, tief=2.4)
+        b(haupt, s, -59, s, -10 if s > 30 else 2, dick=6.5, tief=2.8)
+    haupt.flaeche(-5.5, 22.5, -59, -3, tuer, "tuerbild", aus=0.6)
+    b(haupt, -5.5, -0.8, 22.5, -0.8, dick=4.4, tief=2.6)
     _tor(haupt, 50.5, 75, -59, -11)
     haupt.flaeche(30, 43, -58, -38, backstein, "backstein", aus=0.6)
     b(haupt, 29.5, -36, 43.2, -36, dick=4, tief=1.8)
@@ -1818,7 +1837,7 @@ def buergerhaus_f() -> Haus:
         b(haupt, s, 7, s, 24.5, dick=5, tief=2.1)
     for x0, y0, x1, y1 in ((-6, 24, 5, 8), (31, 8, 44, 24), (66, 8, 76, 24)):
         b(haupt, x0, y0, x1, y1, dick=4.2, tief=1.7)
-    _luke(haupt, 12, 19, 10.5, 22, fensterglas(2, 3), "glasbild", dick=2.2)
+    _luke(haupt, 11.75, 19.25, 8.0, 22.6, fensterglas(1, 2), "glasbild", dick=2.2)
     haupt.kasten(20.6, 27, 9.5, 23, 0.6, 2.8, bretter, G)
     _luke(haupt, 57, 62, 12, 21, dunkel, G, dick=2.0)
 
@@ -1836,7 +1855,7 @@ def buergerhaus_f() -> Haus:
     _luke(rueck, -52, -42, -36, -22, bretter, G)
     _luke(rueck, 43, 53, 20, 32, bretter, G)
     b(rueck, 20, 18, 76, 18, dick=4.4, tief=1.8)
-    _tor(rueck, 36, 46, -59, -18, fluegel=1)
+    _luke(rueck, 36, 46, -38, -22, bretter, G)
     b(ost, -82, -8, 82, -8, dick=6, tief=2.4)
     b(ost, -82, 8.8, 82, 8.8, dick=5, tief=2.2)
     b(ost, -82, -57, 82, -57, dick=5, tief=2.0)
@@ -2139,7 +2158,7 @@ def tempel_a() -> Haus:
         h.aussen([q(38, -88), q(38, -w), q(38, -w, -2.6), q(38, -88, -2.6)], (v, 0, 0), balken_dunkel, "balken")
         h.aussen([q(38, -88, -2.6), q(38, -w, -2.6), q(31, -w, 2.6 - 5.3), q(31, -88, 2.6 - 5.3)], (0, -1, 0), balken_dunkel, "balken")
         h.aussen([(0, 43.6, -88.4), (0, 43.6, -w), (v * 4, 40.4, -w), (v * 4, 40.4, -88.4)], (v * 0.4, 1, 0), firstziegel_grat, "schindel", schatten=0.3)
-    kaempfer, schwelle = -8.0, -52.0
+    kaempfer, schwelle = -10.0, -52.0
     hoch = kaempfer + 14 - schwelle
     bogen = [(0.5 + 0.5 * np.cos(a), (14 - 14 * np.sin(a)) / hoch) for a in np.linspace(np.pi, 0, 12)]
     tor.flaeche(-14, 14, schwelle, kaempfer + 14, tuer, "tuerbild", aus=0.4, umriss=bogen + [(1, 1), (0, 1)])
@@ -2148,9 +2167,9 @@ def tempel_a() -> Haus:
     _bogenring(tor, 0, kaempfer, 21.4, 26, 5.4, unten=schwelle, teile=11)
     for v in (-1, 1):
         x, _, z = tor.ort(v * 19.4, 0, 1.8)
-        _saeule(h, x, z, ((schwelle, 2.8), (schwelle + 3, 2.8), (schwelle + 4, 1.8), (-15, 1.7), (-14, 2.0), (-10, 2.9)), nach=(0, -1))
+        _saeule(h, x, z, ((schwelle, 2.8), (schwelle + 3, 2.8), (schwelle + 4, 1.8), (-17, 1.7), (-16, 2.0), (-12, 2.9)), nach=(0, -1))
         s0, s1 = sorted((v * 14, v * 26.8))
-        tor.kasten(s0, s1, -10, kaempfer, 0, 6.2, werkstein, K, ohne="")
+        tor.kasten(s0, s1, kaempfer - 2, kaempfer, 0, 6.2, werkstein, K, ohne="")
     rund = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
     tor.flaeche(-6.6, 6.6, 20.6, 33.8 - 0.0, zwoelferkreis, "zeichen", aus=0.8, umriss=rund, schatten=0.3)
     _bogenring(tor, 0, 27.2, 6.4, 8.2, 1.8, teile=16, rund=2 * np.pi)
@@ -2285,6 +2304,7 @@ def ausleger(links):
 def _wirtsfenster(seite: Seite, m, halb, y0, y1, scheiben=(2, 3), blumenkasten=False):
     """Fenster im grünen Rahmen, auf Wunsch mit Blumenkasten"""
     R = "gruenrahmen"
+    halb, y0, y1, scheiben = fenstermass(m, halb, y0, y1)
     seite.flaeche(m - halb, m + halb, y0, y1, fensterglas(*scheiben), "glasbild", aus=0.4)
     for s in (m - halb - 1.5, m + halb + 1.5):
         seite.balken(s, y0 - 1, s, y1 + 1, dick=3.2, tief=2.6, maler=rahmen_gruen, rampe=R)
@@ -2322,8 +2342,8 @@ def taverne_a() -> Haus:
     for x0, y0, x1, y1 in ((-10, -42, 3, -25.5), (29, -42, 38, -25.5), (65, -25.5, 74, -42)):
         b(vorn, x0, y0, x1, y1, dick=4.2, tief=1.5)
     m, halb = -45.0, 19.0
-    _bogentuer(h, vorn, m - halb, m + halb, -56, -15, dick=7.0, blatt=(wirtstor, "wirtstor"), stein=(rotstein, "sandstein"))
-    vorn.kasten(m - 3.4, m + 3.4, 2.6, 13, 0, 5.0, rotstein, "sandstein", ohne="")
+    _bogentuer(h, vorn, m - halb, m + halb, -56, -19, dick=7.0, blatt=(wirtstor, "wirtstor"), stein=(rotstein, "sandstein"))
+    vorn.kasten(m - 3.4, m + 3.4, -1.4, 9, 0, 5.0, rotstein, "sandstein", ohne="")
     vorn.kasten(m - 28, m + 28, BODEN, -56, 0, 13, rotstein, "sandstein", ohne="u")
 
     # ---- Quergiebel mit Schindeln und Krugschild
@@ -2369,7 +2389,7 @@ def taverne_a() -> Haus:
             _wirtsfenster(seite, s, 7.6, -14, 9)
         for x0, y0, x1, y1 in ((s0 + 6, -42, s0 + 33, -22.5), (s1 - 33, -22.5, s1 - 6, -42)):
             b(seite, x0, y0, x1, y1, dick=4.2, tief=1.4)
-        _wirtsfenster(seite, sm + 13, 5.4, 28, 41, scheiben=(2, 2))
+        _wirtsfenster(seite, sm + 13, 7.5, 25.6, 40.2, scheiben=(2, 2))
     b(hinten, -80, -20, 80, -20, dick=4.4, tief=1.6)
     for s in (-77, -40, 0, 40, 77):
         b(hinten, s, -43, s, 15.5, dick=5.2, tief=2.0)
@@ -2490,6 +2510,7 @@ def _gastfenster(seite: Seite, m, halb, y0, y1, laeden=0.0, stein=False, scheibe
     """Fenster im Holzrahmen oder mit Einfassung aus rotem Stein, auf Wunsch mit roten Läden"""
     maler, rampe = (rotstein, "sandstein") if stein else (balken_rot, RB)
     seite.laeden = (laden_rot, RB)
+    halb, y0, y1, scheiben = fenstermass(m, halb, y0, y1)
     seite.flaeche(m - halb, m + halb, y0, y1, fensterglas(*scheiben), "glasbild", aus=0.4)
     dick = 3.6 if stein else 3.0
     for s in (m - halb - dick / 2, m + halb + dick / 2):
@@ -2530,7 +2551,7 @@ def herberge_a() -> Haus:
     _bogentuer(h, vorn, 29, 57, -56, -14, dick=5.6, stein=(rotstein, "sandstein"))
     vorn.kasten(24, 62, BODEN, -56, 0, 13, rotstein, "sandstein", ohne="u")
     for s in (-51, -9):
-        _gastfenster(vorn, s, 8.4, -28, -4, laeden=7.5, stein=True)
+        _gastfenster(vorn, s, 7.5, -24, -2, laeden=7.5, stein=True)
     vorn.kasten(68.4, 69.6, -3, -1.8, 0, 8, eisen, "eisen")
     vorn.kasten(66.6, 71.4, -13, -3, 3.6, 8.4, laterne, "lampe", ohne="ou")
     vorn.kasten(66.0, 72.0, -3.6, -2.4, 3.0, 9.0, eisen, "eisen", ohne="")
@@ -2573,7 +2594,7 @@ def herberge_a() -> Haus:
     for r in "ows":
         unten, oben = eg[r], og[r]
         for s in (-40, 40) if r != "s" else (-46,):
-            _gastfenster(unten, s, 7.6, -26, -5, stein=True)
+            _gastfenster(unten, s, 7.5, -24, -2, stein=True)
         for s in (-52, -16, 16, 52):
             b(oben, s, 17.5, s, 66.5, dick=5.4, tief=2.2)
         for s in (-34, 34):
@@ -2810,7 +2831,7 @@ def kraemer_a() -> Haus:
                 seite.kasten(s0, s1, y0 + 0.2, y0 + 9.8, 0, 1.2, *ROT, ohne="ou" + ("l" if innen > 0 else "r"))
 
     # ---- Vorderseite: Tür links, Verkaufsbogen rechts
-    _bogentuer(h, vorn, -55, -25, -56, -16, dick=5.4, stein=ROT)
+    _bogentuer(h, vorn, -54, -26, -56, -14, dick=5.4, stein=ROT)
     vorn.kasten(-61, -19, BODEN, -56, 0, 12, *ROT, ohne="u")
     m, r, theke, kaempfer = 28.0, 22.0, -31.0, -12.0
     hoch = kaempfer + r - theke
@@ -2852,8 +2873,8 @@ def kraemer_a() -> Haus:
         for s in (-34, 34):
             _kuppelfenster(seite, s, -22, -10, 5.0)
     _kuppelfenster(hinten, -30, -22, -10, 5.0)
-    hinten.flaeche(20, 44, -58, -8, tuer, "tuerbild", aus=0.6)
-    for a in ((18, -58, 18, -6), (46, -58, 46, -6), (15.6, -5.6, 48.4, -5.6)):
+    hinten.flaeche(18, 46, -57, -1, tuer, "tuerbild", aus=0.6)
+    for a in ((15.8, -58, 15.8, 1), (48.2, -58, 48.2, 1), (13.4, 1.3, 50.6, 1.3)):
         hinten.balken(*a, dick=4.6, tief=2.4)
 
     # ---- Vor dem Laden: Säcke, Fass, Kiste
@@ -3073,10 +3094,10 @@ def kraeuter_a() -> Haus:
 
     # ---- Erdgeschoss: Tür links, Fensterreihe rechts
     m = -42.0
-    vorn.flaeche(m - 13, m + 13, -56, 1, tuer, "tuerbild", aus=0.6)
-    for p in ((m - 15.4, -58, m - 15.4, 3.6), (m + 15.4, -58, m + 15.4, 3.6)):
+    vorn.flaeche(m - 14, m + 14, -56, 0, tuer, "tuerbild", aus=0.6)
+    for p in ((m - 16.2, -58, m - 16.2, 3.6), (m + 16.2, -58, m + 16.2, 3.6)):
         b(vorn, *p, dick=5, tief=3.0)
-    vorn.kasten(m - 19, m + 19, 1.2, 6.0, 0, 4.6, w, RB, ohne="")
+    vorn.kasten(m - 20, m + 20, 0.4, 5.4, 0, 4.6, w, RB, ohne="")
     vorn.kasten(m - 19, m + 19, BODEN, -56, 0, 12, feldstein, "feldstein", ohne="u")
     for s, bluete in ((2, (224, 216, 192)), (29, (152, 132, 168)), (56, (200, 168, 72))):
         _kraeuterfenster(vorn, s, 8.0, -21, 1, busch=bluete)
@@ -3269,7 +3290,7 @@ def waffen_a() -> Haus:
 
     # ---- Ladentür, Schild, Fenster
     m = -44.0
-    _bogentuer(h, vorn, m - 13, m + 13, -56, -16, dick=5.4, stein=ROT)
+    _bogentuer(h, vorn, m - 14, m + 14, -56, -14, dick=5.4, stein=ROT)
     vorn.kasten(m - 19, m + 19, BODEN, -56, 0, 12, *ROT, ohne="u")
     vorn.kasten(m - 25, m + 25, 7, 33, 3.2, 5.0, balken_rot, RB, ohne="", vorn=(schwertschild, "waffen"))
     for s in (m - 17, m + 17):
@@ -3277,29 +3298,29 @@ def waffen_a() -> Haus:
     _kuppelfenster(vorn, 5, 17, 27, 5.0)
 
     # ---- Treppe: Lauf von links unten nach rechts oben, darüber die Laube vor der oberen Tür
-    tief, stufe, podest = 21.0, 6.2, 2.0
+    tief, stufe, podest = 21.0, 6.2, -10.4
     lauf = lambda s: s - 42.0                             # innere Kante der Stufen
-    for k in range(10):
+    for k in range(8):
         s, y = -18 + stufe * k, BODEN + stufe * (k + 1)
         if k < 2:
             vorn.kasten(s, s + stufe * (2 - k), BODEN, y, 0, tief + 1 - k, *ROT, ohne="u")
         else:
             vorn.kasten(s, s + stufe, y - stufe, y, 0, tief - 1, w, "balken", ohne="ur")
-    vorn.balken(-5.9, -52.1, 46, -0.2, dick=6, tief=tief, enden=True)
-    vorn.kasten(42, 78, podest - 4.4, podest, 0, tief + 1, w, "balken", ohne="")
+    vorn.balken(-5.9, -52.1, 33, -13.2, dick=6, tief=tief, enden=True)
+    vorn.kasten(29.6, 65.6, podest - 4.4, podest, 0, tief + 1, w, "balken", ohne="")
     beidseitig = lambda e, nach, *a, **mehr: [h.aussen(e, tuple(v * np.array(nach, float)), *a, **mehr) for v in (1, -1)]
     G2 = dict(schnitt=True, schatten=0.25)
     a = tief - 0.6
-    beidseitig([o(-14, lauf(-14) + 15, a), o(43, lauf(43) + 15, a), o(43, lauf(43) + 1, a), o(-14, lauf(-14) + 1, a)], (0, 0, -1), gelaender, "balken", **G2)
-    beidseitig([o(43, podest + 14.6, a), o(77, podest + 14.6, a), o(77, podest, a), o(43, podest, a)], (0, 0, -1), gelaender, "balken", **G2)
-    beidseitig([o(77, podest + 14.6, a), o(77, podest + 14.6, 0), o(77, podest, 0), o(77, podest, a)], (-1, 0, 0), gelaender, "balken", **G2)
-    for s, y0, y1 in ((-15, BODEN, -9), (43.5, podest, 47), (76.5, podest, 47)):
+    beidseitig([o(-14, lauf(-14) + 15, a), o(30.6, lauf(30.6) + 15, a), o(30.6, lauf(30.6) + 1, a), o(-14, lauf(-14) + 1, a)], (0, 0, -1), gelaender, "balken", **G2)
+    beidseitig([o(30.6, podest + 14.6, a), o(64.6, podest + 14.6, a), o(64.6, podest, a), o(30.6, podest, a)], (0, 0, -1), gelaender, "balken", **G2)
+    beidseitig([o(64.6, podest + 14.6, a), o(64.6, podest + 14.6, 0), o(64.6, podest, 0), o(64.6, podest, a)], (-1, 0, 0), gelaender, "balken", **G2)
+    for s, y0, y1 in ((-15, BODEN, -9), (31.1, podest, 47), (64.1, podest, 47)):
         vorn.kasten(s - 1.8, s + 1.8, y0, y1, tief - 2.6, tief + 1, w, "balken", ohne="uo")
-    for s in (45.0, 76.0):                                # Streben von der Wand unter die Laube
+    for s in (32.4, 63.6):                                # Streben von der Wand unter die Laube
         for v in (-1, 1):
-            h.aussen([o(s + v * 1.6, podest - 4, tief - 5), o(s + v * 1.6, podest - 4, tief), o(s + v * 1.6, -30, 0), o(s + v * 1.6, -24, 0)], (-v, 0, 0), w, "balken")
-        h.aussen([o(s - 1.6, podest - 4, tief), o(s + 1.6, podest - 4, tief), o(s + 1.6, -30, 0), o(s - 1.6, -30, 0)], (0, -0.6, -1), w, "balken")
-        vorn.kasten(s - 2, s + 2, -33, podest - 4.4, 0, 3.2, w, "balken", ohne="o")
+            h.aussen([o(s + v * 1.6, podest - 4, tief - 5), o(s + v * 1.6, podest - 4, tief), o(s + v * 1.6, -42, 0), o(s + v * 1.6, -36, 0)], (-v, 0, 0), w, "balken")
+        h.aussen([o(s - 1.6, podest - 4, tief), o(s + 1.6, podest - 4, tief), o(s + 1.6, -42, 0), o(s - 1.6, -42, 0)], (0, -0.6, -1), w, "balken")
+        vorn.kasten(s - 2, s + 2, -45, podest - 4.4, 0, 3.2, w, "balken", ohne="o")
     # Dächer über Lauf und Laube
     innen, aussen, rand = 10.0, 4.0, tief + 5
     def pult(s0, s1, y):
@@ -3310,21 +3331,21 @@ def waffen_a() -> Haus:
         h.aussen([vor0, vor1, unter(vor1, 3.2), unter(vor0, 3.2)], (0, 0, -1), w, "balken")
         for v, p, q in ((1, wand0, vor0), (-1, wand1, vor1)):
             h.aussen([p, q, unter(q, 3.2), unter(p, 3.2)], (v, 0, 0), w, "balken")
-    pult(-22, 41, lambda s: float(s))
-    pult(40, 81, lambda s: 43.0)
+    pult(-22, 29, lambda s: float(s))
+    pult(27.6, 68.6, lambda s: 43.0)
     # Obere Tür
-    vorn.flaeche(48, 70, podest, 40, tuer, "tuerbild", aus=0.6)
-    for s in (46.6, 71.4):
-        vorn.balken(s, podest, s, 42, dick=3.6, tief=2.2)
+    vorn.flaeche(34, 62, podest, podest + 56, tuer, "tuerbild", aus=0.6)
+    for s in (32.4, 63.6):
+        vorn.balken(s, podest, s, 46, dick=3.6, tief=2.2)
     # Auslage unter der Laube
-    vorn.flaeche(49.5, 71.5, -41, -14, waffenfenster, "waffen", aus=0.4, schatten=0.1)
-    for s in (48.2, 72.8):
-        vorn.kasten(s - 1.3, s + 1.3, -41, -14, 0, 2.4, *ROT, ohne="ou")
-    vorn.kasten(47, 74, -14, -10, 0, 2.8, *ROT)
-    vorn.kasten(45, 76, -44.4, -41, 0, 4.4, *ROT)
+    vorn.flaeche(37, 59, -45, -23, waffenfenster, "waffen", aus=0.4, schatten=0.1)
+    for s in (35.7, 60.3):
+        vorn.kasten(s - 1.3, s + 1.3, -45, -23, 0, 2.4, *ROT, ohne="ou")
+    vorn.kasten(34.4, 61.6, -23, -19.4, 0, 2.8, *ROT)
+    vorn.kasten(33, 63, -48, -45, 0, 4.4, *ROT)
 
     # ---- Erker im Giebel
-    vorn.flaeche(-7.5, 7.5, 53, 75, tuer, "tuerbild", aus=0.5)
+    vorn.flaeche(-7.5, 7.5, 53.5, 75.4, fensterglas(2, 3), "glasbild", aus=0.5)
     vorn.kasten(-14, 14, 50.4, 53, 0, 16, w, "balken", ohne="")
     for s in (-10.5, 10.5):
         vorn.kasten(s - 1.5, s + 1.5, 46.4, 50.4, 0, 11, w, "balken", ohne="o")
@@ -3339,7 +3360,7 @@ def waffen_a() -> Haus:
     ROTWEISS, BLAUGOLD = ((184, 56, 40), (212, 204, 184)), ((40, 64, 92), (216, 164, 52))
     _schildscheibe(vorn, -31, 55, 8.5, 1.6, BLAUGOLD)
     _schildscheibe(vorn, 31, 62, 7.5, 1.6, ROTWEISS)
-    _schildscheibe(vorn, 60, podest + 8, 8.0, tief + 1.4, BLAUGOLD)
+    _schildscheibe(vorn, 47.6, podest + 8, 8.0, tief + 1.4, BLAUGOLD)
     s = -21.0
     vorn.kasten(s - 0.6, s + 0.6, 2, 3.2, 0, 8, eisen, "eisen")
     vorn.kasten(s - 2.4, s + 2.4, -8, 2, 3.6, 8.4, laterne, "lampe", ohne="ou")
@@ -3548,13 +3569,13 @@ def schmied_a() -> Haus:
 
     # ---- Tür, Schild, Fenster
     m = -48.0
-    vorn.flaeche(m - 13, m + 13, -57, -5, tuer, "tuerbild", aus=0.6)
-    vorn.balken(m - 16.4, BODEN + 1, m - 15.6, -3, dick=7, tief=4.0)
-    vorn.balken(m + 15.6, BODEN + 1, m + 16.6, -3, dick=7, tief=4.0)
-    vorn.balken(m - 23, -1.6, m + 23, -0.2, dick=7, tief=5.4, enden=True)
-    vorn.kasten(m - 17, m + 18, BODEN, -56.6, 0, 11, *F, ohne="u")
-    vorn.kasten(m - 23, m + 23, 5, 26, 2.6, 4.4, balken_rot, RB, ohne="", vorn=(schmiedeschild, "waffen"))
-    _gastfenster(vorn, -6, 8.0, -26, -8, scheiben=(2, 2))
+    vorn.flaeche(m - 14, m + 14, -57, -1, tuer, "tuerbild", aus=0.6)
+    vorn.balken(m - 17.4, BODEN + 1, m - 16.6, 1, dick=7, tief=4.0)
+    vorn.balken(m + 16.6, BODEN + 1, m + 17.6, 1, dick=7, tief=4.0)
+    vorn.balken(m - 23, 1.6, m + 23, 3.0, dick=6, tief=5.4, enden=True)
+    vorn.kasten(m - 19, m + 19, BODEN, -56.8, 0, 11, *F, ohne="u")
+    vorn.kasten(m - 23, m + 23, 7, 27, 2.6, 4.4, balken_rot, RB, ohne="", vorn=(schmiedeschild, "waffen"))
+    _gastfenster(vorn, -6, 7.5, -23, -1)
     _gastfenster(vorn, mitte, 6.5, 39, 52, scheiben=(2, 2))
     s = -22.0
     vorn.kasten(s - 0.6, s + 0.6, 2, 3.2, 0, 8, eisen, "eisen")
@@ -3613,10 +3634,10 @@ def schmied_a() -> Haus:
 
     # ---- Seiten und Rückwand
     for s in (-40, 26):
-        _gastfenster(links, s, 8.0, -20, -2, scheiben=(2, 2))
+        _gastfenster(links, s, 7.5, -23, -1)
         links.balken(s - 15, 4.5, s + 15, 5.2, dick=5, tief=4.2, enden=True)
-    _gastfenster(hinten, 48, 8.0, -20, -2, scheiben=(2, 2))
-    _gastfenster(hinten, 0, 8.0, -20, -2, scheiben=(2, 2))
+    _gastfenster(hinten, 48, 7.5, -23, -1)
+    _gastfenster(hinten, 0, 7.5, -23, -1)
     _gastfenster(hinten, -mitte, 6.5, 36, 49, scheiben=(2, 2))
     return h
 
@@ -3672,6 +3693,12 @@ def leinenbinde(f, orte, rng):
     return farbe
 
 
+def _strecke(x, y, x0, y0, x1, y1):
+    """Abstand jedes Bildpunkts von der Strecke (x0, y0) – (x1, y1)"""
+    t = np.clip(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
+    return np.hypot(x - x0 - t * (x1 - x0), y - y0 - t * (y1 - y0))
+
+
 def heilerschild(f, orte, rng):
     """Schild des Heilers: goldene Strahlen mit Löffeln wie am Zeichen des Originals, darunter eine offene helfende Hand"""
     h, b = f.h, f.b
@@ -3681,7 +3708,7 @@ def heilerschild(f, orte, rng):
         return farbe
     e = h / 40.0
     mx, my = b / 2, h * 0.70
-    strecke = lambda x0, y0, x1, y1: np.hypot(x - x0 - (t := np.clip(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)) * (x1 - x0), y - y0 - t * (y1 - y0))
+    strecke = lambda *a: _strecke(x, y, *a)
     for w in np.radians((-78, -52, -26, 0, 26, 52, 78)):
         weit = (24 + 7 * abs(np.sin(w))) * e
         ex, ey = mx + weit * np.sin(w), my - weit * np.cos(w)
@@ -3810,14 +3837,14 @@ def heiler_a() -> Haus:
         for v in (-1, 1):
             b(seite, m + v * 52, -45, m + v * 23, -28, dick=4, tief=1.5)
             b(seite, m + v * 54, -26, m + v * 20, -26, dick=4.4, tief=1.8)
-            _gastfenster(seite, m + v * 37, 7.4, -19, -2, scheiben=(2, 2))
+            _gastfenster(seite, m + v * 37, 7.5, -22, 0)
         b(seite, m - 17, -26, m + 17, -26, dick=4.4, tief=1.8)
     for s in (-73.4, -26, 26, 73.4):
         b(hinten, s, -46, s, 4, dick=5, tief=2.0)
     b(hinten, -73, -26, 73, -26, dick=4.4, tief=1.8)
     for v in (-1, 1):
         b(hinten, v * 70, -45, v * 30, -28, dick=4, tief=1.5)
-        _gastfenster(hinten, v * 50, 7.4, -19, -2, scheiben=(2, 2))
+        _gastfenster(hinten, v * 50, 7.5, -22, 0)
     for seite, s0, s1 in ((laube, -76, 76), (hinten, -76, 76), (ost, -76, 38), (west, -38, 76)):
         seite.kasten(s0 - 1, s1 + 1, BODEN, -48, 0, 2.2, feldstein, "feldstein", ohne="u")
 
@@ -3849,12 +3876,12 @@ def heiler_a() -> Haus:
 
     # ---- Wand in der Laube: Tür, Fenster, Regal
     m = -36.0
-    laube.flaeche(m - 13, m + 13, -55, -5, tuer, "tuerbild", aus=0.6)
+    laube.flaeche(m - 14, m + 14, -56.4, -0.4, tuer, "tuerbild", aus=0.6)
     for v in (-1, 1):
-        b(laube, m + v * 15.6, -56, m + v * 15.6, -3, dick=5.4, tief=3.6)
-    b(laube, m - 18.4, -2.4, m + 18.4, -2.4, dick=5.4, tief=4.0, enden=True)
-    laube.kasten(m - 17, m + 17, -56.5, -54, 0, 9, rotstein, "sandstein", ohne="u")
-    _gastfenster(laube, 3, 8.4, -27, -8, scheiben=(2, 3))
+        b(laube, m + v * 16.6, -56, m + v * 16.6, 0, dick=5.4, tief=3.6)
+    b(laube, m - 19.4, 1.6, m + 19.4, 1.6, dick=4.0, tief=4.0, enden=True)
+    laube.kasten(m - 18, m + 18, -56.5, -55.4, 0, 9, rotstein, "sandstein", ohne="u")
+    _gastfenster(laube, 3, 7.5, -25, -3)
     laube.kasten(20, 43, -34, -3, 0, 4.0, *HB, ohne="", vorn=(salbenregal, "waren"))
     b(laube, 47, -46, 47, 2, dick=4.6, tief=1.8)
     b(laube, -73, -46, -73, 2, dick=4.6, tief=1.8)
@@ -3911,9 +3938,34 @@ def heiler_a() -> Haus:
 HAEUSER = {"heiler_a": heiler_a, "schmied_a": schmied_a, "waffen_a": waffen_a, "kraeuter_a": kraeuter_a, "kraemer_a": kraemer_a, "herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
+def pruefe_masse(alle):
+    """Misst jede Tür und jedes Glasfenster aller Häuser nach; Exitcode 1 bei Abweichungen vom gemeinsamen Maß"""
+    funde = 0
+    for name, bauen in alle.items():
+        for f in bauen().flaechen:
+            breit, hoch = np.linalg.norm(f.ecken[1] - f.ecken[0]), np.linalg.norm(f.ecken[3] - f.ecken[0])
+            if f.rampe in ("tuerbild", "wirtstor"):
+                erlaubt = (TUER, PORTAL, (PORTAL[0] / 2, PORTAL[1]))   # die Hälfte: Rathaus über zwei Felder
+                gut = any(abs(breit - b) < 0.1 and abs(hoch - h) < 0.1 for b, h in erlaubt)
+            elif f.rampe == "glasbild" and breit > 5:     # kleiner: Lüftungsluken
+                gut = all(abs(x / s - round(x / s)) < 0.02 for x, s in ((breit, SCHEIBE[0]), (hoch, SCHEIBE[1])))
+            else:
+                continue
+            if not gut:
+                funde += 1
+                print(f"{name}: {f.rampe} {breit:.1f} x {hoch:.1f} bei y = {min(p[1] for p in f.ecken):.1f}")
+    print("Maße:", "in Ordnung" if not funde else f"{funde} Abweichungen")
+    return int(funde > 0)
+
+
 def main():
-    for name in sys.argv[1:] or HAEUSER:
-        print(name, HAEUSER[name]().schreiben())
+    from haeuser_stadt import HAEUSER as STADT           # erst hier: das Modul benutzt die Bausteine dieser Datei
+
+    alle = HAEUSER | STADT
+    if "--masse" in sys.argv:
+        sys.exit(pruefe_masse(alle))
+    for name in sys.argv[1:] or alle:
+        print(name, alle[name]().schreiben())
 
 
 if __name__ == "__main__":
