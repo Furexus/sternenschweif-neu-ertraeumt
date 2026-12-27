@@ -28,14 +28,14 @@ def _kanten(farbe, hell=26, dunkel=34, seiten="ou"):
     return farbe
 
 
-def holz(dunkel, hell, moosfarbe, moosgrenze):
+def holz(dunkel, hell, moosfarbe, moosgrenze, maserung=0.15, flecken=0.22):
     """Maler für Balken, Maserung längs der Fläche"""
     def malen(f, orte, rng):
         laengs = f.b >= f.h
         h, b = (f.h, f.b) if laengs else (f.b, f.h)
         vorlage = helligkeit(foto("balken", 70)).T
-        wert = 0.40 + 0.15 * kacheln(vorlage, h, b, int(rng.integers(200)), int(rng.integers(200)))
-        wert += 0.22 * (rauschen((h, b), 14, int(rng.integers(1 << 30))) - 0.5)
+        wert = 0.40 + maserung * kacheln(vorlage, h, b, int(rng.integers(200)), int(rng.integers(200)))
+        wert += flecken * (rauschen((h, b), 14, int(rng.integers(1 << 30))) - 0.5)
         farbe = einfaerben(wert, dunkel, hell)
         # vereinzelt grünlich verwittert wie im Original
         moos = np.clip(rauschen((h, b), 22, int(rng.integers(1 << 30))) - moosgrenze, 0, 1)[..., None] * 2.6
@@ -1575,7 +1575,310 @@ def buergerhaus_e() -> Haus:
     return h
 
 
-HAEUSER = {"buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Ärmlicher Hof
+
+balken_grau = holz((40, 36, 31), (138, 129, 113), (74, 72, 46), 0.66, 0.045, 0.14)
+G = "grauholz"
+
+
+def lehm(f, orte, rng):
+    """Alter Lehmputz: ruhige Fläche mit großen Flecken, vereinzelt liegt das Mauerwerk frei"""
+    h, b = f.h, f.b
+    los = lambda weite: rauschen((h, b), weite, int(rng.integers(1 << 30)))
+    farbe = einfaerben(0.66 + 0.26 * (los(34) - 0.5) + 0.05 * (los(8) - 0.5), (74, 58, 38), (226, 211, 178))
+    ocker = np.clip(los(30) - 0.62, 0, 1)[..., None] * 1.8          # frischere Lehmflecken
+    farbe = farbe * (1 - ocker) + np.array([178, 134, 82]) * ocker
+    bild = foto("bruchstein", 40)
+    steine = np.array([138, 121, 94]) + (kacheln(bild, h, b, int(rng.integers(60)), int(rng.integers(60))) - bild.mean((0, 1))) * 0.6
+    blank = los(26)
+    farbe[blank > 0.70] = steine[blank > 0.70]
+    farbe[(blank > 0.68) & (blank <= 0.70)] *= 0.75
+    nass = np.clip((-42 - orte[..., 1] + 8 * los(16)) / 26, 0, 1)[..., None] * 0.5
+    return farbe * (1 - nass) + np.array([84, 78, 50]) * nass
+
+
+def bretter(f, orte, rng):
+    """Verwittertes Brettertor: breite Bretter, Ritzen, unten dunkler"""
+    h, b = f.h, f.b
+    if min(h, b) < 5:
+        return einfaerben(np.full((h, b), 0.4), (40, 36, 31), (132, 123, 107))
+    vorlage = helligkeit(foto("balken", 60))
+    farbe = einfaerben(0.40 + 0.04 * kacheln(vorlage, h, b, int(rng.integers(90)), int(rng.integers(90))), (34, 30, 26), (132, 122, 105))
+    x = 0
+    while x < b:
+        breit = int(rng.integers(10, 15))
+        farbe[:, x:x + breit] *= 0.92 + 0.16 * rng.random()
+        farbe[:, x] *= 0.45
+        x += breit
+    return farbe * (1.08 - 0.28 * np.linspace(0, 1, h) ** 3)[:, None, None]
+
+
+def ziegel_alt(f, orte, rng):
+    """Altes Dach: wenig Unterschied von Ziegel zu Ziegel, dafür große Flecken; einzelne Ziegel fehlen"""
+    farbe = ziegel(f, orte, rng, (62, 32, 22), (136, 80, 54), (118, 84, 58), 0.74, True)
+    mittel = np.array([98, 55, 37]) * (0.86 + 0.28 * rauschen((f.h, f.b), 32, int(rng.integers(1 << 30))))[..., None]
+    farbe = farbe * 0.55 + mittel * 0.45
+    for _ in range(int(f.h * f.b / 9000)):
+        y, x = int(rng.integers(0, max(1, f.h - 13))), int(rng.integers(0, max(1, f.b - 12)))
+        farbe[y:y + 11, x:x + 10] = (30, 20, 16)
+    return farbe
+
+
+def dachinnen(f, orte, rng):
+    """Dachboden von innen: Sparren und Latten im Dunkeln, ein paar Lichtritzen"""
+    farbe = einfaerben(0.20 + 0.16 * rauschen((f.h, f.b), 9, int(rng.integers(1 << 30))), (10, 8, 7), (112, 92, 70))
+    farbe[(np.arange(f.h) % 9) < 2] *= 1.7
+    farbe[:, (np.arange(f.b) % 24) < 4] *= 2.0
+    farbe[rng.random((f.h, f.b)) > 0.996] = (150, 144, 124)
+    return farbe
+
+
+def dunkel(f, orte, rng):
+    return einfaerben(0.10 + 0.12 * rng.random((f.h, f.b)), (8, 7, 6), (90, 80, 70))
+
+
+def efeu(f, orte, rng):
+    """Efeu: geschlossene dunkle Fläche mit wenigen größeren Blättern, am Rand ausfransend"""
+    h, b = f.h, f.b
+    bild = np.zeros((h, b, 4))
+    y, x = np.mgrid[0:h, 0:b]
+    rand = np.minimum(x, b - 1 - x) / (b / 2)
+    da = rauschen((h, b), 12, int(rng.integers(1 << 30))) + 0.75 * rand + 0.35 * (y / h) > 0.80
+    bild[da] = (36, 54, 20, 1)
+    for _ in range(int(h * b / 34)):
+        by, bx = int(rng.integers(0, max(1, h - 4))), int(rng.integers(0, max(1, b - 4)))
+        if da[by:by + 4, bx:bx + 4].mean() < 0.7:
+            continue
+        ton = einfaerben(np.array([0.45 + 0.25 * rng.random()]), (20, 32, 10), (118, 146, 60))[0]
+        bild[by:by + 3, bx:bx + 4] = (*ton, 1)
+        bild[by + 3, bx + 1:bx + 3] = (*(ton * 0.8), 1)
+    return bild
+
+
+def gras(f, orte, rng):
+    """Grasbüschel aus zwei Texel breiten Halmen"""
+    h, b = f.h, f.b
+    bild = np.zeros((h, b, 4))
+    for x in range(0, b, 2):
+        hoch = int(h * (0.25 + 0.6 * rng.random() ** 1.6))
+        ton = einfaerben(np.linspace(0.6, 0.2, h), (24, 34, 12), (104, 122, 54)) * (0.9 + 0.2 * rng.random())
+        bild[h - hoch:, x:x + 2, :3], bild[h - hoch:, x:x + 2, 3] = ton[h - hoch:, None], 1
+    return bild
+
+
+def wagenrad(f, orte, rng):
+    h, b = f.h, f.b
+    y, x = np.mgrid[0:h, 0:b]
+    u, v = (x + 0.5) / b * 2 - 1, (y + 0.5) / h * 2 - 1
+    r, w = np.hypot(u, v), np.arctan2(v, u)
+    speiche = np.abs(np.sin(w * 4)) * r < 0.13
+    da = (np.abs(r - 0.86) < 0.13) | ((r < 0.86) & speiche) | (r < 0.2)
+    farbe = einfaerben(0.45 + 0.3 * rng.random((h, b)) - 0.2 * v, (38, 32, 26), (156, 142, 118))
+    farbe[(r > 0.93)] = (44, 46, 48)
+    farbe[r < 0.09] = (18, 16, 14)
+    return np.dstack([farbe, da.astype(float)])
+
+
+def _dachteil(h: Haus, first, neigung, mitte, weiten, von, bis, quer, durchhang=3.0, offen=()):
+    """Satteldach über einem Teil des Hauses. `quer`: First längs x, sonst längs z; `mitte`: Lage des Firsts, `weiten`: Dachtiefe
+    zur negativen und zur positiven Seite, `von`/`bis`: Enden des Firsts; `offen`: Enden ohne Untersicht"""
+    w = balken_grau
+    lage = (lambda t, y, d: (t, y, d)) if quer else (lambda t, y, d: (d, y, t))
+    richtung = lambda t, y, d: np.array(lage(t, y, d), float)
+    mitte_t, halb_t = (von + bis) / 2, (bis - von) / 2
+    senke = lambda t: durchhang * (1 - ((t - mitte_t) / halb_t) ** 2)
+    hoehe = lambda d, t: first - neigung * d - senke(t) * (1 - d / 150)
+    stuecke = np.linspace(von, bis, 6)
+    for seite, weite in zip((-1, 1), weiten):
+        baender = [0, weite * 0.34, weite * 0.68, weite]
+        for t0, t1 in zip(stuecke, stuecke[1:]):
+            p = lambda t, d, dy=0.0: lage(t, hoehe(d, t) + dy, mitte + seite * d)
+            for d0, d1 in zip(baender, baender[1:]):
+                h.aussen([p(t0, d0), p(t1, d0), p(t1, d1), p(t0, d1)], (0, 1, 0), ziegel_alt, "schindel", schatten=0.8)
+            h.aussen([p(t0, weite), p(t1, weite), p(t1, weite, -2.6), p(t0, weite, -2.6)], richtung(0, 0, seite), w, G)
+            h.aussen([p(t0, weite, -2.6), p(t1, weite, -2.6), p(t1, weite - 13, -2.6), p(t0, weite - 13, -2.6)], (0, -1, 0), w, G)
+            h.aussen([p(t0, 0, 2), p(t1, 0, 2), p(t1, 5, 1.6), p(t0, 5, 1.6)], richtung(0, 1, seite * 0.2), firstziegel_grat, "schindel", schatten=0.3)
+        for t, nach in ((von, -1), (bis, 1)):
+            p = lambda d, dy, dt=0.0: lage(t + dt, hoehe(d, t) + dy, mitte + seite * d)
+            for d0, d1 in zip(baender, baender[1:]):
+                h.aussen([p(d0, 0.7), p(d1, 0.7), p(d1, -3.6), p(d0, -3.6)], richtung(nach, 0, 0), w, G)
+                if t not in offen:
+                    h.aussen([p(d0, -2.6), p(d1, -2.6), p(d1, -2.6, -nach * 10), p(d0, -2.6, -nach * 10)], (0, -1, 0), w, G)
+    return hoehe
+
+
+def _luke(seite: Seite, s0, s1, y0, y1, maler, rampe, dick=3.0, tief=2.2):
+    """Öffnung mit einfachem grauem Rahmen"""
+    seite.flaeche(s0, s1, y0, y1, maler, rampe, aus=0.7)
+    for a in ((s0 - dick / 2, y0 - 1, s0 - dick / 2, y1 + dick), (s1 + dick / 2, y0 - 1, s1 + dick / 2, y1 + dick), (s0 - dick, y1 + dick / 2, s1 + dick, y1 + dick / 2)):
+        seite.balken(*a, dick=dick, tief=tief, rampe=G)
+    seite.kasten(s0 - dick - 1, s1 + dick + 1, y0 - 2.6, y0, 0, tief + 1.4, seite.holz, G)
+
+
+def _tor(seite: Seite, s0, s1, y0, y1, fluegel=2):
+    """Zweiflügeliges Brettertor mit Querleisten, die Flügel stehen ungleich vor"""
+    weite = (s1 - s0) / fluegel
+    for k in range(fluegel):
+        a, b = s0 + k * weite + 0.4, s0 + (k + 1) * weite - 0.4
+        vor = 1.6 + 1.0 * (k % 2)
+        seite.kasten(a, b, y0 + 1.2 * (k % 2), y1, 0.2, vor, bretter, G, ohne="u")
+        for y in (y0 + (y1 - y0) * 0.18, y0 + (y1 - y0) * 0.80):
+            seite.kasten(a + 0.5, b - 0.5, y - 1.5, y + 1.5, vor, vor + 1.0, seite.holz, G)
+    m = (s0 + s1) / 2
+    seite.kasten(m - 4.5, m + 4.5, (y0 + y1) / 2 - 0.9, (y0 + y1) / 2 + 0.9, 2.6, 3.6, eisen, "eisen")
+
+
+def buergerhaus_f() -> Haus:
+    """Ärmlicher Winkelhof: links ein niedriges Giebelhaus, rechts der hohe Wirtschaftsteil mit offenem Dachgiebel; graues Holz,
+    bröckelnder Lehmputz, Brettertore, Efeu. Alles steht etwas schief."""
+    h = Haus("buergerhaus_f", 53)
+    w = balken_grau
+    b = lambda seite, *a, **mehr: seite.balken(*a, rampe=G, **mehr)
+
+    # ---- Dächer: hoher Teil x -82 … 12 (First längs x), Giebelhaus x 12 … 84 (First längs z)
+    hf, hn = 112.0, 0.98
+    _dachteil(h, hf, hn, 3.0, (91, 91), -92, 19, True, 4.0, offen=(19,))
+    nf, nn = 60.0, 1.17
+    _dachteil(h, nf, nn, 48.0, (36, 45), -91, 90, False, 3.0)
+
+    # ---- Wände
+    haupt, klein = Seite(h, "n", 76, w), Seite(h, "n", 82, w)          # vorn: s = -x
+    rueck = Seite(h, "s", 82, w)                                      # hinten: s = x
+    west, ost, mitte = Seite(h, "w", 82, w), Seite(h, "o", 84, w), Seite(h, "o", 12, w)
+    haupt.flaeche(-12, 82, BODEN, 31, lehm, "lehm")
+    klein.flaeche(-84, -12, BODEN, 16, lehm, "lehm")
+    klein.flaeche(-84, -12, 16, nf - 3, lehm, "lehm", umriss=[(0.5, 0), (1, 1), (0, 1)])
+    ost.flaeche(-82, 82, BODEN, 14.5, lehm, "lehm")
+    h.aussen([(12, 16, -82), (12, 16, -76), (12, BODEN, -76), (12, BODEN, -82)], (-1, 0, 0), lehm, "lehm")
+    rueck.flaeche(-82, 12, BODEN, 31, lehm, "lehm")
+    rueck.flaeche(12, 84, BODEN, 16, lehm, "lehm")
+    rueck.flaeche(12, 84, 16, nf - 3, lehm, "lehm", umriss=[(0.5, 0), (1, 1), (0, 1)])
+    west.flaeche(-76, 82, BODEN, 31.6, lehm, "lehm")
+    west.flaeche(-76, 82, 31.6, hf - 3, lehm, "lehm", umriss=[(0.5, 0), (1, 1), (0, 1)])
+    mitte.flaeche(-78, 72, 8, 35, lehm, "lehm")
+
+    # ---- offener Giebel: Dachstuhl vor dunklem Dachboden
+    innen = lambda d: hf - hn * d - 5.0              # bleibt unter dem durchhängenden Dach
+    for v in (-1, 1):
+        h.aussen([(17, innen(0), 3), (-81, innen(0), 3), (-81, innen(77), 3 + v * 77), (17, innen(77), 3 + v * 77)], (0, -1, -v), dachinnen, G, schatten=0.6)
+    h.aussen([(12, 35, -66), (-81, 35, -66), (-81, 35, 72), (12, 35, 72)], (0, 1, 0), dachinnen, G, schatten=0.6)
+    h.aussen([(-81, 109, -76), (-81, 109, 82), (-81, 33, 82), (-81, 33, -76)], (1, 0, 0), dunkel, G, umriss=[(0.5, 0), (1, 1), (0, 1)])
+    for tiefe, seite in ((0, mitte), (1, Seite(h, "o", -28, w))):     # zwei Binder hintereinander, s = -z, First bei s = -3
+        dach = lambda s: innen(abs(s + 3)) - 1.5 - 1.5 * tiefe
+        for v in (-1, 1):
+            b(seite, *((-3, dach(-3), 67, dach(67)) if v > 0 else (-73, dach(-73), -3, dach(-3))), dick=5, tief=3.0)
+            b(seite, v * 30 - 3, 37, v * 30 - 3, dach(v * 30 - 3), dick=5, tief=2.4)
+            x0, y0, x1, y1 = -3 + v * 5, 88, -3 + v * 28, 66
+            b(seite, *((x0, y0, x1, y1) if v > 0 else (x1, y1, x0, y0)), dick=4, tief=2.0)
+            x0, y0, x1, y1 = -3 + v * 34, 40, -3 + v * 50, 58
+            b(seite, *((x0, y0, x1, y1) if v > 0 else (x1, y1, x0, y0)), dick=4, tief=2.0)
+        b(seite, -48, 64, 42, 64, dick=5, tief=3.4, enden=True)
+        b(seite, -3, 40, -3, 103, dick=5.5, tief=2.8)
+        b(seite, -24, 85, 18, 85, dick=4, tief=3.2, enden=True)
+        b(seite, -70, 37, 64, 37, dick=6, tief=3.6, enden=True)
+    for z in (-27, 33):                                               # Pfetten nach hinten
+        h.quader((-80, 63, z - 2), (14, 67, z + 2), w, G, ohne="w")
+
+    # ---- Giebelhaus vorn: Tor, darüber Ladeluke mit Bogen und ein Laden
+    unter = lambda s: nf - 3 - nn * abs(s + 48)
+    for s in (-81, -15):
+        b(klein, s, -57, s, 13.5, dick=6, tief=2.6)
+    b(klein, -84, -57, -76, -57, dick=5, tief=2.4)
+    b(klein, -84, -8.5, -12, -8.5, dick=6.5, tief=2.8, enden=True)
+    b(klein, -78, 13.5, -18, 13.5, dick=5, tief=2.2)
+    b(klein, -65, 31, -31, 31, dick=4.6, tief=2.2)
+    _tor(klein, -72, -24, -59, -13)
+    for s in (-74.5, -21.5):
+        b(klein, s, -59, s, -11, dick=5, tief=2.6)
+    bogen = [(0.5 - 0.5 * np.cos(a), 0.24 * (1 - np.sin(a))) for a in np.linspace(0, np.pi, 9)]
+    klein.flaeche(-59, -37, -5, 24, bretter, G, aus=1.4, umriss=bogen + [(1, 1), (0, 1)])
+    for s in (-61, -35):
+        b(klein, s, -5, s, 28.5, dick=4.4, tief=2.4)
+    klein.kasten(-62, -34, -6.5, -4.5, 0, 4.2, w, G)
+    _luke(klein, -54, -42, 35, 45, bretter, G, dick=2.6)
+    for x0, y0, x1, y1 in ((-78, -4, -65, 11), (-31, 11, -18, -5)):
+        b(klein, x0, y0, x1, y1, dick=4.2, tief=1.8)
+
+    # ---- hoher Teil vorn: unten zwei Tore, dazwischen geflicktes Feld, oben Fachwerk
+    b(haupt, -12, -6, 82, -6, dick=7.5, tief=3.0, enden=True)
+    for s in np.linspace(-6, 76, 6):
+        haupt.kasten(s - 2.2, s + 2.2, -1.8, 1.8, 0, 4.6, w, G, ohne="", vorn=(stirnholz, "stirn"))
+    b(haupt, -12, 4.4, 82, 4.4, dick=5, tief=2.4)
+    b(haupt, -12, 26.8, 82, 26.8, dick=5, tief=2.4)
+    for s in (-9, 26, 46.5, 79):
+        b(haupt, s, -59, s, -10, dick=6.5, tief=2.8)
+    _tor(haupt, -5, 22, -59, -16)
+    b(haupt, -5, -13.5, 22, -13.5, dick=5, tief=2.4)
+    _tor(haupt, 50.5, 75, -59, -11)
+    haupt.flaeche(30, 43, -58, -38, backstein, "backstein", aus=0.6)
+    b(haupt, 29.5, -36, 43.2, -36, dick=4, tief=1.8)
+    haupt.flaeche(27, 46, -59.5, -40.5, wagenrad, G, aus=4.6, schnitt=True, schatten=0.0)
+    for s in (-9, 8, 28, 47, 79):
+        b(haupt, s, 7, s, 24.5, dick=5, tief=2.1)
+    for x0, y0, x1, y1 in ((-6, 24, 5, 8), (31, 8, 44, 24), (66, 8, 76, 24)):
+        b(haupt, x0, y0, x1, y1, dick=4.2, tief=1.7)
+    _luke(haupt, 12, 19, 10.5, 22, fensterglas(2, 3), "glasbild", dick=2.2)
+    haupt.kasten(20.6, 27, 9.5, 23, 0.6, 2.8, bretter, G)
+    _luke(haupt, 57, 62, 12, 21, dunkel, G, dick=2.0)
+
+    # ---- Rückseite, Seiten
+    for s0, s1, oben in ((-82, 12, 26.8), (12, 84, 10)):
+        b(rueck, s0, -57, s1, -57, dick=5, tief=2.0)
+        b(rueck, s0, -8, s1, -8, dick=6.5, tief=2.6)
+        b(rueck, s0, oben, s1, oben, dick=5, tief=2.2)
+        for s in np.linspace(s0 + 3.5, s1 - 3.5, 5):
+            b(rueck, s, -54.5, s, oben - 2.5, dick=5, tief=2.0)
+    for x0, y0, x1, y1 in ((-76, -52, -60, -14), (-34, -14, -16, -52), (-55, -2, -40, 26), (-34, 24, -18, -2), (40, -52, 28, -14), (68, -14, 77, -52)):
+        if x0 > x1:
+            x0, y0, x1, y1 = x1, y1, x0, y0
+        b(rueck, x0, y0, x1, y1, dick=4.2, tief=1.6)
+    _luke(rueck, -52, -42, -36, -22, bretter, G)
+    _luke(rueck, 43, 53, 20, 32, bretter, G)
+    b(rueck, 20, 18, 76, 18, dick=4.4, tief=1.8)
+    _tor(rueck, 36, 46, -59, -18, fluegel=1)
+    b(ost, -82, -8, 82, -8, dick=6, tief=2.4)
+    b(ost, -82, 8.8, 82, 8.8, dick=5, tief=2.2)
+    b(ost, -82, -57, 82, -57, dick=5, tief=2.0)
+    for s in (-78, -40, -4, 34, 78):
+        b(ost, s, -54.5, s, 6.3, dick=5.5, tief=2.0)
+    for x0, y0, x1, y1 in ((-74, -52, -46, -13), (38, -13, 72, -52), (-34, -13, -10, -52)):
+        b(ost, x0, y0, x1, y1, dick=4.4, tief=1.6)
+    _luke(ost, 8, 20, -36, -20, bretter, G)
+    b(west, -76, -57, 82, -57, dick=5, tief=2.0)
+    b(west, -76, -6, 82, -6, dick=6.5, tief=2.6)
+    b(west, -76, 30.5, 82, 30.5, dick=5.5, tief=2.4)
+    b(west, -40, 66, 46, 66, dick=5, tief=2.0)
+    for s in (-73, -36, 3, 42, 79):
+        b(west, s, -54.5, s, 27.7, dick=5.5, tief=2.0)
+    for s in (-30, 3, 36):
+        b(west, s, 33.5, s, innen(abs(s - 3)) - 2, dick=5, tief=2.0)
+    for x0, y0, x1, y1 in ((-69, -52, -41, -11), (46, -11, 75, -52), (-69, -1, -41, 26), (46, 26, 75, -1), (-60, 34, -36, 60), (42, 60, 66, 34)):
+        b(west, x0, y0, x1, y1, dick=4.4, tief=1.6)
+    _luke(west, -20, -8, -36, -18, dunkel, G)
+    _luke(west, 14, 26, 42, 56, bretter, G)
+
+    # ---- Efeu an der rechten Ecke, Gras am Fuß der Wände
+    for s0, s1, y1, aus in ((66, 86, 27, 4.4), (72, 88, 4, 6.4)):
+        haupt.flaeche(s0, s1, BODEN, y1, efeu, "laub", aus=aus, schnitt=True, schatten=0.35)
+    for s0, s1, y1, aus in ((-80, -52, 24, 3.4), (-79, -62, -4, 5.4)):
+        west.flaeche(s0, s1, BODEN, y1, efeu, "laub", aus=aus, schnitt=True, schatten=0.35)
+    for seite, s0, s1 in ((klein, -86, -71), (klein, -30, -12), (haupt, 20, 52), (haupt, 72, 84), (rueck, -82, 34), (rueck, 48, 84), (ost, -84, 84), (west, -80, 84)):
+        seite.flaeche(s0, s1, BODEN, -53, gras, "laub", aus=2.6, schnitt=True, schatten=0.3)
+        seite.flaeche(s0, s1, BODEN, -55, gras, "laub", aus=4.0, schnitt=True, schatten=0.2)
+
+    # Schornstein
+    h.quader((-62, 88, 14), (-51, 116, 25), bruchstein, "stein", ohne="tu")
+    h.quader((-63.2, 116, 12.8), (-49.8, 118.5, 26.2), bruchstein, "stein")
+
+    # Alles steht schief: nach rechts geneigt, in sich leicht verdreht
+    for f in h.flaechen:
+        for e in f.ecken:
+            hoch = e[1] - BODEN
+            e += (-0.022 * hoch, 0.010 * e[0] * min(hoch, 40) / 40, 0.007 * hoch * e[0] / 82)
+    return h
+
+
+HAEUSER = {"buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():

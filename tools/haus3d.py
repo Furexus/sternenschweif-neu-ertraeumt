@@ -41,6 +41,9 @@ RAMPEN = {
     "ladenhell": _hex("2c2c2a 4a4a46 66665f 827f76 9c988c b4afa2 c8c4b6 dcd8ca eceade"),
     "schwarzholz": _hex("080808 101010 1a1918 242220 302d29 3e3a34 4e4840 60594e 766d60 2e3024 3c2c22"),
     "rotholz": _hex("160606 300c0a 4c1612 6a221c 863028 9c4036 b05448 c87464 141414 2e2e2e"),
+    "grauholz": _hex("0e0c0a 1c1916 2c2723 3c3630 4c453d 5e564b 70675a 82786a 968c7c aa9f8c 3e3e2a 4a3626"),
+    "lehm": _hex("241c12 3c3020 544430 6c5a40 846e50 9a8462 b09a76 c4b08c d6c6a4 e4d8bc 8c6034 a87a44 6e4a34 7c7464 9c9484"),
+    "laub": _hex("0a1006 14200a 20320e 2e4614 3e5c1a 527424 6a8c34 86a44a 50481e 6e6428"),
     "tuer": _hex("100604 1c0a06 2a100a 38160e 461c12 542418 622c1e 703626 804432"),
     "laden": _hex("10140a 1c220e 283014 343e1a 424c22 505a2a 606a34 707a42 848c54"),
     "eisen": _hex("080a0c 14181c 22282c 32383e 444c52 5a6268"),
@@ -55,6 +58,8 @@ RAMPEN["glasbild"] = np.vstack([RAMPEN[n] for n in ("glas", "rahmen", "stoff")])
 RAMPEN["tuerbild"] = np.vstack([RAMPEN[n] for n in ("tuer", "eisen")])
 RAMPEN["waben"] = np.vstack([RAMPEN["glas"], _hex("0a0a0c 24282c 34444e 4c5c66 708088 98a4a4 c0c4b8")])
 RAMPEN["schild"] = np.vstack([RAMPEN["schwarzholz"], _hex("70480c a06c18 c89428 e8bc48 f8e088")])
+# Stärke des Rasters zwischen den Farbstufen, wo es auf ruhigen Flächen stören würde (sonst 7)
+RASTER = {"lehm": 0, "grauholz": 2}
 RAMPEN["lampe"] = np.vstack([RAMPEN["eisen"], _hex("a86810 d08c20 e8a828 f0cc50 fce890")])
 
 
@@ -275,7 +280,7 @@ class Haus:
         palette = RAMPEN[f.rampe]
         # leichtes 2x2-Raster zwischen den Farbstufen
         raster = np.tile(np.array([[-0.5, 0.17], [0.5, -0.17]]), (f.h // 2 + 1, f.b // 2 + 1))[:f.h, :f.b]
-        farbe = farbe + raster[..., None] * 7
+        farbe = farbe + raster[..., None] * RASTER.get(f.rampe, 7)
         abstand = (((farbe[:, :, None] - palette[None, None]) ** 2) * np.array([0.3, 0.59, 0.11])).sum(3)
         gemalt = palette[abstand.argmin(2)].astype(np.uint8)
         return np.dstack([gemalt, np.where(deckend, 255, 0).astype(np.uint8)])
