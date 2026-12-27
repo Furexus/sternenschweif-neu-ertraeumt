@@ -2406,7 +2406,215 @@ def taverne_a() -> Haus:
     return h
 
 
-HAEUSER = {"taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
+# ---- Herberge
+
+balken_rot = holz((52, 24, 16), (150, 80, 56), (72, 48, 30), 0.86, 0.05, 0.14)
+RB = "rotbraun"
+
+
+def feldstein(f, orte, rng):
+    """Mauer aus groben Feldsteinen, grau und sandfarben, helle Fugen; nach dem Weltort, damit sie über Teilflächen läuft"""
+    n = f.normale
+    flach = np.hypot(n[0], n[2])
+    u = (orte @ np.array([-n[2], 0, n[0]]) / flach if flach > 0.3 else orte[..., 0]) / 13.0 + 50 + 7 * round(n[0]) + 13 * round(n[2])
+    v = (orte[..., 1] if flach > 0.3 else orte[..., 2]) / 8.0 + 50
+    zufall = lambda i, j, k: np.abs(np.sin(i * 12.9898 + j * 78.233 + k * 37.719) * 43758.5453) % 1
+    beste, zweite, zahl = np.full(u.shape, 9.0), np.full(u.shape, 9.0), np.zeros(u.shape)
+    for di in (-1, 0, 1):
+        for dj in (-1, 0, 1):
+            i, j = np.floor(u) + di, np.floor(v) + dj
+            ab = np.hypot(u - i - 0.5 - 0.5 * (zufall(i, j, 1) - 0.5) - 0.5 * (j % 2), (v - j - 0.5 - 0.5 * (zufall(i, j, 2) - 0.5)))
+            neu = ab < beste
+            zweite = np.where(neu, beste, np.minimum(zweite, ab))
+            zahl = np.where(neu, zufall(i, j, 3), zahl)
+            beste = np.where(neu, ab, beste)
+    wert = 0.62 + 0.30 * ((zahl * 7) % 1 - 0.5) - 0.28 * beste ** 2 + 0.05 * _flecken(orte)
+    farbe = einfaerben(wert, (34, 35, 36), (166, 168, 166))
+    sand = zahl > 0.60
+    farbe[sand] = einfaerben(wert, (58, 46, 34), (196, 174, 138))[sand]
+    farbe[zweite - beste < 0.075] = (84, 77, 66)
+    nass = np.clip((-44 - orte[..., 1] + 5 * _flecken(orte * 2.2)) / 24, 0, 1)[..., None] * 0.4
+    return farbe * (1 - nass) + np.array([66, 68, 50]) * nass
+
+
+def laden_rot(f, orte, rng):
+    """Roter Klappladen mit Querlatten"""
+    farbe = einfaerben(0.62 + 0.10 * (rauschen((f.h, f.b), 10, int(rng.integers(1 << 30))) - 0.5), (52, 24, 16), (166, 88, 62))
+    if min(f.h, f.b) > 5:
+        farbe[np.arange(f.h) % 6 == 0] *= 0.68
+        farbe[[0, -1]] = farbe[:, [0, -1]] = (74, 34, 24)
+    return farbe
+
+
+def bettschild(f, orte, rng):
+    """Schild der Herberge: gemachtes Bett unter Mond und Sternen"""
+    h, b = f.h, f.b
+    if min(h, b) < 8:
+        return einfaerben(np.full((h, b), 0.5), (52, 24, 16), (150, 80, 56))
+    y, x = np.mgrid[0:h, 0:b]
+    u, v = (x + 0.5) / b, (y + 0.5) / h
+    farbe = einfaerben(0.15 + 0.75 * v, (16, 22, 34), (70, 82, 98))
+    mond = (np.hypot((u - 0.70) * b / h, v - 0.28) < 0.17) & (np.hypot((u - 0.70) * b / h - 0.085, v - 0.24) > 0.145)
+    farbe[mond] = (248, 224, 136)
+    for su, sv in ((0.18, 0.18), (0.36, 0.30), (0.50, 0.15), (0.88, 0.48), (0.14, 0.40)):
+        sy, sx = int(sv * h), int(su * b)
+        farbe[sy, sx - 1:sx + 2] = farbe[sy - 1:sy + 2, sx] = (232, 188, 72)
+    kiste = lambda u0, u1, v0, v1: (u >= u0) & (u < u1) & (v >= v0) & (v < v1)
+    farbe[kiste(0.12, 0.18, 0.46, 0.90) | kiste(0.84, 0.90, 0.60, 0.90) | kiste(0.12, 0.90, 0.77, 0.84)] = (150, 84, 60)
+    farbe[kiste(0.18, 0.84, 0.68, 0.77)] = (228, 224, 212)
+    farbe[kiste(0.38, 0.84, 0.59, 0.77)] = (138, 48, 36)
+    farbe[kiste(0.38, 0.84, 0.59, 0.625)] = (164, 74, 56)
+    farbe[kiste(0.38, 0.45, 0.59, 0.77)] = (252, 248, 236)
+    farbe[(np.hypot((u - 0.275) / 0.095, (v - 0.635) / 0.075) < 1)] = (252, 248, 236)
+    for k, ton in ((0, (112, 72, 12)), (1, (232, 188, 72)), (2, (160, 108, 24))):
+        farbe[[k, h - 1 - k], k:b - k] = ton
+        farbe[k:h - k, [k, b - 1 - k]] = ton
+    return farbe
+
+
+def karo(f, orte, rng):
+    """Rot-weiß karierter Bettbezug"""
+    x, y, z = np.moveaxis(orte, -1, 0)
+    a, b = np.floor(x / 3.0) % 2 == 0, np.floor((y - z) / 3.0) % 2 == 0
+    farbe = np.where((a & b)[..., None], (138, 48, 36), np.where((a | b)[..., None], (184, 120, 104), (226, 218, 198))).astype(float)
+    return farbe
+
+
+def rosette(f, orte, rng):
+    """Geschnitzte und bemalte Blüte"""
+    y, x = np.mgrid[0:f.h, 0:f.b]
+    u, v = (x + 0.5) / f.b * 2 - 1, (y + 0.5) / f.h * 2 - 1
+    r, w = np.hypot(u, v), np.arctan2(v, u)
+    farbe = np.tile(np.array([74.0, 34, 24]), (f.h, f.b, 1))
+    farbe[r < 0.62 + 0.20 * np.cos(6 * w)] = (164, 74, 56)
+    farbe[r < 0.26] = (200, 148, 40)
+    return farbe
+
+
+def wasser(f, orte, rng):
+    return einfaerben(0.35 + 0.4 * rauschen((f.h, f.b), 9, int(rng.integers(1 << 30))), (14, 20, 32), (84, 96, 110))
+
+
+def _gastfenster(seite: Seite, m, halb, y0, y1, laeden=0.0, stein=False, scheiben=(2, 3)):
+    """Erleuchtetes Fenster, im Holzrahmen oder mit Einfassung aus rotem Stein, auf Wunsch mit roten Läden"""
+    maler, rampe = (rotstein, "sandstein") if stein else (balken_rot, RB)
+    seite.laeden = (laden_rot, RB)
+    seite.flaeche(m - halb, m + halb, y0, y1, warmfenster(*scheiben), "warm", aus=0.4, schatten=0.2)
+    dick = 3.6 if stein else 3.0
+    for s in (m - halb - dick / 2, m + halb + dick / 2):
+        seite.balken(s, y0, s, y1, dick=dick, tief=2.0, maler=maler, rampe=rampe)
+    seite.kasten(m - halb - dick - 0.8, m + halb + dick + 0.8, y1, y1 + 3.8, 0, 2.8, maler, rampe)
+    seite.kasten(m - halb - dick - 1.4, m + halb + dick + 1.4, y0 - 2.8, y0, 0, 3.8, maler, rampe)
+    if laeden:
+        for v in (-1, 1):
+            seite._laden(m + v * (halb + dick + 0.4), y0, y1, v * laeden)
+
+
+def herberge_a() -> Haus:
+    """Herberge: Erdgeschoss aus Feldstein, darüber rötliches Fachwerk unter einem Krüppelwalmdach; großes Schild mit Bett und
+    Mond, erleuchtete Fenster mit roten Läden, Federbett auf dem Fensterbrett, Pferdetränke mit Anbindebalken"""
+    h = Haus("herberge_a", 83)
+    w = balken_rot
+    first, neigung = 140.0, 0.79
+    _walmdach(h, first, neigung, 112.0, ziegel_ruhig, w)
+    b = lambda seite, *a, **mehr: seite.balken(*a, rampe=RB, **mehr)
+    unter = lambda s: first - 3 - neigung * abs(s)
+    eg, og = {r: Seite(h, r, 78, w) for r in "nsow"}, {r: Seite(h, r, 82, w) for r in "nsow"}
+
+    for r in "nsow":
+        unten, oben = eg[r], og[r]
+        unten.flaeche(-78, 78, BODEN, 12, feldstein, "feldstein")
+        unten.kasten(-82, 82, 10.5, 14, 0, 4.0, w, RB, ohne="olrv")
+        for s in np.linspace(-72, 72, 8):
+            unten.kasten(s - 2.6, s + 2.6, 5.8, 10.5, 0, 5.0, w, RB, ohne="o")
+        oben.flaeche(-82, 82, 12, 74, kalkwand, "kalkstein")
+        b(oben, -82, 14, 82, 14, dick=7, tief=2.4)
+        b(oben, -82, 69.5, 82, 69.5, dick=6, tief=2.4)
+        b(oben, -76, 34, 76, 34, dick=4.6, tief=1.8)
+        for s in (-78.6, 78.6):
+            b(oben, s, 17.5, s, 66.5, dick=6.4, tief=2.8)
+
+    # ---- Vorderseite unten: Tür rechts wie im Original, zwei Fenster mit Läden
+    vorn = eg["n"]
+    _bogentuer(h, vorn, 29, 57, -56, -14, dick=5.6, stein=(rotstein, "sandstein"))
+    vorn.kasten(24, 62, BODEN, -56, 0, 13, rotstein, "sandstein", ohne="u")
+    for s in (-51, -9):
+        _gastfenster(vorn, s, 8.4, -28, -4, laeden=7.5, stein=True)
+    vorn.kasten(68.4, 69.6, -3, -1.8, 0, 8, eisen, "eisen")
+    vorn.kasten(66.6, 71.4, -13, -3, 3.6, 8.4, laterne, "lampe", ohne="ou")
+    vorn.kasten(66.0, 72.0, -3.6, -2.4, 3.0, 9.0, eisen, "eisen", ohne="")
+
+    # ---- Vorderseite oben: großes Schild zwischen zwei Fenstern
+    vorn = og["n"]
+    for s in (-66, -20, 20, 66):
+        b(vorn, s, 17.5, s, 66.5, dick=5.4, tief=2.4)
+    for s in (-43, 43):
+        _gastfenster(vorn, s, 9.0, 39.5, 62, laeden=8.0)
+    for x0, y0, x1, y1 in ((-62, 18, -24, 31.5), (-62, 31.5, -24, 18), (24, 18, 62, 31.5), (24, 31.5, 62, 18)):
+        b(vorn, x0, y0, x1, y1, dick=4.0, tief=1.5 if y0 < y1 else 1.6)
+    rund = [(0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)]
+    vorn.flaeche(-48.4, -37.6, 19.4, 30.2, rosette, "nachtschild", aus=2.0, umriss=rund, schatten=0.2)
+    for v in (-1, 1):
+        x0, x1 = sorted((v * 69, v * 75.5))
+        b(vorn, *((x0, 37, x1, 65) if v > 0 else (x0, 65, x1, 37)), dick=3.8, tief=1.5)
+    for s in (-10, 10):                                   # Bänder, an denen das Schild sitzt
+        vorn.kasten(s - 0.9, s + 0.9, 55, 66, 2.0, 4.6, eisen, "eisen")
+    vorn.kasten(-19, 19, 24, 57, 2.4, 5.4, w, RB, ohne="", vorn=(bettschild, "nachtschild"))
+    vorn.kasten(-20.5, 20.5, 57, 59.4, 2.0, 7.4, w, RB, ohne="")
+    # Federbett zum Lüften
+    vorn.kasten(35.5, 50.5, 23.5, 41.4, 3.4, 7.0, karo, "nachtschild", ohne="")
+
+    # ---- Giebel mit Schlafkammer
+    for r in "ns":
+        seite = Seite(h, r, 82, w)
+        halbe, oben = (first - 3 - 72) / neigung, 25.5
+        seite.flaeche(-halbe, halbe, 72, 117, kalkwand, "kalkstein", umriss=[(0.5 - oben / 2 / halbe, 0), (0.5 + oben / 2 / halbe, 0), (1, 1), (0, 1)])
+        b(seite, -42, 99, 42, 99, dick=4.8, tief=2.0)
+        for s in (-13, 13):
+            b(seite, s, 72.5, s, 96.6, dick=4.8, tief=2.2)
+        for v in (-1, 1):
+            b(seite, v * 34, 72.5, v * 34, 96.6, dick=4.8, tief=2.0)
+            x0, x1 = sorted((v * 38, v * 54))
+            b(seite, *((x0, 91, x1, 73) if v > 0 else (x0, 73, x1, 91)), dick=4.0, tief=1.5)
+        _gastfenster(seite, 0, 7.0, 77.5, 92.5, scheiben=(2, 2))
+
+    # ---- Seiten und Rückwand
+    for r in "ows":
+        unten, oben = eg[r], og[r]
+        for s in (-40, 40) if r != "s" else (-46,):
+            _gastfenster(unten, s, 7.6, -26, -5, stein=True)
+        for s in (-52, -16, 16, 52):
+            b(oben, s, 17.5, s, 66.5, dick=5.4, tief=2.2)
+        for s in (-34, 34):
+            _gastfenster(oben, s, 8.4, 39.5, 61)
+        for x0, y0, x1, y1 in ((-49, 18, -19, 31.5), (19, 31.5, 49, 18), (-75, 18, -56, 31.5), (56, 31.5, 75, 18), (-75, 37, -56, 66), (56, 66, 75, 37)):
+            b(oben, x0, y0, x1, y1, dick=4.0, tief=1.5)
+
+    # ---- Ausleger mit kleinem Schild für alle, die die Straße entlangkommen
+    vorn = eg["n"]
+    vorn.kasten(13.3, 14.7, 1.0, 2.6, 0, 24.5, eisen, "eisen", ohne="")
+    for aus in (7.0, 20.5):
+        vorn.kasten(13.5, 14.5, -2.2, 1.0, aus, aus + 1.2, eisen, "eisen", ohne="ou")
+    vorn.kasten(13.0, 15.0, -19, -2, 4.0, 24.0, bettschild, "nachtschild", ohne="")
+
+    # ---- Tränke und Anbindebalken
+    vorn.kasten(-68, -36, BODEN, -45, 9, 21, kalkquader, "feldstein", ohne="uo")
+    vorn.flaeche(-68, -36, -45, -44.9, kalkquader, "feldstein", aus=9)
+    x0, x1 = 36, 68
+    h.aussen([(x0, -46.5, -98), (x1, -46.5, -98), (x1, -46.5, -88), (x0, -46.5, -88)], (0, 1, 0), wasser, "nachtschild", schatten=0.2)
+    for s0, s1, a0, a1 in ((-68, -36, 19, 21), (-68, -36, 9, 11), (-68, -66, 11, 19), (-38, -36, 11, 19)):
+        vorn.kasten(s0, s1, -47, -44.8, a0, a1, kalkquader, "feldstein", ohne="u")
+    for s in (-28, 6):
+        vorn.kasten(s - 1.8, s + 1.8, BODEN, -31, 17.5, 21, w, RB, ohne="u")
+    vorn.kasten(-32, 10, -37.5, -34.5, 18, 20.6, w, RB, ohne="")
+
+    # Schornstein
+    h.quader((-34, 100, 20), (-18, 152, 34), feldstein, "feldstein", ohne="tu")
+    h.quader((-35.6, 152, 18.4), (-16.4, 155.4, 35.6), rotstein, "sandstein")
+    return h
+
+
+HAEUSER = {"herberge_a": herberge_a, "taverne_a": taverne_a, "tempel_a": tempel_a, "buergerhaus_f": buergerhaus_f, "buergerhaus_e": buergerhaus_e, "buergerhaus_a": buergerhaus_a, "buergerhaus_b": buergerhaus_b, "buergerhaus_c": buergerhaus_c, "buergerhaus_d": buergerhaus_d}
 
 
 def main():
