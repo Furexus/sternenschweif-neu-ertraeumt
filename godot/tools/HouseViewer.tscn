@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3]
+[gd_scene load_steps=84 format=3]
 
 [ext_resource type="Script" path="res://tools/house_viewer.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_a.obj" id="2"]
@@ -65,10 +65,36 @@
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zelt_a.obj" id="g21"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zelt_b.obj" id="g22"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zeltgeruest_a.obj" id="g23"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/sumpfbaum_a.obj" id="s0"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/sumpfbaum_b.obj" id="s1"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/sumpfbaum_c.obj" id="s2"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/wurzelstock_a.obj" id="s3"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/wurzelstock_b.obj" id="s4"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/hecke_a.obj" id="s5"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/hecke_b.obj" id="s6"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/hecke_c.obj" id="s7"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/steg_a.obj" id="s8"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/steg_ecke.obj" id="s9"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/steg_abzweig.obj" id="s10"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/steg_offen.obj" id="s11"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/erdhuegel_a.obj" id="s12"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ruinenmauer_a.obj" id="s13"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ruinenmauer_b.obj" id="s14"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ruinenmauer_c.obj" id="s15"]
 
 [node name="HouseViewer" type="Node"]
 script = ExtResource("1")
 houses = Dictionary[String, Array]({
+"N_FLOOR7": [ExtResource("s8")],
+"N_FLOO10": [ExtResource("s9")],
+"N_FLOO11": [ExtResource("s10")],
+"N_FLOOR9": [ExtResource("s11")],
+"N_REPT": [ExtResource("s12")],
+"N_FLOO12": [ExtResource("s0"), ExtResource("s1"), ExtResource("s2")],
+"N_FLOO13": [ExtResource("s3"), ExtResource("s4")],
+"N_HEDGE": [ExtResource("s5"), ExtResource("s6"), ExtResource("s7")],
+"N_WALL1": [ExtResource("s13"), ExtResource("s15"), ExtResource("s14"), ExtResource("s13")],
+"N_TREE": [ExtResource("n5"), ExtResource("n6"), ExtResource("n8"), ExtResource("n9")],
 "CITYWALL": [ExtResource("g15"), ExtResource("g15"), ExtResource("g16"), ExtResource("g15"), ExtResource("g17")],
 "PALISADE": [ExtResource("g11"), ExtResource("g12"), ExtResource("g13")],
 "FENCE": [ExtResource("g20")],
@@ -123,6 +149,18 @@ grounds = Dictionary[String, String]({
 "TREE2": "erde",
 "TREE3": "gras",
 "BUSH": "erde",
+"N_FLOOR1": "lehm",
+"N_FLOOR3": "gras",
+"N_FLOOR5": "sumpf",
+"N_FLOOR6": "laub",
+"N_FLOOR7": "sumpf",
+"N_FLOOR9": "sumpf",
+"N_FLOO10": "sumpf",
+"N_FLOO11": "sumpf",
+"N_FLOO12": "sumpf",
+"N_FLOO13": "sumpf",
+"N_TREE": "gras",
+"N_REPT": "gras",
 "FENCE": "erde",
 "FENCE2": "erde",
 "MANURE": "erde",
@@ -137,7 +175,7 @@ kept_parts = Dictionary[String, PackedStringArray]({
 "BARRIER2": PackedStringArray("barrier1_raw__cut", "barrier2_raw__cut"),
 "TREE3": PackedStringArray("hensger_raw__cut")
 })
-edge_models = PackedStringArray("CITYWALL", "PALISADE")
+edge_models = PackedStringArray("CITYWALL", "PALISADE", "N_HEDGE", "N_WALL1")
 
 [node name="Hint" type="CanvasLayer" parent="."]
 layer = 100

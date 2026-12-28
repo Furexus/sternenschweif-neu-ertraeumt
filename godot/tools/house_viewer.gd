@@ -22,10 +22,10 @@ const SHOW_NAMES := ["alle neu", "jedes zweite neu", "alle original"]   # NO_TRA
 ## Modelle aus Stücken je Feldkante (Mauer, Palisade): das eigene Stück steht vorn (-z) und kommt an jede Kante, die man sieht
 @export var edge_models: PackedStringArray = []
 ## Städte für die Taste K
-@export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK", "TJOLMAR", "FINSTER"]
+@export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK", "TJOLMAR", "FINSTER", "NATURE"]
 @export var show_houses := Show.EVERY_SECOND
 
-const GROUND_NAMES := ["erde", "pflaster", "gras", "wasser"]   # NO_TRANSLATE
+const GROUND_NAMES := ["erde", "pflaster", "gras", "sumpf", "lehm", "laub", "wasser"]   # NO_TRANSLATE
 ## Boden wie die meisten Nachbarfelder (`grounds`)
 const AROUND := "umgebung"   # NO_TRANSLATE
 const NATURE_DIR := "res://assets/eigen/nature/"
@@ -34,7 +34,7 @@ const HALF := 86.0
 const GROUND_FIELDS := 4
 ## Saum: Tiefe in Einheiten, Zeile in saeume.png je Bodenart; Gras ragt auf alles, Erde und Pflaster nur aufs Wasser
 const SEAM_DEPTH := 56.0 / 294.0 * 172.0
-const SEAM_ROWS := {"gras": 0, "erde": 1, "pflaster": 2}
+const SEAM_ROWS := {"gras": 0, "erde": 1, "pflaster": 2, "sumpf": 3, "laub": 1, "lehm": 1}
 const SIDES: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
 
 static var _ground_materials := {}
@@ -138,7 +138,7 @@ func _furnish(own: Node3D, tile: MeshInstance3D, model: String, at: Vector2i) ->
 	_add_mesh(floor_node, _ground_mesh(at), _ground_material(ground))
 	for side in 4:
 		var next := _ground_at(loader, at + SIDES[side])
-		if next == ground or not SEAM_ROWS.has(next) or (next != "gras" and ground != "wasser"):
+		if next == ground or not SEAM_ROWS.has(next) or (next not in ["gras", "sumpf"] and ground != "wasser") or (next == "sumpf" and ground == "gras"):
 			continue
 		var seam := _add_mesh(floor_node, _seam_mesh(SEAM_ROWS[next], posmod((at.x if side % 2 == 0 else at.y) + side * 3, GROUND_FIELDS)), _ground_material("saeume"))
 		seam.rotation.y = -side * PI / 2.0
@@ -200,7 +200,7 @@ static func _ground_mesh(at: Vector2i) -> Mesh:
 static func _seam_mesh(row: int, part: int) -> Mesh:
 	var key := "%d/%d" % [row, part]
 	if not _meshes.has(key):
-		var strip := Rect2(part / float(GROUND_FIELDS), row / 3.0 + 0.002, 1.0 / GROUND_FIELDS, 1.0 / 3.0 - 0.004)
+		var strip := Rect2(part / float(GROUND_FIELDS), row / 4.0 + 0.002, 1.0 / GROUND_FIELDS, 1.0 / 4.0 - 0.004)
 		var mesh := _quad(Rect2(-HALF, -HALF, 2 * HALF, SEAM_DEPTH), strip)
 		# kleiner Absatz an der Feldkante: der Saum liegt etwas über dem Boden
 		_meshes[key] = _quad(Rect2(-HALF, -HALF, 2 * HALF, 0), Rect2(strip.position, Vector2(strip.size.x, 0.03)), -62.0, mesh)

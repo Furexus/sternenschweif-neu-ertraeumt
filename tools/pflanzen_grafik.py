@@ -36,10 +36,14 @@ LAUB = {
     "hasel": ("12180a 1c250f 2a3616 3c4a1e 51622a 6b7c3a 88964e", "rund", 8.0, 130, None),
     "rose": ("121a0c 1c2812 2a3a1a 3a4e24 4e6430 667c40 829456", "spitz", 5.5, 140, (("8a3a4a", "b86474", "d898a0", "ecc8c4"), 9, 2.8)),
     "holunder": ("141c0c 202b12 2f3e1a 425424 586c30 728540 8f9e56", "spitz", 7.5, 135, (("a09c78", "c0bc98", "dcd8b8", "eeead0"), 6, 4.2)),
+    "hecke": ("0c160c 13210f 1c3014 28401c 375426 4c6a32 668444", "spitz", 7.5, 150, None),
+    "flechte": ("141c14 1e2a1c 2a3a26 3a4c32 4e6240 667a50 829464", "flechte", 0, 0, None),
     "ginster": ("161c0c 222b11 313e17 445220 5a682a 74823a 909c50", "nadel", 7.0, 150, (("8a6a10", "b48e1c", "d8b434", "ecd468"), 26, 1.7)),
 }
 NADELN = "0a120e 121e16 1b2e20 28402a 375436 4a6a44 648457".split()
 FARN = "18200a 263210 384818 4e6222 688030 88a044 a8ba60".split()
+
+MOOSFARN = "121c0e 1c2c14 293f1d 385428 4a6a34 608244 7c9a5a".split()
 
 
 def _palette(text) -> np.ndarray:
@@ -133,13 +137,33 @@ def wedel(nr: int) -> np.ndarray:
     return bild
 
 
+def flechte(nr: int) -> np.ndarray:
+    """Hängende Moosbärte (Ansatz oben)"""
+    n = BUESCHEL
+    rng = np.random.default_rng(500 + nr)
+    bild = np.zeros((n, n), int)
+    x = 3.0
+    while x < n - 3:
+        lang = n * (0.22 + 0.70 * rng.random() * (1 - 0.5 * abs(2 * x / n - 1)))
+        dick, schwung = rng.uniform(1.2, 2.8), rng.normal(0, 2.0)
+        for y in range(int(lang)):
+            t = y / lang
+            m, r = x + schwung * np.sin(t * 2.4), dick * (1 - t) ** 0.5
+            ton = int(np.clip(4.4 - 2.4 * t + rng.normal(0, 0.7), 1, 6))
+            bild[y, max(0, int(m - r)):min(n, int(m + r) + 1)] = ton
+        x += dick + rng.uniform(0.6, 3.4)
+    return bild
+
+
 def bogen(art: str) -> Image.Image:
     """Alle Büschel einer Art: Spalten = Formen, Zeilen = Helligkeit; darunter ein undurchsichtiger dunkler Streifen für die Kerne"""
     n = BUESCHEL
     if art == "fichte":
         farben, tupfen, bilder = _palette(NADELN), None, [zweig(k) for k in range(FORMEN)]
-    elif art == "farn":
-        farben, tupfen, bilder = _palette(FARN), None, [wedel(k) for k in range(FORMEN)]
+    elif art in ("farn", "moosfarn"):
+        farben, tupfen, bilder = _palette(FARN if art == "farn" else MOOSFARN), None, [wedel(k) for k in range(FORMEN)]
+    elif art == "flechte":
+        farben, tupfen, bilder = _palette(LAUB[art][0]), None, [flechte(k) for k in range(FORMEN)]
     else:
         farben, tupfen, bilder = _palette(LAUB[art][0]), LAUB[art][4], [bueschel(art, k) for k in range(FORMEN)]
     alle = np.zeros((n * (STUFEN + 1), n * FORMEN, 4), np.uint8)
@@ -156,7 +180,7 @@ def bogen(art: str) -> Image.Image:
     # Kern: dicht gedrängte dunkle Blätter
     kern = np.zeros((n, n * FORMEN), int)
     rng = np.random.default_rng(9)
-    form, lang = ("nadel", 7.0) if art in ("fichte", "farn") else (LAUB[art][1], LAUB[art][2])
+    form, lang = ("nadel", 7.0) if art in ("fichte", "farn", "moosfarn", "flechte") else (LAUB[art][1], LAUB[art][2])
     for k in range(1500):
         _blatt(kern, rng.uniform(0, n * FORMEN), rng.uniform(0, n), rng.random() * 6.3, lang, form, int(rng.integers(1, 3)), rng)
     alle[STUFEN * n:] = np.dstack([farben[np.clip(kern - 1, 0, 2)], np.full(kern.shape, 255)])
@@ -167,6 +191,8 @@ RINDEN = {   # Vorlage, Farbreihe, Breite der Vorlage in Einheiten
     "braun": ("rinde", "1a100a 281a10 382518 4a3220 5c402a 705036 866446 9c7a5a"),
     "rotbraun": ("rinde", "1c0e08 2c160e 402014 542c1c 683a26 7e4c32 946244 aa7a5a"),
     "grau": ("rinde_hell", "1c1814 2a241e 3a332b 4c443a 5e554a 72685c 887e70 9e9486"),
+    "moor": ("rinde", "14130f 1f1d18 2c2a22 3b382e 4c483b 5f5a4a 746e5b 8b846e"),
+    "wurzel": ("rinde", "140a07 20110b 301a11 422619 563423 6c442f 82563e 987052"),
     "birke": ("rinde_glatt", "1a1614 38322c 6e675c a09888 b8b09e ccc4b2 dcd6c6 ece8da"),
 }
 
@@ -479,7 +505,91 @@ def busch_farn():
     return p
 
 
+# ---- Sumpf
+
+def _kahler_baum(name, saat, stamm, aeste, bart=9):
+    """Abgestorbener Baum: krummer Stamm und verdrehte Äste, daran hängen Moosbärte"""
+    p = Pflanze(name, "flechte", "moor", saat)
+    p.rohr([(0, BODEN - 1, 0), (0, BODEN + 6, 0), *stamm], [15.0, 10.5, *np.linspace(9.0, 5.0, len(stamm))], 8, 0.7)
+    for gabel, *weg in aeste:
+        start = np.array(stamm[gabel], float)
+        punkte = [start, *[np.array(q, float) for q in weg]]
+        dick = (6.2, 5.6, 4.8, 4.4)[min(gabel, 3)]
+        p.rohr(punkte, np.linspace(dick, 0.5, len(punkte)), 6)
+        for a, b in zip(punkte, punkte[1:]):
+            for t in (0.35, 0.8):
+                m, quer = a + (b - a) * t, (b - a) * (1, 0, 1)
+                if np.linalg.norm(quer) < 4 or p.rng.random() > bart / 10:
+                    continue
+                quer = _norm(quer)
+                g = p.rng.uniform(9, 15)
+                p.karte(m - (0, g * 0.95, 0), quer * g * 0.8, np.array([0, g, 0]), _norm(np.cross(quer, (0, 1, 0)) + (0, 0.6, 0)), int(p.rng.integers(1, 4)))
+    return p
+
+
+def sumpfbaum_a():
+    return _kahler_baum("sumpfbaum_a", 41, [(7, -36, 2), (2, -10, -3), (-9, 12, 2), (-6, 32, 6)], [
+        (3, (-2, 50, 4), (-13, 62, 0), (-10, 74, -6)), (3, (10, 42, 12), (22, 40, 18), (28, 52, 16)),
+        (2, (-28, 20, -4), (-44, 14, -10), (-60, 22, -8), (-68, 34, -14)), (1, (22, 2, -8), (40, 4, -14), (52, 18, -12), (66, 14, -20)),
+        (2, (-6, 24, -22), (-14, 26, -42), (-8, 38, -54)), (1, (6, 0, 20), (0, 8, 40), (8, 22, 54))])
+
+
+def sumpfbaum_b():
+    """Gabelt sich dicht über dem Boden"""
+    return _kahler_baum("sumpfbaum_b", 42, [(-4, -40, -2), (-12, -14, 3), (-24, 10, 4), (-30, 34, -2)], [
+        (3, (-26, 52, -8), (-36, 66, -10)), (3, (-46, 40, 4), (-60, 34, 12), (-66, 46, 16)),
+        (0, (18, -18, -6), (30, 8, -4), (28, 34, -10), (40, 54, -8), (36, 70, -14)), (0, (12, -20, 14), (22, -4, 34), (18, 16, 48)),
+        (2, (-20, 20, -24), (-28, 18, -44), (-24, 30, -58)), (1, (-34, -6, 18), (-46, 2, 36))], 10)
+
+
+def sumpfbaum_c():
+    """Abgebrochener Stumpf mit wenigen Ästen"""
+    return _kahler_baum("sumpfbaum_c", 43, [(4, -38, 0), (0, -16, 4), (5, 4, 6)], [
+        (2, (4, 14, 4), (0, 22, 8)), (2, (10, 12, 10), (14, 26, 12)), (1, (-22, -4, 0), (-38, 0, -8), (-44, 14, -6), (-58, 18, -14)), (0, (24, -24, -10), (44, -22, -22), (56, -10, -24)),
+        (1, (6, -6, 26), (2, 0, 44))], 10)
+
+
+def _wurzelstock(name, saat, zahl, halb):
+    """Wurzelwerk, das aus dem Moor ragt, darauf Farn- und Grasbüschel"""
+    p = Pflanze(name, "moosfarn", "wurzel", saat)
+    rng = p.rng
+    for k in range(zahl):
+        a = 2 * np.pi * k / zahl + rng.normal(0, 0.2)
+        d, q = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)])
+        weit, hoch = halb * rng.uniform(0.5, 1.2), rng.uniform(9, 27)
+        s = rng.normal(0, 11)
+        p.rohr([(0, BODEN + 15, 0), d * weit * 0.3 + (0, BODEN + hoch, 0), d * weit * 0.65 + q * s + (0, BODEN + hoch * 0.75, 0), d * weit * 0.85 + q * s * 1.5 + (0, BODEN + 7, 0), d * weit + q * s * 2 + (0, BODEN - 2, 0)],
+            np.array([6.5, 5.4, 4.3, 3.2, 2.0]) * rng.uniform(0.7, 1.1), 6)
+    p.rohr([(0, BODEN - 1, 0), (1, BODEN + 18, 0), (-2, BODEN + 33, 2)], [11, 9, 6.5], 8, 0.5)
+    for nr in range(22):                                  # Farn oben und zwischen den Wurzeln
+        a = rng.random() * 6.3
+        d = np.array([np.cos(a), 0, np.sin(a)])
+        g = rng.uniform(8, 13)
+        ort = d * rng.uniform(2, 12) + (0, BODEN + 26 + g * 0.6, 0) if nr < 8 else d * rng.uniform(16, 40) + (0, BODEN + g * 0.8, 0)
+        p.karte(ort, np.array([-d[2], 0, d[0]]) * g * 0.7, _norm(d * 0.7 + (0, 1, 0)) * g, _norm(d * 0.4 + (0, 1, 0)), int(rng.integers(1, 4)))
+    return p
+
+
+def _hecke(name, saat):
+    """Undurchdringliches Gestrüpp an einer Feldkante (vorn, -z), mannshoch; dahinter ist nichts"""
+    p = Pflanze(name, "hecke", "moor", saat)
+    rng = p.rng
+    ballen = []
+    for reihe, (y, r) in enumerate(((-37, 27), (0, 27), (36, 25))):
+        for k in range(4):
+            x = -61.5 + k * 41 + (reihe % 2) * 6 - 3 + rng.normal(0, 3)
+            ballen.append((x, y + rng.normal(0, 4), -64 + rng.normal(0, 3), r * rng.uniform(0.9, 1.08), 1.0))
+    for k in range(6):                                    # Stämmchen
+        x = -72 + k * 29 + rng.normal(0, 5)
+        p.rohr([(x, BODEN - 1, -74), (x + rng.normal(0, 7), -30, -80), (x + rng.normal(0, 12), 4, -68)], [3.0, 2.2, 1.0], 5)
+    p.krone(ballen, (0, -30, 60), 15.5, 14, 0.86)
+    return p
+
+
 ALLE = {
+    "sumpfbaum_a": sumpfbaum_a, "sumpfbaum_b": sumpfbaum_b, "sumpfbaum_c": sumpfbaum_c,
+    "wurzelstock_a": lambda: _wurzelstock("wurzelstock_a", 44, 13, 56), "wurzelstock_b": lambda: _wurzelstock("wurzelstock_b", 45, 11, 50),
+    "hecke_a": lambda: _hecke("hecke_a", 46), "hecke_b": lambda: _hecke("hecke_b", 47), "hecke_c": lambda: _hecke("hecke_c", 48),
     "baum_linde": lambda: _linde("baum_linde", "linde", "braun", 1), "baum_eiche": lambda: _eiche("baum_eiche", "eiche", "braun", 2),
     "baum_birke": lambda: _birke("baum_birke", "birke", "birke", 3), "baum_fichte": lambda: _fichte("baum_fichte", "fichte", "rotbraun", 4),
     "baum_apfel": lambda: _apfel("baum_apfel", "apfel", "grau", 5),

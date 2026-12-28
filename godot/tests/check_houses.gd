@@ -11,8 +11,8 @@ extends Node
 const NEEDS_RENDERING := true
 const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a", "waffen_a", "schmied_a", "heiler_a", "wache_a", "tor_a", "bordell_a", "patrizier_a", "magistrat_a", "burg_a", "burg_b", "muehle_a", "zwerg_a", "zwerg_b", "zwerg_c"]
 ## Mauern, Zäune, Felsen … (`tools/haeuser_gelaende.py`); die Berge sind Kulisse und dürfen über das Feld ragen
-const SCENERY := ["beet_a", "berg_a", "berg_b", "berg_ecke", "boje_a", "boje_b", "bruecke_a", "brunnen_a", "fels_a", "fels_b", "mist_a", "palisade_a", "palisade_b", "palisade_c", "sperrmauer_a", "stadtmauer_a", "stadtmauer_b", "stadtmauer_c", "wassergitter_a", "wegweiser_a", "zaun_a", "zelt_a", "zelt_b", "zeltgeruest_a"]
-const PLANTS := ["baum_linde", "baum_eiche", "baum_birke", "baum_fichte", "baum_apfel", "herbst_ahorn", "herbst_eiche", "herbst_birke", "herbst_buche", "herbst_kastanie", "busch_hasel", "busch_rose", "busch_holunder", "busch_ginster", "busch_farn"]
+const SCENERY := ["steg_a", "steg_ecke", "steg_abzweig", "steg_offen", "erdhuegel_a", "ruinenmauer_a", "ruinenmauer_b", "ruinenmauer_c", "beet_a", "berg_a", "berg_b", "berg_ecke", "boje_a", "boje_b", "bruecke_a", "brunnen_a", "fels_a", "fels_b", "mist_a", "palisade_a", "palisade_b", "palisade_c", "sperrmauer_a", "stadtmauer_a", "stadtmauer_b", "stadtmauer_c", "wassergitter_a", "wegweiser_a", "zaun_a", "zelt_a", "zelt_b", "zeltgeruest_a"]
+const PLANTS := ["sumpfbaum_a", "sumpfbaum_b", "sumpfbaum_c", "wurzelstock_a", "wurzelstock_b", "hecke_a", "hecke_b", "hecke_c", "baum_linde", "baum_eiche", "baum_birke", "baum_fichte", "baum_apfel", "herbst_ahorn", "herbst_eiche", "herbst_birke", "herbst_buche", "herbst_kastanie", "busch_hasel", "busch_rose", "busch_holunder", "busch_ginster", "busch_farn"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
@@ -32,6 +32,8 @@ const VIEWS: Array[Array] = [["KVIRASIM", Vector2i(11, 10), 2], ["KVIRASIM", Vec
 	["LOWANGEN", Vector2i(5, 17), 3], ["LOWANGEN", Vector2i(7, 17), 3], ["LOWANGEN", Vector2i(25, 8), 0], ["TIEFHUS", Vector2i(29, 18), 1]]
 
 var _errors := 0
+## Erste Nummer der Bilder zu `--at=` (`--first=`), für mehrere Läufe gleichzeitig
+var _first := 0
 
 
 func _ready() -> void:
@@ -43,6 +45,8 @@ func _ready() -> void:
 			houses = argument.trim_prefix("--houses=").split(",")
 		elif argument.begins_with("--views="):
 			views = Array(argument.trim_prefix("--views=").split(",")).filter(func(text: String) -> bool: return text.is_valid_int()).map(func(text: String) -> Array: return VIEWS[int(text)])
+		elif argument.begins_with("--first="):
+			_first = int(argument.trim_prefix("--first="))
 		elif argument.begins_with("--at="):
 			for text in argument.trim_prefix("--at=").split(","):
 				var parts := text.split(":")
@@ -123,7 +127,7 @@ func _game(views: Array) -> void:
 	_expect(houses > 30, "Häuser in Kvirasim gefunden: %d" % houses)
 	for view: Array in views:
 		var number := VIEWS.find(view)
-		var label := str(number) if number >= 0 else "at%d" % (views.slice(0, views.find(view)).filter(func(other: Array) -> bool: return other not in VIEWS).size())
+		var label := str(number) if number >= 0 else "at%d" % (_first + views.slice(0, views.find(view)).filter(func(other: Array) -> bool: return other not in VIEWS).size())
 		SceneRouter.change_mode(&"exploration", {"map": view[0], "field": view[1], "facing": view[2]})
 		await _frames(8)
 		for which: int in [HouseViewer.Show.ALL, HouseViewer.Show.ORIGINAL]:

@@ -1,4 +1,4 @@
-"""Eigene Bodentexturen (Erde, Pflaster, Gras, Wasser) und Säume dazwischen nach godot/assets/eigen/nature/.
+"""Eigene Bodentexturen (Erde, Pflaster, Gras, Moosboden, Lehm, Laub, Wasser) und Säume dazwischen nach godot/assets/eigen/nature/.
 
 Jede Bodentextur reicht über 4 x 4 Felder und ist kachelbar: Fotovorlage (CC0, zwei Felder breit), darüber weiche große Flecken und
 gemalte Einzelheiten (Grasbüschel, Kiesel, Halme), damit sich nichts sichtbar wiederholt; am Ende wenige feste Farben.
@@ -136,6 +136,82 @@ def gras() -> np.ndarray:
     return farbe
 
 
+MOOS = _hex("0e1c0e 142614 1c321a 264022 32502a 446434 5c7a40")
+
+
+def sumpf() -> np.ndarray:
+    """Moosboden mit dunklen nassen Stellen, Grasbüscheln und einzelnen hellen Moospolstern"""
+    rng = np.random.default_rng(71)
+    wert = 0.36 + 0.09 * helligkeit(foto("gras")) + 0.34 * (flecken(6, 72) - 0.5) + 0.22 * (flecken(21, 73) - 0.5)
+    farbe = einfaerben(wert, (10, 24, 14), (86, 116, 56))
+    schlamm = np.clip((flecken(8, 74) - 0.56) * 6, 0, 1)[..., None] * 0.8
+    farbe = farbe * (1 - schlamm) + einfaerben(wert + 0.05 * helligkeit(foto("erde")), (22, 20, 14), (92, 76, 50)) * schlamm
+    lache = flecken(8, 74) + 0.12 * flecken(40, 75)       # Pfützen in der Mitte der Schlammstellen
+    farbe[lache > 0.80] = einfaerben(0.3 + 0.5 * (flecken(30, 76) - 0.3), (20, 32, 36), (74, 98, 98))[lache > 0.80]
+    farbe[(lache > 0.785) & (lache <= 0.80)] *= 0.55
+    for _ in range(4200):
+        y, x = rng.integers(0, N, 2)
+        if schlamm[y, x, 0] < 0.35:
+            grasbueschel(farbe, y, x, rng, MOOS[:6] if rng.random() < 0.8 else MOOS[1:], 3, int(rng.integers(6, 13)))
+    return farbe
+
+
+def lehm() -> np.ndarray:
+    """Trockener Lehm, in Schollen gerissen"""
+    rng = np.random.default_rng(81)
+    wert = 0.46 + 0.08 * helligkeit(foto("erde")) + 0.24 * (flecken(5, 82) - 0.5) + 0.12 * (flecken(23, 83) - 0.5)
+    yy, xx = np.mgrid[0:N, 0:N].astype(float)
+    yy += 26 * (flecken(20, 84) - 0.5) + 12 * (flecken(60, 85) - 0.5)
+    xx += 26 * (flecken(20, 86) - 0.5) + 12 * (flecken(60, 87) - 0.5)
+    k = 17                                                # Schollen: nächster und zweitnächster Punkt im verschobenen Raster
+    punkte = rng.uniform(0.12, 0.88, (k, k, 2))
+    ton = rng.uniform(-0.06, 0.06, (k, k))
+    zelle = N / k
+    iy, ix = np.floor(yy / zelle).astype(int), np.floor(xx / zelle).astype(int)
+    d1, d2, nr = np.full((N, N), 1e9), np.full((N, N), 1e9), np.zeros((N, N))
+    oben = np.zeros((N, N))
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            j, i = iy + dy, ix + dx
+            p = punkte[j % k, i % k]
+            ay, ax = yy - (j + p[..., 0]) * zelle, xx - (i + p[..., 1]) * zelle
+            d = np.hypot(ay, ax)
+            naeher = d < d1
+            d2 = np.where(naeher, d1, np.minimum(d2, d))
+            nr, oben, d1 = np.where(naeher, ton[j % k, i % k], nr), np.where(naeher, -(ay + ax), oben), np.where(naeher, d, d1)
+    rand = d2 - d1
+    farbe = einfaerben(wert + nr + 0.0016 * oben, (54, 24, 14), (168, 104, 70))
+    farbe[(rand > 4.0) & (rand < 8.0) & (oben > 0)] *= 1.12
+    farbe[rand < 4.0] = (54, 26, 18)
+    farbe[rand < 2.0] = (34, 16, 12)
+    gruen = flecken(9, 88)
+    for _ in range(700):
+        y, x = rng.integers(0, N, 2)
+        if gruen[y, x] > 0.60:
+            grasbueschel(farbe, y, x, rng, GRUEN[:6], int(rng.integers(3, 8)), int(rng.integers(5, 11)))
+    return farbe
+
+
+def laub() -> np.ndarray:
+    """Dunkler Waldboden unter altem Laub"""
+    rng = np.random.default_rng(91)
+    farbe = einfaerben(0.34 + 0.12 * helligkeit(foto("erde")) + 0.25 * (flecken(6, 92) - 0.5), (26, 13, 9), (108, 62, 40))
+    toene = np.array([(74, 36, 20), (88, 46, 24), (102, 58, 28), (64, 30, 22), (112, 72, 34), (52, 28, 16)], float)
+    dicht = flecken(9, 93)
+    yy, xx = np.mgrid[-11:12, -11:12]
+    for _ in range(6500):
+        y, x = rng.integers(0, N, 2)
+        if rng.random() > 0.35 + dicht[y, x]:
+            continue
+        w, l = rng.random() * 6.3, rng.uniform(5.0, 9.5)
+        u, v = xx * np.cos(w) + yy * np.sin(w), -xx * np.sin(w) + yy * np.cos(w)
+        da = np.abs(v + 0.10 * u * u / l) < l * rng.uniform(0.36, 0.6) * np.clip(1 - np.abs(u / l) ** 1.7, 0, 1) * (1 + 0.22 * np.sin(u * 1.9))   # gebogen, Rand gebuchtet
+        stempel(farbe, y + 1, x + 1, da, np.array([26, 13, 9.0]))
+        t = toene[rng.integers(6)] * rng.uniform(0.8, 1.1)
+        stempel(farbe, y, x, da, np.where((np.abs(v) < 0.5)[..., None], t * 0.72, np.where((v < 0)[..., None], t * 1.1, t)))
+    return farbe
+
+
 def wellen() -> Image.Image:
     """Zwei Wellenbilder (rot, grün) für den Wasser-Shader, der sie gegeneinander verschiebt und in feste Blautöne umsetzt"""
     a = 1 - 2 * np.abs(flecken(10, 31, 2) - 0.5)          # Kämme, wo das Rauschen die Mitte kreuzt
@@ -149,14 +225,14 @@ SAUM = 56                # Höhe eines Saumstreifens in Texeln (33 Einheiten); o
 
 
 def saeume(boeden) -> Image.Image:
-    """Je Zeile ein Streifen, vier Felder lang: Gras, Erde, Pflasterkante"""
+    """Je Zeile ein Streifen, vier Felder lang: Gras, Erde, Pflasterkante, Sumpf"""
     rng = np.random.default_rng(41)
-    alle = np.zeros((SAUM * 3, N, 4), np.uint8)
+    alle = np.zeros((SAUM * 4, N, 4), np.uint8)
     x = np.arange(N)
     def rand(saat, teile):
         return flecken(teile, saat)[0]
     # Gras: Boden mit weichem Rand, davor Büschel
-    for zeile, (name, tief) in enumerate((("gras", 10), ("erde", 14))):
+    for zeile, name, tief in ((0, "gras", 10), (1, "erde", 14), (3, "sumpf", 10)):
         grenze = tief + 16 * (rand(50 + zeile, 16) - 0.4) + 8 * (rand(60 + zeile, 60) - 0.5)
         yy = np.arange(SAUM)[:, None]
         da = yy < np.maximum(grenze, 2)[None]
@@ -182,7 +258,7 @@ def saeume(boeden) -> Image.Image:
                 y0 = max(0, int(grenze[px] - rng.uniform(2, 8)))
                 ys, xs = np.nonzero(maske)
                 ok = ys + y0 < SAUM
-                ton = WIESE[np.clip(1 + t[ys[ok], xs[ok]] * 4 + rng.normal(0, 0.6), 0, 6).astype(int)]
+                ton = (MOOS if name == "sumpf" else WIESE)[np.clip(1 + t[ys[ok], xs[ok]] * 4 + rng.normal(0, 0.6), 0, 6).astype(int)]
                 farbe[ys[ok] + y0, (xs[ok] + px) % N] = ton
                 da[ys[ok] + y0, (xs[ok] + px) % N] = True
         alle[zeile * SAUM:(zeile + 1) * SAUM] = np.dstack([np.clip(farbe, 0, 255), da * 255])
@@ -200,13 +276,13 @@ def saeume(boeden) -> Image.Image:
         f[(yy > h - 3) | (xx > b - a - 3)] *= 0.62
         f[xx < 1] *= 0.4
         alle[y0:y0 + h, a:b] = np.dstack([np.clip(f, 0, 255), np.full((h, b - a), 255)])
-    rgb = reduzieren(alle[..., :3].astype(float), 40)
+    rgb = reduzieren(alle[..., :3].astype(float), 48)
     return Image.fromarray(np.dstack([np.asarray(rgb), alle[..., 3]]))
 
 
 def main():
     ZIEL.mkdir(parents=True, exist_ok=True)
-    boeden = {"erde": erde(), "pflaster": pflaster(), "gras": gras()}
+    boeden = {"erde": erde(), "pflaster": pflaster(), "gras": gras(), "sumpf": sumpf(), "lehm": lehm(), "laub": laub()}
     for name, farbe in boeden.items():
         reduzieren(farbe, 28).quantize(32).save(ZIEL / f"boden_{name}.png", optimize=True)
         print(name, farbe.mean((0, 1)).round())

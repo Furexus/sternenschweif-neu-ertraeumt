@@ -1,5 +1,5 @@
 """Eigene Kulissen im Freien: Stadtmauer, Palisade, Zaun, Beet, Felsen, Misthaufen, Brunnen, Brücke, Wassergitter, Netzbojen,
-Marktzelt, Wegweiser und die Berge um Finsterkoppen.
+Marktzelt, Wegweiser, die Berge um Finsterkoppen sowie Stege, Erdhügel und Ruinenmauern im Sumpf.
 
 Bausteine und Maler wie in haeuser_grafik.py; aufgerufen wird alles von dort:
 
@@ -674,5 +674,187 @@ def wegweiser_a() -> Haus:
     return h
 
 
+# ---- Sumpf
+
+bohle = holz((32, 13, 9), (126, 66, 44), (46, 60, 30), 0.80, 0.10, 0.34)
+S = (bohle, "steg")
+ruinenmauer = mauerfoto("quadermauer", 172, (58, 72, 64), 0.95)
+R = (ruinenmauer, "ruine")
+
+
+def moosbart(f, orte, rng):
+    """Herabhängendes Moos"""
+    return gras(f, orte, rng)[::-1]
+
+
+def _bohlen(h: Haus, von, bis, quer, laengs_z, rng):
+    """Bohlenbelag: Bretter quer zur Laufrichtung, von `von` bis `bis`"""
+    n = max(1, round((bis - von) / 12.3))
+    breit = (bis - von) / n
+    for k in range(n):
+        a, b = von + k * breit + 0.5, von + (k + 1) * breit - 0.5
+        l, r = quer[0] - rng.uniform(0, 4) * (quer[0] > -80), quer[1] + rng.uniform(0, 4) * (quer[1] < 80)
+        oben = BODEN + float(rng.uniform(3.0, 4.2))
+        if laengs_z:
+            h.quader((l, BODEN + 0.3, a), (r, oben, b), *S, ohne="u")
+        else:
+            h.quader((a, BODEN + 0.3, l), (b, oben, r), *S, ohne="u")
+
+
+def _handlauf(h: Haus, strecken, rng):
+    """Geländer aus krummen Stangen zwischen Pfosten, daran Moos; Strecken: ((x, z), (x, z))"""
+    for p, q in strecken:
+        p, q = np.array(p, float), np.array(q, float)
+        lang = np.linalg.norm(q - p)
+        d = (q - p) / lang
+        n = max(1, round(lang / 52))
+        orte = [p + (q - p) * k / n for k in range(n + 1)]
+        am_rand = lambda o: max(abs(o[0]), abs(o[1])) > 85
+        for k, o in enumerate(orte):
+            if am_rand(o) and k:                          # den Pfosten auf der Feldgrenze stellt das nächste Feld
+                continue
+            _rohr(h, (((o[0], BODEN + 0.3, o[1]), 3.0), ((o[0] + rng.normal(0, 1), -19, o[1] + rng.normal(0, 1)), 2.5), ((o[0], -16.5, o[1]), 0.3)), *S, 6)
+        mitte = (p + q) / 2
+        durch = 0.0 if lang < 30 else float(rng.uniform(1, 3))
+        _rohr(h, (((p[0], -23, p[1]), 2.1), ((mitte[0], -23 - durch, mitte[1]), 2.4), ((q[0], -23, q[1]), 2.1)), *S, 6)
+        for k in range(int(lang / 34)):
+            m, halb, tief = p + d * rng.uniform(10, lang - 10), rng.uniform(5, 9), rng.uniform(8, 15)
+            a, b = m - d * halb, m + d * halb
+            for s in (1, -1):
+                e, f = (a, b) if s > 0 else (b, a)
+                h.flaeche((e[0], -23, e[1]), (f[0], -23, f[1]), (f[0], -23 - tief, f[1]), (e[0], -23 - tief, e[1]), moosbart, "laub", schnitt=True, schatten=0.2)
+
+
+def _steg(name, saat, belag, gelaender_) -> Haus:
+    h = Haus(name, saat)
+    rng = np.random.default_rng(saat)
+    for b in belag:
+        _bohlen(h, *b, rng)
+    _handlauf(h, gelaender_, rng)
+    return h
+
+
+def steg_a() -> Haus:
+    """Bohlenweg geradeaus (längs z)"""
+    return _steg("steg_a", 271, [(-86, 86, (-66, 66), True)], [((66, -86), (66, 86)), ((-66, -86), (-66, 86))])
+
+
+def steg_ecke() -> Haus:
+    """Bohlenweg um die Ecke, von +z nach +x"""
+    return _steg("steg_ecke", 272, [(-66, 86, (-66, 66), True), (66.5, 86, (-66, 66), False)],
+        [((-66, -66), (-66, 86)), ((-66, -66), (86, -66)), ((66, 66), (66, 86)), ((66, 66), (86, 66))])
+
+
+def steg_abzweig() -> Haus:
+    """Abzweig: durchgehend längs x, dazu nach -z"""
+    return _steg("steg_abzweig", 273, [(-86, 86, (-66, 66), False), (-86, -66.5, (-66, 66), True)],
+        [((-86, 66), (86, 66)), ((66, -66), (66, -86)), ((66, -66), (86, -66)), ((-66, -66), (-86, -66)), ((-66, -66), (-66, -86))])
+
+
+def steg_offen() -> Haus:
+    """Bohlenplatz ohne Geländer"""
+    return _steg("steg_offen", 274, [(-86, 86, (-86, 86), True)], [])
+
+
+def huegelerde(f, orte, rng):
+    """Alte Erde, von Gras und Moos überzogen"""
+    farbe = einfaerben(0.44 + 0.16 * _korn(f, rng) + 0.16 * _flecken(orte * 1.2), (30, 22, 13), (112, 88, 54))
+    gruen = np.clip(0.8 * _flecken(orte * 0.35) + 0.25, 0, 0.7)[..., None]
+    return farbe * (1 - gruen) + einfaerben(0.4 + 0.2 * _korn(f, rng), (28, 38, 16), (98, 112, 50)) * gruen
+
+
+def bauloch(f, orte, rng):
+    y, x = np.mgrid[0:f.h, 0:f.b] + 0.5
+    ab = np.hypot(x / f.b * 2 - 1, y / f.h * 2 - 1)
+    return einfaerben(np.clip(ab * 0.55 - 0.15, 0, 1) + 0.05 * rng.random((f.h, f.b)), (12, 7, 5), (112, 74, 48))
+
+
+def erdhuegel_a() -> Haus:
+    """Erdhügel mit Eingang, davor abgenagte Knochen"""
+    h = Haus("erdhuegel_a", 281)
+    rng = np.random.default_rng(8)
+    _huegel(h, 0, 0, ((BODEN, 62), (-46, 55), (-26, 42), (-10, 26), (-2, 11), (0, 0.4)), huegelerde, "huegel", rng, 12)
+    n = np.array([0.40, 0.42, 0.90])                      # Eingang schaut wie im Original nach hinten rechts
+    m = np.array([22.0, -40.0, 50.0])
+    q = np.array([0.90, 0, -0.40])
+    o = np.array([-0.14, 0.95, -0.36])
+    h.aussen([m - q * 17 + o * 17, m + q * 17 + o * 17, m + q * 17 - o * 17, m - q * 17 - o * 17], n, bauloch, "huegel", umriss=RUND, schatten=0)
+    for k in range(9):                                    # Wulst um das Loch
+        a = np.pi * (k - 0.5) / 8
+        b = np.pi * (k + 0.5) / 8
+        _rohr(h, tuple((tuple(m + (q * np.cos(w) + o * np.sin(w)) * 17.5), 3.6) for w in (a, b)), huegelerde, "huegel", 6)
+    bein = einfarbig((178, 166, 136))
+    for x, z, a in ((40, 70, 0.4), (30, 78, 1.9), (52, 58, 2.6)):
+        d = np.array([np.cos(a), 0, np.sin(a)]) * 6
+        p0, p1 = np.array([x, BODEN + 2.3, z]) - d, np.array([x, BODEN + 2.3, z]) + d
+        _rohr(h, ((tuple(p0), 1.9), (tuple(p0 + d * 0.3), 0.9), (tuple(p1 - d * 0.3), 0.9), (tuple(p1), 1.9)), bein, "tafel", 5)
+    _grasbueschel(h, ((-58, 20), (-44, -46), (20, -62), (62, -8), (-16, 64)), 14, 18)
+    return h
+
+
+def steinauge(f, orte, rng):
+    """Gemeißeltes Auge zwischen Ranken"""
+    y, x = np.mgrid[0:f.h, 0:f.b] + 0.5
+    u, v = (x / f.b * 2 - 1), (y / f.h * 2 - 1)
+    ab = np.hypot(u, v * 0.95)
+    ranke = np.sin(9 * np.arctan2(v, u) + 14 * ab) * np.sin(16 * ab + 1)
+    wert = 0.42 + 0.16 * ranke + 0.05 * _flecken(orte * 1.3)
+    lid = np.abs(v) - 0.44 * np.sqrt(np.clip(1 - (u / 0.86) ** 2, 0, 1))
+    wert[lid < 0.14] = 0.30
+    wert[lid < 0.10] = 0.62 - 0.14 * v[lid < 0.10]
+    wert[lid < 0.02] = 0.10
+    r = np.hypot(u / 0.44, v / 0.40)
+    kugel = r < 1
+    wert[kugel] = (0.52 + 0.34 * np.sqrt(np.clip(1 - r ** 2, 0, 1)) - 0.20 * v - 0.12 * u)[kugel]
+    wert[r < 0.30] = 0.16
+    rand = np.maximum(np.abs(u), np.abs(v)) > 0.95
+    wert[rand] = 0.66
+    return einfaerben(wert + 0.03 * rng.random(wert.shape), (14, 20, 18), (164, 178, 156))
+
+
+def _ruine(name, saat) -> tuple[Haus, Seite]:
+    h = Haus(name, saat)
+    s = Seite(h, "n", 86)
+    rng = np.random.default_rng(saat)
+    s.flaeche(-86, 86, BODEN, 48, *R)
+    s.kasten(-86, 86, BODEN, -50, 0, 4, *R, ohne="ulr")
+    x = -86.0
+    while x < 86:                                         # ungleich hohe Krone
+        e = min(86.0, x + float(rng.uniform(22, 38)))
+        e = 86.0 if 86 - e < 12 else e
+        s.kasten(x + 0.3, e - 0.3, 48, float(rng.uniform(55, 64)), -14, 2.2, *R, ohne="")
+        x = e
+    return h, s
+
+
+def ruinenmauer_a() -> Haus:
+    """Alte Mauer im Sumpf, bewachsen"""
+    h, s = _ruine("ruinenmauer_a", 291)
+    s.flaeche(-80, -34, BODEN, 40, efeu, "laub", aus=1.0, schnitt=True, schatten=0.3)
+    s.flaeche(20, 74, -8, 50, moosbart, "laub", aus=1.2, schnitt=True, schatten=0.2)
+    s.flaeche(-20, 60, BODEN, -46, gras, "laub", aus=4.6, schnitt=True, schatten=0.2)
+    return h
+
+
+def ruinenmauer_b() -> Haus:
+    """Mit gemeißeltem Auge"""
+    h, s = _ruine("ruinenmauer_b", 292)
+    s.kasten(-40, 40, -42, 32, 0, 3.0, *R, ohne="", vorn=(steinauge, "ruine"))
+    s.flaeche(-84, -46, 6, 52, moosbart, "laub", aus=1.2, schnitt=True, schatten=0.2)
+    s.flaeche(40, 82, BODEN, 6, efeu, "laub", aus=1.0, schnitt=True, schatten=0.3)
+    return h
+
+
+def ruinenmauer_c() -> Haus:
+    """Schlicht, mit Pfeiler"""
+    h, s = _ruine("ruinenmauer_c", 293)
+    s.kasten(-12, 12, BODEN, 44, 0, 6, *R, ohne="uo")
+    s.kasten(-15, 15, 40, 48, 0, 8, *R, ohne="")
+    s.flaeche(-80, -20, -2, 48, moosbart, "laub", aus=1.0, schnitt=True, schatten=0.2)
+    s.flaeche(26, 80, BODEN, -40, gras, "laub", aus=4.6, schnitt=True, schatten=0.2)
+    return h
+
+
 HAEUSER = {f.__name__: f for f in (stadtmauer_a, stadtmauer_b, stadtmauer_c, palisade_a, palisade_b, palisade_c, zaun_a, beet_a, fels_a, fels_b, mist_a, brunnen_a,
-    bruecke_a, wassergitter_a, boje_a, boje_b, sperrmauer_a, zelt_a, zelt_b, zeltgeruest_a, wegweiser_a, berg_a, berg_b, berg_ecke)}
+    bruecke_a, wassergitter_a, boje_a, boje_b, sperrmauer_a, zelt_a, zelt_b, zeltgeruest_a, wegweiser_a, berg_a, berg_b, berg_ecke,
+    steg_a, steg_ecke, steg_abzweig, steg_offen, erdhuegel_a, ruinenmauer_a, ruinenmauer_b, ruinenmauer_c)}
