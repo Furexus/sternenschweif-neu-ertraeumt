@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=66 format=3]
 
 [ext_resource type="Script" path="res://tools/house_viewer.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_a.obj" id="2"]
@@ -26,10 +26,70 @@
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zwerg_a.obj" id="24"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zwerg_b.obj" id="25"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zwerg_c.obj" id="26"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/baum_linde.obj" id="n0"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/baum_eiche.obj" id="n1"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/baum_birke.obj" id="n2"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/baum_fichte.obj" id="n3"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/baum_apfel.obj" id="n4"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/herbst_ahorn.obj" id="n5"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/herbst_eiche.obj" id="n6"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/herbst_birke.obj" id="n7"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/herbst_buche.obj" id="n8"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/herbst_kastanie.obj" id="n9"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/busch_hasel.obj" id="n10"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/busch_rose.obj" id="n11"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/busch_holunder.obj" id="n12"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/busch_ginster.obj" id="n13"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/nature/busch_farn.obj" id="n14"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/beet_a.obj" id="g0"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/berg_a.obj" id="g1"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/berg_b.obj" id="g2"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/berg_ecke.obj" id="g3"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/boje_a.obj" id="g4"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/boje_b.obj" id="g5"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/bruecke_a.obj" id="g6"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/brunnen_a.obj" id="g7"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/fels_a.obj" id="g8"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/fels_b.obj" id="g9"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/mist_a.obj" id="g10"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/palisade_a.obj" id="g11"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/palisade_b.obj" id="g12"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/palisade_c.obj" id="g13"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/sperrmauer_a.obj" id="g14"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/stadtmauer_a.obj" id="g15"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/stadtmauer_b.obj" id="g16"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/stadtmauer_c.obj" id="g17"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/wassergitter_a.obj" id="g18"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/wegweiser_a.obj" id="g19"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zaun_a.obj" id="g20"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zelt_a.obj" id="g21"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zelt_b.obj" id="g22"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/zeltgeruest_a.obj" id="g23"]
 
 [node name="HouseViewer" type="Node"]
 script = ExtResource("1")
 houses = Dictionary[String, Array]({
+"CITYWALL": [ExtResource("g15"), ExtResource("g15"), ExtResource("g16"), ExtResource("g15"), ExtResource("g17")],
+"PALISADE": [ExtResource("g11"), ExtResource("g12"), ExtResource("g13")],
+"FENCE": [ExtResource("g20")],
+"FENCE2": [ExtResource("g0")],
+"STONE": [ExtResource("g8"), ExtResource("g9")],
+"MANURE": [ExtResource("g10")],
+"WELL": [ExtResource("g7")],
+"BRIDGE": [ExtResource("g6")],
+"BARRIER": [ExtResource("g18")],
+"BUOY1": [ExtResource("g4")],
+"BUOY2": [ExtResource("g5")],
+"BARRIER2": [ExtResource("g14")],
+"TENT": [ExtResource("g21"), ExtResource("g22")],
+"TENT2": [ExtResource("g23")],
+"TRAVEL": [ExtResource("g19")],
+"DMOUNT1": [ExtResource("g1"), ExtResource("g2")],
+"DMOUNT2": [ExtResource("g3")],
+"TREE1": [ExtResource("n0"), ExtResource("n1"), ExtResource("n2"), ExtResource("n3"), ExtResource("n4")],
+"TREE2": [ExtResource("n5"), ExtResource("n6"), ExtResource("n7"), ExtResource("n8"), ExtResource("n9")],
+"TREE3": [ExtResource("n6")],
+"BUSH": [ExtResource("n10"), ExtResource("n11"), ExtResource("n12"), ExtResource("n13"), ExtResource("n14")],
 "DWARF3": [ExtResource("26")],
 "DWARF2": [ExtResource("25")],
 "DWARF1": [ExtResource("24")],
@@ -54,6 +114,30 @@ houses = Dictionary[String, Array]({
 "TAVERN": [ExtResource("9")],
 "TEMPLE": [ExtResource("8")]
 })
+grounds = Dictionary[String, String]({
+"FLOOR": "erde",
+"GRASS": "gras",
+"SFLOOR": "pflaster",
+"WATER": "wasser",
+"TREE1": "gras",
+"TREE2": "erde",
+"TREE3": "gras",
+"BUSH": "erde",
+"FENCE": "erde",
+"FENCE2": "erde",
+"MANURE": "erde",
+"WELL": "umgebung",
+"BRIDGE": "pflaster",
+"BARRIER": "wasser",
+"BUOY1": "wasser",
+"BUOY2": "wasser",
+"BARRIER2": "gras"
+})
+kept_parts = Dictionary[String, PackedStringArray]({
+"BARRIER2": PackedStringArray("barrier1_raw__cut", "barrier2_raw__cut"),
+"TREE3": PackedStringArray("hensger_raw__cut")
+})
+edge_models = PackedStringArray("CITYWALL", "PALISADE")
 
 [node name="Hint" type="CanvasLayer" parent="."]
 layer = 100

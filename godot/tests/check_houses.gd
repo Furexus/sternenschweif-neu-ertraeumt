@@ -10,6 +10,9 @@ extends Node
 
 const NEEDS_RENDERING := true
 const HOUSES := ["buergerhaus_a", "buergerhaus_b", "buergerhaus_c", "buergerhaus_d", "buergerhaus_e", "buergerhaus_f", "tempel_a", "taverne_a", "herberge_a", "kraemer_a", "kraeuter_a", "waffen_a", "schmied_a", "heiler_a", "wache_a", "tor_a", "bordell_a", "patrizier_a", "magistrat_a", "burg_a", "burg_b", "muehle_a", "zwerg_a", "zwerg_b", "zwerg_c"]
+## Mauern, Zäune, Felsen … (`tools/haeuser_gelaende.py`); die Berge sind Kulisse und dürfen über das Feld ragen
+const SCENERY := ["beet_a", "berg_a", "berg_b", "berg_ecke", "boje_a", "boje_b", "bruecke_a", "brunnen_a", "fels_a", "fels_b", "mist_a", "palisade_a", "palisade_b", "palisade_c", "sperrmauer_a", "stadtmauer_a", "stadtmauer_b", "stadtmauer_c", "wassergitter_a", "wegweiser_a", "zaun_a", "zelt_a", "zelt_b", "zeltgeruest_a"]
+const PLANTS := ["baum_linde", "baum_eiche", "baum_birke", "baum_fichte", "baum_apfel", "herbst_ahorn", "herbst_eiche", "herbst_birke", "herbst_buche", "herbst_kastanie", "busch_hasel", "busch_rose", "busch_holunder", "busch_ginster", "busch_farn"]
 const SHOT := Vector2i(640, 480)
 ## Seite und Blickwinkel (Grad um die Hochachse; 0 = von vorn auf die Tür)
 const SIDES := {"front": 28.0, "left": 118.0, "back": 208.0, "right": 298.0}
@@ -32,7 +35,7 @@ var _errors := 0
 
 
 func _ready() -> void:
-	var houses := PackedStringArray(HOUSES)
+	var houses := PackedStringArray(HOUSES + SCENERY + PLANTS)
 	var views := VIEWS.duplicate()
 	var extra: Array[Array] = []
 	for argument in OS.get_cmdline_user_args():
@@ -54,10 +57,10 @@ func _ready() -> void:
 
 func _studio(house: String) -> void:
 	var original := house == house.to_upper()
-	var mesh: Mesh = load(("res://assets/nlt/modelle/%s.obj" if original else "res://assets/eigen/buildings/%s.obj") % house)
+	var mesh: Mesh = load(("res://assets/nlt/modelle/%s.obj" if original else "res://assets/eigen/nature/%s.obj" if house in PLANTS else "res://assets/eigen/buildings/%s.obj") % house)
 	var box := mesh.get_aabb()
 	print("%s: %s" % [house, box])
-	_expect(original or (box.position.y >= -60.01 and maxf(absf(box.position.x), absf(box.position.z)) < 104.0 and maxf(box.end.x, box.end.z) < 104.0), house + ": Größe")
+	_expect(original or house.begins_with("berg_") or ((box.position.y >= -60.01 or house in PLANTS) and maxf(absf(box.position.x), absf(box.position.z)) < 104.0 and maxf(box.end.x, box.end.z) < 104.0), house + ": Größe")
 	var view := SubViewport.new()
 	view.size = SHOT
 	view.own_world_3d = true
