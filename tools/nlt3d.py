@@ -183,8 +183,10 @@ def _an_feldrand(wert):
 
 
 def to_obj(model, name, texturgroessen=None, palette=None, frame=0):
-    """Wavefront OBJ + MTL. Y wird gespiegelt, weil die Engine nach unten
-    positiv zaehlt. Animierte Vertices stehen auf Keyframe `frame` (0 = Ruhelage,
+    """Wavefront OBJ + MTL. Die Engine zaehlt Y nach unten und X (Modellfront
+    bei -z = Norden) nach Westen; beide werden umgekehrt. Nur Y umzukehren
+    ergibt ein spiegelverkehrtes Modell: Schrift laeuft rueckwaerts, Tueren
+    sitzen auf der falschen Seite, Eckstuecke passen nicht aneinander. Animierte Vertices stehen auf Keyframe `frame` (0 = Ruhelage,
     -1 = letzter; bei Tueren: geschlossen bzw. ganz offen).
 
     UV-Werte in der Datei sind Pixelkoordinaten INNERHALB DER JEWEILIGEN
@@ -229,7 +231,7 @@ def to_obj(model, name, texturgroessen=None, palette=None, frame=0):
                    if v.get("animiert") and v["frames"] else v["pos"])
         if y == BODEN_Y and not v.get("animiert"):
             x, z = _an_feldrand(x), _an_feldrand(z)
-        o.append("v %d %d %d" % (x, -y, z))
+        o.append("v %d %d %d" % (-x, -y, z))
     for f in model["faces"]:
         if len(f["vertices"]) < 3 or "uv" not in f:
             continue
@@ -256,12 +258,14 @@ def to_obj(model, name, texturgroessen=None, palette=None, frame=0):
             body.append("usemtl %s" % key)
         elif body and body[-1] != "usemtl %s" % key:
             body.append("usemtl %s" % key)
+        # eine Umkehr mehr dreht den Umlaufsinn: Ecken rueckwaerts, die erste bleibt vorn (gleiche Zerlegung in Dreiecke)
+        ecken = list(enumerate(f["vertices"]))
+        ecken = ecken[:1] + ecken[:0:-1]
         if "uv" in f:
-            body.append("f " + " ".join("%d/%d" % (a + 1, vt + i)
-                                        for i, a in enumerate(f["vertices"])))
+            body.append("f " + " ".join("%d/%d" % (a + 1, vt + i) for i, a in ecken))
             vt += len(f["vertices"])
         else:
-            body.append("f " + " ".join(str(a + 1) for a in f["vertices"]))
+            body.append("f " + " ".join(str(a + 1) for _, a in ecken))
     mtl = []
     for key, (tex, farbe) in mats.items():
         mtl.append("newmtl %s" % key)

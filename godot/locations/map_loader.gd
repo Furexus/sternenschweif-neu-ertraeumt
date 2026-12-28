@@ -145,7 +145,7 @@ const CELL := 172.0
 ## Spalten des Automap-Atlas: Kachelnummer n liegt bei (n % 16, n / 16) (`docs/formate/KARTENSZENEN.md`)
 const ATLAS_COLUMNS := 16
 ## .3D-Modelle kodieren "Boden" bei Datei-Y = +60 (siehe NLT_FORMATE_3D.md).
-## nlt3d.py spiegelt die Y-Achse beim OBJ-Export (v x -y z) - in Godot liegt
+## nlt3d.py kehrt Y und X beim OBJ-Export um (v -x -y z) - in Godot liegt
 ## der Boden also bei Y = -60, nicht +60. (Ursache des "Spieler/Boden
 ## schwebt"-Fehlers: die erste Fassung hatte hier faelschlich +60.)
 const FLOOR_Y := -60.0

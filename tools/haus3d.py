@@ -233,6 +233,7 @@ class Haus:
         self.name = name
         self.flaechen: list[Flaeche] = []
         self.rng = np.random.default_rng(saat)
+        self.gespiegelt = False                           # fertiges Modell links-rechts umkehren (samt Textur)
 
     def flaeche(self, a, b, c, d, maler, rampe, **mehr):
         self.flaechen.append(Flaeche((a, b, c, d), maler, rampe, **mehr))
@@ -349,11 +350,13 @@ class Haus:
             normalen.append(f.normale)
             punkte = [f"{v0 + k}/{t0 + k}/{len(normalen)}" for k in range(len(f.umriss))]
             for k in range(1, len(punkte) - 1):   # gegen den Uhrzeigersinn
-                gruppen["wand__cut" if f.schnitt else "wand"].append(f"f {punkte[0]} {punkte[k + 1]} {punkte[k]}")
+                eins, zwei = (punkte[k], punkte[k + 1]) if self.gespiegelt else (punkte[k + 1], punkte[k])
+                gruppen["wand__cut" if f.schnitt else "wand"].append(f"f {punkte[0]} {eins} {zwei}")
                 dreiecke += 1
-        zeilen += ["v %.3f %.3f %.3f" % tuple(e) for e in ecken]
+        seite = np.array([-1 if self.gespiegelt else 1, 1, 1])
+        zeilen += ["v %.3f %.3f %.3f" % tuple(e * seite) for e in ecken]
         zeilen += ["vt %.6f %.6f" % t for t in uv]
-        zeilen += ["vn %.4f %.4f %.4f" % tuple(n) for n in normalen]
+        zeilen += ["vn %.4f %.4f %.4f" % tuple(n * seite) for n in normalen]
         for name, inhalt in gruppen.items():
             if inhalt:
                 zeilen += [f"usemtl {name}"] + inhalt

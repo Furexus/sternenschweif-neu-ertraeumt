@@ -3966,8 +3966,12 @@ def main():
     alle = HAEUSER | STADT | GELAENDE | ABSEITS
     if "--masse" in sys.argv:
         sys.exit(pruefe_masse(alle))
+    # gebaut nach Originalen, die der Umwandler noch spiegelverkehrt ausgab: Türen und Ecken sitzen erst umgekehrt richtig
+    umkehren = set(HAEUSER | STADT) | {"berg_ecke", "steg_ecke", "torgitter_a", "waldhaus_a", "hexenhaus_a"}
     for name in sys.argv[1:] or alle:
-        print(name, alle[name]().schreiben())
+        haus = alle[name]()
+        haus.gespiegelt = name in umkehren
+        print(name, haus.schreiben())
 
 
 if __name__ == "__main__":

@@ -82,9 +82,23 @@ func _on_node_added(node: Node) -> void:
 	if tile == null or not tile.has_meta(&"field") or not (tile.get_parent() is MapLoader):
 		return
 	var model := _model_of(tile)
+	if not tile.get_parent().has_meta(&"viewer_ready"):
+		_prepare_dungeon(tile.get_parent() as MapLoader)
 	if houses.has(model) or grounds.has(model):
 		tile.set_meta(&"original_house", true)
 		_dress(tile)
+
+
+## Zum Ansehen: Fackel für die Gruppe, keine Ereignisse
+func _prepare_dungeon(loader: MapLoader) -> void:
+	loader.set_meta(&"viewer_ready", true)
+	if loader.sky_place() != SkyState.Place.DUNGEON:
+		return
+	loader._triggers.clear()
+	for hero: Hero in GameState.active_heroes().slice(0, 1):
+		if PartyLight.of_hero(hero) == 0:
+			for number: String in ["022 - Fackel", "249 - Laterne"]:
+				hero.add_to_backpack(load("res://assets/nlt/items/%s.tres" % number))
 
 
 ## Name des Originalmodells; Bodenplatten unter Modellen ohne eigenen Boden heißen nach dem Boden der Karte
