@@ -1,4 +1,4 @@
-[gd_scene load_steps=84 format=3]
+[gd_scene load_steps=95 format=3]
 
 [ext_resource type="Script" path="res://tools/house_viewer.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/buergerhaus_a.obj" id="2"]
@@ -81,10 +81,37 @@
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ruinenmauer_a.obj" id="s13"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ruinenmauer_b.obj" id="s14"]
 [ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ruinenmauer_c.obj" id="s15"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/torgitter_a.obj" id="a0"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/portal_a.obj" id="a1"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/portalwand_l.obj" id="a2"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/portalwand_r.obj" id="a3"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/turm_a.obj" id="a4"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/inselufer_a.obj" id="a5"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/inselufer_ecke.obj" id="a6"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/waldhaus_a.obj" id="a7"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/hexenhaus_a.obj" id="a8"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/truhe_a.obj" id="a9"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/skelett_a.obj" id="a10"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ausgang_a.obj" id="a11"]
+[ext_resource type="ArrayMesh" path="res://assets/eigen/buildings/ausgang_steg.obj" id="a12"]
 
 [node name="HouseViewer" type="Node"]
 script = ExtResource("1")
 houses = Dictionary[String, Array]({
+"GUARD2": [ExtResource("a0")],
+"B1PORTAL": [ExtResource("a1")],
+"B1PORT03": [ExtResource("a3")],
+"B1PORT02": [ExtResource("a2")],
+"N_TOWER": [ExtResource("a4")],
+"N_FLOOR2": [ExtResource("a5")],
+"N_FLOOR4": [ExtResource("a6")],
+"N_HOUSE": [ExtResource("a7")],
+"N_WITCH": [ExtResource("a8")],
+"N_CHEST": [ExtResource("a9")],
+"N_CORPSE": [ExtResource("a10")],
+"N_EXIT1": [ExtResource("a11")],
+"N_EXIT2": [ExtResource("a11")],
+"N_EXIT3": [ExtResource("a12")],
 "N_FLOOR7": [ExtResource("s8")],
 "N_FLOO10": [ExtResource("s9")],
 "N_FLOO11": [ExtResource("s10")],
@@ -141,6 +168,17 @@ houses = Dictionary[String, Array]({
 "TEMPLE": [ExtResource("8")]
 })
 grounds = Dictionary[String, String]({
+"GUARD2": "pflaster",
+"N_HOUSE": "gras",
+"N_WITCH": "gras",
+"N_CHEST": "laub",
+"N_CORPSE": "sumpf",
+"N_EXIT1": "lehm",
+"N_EXIT2": "gras",
+"N_EXIT3": "sumpf",
+"B1PORT02": "umgebung",
+"B1PORT03": "umgebung",
+"B1PORTAL": "umgebung",
 "FLOOR": "erde",
 "GRASS": "gras",
 "SFLOOR": "pflaster",

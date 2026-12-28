@@ -128,16 +128,22 @@ def fels_b() -> Haus:
 def _wand_aus_fels(name, saat, punkte, normale):
     """Felswand zwischen zwei Punkten (x, z) bis in 450 Höhe; die Ränder liegen auf der Geraden, damit Nachbarn anschließen"""
     h = Haus(name, saat)
+    _felsgitter(h, saat, punkte, normale, (BODEN, -22, 20, 66, 118, 176, 240, 306, 376, 450))
+    _felsgitter(h, saat + 1, punkte[::-1], (-normale[0], -normale[1]), (BODEN, -22, 20, 66, 118, 176, 240, 306, 376, 450))   # Rückseite
+    return h
+
+
+def _felsgitter(h: Haus, saat, punkte, normale, hoehen):
+    """Zerklüftete Felsfläche über der Strecke `punkte`, von der ersten bis zur letzten der `hoehen`"""
     rng = np.random.default_rng(saat)
     a, b = np.array([punkte[0][0], 0, punkte[0][1]], float), np.array([punkte[1][0], 0, punkte[1][1]], float)
     n = np.array([normale[0], 0, normale[1]], float) / np.hypot(*normale)
     spalten = max(5, round(np.linalg.norm(b - a) / 34))
-    hoehen = [BODEN, -22, 20, 66, 118, 176, 240, 306, 376, 450]
     tief = np.zeros((len(hoehen), spalten + 1))
     for i, y in enumerate(hoehen):
         for k in range(1, spalten):                       # senkrechte Pfeiler mit Absätzen, unten vorgeschoben
             pfeiler = [0, 13, 4, 15, 6, 12, 3, 14, 5, 0][(k + saat) % 10]
-            tief[i, k] = max(0, pfeiler + rng.uniform(-3, 6) + (10 - i * 4 if i < 3 else 0))
+            tief[i, k] = max(0, pfeiler + rng.uniform(-3, 6) + (10 - i * 4 if i < 3 and hoehen[0] == BODEN else 0))
     versatz = rng.uniform(-6, 6, (len(hoehen), spalten + 1))
     versatz[:, 0] = versatz[:, -1] = 0
     p = lambda i, k: a + (b - a) * (k / spalten) + n * tief[i, k] + np.array([0, hoehen[i], 0]) + (b - a) / np.linalg.norm(b - a) * versatz[i, k]
@@ -146,7 +152,6 @@ def _wand_aus_fels(name, saat, punkte, normale):
             unten0, unten1, oben0, oben1 = p(i, k), p(i, k + 1), p(i + 1, k), p(i + 1, k + 1)
             for d in ((oben0, unten0, unten1), (unten1, oben0, oben1)) if (i + k) % 2 else ((oben1, unten0, unten1), (unten0, oben0, oben1)):
                 _dreieck(h, d[0], d[1], d[2], n, felswand, "felswand", schatten=0.8)
-    return h
 
 
 def berg_a() -> Haus:
@@ -158,7 +163,7 @@ def berg_b() -> Haus:
 
 
 def berg_ecke() -> Haus:
-    """Schräg über das Feld, vorn frei"""
+    """Schräg über das Feld"""
     return _wand_aus_fels("berg_ecke", 217, ((86, 86), (-86, -86)), (1, -1))
 
 

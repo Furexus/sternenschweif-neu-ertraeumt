@@ -3959,10 +3959,11 @@ def pruefe_masse(alle):
 
 
 def main():
-    from haeuser_gelaende import HAEUSER as GELAENDE     # erst hier: die Module benutzen die Bausteine dieser Datei
+    from haeuser_abseits import HAEUSER as ABSEITS       # erst hier: die Module benutzen die Bausteine dieser Datei
+    from haeuser_gelaende import HAEUSER as GELAENDE
     from haeuser_stadt import HAEUSER as STADT
 
-    alle = HAEUSER | STADT | GELAENDE
+    alle = HAEUSER | STADT | GELAENDE | ABSEITS
     if "--masse" in sys.argv:
         sys.exit(pruefe_masse(alle))
     for name in sys.argv[1:] or alle:
