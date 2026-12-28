@@ -11,10 +11,16 @@ uniform vec4 albedo : source_color = vec4(1.0);
 uniform bool mipmaps = false;
 // Ausschnitt (Gitter, Zäune): Pixel mit Alpha unter 0,5 fallen weg
 uniform bool scissor = false;
+// Vorrücken entlang der Normalen (`MapLoader.BEHIND_WALL`)
+uniform float grow = 0.0;
 uniform float dark_low = 0.0012;
 uniform float dark_high = 0.005;
 // Ausgleich zum Standardmaterial (Burley mit Glanz), damit eine Fackel gleich hell wirkt
 uniform float light_gain = 2.2;
+
+void vertex() {
+	VERTEX += NORMAL * grow;
+}
 
 void fragment() {
 	vec4 color = (mipmaps ? texture(albedo_texture, UV) : textureLod(albedo_texture, UV, 0.0)) * albedo;

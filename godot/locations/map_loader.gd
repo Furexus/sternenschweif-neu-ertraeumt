@@ -47,6 +47,8 @@ const ONE_WAY_MODELS: PackedStringArray = ["N_EXIT2.3D", "N_EXIT3.3D"]
 const CUTOUT_KEYWORDS: PackedStringArray = []
 ## Endung der Materialnamen mit durchsichtigem Index 0
 const CUT_SUFFIX := "__cut"
+## Flächen, die im Modell etwas hinter ihrer eigenen Wand liegen: so weit rücken sie vor (Einheiten des Originals)
+const BEHIND_WALL := {"k3rathol": 2.0}
 const DOUBLE_SIDED_KEYWORDS: PackedStringArray = ["DOOR", "SEC"]
 ## Ortsszenen je Karte (im Repo: nur Kartenname und eigene Objekte)
 const LOCATIONS_DIR := "res://content/dsa/locations/"
@@ -1027,6 +1029,12 @@ static func apply_pixel_material(node: MeshInstance3D, cutout: bool, double_side
 		var copy: BaseMaterial3D = mat.duplicate()
 		var cut := cutout or String(mat.resource_name).ends_with(CUT_SUFFIX)
 		copy.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		# Hebel, Rattenlöcher, Geflecht … liegen genau in der Ebene ihrer Wand: Es gilt die Reihenfolge der Flächen im Modell,
+		# sonst entscheidet der Zufall, was vorn liegt
+		copy.render_priority = mini(i, Material.RENDER_PRIORITY_MAX)
+		if BEHIND_WALL.has(String(mat.resource_name).get_slice("_", 0)):
+			copy.grow = true
+			copy.grow_amount = BEHIND_WALL[String(mat.resource_name).get_slice("_", 0)]
 		size_material(copy, large_textures)
 		if double_sided:
 			copy.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -1047,6 +1055,9 @@ static func apply_pixel_material(node: MeshInstance3D, cutout: bool, double_side
 		if copy.albedo_texture != null and copy.cull_mode == BaseMaterial3D.CULL_DISABLED:
 			var shader := ShaderMaterial.new()
 			shader.shader = MODERN_SHADER
+			shader.render_priority = copy.render_priority
+			if copy.grow:
+				shader.set_shader_parameter("grow", copy.grow_amount)
 			shader.set_shader_parameter("albedo_texture", copy.albedo_texture)
 			shader.set_shader_parameter("albedo", copy.albedo_color)
 			shader.set_shader_parameter("scissor", cut)

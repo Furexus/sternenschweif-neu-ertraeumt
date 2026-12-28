@@ -28,6 +28,7 @@ func _ready() -> void:
 	await _check_trap()
 	await _check_map_engine()
 	await _check_forge()
+	_check_same_plane()
 	print("Fehler: %d" % _errors)
 	get_tree().quit(1 if _errors > 0 else 0)
 
@@ -45,6 +46,33 @@ func _check_stairs() -> void:
 	_expect(party.map == "BINGE2" and party.field == Vector2i(1, 14) and party.facing == 3,
 		"Treppe BINGE3 (0,14): nach BINGE2 %s Blick %d (%s)" % [party.field, party.facing, party.map])
 	_expect(player == null or not is_instance_valid(player) or not player.is_inside_tree(), "die Erkundung ist neu geladen")
+
+
+## F177: Liegt ein Motiv (Hebel, Rattenloch, Ausgang) genau in der Ebene seiner Wand, wird es nach ihr gezeichnet; Rattenlöcher
+## liegen im Modell sogar etwas dahinter und rücken vor
+func _check_same_plane() -> void:
+	for model: String in ["K4LEVER", "K7EXIT", "K5SPONG2", "K3RATHOLE"]:
+		var node := MeshInstance3D.new()
+		node.mesh = load("res://assets/nlt/modelle/%s.obj" % model)
+		MapLoader.apply_pixel_material(node, false, false)
+		var wall := -1
+		var motif := -1
+		for i in node.mesh.get_surface_count():
+			var name := String(node.mesh.surface_get_material(i).resource_name)
+			if name.ends_with(MapLoader.CUT_SUFFIX):
+				motif = i
+			elif name.contains("wall"):
+				wall = i
+		var forward: float = MapLoader.BEHIND_WALL["k3rathol"] if model == "K3RATHOLE" else 0.0
+		for key: StringName in [&"pixel_materials", &"modern_materials"]:
+			var materials: Array = node.get_meta(key)
+			if materials[motif] == null:
+				continue
+			var front: Material = materials[motif]
+			var grow: Variant = front.get_shader_parameter("grow") if front is ShaderMaterial else (front as BaseMaterial3D).grow_amount
+			_expect(front.render_priority > (materials[wall] as Material).render_priority and is_equal_approx(grow if grow != null else 0.0, forward),
+				"%s: das Motiv liegt vor der Wand (%s)" % [model, key])
+		node.free()
 
 
 func _check_lever() -> void:
