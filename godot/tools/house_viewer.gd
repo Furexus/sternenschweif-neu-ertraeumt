@@ -17,8 +17,8 @@ const SHOW_NAMES := ["alle neu", "jedes zweite neu", "alle original"]   # NO_TRA
 @export var houses: Dictionary[String, Array] = {}
 ## Modell des Originals -> Bodenart (`GROUND_NAMES`): eigener Boden unter dem Modell bzw. statt der Bodenkachel
 @export var grounds: Dictionary[String, String] = {}
-## Modelle, von denen ein Teil des Originals stehen bleibt (Figuren): Modell -> Namen der Materialien
-@export var kept_parts: Dictionary[String, PackedStringArray] = {}
+## Modelle im Freien mit Tafeln aus `OwnDungeon` (Figuren): Torwächter, Wanderer unter dem Baum
+@export var panel_models: PackedStringArray = []
 ## Modelle aus Stücken je Feldkante (Mauer, Palisade): das eigene Stück steht vorn (-z) und kommt an jede Kante, die man sieht
 @export var edge_models: PackedStringArray = []
 ## Städte für die Taste K
@@ -176,11 +176,8 @@ func _furnish(own: Node3D, tile: MeshInstance3D, model: String, at: Vector2i) ->
 			part.position.y += 60.0 * part.scale.y
 		own.add_child(part)
 		use_materials(part, true)
-	if kept_parts.has(model):
-		var part := MeshInstance3D.new()
-		part.mesh = _part_of(tile.mesh, kept_parts[model])
-		own.add_child(part)
-		use_materials(part, false)
+	if model in panel_models:
+		OwnDungeon.furnish(own, tile.mesh)
 	var ground := _ground_of(loader, model, at)
 	if ground.is_empty():
 		return
@@ -290,17 +287,6 @@ static func _ground_material(kind: String) -> Material:
 			material.alpha_scissor_threshold = 0.5
 	_ground_materials[kind] = material
 	return material
-
-
-## Nur die Flächen mit diesen Materialien
-static func _part_of(source: Mesh, names: PackedStringArray) -> Mesh:
-	var result := ArrayMesh.new()
-	for i in source.get_surface_count():
-		var material := source.surface_get_material(i)
-		if material != null and String(material.resource_name) in names:
-			result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, source.surface_get_arrays(i))
-			result.surface_set_material(result.get_surface_count() - 1, material)
-	return result
 
 
 ## Materialien wie die der Karte; die feineren eigenen Texturen mit Mipmaps wie die großen Texturen des Spiels

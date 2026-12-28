@@ -209,10 +209,7 @@ grounds = Dictionary[String, String]({
 "BUOY2": "wasser",
 "BARRIER2": "gras"
 })
-kept_parts = Dictionary[String, PackedStringArray]({
-"BARRIER2": PackedStringArray("barrier1_raw__cut", "barrier2_raw__cut"),
-"TREE3": PackedStringArray("hensger_raw__cut")
-})
+panel_models = PackedStringArray("BARRIER2", "TREE3")
 edge_models = PackedStringArray("CITYWALL", "PALISADE", "N_HEDGE", "N_WALL1")
 
 [node name="Hint" type="CanvasLayer" parent="."]

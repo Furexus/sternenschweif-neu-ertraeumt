@@ -612,7 +612,7 @@ WAENDE = {
     "f2w01": lambda: _wand(110).mauerfoto("bruchstein_grau", VIOLETT, 6.0, 0.3, 210, 0.34),
     "f3w01": lambda: _wand(111).mauerfoto("bruchstein", ERDIG, 6.0, kontrast=0.27).tupfen((150, 62, 36), 0.45),
     "ph_wall1": lambda: (lambda b: b.mauern(verband(WAND, b.rng, 17.142857, 34.4), "fels", TEMPEL, rund=1.2, relief=(1.4, 2.6)))(_wand(112)),
-    "ph_wall3": lambda: mosaik(113, TEMPEL).moos((74, 108, 36), 0.50),
+    "ph_wall3": lambda: mosaik(113, TEMPEL),
     "ph_wall4": lambda: mosaik(114, TEMPEL),
     "f1w02": lambda: prunkwand(115, "marmor"),
     "f1w05": lambda: prunkwand(116, "ranken"),
@@ -657,9 +657,23 @@ MITTE = {
 }
 
 
+# Im Spiel gemessen (Fotos von tools/grafikvergleich.py): So viel dunkler muss die Mitte sein, damit die Wand wie das Original wirkt,
+# denn dessen Helligkeit steckt zum Teil in tiefschwarzen Fugen
+DUNKLER = {
+    "k2wall1": 0.80, "k2wall2": 0.74, "k4wall1": 0.68, "k4wall2": 0.68, "k7wall1": 0.80, "z0wall1": 0.68, "z0wall2": 0.76, "f2w01": 0.60,
+    "f3w01": 0.65, "ph_wall1": 0.77, "ph_wall3": 0.78, "ph_wall4": 0.80, "f1w02": 0.92, "f1w05": 0.92, "f1w03": 0.85,
+    "f01d02": 0.92, "f01d03": 0.94, "f01b01": 0.95, "f01b02": 0.95, "f01b03": 0.95,
+}
+
+
+MOOS = {"ph_wall3": ((32, 66, 0), 0.50, False)}
+
+
 def machen(name):
     bild = MATERIALIEN[name]()
-    bild.farbe *= (np.array(MITTE[name]) + 6.0) / (np.clip(bild.farbe, 0, 255).mean((0, 1)) + 6.0)
+    bild.farbe *= (np.array(MITTE[name]) * DUNKLER.get(name, 0.86) + 6.0) / (np.clip(bild.farbe, 0, 255).mean((0, 1)) + 6.0)
+    if name in MOOS:                                                   # nach dem Angleichen, damit das Grün satt bleibt
+        bild.moos(*MOOS[name])
     bild.schreiben(name)
     if name in WAENDE:
         relief_schreiben(name, bild)

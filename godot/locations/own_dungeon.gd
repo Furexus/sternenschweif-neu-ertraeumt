@@ -31,12 +31,14 @@ const OVERLAYS := {
 	"k4track": "k4floor1", "f2straw": "f2b02", "f3telep": "f3b02", "z1straw": "z0floor2", "z2straw": "z0floor1", "z3straw": "z0floor2",
 	"z3ceil1": "z0ceil2",
 }
-## Schrifttafeln: Dieser Ausschnitt des Originalbilds (mit der Schrift) sitzt im eigenen Rahmen
-const TEXTS := {"f3tafel": Rect2(0.13, 0.07, 0.72, 0.8), "f3tafel2": Rect2(0.13, 0.07, 0.72, 0.8), "ph_boron": Rect2(0.07, 0.08, 0.86, 0.84)}
+## Tafeln mit Inschrift: Außerhalb des Deutschen gilt die englische Fassung (`_en`)
+const TEXTS: PackedStringArray = ["f3tafel", "f3tafel2", "ph_boron"]
 ## Motivwände am Rand eines freien Feldes (Zisterne) rücken so weit vor, dass das Relief der Nachbarmauer sie nicht verdeckt
 const FORWARD := 10.0
-## Bewegte Glut: Das Original bleibt sichtbar, die Tafel legt nur den Steinkranz darum
-const KEPT: PackedStringArray = ["z1fire1", "z2fire1"]
+## Tafeln dicht vor der Rückwand des eigenen Felds (sitzendes Skelett): so weit rücken ihre stehenden Teile ins Feld
+const INTO_FIELD := {"k2skelet": 16.0}
+## Bewegte Glut: je drei Bilder (Name, `_2`, `_3`), beim modernen Feuer der pulsierende Shader (`EmberPanel`)
+const EMBERS: PackedStringArray = ["z1fire1", "z2fire1", "ph_coal3"]
 ## Diese Materialien gibt es als eigene Textur; mit Relief
 const WALLS: PackedStringArray = ["k2wall1", "k4wall1", "k7wall1", "k2wall2", "k4wall2", "k4rubble", "k5brook1", "z0wall2", "z0wall1", "f2w01",
 	"f3w01", "ph_wall1", "ph_wall3", "ph_wall4", "f1w02", "f1w05", "f1w03"]
@@ -73,7 +75,7 @@ static func panel_of(material: Material) -> String:
 
 ## Wird die Fläche des Originals durch eigene ersetzt?
 static func is_replaced(material: Material) -> bool:
-	return not shell_of(material).is_empty() or (not panel_of(material).is_empty() and not _name_of(material) in KEPT)
+	return not shell_of(material).is_empty() or not panel_of(material).is_empty()
 
 
 static func _name_of(material: Material) -> String:
@@ -180,12 +182,18 @@ static func build(parent: Node3D, mesh: Mesh, turn: float, at: Vector2i, hidden_
 			_flat_meshes[key] = _flat_mesh(flat[shell], basis, at)
 		_add(parent, _flat_meshes[key], shell)
 	if furnished:
-		for panel: Array in _panels_of(mesh):
-			var node := MeshInstance3D.new()
-			node.mesh = panel[2]
-			node.rotation.y = turn
-			parent.add_child(node)
-			_dress(node, panel)
+		furnish(parent, mesh, turn)
+
+
+## Nur die Tafeln eines Modells (auch für die Figuren im Freien)
+static func furnish(parent: Node3D, mesh: Mesh, turn := 0.0) -> void:
+	for panel: Array in _panels_of(mesh):
+		var node: MeshInstance3D = EmberPanel.new() if panel[0] in EMBERS else MeshInstance3D.new()
+		node.mesh = panel[2]
+		node.rotation.y = turn
+		node.set_meta(&"panel", panel[0])
+		_dress(node, panel)
+		parent.add_child(node)
 
 
 ## Tafeln eines Modells, je Bild ein Mesh: die Flächen mit den Texturkoordinaten des Originals und das Relief je ganzer Fläche
@@ -198,8 +206,7 @@ static func _panels_of(mesh: Mesh) -> Array:
 		var name := panel_of(material)
 		if name.is_empty():
 			continue
-		var before := OVERLAYS.has(name) or name in KEPT
-		var cut := before or String(material.resource_name).to_lower().contains(MapLoader.CUT_SUFFIX)
+		var cut := OVERLAYS.has(name) or String(material.resource_name).to_lower().contains(MapLoader.CUT_SUFFIX)
 		var key := [name, cut]
 		if not tools.has(key):
 			tools[key] = [PackedVector3Array(), PackedVector2Array(), PackedVector3Array()]
@@ -207,20 +214,11 @@ static func _panels_of(mesh: Mesh) -> Array:
 			var lift: Vector3 = frame.normal * (0.5 if cut else 0.0)
 			if OVERLAYS.has(name) and _faces_inside(frame.normal, frame.normal.dot(frame.points[0])):
 				lift += frame.normal * FORWARD
+			if INTO_FIELD.has(name) and absf(frame.normal.y) < 0.3:
+				lift = Vector3(frame.normal.x, 0, frame.normal.z) * -signf(frame.normal.dot(frame.points[0])) * INTO_FIELD[name]
 			_append(tools[key], frame.points, frame.uvs, lift)
 			if frame.full:
 				_append_relief(tools[key], name, frame, lift)
-				if TEXTS.has(name):
-					var text := [name + "*", false, (material as BaseMaterial3D).albedo_texture]
-					if not tools.has(text):
-						tools[text] = [PackedVector3Array(), PackedVector2Array(), PackedVector3Array()]
-					var points := PackedVector3Array()
-					var uvs := PackedVector2Array()
-					for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
-						var uv: Vector2 = TEXTS[name].position + corner * TEXTS[name].size
-						uvs.append(uv)
-						points.append(frame.origin + frame.right * uv.x + frame.down * uv.y)
-					_append(tools[text], points, uvs, frame.normal * 0.8)
 	var result := []
 	for key: Array in tools:
 		var arrays := []
@@ -230,7 +228,7 @@ static func _panels_of(mesh: Mesh) -> Array:
 		arrays[Mesh.ARRAY_NORMAL] = tools[key][2]
 		var panel := ArrayMesh.new()
 		panel.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		result.append([key[0], key[1], panel, key[2] if key.size() > 2 else null])
+		result.append([key[0], key[1], panel])
 	_panel_meshes[mesh] = result
 	return result
 
@@ -373,10 +371,18 @@ static func _relief(shell: String, part: int) -> Mesh:
 
 
 static func _dress(node: MeshInstance3D, panel: Array) -> void:
-	var key := "%s %s" % [panel[0], panel[1]]
+	var file: String = panel[0]
+	if file in TEXTS and not Settings.current_language().begins_with("de"):
+		file += "_en"
+	if node is EmberPanel:
+		var pictures: Array[Texture2D] = []
+		for suffix: String in ["", "_2", "_3"]:
+			pictures.append(load(PANEL_DIR + file + suffix + ".png"))
+		(node as EmberPanel).set_up(pictures, _new_materials(pictures[0], panel[1]))
+		return
+	var key := "%s %s" % [file, panel[1]]
 	if not _materials.has(key):
-		var texture: Texture2D = load(PANEL_DIR + panel[0] + ".png") if panel[3] == null else MapLoader.sized_texture(panel[3], MapLoader.large_textures)
-		_materials[key] = _new_materials(texture, panel[1])
+		_materials[key] = _new_materials(load(PANEL_DIR + file + ".png"), panel[1])
 	node.set_meta(&"pixel_materials", [_materials[key][0]])
 	node.set_meta(&"modern_materials", [_materials[key][1]])
 	MapLoader._use_materials(node)
@@ -410,6 +416,44 @@ static func _add(parent: Node3D, mesh: Mesh, shell: String) -> MeshInstance3D:
 	return node
 
 
+## Eigene Glut: drei Bilder im Wechsel bzw. (`Settings.fire_style` Modern) der pulsierende Shader über dem ersten
+class EmberPanel extends MeshInstance3D:
+	const SECONDS := 0.22
+	var _pictures: Array[Texture2D] = []
+	var _own_materials: Array = []
+	var _ember := ShaderMaterial.new()
+	var _shown := -1
+	var _style := -1
+	var _time := 0.0
+
+	func set_up(pictures: Array[Texture2D], materials: Array) -> void:
+		_pictures = pictures
+		_own_materials = materials
+		_ember.shader = TextureAnimation.EMBER_SHADER
+		_ember.set_shader_parameter(&"albedo_texture", pictures[0])
+		_show()
+
+	func shown_frame() -> int:
+		return _shown
+
+	func _process(delta: float) -> void:
+		_time += delta
+		if _style != Settings.fire_style:
+			_show()
+		var frame := int(_time / SECONDS) % _pictures.size()
+		if frame != _shown:
+			_shown = frame
+			(_own_materials[0] as StandardMaterial3D).albedo_texture = _pictures[frame]
+			(_own_materials[1] as ShaderMaterial).set_shader_parameter(&"albedo_texture", _pictures[frame])
+
+	func _show() -> void:
+		_style = Settings.fire_style
+		var modern := _style == Settings.FireStyle.SHADER
+		set_meta(&"pixel_materials", [_ember if modern else _own_materials[0]])
+		set_meta(&"modern_materials", [_ember if modern else _own_materials[1]])
+		MapLoader._use_materials(self)
+
+
 ## Am Original die ersetzten Flächen (`everything`: alle) aus- bzw. wieder einblenden; Animationen laufen dort weiter
 static func hide_original(tile: MeshInstance3D, on: bool, everything := false) -> void:
 	if _hidden == null:
@@ -423,5 +467,14 @@ static func hide_original(tile: MeshInstance3D, on: bool, everything := false) -
 		var materials: Array = tile.get_meta(key)
 		for i in materials.size():
 			if everything or is_replaced(tile.mesh.surface_get_material(i)):
-				materials[i] = (_hidden if key == &"pixel_materials" else null) if on else tile.get_meta(saved)[i]
+				materials[i] = _hidden_material(key) if on else tile.get_meta(saved)[i]
 	MapLoader._use_materials(tile)
+
+
+static func _hidden_material(key: StringName) -> Material:
+	return _hidden if key == &"pixel_materials" else null
+
+
+## Ist diese Fläche des Originals gerade ausgeblendet? (`TextureAnimation` ändert dann nur das gemerkte Material)
+static func is_hidden(tile: MeshInstance3D, key: StringName, surface: int) -> bool:
+	return _hidden != null and tile.has_meta(StringName("own_" + key)) and (tile.get_meta(key) as Array)[surface] == _hidden_material(key)

@@ -4,11 +4,15 @@ Tafeln mit `davor` sind ausgeschnitten und liegen im Spiel vor der eigenen Mauer
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
+from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter
 
 from dungeon_grafik import ZIEL
+import tafel as tafel_modul
 from tafel import Tafel, foto, kreis, rechteck, strich, tafel
 
 PI = np.pi
@@ -61,20 +65,12 @@ def knochen(t, x0, y0, x1, y1, b=3.0, auf=0.0, stoff="knochen"):
     return t
 
 
-def schaedel(t, x, y, r, stoff="knochen", auf=0.0, koerper=True):
-    t.form([(x - r * 0.55, y + r * 0.3), (x + r * 0.55, y + r * 0.3), (x + r * 0.42, y + r * 1.15), (x - r * 0.42, y + r * 1.15)], stoff, r * 0.35, 1.2, auf, ton=0.92, koerper=koerper)
-    t.form(kreis(x, y, r * 0.86, r * 0.82), stoff, r * 0.55, rund=True, auf=auf, koerper=koerper)
-    oben = auf + r * 0.55
-    for s in (-1, 1):
-        t.form(kreis(x + s * r * 0.36, y + r * 0.14, r * 0.25, r * 0.22), "schwarz", 0.4, auf=oben, koerper=False)
-    t.form([(x, y + r * 0.34), (x + r * 0.13, y + r * 0.6), (x - r * 0.13, y + r * 0.6)], "schwarz", 0.4, auf=oben, koerper=False)
-    for k in np.linspace(-0.3, 0.3, 5):
-        t.form(rechteck(x + k * r - r * 0.03, y + r * 0.8, x + k * r + r * 0.03, y + r * 1.1), "schwarz", 0.3, auf=auf, koerper=False)
-    return t
+def schaedel(t, x, y, r, stoff=None, auf=0.0):
+    return t.kopf("schaedel", x, y + r * 0.12, r * 2.15, r * 0.6 + auf, stoff, ton=0.95)
 
 
 def gesicht(t, x, y, r, stoff, tiefe=None, maul=False, streng=False, hub=0.0):
-    """Gemeißelter Kopf von vorn auf das Höhenbild; r = halbe Höhe, `maul`: aufgerissen, `streng`: gesenkte Brauen"""
+    """Rohform eines Kopfs von vorn für `koepfe_bilder.py`; r = halbe Höhe, `maul`: aufgerissen, `streng`: gesenkte Brauen"""
     z = tiefe or r * 0.34
     t.huegel(x, y, r * 0.74, r, z, stoff)
     f = z / 10
@@ -126,7 +122,7 @@ def ranken(t, x0, y0, x1, y1, stoff, r=4.0, b=1.8, h=1.2, auf=0.0, n=None):
 @tafel("f2brua", "f2brua2", "f2brui", "z1well1", "f1stat3", "f2bruo", "f3st02", "f3loch01", "k5fount2", "f2f01", "k2chimne")
 def steinwerk(name):
     w, h, stoff, reihe, lang = {
-        "f2brua": (87, 40, "erdstein", 10, 20), "f2brua2": (83, 40, "erdstein", 10, 20), "f2brui": (105, 40, "erdstein", 10, 20),
+        "f2brua": (87, 40, "stein", 10, 20), "f2brua2": (83, 40, "stein", 10, 20), "f2brui": (105, 40, "stein", 10, 20),
         "z1well1": (84, 40, "erdstein", 10, 21), "f1stat3": (104, 15, "sandstein", 15, 18), "f2bruo": (119, 10, "stein", 10, 17),
         "f3st02": (172, 12, "erdstein", 12, 20), "f3loch01": (68, 120, "erdstein", 13, 25), "k5fount2": (172, 120, "erdstein", 15, 27),
         "f2f01": (60, 40, "violett", 13, 20), "k2chimne": (84, 180, "dunkelstein", 14, 26)}[name]
@@ -360,7 +356,20 @@ def _wasser(w, h, saat, tief, hell, deck=0.62):
 
 
 tafel("z1water")(lambda _: _wasser(128, 128, 151, (22, 40, 92), (110, 150, 220)))
-tafel("f1wa01")(lambda _: _wasser(84, 84, 152, (16, 74, 88), (110, 190, 190)))
+
+
+@tafel("f1wa01")
+def spruehwasser(_):
+    """Fontäne des Springbrunnens: einzelne Tropfen und kurze Fäden, dazwischen durchsichtig"""
+    t = Tafel(84, 44, 152, "schwarz", 2.0)
+    r = gaussian_filter(t.rng.random((t.n, t.b)), (0.5, 1.6))
+    r = (r - r.min()) / np.ptp(r)
+    t.farbe = np.array([34, 74, 98.0]) + np.array([150, 160, 150.0]) * np.clip((r - 0.55) * 2.6, 0, 1)[..., None]
+    t.alpha = r > 0.60
+    t.hoehe[:] = 0
+    return t
+
+
 tafel("f2wasser")(lambda _: _wasser(84, 84, 153, (12, 76, 80), (90, 190, 180)))
 
 
@@ -617,19 +626,7 @@ def spalt(_):
 
 
 def _daemon(t, x, y, r, stoff):
-    """Gehörnter Kopf mit Reißzähnen aus Flächen"""
-    for s in (-1, 1):
-        t.form([(x + s * r * 0.3, y - r * 0.55), (x + s * r * 0.75, y - r * 0.6), (x + s * r * 1.15, y - r * 1.25), (x + s * r * 0.85, y - r * 1.05)], stoff, 4, 2)
-        t.form([(x + s * r * 0.6, y - r * 0.35), (x + s * r * 1.15, y - r * 0.6), (x + s * r * 0.7, y + r * 0.15)], stoff, 2.6, 1.4)
-    t.form([(x - r * 0.62, y - r * 0.6), (x + r * 0.62, y - r * 0.6), (x + r * 0.74, y), (x + r * 0.42, y + r * 0.95), (x - r * 0.42, y + r * 0.95), (x - r * 0.74, y)], stoff, 6, 5)
-    for s in (-1, 1):
-        t.form([(x + s * r * 0.1, y - r * 0.12), (x + s * r * 0.56, y - r * 0.36), (x + s * r * 0.5, y - r * 0.06)], "schwarz", 0.3, auf=5.8, koerper=False)
-        t.form([(x + s * r * 0.08, y - r * 0.2), (x + s * r * 0.64, y - r * 0.48), (x + s * r * 0.6, y - r * 0.34)], stoff, 2, auf=5.6, ton=1.15)
-    t.form([(x - r * 0.1, y - r * 0.2), (x + r * 0.1, y - r * 0.2), (x + r * 0.22, y + r * 0.24), (x - r * 0.22, y + r * 0.24)], stoff, 3.4, 2, 5.6)
-    t.form([(x - r * 0.42, y + r * 0.36), (x + r * 0.42, y + r * 0.36), (x + r * 0.26, y + r * 0.8), (x - r * 0.26, y + r * 0.8)], "schwarz", 0.3, auf=5.8, koerper=False)
-    for k in (-0.3, -0.1, 0.1, 0.3):
-        t.form([(x + k * r - r * 0.08, y + r * 0.35), (x + k * r + r * 0.08, y + r * 0.35), (x + k * r, y + r * (0.64 if abs(k) > 0.2 else 0.5))], "knochen", 1.2, auf=5.8)
-    return t
+    return t.kopf("daemon", x, y, r * 2.7, r * 0.45, stoff)
 
 
 @tafel("f2w05", "f2w06", davor=True)
@@ -673,20 +670,64 @@ def schaedelbanner(_):
     return t
 
 
-@tafel("f3tafel", "f3tafel2", "ph_boron", davor=True)
+INSCHRIFTEN = {
+    "f3tafel": (("Wo Finsternis", "herrscht, hört", "niemand", "deinen Schrei ..."), ("Where darkness", "rules, no one", "hears", "your scream ...")),
+    "f3tafel2": (("Tretet nur ein,", "ich höre schon", "eure Herzen", "schlagen ..."), ("Come closer,", "I can hear", "the beating", "of your hearts ...")),
+    "ph_boron": (("Borons Fluch", "treffe jeden, der", "die Ruhe dieses", "Ortes stört!"), ("May Boron's curse", "strike all who", "disturb the peace", "of this place!")),
+}
+SCHRIFT = Path(__file__).parent.parent / "godot" / "assets" / "eigen" / "fonts" / "CelticTime_ger.ttf"
+
+
+def inschrift(t, zeilen, x, y, breit, gemeisselt=False):
+    """Zeilen in CelticTime: ins Holz gebrannt bzw. in den Stein gemeißelt"""
+    schrift = ImageFont.truetype(str(SCHRIFT), 16)                                   # Pixelschrift: Raster der Größe 16
+    bilder = []
+    for z in zeilen:
+        k = schrift.getbbox(z)
+        b = Image.new("1", (k[2] + 2, 22))
+        d = ImageDraw.Draw(b)
+        d.fontmode = "1"
+        d.text((1, 1), z, font=schrift, fill=1)
+        bilder.append(np.asarray(b))
+    s = int(min(breit * t.d / max(b.shape[1] for b in bilder), 92 * t.d / 19 / len(bilder))) or 1                     # ganze Bildpunkte je Schriftpunkt
+    hoch = round(25 * t.d) if not gemeisselt else 19 * s                             # Holz: eine Zeile je Brett
+    m = np.zeros((t.n, t.b), bool)
+    oben = int(y * t.d - hoch * len(bilder) / 2) + (hoch - 21 * s) // 2
+    for i, b in enumerate(bilder):
+        g = b.repeat(s, 0).repeat(s, 1)
+        links = int(x * t.d - g.shape[1] / 2)
+        m[oben + i * hoch:oben + i * hoch + g.shape[0], links:links + g.shape[1]] |= g
+    if gemeisselt:
+        rand = np.roll(m, (s // 2 + 1, s // 2 + 1), (0, 1)) & ~m
+        t.farbe[rand] *= 1.45
+        t.farbe[m] = t.farbe[m] * 0.16
+    else:
+        saum = gaussian_filter(m.astype(float), 0.7 * s)[..., None]
+        t.farbe *= 1 - 0.4 * saum
+        t.farbe[m] = np.array([16, 9, 5.0]) * (0.8 + 0.5 * rauschen(t, 1.0, 9)[m])[:, None]
+    return t
+
+
+@tafel("f3tafel", "f3tafel2", "ph_boron", "f3tafel_en", "f3tafel2_en", "ph_boron_en", davor=True)
 def schrifttafel(name):
-    """Nur der Rahmen: die Schrift selbst kommt im Spiel aus den Originaldaten (`OwnDungeon.TEXTS`)"""
-    t = Tafel(172, 120, 194)
-    if name == "ph_boron":
+    """Tafel mit eigener Inschrift; `_en`: englische Fassung"""
+    stamm, sprache = name.removesuffix("_en"), int(name.endswith("_en"))
+    t = Tafel(172, 120, 194, dichte=3.35)
+    if stamm == "ph_boron":
+        t.form(rechteck(8, 8, 164, 114), "marmor", 0.4, koerper=False, ton=0.62)
+        t.farbe = t.farbe.mean(2, keepdims=True) * np.array([0.92, 0.96, 1.06])
         t.rahmen(4, 4, 168, 118, 9, "stein", 5)
         for x, y in ((8.5, 8.5), (163.5, 8.5), (60, 7), (86, 7), (112, 7)):
             t.form([(x, y - 6), (x + 6, y), (x, y + 6), (x - 6, y)], "rot", 3, 2.5, 4.6)
-        return t
-    t.rahmen(17, 4, 151, 110, 6, "altholz", 4)
-    for x in (20, 148):
-        for y in (7, 107):
-            t.nagel(x, y, 2.4, auf=4)
-    return t
+    else:
+        t.form(rechteck(20, 7, 148, 107), "schwarz", 0.1, koerper=False)
+        for k in range(4):                                                           # je Zeile ein Brett
+            t.form(rechteck(20, 7.5 + 25 * k, 148, 31.5 + 25 * k), "hellholz", 0.8, 0.8, stehend=False, ton=t.rng.uniform(0.82, 0.98), koerper=False)
+        t.rahmen(17, 4, 151, 110, 6, "altholz", 4)
+        for x in (20, 148):
+            for y in (7, 107):
+                t.nagel(x, y, 2.4, auf=4)
+    return inschrift(t, INSCHRIFTEN[stamm][sprache], 86, 62 if stamm == "ph_boron" else 57, 142 if stamm == "ph_boron" else 118, gemeisselt=stamm == "ph_boron")
 
 
 @tafel("ph_wall2", davor=True)
@@ -696,11 +737,8 @@ def phexrelief(_):
         x = lambda v: 86 + s * v
         aus = [(x(46 + np.cos(w) * 34), 40 + np.sin(w) * 38) for w in np.linspace(-1.35, 1.9, 16)]
         inn = [(x(38 + np.cos(w) * 31), 34 + np.sin(w) * 34) for w in np.linspace(1.75, -1.2, 16)]
-        t.form(aus + inn, "marmor", 4, 2.4, ton=1.15)
-        t.form(kreis(x(52), 78, 5), "gold", 4, rund=True)                     # Träger der Sichel
-        t.form([(x(45), 84), (x(60), 83), (x(58), 98), (x(48), 98)], "gold", 4, 3)
-        for a, b, c, d, g in ((46, 85, 33, 80, 5), (33, 80, 30, 70, 4), (59, 85, 68, 76, 5), (68, 76, 66, 64, 4), (50, 97, 40, 107, 6.5), (40, 107, 44, 119, 5), (56, 97, 64, 107, 6.5), (64, 107, 63, 119, 5)):
-            t.form(strich(x(a), b, x(c), d, g, g * 0.8), "gold", 3, rund=True, auf=0.4)
+        t.form(aus + inn, "marmor", 4, 2.4, ton=1.25)
+        t.einsetzen("traeger", min(x(30), x(72)), 56, max(x(30), x(72)), 120, lambda a: (a[..., 0] - a[..., 2] > 0.42 * a[..., 0] + 6) | (a.max(-1) < 55), (1.12, 1.0, 0.72), 4.5, spiegeln=s > 0, bis=0.93)      # Träger der Sichel
     for x, y, r, st in ((86, 14, 10, "stahl"), (64, 9, 6, "stahl"), (108, 9, 6, "stahl"), (72, 32, 7, "stahl"), (100, 32, 7, "stahl"), (86, 48, 10, "stahl"), (86, 74, 8, "gold"), (70, 88, 7, "gold"), (102, 88, 7, "gold"), (86, 104, 9, "stahl")):
         t.form([(x + np.cos(w) * (r if k % 2 == 0 else r * 0.55), y + np.sin(w) * (r if k % 2 == 0 else r * 0.55)) for k, w in enumerate(np.arange(8) * PI / 4)], st, 2.4, 2)
         t.form(kreis(x, y, r * 0.34), "rot" if st == "gold" else "marmor", 2, rund=True, auf=2)
@@ -758,7 +796,7 @@ def _aussicht(t, nacht=False):
     ast(0.83 * t.w, 0.96 * t.h, -PI / 2 - 0.08, 0.2 * t.h, 5)
     t.alpha[:] = True
     t.hoehe[:] = 0
-    return t
+    return t.ausgearbeitet("z1exit2" if nacht else "z1exit1", ton=0.95)
 
 
 @tafel("z1exit1", "z1exit2")
@@ -843,6 +881,8 @@ def gruenes_bogenfeld(_):
     t = Tafel(172, 140, 201)
     bogen = lambda r, u: np.concatenate([[(86 + r, u)], kreis(86, 52, r, r * 0.92, 18, 0, -PI), [(86 - r, u)]])
     t.form(bogen(48, 94), "marmor", 3.6, 2).form(bogen(42, 94), ("fels", (58, 88, 66), (156, 190, 158), 0.07), 0.8, auf=1.2, koerper=False)
+    if not tafel_modul.ROH:
+        return t.einsetzen("kartusche", 45, 12, 127, 96, None, (0.98, 1.10, 0.92), 2.2, auf=1.4, form=bogen(41, 93), kontrast=0.72)
     g = ("fels", (30, 44, 34), (120, 146, 118), 0.1)
     t.form(kreis(86, 52, 15, 20), g, 2.2, 1.6, 2).form(kreis(86, 52, 11, 16), ("fels", (58, 88, 66), (156, 190, 158), 0.07), 0.6, auf=3)
     t.huegel(86, 51, 8, 11, 2).form(kreis(86, 50, 6.5, 9), "marmor", 2.4, rund=True, auf=3.4)
@@ -1027,17 +1067,55 @@ def deckenrose(_):
     return t.form(kreis(86, 86, 11), "gold", 4, rund=True, auf=4.6)
 
 
-@tafel("z1fire1", "z2fire1", davor=True)
+def kohlen(t, m, x, y, weit, name):
+    """Kohlestücke, dunkel verkrustet, dazwischen und in Rissen glühend; das letzte Zeichen des Namens wählt den Augenblick"""
+    bild = int(name[-1]) if name[-2] == "_" else 1
+    rng = np.random.default_rng(61)
+    ab, bis = np.array([t.x[m].min(), t.y[m].min()]), np.array([t.x[m].max(), t.y[m].max()])
+    abstand = 7.0
+    q = [(ab[0] + (i + 0.5 * (j % 2)) * abstand + rng.uniform(-2.6, 2.6), ab[1] + j * abstand * 0.87 + rng.uniform(-2.6, 2.6)) for i in range(int((bis - ab)[0] / abstand) + 2) for j in range(int((bis - ab)[1] / abstand / 0.87) + 2)]
+    q = np.array(q)
+    d, wer = cKDTree(q).query(np.stack([t.x, t.y], -1), k=2)
+    rand, stueck = d[..., 1] - d[..., 0], wer[..., 0]
+    hoch = np.clip((rand - 0.5) / 1.8, 0, 1)                                                # Mitte des Stücks 1, Fuge 0
+    licht = 0.75 + 0.35 * ((q[stueck][..., 1] - t.y) + 0.6 * (q[stueck][..., 0] - t.x)) / abstand
+    phase = np.random.default_rng(62).random((len(q), 2))
+    puls = 0.5 + 0.5 * np.sin(2 * PI * (phase[:, 0] + bild / 3))                    # jedes Stück glüht in seinem Takt
+    heiss = np.clip(1.12 - np.hypot(t.x - x, t.y - y) / weit * 0.62, 0, 1) * (0.45 + 0.42 * puls[stueck] + 0.3 * phase[stueck, 1])
+    korn = rauschen(t, 0.8, 63)
+    facette = np.random.default_rng(64).uniform(-1, 1, (len(q), 2))                 # jedes Stück liegt anders im Licht
+    seite = ((t.x - q[stueck][..., 0]) * facette[stueck, 0] + (t.y - q[stueck][..., 1]) * facette[stueck, 1]) / abstand
+    glut = np.clip(heiss * (0.10 + 0.72 * hoch + 0.45 * seite) + 0.55 * (korn - 0.5) * hoch, 0, 1)
+    kohle = np.array([34, 22, 20.0]) * (0.25 + 1.1 * hoch * licht * (0.7 + 0.6 * korn))[..., None]
+    stufen = np.array([(0, 0, 0), (78, 10, 5), (160, 26, 8), (226, 74, 14), (255, 176, 64)], float)
+    k = glut * 4
+    feuer = np.stack([np.interp(k, range(5), stufen[:, c]) for c in range(3)], -1)
+    asche = (hoch > 0.8) & (korn > 0.62) & (heiss < 0.5)
+    kohle[asche] = np.array([92, 84, 78.0]) * licht[asche][:, None]
+    t.farbe[m] = np.maximum(kohle, feuer)[m]
+    t.hoehe[m] = 0
+    t.fertig |= m
+    t.alpha |= m
+    return t
+
+
+@tafel("z1fire1", "z1fire1_2", "z1fire1_3", "z2fire1", "z2fire1_2", "z2fire1_3", davor=True)
 def feuerstelle(name):
-    """Steinkranz und Boden darum; die Glut bleibt die des Originals (sie ist bewegt)"""
+    """Kohlebecken im Steinkranz; `_2`, `_3`: dieselben Kohlen, anders durchgeglüht (`OwnDungeon.EMBERS`)"""
     t = eigener_boden(Tafel(172, 172, 219), "z0floor2" if name[1] == "1" else "z0floor1")
+    kohlen(t, np.hypot(t.x - 86, t.y - 86) < 63, 86, 86, 60, name)
     kranz = 13
     for k in range(kranz):
         a, b = 2 * PI * (k + 0.04) / kranz, 2 * PI * (k + 0.96) / kranz
         r = t.rng.uniform(76, 82)
         t.form([(86 + np.cos(w) * q, 86 + np.sin(w) * q) for w, q in ((a, 61), (a, r), ((a + b) / 2, r + 2), (b, r), (b, 61))], "stein", t.rng.uniform(7, 11), 3, ton=t.rng.uniform(0.6, 0.85))
-    t.alpha &= np.hypot(t.x - 86, t.y - 86) > 60
     return t
+
+
+@tafel("ph_coal3", "ph_coal3_2", "ph_coal3_3")
+def kohlebecken(name):
+    t = Tafel(52, 86, 220, "schwarz", 2.6)
+    return kohlen(t, np.ones_like(t.alpha), 26, 43, 200, name)
 
 
 @tafel("k4latrin")
@@ -1101,7 +1179,11 @@ def schmiedezeichen(_):
         t.form(strich(56 + s * 34, 11, 56 - s * 32, 50, 5), "eiche", 2.4, rund=True, auf=1 + s)
         t.form(strich(56 + s * 23, 3, 56 + s * 42, 21, 15), "eisen", 5, 2, 1)
     t.form([(4, 54), (108, 54), (108, 61), (82, 66), (78, 78), (92, 92), (92, 100), (20, 100), (20, 92), (34, 78), (30, 66), (12, 62)], "eisen", 4, 2)
-    return t.form(kreis(56, 74, 17), "gold", 3, 2, 3)
+    t.form(kreis(56, 74, 17), "gold", 3, 2, 3, ton=0.62).form(kreis(56, 74, 13.5), "gold", 0.6, auf=5.6, ton=0.8)
+    for k in range(12):                                                                        # getriebene Sonnenscheibe
+        w = k * PI / 6
+        t.form(strich(56 + np.cos(w) * 6, 74 + np.sin(w) * 6, 56 + np.cos(w) * 12, 74 + np.sin(w) * 12, 2.4, 0.8), "gold", 1.2, auf=6, ton=0.58)
+    return t.form(kreis(56, 74, 4.5), "gold", 2, rund=True, auf=6, ton=0.7)
 
 
 @tafel("ph_sanc4", "ph_sanc5")
@@ -1176,7 +1258,7 @@ def _spinnennetz(t, x, y, stoff="leinen", speichen=13, r=110):
 def netz(name):
     t = _spinnennetz(Tafel(172, 120, 239), 104, 26)
     if name.endswith("3"):
-        _gerippe(t, 66, 20, 88, arme=((50, 44), (106, 58)), beine=((92, 74, 108, 112), (120, 78, 140, 74)), auf=1)
+        t.einsetzen("ph_skel1", 34, 14, 118, 110, lambda a: a.max(-1) > 46, (1.1, 1.0, 0.8), 3, drehen=38, auf=1)
         for y in np.arange(26, 62, 5):
             t.form(strich(44, y, 96, y - 7, 0.9), "leinen", 0.3, auf=5, koerper=False, ton=0.9)
     return t
@@ -1212,19 +1294,21 @@ def _gerippe(t, x, y, h, arme, beine=None, auf=0.0, von_hinten=False):
 @tafel("k2skelet", "f2sk01", "f2sk02", "ph_skel1", "ph_skel2")
 def skelett(name):
     if name[0] == "k":
-        return _gerippe(Tafel(42, 133, 240), 21, 6, 124, ((6, 78), (36, 78)))
-    if name[0] == "f":
-        t = Tafel(30, 110, 241)
+        t, bild = _gerippe(Tafel(42, 133, 240), 21, 6, 124, ((6, 78), (36, 78))), "k2skelet"
+    elif name[0] == "f":
+        t = Tafel(30, 110, 241, dichte=3)
         t.form(rechteck(14, 0, 16, 9), "eisen", 1.4)
-        return _gerippe(t, 15, 9, 98, ((4, 64), (26, 64)), von_hinten=name.endswith("2"))
-    breit = name.endswith("2")
-    w, h = (40, 106) if breit else (35, 100)
-    t = Tafel(w, h, 242)
-    hand = ((3, 9), (37, 9)) if breit else ((9, 9), (26, 9))
-    _gerippe(t, w / 2, 19, 82, hand)
-    for x, y in hand:                                                              # Ketten
-        t.form(rechteck(x - 1, 0, x + 1, y - 2), "eisen", 1.4).form(rechteck(x - 3, y - 3, x + 3, y), "eisen", 2.4, auf=2)
-    return t
+        t, bild = _gerippe(t, 15, 9, 98, ((4, 64), (26, 64)), von_hinten=name.endswith("2")), "f2sk02" if name.endswith("2") else "k2skelet"
+    else:
+        breit = name.endswith("2")
+        w, h = (40, 106) if breit else (35, 100)
+        t, bild = Tafel(w, h, 242), "ph_skel1"
+        hand = ((3, 9), (37, 9)) if breit else ((9, 9), (26, 9))
+        _gerippe(t, w / 2, 19, 82, hand)
+        for x, y in hand:                                                          # Ketten
+            t.form(rechteck(x - 1, 0, x + 1, y - 2), "eisen", 1.4).form(rechteck(x - 3, y - 3, x + 3, y), "eisen", 2.4, auf=2)
+    t.koerper, t.gitter = [], (16, 48)
+    return t.ausgearbeitet(bild, umriss=34 if bild != "ph_skel1" else 44, tiefe=4, spiegeln=name.endswith("skel2"))
 
 
 @tafel("fackel3", "fackel4")
@@ -1269,73 +1353,40 @@ def geflecht(name):
 
 # --- Köpfe und Figuren (Höhengitter) ----------------------------------------------------------------------------------------------------------
 
-def _locken(t, x, y, r, stoff, z, von, bis, n=16, rad=0.86, gross=0.2):
-    for k, w in enumerate(np.linspace(von, bis, n)):
-        q = r * (rad + 0.1 * (k % 2))
-        t.huegel(x + np.cos(w) * q * 0.8, y + np.sin(w) * q, r * gross, r * gross * 0.8, z * (0.7 + 0.15 * (k % 3)), stoff, dreh=w, ton=0.9 + 0.12 * (k % 2))
-    return t
-
-
 @tafel("f1statue", "f1stat2")
 def frauenkopf(name):
     t = mauerwerk(Tafel(84, 110, 251), "sandstein", 13, 21, 0.8)
-    _locken(t, 42, 56, 40, "sandstein", 6, PI * 0.95, PI * 2.05, 18, 0.9, 0.22)
-    if name.endswith("2"):                                                          # Rückseite: gekrönt, mit langem Haar
-        for s in (-1, 1):
-            for k in range(5):
-                t.huegel(42 + s * (30 + k % 2), 52 + k * 10, 7, 8, 7, "sandstein", ton=0.88 + 0.1 * (k % 2))
-        for k in range(7):
-            x = 18 + 8 * k
-            t.huegel(x, 20 - 5 * np.sin(k * PI / 6), 5, 9, 8, "sandstein", ton=1.1)
-    gesicht(t, 42, 58, 40, "sandstein", 13)
-    t.koerper, t.gitter = [], (34, 44)
-    return t
+    t.koerper = []
+    return t.kopf("goettin", 42, 55, 104, 13, "sandstein") if name.endswith("2") else t.kopf("frau", 42, 55, 92, 13, "sandstein")
 
 
 @tafel("f3st01")
 def schreikopf(_):
     t = mauerwerk(Tafel(124, 100, 252), "erdstein", 14, 25, 0.8)
-    t.form(rechteck(24, 6, 100, 94), "erdstein", 1.6, 2, koerper=False, ton=0.8)
-    _locken(t, 62, 52, 42, "erdstein", 7, 0, 2 * PI, 22, 0.94, 0.2)
-    gesicht(t, 62, 50, 38, "erdstein", 14, maul=True, streng=True)
-    t.koerper, t.gitter = [], (44, 36)
-    return t
+    t.rahmen(22, 2, 102, 98, 5, "erdstein", 3)
+    t.form(rechteck(27, 7, 97, 93), "dunkelstein", 0.2, koerper=False, ton=0.6)
+    return t.kopf("schrei", 62, 50, 88, 14, "erdstein", ton=1.08)
 
 
 @tafel("f3st03")
 def blattkopf(_):
     t = mauerwerk(Tafel(84, 100, 253), "erdstein", 14, 21, 0.8)
-    for s in (-1, 1):
-        for k, (a, l) in enumerate(((-1.2, 44), (-0.85, 46), (-0.45, 40), (0.0, 34), (0.5, 34))):
-            t.huegel(42 + s * np.cos(a) * l * 0.55, 42 + np.sin(a) * l * 0.62, l * 0.42, 5, 6 - k * 0.5, "erdstein", dreh=a if s > 0 else PI - a, ton=1.0 - 0.05 * k)
-    for x, l in ((-13, 26), (-5, 38), (5, 38), (13, 26)):                             # Bart
-        t.huegel(42 + x, 66 + l * 0.3, 5.5, l * 0.6, 8, "erdstein", ton=0.94)
-    gesicht(t, 42, 46, 31, "erdstein", 12, streng=True)
-    t.koerper, t.gitter = [], (34, 40)
-    return t
+    for s in (-1, 1):                                                                # Blattschwingen, von hinten nach vorn
+        for k, (a, l) in enumerate(((0.75, 34), (0.3, 38), (-0.15, 41), (-0.6, 45), (-1.0, 50))):
+            p = lambda q, w: (42 + s * (13 + np.cos(a + w) * q * 0.62), 48 + np.sin(a + w) * q)
+            t.form([p(6, 0), p(l * 0.45, 0.2), p(l, 0), p(l * 0.45, -0.2)], "erdstein", 3 + k * 0.7, 3, ton=0.95 + 0.06 * k)
+    return t.kopf("schmal", 42, 50, 74, 12, "erdstein")
 
 
 @tafel("f3st04")
 def schaedelnische(_):
-    t = mauerwerk(Tafel(42, 40, 254), "erdstein", 10, 16, 0.8)
-    return schaedel(t, 21, 17, 15, ("findling", (62, 30, 12), (190, 128, 78), 0.08))
+    t = mauerwerk(Tafel(42, 40, 254, dichte=3), "erdstein", 10, 16, 0.8)
+    return schaedel(t, 21, 18, 17)
 
 
 @tafel("k2relief")
 def zwergenhaupt(_):
-    t = Tafel(120, 110, 255)
-    for s in (-1, 1):                                                                # Haar und Bart in Strähnen
-        for k in range(9):
-            u = k / 8
-            t.huegel(60 + s * (12 + 33 * np.sin(u * 2.0)), 14 + 74 * u, 8.5, 17, 9 + 2 * (k % 2), "blaustein", dreh=s * (1.1 - 1.5 * u), ton=0.84 + 0.14 * (k % 2))
-    for k in range(9):
-        x = (k - 4) * 8
-        t.huegel(60 + x, 88 - 0.012 * x * x, 5.5, 21 - 0.007 * x * x, 13 + 1.5 * (k % 2), "blaustein", dreh=-x * 0.006, ton=0.86 + 0.14 * (k % 2))
-    gesicht(t, 60, 46, 38, "blaustein", 16, streng=True)
-    for s in (-1, 1):
-        t.huegel(60 + s * 10, 62, 12, 4, 19, "blaustein", dreh=s * 0.35, ton=1.05)
-    t.gitter = (44, 40)
-    return t
+    return Tafel(120, 110, 255).kopf("zwerg", 60, 55, 109, 17, "blaustein", breite=108)
 
 
 @tafel("z1stat1", "z1stat2")
@@ -1376,7 +1427,7 @@ def holzbild(name):
             t.huegel(x + s * r * (0.8 + 0.1 * k - 0.006 * k * k), y - r * (0.5 + 0.02 * k * k * 0.6), r * 0.13 * (1.2 - k * 0.1), r * 0.13 * (1.2 - k * 0.1), 7, "knochen", ton=0.8)
     t.rahmen(0, 0, 172, 120, 10, "eiche", 6)
     t.koerper, t.gitter = [], (60, 42)
-    return t
+    return t.ausgearbeitet(name, ("balken", (96, 58, 24), (168, 110, 54), 0.17))
 
 
 @tafel("f3dwarf")
@@ -1394,7 +1445,7 @@ def zwergenstatue(_):
     gesicht(t, 37, 21, 15, s, 13, streng=True)
     t.huegel(37, 11, 13, 9, 14, "altes_eisen")
     t.gitter = (34, 44)
-    return t
+    return t.ausgearbeitet("f3dwarf", "dunkelstein", umriss=9, tiefe=13)
 
 
 @tafel("f1stat4")
@@ -1413,7 +1464,7 @@ def vermummter(_):
     t.huegel(30, 12, 11, 12, 9, tuch, ton=0.9)
     gesicht(t, 30, 12, 9.5, "fleisch", 9, streng=True)
     t.gitter = (28, 42)
-    return t
+    return t.ausgearbeitet("f1stat4", ton=0.9, umriss=9, tiefe=10)
 
 
 @tafel("z2statue")
@@ -1423,14 +1474,7 @@ def bueste(_):
     t.form(rechteck(6, 88, 54, 95), g, 7).form(rechteck(8, 47, 52, 53), g, 7).form(rechteck(12, 53, 48, 88), g, 5)
     for k in range(6):
         t.form(rechteck(13 + 6 * k, 55, 17.4 + 6 * k, 87), g, 2.4, rund=True, auf=4, ton=1.05)
-    for s in (-1, 1):
-        t.huegel(30 + s * 18, 34, 11, 9, 9, g).huegel(30 + s * 11, 41, 12, 6, 11, g, ton=1.06)
-        t.form([(30 + s * 8, 8), (30 + s * 17, 6), (30 + s * 18, 0), (30 + s * 12, 3)], g, 5, 1.6)
-    t.huegel(30, 37, 14, 10, 9, g)
-    gesicht(t, 30, 17, 12.5, g, 10, streng=True)
-    t.huegel(30, 9, 11, 7, 11, g, ton=0.9)
-    t.gitter = (32, 50)
-    return t
+    return t.kopf("bueste", 30, 24, 49, 11)
 
 
 @tafel("k5fount1")
@@ -1447,7 +1491,7 @@ def wasserspeier(_):
     t.huegel(34.5, 56, 15, 21, 11, g, ton=0.95)
     gesicht(t, 34.5, 27, 16, g, 14, maul=True, streng=True)
     t.gitter = (32, 46)
-    return t
+    return t.ausgearbeitet("k5fount1", ("fels", (44, 30, 12), (206, 156, 92), 0.11))
 
 
 @tafel("z1box2")
@@ -1469,7 +1513,7 @@ def bestie(_):
         t.form(kreis(x, 22, 1.7, 1.2), "rot", 0.6, auf=13, koerper=False, ton=1.2)
     t.form(kreis(3, 27, 2), "schwarz", 1, auf=14, koerper=False)
     t.gitter = (32, 28)
-    return t
+    return t.ausgearbeitet("z1box2", umriss=13, tiefe=12)
 
 
 @tafel("f1ice01")
@@ -1490,3 +1534,10 @@ def eisblock(_):
     t.hoehe = 1.6 * d.argmin(0) % 5 * 0.5
     t.gitter = (14, 18)
     return t
+
+
+@tafel("barrier1", "barrier2", "hensger")
+def figur_im_freien(name):
+    """Torwächter, Zeltreihe vor dem Tor, Wanderer unter dem Baum"""
+    w, h, n = {"barrier1": (60, 95, 3.2), "barrier2": (168, 80, 2.3), "hensger": (52, 78, 3.2)}[name]
+    return Tafel(w, h, 263, dichte=n).ausgearbeitet(name, umriss={"barrier1": 58, "barrier2": 26, "hensger": 13}[name])

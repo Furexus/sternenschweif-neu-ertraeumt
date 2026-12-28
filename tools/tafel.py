@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import binary_closing, binary_erosion, binary_fill_holes, binary_opening, distance_transform_edt, gaussian_filter, label
 
 from dungeon_grafik import QUELLEN, ZIEL
 from haus3d import helligkeit
@@ -21,6 +21,8 @@ TAFELN = ZIEL / "tafeln"
 _fotos = {}
 # Helligkeit je Tafel, an das Bild des Originals angeglichen
 HELL = json.loads((Path(__file__).parent / "daten" / "tafel_helligkeit.json").read_text(encoding="utf8"))
+BILDER = Path(__file__).parent / "daten" / "koepfe" / "bilder"      # ausgearbeitete Köpfe und Figuren (`koepfe_bilder.py`)
+ROH = False                                    # beim Ausarbeiten: Rohform statt fertigem Bild
 TAFEL = {}                                     # Material -> Funktion, die die Tafel baut
 
 
@@ -99,6 +101,37 @@ def _dreiecke(p):
     return raus + [tuple(n[:3])]
 
 
+def _freistellen(a, schwelle):
+    """Figur vor schlichtem Grund: Hintergrund ist, was vom Rand her zusammenhängt und seiner (weich verlaufenden) Farbe gleicht"""
+    n, b, _ = a.shape
+    y, x = np.mgrid[0:n, 0:b] / max(n, b)
+    basis = np.stack([np.ones_like(x), x, y, x * y, x * x, y * y], -1)
+    rand = np.zeros((n, b), bool)
+    rand[:6], rand[-6:], rand[:, :6], rand[:, -6:] = True, True, True, True
+    weich = gaussian_filter(a, (1.2, 1.2, 0))
+    for _ in range(3):                                                             # Ausreißer (Figur am Rand) fallen weg
+        grund = basis @ np.linalg.lstsq(basis[rand], weich[rand], rcond=None)[0]
+        ab = np.abs(weich - grund).max(-1)
+        rand &= ab < max(12, np.quantile(ab[rand], 0.8))
+    felder, _ = label(ab < schwelle)
+    if schwelle >= 13:                                                             # auch eingeschlossene Stellen, etwa zwischen den Beinen
+        innen, _ = label(ab < 8)
+        flaechen = np.bincount(innen.ravel())
+        flaechen[0] = 0
+        loecher = np.isin(innen, np.where(flaechen > n * b * 0.0012)[0])
+    else:
+        loecher = np.zeros((n, b), bool)
+    aussen = loecher | np.isin(felder, np.unique(np.r_[felder[0], felder[-1], felder[:, 0], felder[:, -1]])[1:])
+    m = binary_opening(binary_closing(np.pad(~aussen, 9), iterations=2), iterations=2)
+    if a[:6].mean() > 128:                                                         # heller Saum vor hellem Grund
+        m = binary_erosion(m, iterations=3)
+    m = m[9:-9, 9:-9]
+    teile, _ = label(m)
+    gross = np.bincount(teile.ravel())
+    gross[0] = 0
+    return np.isin(teile, np.where(gross > gross.max() * 0.03)[0])
+
+
 class Tafel:
     def __init__(self, w, h, saat=1, grund=None, dichte=2.3):
         """`grund`: Stoff der ganzen Tafel; ohne ihn ist die Tafel ein Ausschnitt (durchsichtig, wo keine Form liegt)"""
@@ -109,7 +142,8 @@ class Tafel:
         self.alpha = np.zeros((self.n, self.b), bool)
         self.hoehe = np.zeros((self.n, self.b))
         self.glanz = np.ones((self.n, self.b))
-        self.koerper, self.gitter = [], None
+        self.fertig = np.zeros((self.n, self.b), bool)      # Bild bringt sein Licht schon mit
+        self.koerper, self.gitter, self.gitterteile = [], None, []
         y, x = np.mgrid[0:self.n, 0:self.b] + 0.5
         self.x, self.y = x / dichte, y / dichte
         if grund:
@@ -221,16 +255,107 @@ class Tafel:
         self.farbe = self.farbe * (1 - m) + np.array(farbe, float) * (self.farbe.mean(2, keepdims=True) / 90) * m
         return self
 
+    # --- Ausgearbeitete Köpfe und Figuren ---------------------------------------------------------------------------------------
+    def kopf(self, name, x, y, h, tiefe, stoff=None, ton=1.0, form=None, saettigung=1.0, breite=None):
+        """Kopf aus `koepfe.py` mit seinem ausgearbeiteten Bild aufsetzen: Mitte (x, y), Höhe h; `stoff` gibt die Farbe vor"""
+        from koepfe import kopf
+        z, _art, licht, m = kopf(form or name)
+        b = breite or h * z.shape[1] / z.shape[0]
+        zeilen, spalten = (self.y - y) / h + 0.5, (self.x - x) / b + 0.5
+        drin = (zeilen >= 0) & (zeilen < 1) & (spalten >= 0) & (spalten < 1)
+        i, j = np.clip((zeilen * z.shape[0]).astype(int), 0, z.shape[0] - 1), np.clip((spalten * z.shape[1]).astype(int), 0, z.shape[1] - 1)
+        maske = drin & (distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1][i, j] > z.shape[0] / 200)
+        weich = Image.open(BILDER / f"{name}.jpg").convert("RGB").resize((z.shape[1], z.shape[0]), Image.LANCZOS)
+        schritt = z.shape[0] / (h * self.d)
+        a = gaussian_filter(np.asarray(weich, float), (max(0, schritt * 0.32), max(0, schritt * 0.32), 0))[i, j]
+        self._ausgemalt(a, maske, stoff, ton, saettigung)
+        self.hoehe[maske] = np.maximum(self.hoehe, 0.8 + tiefe * np.minimum(z / max(1.0, np.quantile(z[m], 0.985)), 1.05)[i, j])[maske]
+        self.alpha |= maske
+        nx = max(8, min(46, round(b / 2.2)))
+        self.gitterteile.append((x - b / 2, y - h / 2, x + b / 2, y + h / 2, nx, max(8, round(nx * h / b))))
+        return self
+
+    def _ausgemalt(self, a, maske, stoff, ton, saettigung=1.0):
+        grau = a.mean(2, keepdims=True)
+        if stoff:
+            _v, dunkel, hell, _k = STOFFE[stoff] if isinstance(stoff, str) else stoff
+            w = grau / max(1.0, np.quantile(grau[maske], 0.97))
+            a = np.array(dunkel, float) * 0.35 * np.minimum(w * 4, 1) + (np.array(hell, float) - np.array(dunkel, float) * 0.35) * w ** 1.05
+        else:
+            a = grau + (a - grau) * saettigung
+        self.farbe[maske] = np.clip(a * ton, 0, 255)[maske]
+        self.fertig |= maske
+
+    def ausgearbeitet(self, name, stoff=None, ton=1.0, saettigung=1.0, umriss=None, tiefe=None, spiegeln=False):
+        """Ganze Figur: das ausgearbeitete Bild ersetzt die Farben. `umriss`: Schwelle, ab der sich die Figur vom Hintergrund des Bilds
+        abhebt (sonst gilt der Umriss der Rohform); `tiefe`: Wölbung aus dem Umriss statt der Höhe der Rohform"""
+        if ROH:
+            return self
+        bild = Image.open(BILDER / f"{name}.jpg").convert("RGB")
+        if umriss:
+            m = _freistellen(np.asarray(bild, float), umriss)
+            zeilen, spalten = np.where(m.any(1))[0], np.where(m.any(0))[0]
+            k = (spalten[0], zeilen[0], spalten[-1] + 1, zeilen[-1] + 1)
+            bild = bild.crop(k)
+            self.alpha = np.asarray(Image.fromarray(m[k[1]:k[3], k[0]:k[2]].astype(np.uint8) * 255).resize((self.b, self.n), Image.BOX)) > 110
+        a = np.asarray(bild.resize((self.b, self.n), Image.LANCZOS), float)
+        if spiegeln:
+            a, self.alpha = a[:, ::-1], self.alpha[:, ::-1]
+        self._ausgemalt(a, self.alpha, stoff, ton, saettigung)
+        if tiefe:
+            ab = distance_transform_edt(np.pad(self.alpha, 1))[1:-1, 1:-1]
+            self.hoehe = tiefe * np.sqrt(np.clip(gaussian_filter(ab / ab.max(), 0.8 * self.d), 0, 1)) * self.alpha
+        return self
+
+    def einsetzen(self, name, x0, y0, x1, y1, umriss=None, ton=(1.0, 1.0, 1.0), tiefe=3.0, spiegeln=False, drehen=0, auf=0.0, form=None, kontrast=1.0, bis=1.0):
+        """Ausgearbeitetes Bild als Teilstück in das Rechteck setzen, freigestellt (`umriss`) oder auf ein Vieleck (`form`) begrenzt;
+        `drehen` in Grad, `bis`: nur der obere Teil des Bilds (ohne Sockel)"""
+        if ROH:
+            return self
+        bild = Image.open(BILDER / f"{name}.jpg").convert("RGB")
+        a = np.asarray(bild, float)
+        if callable(umriss):                                                        # eigene Regel, etwa nach Sättigung
+            m = binary_opening(binary_closing(np.pad(umriss(a), 9), iterations=3), iterations=2)[9:-9, 9:-9]
+            teile, _ = label(m)
+            m = binary_fill_holes(teile == np.argmax(np.bincount(teile.ravel())[1:]) + 1)
+        else:
+            m = _freistellen(a, umriss) if umriss else np.ones(a.shape[:2], bool)
+        m[round(len(m) * bis):] = False
+        zeilen, spalten = np.where(m.any(1))[0], np.where(m.any(0))[0]
+        k = (spalten[0], zeilen[0], spalten[-1] + 1, zeilen[-1] + 1)
+        vier = Image.fromarray(np.dstack([a, m * 255.0]).astype(np.uint8)).crop(k)
+        if spiegeln:
+            vier = vier.transpose(Image.FLIP_LEFT_RIGHT)
+        if drehen:
+            vier = vier.rotate(drehen, Image.BICUBIC, expand=True)
+        z, s = slice(round(y0 * self.d), round(y1 * self.d)), slice(round(x0 * self.d), round(x1 * self.d))
+        s = slice(s.start, min(s.stop, self.b))
+        z = slice(z.start, min(z.stop, self.n))
+        a = np.asarray(vier.resize((s.stop - s.start, z.stop - z.start), Image.LANCZOS), float)
+        maske = a[..., 3] > 120
+        if form is not None:
+            maske &= self.maske(form)[z, s] > 0.5
+        farbe = a[..., :3]
+        farbe = np.clip((farbe - farbe[maske].mean(0)) * kontrast + farbe[maske].mean(0), 0, 255) * np.array(ton)
+        self.farbe[z, s][maske] = farbe[maske]
+        self.glanz[z, s][maske] = 1.0
+        self.fertig[z, s] |= maske
+        self.alpha[z, s] |= maske
+        ab = distance_transform_edt(np.pad(maske, 1))[1:-1, 1:-1]
+        hoch = auf + tiefe * np.sqrt(np.clip(gaussian_filter(ab / max(ab.max(), 1), 0.6 * self.d), 0, 1))
+        self.hoehe[z, s][maske] = hoch[maske]
+        return self
+
     # --- Fertigstellen ----------------------------------------------------------------------------------------------------------
     def bild(self, licht=1.0):
         gy, gx = np.gradient(self.hoehe * self.d)
         hell = np.clip((gy * 0.24 + gx * 0.14) * licht, -0.42, 0.36)
         schatten = np.clip(gaussian_filter(self.hoehe, 2.2 * self.d) - self.hoehe, 0, 3) * 0.10
         wurf = np.clip(np.roll(self.hoehe, (round(1.6 * self.d), round(1.0 * self.d)), (0, 1)) - self.hoehe - 0.4, 0, 2) * 0.13
-        return np.clip(self.farbe * self.glanz[..., None] * (1 + hell - schatten - wurf)[..., None], 0, 255)
+        return np.clip(self.farbe * np.where(self.fertig, 1.0, self.glanz * (1 + hell - schatten - wurf))[..., None], 0, 255)
 
     def schreiben(self, name, farben=40):
-        farben = 96 if self.d > 3 else farben                      # Gemälde
+        farben = 96 if self.d > 3 or self.fertig.any() else farben                      # Gemälde
         TAFELN.mkdir(parents=True, exist_ok=True)
         rgb = Image.fromarray((np.clip(self.bild() * HELL.get(name, 0.8), 0, 255)).astype(np.uint8))
         klein = rgb.quantize(farben, Image.MEDIANCUT, dither=Image.NONE)
@@ -250,15 +375,17 @@ class Tafel:
         def punkt(x, y, z):
             ecken.append((min(max(x / self.w, 0), 1), min(max(y / self.h, 0), 1), z))
             return len(ecken)
-        if self.gitter:
-            nx, ny = self.gitter
-            glatt = gaussian_filter(self.hoehe, self.w / nx * self.d * 0.3)
-            holen = lambda feld, x, y: feld[min(int(y * self.d), self.n - 1), min(int(x * self.d), self.b - 1)]
-            g = [[punkt(i * self.w / nx, j * self.h / ny, float(holen(glatt, i * self.w / nx, j * self.h / ny))) for i in range(nx + 1)] for j in range(ny + 1)]
+        voll = self.alpha.all()
+        for x0, y0, x1, y1, nx, ny in self.gitterteile + ([(0, 0, self.w, self.h, *self.gitter)] if self.gitter else []):
+            dx, dy = (x1 - x0) / nx, (y1 - y0) / ny
+            glatt = gaussian_filter(self.hoehe, dx * self.d * 0.3)
+            holen = lambda x, y: float(glatt[min(max(int(y * self.d), 0), self.n - 1), min(max(int(x * self.d), 0), self.b - 1)])
+            z = np.array([[holen(x0 + i * dx, y0 + j * dy) for i in range(nx + 1)] for j in range(ny + 1)])
+            g = [[punkt(x0 + i * dx, y0 + j * dy, z[j, i]) for i in range(nx + 1)] for j in range(ny + 1)]
             for j in range(ny):
                 for i in range(nx):
-                    s = np.s_[int(j * self.n / ny):int((j + 1) * self.n / ny) + 1, int(i * self.b / nx):int((i + 1) * self.b / nx) + 1]
-                    if self.alpha[s].any():
+                    s = np.s_[max(0, int((y0 + j * dy) * self.d)):max(0, int((y0 + (j + 1) * dy) * self.d) + 1), max(0, int((x0 + i * dx) * self.d)):max(0, int((x0 + (i + 1) * dx) * self.d) + 1)]
+                    if self.alpha[s].any() and (not voll or z[j:j + 2, i:i + 2].max() > 0.35):     # flache Stellen zeigt schon die Fläche dahinter
                         flaechen += [(g[j][i], g[j + 1][i], g[j + 1][i + 1]), (g[j][i], g[j + 1][i + 1], g[j][i + 1])]
         for p, auf, h, fase in ([] if self.gitter else self.koerper):
             n = len(p)

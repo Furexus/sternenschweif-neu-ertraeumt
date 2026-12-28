@@ -5,9 +5,6 @@ extends Node
 
 const MAPS := ["BINGE2", "BINGE3", "BINGE4", "BINGE5", "BINGE6A", "BINGE6B", "BINGE7", "BLUT1", "BLUT2", "BLUT3", "PHEXTEMP", "FINAL1", "FINAL2", "FINAL3"]
 
-## Bleibt das Original: Glut der Kohlenbecken (bewegt, `TextureAnimation`)
-const OPEN: PackedStringArray = ["ph_coal3"]
-
 var _errors := 0
 var _open := {}                    ## Material ohne eigene Fassung -> Karten
 
@@ -48,12 +45,12 @@ func _check_files() -> void:
 		_expect(ResourceLoader.exists(OwnDungeon.PANEL_DIR + name + ".png"), "Tafel %s" % name, true)
 	_check_panels("K2DOOR", "k2door", 1.5)
 	_check_panels("K2SKELET", "k2skelet", 0.0)
-	_check_panels("F3SIGN", "f3tafel*", 0.0)
-	_check_panels("PH_BORON", "ph_boron*", 0.0)
+	_check_panels("F3SIGN", "f3tafel", 0.0)
+	_check_panels("PH_BORON", "ph_boron", 0.0)
 	print("ok      %d Texturen, %d Reliefs" % [OwnDungeon.WALLS.size() + OwnDungeon.GROUNDS.size(), OwnDungeon.WALLS.size()])
 
 
-## Hat das Modell eine Tafel dieses Namens (`*`: Schrift des Originals), deren Relief mindestens `depth` vorsteht?
+## Hat das Modell eine Tafel dieses Namens, deren Relief mindestens `depth` vorsteht?
 func _check_panels(model: String, panel: String, depth: float) -> void:
 	var mesh: Mesh = load("res://assets/nlt/modelle/%s.obj" % model)
 	var found := OwnDungeon._panels_of(mesh).filter(func(entry: Array) -> bool: return entry[0] == panel)
@@ -79,8 +76,8 @@ func _check_map(viewer: HouseViewer, map: String) -> void:
 			if material != null and material.albedo_texture != null and not OwnDungeon.is_replaced(material) and not viewer.houses.has(viewer._model_of(tile)):
 				var name := String(material.resource_name).trim_suffix("_raw")
 				_open.get_or_add(name, {})[map] = true
-	_expect(loader != null and loader.map.to_upper() == map and faces > 200, "%s: %d Kacheln, %d eigene Flächen" % [map, tiles, faces])
-	_expect(_open.keys().all(func(name: String) -> bool: return name in OwnDungeon.KEPT or name in OPEN), "%s: alle Flächen haben eine eigene Fassung %s" % [map, _open.keys()])
+	_expect(loader != null and loader.map.to_upper().begins_with(map) and faces > 200, "%s: %d Kacheln, %d eigene Flächen (Karte %s)" % [map, tiles, faces, loader.map if loader != null else "-"])
+	_expect(_open.is_empty(), "%s: alle Flächen haben eine eigene Fassung %s" % [map, _open.keys()])
 	if moving != null:
 		var shell := moving.get_node(^"OwnHouse/Shell") as Node3D
 		var before := _bounds(shell)

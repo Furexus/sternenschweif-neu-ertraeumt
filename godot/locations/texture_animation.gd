@@ -123,7 +123,8 @@ func shown_frame(model: String) -> int:
 
 func _show_texture(node: MeshInstance3D, surface: int, texture: Texture2D) -> void:
 	for key: StringName in [&"pixel_materials", &"modern_materials"]:
-		var material: Material = node.get_meta(key)[surface]
+		var saved := StringName("own_" + key)
+		var material: Material = node.get_meta(saved if node.has_meta(saved) else key)[surface]
 		if material is BaseMaterial3D:
 			(material as BaseMaterial3D).albedo_texture = texture
 		elif material is ShaderMaterial and (material as ShaderMaterial).shader != EMBER_SHADER:
@@ -140,9 +141,12 @@ func _apply_fire(fire: Dictionary, shader: bool) -> void:
 		fire.ember = ember
 		fire.extras = _flames(node, fire.surface, fire.flames)
 	for pair: Array in [[&"pixel_materials", "standard"], [&"modern_materials", "modern"]]:
-		var materials: Array = node.get_meta(pair[0])
-		materials[fire.surface] = fire.ember if shader else fire[pair[1]]
-		node.set_meta(pair[0], materials)
+		var material: Material = fire.ember if shader else fire[pair[1]]
+		var saved := StringName("own_" + pair[0])                # eigene Fläche davor (`OwnDungeon`): Original bleibt verborgen
+		if node.has_meta(saved):
+			(node.get_meta(saved) as Array)[fire.surface] = material
+		if not OwnDungeon.is_hidden(node, pair[0], fire.surface):
+			(node.get_meta(pair[0]) as Array)[fire.surface] = material
 	MapLoader._use_materials(node)
 	for extra: Node3D in fire.get("extras", []):
 		extra.visible = shader
@@ -159,7 +163,8 @@ func _flames(node: MeshInstance3D, surface: int, burning: bool) -> Array[Node3D]
 	var out: Array[Node3D] = []
 	if burning:
 		var kettle := false
-		for material: Material in node.get_meta(&"pixel_materials"):
+		for i in node.mesh.get_surface_count():
+			var material := node.mesh.surface_get_material(i)
 			kettle = kettle or (material is BaseMaterial3D and (material as BaseMaterial3D).albedo_texture != null \
 				and (material as BaseMaterial3D).albedo_texture.resource_path.get_file().get_basename() == KETTLE)
 		var places: Array = KETTLE_FLAMES if kettle else FLAMES
