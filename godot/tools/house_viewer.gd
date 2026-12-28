@@ -156,7 +156,8 @@ func _furnish_dungeon(shell: Node3D, tile: MeshInstance3D) -> void:
 		child.free()
 	OwnDungeon.build(shell, tile.mesh, tile.rotation.y, at, func(side: Vector2i) -> bool:
 		var file := loader.model_at(at + side)
-		return file.is_empty() or OwnDungeon.is_solid(loader._get_mesh(file)))
+		return file.is_empty() or OwnDungeon.is_solid(loader._get_mesh(file)),
+		not houses.has(_model_of(tile)))
 
 
 func _furnish(own: Node3D, tile: MeshInstance3D, model: String, at: Vector2i) -> void:
