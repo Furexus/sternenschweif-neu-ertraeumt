@@ -8,13 +8,16 @@ extends RefCounted
 const DIR := "res://assets/eigen/dungeon/"
 const HALF := 86.0
 const HEIGHT := 120.0
+## Die Räume des Palasts sind höher; ihre Wandtexturen reichen über die ganze Höhe
+const TALL: PackedStringArray = ["f1w02", "f1w03", "f1w05"]
+const TALL_HEIGHT := 140.0
 ## Wandtexturen reichen über so viele Felder, Böden und Decken über `GROUND_FIELDS`
 const WALL_FIELDS := 4
 const GROUND_FIELDS := 2
 ## Material des Originals -> eigene Textur (gleiche Mauer mit anderen Einzelheiten); die übrigen heißen wie ihre Datei
 const ALIASES := {
-	"f3w02": "f3w01", "f3w03": "f3w01", "f3w05": "f3w01", "f3w06": "f3w01", "f3w07": "f3w01", "f3t01": "f3w01", "f3t02": "f3w01",
-	"f3t04": "f3w01", "f3b01": "f3b02", "f3d01": "f3d03", "f2b01": "f2b02", "f2d01": "f2d02", "f2stein1": "f2w01", "f2gitt02": "f2w01",
+	"f3w02": "f3w01", "f3w03": "f3w01", "f3w05": "f3w01", "f3w06": "f3w01", "f3w07": "f3w01", "f3t01": "f3w01",
+	"f3b01": "f3b02", "f3d01": "f3d03", "f2b01": "f2b02", "f2d01": "f2d02", "f2stein1": "f2w01", "f2gitt02": "f2w01",
 }
 ## Diese Materialien gibt es als eigene Textur; mit Relief
 const WALLS: PackedStringArray = ["k2wall1", "k4wall1", "k7wall1", "k2wall2", "k4wall2", "k4rubble", "k5brook1", "z0wall2", "z0wall1", "f2w01",
@@ -78,10 +81,14 @@ static func faces_of(mesh: Mesh) -> Array:
 			groups[key].points.append_array(PackedVector3Array([points[t], points[t + 1], points[t + 2]]))
 			groups[key].area += (points[t + 1] - points[t]).cross(points[t + 2] - points[t]).length() / 2.0
 	for face: Dictionary in groups.values():
-		face.full = absf(face.normal.y) < 0.05 and absf(face.area - 2 * HALF * HEIGHT) < 60.0 and face.shell in WALLS
+		face.full = absf(face.normal.y) < 0.05 and absf(face.area - 2 * HALF * _height(face.shell)) < 60.0 and face.shell in WALLS
 		face.decal = decals.any(func(plane: Plane) -> bool: return plane.normal.dot(face.normal) > 0.99 and absf(plane.d - face.offset) < 6.0)
 	_face_cache[mesh] = groups.values()
 	return _face_cache[mesh]
+
+
+static func _height(shell: String) -> float:
+	return TALL_HEIGHT if shell in TALL else HEIGHT
 
 
 static func _triangles(mesh: Mesh, surface: int) -> PackedVector3Array:
@@ -143,8 +150,10 @@ static func _flat_mesh(faces: Array, basis: Basis, at: Vector2i) -> ArrayMesh:
 			var point := basis * local
 			var uv := Vector2(at.x + (point.x + HALF) / (2 * HALF), at.y + (point.z + HALF) / (2 * HALF))    # in Feldern
 			if absf(normal.y) < 0.7:
-				uv = Vector2(_along(normal, at) + (point.dot(right) + HALF) / (2 * HALF), (60.0 - point.y) / (2 * HALF))
-			uvs.append(Vector2(uv.x / WALL_FIELDS, uv.y * 2 * HALF / HEIGHT) if wall else uv / GROUND_FIELDS)
+				uv = Vector2(_along(normal, at) + (point.dot(right) + HALF) / (2 * HALF), (_height(face.shell) - 60.0 - point.y) / _height(face.shell))
+			if not wall and absf(normal.y) < 0.7:
+				uv.y *= _height(face.shell) / (2 * HALF)
+			uvs.append(Vector2(uv.x / WALL_FIELDS, uv.y) if wall else uv / GROUND_FIELDS)
 			points.append(point)
 			normals.append(normal)
 	var arrays := []

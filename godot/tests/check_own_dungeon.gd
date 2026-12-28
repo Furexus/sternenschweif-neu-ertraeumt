@@ -15,6 +15,10 @@ func _ready() -> void:
 		if argument.begins_with("--maps="):
 			maps = argument.trim_prefix("--maps=").split(",")
 	_check_files()
+	for leaf: String in ["f3t02", "f3t04", "k2door", "k3door", "z1door", "f2t01", "f1t02", "ph_door1"]:
+		var material := StandardMaterial3D.new()
+		material.resource_name = leaf + "_raw"
+		_expect(OwnDungeon.shell_of(material).is_empty(), "Türblatt %s ist keine Mauer" % leaf)
 	var viewer: HouseViewer = load("res://tools/HouseViewer.tscn").instantiate()
 	viewer.show_houses = HouseViewer.Show.ALL
 	add_child(viewer)
@@ -35,7 +39,7 @@ func _check_files() -> void:
 		var parts := (load(OwnDungeon.DIR + shell + ".obj") as Mesh)
 		_expect(parts.get_surface_count() == OwnDungeon.WALL_FIELDS, "%s: vier Felder" % shell, true)
 		var box := parts.get_aabb()
-		_expect(box.position.x >= -86.05 and box.end.x <= 86.05 and box.position.y >= -60.05 and box.end.y <= 60.05 and box.end.z <= -85.9
+		_expect(box.position.x >= -86.05 and box.end.x <= 86.05 and box.position.y >= -60.05 and box.end.y <= (80.05 if shell in OwnDungeon.TALL else 60.05) and box.end.z <= -85.9
 			and box.position.z >= -97.0, "%s: Relief bleibt auf seiner Wand %s" % [shell, box], true)
 	print("ok      %d Texturen, %d Reliefs" % [OwnDungeon.WALLS.size() + OwnDungeon.GROUNDS.size(), OwnDungeon.WALLS.size()])
 

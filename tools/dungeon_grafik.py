@@ -21,6 +21,7 @@ ZIEL = WURZEL / "godot" / "assets" / "eigen" / "dungeon"
 QUELLEN = [WURZEL / "tools" / "daten" / o for o in ("natur_texturen", "haus_texturen")]
 FELD, HOCH = 172.0, 120.0
 FB, FH = 292, 204                      # Texel je Feld in der Breite, Texel je Wandhöhe
+HOHE = ("f1w02", "f1w03", "f1w05")       # Räume des Palasts: 140 statt 120 Einheiten hoch, die Textur wird gestreckt
 WAND, BODEN = (4 * FELD, HOCH), (2 * FELD, 2 * FELD)
 
 
@@ -284,9 +285,10 @@ class Bild:
 def relief_schreiben(name, bild):
     """Je Feld der Wandtextur eine Oberfläche `feld_0` … `feld_3`; x nach links gesehen (+x = Westen), Vorderseite -z"""
     ecken, uvs, raus = [], [], []
+    oben = 80.0 if name in HOHE else 60.0
 
     def punkt(x, y, tief):                         # x, y in Einheiten der Textur, Feld beginnt bei x0
-        ecken.append((86.0 - (x - x0), 60.0 - y, -86.0 - tief))
+        ecken.append((86.0 - (x - x0), oben - y * (oben + 60.0) / HOCH, -86.0 - tief))
         uvs.append((x / bild.groesse[0], 1 - y / bild.groesse[1]))
         return len(ecken)
 
@@ -555,9 +557,45 @@ def felsboden(saat, dunkel, hell, vorlage="fels", grob=(9, 9), **mehr):
 
 
 def garten(saat):
-    """Mauer des Innenhofs, von Grün überwachsen"""
-    b = prunkwand(saat, "marmor")
-    return b.moos((70, 104, 40), 0.62, False).moos((104, 140, 58), 0.42, False)
+    """Mauer des Innenhofs: überwachsen, je Feld eine Bogennische mit gemeißelten Blütenzweigen"""
+    b = _wand(saat)
+    b.mauern(lagen(WAND, b.rng, (13, 19), (22, 44), 1.0, 2.0, 0.1), "findling", OCKER, streuung=0.06, rund=0.8, fugenbreite=0.8, relief=(1.0, 2.0))
+    b.moos((52, 86, 34), 0.66, False).moos((92, 128, 50), 0.46, False)
+    y, x = np.mgrid[0:b.h, 0:b.b] + 0.5
+    x, y = (x / b.sx) % FELD - 86, y / b.sy
+    fein = 1 + 0.06 * np.tile(foto("findling"), (1, 4))[:b.h, :b.b]
+    bogen = np.where(y < 62, np.hypot(x, (y - 62) * 1.08), np.where(y < 78, abs(x), 999.0))       # Abstand von der Bogenmitte
+    zweige = np.full(b.form, 99.0)
+
+    def strich(x0, y0, x1, y1, dick):
+        lang = np.hypot(x1 - x0, y1 - y0)
+        s = np.clip(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / lang ** 2, 0, 1)
+        np.minimum(zweige, np.hypot(x - x0 - s * (x1 - x0), y - y0 - s * (y1 - y0)) - dick, out=zweige)
+
+    def bluete(mx, my, r):
+        rr, w = np.hypot(x - mx, y - my), np.arctan2(y - my, x - mx)
+        np.minimum(zweige, np.where(rr < 1.3, 1.0, rr - r * (0.72 + 0.28 * np.cos(5 * w))), out=zweige)
+    for seite in (-1, 1):
+        for fuss, hoch, aus in ((0, 52, 0), (14, 40, 16), (30, 24, 14)):
+            if fuss == 0 and seite > 0:
+                continue
+            ox, oy = seite * fuss, 78.0
+            for k in range(6):
+                nx, ny = seite * (fuss + aus * ((k + 1) / 6) ** 1.6), 78 - hoch * (k + 1) / 6
+                strich(ox, oy, nx, ny, 0.75)
+                for z in (-1, 1):
+                    strich(nx, ny + 3, nx + z * 6.5, ny - 1.5, 1.2)
+                ox, oy = nx, ny
+            bluete(ox, oy - 2, 5.2)
+    nische = bogen < 58
+    hoehe = np.clip(0.5 - zweige, 0, 1)
+    gy, gx = np.gradient(hoehe)
+    wert = np.clip(0.94 + gy * 0.5 + gx * 0.3 - 0.34 * hoehe, 0.3, 1.15) * fein * np.clip(0.72 + (58 - bogen) / 22, 0.72, 1.0)
+    b.farbe[nische] = (np.array([226, 206, 180.0]) * wert[..., None])[nische]
+    rand = (bogen >= 58) & (bogen < 64)
+    b.farbe[rand] = (np.array([176, 140, 104.0]) * (fein * np.where(x < 0, 1.1, 0.75))[..., None])[rand]
+    b.steine = []
+    return b
 
 
 # Material des Originals -> Werkstück; gleiche Werkstücke für mehrere Materialien stehen in GLEICH
