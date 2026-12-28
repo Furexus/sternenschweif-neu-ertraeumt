@@ -22,7 +22,8 @@ const SHOW_NAMES := ["alle neu", "jedes zweite neu", "alle original"]   # NO_TRA
 ## Modelle aus Stücken je Feldkante (Mauer, Palisade): das eigene Stück steht vorn (-z) und kommt an jede Kante, die man sieht
 @export var edge_models: PackedStringArray = []
 ## Städte für die Taste K
-@export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK", "TJOLMAR", "FINSTER", "NATURE"]
+@export var towns: Array[String] = ["KVIRASIM", "LOWANGEN", "TIEFHUS", "GASHOK", "TJOLMAR", "FINSTER", "NATURE", "BINGE2", "BINGE3", "BINGE4", "BINGE5",
+	"BINGE6A", "BINGE6B", "BINGE7", "BLUT1", "BLUT2", "BLUT3", "PHEXTEMP", "FINAL1", "FINAL2", "FINAL3"]
 @export var show_houses := Show.EVERY_SECOND
 
 const GROUND_NAMES := ["erde", "pflaster", "gras", "sumpf", "lehm", "laub", "wasser"]   # NO_TRANSLATE
@@ -39,6 +40,8 @@ const SIDES: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1),
 
 static var _ground_materials := {}
 static var _meshes := {}
+
+var _moving: Array = []
 
 @onready var _hint: Label = $Hint/Label
 
@@ -84,7 +87,7 @@ func _on_node_added(node: Node) -> void:
 	var model := _model_of(tile)
 	if not tile.get_parent().has_meta(&"viewer_ready"):
 		_prepare_dungeon(tile.get_parent() as MapLoader)
-	if houses.has(model) or grounds.has(model):
+	if houses.has(model) or grounds.has(model) or _in_dungeon(tile):
 		tile.set_meta(&"original_house", true)
 		_dress(tile)
 
@@ -105,7 +108,7 @@ func _prepare_dungeon(loader: MapLoader) -> void:
 func _model_of(tile: MeshInstance3D) -> String:
 	if String(tile.name).begins_with("boden_"):
 		return (tile.get_parent() as MapLoader)._default_floor_file.get_basename().to_upper()
-	return String(tile.name).get_slice("_", 0) if not String(tile.name).begins_with("N_") else String(tile.name).rsplit("_", true, 2)[0]
+	return String(tile.name).rsplit("_", true, 2)[0]
 
 
 func _dress(tile: MeshInstance3D) -> void:
@@ -118,8 +121,42 @@ func _dress(tile: MeshInstance3D) -> void:
 		own.name = "OwnHouse"
 		_furnish(own, tile, _model_of(tile), at)
 		tile.add_child(own)
+		if _in_dungeon(tile):
+			var shell := Node3D.new()
+			shell.name = "Shell"
+			shell.rotation.y = -tile.rotation.y
+			own.add_child(shell)
+			_furnish_dungeon(shell, tile)
+			if not ModelAnimation.frames_of((tile.get_parent() as MapLoader).export_dir, _model_of(tile)).is_empty():
+				_moving.append(tile)
 	own.visible = changed
-	tile.layers = 0 if changed else 1
+	if _in_dungeon(tile):
+		OwnDungeon.hide_original(tile, changed, houses.has(_model_of(tile)))
+	else:
+		tile.layers = 0 if changed else 1
+
+
+func _in_dungeon(tile: MeshInstance3D) -> bool:
+	return (tile.get_parent() as MapLoader).sky_place() == SkyState.Place.DUNGEON and tile.has_meta(&"pixel_materials") and tile.mesh != null
+
+
+## Bewegte Wände (Türen, Geheimtüren) dem Bild ihrer Animation nachbauen
+func _process(_delta: float) -> void:
+	_moving = _moving.filter(func(tile: Variant) -> bool: return is_instance_valid(tile))
+	for tile: MeshInstance3D in _moving:
+		if tile.is_inside_tree() and tile.get_meta(&"own_mesh") != tile.mesh:
+			_furnish_dungeon(tile.get_node(^"OwnHouse/Shell") as Node3D, tile)
+
+
+func _furnish_dungeon(shell: Node3D, tile: MeshInstance3D) -> void:
+	var loader := tile.get_parent() as MapLoader
+	var at: Vector2i = tile.get_meta(&"field")
+	tile.set_meta(&"own_mesh", tile.mesh)
+	for child in shell.get_children():
+		child.free()
+	OwnDungeon.build(shell, tile.mesh, tile.rotation.y, at, func(side: Vector2i) -> bool:
+		var file := loader.model_at(at + side)
+		return file.is_empty() or OwnDungeon.is_solid(loader._get_mesh(file)))
 
 
 func _furnish(own: Node3D, tile: MeshInstance3D, model: String, at: Vector2i) -> void:
