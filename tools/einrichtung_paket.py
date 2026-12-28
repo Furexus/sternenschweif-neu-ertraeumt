@@ -29,6 +29,9 @@ from quellen import REPO  # noqa: E402
 ZIEL = REPO / "build" / "spiel" / "einrichtung"
 ## Was `einrichtung.py` selbst braucht (ohne PyInstaller als Skripte mitgeliefert)
 WERKZEUGE = ["einrichtung.py", "cd_abbild.py", "cd_laufwerk.py", "godot_export.py", "quellen.py"]
+## Eigene 3D-Grafiken in Arbeit: im Repository, aber noch nicht im Spiel (auch in `godot/export_presets.cfg` ausgenommen)
+NOCH_NICHT = ["godot/assets/eigen/buildings", "godot/assets/eigen/nature", "godot/assets/eigen/dungeon", "godot/tools/HouseViewer.tscn",
+              "godot/tools/CompareGraphics.tscn", "godot/tests/CheckHouses.tscn", "godot/tests/CheckOwnDungeon.tscn", "tools/daten/koepfe"]
 ## Standardbibliotheken, die die Werkzeuge der Pipeline benutzen (PyInstaller sieht sie nicht, weil die Werkzeuge
 ## erst zur Laufzeit aus der Projektkopie geladen werden)
 VERSTECKT = ["argparse", "base64", "bisect", "collections", "concurrent.futures", "csv", "ctypes", "datetime", "functools", "glob", "hashlib",
@@ -49,7 +52,7 @@ def main():
     # Projekt ohne Erzeugtes
     # fester Zeitstempel: sonst ändert sich mit jedem Commit jeder Eintrag und das Update lädt das halbe ZIP neu
     subprocess.run(["git", "archive", "--format=zip", "--mtime=2026-01-01 00:00:00 +0000",
-                    "-o", str(ZIEL / "projekt.zip"), "HEAD"], cwd=REPO, check=True)
+                    "-o", str(ZIEL / "projekt.zip"), "HEAD", "--", "."] + [":(exclude)" + p for p in NOCH_NICHT], cwd=REPO, check=True)
     for liste in ("originaldaten.json", "originaldaten_en.json"):
         shutil.copyfile(REPO / "tools" / liste, ZIEL / liste)
     # Godot (Konsolenfassung und Hauptprogramm daneben)

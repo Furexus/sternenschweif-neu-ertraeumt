@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from auslieferung import ERZEUGT, pck_dateien  # noqa: E402
 from quellen import REPO  # noqa: E402
 import update_paket  # noqa: E402
+from einrichtung_paket import NOCH_NICHT  # noqa: E402
 from repo_pruefung import AUSGENOMMEN, QUELLEN  # noqa: E402
 
 BAU = REPO / "build" / "spiel"
@@ -121,6 +122,13 @@ def pruefen(ordner):
     with zipfile.ZipFile(ordner / "einrichtung" / "projekt.zip") as z:
         im_zip = {i.filename for i in z.infolist() if not i.is_dir()}
         fehler += ["projekt.zip, nicht im Commit: " + n for n in sorted(im_zip - verfolgt)]
+        noch_nicht = [n for n in sorted(im_zip) if n.startswith(tuple(NOCH_NICHT))]
+    # im Spielpaket liegen Importe unter ihrem Dateinamen
+    in_arbeit = {Path(v).name for v in verfolgt if v.startswith(tuple(NOCH_NICHT[:3]))}
+    in_arbeit -= {Path(v).name for v in verfolgt if v.startswith("godot/") and not v.startswith(tuple(NOCH_NICHT))}
+    noch_nicht += [p for p in pck_dateien(ordner / "Sternenschweif.pck")
+                   if re.sub(r"-[0-9a-f]{32}\..*$", "", Path(p).name) in in_arbeit]
+    fehler += ["noch nicht freigegebene Grafik: " + n for n in noch_nicht]
     # Byte-Vergleich mit den Originaldaten
     groessen = {}
     for p in ordner.rglob("*"):

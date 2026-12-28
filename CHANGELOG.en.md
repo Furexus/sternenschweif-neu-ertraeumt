@@ -5,6 +5,15 @@
 All notable changes per version, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Ready-made packages are available under [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.6] – 2026-12-28
+
+### Fixed
+
+- **Dungeons:** Levers, rat holes, fungal growth and one exit could disappear behind their wall. They are now always visible.
+- **3D view:** Houses, doors and furnishings were mirrored, so the writing on signs ran backwards, for example. A new setup gets this right by itself. If
+  you have already set up the game, you need to do it once more: quit the game, delete the file `nlt.pck` in the folder `%APPDATA%\Sternenschweif`, start
+  the game and select your original data again. This is optional; saved games and settings are kept.
+
 ## [0.9.3.5] – 2026-12-26
 
 ### Fixed

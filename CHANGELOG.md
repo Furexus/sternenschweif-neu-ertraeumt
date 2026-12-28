@@ -5,6 +5,15 @@
 Alle wichtigen Änderungen je Version, die neueste oben. Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Fertige Pakete gibt es unter [Releases](https://github.com/Furexus/sternenschweif-neu-ertraeumt/releases).
 
+## [0.9.3.6] – 2026-12-28
+
+### Behoben
+
+- **Dungeons:** Hebel, Rattenlöcher, Pilzgeflecht und ein Ausgang konnten hinter ihrer Wand verschwinden. Sie sind jetzt immer zu sehen.
+- **3D-Ansicht:** Häuser, Türen und Einrichtung waren in sich spiegelverkehrt, dadurch lief zum Beispiel die Schrift auf Tafeln rückwärts. Bei einer neuen
+  Einrichtung stimmt das von selbst. Wer schon eingerichtet hat, braucht dafür einmal eine neue: das Spiel beenden, im Ordner `%APPDATA%\Sternenschweif`
+  die Datei `nlt.pck` löschen, das Spiel starten und die Originaldaten wieder auswählen. Das ist freiwillig; Spielstände und Einstellungen bleiben.
+
 ## [0.9.3.5] – 2026-12-26
 
 ### Behoben
